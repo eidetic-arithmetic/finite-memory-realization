@@ -1,2 +1,45 @@
-# finite-memory-realization
-Undecidable finite memory for stationary stochastic processes
+# Undecidable finite memory for stationary stochastic processes
+
+[Eleven-page paper](paper.pdf) · [LaTeX](paper.tex) · [Lean library](Lean/FiniteMemory.lean) · [Proof map](PROOF-AUDIT.md) · [Exact examples](verify.py)
+
+Suppose a short linear formula gives the probability of **every** finite word in a stationary process. Can any finite hidden Markov model reproduce it exactly? Can any finite quantum instrument? Both decisions are recursively enumerable complete. An algorithm can recognize every yes instance. No algorithm decides all instances, even when the supplied process is guaranteed valid.
+
+## What is fixed
+
+| Decision | Input for the reduction | What the construction shows |
+| --- | --- | --- |
+| Finite classical memory | A rational linear presentation, or a rational quantum instrument of Hilbert dimension six | Even a known finite quantum model can leave the classical question undecidable. |
+| Finite quantum memory | A rational linear presentation | Every yes instance already has a finite classical model. Every no instance excludes quantum models of every finite size. |
+
+On a fixed finite alphabet, the two families have full support and Hankel rank at most **ten**. They are one-dependent. Omitting one observation erases all dependence between the past and future. Long runs of observed letters can still reveal the obstruction. There is no imposed dimension bound on a competing model.
+
+A separate encoding gives **binary** processes with every next-bit probability arbitrarily close to one half. It increases the rank and dependence bounds. In the quantum decision the same pair of bounds works for every positive tolerance. The construction leaves open whether one can obtain the binary conclusion at one-dependence and rank ten.
+
+## The argument
+
+1. A fixed machine produces pairs of digit strings. Matching their infinite expansions at an input parameter is equivalent to nonhalting.
+2. Away from a match, a positive minimum gap gives an explicit polytope of possible hidden states. Interpolation uses at most 81 control vectors per box, and a finite stationary chain generates exactly the required probabilities.
+3. At a match, limits of finite word-probability tables give two obstructions. Zeros on the diagonal force distinct classical supports. A second table forces too many connected components for a quantum model of any fixed size.
+4. Existence at a given size is a finite real-algebraic decision. Enumerating sizes gives the upper bound on complexity.
+
+[Monràs and Winter](https://doi.org/10.1063/1.4936935) formulate completely positive realization. [Fanizza, Lumbreras, and Winter](https://arxiv.org/abs/2209.11225v2) give earlier finite-dimensional examples with no quantum model. The paper treats the algorithmic existence question.
+
+## Verification
+
+The Lean 4.36.0 library with Mathlib v4.36.0 covers the moment calculations, endpoint interpolation, a stationary classical construction from nonnegative decompositions, the gap identities, panel obstructions, and the binary probability bound. [The proof map](PROOF-AUDIT.md) identifies the written parts, including the coding and reduction, the quantum lift, closure, and the use of Milnor's theorem. The complete undecidability theorems have written proofs.
+
+Use Python 3.10 or later, Bash, [elan](https://github.com/leanprover/elan), and a TeX distribution with latexmk and the packages in [paper.tex](paper.tex).
+
+```sh
+python3 -B verify.py
+(cd Lean && lake exe cache get)
+bash verify.sh
+```
+
+The Python calculation runs independently and uses exact fractions. It checks a one-tile example and a small binary experiment. The shell script also checks file hashes, rebuilds the paper, builds Lean, compares the [axiom audit](Lean/AXIOM-AUDIT.txt), and replays the proof modules.
+
+## Credit and licensing
+
+Nick Etz and Jason Gray. Assisted by OpenAI Astra and Anthropic Claude.
+
+The [MIT license](LICENSE) covers the code. The manuscript and PDF use [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
