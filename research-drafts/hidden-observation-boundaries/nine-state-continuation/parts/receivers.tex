@@ -1,0 +1,488 @@
+\chapter{How small can an undecidable receiver be?}\label{ch:receivers}
+
+A plant has $N$ labels, a strictly positive rational probability row $\pi$
+and rational nonnegative substochastic matrices $M_a$ for public controls.
+At every word $w$ with $D(w)=\pi M_w{\bf1}>0$ a private machine must
+disclose the \emph{initial} label with posterior probabilities
+$f_i(w)=\pi_i(M_w{\bf1})_i/D(w)$.
+The question is whether there exist a finite probability row $\alpha$,
+row-stochastic matrices $P_a$ and a row-stochastic readout $R$, possibly
+real, with $\alpha P_wR=f(w)$ at every such deadline. The control word
+can be chosen adaptively. There is only a terminal disclosure.
+The least undecidable plant size $N_*$ counts native labels. The size of
+$P_a$ measures private memory. Signed rank allows negative realization
+coefficients. Theorem~\ref{thm:nine} below gives $4\le N_*\le9$.
+We keep the intermediate eleven-state construction to isolate the
+extra positivity argument needed to save the last two labels.
+
+\begin{theorem}\label{thm:eleven-receiver}
+Receiver existence is undecidable on eleven native labels with uniform
+prior, twelve controls, all words feasible and every scalar posterior of
+word-Hankel rank at most $21$. The reduction gives rational receivers in the
+positive case and excludes even real receivers in the negative case.
+With at most $109$ controls the problem is recursively enumerable complete.
+Together with the inherited three-state decision theorem this gives
+$4\le N_*\le11$.
+\end{theorem}
+
+The upper bound changes the ordinary controls, some of which are singular.
+The older nineteen-state bound retains invertible ordinary controls.
+We first resolve the discrepancy between the manuscript and its continuation.
+
+\section{Repairing the nineteen-state reduction}
+
+The \src{research/relational-possibility/Arithmetic-Geometry-of-Independently-Dilated-Polytopes/Arithmetic-Renormalization/foundations/meaning-from-possible-action/receiver-native-dimension/How-Small-Can-an-Undecidable-Receiver-Be.tex}{native-dimension manuscript}
+ends at $21$. The separate
+\href{https://github.com/Jason1649/Math/commit/cd1bc5cb4e53d69d8b5d96012f4cd46da7ca1754}{continuation}
+deletes two sinks. Its \src{research/relational-possibility/Arithmetic-Geometry-of-Independently-Dilated-Polytopes/Arithmetic-Renormalization/foundations/meaning-from-possible-action/receiver-native-dimension/window-4-21/UPPER-BOUND-19.md}{proof}
+requires a change of quantifiers. A single tile $h(i)=2$, $g(i)=22$
+has no finite match, yet its two infinite streams agree and its marked
+fractions approach one another. The requisite source problem is
+\emph{infinite} Post correspondence with nonempty images. A match is an
+infinite tile stream with equal output streams. With no match, the
+finitely branching tree of prefix-comparable words has finite height.
+A fixed-length binary code preserves this property.
+
+We work throughout in forward order of the stochastic core. The plant
+will read the reverse order. For clocks $A,B$ put
+\[
+ x=4^{-n},\qquad y=4^{-m},\qquad z=2^{-n-m},
+ \qquad n=\#A,\quad m=\#B .
+\]
+For a tile with digit strings $h,g$ in base $b$ let the affine update be
+\[
+ (p,q)\longmapsto (\operatorname{fr}_b(h)+b^{-|h|}p,\,
+                   \operatorname{fr}_b(g)+b^{-|g|}q).
+\]
+The most recent tile supplies the leading digits.
+
+\begin{lemma}\label{lem:receiver-grid}
+For $0<\theta\le1$ the matrix $x^2+y^2-\theta xyz$ has rank three
+and infinite nonnegative rank. In contrast, given a finite stochastic
+score machine with state readouts $q_j\in[\epsilon,1]$, one can sample
+\[
+ H_\theta(q)=\tfrac14\{x^2+y^2+\theta xy(q-z)\}
+\]
+exactly, where $q$ is its expected score. The score machine may either
+remain fixed or continue updating on nonclock letters.
+\end{lemma}
+\begin{proof}
+Columns have coefficients $(1,y^2,\theta y^{3/2})$ on
+$(x^2,1,-x^{3/2})$. Independence on each side gives rank three.
+Intersect a hypothetical finitely generated cone of nonnegative column
+generators with this span. It remains polyhedral inside the finite
+joint span. Every resulting generator $(U,W,V)$ satisfies $W\ge0$ and,
+when $W=0$, $V\le0$, by letting $x\to0$ and then dividing by $x^{3/2}$.
+Finite generation forces $V\le cW$ for a common $c$, contrary to
+$\theta y^{-1/2}\to\infty$.
+
+Store clock counts up to a threshold $K$ with $z_0=2^{-K}<\epsilon$.
+Before then use $H_\theta(q_j)$ directly, valid by $x^2+y^2\ge2xy$.
+At the threshold write $x=x_0X,y=y_0Y,z=z_0Z$ for future decays.
+The mixed term splits as
+$\theta x_0y_0XY[(q-z_0)+z_0(1-Z)]/4$.
+Use the continuing score with readouts $(q_j-z_0)/(1-z_0)$ and
+independent Bernoulli survival for the monomials. The four weights are
+$x_0^2/4,y_0^2/4,\theta x_0y_0(1-z_0)/4,\theta x_0y_0z_0/4$.
+The remainder rejects. One can scale the sampler by the reciprocal
+of $(2+\theta)/4$, scaling the early readouts and all branch weights.
+\end{proof}
+
+\paragraph{Transposing a core.}
+Let a row-stochastic family $T_d$ fix an absorbing state $O$, and let
+$L$ be the other states. Choose nonnegative columns $r_+,r_-$ vanishing
+at $O$, with $d_0=r_++r_-$, and set $B_d=T_d^\top$. Use uniform prior and
+\[
+ M_d=B_d/N,\qquad
+ M_S=\big(e_O r_+^\top+{\bf1}_Lr_-^\top/(N-1)\big)/b_0
+\]
+with $b_0$ large enough for row sums at most one. For ordinary words $u,w$,
+write $\bar w$ for reversal. Before $S$ the posterior is $B_u{\bf1}/N$.
+At $uSw$ it is
+\[
+ e_O G(\bar w)+\mu(u)(1-G(\bar w)),\quad
+ \mu(u)=B_u{\bf1}_L/(N-1),\qquad
+ G(v)=\frac{{\bf1}^\top T_v r_+}{{\bf1}^\top T_v d_0}.
+\]
+This follows by multiplying out, since $B_ue_O=e_O$ and $B_u$ is
+column-stochastic. A second $S$ freezes this answer: $L$ stays closed
+in the plant and the reset rows there coincide. If desired a finish
+$M_C=\nu e_h^\top$ with probability column $\nu$ freezes $B_u\nu$
+at $uC$ and replaces $\mathbf1$ in $G$ by $\nu$ at $uSwC$.
+The resulting ratio is denoted $F$. Feasibility of repeated resets is
+checked separately below. The prefix array $B_u$ can be sampled by
+randomizing the images of deterministic column-stochastic matrices
+under right multiplication. A stochastic scalar machine can read reversed
+words by maintaining its readout column under left multiplication on
+the unit cube, randomizing vertex images and applying its initial law.
+Hence with finite scalar machines one samples $\mu$ at the first start,
+runs the requisite reversed samplers and latches on demand. Conversely
+at $u=\emptyset$ the $O$ coordinate extracts the scalar because $\mu_O=0$.
+
+\paragraph{The two deleted states.}
+Use digits $2,5$ in base eight. On the triangle $(0,0),(2,0),(0,2)$
+the affine updates act by stochastic barycentric rows: the transformed
+coordinate sum is at most $10/7+1/4<2$. Apply two independent copies and
+keep the unordered pair. With vertex differences $d_i=p_i-q_i$ use
+readout $1/2+d_i d_j/16$. Starting the two copies independently at the
+barycentric law of $(0,1)$ gives law $\lambda$ and expected readout
+$1/2+Q/16$ where $Q=(p-q)^2$. Clocks fix this block.
+A seventh state, fixed by tiles, reads $7/16$ and on a clock stays with
+probability $1/2$, jumping otherwise to $\lambda$. Thus its output is
+$1/2+(E-z)/16$, where
+\[
+ E(v)=\sum_{j=1}^{n+m}2^{-j} Q(\text{suffix strictly after clock }j)
+\]
+counts clocks from the left in core order. In particular $0\le E\le1-z$.
+Write $H_d$ for these seven rows and $\nu_H$ for the half mixture of
+$\lambda$ and the seventh state.
+
+In each of two groups $a=x,y$ put states $Z_a,C_a$ and seven inner states.
+On a letter write $\rho_a$ for the corresponding decay and
+$\gamma_a=\rho_a\rho_x\rho_y$. Send $1-\rho_a$ to $O$ from every group
+row. Of the rest $Z_a$ stays, $C_a$ keeps mass $\rho_a^3$ at itself,
+and inner rows send mass $\gamma_a$ through $H_d$. All left-over mass
+goes to $Z_a$. On the group $r_+$ is respectively zero, one and the
+seven readouts, with $d_0=1$. The sums over both groups
+are $75/8,69/8$ for the two signs. Take $b_0=10$, $h=C_x$,
+and in each group $\nu$ gives mass $1/8$ to each of $Z,C$ and
+$\nu_H/4$ to the inner block. These rows are stochastic before
+transposition. Triangular blocks give determinant
+$(\rho_x\rho_y)^{25}(\det H_d)^2$ for the core, with $\det H_d=1/2$
+on clocks and the fourth power of the product of the two affine slopes
+on tiles by the symmetric square.
+Thus ordinary letters are invertible. Start has rank two and finish one.
+
+A group contributes total survival $a$ per starting row and positive
+outputs $0,a^3$ and $axy$ times the respective evolved inner readouts.
+Summing and cancelling $x+y$ gives, with $U$ the sum of the
+first six evolved readouts,
+\[
+ F=H_{1/16}(Q)+xy E/64,\qquad
+ G=\{x^2+y^2+xy(U-1/2-z/16+E/16)\}/9.
+\]
+Both ratios are strictly between zero and one. Thus ordinary words,
+first starts and starts repeated from $r_-$ remain feasible, including
+a following finish. After a finish $C_x$ has positive ordinary self-loops,
+a positive finish and a positive start into the same reset law.
+
+When no infinite match exists $Q$ has a stochastic sampler bounded
+away from zero, by the buffer argument below applied to the square.
+Short words cannot give equality since the terminal increment changes
+the last digit of one output from $2,5$ to $3,6$. Sample $E$ by jumping
+into a fresh $Q$ machine at the first successful fair coin on the clocks,
+returning zero if none succeeds. In $F$ the weights required are
+$33/64+1/64$. In $G$ subtract $3/32$ from each of the six readouts and
+add $(1-z)/16$ and $E/16$ inside the mixed coefficient. All terms now
+have positive realizations with total weight $8/9+2/144$.
+On an infinite match use $A^nB^m v_k$ with $v_k$ the reversals of
+comparable prefixes of increasing length. Then $E=(1-z)Q(v_k)$ and
+$Q(v_k)\to0$. A fixed stochastic realization would supply, along a
+compact subsequence of the tile products, a finite nonnegative
+factorization of the forbidden matrix in Lemma~\ref{lem:receiver-grid}.
+No periodically repeating match is needed.
+
+Use a common ten-dimensional forward transition family for $F,G$:
+two outer squares, $xy$ times the seven inner coordinates with
+centered readout, and one constant times $xy$.
+Reversal gives one initial row and two terminal columns, since the forward
+readout is common and the initial vectors differ. Hence each entire
+posterior coordinate has signed rank at most $19+1+10+1=31$: prefix,
+stored $\mu_i$, the responses scaled by $(e_O)_i-\mu_i$ in a shared
+block, and the latch. The inherited script prints $37$ as a bound
+and separately checks a particular native span of dimension nineteen.
+Neither fact alone is a positive realization.
+
+\section{Sharing four of the six fraction states}
+
+Here is the new construction. The chief difficulty with reusing clock
+states as tile states is that the observer can interrupt a calculation
+at any time. We arrange for the \emph{conditional} distribution inside
+one group to evolve stochastically even when the output mixing the
+two groups cannot be sampled by any finite receiver.
+
+\paragraph{A signed calculation with four safe preparations.}
+Use binary digits recoded as $30,34$ in base $64$ and the triangle
+\[
+ v_0=(3/4,0),\qquad v_1=(1,1/4),\qquad v_2=(1/8,7/8).
+\]
+Every nonempty tile sends the unit square into $[30/64,35/64]^2$
+strictly inside this triangle. Indeed for $(p,q)$ in that box the
+barycentric weights are $(1-b-c,b,c)$ where
+$c=1/2-2(p-q)/3$ and $b=4q-7c/2$, positive at all four corners.
+Let $H_t$ apply two independent copies of these barycentric transitions
+on tile $t$ and forget their order. Order the six pair states as
+\[
+                    00,\ 11,\ 22,\ 01,\ 02,\ 12 .
+\]
+The first four will be used for restarts. On pair $ij$ put
+$\sigma_{ij}=d_i d_j$ with $d_i$ the difference of the two coordinates
+of $v_i$. For a tile string $v$ let $d_i(v)$ be the analogous difference
+after applying the affine maps to $v_i$ in order. By independence and
+affinity $(H_v\sigma)_{ij}=d_i(v)d_j(v)$.
+
+\begin{lemma}\label{lem:receiver-seeds}
+For each of the first four initial states and for the uniform law on
+all six, the expected score after any finite tile string is strictly
+positive. In the absence of an infinite match there is a finite rational
+stochastic sampler of the score for each of these five preparations with
+all state readouts in a common interval $[\epsilon,1]$, $\epsilon>0$.
+On reversals of growing prefixes of an infinite match every score tends
+to zero.
+\end{lemma}
+\begin{proof}
+At a genuine digit mismatch the gap between unequal digits exceeds
+the full possible tail variation. For comparable unequal digit strings
+the comparison is between a terminal coordinate and a nonempty
+fraction lying in $[30/64,35/64]$. The first two vertices have first
+coordinates above and second coordinates below that interval, with
+the reverse inequalities at the third vertex. Equal strings preserve
+the signs of the initial differences. Hence no $d_i(v)$ vanishes and
+$d_0(v),d_1(v)$ always agree in sign. The uniform average is
+\[
+ \left((\textstyle\sum_i d_i(v))^2+\sum_i d_i(v)^2\right)/12>0.
+\]
+For the limiting assertion the first $\ell$ common digits confine every
+difference in absolute value to $64^{-\ell}$.
+
+Without an infinite match choose $H$ so that all words of $H$ tiles have
+incomparable outputs. Store the last $H$ tiles, or the full input if
+shorter. For a full buffer, each difference has form
+$d+\alpha P-\beta Q$, with the same buffer parameters for every vertex,
+and $P,Q$ the older tail coordinates. The images of the two full unit
+intervals are disjoint. For a homogeneous preparation $ij$ use four
+separate tail variables for the two factors, even if $i=j$. Their product
+is multi-affine and positive on the whole cube, bounded above by one.
+The same holds for the average using separate variables per occurrence
+of a factor. Thus it suffices to use independent Bernoulli coordinates
+initialized at the corresponding vertex coordinates. On eviction of the
+oldest buffered tile, update each coordinate by its affine map
+$P\mapsto a+bP$, using success probabilities $a,a+b$ from zero and one.
+Read the product or the average at the resulting Boolean corner.
+Multilinearity gives its exact expectation. For a short word use the
+exact positive value. A minimum over finitely many readouts gives the
+common $\epsilon$. The identical proof for the earlier square uses two
+independent copies of its marked tail. In both constructions degree one
+per independent variable suffices.
+\end{proof}
+
+\paragraph{The eleven rows.}
+Use the transposition above with $N=b_0=11$ and only one special control
+$S$. Besides $O$ there are groups $X,Y$ of sizes six and four.
+The six labels of $X$ are the unordered pairs in the order given above. Call the first four $Z,C,U,V$ respectively,
+and use these same names locally in $Y$. Put $d_0=2/3$ on $X$ and $1$
+on $Y$, and take the ratio $r_+/d_0$ to be $(0,1,1,0)$ in either quartet
+and $1/2$ on the two extra states. Then $r_-=d_0-r_+$. All start row
+sums are at most one. Define $T$ by the following controls, always fixing
+$O$.
+
+A tile $t$ uses $H_t$ within $X$ and sends all of $Y$ to $O$.
+A marker $M$ sends $Y$ to $O$ and splits each $i\in X$ in proportions
+$3/5,2/5$ between $X,Y$. In both quartets use the same conditional row
+\[
+ b(\sigma_i)=
+ (1/2-\sigma_i/16,\ 1/4,\ 3/16+\sigma_i/16,\ 1/16).
+\]
+These rows are stochastic since $|\sigma_i|\le1$.
+
+On $A$ take $(\rho_X,\rho_Y)=(1/4,1)$ and on $B$ take $(1,1/4)$.
+Set $l=\rho_X\rho_Y$. In group $J$ send mass $1-\rho_J$ to $O$,
+and with probability $\rho_J$ use the following conditional transition:
+\[
+ Z\to Z,\quad C\to \rho_J^2 C,\quad U\to lU,\quad
+ V\to l(U+V)/2 ,
+\]
+where unused mass goes to $Z$. An extra state first redistributes
+uniformly on its quartet and then makes this same transition.
+This specifies nonnegative stochastic matrices. Transposition and
+division by eleven give the required substochastic plant.
+
+\paragraph{Every interruption.}
+Compute $G$ in core order starting uniformly. The mass of $X$ is always
+positive. Its conditional row $\lambda$ starts uniform on six and evolves
+by $H_t$, by $b(\sigma_i)$ in $X$ on a marker, and by the conditional
+clock transition just given. No division is needed to simulate it:
+the probability of continuing in $X$ is constant across its rows for
+each control and there is no incoming mass from outside $X$.
+
+Consider the maximal terminal run of clocks, possibly empty. If the
+preceding letter is a tile then $Y$ is absent and $G$ is the ordinary
+conditional readout in $X$. If there is no preceding letter, the weighted
+masses of $X,Y$ start equal since $6(2/3)=4$. Both projected quartets
+are uniform, including for the empty run since the extra readout is
+their average. If the preceding letter is a marker, the weighted masses
+again start equal, since $(3/5)(2/3)=2/5$. Their common conditional
+quartet row is $b(q)$ for $q=\lambda\sigma$ taken immediately before
+that marker.
+
+For a common row $(1-c-u-v,c,u,v)$ the group outputs conditional on
+survival are $c x^2+xy(u+v-vz)$ and $c y^2+xy(u+v-vz)$.
+Their weighted mean, with weights $x,y$, is
+\[
+ c(x^2+y^2)+xy(u+v-c-vz).
+\]
+Consequently the initial clock run gives
+$(x^2+y^2+xy(1-z))/4$, and the run following a marker gives
+$H_{1/4}(q)$. All these answers lie strictly between zero and one.
+For the single-group case this follows from strict positivity after a
+tile and positive retention of both $C$ and $Z$ through any finite
+clock run. In particular both start branches have positive likelihood
+for every ordinary continuation. Repeated starts from the common
+$r_-$ row are feasible, proving the all-word assertion.
+
+\paragraph{Existence for an arbitrary sequence of runs.}
+Keep the stochastic $X$ process continuously. During an initial tile run
+the score sampler of Lemma~\ref{lem:receiver-seeds} uses its uniform
+preparation. Immediately after any clock or marker the $X$ process is in
+the first four states. Use its sampled state to initialize a new score
+sampler, with fresh independent coins for future tiles. This includes
+runs with zero tiles. Conditional expectation therefore gives precisely
+$\lambda\sigma$ when a marker arrives. At the marker save the previous
+score readout for Lemma~\ref{lem:receiver-grid} while updating the
+$X$ process separately. The two processes can be correlated: no output
+requires their product. The initial clock formula is a positive mixture
+using independent survivors, and the single-group formula reads the
+$X$ process directly. At a new tile or marker discard the obsolete
+clock sampler. These finite transitions supply $G$ at every deadline
+when there is no infinite match. In particular no assumption on the
+order of the public letters has been imposed.
+
+Conversely use core words $v_k M A^nB^m$ with the reversed matching
+prefixes of Lemma~\ref{lem:receiver-seeds}. For any finite stochastic
+machine the probability rows after $v_k M$ have a convergent subsequence,
+independent of $n,m$. Thus its limiting answer would factor through the
+finitely many states between $A^n$ and $B^m$, contradicting
+Lemma~\ref{lem:receiver-grid} with $\theta=1/4$. Extraction and reversal
+give impossibility for the plant.
+
+\paragraph{A signed bound valid on both sides.}
+Alongside the six coordinates of $\lambda$ keep a row $k$ of four
+terms with output $k_1+k_2+k_3-k_4$. Initially take all four equal
+to $1/4$. On a marker set $k=(1/4,1/4,q/16,1/16)$ using the old score.
+On a tile let $(1-c-u-v,c,u,v)$ be the updated $X$ law projected by
+uniform redistribution of the two extras and set $k=(c,0,u+v,v)$.
+A clock multiplies the four coordinates by
+$\rho_X^2,\rho_Y^2,l,l/2$, respectively. These updates are linear
+since constants use $\lambda{\bf1}=1$. They give exactly the three
+formulas above. Moreover $k_1,k_4$ are always the projected $C,V$
+coordinates of $\lambda$, so only eight dimensions are required.
+Reversing and applying the start construction bounds each native
+posterior rank by $11+1+8+1=21$. The auxiliary six-state score
+calculation has signed readouts. Equating this rank with stochastic
+memory would lose the entire decision problem.
+
+\paragraph{Computability.}
+For fixed private budget $b$, clearing denominators against the native
+series gives a difference representation of size $Nb+N$ per label.
+The reachable row span stabilizes by words of length less than that
+size. Real quantifier elimination decides the resulting finite
+stochastic constraints. Enumerating $b$ proves recursive enumerability.
+For undecidability apply \href{https://doi.org/10.1051/ita/2012015}{Dong
+and Liu, RAIRO 46 (2012), 451--457}, eight nonerasing tiles, plus
+$A,B,M,S$. For completeness use the 105-tile universal computation
+construction of \href{https://doi.org/10.1007/s00224-003-1061-2}{Blondel
+and Canterini, Theory of Computing Systems 36 (2003), Theorem 3.2}.
+It is the infinite sequence of successive configurations in Step 1
+that gives a match on \emph{nonhalting}, despite the reversed polarity
+in the introductory sentence of the proof. The resulting yes instances
+encode halting. This proves the upper assertions of
+Theorem~\ref{thm:eleven-receiver}.
+
+\section{What remains of the lower boundary}
+
+\paragraph{Three native states.}
+The \src{research/relational-possibility/Arithmetic-Geometry-of-Independently-Dilated-Polytopes/Arithmetic-Renormalization/foundations/meaning-from-possible-action/receiver-native-dimension/How-Small-Can-an-Undecidable-Receiver-Be.tex}{native-dimension manuscript}
+proves its decision theorem for \emph{all} rational plants of at most
+three states under the prior hypothesis above, including zeros in the
+matrices (lines 4058--4103). Yes instances admit algebraic receivers.
+Here is the scope of our use of that proof. An impossibility monitor
+tracks the Boolean support, so a receiver implies finite rank for the
+zero-filled posterior. In the rank test (lines 2405--2491) adding the
+dead-word indicator to the denominator makes every evaluation defined.
+On each pair of irreducible components of the matrix-monoid closure, a
+quotient $A/B$ has finite separated rank precisely when $(B):A$ contains
+a nonzero product $p(x)q(y)$. Indeed this is localization at the two sets
+of one-variable factors. A power of a product of projection equations
+works exactly when every irreducible component of the colon locus has a
+nondense projection on at least one side. Clearing minors using $B$
+extends the test even to word points at artificial poles. The effective
+closure input is Hrushovski, Ouaknine, Pouly and Worrell,
+\href{https://arxiv.org/abs/1802.01810}{\emph{Polynomial invariants for affine programs}}.
+
+The step from finite rank to a receiver uses the source's separate
+geometric results. A dense suffix variety leads to finitely many denominator
+directions. Unions of lines use two-coordinate positive realizations.
+For a nonlinear plane component of degree $d$, a moving pencil of
+denominators must have a common divisor of degree $d-1$ after the moving
+smooth kernel point has been removed. The base point therefore has
+multiplicity $d-1$. Finite projective control reduces singular letters
+to rank at most two. With infinite invertible control the exceptional
+cases require the one-pole conic argument or, in degree at least three,
+the normalized curve $c+bu+au^d$, contraction buffering and a positive
+handoff to an interval. We use these source results as written mathematical
+inputs, including the conic case. They give no fixed bound on private
+memory. The geometric classification is independent of our upper bound.
+
+\paragraph{Five is a different threshold.}
+The \src{research/relational-possibility/Arithmetic-Geometry-of-Independently-Dilated-Polytopes/Arithmetic-Renormalization/foundations/meaning-from-possible-action/receiver-native-dimension/window-4-21/NOTES.md}{five-state example}
+gives posterior $(X^2-XY+Y^2)/2$ on $SA^nB^m$, where $X=2^{-n}$,
+$Y=2^{-m}$. Indeed the two surviving clock pairs have total masses
+$2X,2Y$ and accepted masses $X^3,Y^3$. Their ratio cancels $X+Y$.
+The pre-start array, finite sum of monomials and second-start latch
+give finite signed rank. The cone argument above with basis
+$(X^2,1,-X)$ gives infinite nonnegative rank because $Y/Y^2$ diverges.
+This exhibits a gap on one plant. The scoped referee report treats
+this earlier work. The subsequent
+\src{research/relational-possibility/Arithmetic-Geometry-of-Independently-Dilated-Polytopes/Arithmetic-Renormalization/foundations/meaning-from-possible-action/receiver-native-dimension/window-4-21/CONJECTURE-6-PROVED.md}{two-clock argument}
+concerns individual grids after arbitrary prefixes, with commuting clocks,
+simultaneous diagonalization and positive characters on the cyclic space.
+
+Its support count can be seen as follows. Divide by the pre-start
+denominator character, which is forced because every likelihood divided
+by that denominator is an exponential polynomial and the likelihoods span
+the individual characters. Thus the denominator divides a unit in the
+positive-character group algebra. To see why no extra terms interfere,
+discard possible transient terms first on a translated quadrant, split by
+complex phase, and compare highest polynomial degrees. Multiplication by
+a nonzero positive-character polynomial is injective on each phase module
+over the torsion-free positive-character group. The resulting identity
+extends back to the axes by independence and positivity of the original
+denominator on live words. For a live prefix the denominator stays
+positive: each remaining native survival sequence is nonincreasing,
+and vanishing would force an entire late quadrant to vanish, impossible
+for a nonzero sum of positive-base characters. Boundedness tested along
+generic positive integer rays forces contractions. The normalized support
+therefore has at most four points in the nonpositive log quadrant,
+including zero.
+
+For a nonzero grid write numerator $N=D E$ with quotient $E$. The
+log-support hulls add by exposed vertices. A monomial denominator gives
+a direct nonnegative factorization using the plant. A constant term in
+$E$ is positive by the diagonal limit and suffices for finite nonnegative
+rank. On a sufficiently late quadrant assign a part of the constant
+to each negative term to subtract that contraction from its initial
+value there. The difference $1-ab=(1-a)+a(1-b)$ separates positively,
+and finitely many strips remain. This also applies after factoring the
+leading character from a segment with comparable endpoints.
+A monomial quotient is immediate. Otherwise two nontrivial summands
+giving a segment of negative slope require four distinct nonzero endpoints
+across $D,N$: a common endpoint would force a zero quotient exponent
+or an outward displacement with a positive coordinate. A triangle
+requires two homothetic triangular summands and at least five vertices
+across $D,N$. A quadrilateral uses zero, hence forces zero in the
+quotient hull as a vertex. This excludes an infinite-rank grid
+obstruction at four under those hypotheses. Individual grid
+factorizations need not supply a common machine closed under every
+control. The claimed equivalence with a minimum for full receiver
+failure lacks this implication.
+
+\paragraph{The remaining obstacle to sharing states.}
+The eleven-state construction uses four individually safe seeds because
+the marker can be followed by a new tile calculation after any number
+of clocks. In the next construction, Theorem~\ref{thm:nine}, the
+quantity controlled at a restart is the score of a whole outgoing
+probability row. This permits the reuse of states whose individual
+scores can be negative. At four states the natural remaining test
+is a common invariant polytope for several grids and their changes
+of prefix. The exact minimum and the unrestricted four-state
+decision remain open.

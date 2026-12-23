@@ -38,6 +38,11 @@ bash verify.sh
 
 The Python calculation runs independently and uses exact fractions. It checks a one-tile example and a small binary experiment. The shell script also checks file hashes, rebuilds the paper, builds Lean, compares the [axiom audit](Lean/AXIOM-AUDIT.txt), and replays the proof modules.
 
+## Research drafts
+
+- [Exact finite stochastic realization with single-use comparisons](research-drafts/exact-finite-stochastic-realization/README.md): the exact 3–7–11–no-finite-model state minima in the stated field and comparison model, with the source and example checker.
+- [Hidden-observation decision boundaries](research-drafts/hidden-observation-boundaries/README.md): finite-Hankel-rank quotient algorithm, three-native-label decision manuscript, and the nine-label undecidability continuation. This is a distinct posterior-realization problem, not a revision of the stationary-process paper or its Lean proof scope.
+
 ## Credit and licensing
 
 Nick Etz and Jason Gray. Assisted by OpenAI Astra and Anthropic Claude.

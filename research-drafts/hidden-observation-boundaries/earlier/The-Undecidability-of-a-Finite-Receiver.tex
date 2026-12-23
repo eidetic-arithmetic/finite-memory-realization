@@ -1,0 +1,114 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}\usepackage{lmodern,microtype,amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue]{hyperref}
+\setlength{\emergencystretch}{3em}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\one}{\mathbf 1}
+\title{The Undecidability of a Finite Receiver\\\large Exact terminal disclosure for rational hidden branching}
+\author{Jason Gray\thanks{Assisted by AI.}}\date{December 6, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+Can a finite stochastic machine read a finite plant's public history and sample the posterior of its initial hidden state at any terminal ask? Existence is recursively enumerable complete, even on a family with uniform prior, fixed native dimension and alphabet, and uniformly bounded signed Hankel rank. Two independently decaying probabilities expose a signed coefficient inside an everywhere positive posterior. Any finite stochastic receiver would supply a nonnegative realization of that coefficient. A second use of the same argument distinguishes finite from unbounded agreement in infinite Post correspondence. On the finite-agreement side we construct a rational receiver.
+\end{abstract}
+
+\section{The decision problem}
+For each control $a$ let $M_a$ be a nonnegative rational substochastic matrix. Success updates the hidden state by this kernel. Failure terminates without a disclosure. At any live public word $w$ an external observer may ask once for the original hidden label. Its conditional distribution under a strictly positive rational prior $\pi$ is
+\[
+ f_i(w)=\pi_i(M_w\one)_i/D(w),\qquad D(w)=\pi M_w\one>0.
+\]
+An autonomous finite receiver has a fixed initial distribution, one row-stochastic matrix per public letter, independent private randomness and a stochastic terminal readout. Matching the displayed distributions also matches adaptive public choices, by conditioning on the policy tape. For signed linear representations the coefficients can be arbitrary reals. We fill impossible words with zero in defining the rank of the prefix--suffix matrix $(f_i(uv))_{u,v}$.
+\begin{theorem}\label{main}
+Existence of an autonomous finite stochastic receiver is recursively enumerable complete under computable many-one reductions. Hardness holds on a computably generated family with fixed native dimension and alphabet, uniform prior, and uniformly bounded signed Hankel rank. Even real-valued receiver parameters are allowed. Every yes instance in the reduction admits a rational receiver.
+\end{theorem}
+This settles the general existence question left by \cite{previous}. Its algorithms for positive, invertible, and two-state plants apply under their respective hypotheses. Here hardness already holds inside the finite signed-rank promise.
+
+\section{Extracting a stochastic constraint from two clocks}
+Write $x_n=2^{-n}$.
+\begin{lemma}\label{extract}
+Let $A,B$ be fixed finite stochastic matrices, $l,r$ fixed nonnegative boundary vectors, and $U_v$ any collection of nonnegative matrices of the same size. Suppose for every $n,m\ge0$,
+\[
+ l A^n U_v B^m r=x_n^2+c(v)x_nx_m+x_m^2.
+\]
+There are fixed nonnegative $l',r'$ such that $c(v)=l'U_vr'$ for every $v$.
+\end{lemma}
+\begin{proof}
+Choose $L$ divisible by all periods of irreducible diagonal blocks of $A,B$ with nonzero spectral radius. Through multiples of $L$, each coordinate of $lA^n$ is eventually zero or is asymptotic to $a_i n^{d_i}\lambda_i^n$ with $a_i,\lambda_i>0$ and $d_i$ a nonnegative integer. Denote the analogous data for $(B^n r)_j$ by $b_j,e_j,\mu_j$. Indeed the nonzero irreducible blocks of $A^L,B^L$ are primitive. Retain only states on paths connecting the relevant input and output supports for that coordinate. If their spectral radius is zero the sequence is eventually zero. Otherwise their maximal Perron root $R$ is the only eigenvalue of modulus $R$. A fixed path into and out of a maximal block gives a lower bound proportional to $R^k$ for all large block times $k$, by primitivity. Jordan expansion gives a nonzero leading polynomial times $R^k$, with positive leading coefficient. Rescale $k=n/L$.
+
+Fix $v$ and set $m=n$. The right side is $O(4^{-n})$. Thus every contributing pair with $(U_v)_{ij}>0$ satisfies $\lambda_i\mu_j\le 1/4$. Equality requires $d_i=e_j=0$ because all contributions are nonnegative. Use left exponent $n+Lh$ and right exponent $n$, multiply by $4^n$, and pass to the limit for each integer $h\ge0$. This gives
+\[
+ (4^{-L})^h+c(v)(2^{-L})^h+1
+  =\sum_{\substack{\lambda_i\mu_j=1/4\\d_i=e_j=0}}
+   a_i(U_v)_{ij}b_j(\lambda_i^L)^h .
+\]
+Eventually zero coordinates are omitted. Distinct positive exponential bases are independent by the Vandermonde determinant. The coefficient of $(2^{-L})^h$ therefore selects exactly $\lambda_i=\mu_j=1/2$. Restrict the vectors of leading coefficients to those roots with degree zero, and set the remaining entries to zero. This choice works for all $v$.
+\end{proof}
+In particular the strictly positive array $x_n^2-x_nx_m+x_m^2$, of ordinary rank three, cannot have this representation even with a single fixed nonnegative middle matrix.
+
+\section{A family governed by infinite correspondence}
+Let $h,g$ be a pair of nonerasing morphisms on a finite tile alphabet. Infinite Post correspondence asks whether some infinite tile sequence produces identical output streams. Recode output symbols by distinct equal-length binary blocks, writing the binary digits as $2,5$ in base eight. This preserves infinite equality. On an ordinary word let $p,q$ be the two fractions obtained from its tile projection $v$, padded with zeros, and set $e=2^{-|v|}$. Introduce four independent clock controls $a,b,A,B$. Write $s,t,x,y$ respectively for two to the negative number of occurrences of each. All unrelated controls leave a given quantity alone. Define
+\begin{equation}
+ c=\big(s^2-st+t^2+(p-q)^2+e\big)/16,\qquad
+ F=(x^2+cxy+y^2)/4. \label{eq:f}
+\end{equation}
+A clock is a Bernoulli bit surviving each tick with probability $1/2$. A fraction is the acceptance probability of a three-state machine. On a tile of encoded length $d$ and fraction $z$, the pending state accepts with probability $z$, remains pending with probability $8^{-d}$, and otherwise rejects. Acceptance and rejection are absorbing. These are valid probabilities for the chosen digits. Independent copies sample products. The sum of absolute monomial coefficients of $16c$ is eight. Choosing a signed term with probability equal to its absolute coefficient divided by 16, testing its monomial, and returning zero on the unused mass gives a variable in $\{-1,0,1\}$ with expectation $c$. By mapping its value $z$ to acceptance probability $(1+z)/2$, a rational finite stochastic machine realizes $(1+c)/2$ on every instance.
+
+\begin{lemma}\label{good}
+In the absence of an infinite match, $c$ itself is a rational finite stochastic acceptance probability.
+\end{lemma}
+\begin{proof}
+The tree of tile words agreeing up to the length of the shorter output is finitely branching. By nonerasure and K\"onig's lemma, some level $H$ contains no such word. This level can be found by enumeration on these instances. Distinguish short tile words of length below $H$ and the finitely many classes indexed by the first $H$ tiles otherwise.
+
+In a long class write $p=p_0+8^{-d}P$, $q=q_0+8^{-d'}Q$ using the two fixed output prefixes. Tail fractions $P,Q$ have the same three-state samplers initialized after tile $H$. Even allowing independent $P,Q$ anywhere in $[0,1]$, the intervals of possible fractions are separated. At the first different digit the gap is three units of that place, and the remaining tail of either extension occupies at most one such unit. Thus $(p-q)^2$ is bounded away from zero on that square. The polynomial $c$ on the full cube with coordinates $s,t,P,Q,e$ lies strictly between zero and one, since $0\le s^2-st+t^2\le1$ and the other probabilities lie in the unit interval. For a short class $p,q,e$ are fixed and $e>0$ supplies the strict lower bound on the entire $s,t$ square.
+
+On each such cube the polynomial has all its tensor Bernstein coefficients in $[0,1]$ at sufficiently high common degree $D$. For a univariate monomial of degree $j$ its coefficient at index $k$ is $(k)_j/(D)_j$, using falling factorials. This approximates $(k/D)^j$ uniformly for $0\le k\le D$. Products and addition give uniform convergence of the coefficients to the polynomial's values on the grid. Compactness gives a strict margin on each of the finitely many cubes. A common degree works and can be found by enumeration using rational arithmetic. Run $D$ independent copies of each needed Bernoulli sampler. At readout the success counts select a rational Bernstein coefficient as the acceptance probability. This gives the exact polynomial value. The finite tile-prefix tag chooses the table, clock samplers run from the beginning, and tail samplers start at the class boundary. This also covers arbitrary interleavings of tile and clock controls.
+\end{proof}
+
+\begin{lemma}\label{bad}
+With an infinite match there is no representation $c(u)=lT_u r$ on inner words (tiles and $a,b$) with stochastic transitions and finite nonnegative boundary vectors.
+\end{lemma}
+\begin{proof}
+Along successive prefixes $v_k$ of the match, $p(v_k)-q(v_k)\to0$ by nonerasure, and $e(v_k)\to0$. A subsequence of the stochastic matrices $T_{v_k}$ converges to a nonnegative matrix $U$. Pass to this same limit on $a^n v_k b^m$ for each fixed $n,m$. Then
+\[
+ 16l T_a^n U T_b^m r=x_n^2-x_nx_m+x_m^2.
+\]
+Lemma~\ref{extract} would express $-1$ as a product of nonnegative vectors and $U$.
+\end{proof}
+
+\section{The plant and all its possible starts}
+We now embed $F$ in the posterior of a rational plant. Construct ordinary stochastic machines with acceptance probabilities $P_+,P_-$. Choose one of $z=x,y$ with equal probability and draw an independent $z$-gate. Given the chosen clock, independently draw a decision with probability
+\[
+ d_z=\big(z^2+(1+c)xy\big)/4.
+\]
+Use a branch of weight $1/4$ testing $z^2$, a branch of weight $1/2$ testing $xy(1+c)/2$, and an always-rejecting remainder. The shifted sampler constructed above works regardless of the correspondence answer. For $P_+$ require the gate and the decision. For $P_-$ require the gate and the opposite decision. These mixtures and independent products give finite rational stochastic machines. In particular
+\[
+ P_++P_-=(x+y)/2>0,\qquad
+ \frac{P_+}{P_++P_-}
+ =\frac{x^3+y^3+(1+c)(x^2y+xy^2)}{4(x+y)}=F.
+\]
+
+Use a uniform prior on the following native states. Include singleton selectors $+$ and $-$, a singleton sink, and two copies of each machine with identical ordinary transitions and complementary readouts on paired states. Ordinary letters fix the singletons. A special successful start $S$ sends each selector to the initial law of its respective original machine and has zero rows elsewhere. A successful finish $C$ sends each state to the sink with probability its terminal readout, using $1/2$ on each singleton. Deficits are terminal failures. These prescriptions specify every matrix.
+
+Before either special letter the posterior is uniform because ordinary controls are stochastic. If $C$ comes first, the likelihoods from a pair of corresponding initial states sum to one since their readouts are complementary. Each singleton has likelihood $1/2$. The total prior-weighted likelihood is therefore $1/2$ after any ordinary prefix. To simulate this branch with $N$ native states, select each pair with probability $2/N$ or singleton with probability $1/N$. In a pair run its common machine from the selected index, using its readout on $C$ to choose the initial label within the pair. Latch that result. At an earlier ask use a separate uniform readout.
+
+If $S$ comes first, only the two original selectors survive and they are equiprobable, whatever ordinary prefix preceded $S$. They stay equiprobable until $C$. On $S$ initialize fresh samplers. After the next successful $C$ the posterior is $F$ on $+$ and $1-F$ on $-$ for the intervening word. Once $C$ occurs the sink makes the posterior constant on every feasible continuation. No second $S$ is possible. This covers the entire initial-label distribution, including asks in the middle of either phase.
+
+In the finite-height case Lemma~\ref{good} gives a stochastic sampler for $c$. Three independent product tests of respective probabilities $x^2,cxy,y^2$, each chosen with probability $1/4$ and with an always-rejecting remainder, sample $F$. Combining the branches gives the asserted rational receiver.
+
+Conversely, restrict any proposed finite real stochastic receiver to histories $S A^n u B^m C$ with $u$ an inner word, and read its probability of reporting $+$. Absorb the two special transitions and the factor four into nonnegative boundary vectors. Equation~\eqref{eq:f} gives the hypotheses of Lemma~\ref{extract}, so $c(u)=l'T_u r'$ with the original stochastic inner transitions. Lemma~\ref{bad} excludes an infinite match.
+
+\section{Computability and consequences}
+In the universal-machine construction of Blondel and Canterini \cite[Theorem 3.2]{bc}, an infinite match follows a nonhalting computation; halting ends the matching simulation. Nonexistence of a match for nonerasing morphisms with at most 105 tiles is consequently recursively enumerable hard. Our mapping is effective. Tile words enter the three-state samplers only as rational probabilities. The number of independent products, finite mixtures and selector states does not depend on those word lengths. Duplicate tiles as necessary to use a fixed alphabet. This proves the fixed-size hardness claim.
+
+For the upper bound enumerate receiver budgets $b$. At each budget constrain all probabilities by real polynomial equalities and inequalities. Multiply each proposed readout by $D(w)$ and subtract $\pi_i(M_w\one)_i$. This difference has a representation of dimension at most $Nb+N$ by tensor product and direct sum. Its vanishing on all words of length below this dimension implies identical vanishing by stabilization of the reachable row spans. Thus a single finite panel of polynomial equations works for every parameter assignment at this budget. Impossible words give $0=0$. Real quantifier elimination decides fixed-budget feasibility. This proves recursive enumerability.
+
+For two explicit examples take tiles $i,j$ with first outputs $2,25$ and second outputs $5,52$. Each first tile mismatches at the first digit, so $H=1$ suffices. Change only the second output for $i$ to $2$. Now repeating $i$ gives an infinite match and the resulting plant has no finite receiver. The companion Python program builds the two stochastic machines as sparse rational transition tables. It checks their stochasticity, the quotient on sample interleaved words, and the complementary readouts from paired auxiliary states. The full plant built from these tables has 2,835 states in each case. The construction uses the same state counts for any tile list, since only the matrices for tile letters change. Thus 2,835 native states and at most 111 controls suffice for hardness. These are upper bounds from the construction; the smallest dimension supporting undecidability is undetermined.
+
+The finite signed-rank promise holds on both sides. Formula~\eqref{eq:f} uses polynomials in finitely represented word functions, with products realized by tensor products. The pre-start finish probabilities are themselves finite stochastic readouts, by the paired construction. Finite phase control handles ordinary prefixes, starts a fresh representation after $S$, freezes each response on $C$, and zeros impossible words. In signed linear form these operations use a constant coordinate and direct sums over phases. All dimensions in this construction are independent of tile lengths. This proves Theorem~\ref{main} in full.
+
+In particular no computable function of input size can bound the least sufficient number of receiver states on all yes instances. Testing the putative bound would decide existence. Every fixed budget can nevertheless be checked exactly. What fails for unbounded memory is the inference from finitely many linear continuation coordinates to a finite set of stochastic states that works at every horizon.
+
+\begin{thebibliography}{9}
+\bibitem{bc} V. D. Blondel and V. Canterini, \emph{Undecidable problems for probabilistic automata of fixed dimension}, Theory of Computing Systems 36 (2003), 231--245. \href{https://perso.uclouvain.be/vincent.blondel/publications/01BC-pfa.pdf}{Author's copy}, Section 3.
+\bibitem{previous} J. Gray, \emph{A Finite Receiver for Hidden Branching}, Eidetic Arithmetic, 2026.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,150 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=blue]{hyperref}
+\setlength{\emergencystretch}{3em}
+\newtheorem{theorem}{Theorem}[section]\newtheorem{proposition}[theorem]{Proposition}\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\one}{\mathbf1}\newcommand{\QQ}{\mathbb Q}\newcommand{\CC}{\mathbb C}
+\title{A Finite Receiver for Hidden Branching\\\large Deciding exact posterior simulation by algebraic closure}
+\author{Jason Gray\thanks{Assisted by AI.}}
+\date{December 6, 2026}
+\begin{document}\maketitle
+\begin{abstract}
+A finite plant branches internally while its receiver sees only actions and observations. At a chosen time the receiver must reproduce a private disclosure of the original hidden state. We decide whether a finite autonomous stochastic receiver suffices in two overlapping classes: all strictly positive rational letter matrices, including singular ones, and all invertible nonnegative rational letter matrices, including ones with permanent zeros. Neither class requires commutation. The common first step decides finite Hankel rank of a quotient of rational word series with nowhere-zero denominator by testing mixed obstructions on products of irreducible components of a matrix semigroup closure. For positive plants, uniform forgetting gives a finite invariant polytope for the posterior residuals. For invertible plants, the survival likelihood must be a unit on the algebraic group closure; its update then depends only on the group component. An additional component-and-readout construction covers every mixture of invertible and rank-one letters, hence every two-hidden-state plant. The resulting algorithms synthesize genuine stochastic receivers. Arbitrary sparse singular dynamics remain open for stochastic realization.
+\end{abstract}
+
+\section{What the receiver has to do}
+Fix a finite alphabet of observable letters. A letter $a$ may encode both an action imposed by a controller and the observation returned by the plant. It has a nonnegative rational hidden transition matrix $M_a$. For each imposed action, summing its observation matrices gives a stochastic matrix or a substochastic matrix with a specified terminal failure branch. A word acts by $M_w=M_{a_1}\cdots M_{a_t}$, with $M_\epsilon=I$. A positive rational prior row $\pi$ gives the distribution on initial hidden states. Whenever the specimen is live the observer may ask for the initial hidden state; the genuine receipt discloses it and ends the experiment. After covering the receipt, a simulator reads the specimen's actual visible word and must reproduce the same joint law. Thus its terminal probability vector is fixed:
+\[
+ D(w)=\pi M_w\one,\qquad f_i(w)=\frac{\pi_i e_i^\top M_w\one}{D(w)}\qquad(D(w)>0).
+\]
+An autonomous finite simulator has a fixed initial distribution on a finite private state set, a row-stochastic update per visible letter and a categorical terminal readout. Free private randomness is allowed; external time and the past transcript are unavailable unless stored. The simulator cannot resample the specimen. Equality on all feasible words suffices under feedback, since fixing an external policy tape prescribes the actions on each transcript. The ask is terminal. If two separate asks could inspect the same concealed label, the joint output law would impose a different problem.
+
+Earlier work in this sequence settled deterministic successor paths by cycle ratios, and commuting positive diagonalizable survival controls by Laurent divisibility. Here the matrices can branch to several unobserved successors at each continuing letter, and matrix order can change the answer. Three issues have to be distinguished: a finite signed linear description, nonnegative stochastic implementation, and how to decide either existence claim from the input.
+
+\section{A decision test for finite linear dimension}
+For a scalar word function $f$, the Hankel matrix is $(f(uv))_{u,v}$. Finite rank is equivalent to a finite linear representation. Indeed the residuals $r_u(v)=f(uv)$ span a space of dimension equal to the rank. Shifting the argument by a letter gives $r_u\mapsto r_{ua}$; evaluation at the empty word gives the output. Conversely any dimension-$d$ linear representation factors this matrix through $d$ coordinates. Signed linear states alone impose no probabilistic interpretation.
+
+\begin{theorem}[Deciding rank finiteness for wordwise quotients]\label{th:rank}
+Given two rational linearly represented word functions $A,D$ on a finite alphabet with $D(w)\ne0$ on all words, finite Hankel rank of $A/D$ is decidable. The matrices may be singular and need not commute. The test applies coordinatewise to a finite vector of outputs.
+\end{theorem}
+\begin{proof}
+Use a simultaneous block-diagonal representation so the input matrices $M_a$ represent both functions by linear readouts on their products. Compute the affine Zariski closure $S$ of the product monoid over the algebraic numbers, including the identity. Computability for rational square matrices is the semigroup-closure theorem of Hrushovski, Ouaknine, Pouly and Worrell \cite{hopw}. All component, ideal quotient, radical and projection calculations below are over an algebraically closed effective field of characteristic zero; one may extend it to $\CC$ for the proof.
+
+For a pair $X,Y$ of irreducible components of $S$, set $R=\CC[X\times Y]$ and consider
+\[
+ K(x,y)=A(xy)/D(xy)=N(x,y)/B(x,y).
+\]
+Here $A,D$ denote the specified linear readouts on matrices. Word matrices lying in each component are dense there: remove the other components to obtain a dense open subset. The denominator is nonzero on all word pairs and hence is not identically zero on any component pair.
+
+We first justify the test on this product. The kernel has bounded generic matrix rank on tuples of points precisely when it is a finite sum of separated rational functions $\sum_j g_j(x)h_j(y)$. One implication is matrix factorization. In the reverse direction select a generically nonsingular minor of maximal size $r$ and specialize its rows and columns at algebraic points where the denominators and determinant are nonzero. For generic $x,y$, adjoining them to that minor gives zero determinant. The Schur complement then expresses $K(x,y)$ as the product of the row of $r$ evaluations at the selected columns, the fixed inverse minor, and the column of evaluations at the selected rows. The zero kernel is immediate.
+
+Finite separated rank on every component pair is equivalent to finite word Hankel rank. If the word rank is bounded, clear denominators in the corresponding vanishing minors and use density of word tuples. Conversely these cleared identities hold everywhere on the component tuple, including exceptional word points, since the original denominators at words are nonzero. Partition any finite word submatrix by component membership (assign overlaps arbitrarily). Its rank is bounded by the sum of the finitely many generic block ranks. No evaluation of a chosen separated formula at its poles is required.
+
+It remains to decide separatedness. The ring of finite sums of separated rational functions is the localization of $R$ by all products $p(x)q(y)$ of nonzero single-factor polynomials. Form the ideal
+\[
+ J=(B):N=\{c\in R:cN\in(B)\}.
+\]
+We need to know if it contains such a product. Compute the irreducible components $Z$ of its zero set. The answer is yes exactly when every $Z$ has nondense projection onto $X$ or nondense projection onto $Y$. Indeed a product in $J$ forces each irreducible $Z$ into one factor's vanishing set. Conversely choose a nonzero single-factor polynomial vanishing on each nondense projected component; multiply the choices. A power of this product belongs to $J$ by the Nullstellensatz. The unit ideal causes no exception. Elimination tests density of each projection. This proves termination and both directions.
+\end{proof}
+The polynomial closure algorithm is an external mathematical input. The rank criterion uses the distinction between a relation visible only jointly on a prefix and suffix and one eliminated by restricting either factor. It tests this after cancellation, which matters even in one variable. A negative answer rules out every finite stochastic simulator.
+
+\paragraph{Zero-probability words.}
+For the nonnegative posterior experiment, even with impossible words, finite signed rank of the zero-filled response is decidable. Lift the matrix monoid by the finite Boolean support monoid: represent its elements faithfully by their deterministic multiplication action on that finite monoid (use the regular action, with a consistent order). Use block diagonal matrices to carry the support tag together with the rational product. The zero-filled conditional kernel on a pair of fixed support tags is either identically zero or has positive denominator on all corresponding word pairs. The tags take values in a finite closed set, so each irreducible component has a fixed tag. The same block proof applies. A finite realization on feasible words implies a finite signed realization of the zero filling by adjoining a finite feasibility monitor and masking the readout when unsupported. This paragraph decides signed dimension, not positivity of a simulator for arbitrary zero patterns.
+
+\section{Turning linear states into stochastic states under forgetting}
+\begin{theorem}[Positive noncommuting hidden branching]\label{th:positive}
+For arbitrary strictly positive rational letter matrices, a finite autonomous stochastic simulator exists exactly when each $f_i$ has finite Hankel rank. Existence is decidable by Theorem~\ref{th:rank}. Singular positive matrices are allowed.
+\end{theorem}
+\begin{proof}
+Necessity follows by factoring the conditional simulator through its finite private state. We give the missing positive construction.
+
+First, for every word $u$ all coordinates of $f(u)$ are bounded below by a fixed $m>0$. After a first letter this follows from strict positivity: for any nonzero nonnegative column $z$, the ratios of entries of $M_a z$ are uniformly bounded above and below by constants depending only on the finite alphabet. Apply this to $z=M_v\one$ and include the empty word separately. Second, there are $C<\infty$ and $0<\rho<1$ such that
+\begin{equation}
+ \sup_v\|f(uv)-f(u)\|_\infty\le C\rho^{|u|}.\label{eq:forget}
+\end{equation}
+Indeed the rows $e_i^\top M_u$ and $\pi M_u$, normalized separately, are within Hilbert projective distance $O(\rho^{|u|})$. The first letter gives a uniform finite diameter and every subsequent positive letter has Birkhoff contraction coefficient uniformly below one \cite{filter}. Multiplication by the nonnegative column $M_v\one$ changes the ratio of the two normalized row evaluations from unity by at most the exponential of this distance minus one. Multiply by $f_i(u)$ to get the estimate. This bounds how much future evidence can still change a posterior; it does not assert that different early histories converge to the same posterior.
+
+Let $W$ be the finite-dimensional real space spanned by the vector residuals $r_u(v)=f(uv)$ and all constant vector functions. All these functions are bounded, and their coordinate sums are constant as functions of $v$. Quotient by the space of constant vectors to obtain $Q$. Prefixing arguments by a letter induces a linear update on $Q$. Give $Q$ the norm $\sup_v\|r(v)-r(\epsilon)\|_\infty$ on classes. On any fixed basis of residual classes, the product of updates for a word $w$ has norm $O(\rho^{|w|})$ by (\ref{eq:forget}) applied to the basis prefixes followed by $w$. Finite dimension therefore gives this bound on the operator norms of all such products in any fixed coordinate norm. The trivial quotient requires no contraction construction.
+
+Here is an explicit polyhedral argument. In a starting polyhedral norm choose a length $t$ with all length-$t$ update norms below $1/2$. Choose $\lambda<1$ with $\lambda^t\ge1/2$. The maximum over words of length $<t$ of $\lambda^{-|w|}\|B_w q\|$ is a polyhedral norm $\|q\|_*$ on $Q$ contracting by $\lambda$ under each update; shifting the maximum by one step proves this including its final length. Represent a function by its class $q$ and its current evaluation $c=r(\epsilon)$. On a letter these become $B_a q,c+L_a q$, since a constant is unchanged. Take $K>0$ large enough that $\|L_a q\|_\infty\le K(1-\lambda)\|q\|_*$ for every letter. The set
+\[
+  \textstyle\sum_i c_i=1,\qquad c_i\ge K\|q\|_*\quad\text{for every }i
+\]
+in this affine slice of $W$ is a bounded invariant polytope. Coordinate sums are preserved because each function in $W$ has constant coordinate sum. The displayed inequalities persist under each update, and bound both $q$ and $c$. For every sufficiently long prefix its residual belongs to the polytope: (\ref{eq:forget}) bounds its quotient norm and its $c_i$ are at least $m$. At a vertex use $c$ as the terminal distribution and send each letter update to a distribution on vertices of the prescribed mean. Distributional means evolve exactly by linearity. Store short prefixes separately, randomizing onto the polytope at entry. This gives a common finite stochastic receiver for all deadlines.
+\end{proof}
+
+\paragraph{Effective synthesis without numerical contraction decisions.}
+After a positive existence verdict one can find an algebraic implementation even without computing coordinates for that polytope. Enumerate private state budgets. At each budget use real simplex variables for the update, initial law and readout. The equations $D(w)\widehat f_i(w)=A_i(w)$ are weighted word equivalences tested by the direct sum of the tensor representation and the numerator representation. For each fixed set of variables the dimension of that comparison, say $d$, bounds witness length by $d-1$ via increasing reachable spans. Thus the same finite polynomial panel works for all variable assignments at that budget. Real quantifier elimination decides feasibility and returns an algebraic point if nonempty. The construction in Theorem~\ref{th:positive} guarantees termination. Searching from the smallest budget also recovers the minimum state count without a useful complexity bound. At impossible words the cross-multiplied equations in the nonnegative posterior model are automatically satisfied.
+
+\section{Zeros without mixing: the group case}
+There is a complementary route that does not use forgetting. In this section every nonnegative letter matrix is invertible. It need not be positive or irreducible. In particular a letter can preserve disjoint forever-distinguishable classes. Every product has no zero row, so $D(w)>0$. Compute $G$, the Zariski closure of the generated group inside $\mathrm{GL}_n$ \cite{djk}. Its coordinate ring includes $\det^{-1}$. The positive-word monoid is dense there too: in an algebraic group the closure of the nonnegative powers of any element contains its inverse, by stabilization of the descending chain of translated power closures. The closure of the monoid is stable under multiplication and hence contains the generated group. Put $D(g)=\pi g\one$.
+\begin{theorem}[Exact unit criterion]\label{th:unit}
+For arbitrary invertible nonnegative rational letter matrices, a finite autonomous stochastic simulator of the terminal initial-state receipt exists exactly when $D$ is a unit of the coordinate ring of $G$. Equivalently, there is no complex $g\in G$ with $\pi g\one=0$. This is decidable. If $G$ is connected it is also equivalent to the word likelihood being multiplicative under concatenation.
+\end{theorem}
+\begin{proof}
+Finite word Hankel rank gives a finite-dimensional space of rational functions on $G$ spanned by left translates $x\mapsto f_i(gx)$ for positive words $g$: evaluation on the dense monoid detects linear dependence. Each denominator is generically nonzero on each component since positive words are dense there and their products have positive likelihood. Translation by the generators acts injectively on this space and therefore bijectively. The common locus of regularity of a finite basis is an open set dense in every component. Its closed complement is invariant under the generated group since the span is preserved in both directions. A nonempty such closed complement would contain a dense orbit under left translation. Therefore all $f_i$ are regular on $G$. The identities $D f_i=\pi_i(g\one)_i$ hold in the coordinate ring. The entries of $g\one$ generate the unit ideal since multiplying by the regular inverse matrix $g^{-1}$ gives $\one$. Every $\pi_i$ is nonzero. Hence $D$ is a unit. This argument uses disclosure of the full initial label.
+
+For sufficiency let $H=G^\circ$ and choose a positive word representative $v_c$ of every component $c$ (identity for $H$). By Rosenlicht's unit theorem \cite{ros}, each function $h\mapsto D(hv_c)$ on $H$ is $D(v_c)\chi_c(h)$ for a character $\chi_c$. These characters are the same. Indeed, for every positive word matrix $u\in H$, the quotient $D(u^k v_c)/D(u^k)$ is a weighted average of the entries of $v_c\one$, bounded between their positive minimum and finite maximum. The character formula expresses it as $D(v_c)(\chi_c(u)/\chi_0(u))^k$. The base ratio is positive real by the case $k=1$, so it must be one. The word matrices in $H$ are dense in $H$, proving equality of characters. Consequently $D(ga)/D(g)=d_{c,a}$ depends only on the component $c$ of $g$ and on the next letter: write $g=h v_c$ and $v_c M_a=h' v_{c'}$ and cancel the common $\chi(h)$. Here $a$ in the ratio denotes $M_a$. These constants are positive rational, as evaluation at a word representative shows.
+
+After $w$, keep the normalized array
+\[
+ X_{ij}(w)=\pi_i (M_w)_{ij}/D(w).
+\]
+It is a point of the probability simplex on pairs of states. In component $c$ it evolves linearly by right multiplication by $M_a/d_{c,a}$. In each component take the affine hull of the reachable arrays there, intersected with this simplex. Its image lies in the next affine hull; nonnegativity is preserved and the total-mass identity extends affinely from the reachable arrays. Hence these finitely many compact polytopes are invariant as a family. Use their vertices as private states and simulate each image by barycentric randomization. Row sums give the required readout. The component test is effective by computing $G$ and checking emptiness of the hypersurface, and the state-budget search above yields an implementation. In the connected case $D(e)=1$ gives $D=\chi$; conversely multiplicativity on words extends by density to $G\times G$, so $D(g)D(g^{-1})=1$.
+\end{proof}
+When connectedness is known in advance, the multiplicativity check needs only ordinary word equivalence: for each generator $a$, check that every reachable row $\pi M_w$ annihilates $M_a\one-D(a)\one$. Induction then gives multiplicativity. The unit theorem explains why a question about finite private state can have an answer at a complex point which is not itself a physical preparation.
+
+\section{All two-state plants, including sparse singular observations}
+There is a further case where the positive implementation can be finished even though neither of the preceding hypotheses holds on the full alphabet. Allow arbitrarily many nonnegative invertible letters, zero letters, and arbitrary nonnegative rank-one letters. This includes every nonnegative two-hidden-state plant. A nonzero rank-one letter $a$ factors as $l_a t_a^\top$ with nonnegative rational column and row. Its first occurrence ends the need to update the posterior: for any feasible continuation $v$, the factor $t_a^\top M_v\one$ cancels. Subsequent public inputs can be retained in the transcript without changing the answer. The problem is to produce the right answer at that first reset, before knowing which reset will be requested.
+
+\begin{theorem}[Invertible letters and arbitrary rank-one resets]\label{th:reset}
+Let $G$ be the group closure of the invertible subalphabet. Form the finite set of columns $l=\one$ and $l=l_a$ for the nonzero resets. A finite autonomous stochastic receiver exists if and only if every $D_l(g)=\pi gl$ is a unit on $G$. In particular finite stochastic memory for the terminal initial-state disclosure is decidable for every rational two-hidden-state plant, without assumptions on its zeros, branching, alphabet or commutation.
+\end{theorem}
+\begin{proof}
+On the invertible prefix every nonzero reset is possible since $\pi g$ is positive. For fixed $l$, the required vector has entries $\pi_i(gl)_i/D_l(g)$. A simulator yields a finite linear representation on these prefixes by using the appropriate final readout, including a reset update if needed. The regularity-locus proof of Theorem~\ref{th:unit} applies. Since $g^{-1}(gl)=l$ has a nonzero constant coordinate, the entries of $gl$ generate the unit ideal. This proves necessity.
+
+For sufficiency fix a requested column $l$ and a final component $k$ of $G$. We construct one finite auxiliary receiver whose output is required only when the invertible prefix ends in component $k$. Store the current component $c$, using positive word representatives $v_c$. Write $g=h v_c$, $h\in H$. The unit theorem on $H$ gives, for the fixed final component,
+\[
+ D_l(hv_k)=D_l(v_k)\chi_k(h)
+\]
+for a character $\chi_k$ (depending on $l$). Unlike the column $\one$, the column $l$ may have zeros, and we do not assume this character independent of $k$. The character is positive on the $h$ arising from reachable $g$: append a positive word taking $c$ to $k$ and compare its positive likelihood with that for the appended representative $v_c$.
+
+At component $c$ keep only column indices $j$ from which some invertible suffix $v$ taking $c$ to $k$ has $(M_v l)_j>0$. Call this set $J_c$. It is finite; choose finitely many such suffixes whose positive supports cover it. Define the reachable arrays on these columns by
+\[
+ X_{ij}(g)=\pi_i g_{ij}/\chi_k(h),\quad j\in J_c.
+\]
+For each chosen suffix, the sum of $X_{ij}(M_v l)_j$ over $i,j$ is a fixed positive constant independent of $g$ in component $c$. Indeed write $v_c M_v=h'v_k$ and apply the displayed character formula; the constant is $D_l(v_k)\chi_k(h')$. Their sum gives a fixed positively weighted mass on all retained columns. Thus the affine hull of reachable arrays intersected with the nonnegative orthant is bounded. It is a compact polytope.
+
+For an invertible letter $a$ write $v_cM_a=h_a v_{c'}$. The update is right multiplication by $M_a$ and division by $\chi_k(h_a)>0$. Discarding the other coordinates preserves that linear update on $J_{c'}$: a positive edge from an omitted index to a useful successor index would exhibit a suffix proving that the omitted index was useful. Consequently these polytopes are invariant under the component updates. At $c=k$ the readout multiplies each row by $l$ and divides by $D_l(v_k)$; the empty suffix is allowed, so the necessary columns are present. This is a nonnegative probability vector on the polytope, since its total is one on its affine hull. Randomizing on vertices as before gives a finite implementation. Run the finitely many machines for all $k,l$ together, with independent tapes. The component and requested column select the appropriate readout. At a reset sample and latch an answer until the terminal ask; later observations conditional on the pre-reset prefix and that reset contain no further information about the initial label, by the rank-one factorization. A zero matrix is an impossible letter. This proves sufficiency. Ideal tests and subsequent state-budget enumeration make the result effective.
+\end{proof}
+The proof illustrates an operational use of marking: predicting every possible reset at once would keep coordinates of unbounded normalized mass. Marking the final group component and the contemplated terminal question lets us discard precisely the coordinates which can never contribute to that answer. One finite machine can carry all these prospective marks because only a single terminal disclosure is ever requested.
+
+\section{An ordered experiment and its prior}
+Take successful-read controls with matrices
+\[
+ A=\begin{pmatrix}1/2&1/4\\1/8&3/8\end{pmatrix},
+ \qquad B=\begin{pmatrix}1/4&1/8\\1/4&3/8\end{pmatrix}.
+\]
+They are strictly positive, invertible and do not commute. Their column sums are respectively $5/8$ and $1/2$. With equal prior the likelihood of any successful word is the product of these scalars. Concretely the initial law is a common left eigenvector, so the normalized array polytopes in the proof above give an exact finite receiver. Order still matters for the private receipt: its first coordinate after $AB$ is $11/20$, and after $BA$ it is $2/5$.
+
+With prior $(3/4,1/4)$ even the repeated $A$ experiment forbids a finite receiver. After $k$ successful reads put $x=(2/5)^k$. Dividing the two row survival probabilities by $(5/8)^k$ gives $(4-x)/3$ and $(2+x)/3$. Hence the first posterior coordinate is $(1-x/4)/(7/6-x/6)$. At $x=7$ the denominator vanishes and the numerator does not. For a direct Hankel check, subtract the constant term from polynomial division. Up to nonzero scale the remaining kernel is $1/(7-u v)$ on the distinct prefix and suffix values $u,v=(2/5)^j$. Cauchy minors have arbitrarily high rank. Adding a third positive singular control with matrix $\bigl(\begin{smallmatrix}1/8&1/8\\3/8&3/8\end{smallmatrix}\bigr)$ retains both conclusions; its column sums are $1/2$. Thus the first decision procedure includes a noncommuting semigroup that is not contained in any matrix group. The priors are part of the experimental specification.
+
+\paragraph{Why the reset columns must be tested separately.}
+Take a fair prior and the branching stochastic matrix
+$U=\left(\begin{smallmatrix}1/2&1/2\\0&1\end{smallmatrix}\right)$.
+All ordinary reads survive and have $D(U^k)=1$. A successful reset from hidden state one only, with column $l=e_1$, conclusively reveals initial state one. Its likelihood $2^{-k-1}$ decays to zero yet is a unit on the multiplicative group parameterized by $x=2^{-k}$. Before reset the prior remains fair; after reset one can latch the known type. Instead permit a successful reset from hidden state two only. Its likelihood is $(2-x)/2$, and the first posterior coordinate on reset is $(1-x)/(2-x)$. The point $x=2$ of that same algebraic group obstructs finite memory. On physical trials $0<x\le1$, so the certificate cannot be found by seeking a zero on an observed history. Either successful reset can send the specimen to one fixed hidden state; unsuccessful resets end the run. These are sparse singular plants with the same invertible dynamics.
+
+\section{What has been decided}
+The algebraic test for finite signed posterior dimension accommodates general rational hidden dynamics and a finite feasibility monitor. The positive-realization theorem completes the finite-private-memory decision for strictly positive hidden branching. The independent unit theorem completes it for invertible nonnegative hidden branching. The reset theorem further covers all rational two-state plants. In dimension at least three a sparse rank-deficient generator of rank greater than one can fall outside these theorems; products that become uniformly positive after a fixed number of letters can still use the forgetting proof if the initial-label probabilities stay uniformly interior. For general sparse singular semigroups, finite rank leaves a real proof obligation: obtain invariant positive polytopes or a different obstruction to finite stochastic implementation. Passing to the ambient affine semigroup closure and requiring $D$ to be a unit there is unsound: even a decaying scalar likelihood can vanish at a closure point while the posterior is constant. The two closures used here answer different questions.
+
+The computations accompanying this paper verify the displayed example, word ranks on finite samples, and a mixed-versus-separable denominator calculation. They do not implement the general semigroup-closure algorithm. No resource or priority claim is made for the imported algebraic algorithms. This paper gives manuscript proofs and no proof-assistant verification.
+\begin{thebibliography}{9}
+\bibitem{hopw} E. Hrushovski, J. Ouaknine, A. Pouly and J. Worrell, \emph{Polynomial invariants for affine programs}, LICS 2018. Computation of the affine Zariski closure of rational matrix semigroups.
+\bibitem{djk} H. Derksen, E. Jeandel and P. Koiran, \emph{Quantum automata and algebraic groups}, J. Symbolic Comput. 39 (2005), 357--371. Computation of group closure inside $\mathrm{GL}_n$.
+\bibitem{ros} M. Rosenlicht, \emph{Some rationality questions on algebraic groups}, Ann. Mat. Pura Appl. 43 (1957), 25--50. Units of connected algebraic groups.
+\bibitem{filter} R. Atar and O. Zeitouni, \emph{Exponential stability for nonlinear filtering}, Ann. Inst. H. Poincar\'e Probab. Statist. 33 (1997), 697--725. We use classical Birkhoff projective contraction.
+\bibitem{gray} J. Gray, \emph{Evidence After an Irreversible Choice}; \emph{What Must Be Remembered and Shared}; \emph{From Integer Coefficients to Period Geometry}. Eidetic Arithmetic, 2026. The methods used here compare finite continuation spaces with algebraic closure and with the cost of positive realization.
+\end{thebibliography}
+\end{document}

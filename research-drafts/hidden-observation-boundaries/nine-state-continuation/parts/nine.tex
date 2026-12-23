@@ -1,0 +1,165 @@
+\section{Nine states and a lower bound for the clock representation}
+
+The two equal conditional quartets in the eleven-state construction do
+more than is needed. Only their weighted mean is disclosed. This lets us
+move both mixed terms to $X$. The price is that a sampled state can now
+carry a negative score after an interruption. What rescues the
+construction is the score of the \emph{transition row} just used.
+
+\begin{theorem}\label{thm:nine}
+Nine native states suffice for undecidability with uniform prior,
+twelve controls, all words feasible and signed scalar posterior ranks
+at most $19$. The positive cases of the reduction admit rational
+receivers. With at most $109$ controls receiver existence on nine
+states is recursively enumerable complete. In particular
+\[
+                        4\le N_*\le9 .
+\]
+\end{theorem}
+\begin{proof}
+Keep the six tile labels, the digits, $H_t$ and $\sigma$ of
+Lemma~\ref{lem:receiver-seeds}. Rename the pairs in the same order
+$Z,C,U_1,U_2,V_1,V_2$. Use just $Z',C'$ in $Y$, and one absorbing
+$O$. In the transposition construction take $N=b_0=9$, $d_0=1/3$ on
+$X$, $d_0=1$ on $Y$, and $d_0(O)=0$. Use conditional positive readout
+\[
+     r_+/d_0=(0,1,1,1,0,0)\quad\text{on }X,\qquad
+              (0,1/3)\quad\text{on }Y .
+\]
+Both readout columns vanish on $O$. Their sum is $d_0$. As before,
+start is substochastic by the scaling, and ordinary letters are
+scaled transposes. There is no finish.
+
+A tile acts on $X$ by $H_t$ and sends $Y$ to $O$.
+Put $c=1/6$ and $\delta=1/512$. The marker sends $Y$ to $O$.
+It sends an $X$ row of score $s=\sigma_i$ to the two groups in
+proportions $3/4,1/4$. Its conditional law on $Y$ is uniform,
+and on $X$ it is
+\[
+   b(s)=(1-3c-2\delta s,\ c,\ c+\delta(s-1),\
+                     c+\delta(s-1),\ \delta,\ \delta).
+\]
+This is a probability vector throughout $[-1,1]$.
+
+On a clock use group survival $(a,b)=(2^{-10},1)$ or $(1,2^{-10})$,
+respectively, sending the lost mass to $O$. Set $l_1=ab$, $l_2=b^2$,
+$\tau=1/32$. Conditional on survival in $X$, use
+\[
+ C\to a^2 C,\quad U_j\to l_j U_j,\quad
+ V_j\to l_j\big((1-\tau)U_j+\tau V_j\big),
+\]
+putting every remainder in $Z$ and keeping $Z$ fixed.
+In $Y$ use $C'\to b^2 C'$ and the analogous convention for $Z'$.
+All rows are stochastic and rational. The conditional $X$ row
+$\lambda$ again evolves without division since there is no incoming
+mass and its survival factor is common.
+
+For the last string of clocks reset notation to
+$x=2^{-10n}$, $y=2^{-10m}$, $z=2^{-5(n+m)}=\sqrt{xy}$.
+A tile immediately before this string eliminates $Y$. In that case
+the output simply reads the conditional $X$ process. Initially or
+just after a marker the two groups have equal masses after weighting
+by $d_0$, by $6/3=2$ and $(3/4)/3=1/4$. If the preceding marker
+received the conditional score $q=\lambda\sigma$, the numerator and
+denominator after cancelling the common factor are
+\[
+ N=c(x^3+y^3)+(x^2y+xy^2)(c+\delta q-\delta z),\qquad
+ D=x+y .
+\]
+Indeed $U_j,V_j$ together contribute the surviving monomial times
+their combined initial mass less $z$ times the initial $V_j$ mass.
+Thus
+\[
+        G=N/D=c(x^2+y^2)+\delta xy(q-z).
+\]
+For the initial clock run, substitute the uniform six-state row,
+giving $G=c(x^2+y^2)+cxy(1-z)$. A tile has strictly positive
+transition entries in $X$, and any finite sequence of clocks
+retains positive $C,Z$ masses from there. The two other formulas
+are strictly between zero and one even for $|q|\le1$, by
+$x^2+y^2\ge2xy$. This checks both signs of every ordinary suffix
+and ensures feasibility also after repeated starts.
+
+\emph{Why a restart works.}
+For every finite tile word the three nonzero $d_i(v)$ of the earlier
+proof have absolute values within a factor five of one another.
+At equal digit strings the magnitudes agree. At a first mismatch the
+gap of four digits gives ratio at most $5/3$. When one digit string
+ends first, its vertex coordinate lies outside $[30/64,35/64]$,
+at distance at least $13/64$ and at most $35/64$ from the opposing
+tail, after cancelling the common scale. In particular the first
+four pair scores are at least $m_v^2$ and the last two at least
+$-25m_v^2$, where $m_v=\min_i|d_i(v)|>0$.
+After any clock or marker the \emph{conditional row out of any
+particular previous $X$ state} has at most $1/32$ on the last two
+states. Its score after any tile word is at least
+$(31-25)m_v^2/32>0$. The uniform initial row is handled separately
+by Lemma~\ref{lem:receiver-seeds}.
+
+In the no-infinite-match case the finite buffer proof now applies to
+each of these finitely many row preparations. On short words use the
+strictly positive mixture just proved. With a full buffer, the common
+digit mismatch makes every product positive even at independent
+Boolean tail corners. Take the minimum over all these finite readouts.
+Run the conditional $X$ process throughout. On each non-tile choose
+a fresh score sampler indexed by the previous sampled $X$ state
+and the new control, using the entire conditional row as preparation.
+Independently update the sampled $X$ state. At a marker use the
+\emph{old} sampler for the clock response, and create the next
+sampler for future use. Its expected score at the next marker is
+exact by conditioning on the preceding state. No test requires a
+joint product of the two samples. The displayed formula for $G$ uses
+$4c\,H_{\delta/c}(q)$ with the new decays. Lemma~\ref{lem:receiver-grid}
+applies verbatim with threshold $\tau^K<\epsilon$ since $z=\sqrt{xy}$.
+The initial formula uses only positive mixtures and $1-z$. The readout
+after a tile uses the conditional process itself until the next reset.
+This covers every order of interruptions, including adjacent markers.
+Reversal and the start construction give the rational receiver.
+
+In the infinite-match case the same prefixes $v_k M A^nB^m$ as before
+have limiting answer $c(x^2+y^2)-\delta(xy)^{3/2}$. The cone proof
+works for every geometric grid tending to zero. This precludes even
+a real receiver. The computability and alphabet arguments are unchanged.
+
+For the signed bound track $\lambda$ and the coefficients of
+$(x^2,xy,y^2,-xyz,-y^2z)$ relative to the last reset, multiplying
+each by its own decay on clocks. Initially these coefficients are
+$(c,c,c,c,0)$ and at a marker $(c,\delta q,c,\delta,0)$.
+On a tile use the updated conditional row to set them to
+$(C,U_1+V_1,U_2+V_2,V_1,V_2)$, with letters now denoting masses.
+The first and fourth coefficients equal the current $C,V_1$
+coordinates at all times. This gives a linear representation of
+dimension nine, since $\lambda{\bf1}=1$ supplies constants.
+For one posterior coordinate use nine prefix coordinates
+$e_i^\top B_u$ until the first start. At start form the scalar
+$\mu_i(u)$ and a reversed nine-dimensional block multiplied by
+$(e_O)_i-\mu_i(u)$. This is a linear update since
+$(e_O)_i=e_i^\top B_u e_O$. Ordinary letters advance the block
+and preserve the scalar. A second start adds the block's output
+to the scalar and zeros the block. Further letters leave that value
+unchanged. The prefix output is $e_i^\top B_u{\bf1}/9$.
+This uses $9+1+9=19$ coordinates.
+\end{proof}
+
+\begin{proposition}[A restricted minimum]\label{prop:nine-min}
+Any row-stochastic clock core with common initial law and linear
+readouts giving the two raw functions $D,N$ displayed above, up to a
+common fixed positive scalar and for one fixed score $q\in[0,1]$,
+needs at least nine states.
+\end{proposition}
+\begin{proof}
+Its space of responses contains all translates of $D,N$ and the
+constant one. The two characters of $D$, six characters of $N$ and
+constant are distinct. All have nonzero coefficients in their
+respective functions. Translate along a positive integer direction
+avoiding the finitely many equal-exponent lines. Vandermonde inversion
+isolates every character. Their independence gives dimension at least
+nine. The constructed core realizes these responses by starting with
+the corresponding two-group mixture.
+\end{proof}
+
+This lower bound fixes both likelihoods. Public disclosure fixes only
+their quotient. An eight-state attempt must therefore change the
+likelihood representation, dispense with a common stochastic clock
+core, or change the obstruction. None of these possibilities is excluded
+by the proposition.

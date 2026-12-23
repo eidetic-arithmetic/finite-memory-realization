@@ -1,0 +1,656 @@
+% Standalone article. Run pdflatex twice. No external files or bibliography needed.
+% Source snapshot Jason1649/Math, a571507a7743c5925afbfcd26c0bdc25a3ee7447.
+% ops/repo-map-2026-12/publication-strategy/releases/100-continuations.md#r144
+% ops/repo-map-2026-12/publication-strategy/subjects/third-occurrence.md (FE95--99)
+% In fourth-morning-III/edition/source/ see sections/25.tex, sections/N11.tex,
+% Eidetic-Arithmetic-Claim-Register.md B.350--355 and checks/check_colours.py.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.04in,headheight=15pt,headsep=18pt,footskip=30pt]{geometry}
+\usepackage{tikz}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{173F54}
+\definecolor{accent}{HTML}{016764}
+\usepackage[colorlinks,linkcolor=accent,citecolor=accent,urlcolor=accent,
+ pdftitle={Exact finite stochastic realization with single-use comparisons}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\scshape\color{ink}Exact finite stochastic realization}
+\fancyhead[R]{\small\color{ink}Single-use comparisons\quad $\cdot$\quad Draft}
+\renewcommand{\sectionmark}[1]{\markright{#1}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1.4em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\E}{\mathbb E}
+\newcommand{\avg}[1]{\left[#1\right]}
+\newcommand{\T}{^{\mathsf T}}
+\newcommand{\lead}[1]{\par\medskip\noindent\textbf{\color{ink}#1.}\enspace}
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink} Exact finite stochastic realization\\[4pt] with single-use comparisons\par}
+\vspace{7pt}
+{\large Jason Gray}\qquad{\small\color{accent} Draft \enspace 22 December 2026}
+\end{center}
+\begin{abstract}
+\noindent
+Three, seven, eleven, then no finite realization. These are the sharp state
+requirements at budgets of three through six source calls for a three-colour
+experiment over its observation field, when that field omits the target
+entries. Each comparison consumes two objects. A competing source may
+correlate its three outputs arbitrarily. Four calls already determine every
+target probability by field operations. Five force variation within each
+colour, and six recover the target columns up to permutation. We give
+attaining tables and a degree-six example with quadratic observation field.
+\end{abstract}
+
+\section{The experiment and the minima}
+A call of $T$ returns three occurrences of one uniformly chosen colour in
+$\{1,2,3\}$. A call of $S_a$, $a=1,2$, returns one colour with law $q_a$.
+The target accepts exactly equal colours. With $\one=(1,1,1)\T$, set
+\begin{equation}\label{target}
+ q_a=\mu\one+\eps v_a,\quad \mu=\tfrac13,\quad \eps=\tfrac1{20},\qquad
+ \one\T v_a=0,\quad (v_a\T v_b)_{a,b}=G=\operatorname{diag}(4,12).
+\end{equation}
+These are positive laws since $\eps\|v_a\|_2<1/3$.
+
+A rival uses a finite set $W$, laws $\pi$ on $W^3$ and $\lambda_1,\lambda_2$
+on $W$, and an ordered acceptance table $C:W^2\to[0,1]$.
+\emph{Every entry} of these four tables must lie in the specified real
+subfield $F$. Calls use fixed tables and independent fresh randomness.
+Within one triple any dependence is allowed. A comparison sees only its two
+states, consumes both occurrences and returns one bit. It has no memory.
+
+A closed test may store or discard outputs and compare any two distinct
+unused occurrences, even from one call. Only bits are observed. Each source
+call costs one, including an entire triple. Comparisons are free. Let $m_F(d)$ be the
+least $|W|$ for \emph{one} rival matching the joint bit laws of all tests
+through $d$ calls. A state is a type of object, so several states may have
+the same colour.
+
+\begin{theorem}\label{main}
+Let $K$ be generated over $\Q$ by all target test probabilities and $L$ by
+the target table entries. Then $[L:K]\in\{1,3\}$. In the middle column
+assume $K\subseteq F\subseteq\R$ and $L\nsubseteq F$. The other columns
+apply to every target in \eqref{target}. The exact minima are as follows.
+\normalfont
+\begin{center}
+\begin{tabular}{@{}c c c c@{}}
+\toprule
+Budget $d$ & $m_{\Q}(d)$ & \textbf{\color{accent}$m_F(d)$} & $m_{F'}(d)$ for $F'\supseteq L$, $F'\subseteq\R$\\
+\midrule
+3 & 7 & \textbf{3} & 3\\
+4 & impossible & \textbf{7} & 3\\
+5 & impossible & \textbf{11} & 3\\
+$6$ or more & impossible & \textbf{impossible} & 3\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{theorem}
+\noindent
+If $L=K$ the middle hypothesis is empty. Section~\ref{example} gives
+$K=\Q(\sqrt2)$ and $[L:K]=3$. Impossibility rules out every finite state set.
+
+\newpage
+\section{Prediction from four calls}\label{prediction}
+Write $[w]=\one\T w/3$ and multiply columns coordinatewise.
+For a fixed wiring it suffices to know the probability that any specified
+subset of comparisons succeeds. Inclusion--exclusion then gives every bit
+pattern. Omitting a comparison discards its two ports. A bounded adaptive
+test reduces branch by branch to fixed wirings with prescribed answers.
+We define the record using deterministic tests. Rational mixtures of such
+tests stay in the same field.
+
+Draw a vertex for each triple and an edge for each required success between
+triples. A single compared to a triple supplies a label at that vertex.
+Loops and parallel edges are allowed. In a connected component of $n\ge1$
+triple vertices all colours must coincide. With attached labels
+$a_1,\ldots,a_k$ its contribution is
+\begin{equation}\label{component}
+ 3^{-n}\sum_{i=1}^3\prod_{j=1}^k q_{a_j}(i)
+   =3^{1-n}\avg{\prod_{j=1}^k q_{a_j}}.
+\end{equation}
+An empty product is one. Two singles compared directly contribute
+$D_{ab}=q_a\T q_b=1/3+\eps^2 G_{ab}$. Separate components multiply.
+Through three calls, $k\le2$, so all answers are rational and independent
+of the choice of frame $(v_1,v_2)$.
+
+\lead{The multiplication table}
+One triple against three singles gives $[q_aq_bq_c]$. Subtract
+$\mu^3+\mu\eps^2(G_{ab}+G_{ac}+G_{bc})/3$ and divide by $\eps^3$ to get
+$M_{abc}=[v_av_bv_c]$. Orthogonal projection onto the basis
+$\one,v_1,v_2$ gives
+\begin{equation}\label{mult}
+ v_a v_b=\tfrac{G_{ab}}3\one+
+           \sum_{j=1}^2 \frac{3 M_{abj}}{G_{jj}}v_j .
+\end{equation}
+Iterate \eqref{mult} and read off the constant coefficient in
+\eqref{component}. This computes every probability from the four-call
+record within the target family. It places no independence condition on
+the ports of a rival.
+
+\lead{The two fields}
+Put $b=(1,-1,0)\T$, $c=(1,1,-2)\T$. Their squared lengths are $2,6$.
+After a possible odd permutation of the colours, which reverses the
+orientation of $\one^\perp$, we have
+\begin{equation}\label{frame}
+ v_1=xb+yc,\qquad v_2=-3yb+xc,\qquad x^2+3y^2=2 .
+\end{equation}
+Take $\delta=i\sqrt3$ and write
+$(x+\delta y)^3=A+\delta B$, so
+$A=x(x^2-9y^2)$ and $B=3y(x^2-y^2)$. Expanding (see
+Section~\ref{binary}) gives
+\begin{equation}\label{moments}
+ (M_{111},M_{112},M_{122},M_{222})=(2B/3,2A/3,-2B,-2A).
+\end{equation}
+Thus $K=\Q(A,B)$ and $L=K(x,y)$, since the entries recover $x,y$
+by linear operations. The norm gives $A^2+3B^2=8$. In particular,
+$(A/2,B/2)$ is a $K$-point of the conic in \eqref{frame}.
+
+Over $K(\delta)$ the element $z=x+\delta y$ recovers $x-\delta y=2/z$.
+The polynomial $Z^3-(A+\delta B)$ either is irreducible or has a root
+in that field. In the latter case all roots lie there since
+$(-1+\delta)/2$ is a primitive cube root of unity. Both real fields
+double in degree on adjoining $\delta$, proving $[L:K]\in\{1,3\}$.
+
+\newpage
+\section{What arbitrary competing tables must reveal}\label{cal}
+Discard states never emitted. Call states in the support of any triple
+port \emph{ordinary}. The remaining \emph{special} states occur only in
+single calls. Singles may also emit ordinary states.
+
+\lead{Removing order}
+Average $\pi$ over the six port permutations and replace $C$ by
+$(C+C\T)/2$. A fresh independent choice at every use realizes these
+averages. For each fixed wiring this mixes reordered tests of the same
+cost, all with the same target law. Neither the state count nor the field
+requirement increases. Henceforth use these symmetrized tables. Statements
+about recovered probabilities refer to these averages, which are
+computable in the original entry field.
+
+\begin{lemma}[Calibration]\label{calibration}
+Agreement through three calls partitions ordinary states into exactly
+three classes. A triple lies in one class, uniform among the three.
+Ordinary comparisons accept with certainty within a class and reject
+with certainty across classes.
+\end{lemma}
+\begin{proof}
+Discard a port and write $(x,y)$ for a supported ordered pair. Its own
+comparison succeeds surely. For independent pairs $(x,y),(s,t)$, the bits
+on $(x,s),(y,t)$ agree surely. Conditional on any supported pair of
+pairs the bits are independent, so they are deterministic and equal.
+Every ordinary state occurs in either position. Thus the ordinary table
+is Boolean and $C(x,s)=C(y,t)$.
+
+Identify ordinary states with identical rows on ordinary arguments.
+If $x,x'$ have equal rows and partners $y,y'$, then for every supported
+$(s,t)$ we have $C(y,t)=C(x,s)=C(x',s)=C(y',t)$.
+Hence a class determines its partner class $\sigma i$. Pair exchangeability
+makes $\sigma$ an involution. In a supported triple with first class $i$
+both others have class $\sigma i$, and they too are partners. Therefore
+$\sigma i=i$. This holds for every class.
+
+The induced relation is reflexive and symmetric. On three independent
+triples compare cyclically, using distinct ports. Two successes force
+the third in the target, and every class sequence has positive probability.
+Thus the relation is transitive. Related classes have equal rows and
+are already identified. For class probabilities $\alpha_i$, one edge
+and the triangle give $\sum_i\alpha_i^2=1/3$ and
+$\sum_i\alpha_i^3=1/9$. Hence $\sum_i\alpha_i(\alpha_i-1/3)^2=0$,
+giving three classes of mass $1/3$ each.
+\end{proof}
+
+\lead{Two independent triples}
+For an ordinary state $w$ and a triple port $W_1$ of class $I$, define
+\[
+ p_a(w)=\sum_z\lambda_a(z)C(w,z),\qquad
+ f_a(i)=\E[p_a(W_1)\mid I=i].
+\]
+These lie in $F$ by finite summation and division by $1/3$.
+A single against one triple gives $[f_a]=\mu$.
+Link two independent triples and spend one single at each, on unused
+ports. The link succeeds exactly on equality of classes. The all-success
+probability is $f_a\T f_b/9=q_a\T q_b/9$ by four-call agreement.
+The Gram matrices of $(\one,q_1,q_2)$ and $(\one,f_1,f_2)$ coincide.
+For a unique real orthogonal $R$ we therefore have
+\begin{equation}\label{R}
+ R\one=\one,\qquad f_a=Rq_a=\mu\one+\eps v'_a,\qquad v'_a=Rv_a.
+\end{equation}
+There is no requirement that the entries of $R$ belong to $F$.
+The use of two triples is essential here. On two ports of a single
+triple the class-conditional expectation of the product of the two
+acceptance probabilities may differ from the product of their means.
+
+\newpage
+\section{Independent triples and the six-call obstruction}\label{six}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,
+ triple/.style={draw=ink,fill=ink!7,circle,inner sep=1.5pt,minimum size=15pt,
+ font=\small\bfseries,text=ink},single/.style={draw=accent,rounded corners=2pt,
+ fill=accent!5,inner sep=2pt,font=\small,text=accent},edge/.style={draw=ink,line width=.65pt},
+ legend/.style={font=\footnotesize\bfseries,text=ink}]
+ \foreach \x/\n in {0/4,4.6/5,9.2/6}{
+   \node[legend] at (\x,-1.36) {\n\ calls};
+   \foreach \u/\id in {-1/a,0/b,1/c}{
+     \node[single] (s\n\id) at (\x+\u,-.72) {$S_{\id}$};
+   }
+ }
+ \node[triple] (u) at (0,.27) {$T$};
+ \node[triple] (v) at (4.1,.27) {$T$};
+ \node[triple] (w) at (5.6,.27) {$T$};
+ \foreach \x/\id in {8.2/a,9.2/b,10.2/c}{
+   \node[triple] (t\id) at (\x,.27) {$T$};
+   \draw[edge] (t\id)--(s6\id);
+   \draw[edge] (u)--(s4\id);
+ }
+ \draw[edge] (v)--(w) (v)--(s5a) (v)--(s5b) (w)--(s5c) (ta)--(tb)--(tc);
+\end{tikzpicture}\\[-1pt]
+{\small Each edge consumes a fresh port at each end. All displayed comparisons must succeed.}
+\end{center}
+Link three independent triples in a path. The middle triple spends two
+ports on links. Use one remaining port at each vertex against a fresh
+single of type $a,b,c$, respectively. Both links succeed with probability
+$1/9$. Given this event, the common class is uniform. Given also its value,
+the conditional triple law is a product of three copies of the law
+conditional on that class. Indeed, the links test only equality of classes
+and impose no restriction within them. Thus the probability of all five
+successes is $[f_af_bf_c]/9$.
+
+\begin{lemma}[Recovery]\label{recovery}
+Under \eqref{R}, equality $[f_af_bf_c]=[q_aq_bq_c]$ for all labels forces
+$R$ to be a permutation. Consequently every six-call rival has entry
+field containing $L$. For a three-state rival four calls suffice.
+\end{lemma}
+\begin{proof}
+Subtract the constant and quadratic terms. The centred third moments
+of the primed and original frames agree. By \eqref{mult},
+$R(v_av_b)=(Rv_a)(Rv_b)$. Since $R\one=\one$, bilinearity extends this
+to every product. The three coordinate indicators map to nonzero
+idempotents with disjoint supports summing to $\one$. Their entries are
+zeros and ones, so they permute the three indicators. Now $f_a=Rq_a$
+recovers both columns in the rival's field up to the same permutation.
+With only three states each class has a single state. Conditional on
+its class a triple is deterministic, so a single triple and three singles
+already give the required products.
+\end{proof}
+
+\lead{Counting the states that can vary}
+Put $p=(p_1,p_2)\T$ and let $V_i$ be the span of differences
+$p(w)-p(w')$ within class $i$. Write $V=\sum_i V_i$.
+If $n_i$ ordinary states occur there, $\dim V_i\le n_i-1$.
+The ordinary contribution to $p(w)$ is constant in a class, so
+\begin{equation}\label{count}
+ V\subseteq\operatorname{span}\{(\lambda_1(z),\lambda_2(z))\T:
+ z\ \text{special}\},\qquad
+ |W|\ge 3+\sum_i\dim V_i+\dim V .
+\end{equation}
+
+\lead{Five calls force two directions in each class}
+Assume $K\subseteq F$ and $L\nsubseteq F$. For two distinct ports set
+$g_{ab}(i)=\E[p_a(W_1)p_b(W_2)\mid I=i]$. Two singles on one triple
+give $[g_{ab}]=[q_aq_b]$. Link a second triple and put a third single
+on it. Cancelling the link probability $1/3$ gives
+$[g_{ab}f_c]=[q_aq_bq_c]$. Inner products with the basis $\one,f_1,f_2$
+now imply $g_{ab}=R(q_aq_b)$. For row $r\T$ of $R$ at $i$,
+\[
+ g_{ab}(i)-f_a(i)f_b(i)=q_a\T H_r q_b,\qquad
+ H_r=\operatorname{diag}(r)-rr\T .
+\]
+This symmetric matrix kills $\one$ and has trace $1-\|r\|^2=0$.
+If zero, its diagonal makes $r$ a coordinate vector. The remaining
+rows then have two available entries of sum and squared norm one,
+hence are coordinate vectors too, contradicting $L\nsubseteq F$.
+So $H_r$ has rank two on $\one^\perp$. The projections $\eps v_a$
+form a basis there. The left matrix thus has rank two, yet its columns
+lie in $V_i$ as expectations of centred outer products. Equation
+\eqref{count} gives $3+6+2=11$.
+
+\newpage
+\section{Four calls and the binary cubic}\label{binary}
+\begin{proposition}
+If $K\subseteq F\subseteq\R$ and $L\nsubseteq F$, a rival agreeing through
+four calls needs at least seven states.
+\end{proposition}
+\begin{proof}
+Suppose $\dim V\le1$. Choose a nonzero vector $d=(d_1,d_2)\T$ spanning
+a line containing $V$, also when $V=0$. Put $\ell=sd_1+td_2$ and
+$m_i=sf_1(i)+tf_2(i)$. Conditional on $I=i$, for each port $j$ write
+\[
+ s p_1(W_j)+t p_2(W_j)=m_i+\ell Z_j,\qquad \E[Z_j\mid I=i]=0.
+\]
+Indeed $p(W_j)$ minus its class mean belongs to $V_i$.
+The scalars $Z_j$ depend on the states, independently of the formal
+variables $s,t$. The conditional mean of the product over all three
+ports is
+\[
+ m_i^3+m_i\ell^2\sum_{j<k}\E[Z_jZ_k\mid I=i]
+                 +\ell^3\E[Z_1Z_2Z_3\mid I=i].
+\]
+The first-order terms vanish even for correlated ports. Average over
+classes. Expanding the product corresponds to a linear combination of
+the eight labelled one-triple, three-single tests. Thus $\ell^2$ divides
+\begin{align*}
+ &\avg{(s q_1+t q_2)^3}-\avg{(s f_1+t f_2)^3}\\
+ &\hspace{30pt}=\eps^3\big\{\avg{(s v_1+t v_2)^3}
+                          -\avg{(s v'_1+t v'_2)^3}\big\}.
+\end{align*}
+The common mean and Gram matrix cancel all lower terms. If this cubic
+were zero, comparison of coefficients would give all the moments of
+Lemma~\ref{recovery}, impossible since $f_a\in F^3$ and $L\nsubseteq F$.
+
+We compute the difference explicitly. For scalars $u,v$,
+\[
+ \avg{(u b+v c)^3}
+ =\frac{(u+v)^3+(-u+v)^3+(-2v)^3}{3}
+ =2v(u^2-v^2).
+\]
+Substituting $u=xs-3yt$, $v=ys+xt$ gives
+\begin{align*}
+ \avg{(s v_1+t v_2)^3}
+ &=2(ys+xt)\big((xs-3yt)^2-(ys+xt)^2\big)\\
+ &=\tfrac{2B}{3}(s^3-9st^2)+2A(s^2t-t^3).
+\end{align*}
+This also verifies \eqref{moments} with the mixed binomial coefficients.
+A common permutation of the rows of both primed columns leaves their cubic
+unchanged, so it has the same formula with $A',B'$ by \eqref{frame}.
+
+On $s=\cos\theta,\ t=\sin\theta/\sqrt3$ the difference of centred
+cubics becomes
+\[
+ \tfrac23(B-B')\cos(3\theta)+
+ \tfrac{2}{3\sqrt3}(A-A')\sin(3\theta).
+\]
+Its coefficients cannot both vanish. The sum of the square of this
+function and one ninth the square of its derivative is a positive
+constant, so every zero is simple. But $\ell$ vanishes somewhere on
+this ellipse, and a factor $\ell^2$ forces both value and derivative to
+vanish there. This contradiction gives $\dim V=2$. Since
+$\sum_i\dim V_i\ge2$, \eqref{count} gives at least five ordinary and
+two special states.
+\end{proof}
+
+\newpage
+\section{Attaining the bounds over the observation field}\label{upper}
+A $K$-point of \eqref{frame} gives a three-state equality model matching
+through three calls by \eqref{component}. For the next two constructions
+choose a $K$-point $(x',y')$ arbitrarily close to $(x,y)$.
+Indeed, lines of rational slope through $(A/2,B/2)$ meet the conic
+again over $K$ by factoring out the known root. These second intersections
+are dense by continuity, including limits of vertical and tangent lines.
+The corresponding primed frame gives $R$ as in \eqref{R} arbitrarily
+close to the identity, with $f_a\in K^3$.
+
+\lead{Common tables}
+Use ordinary states of class $i$ with marks $\ell=0,1,2$. The triple
+first chooses $i$ uniformly and then draws its ordered marks jointly.
+Each $S_a$ emits its own special state $s_a$ with probability one.
+The symmetric comparison table is
+\[
+\begin{array}{c|cc}
+ & (j,m) & s_b\\ \hline
+ (i,\ell)&\mathbf 1_{\{i=j\}}&\mathbf 1_{\{\ell=b\}}\\
+ s_a&\mathbf 1_{\{a=m\}}&D_{ab}
+\end{array}
+\qquad
+ D=\begin{pmatrix}103/300&1/3\\1/3&109/300\end{pmatrix}.
+\]
+Put $h_1=q_1$, $h_2=q_2$, $h_0=\one-q_1-q_2$, and $h'_j=Rh_j$.
+All $h_j$ are positive since $\|v_1+v_2\|_2=4$ and $4\eps<\mu$.
+For $w=\ell mn$ write $P_w=h_\ell h_m h_n$ and
+$P'_w=h'_\ell h'_m h'_n$. Each table below gives three probabilities
+for the word $w$, one conditional on each class.
+
+\lead{Eleven states through five calls}
+Use the conditional law
+\begin{equation}\label{five}
+ H^{(5)}_w=R P_w .
+\end{equation}
+Expand $P_w$ in \eqref{mult} over $K$ and replace the basis by
+$\one,v'_1,v'_2$. This proves field membership even when $R$ has
+entries outside $K$. The 27 columns sum to $\one$ and are simultaneously
+positive for $R$ close enough to the identity, since at the identity
+each entry is strictly positive.
+
+Summing out unused marks sends a local product $P$ of attached
+$q$'s to $RP$. Links test only classes. In a component where singles
+attach at at most two distinct triple vertices, the factor in
+\eqref{component} is unchanged because $[(RP)(RQ)]=[PQ]$, taking
+missing products as $\one$. This works for arbitrarily many linking
+triples. Three occupied vertices cost at least six calls. Deleting edges
+for inclusion--exclusion cannot increase the number of occupied vertices
+in any resulting piece.
+
+\lead{Seven states through four calls}
+Let $e_1$ indicate red, the first class. Set
+\begin{equation}\label{four}
+ H^{(4)}_w=P'_w+e_1\Delta_w,\qquad
+ \Delta_w=\one\T(P_w-P'_w).
+\end{equation}
+The correction is in $K$ by \eqref{mult} and tends to zero. For example,
+\[
+ \sum_n\Delta_{\ell mn}
+ =h_\ell\T h_m-(Rh_\ell)\T(Rh_m)=0 .
+\]
+By symmetry all pair and single marginals are unchanged and the law
+is normalized. Close enough
+to the identity it is positive. Its class average is $[P_w]$, as required
+for three singles on one triple. Two or more triples leave room for at
+most two singles, handled by the unchanged marginals and \eqref{R}.
+Green and blue use independent marks. Replace each by one state accepting
+$s_a$ with probability $f_a(i)$ using fresh comparison coins. Each port
+is spent at most once, so this preserves every bit law. The count is
+$3+1+1+2=7$.
+
+\newpage
+\section{Rational tables and the strict example}\label{example}
+\lead{The rational lower bound}
+The conic $x^2+3y^2=2$ has no rational point. Indeed a primitive integral
+solution of $U^2+3V^2=2Z^2$ would have $3\mid U,Z$ by reduction modulo
+three, then $3\mid V$ as well. Since $K$ supplies a point, $K\ne\Q$.
+The four-call probabilities generate $K$, whereas a finite rational
+model gives only rational probabilities.
+
+At three calls the independent-triple Gram argument is unavailable.
+Suppose a rational rival has $\dim V\le1$ in \eqref{count}. There are
+rational $s,t$, not both zero, annihilating $V$, since its generators
+are rational. Thus $s p_1+t p_2$ is constant within each class, with
+rational column $m=sf_1+tf_2$. One single against a triple gives
+$[m]=\mu(s+t)$. Two singles on that triple give
+$[m^2]=[(s q_1+t q_2)^2]$ since the chosen combination is constant
+given the class. Write
+\[
+ (m-\mu(s+t)\one)/\eps=\alpha b+\beta c,\qquad \alpha,\beta\in\Q.
+\]
+Comparison of squared lengths yields
+$2\alpha^2+6\beta^2=4(s^2+3t^2)$. The quotient
+$(\alpha+\delta\beta)/(s+\delta t)$ then has norm two in $\Q(\delta)$,
+contradicting the conic obstruction. Thus $\dim V=2$ and seven states
+are necessary.
+
+\lead{Seven rational states suffice}
+Use the same specials, $D$, and ordinary class comparisons as in
+Section~\ref{upper}. Choose the class uniformly. In red, choose a state
+indexed by $U$ according to
+\[
+\begin{array}{c|rrr}
+ U=(U_1,U_2)&(4,6)&(-4,6)&(0,-2)\\ \hline
+ \Pr(U\mid\text{red})&1/8&1/8&3/4
+\end{array}
+\]
+and emit that very state on all three ports. Green and blue each have
+one state with $U=(0,0)$. Compare with $s_a$ using probability
+$\mu+\eps U_a$ in $[2/15,19/30]$. These are separate Bernoulli tests.
+In red, $\E U=0$ and $\E UU\T=\operatorname{diag}(4,12)=G$.
+Averaging the class laws gives the required first moments and second
+moments $\mu^2+\eps^2G_{ab}/3$. At this budget two attached singles
+require just one triple. With one attached single even a linked component
+has the right mean. Components without attachments and direct single
+comparisons already agree. This proves the rational column of
+Theorem~\ref{main}. The last column follows from the target itself
+and Lemma~\ref{calibration}.
+
+\lead{A cubic over a quadratic field}
+Choose the root of greatest real part in
+\[
+ (X+\delta Y)^3=(1+4\delta)/7,\qquad (x,y)=\sqrt2(X,Y).
+\]
+The right side has modulus one. Thus $X^2+3Y^2=1$ and
+\[
+ 28X^3-21X-1=0,\qquad (4X^2-1)Y=4/7.
+\]
+Here $(A,B)=\sqrt2(2/7,8/7)$, so $K=\Q(\sqrt2)$.
+The reciprocal polynomial up to sign is $t^3+21t^2-28$, Eisenstein at
+seven. Hence $[\Q(X):\Q]=3$ and $X\notin K$. By
+Section~\ref{prediction}, $[L:K]=3$ and $[L:\Q]=6$.
+For instance, the four-call probability
+\[
+ [q_1^3]=\frac1{27}+\frac1{300}+\frac{\sqrt2}{10\,500}
+\]
+already generates $K$. In contrast, the three-call record is rational
+and identical for every choice of $(x,y)$ on the conic.
+
+\newpage
+\section{Explicit tables and a distinguishing event}\label{tables}
+For the example, one can use $(x',y')=(\sqrt2,0)$ at three calls.
+For both larger models choose $(x',y')=\sqrt2(23,7)/26$.
+Indeed $23^2+3\cdot7^2=26^2$. In red, green, blue order the single-port
+probabilities take the particularly simple form
+\begin{equation}\label{hh}
+ (h'_0\ h'_1\ h'_2)=
+ \frac13\begin{pmatrix}1&1&1\\1&1&1\\1&1&1\end{pmatrix}
+ +\frac{\sqrt2}{520}
+ \begin{pmatrix}-32&30&2\\-28&-16&44\\60&-14&-46\end{pmatrix}.
+\end{equation}
+The following table specifies the entire ordered mark law for each model.
+Use the row indexed by the sorted word, with the indicated value for
+\emph{each} ordering. For seven states use the red product from
+\eqref{hh} plus $k\sqrt2/15\,379\,000$, and the single-state green
+and blue rules of Section~\ref{upper}. For eleven states each pair
+$(a,b)$ denotes $(a+b\sqrt2)/9\,828\,000$ conditional on that colour.
+Multiply by $1/3$ to obtain unconditional triple entries.
+\begin{center}
+\small
+\setlength{\tabcolsep}{5.5pt}
+\renewcommand{\arraystretch}{1.14}
+\begin{tabular}{@{}crrrr@{}}
+\toprule
+ & \multicolumn{1}{c}{Seven} & \multicolumn{3}{c}{Eleven states}\\
+\cmidrule(lr){2-2}\cmidrule(l){3-5}
+$w$ & $k$ & Red & Green & Blue\\
+\midrule
+000 & $-128$ & $(441760,-206208)$ & $(418000,-179496)$ & $(625360,408168)$\\
+001 & $458$  & $(342400,-67008)$ & $(403600,-152856)$ & $(411520,215652)$\\
+002 & $-330$ & $(385600,-129984)$ & $(324400,-20448)$ & $(316480,132180)$\\
+011 & $-197$ & $(338260,54732)$ & $(392080,-127044)$ & $(328900,68802)$\\
+012 & $-261$ & $(340060,-324)$ & $(328720,2700)$ & $(292180,5346)$\\
+022 & $591$  & $(359860,-58692)$ & $(352480,118548)$ & $(281380,-49326)$\\
+111 & $-16$  & $(429340,192771)$ & $(383440,-101376)$ & $(377500,-88587)$\\
+112 & $213$  & $(389740,130497)$ & $(335920,26820)$ & $(399100,-156615)$\\
+122 & $48$   & $(368140,71427)$ & $(375520,146880)$ & $(446620,-226731)$\\
+222 & $-639$ & $(364540,12465)$ & $(502240,288972)$ & $(520060,-303543)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent
+To reproduce a row, multiply the three factors $h_j$ by \eqref{mult}.
+If the result has coordinates $(c_0,c_1,c_2)$, the eleven-state column is
+$c_0\one+c_1v'_1+c_2v'_2$, and the seven-state correction is
+$3c_0-\one\T P'_w$. Every displayed pair satisfies $2a>3|b|$.
+Every red factor in \eqref{hh} exceeds $1/5$ and the absolute correction
+is below $1/10\,000$. These inequalities certify positivity without
+rounding.
+
+\lead{Signed error at six calls}
+Use the path in Section~\ref{six} with three singles of type 1 and let $E$ be
+the event that all five comparisons succeed. Let $B'=3y'((x')^2-(y')^2)$.
+For the eleven-state model the unconditional probability difference is
+\[
+ \Pr\nolimits_{\mathrm{rival}}(E)-\Pr\nolimits_{\mathrm{target}}(E)
+ =\frac{[f_1^3]-[q_1^3]}9
+ =\frac{2\eps^3}{27}(B'-B)
+ =\boxed{\frac{2\sqrt2}{51\,904\,125}} .
+\]
+For seven states, link two triples and attach two type-1 singles at one
+and one at the other. The unchanged two-port marginal makes the
+all-success error $([f_1^3]-[q_1^3])/3=2\sqrt2/17\,301\,375$.
+These errors concern the displayed tables. The lower bounds apply to
+all finite rivals.
+
+\newpage
+\section{Prediction, identification and remaining questions}
+Four calls determine every future probability within the target family.
+A realization must issue objects before it knows how they will be used.
+The eleven-state model agrees through five calls and fails on a sixth,
+so prediction does require the family assumption. Six calls identify the
+conditional columns up to simultaneous permutation. Even the full record
+cannot detect splitting a state into observationally identical copies.
+
+\lead{A comparison with three-view identification}
+Condition on both path links succeeding. At one free port per triple choose
+the single type uniformly and independently and record the type and
+the bit. This randomization is just a known mixture of labelled tests.
+The resulting three observations are conditionally independent with
+common class-conditional row
+\[
+ \tfrac12\big(f_1(i),1-f_1(i), f_2(i),1-f_2(i)\big).
+\]
+The rows are linearly independent because the columns span
+$\one,f_1,f_2$. Thus each view has Kruskal rank three, and
+$3+3+3\ge2\cdot3+2$ meets the criterion of Allman, Matias and
+Rhodes~\cite[Corollary~2]{amr}. The grouped-sample formulation likewise
+gives three-view identifiability for linearly independent component laws
+\cite[Table~1]{vs}. Calibration supplies the fixed number of classes.
+It takes six source calls to produce these views by the path construction.
+One triple and three singles can instead give dependent views, as
+\eqref{four} demonstrates. Counting latent classes alone would miss the
+ordinary states within them and the states used only by singles.
+
+\lead{Scope of the literature comparison}
+Field-dependent nonnegative rank already occurs in matrix
+factorization~\cite{nmf}. Here the same stochastic tables occur across
+many tests and the obstruction at six persists at every finite size.
+A second comparison is with orthogonal equivalence of real tensor
+signatures under all Holant instances~\cite{young}. Our tests restrict
+the wirings to source outputs consumed by comparisons or discarded,
+and the two state sets can have different sizes.
+
+Two priority questions remain open in this draft. Does a finite-test
+identification theorem already derive independent views from such
+single-use comparisons with arbitrary dependence within a call?
+Do existing realization or tensor factorization results give the same
+sharp state counts when fields, stochastic constraints and source-call
+budgets are imposed simultaneously? The comparisons above establish
+no claim of priority. No assertion is made about approximate matching
+or about implementations with shared memory.
+
+\begingroup\footnotesize
+\begin{thebibliography}{9}\setlength{\itemsep}{2pt}
+\bibitem{amr} E.~S. Allman, C. Matias and J.~A. Rhodes.
+\href{https://doi.org/10.1214/09-AOS689}{Identifiability of parameters in latent structure models with many observed variables}.
+\emph{Annals of Statistics} \textbf{37} (2009), 3099--3132.
+\bibitem{vs} R.~A. Vandermeulen and R. Saitenmacher.
+\href{https://arxiv.org/abs/2207.11164}{Generalized identifiability bounds for mixture models with grouped samples}.
+arXiv:2207.11164 (2022).
+\bibitem{nmf} D. Chistikov, S. Kiefer, I. Maru\v{s}i\'c, M. Shirmohammadi and J. Worrell.
+\href{https://doi.org/10.1137/16M1078835}{Nonnegative matrix factorization requires irrationality}.
+\emph{SIAM Journal on Applied Algebra and Geometry} \textbf{1} (2017), 285--307.
+\bibitem{young} B. Young.
+\href{https://doi.org/10.4230/LIPIcs.ICALP.2025.136}{The converse of the real orthogonal Holant theorem}.
+\emph{ICALP 2025}, LIPIcs \textbf{334}, article 136.
+\end{thebibliography}
+\noindent\textit{Source note.}
+Adapted from J. Gray, \emph{Eidetic Arithmetic, The Fourth Morning},
+with assistance from OpenAI Astra, December 2026 manuscript,
+A.25 and N.11 (claims B.350--B.355). The companion program \texttt{check\_colours.py} verifies the finite examples.
+\endgroup
+\end{document}
