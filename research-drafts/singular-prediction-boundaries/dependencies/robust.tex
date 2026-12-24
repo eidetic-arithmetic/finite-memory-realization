@@ -1,0 +1,778 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\T}{\mathbb T}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\id}{\operatorname{Id}}
+\newcommand{\eps}{\varepsilon}
+\title{A uniform prediction gap against all finite quantum memories}
+\author{Research draft for the Jason Gray mathematics programme}
+\date{December 13, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Given a stationary process specified by finite rational linear
+data, one cannot decide between exact finite quantum generation and
+a fixed positive error in conditional prediction for every finite
+quantum model of any size. The reduction works on finitely
+dependent binary processes of bounded linear rank with next-bit
+probabilities arbitrarily close to fair. The corresponding result
+against classical models holds even given a fixed-size quantum
+instrument generating a finitely dependent process. We prove
+a local obstruction for quantum prediction. Zooming in at a zero
+of a phase-dependent probability along a repeated observation
+forces a homogeneous sum of squares. This obstruction survives
+arbitrary increases in the competing Hilbert space dimension.
+\end{abstract}
+
+\section{Statements}
+
+A word predictor has a positive initial column, positive linear
+update maps $T_i$, and mass $\tau$. In the classical case use
+nonnegative columns and maps on $\R^d$ and total mass given by summation.
+In the quantum case use positive semidefinite matrices in $M_d(\C)$,
+completely positive (CP) maps, and trace. Write
+$T_{uv}=T_vT_u$ and $Q[w]=\tau T_w\xi$ with $\tau\xi=1$.
+Except when discussing exact realizations we impose no restriction
+on the sum of these maps and require no stationarity of $\xi$.
+For a full-support process $P$ measure error by
+\[
+  \Delta(P,Q)=\sup_{w,i}
+    \left|\frac{P[wi]}{P[w]}-\frac{Q[wi]}{Q[w]}\right|.
+                                                        \tag{1}
+\]
+Take error infinite if the predictor gives zero mass to any
+word. At tolerances below the smallest target conditional this
+also follows from testing the first failure. The supremum uses
+all finite histories including the empty one, so a discrepancy on
+a rare history counts in full. An exact realization is an ordinary
+stationary classical or quantum instrument, mass preserving in sum,
+reproducing all probabilities.
+
+\begin{theorem}\label{main}
+Given rational $\eps>0$ there is an effective rational
+$\delta>0$ with the following property. For stationary binary
+processes with all conditional next-bit probabilities in
+$[1/2-\eps,1/2+\eps]$, each of the following promise decisions
+is recursively enumerable complete under computable many-one
+reductions.
+\begin{enumerate}
+\item Given a rational linear representation of a valid process,
+distinguish an exact finite quantum realization from
+$\Delta(P,Q)\ge\delta$ for every finite quantum predictor.
+The linear rank is bounded by a fixed constant and the processes
+have a fixed finite range of dependence.
+\item Given a rational quantum instrument of bounded dimension,
+distinguish an exact finite classical realization from
+$\Delta(P,Q)\ge\delta$ for every finite classical predictor.
+The processes have a fixed finite range of dependence.
+\end{enumerate}
+The respective restrictions can be achieved on one-parameter
+polynomial families with one identifying cylinder, using only
+dyadic parameter values. On the original finite alphabets,
+both reductions have dependence range one. In the second
+the input has Hilbert dimension six.
+\end{theorem}
+
+By recursive enumerability for a promise we mean the existence
+of an algorithm accepting every yes instance and no no instance,
+with no demand outside the promise. Throughout, computability of
+$\delta$ need not give a practical magnitude. Unbounded classical
+or quantum dimension is essential. A fixed dimension test for (1)
+is not used. The fixed-size equality test for exact realizations
+is recalled below.
+
+For the quantum assertion we first work with a single dense
+rotation, a test, and a repeated amplification. This isolates a
+necessary condition independent of any undecidability input.
+
+\section{A local sum-of-squares obstruction}
+
+Use $\T^s=\R^s/(2\pi\mathbb Z)^s$. Fix $\omega$ with
+$\{k\omega:k\ge0\}$ dense in $\T^s$. Let $h\ge0$ be continuous
+on this torus with, in a neighborhood of the identity,
+\[
+      h(\theta)=H(\theta)+o(\|\theta\|^d)
+\]
+for a nonzero homogeneous polynomial $H$ of degree $d\ge1$.
+Fix $\lambda>0$, $r>1$, and consider the conditional table
+\[
+          p_{k,n}=\lambda
+             \frac{1+r^{n+1}h(k\omega)}{1+r^nh(k\omega)}
+                      \qquad(k,n\ge0).                   \tag{2}
+\]
+We allow three arbitrary CP maps $T,C,D$ on the same finite
+matrix space and a density matrix $\sigma$.
+
+\begin{theorem}\label{local}
+Suppose $H$ is not a sum of real polynomial squares.
+There is a constant $\gamma>0$ depending only on
+$H,\lambda,r$ such that
+\[
+ \sup_{k,n\ge0}
+   \left|\frac{\tr D^{n+1}CT^k(\sigma)}
+                  {\tr D^nCT^k(\sigma)}-p_{k,n}\right|
+                       \ge\gamma                         \tag{3}
+\]
+whenever all denominators are positive and
+\[
+   \inf_{k\ge0} \frac{\tr CT^k(\sigma)}{\tr T^k(\sigma)}>0 .
+                                                        \tag{4}
+\]
+For real algebraic input $H,\lambda,r$ such a positive rational
+$\gamma$ is computable.
+\end{theorem}
+
+The lower bound (4) need not be uniform across competitors.
+For a predictor approximating full-support conditionals bounded
+away from zero it is automatic at small enough error.
+
+\subsection{Peripheral dynamics}
+We give details of the positive factorization used in passing
+from an orbit to analytic functions. For a compact subgroup of
+a torus use multiplicative notation and call restrictions of
+torus monomials characters.
+
+\begin{lemma}\label{peripheral}
+Under the hypotheses on the denominators and (4), there is a
+compact subgroup $K$ of a finite torus generated densely by one
+element $g_0$, a surjective coordinate projection
+$\pi:K\to\T^s$ sending $g_0$ to $\omega$, and a continuous
+nonzero positive semidefinite matrix $S(g)$ at every $g\in K$,
+such that for some $b>0$ and integer $l\ge0$
+\[
+         \frac{T^k(\sigma)}{b^k k^l}=S(g_0^k)+o(1)
+                   \qquad(k\to\infty).
+\]
+For every positive linear functional $L$,
+\[
+              L(S(g))=v(g)^*A(L)v(g)                   \tag{5}
+\]
+where $v$ is a fixed finite column of characters and $A(L)$
+is positive semidefinite, depending real-linearly on $L$.
+\end{lemma}
+
+\begin{proof}
+Expand the orbit in Jordan form over $\C$. It is not eventually
+zero. Take $b$ the largest modulus of an eigenvalue contributing
+to the orbit and $l$ the largest contributing polynomial degree
+at this modulus. The leading part is a finite sum
+$\sum_j u_j^k S_j$ with distinct unit phases and nonzero
+eigenvectors $S_j$ in independent eigenspaces. Adjoin the target
+rotation coordinates and take the closure of nonnegative powers.
+This is a compact group and every point is a limit along
+arbitrarily large exponents, by recurrence of the identity on
+a finite torus. Thus $S(g)=\sum_j g_j S_j$ is positive
+semidefinite, and is never zero by independence. Moreover
+$TS(g)=b S(g_0g)$. We may enlarge the list of coordinates
+below.
+
+Let $B$ be the Haar mean of $S$. It satisfies $T(B)=bB$
+and its support contains the support of every $S(g)$ by
+continuity and positivity. The Kraus operators of $T$ preserve
+this support. On it put
+\[
+ U(X)= b^{-1} B^{-1/2}T(B^{1/2}XB^{1/2})B^{-1/2},
+ \qquad S'(g)=B^{-1/2}S(g)B^{-1/2}.
+\]
+Then $U$ is unital CP and $US'(g)=S'(g_0g)$. It is power
+bounded by the Schwarz inequality and unitality. In particular
+its peripheral eigenvalues (of modulus one) have no nontrivial
+Jordan blocks. Adjoin all these phases to $g_0$, redefining
+$K$ by closure as above and pulling back the previous functions
+by projection. Some sequence of powers tends to the unital CP
+projection $F$ onto the peripheral space $\mathcal M$ by
+simultaneous recurrence and decay of the remaining spectrum.
+In particular $F(S'(g))=S'(g)$, using the intertwining relation
+along a sequence returning to the identity in all coordinates.
+
+For clarity we recall the argument for the Choi--Effros product
+\cite{ce}. The range $\mathcal M$ is a finite-dimensional
+$C^*$-algebra with $x\circ y=F(xy)$, ordinary adjoint and
+inherited order. Indeed the CP Schwarz covariance matrix
+\[
+ \big[F(x_i^*x_j)-F(x_i)^*F(x_j)\big]_{i,j=1,2}
+\]
+is positive by complete positivity and a Schur complement.
+Apply $F$ entrywise. When $x_2\in\mathcal M$ the second
+diagonal block vanishes, so the cross terms vanish as well.
+Thus $F(xy)=F(F(x)y)$ for $y\in\mathcal M$, and likewise
+on the other side. This gives associativity. The $C^*$-identity
+follows from $x^*x\preceq F(x^*x)$ for $x\in\mathcal M$
+and contractivity. The positive cone agrees with the inherited
+one by the order-unit norm criterion
+$\|z-cI\|\le c$ for some $c\ge0$ and self-adjoint $z$.
+The restriction of $U$ to $\mathcal M$ is an automorphism.
+In fact it commutes with $F$, and Schwarz followed by $F$
+gives $U(x)^*\circ U(x)\preceq U(x^*\circ x)$. The inverse
+is a limit of restrictions of powers of $U$, so the reverse
+inequality follows by applying the inverse inequality and
+then $U$. Polarization gives multiplicativity.
+
+Take the positive square root $y$ of $S'(1)$ in this algebra.
+On the orbit,
+\[
+           S'(g_0^k)=F\big((U^k y)^*U^k y\big).
+\]
+The column of peripheral characters now gives
+$U^ky=\sum_j v_j(g_0^k)y_j$. Extend by continuity to $K$,
+undo the conjugation by $B$, then apply $L$. The coefficients
+$L(B^{1/2}F(y_i^*y_j)B^{1/2})$ are a positive semidefinite
+Gram matrix linear in $L$, proving (5).
+\end{proof}
+
+\subsection{Blowing up a zero}
+\begin{proof}[Proof of Theorem~\ref{local}]
+Suppose the supremum in (3) is at most $\eta<\lambda/2$.
+By (4) and the lower bound $\lambda-\eta$ on all predicted
+ratios, (2)--(3) pass to the orbit limits in
+Lemma~\ref{peripheral}, with positive denominators. A surjective
+homomorphism between compact abelian Lie groups with torus
+target admits a local analytic lift at the identity. Here one
+can see this directly. A closed subgroup of a torus is cut out
+by the integer characters trivial on it (by uniqueness of Fourier
+coefficients of Haar measure), and the finitely generated lattice
+of these equations gives a torus times a finite group in Smith
+normal form. The image of the identity component has finite
+index in the target and thus is the whole torus. Use a linear
+right inverse on Lie algebras and exponentiate. Choose such a
+lift $g(\theta)$ with $\pi g(\theta)=\theta$, and define
+\[
+             f_n(\theta)=\tr D^n C S(g(\theta)).
+\]
+These are positive near zero and obey
+\[
+  \left| \frac{f_{n+1}(\theta)}{f_n(\theta)}-
+           \lambda\frac{1+r^{n+1}h(\theta)}
+                         {1+r^nh(\theta)}\right|\le\eta.
+                                                        \tag{6}
+\]
+By (5) they have a common finite list of complex analytic
+functions of the real variables in their positive Gram
+representations. The Gram entries depend linearly on the
+entries of $D^n$ viewed as a real operator.
+
+Choose a basis $b_j(\theta)$ of the resulting span of germs
+whose lowest nonzero homogeneous terms $B_j$ are linearly
+independent. To obtain it, filter the span by order of
+vanishing and take bases of the successive quotients with
+arbitrary lifts. This filtration terminates by analyticity
+and finite dimension. Let $d_j=\deg B_j$, $a=r^{1/d}$.
+Set $b_n(u)_j=a^{nd_j} b_j(a^{-n}u)$. For any fixed $u$,
+$b_n(u)\to B(u)$, with $B$ the column of $B_j$. We have
+\[
+      f_n(a^{-n}u)=b_n(u)^*G_n b_n(u),\qquad G_n\succeq0,
+                                                        \tag{7}
+\]
+where the basis change is fixed and the final Gram scaling is
+by $a^{-nd_j}$ on row and column $j$. Hence after any nilpotent
+transient the entries of $G_n$ are exponential polynomials,
+finite sums of $z^n$ times polynomials in $n$ with $z\ne0$.
+
+Let $\rho$ and $l$ be the dominant modulus and polynomial
+degree of $\tr G_n$, which is not eventually zero by (6)--(7).
+In fact $\rho\ge\lambda-\eta$ by evaluating at $u=0$,
+since $f_n(0)\ge f_0(0)(\lambda-\eta)^n$. The matrices
+$G_n/(\rho^n n^l)$ are bounded by their trace and have a
+nonzero positive semidefinite Ces\`aro limit $G_*$. To see
+convergence, any larger leading terms in an entry would
+contradict boundedness, since a nonzero sum of distinct unit
+phases has positive mean square. At the indicated order the
+oscillatory terms average to zero, and all lower terms tend
+to zero. The leading trace has positive mean square for the
+same reason and is nonnegative up to $o(1)$, so its mean is
+strictly positive.
+
+It follows that the Ces\`aro limit of
+$f_n(a^{-n}u)/(\rho^n n^l)$ is the nonzero sum of squares
+$F(u)=B(u)^*G_*B(u)$. Independence of the $B_j$ rules out
+the zero polynomial, and complex absolute squares split into
+real squares. The analogous limit for
+$f_{n+1}(a^{-n}u)/(\rho^n n^l)$ is $\rho F(au)$ by shifting
+the index. All averages may omit finitely many initial
+terms depending on $u$. Multiply (6) by $f_n$, use
+$r^n h(a^{-n}u)\to H(u)$, and pass to these averages of
+bounded normalized terms. This gives, for every $u\in\R^s$,
+\[
+   \left|\rho F(au)-
+        \lambda\frac{1+rH(u)}{1+H(u)}F(u)\right|\le\eta F(u).
+                                                        \tag{8}
+\]
+No uniformity in the unknown dimension has been assumed.
+
+Choose a ray along which $H$ is strictly positive and the lowest
+and highest nonzero homogeneous parts of $F$ do not vanish.
+The finite collection of excluded polynomial zero sets has
+empty interior. At zero and infinity along this ray, division
+by $F$ gives
+\[
+  |\rho a^{d_{\min}}-\lambda|\le\eta,\qquad
+  |\rho a^{d_{\max}}-\lambda r|\le\eta
+\]
+where $d_{\min},d_{\max}$ are the lowest and highest degrees
+of $F$. Since $\rho\ge\lambda-\eta$, the first forces
+$d_{\min}=0$ for sufficiently small $\eta$ depending only on
+$a,\lambda$. Hence $|\rho-\lambda|\le\eta$ and by the second,
+$d_{\max}=d$ at sufficiently small $\eta$, using the strict
+gaps on either side of $a^d$.
+
+If arbitrarily small positive errors were possible, normalize
+each $F$ to have coefficient norm one and pass to a convergent
+subsequence. Sums of squares of degree at most $d$ form a closed
+cone. Indeed the degrees of the summands are at most $d/2$
+by positivity of their highest squares. For a Gram matrix on
+all monomials through that degree, integration on the unit ball
+pairs it with a positive definite moment matrix. Bounded
+integrals therefore give bounded positive Gram matrices.
+The limiting nonzero sum of squares $F_*$ satisfies
+\[
+            \frac{F_*(au)}{1+H(au)}
+                      =\frac{F_*(u)}{1+H(u)} .
+\]
+Iterating towards zero shows $F_*=c(1+H)$ for a positive
+constant $c$. Its top homogeneous part must be a sum of
+squares, a contradiction. All degree thresholds are effective
+for algebraic inputs. Below those thresholds use real
+quantifier elimination to test (8) with $|\rho-\lambda|\le\eta$
+and a normalized sum of squares of degree at most $d$.
+Successively halving rational $\eta$ must give infeasibility
+by this compactness argument, yielding $\gamma$ as claimed.
+\end{proof}
+
+The same proof works for a germ in a restricted list of
+directions whenever the lift and estimates (6) are available
+on that subspace. Uniform error is critical in (6) since the
+test angles approach a singularity at a rate tied to the
+word length.
+
+\section{A stationary source with a programmable zero}
+
+We recall the arithmetic device from \cite{first}. There are
+fixed rational affine contractions on $[0,1]^2$ of the form
+\[
+          (p,q)\mapsto (a_i+b_i p,c_i+d_i q),\qquad
+                   0<b_i,d_i\le B^{-1},
+\]
+nine rational seed pairs $v_j$, and $L_t(q)=a+t(d+eq)$ with
+$a,d,e>0$ rational and $0\le L_t(q)\le1$ for $t,q\in[0,1]$.
+All seed first coordinates are less than $a$. On the compact
+closure $K_0$ of their finite orbits, put
+\[
+ E=\{t\in[0,1]: \min_{(p,q)\in K_0}(p-L_t(q))^2=0\}.
+\]
+For a fixed power of two $B>1$, the set of $n\ge1$ with
+$B^{-n}\notin E$ is recursively enumerable complete. One
+may take $E$ computably compact of arbitrarily small Hausdorff
+dimension. The construction prepends digit strings for a fixed
+machine's transition tiles. A match of infinite digit strings
+is equivalent to an infinite computation on the unary input $n$.
+We use also that the nine seeds form a three-by-three grid
+of distinct values on each axis. These are the only
+computability ingredients needed here.
+
+Take $s=3$, with rotation given by the three unit complex numbers
+\[
+          \frac{2+i}{2-i},\qquad\frac{3+2i}{3-2i},\qquad
+          \frac{4+i}{4-i}.
+\]
+They satisfy no nontrivial multiplicative relation by unique
+factorization in $\mathbb Z[i]$ and the distinct prime norms
+$5,13,17$, with no numerator associate to its conjugate. Thus
+their powers are dense in the torus by the character criterion.
+Use the Motzkin form \cite{mot}
+\[
+       M(X,Y,Z)=X^4Y^2+X^2Y^4+Z^6-3X^2Y^2Z^2.
+\]
+It is nonnegative by arithmetic-geometric mean. It is not a
+sum of squares. Otherwise it would be a sum of homogeneous cubic
+squares by taking highest terms. Restriction to $Y=0$ forces
+every surviving cubic there to be a multiple of $Z^3$, since
+at $Z=1$ each is bounded as a polynomial in $X$. Similarly
+for $X=0$. The remaining cubic monomials are
+$Z^3,X^2Y,XY^2,XYZ$, giving a nonnegative coefficient of
+$X^2Y^2Z^2$, impossible.
+
+For an active state $(p,q,\theta)$ use
+\[
+    F_t(p,q,\theta)=
+     \tfrac18\big(M(\sin\theta_1,\sin\theta_2,\sin\theta_3)
+                         +(p-L_t(q))^2\big).             \tag{9}
+\]
+On the stated domain this lies in $[0,1/2]$. There are two
+additional states called low and high. For a prescribed rational
+$0<\eta<1/2$, choose rational $1<r<1+\eta$.
+Give each of the following letters probability $\lambda=1/m$
+except as specified, for a sufficiently large fixed $m$.
+\begin{itemize}
+\item A letter for each contraction acts on active fractions,
+and $G$ rotates the active phase by $\omega$. Each fixes low
+and high.
+\item Each $J_j$ prepares the active state $(v_j,0)$ from
+any state.
+\item $C$ sends an active state to high with probability $F_t$
+and otherwise to low, conditional on this letter. It fixes
+low and high.
+\item $D$ fixes every state, with probability of the letter
+increased to $\lambda r$ in high.
+\end{itemize}
+Call the contractions, $G$ and $D$ ordinary letters, numbering
+$A$ in all. The remaining $m-(A+10)$ letters are identical
+equal shares of a residual transformation. Its total mass is
+the remaining probability, so all next-symbol probabilities
+on every past are in $[(1-\eta)/m,(1+\eta)/m]$.
+
+\subsection{Erasing dependence in one unobserved step}
+
+On the active part store $w=(1,p,q,p^2,pq,q^2)^T$ and the real
+and imaginary parts of the nonconstant Fourier monomials
+occurring in $M(\sin\theta)$. For a mixture take their
+unnormalized expectations, appending the two scalar masses.
+Use the sum of active, low and high masses as total mass.
+Substitution, rotation and readout (9) are linear on these
+data, with rational entries polynomial in $t$ of degree
+at most two. We will arrange that summing over the next
+letter gives a fixed column times total mass. The residual
+will admit a CP implementation even when the phase memory
+dimension is arbitrarily large.
+
+Choose a finitely supported probability $\nu$ on the torus,
+with rational weights and rational real and imaginary parts
+of all support coordinates. Require that it have positive
+weight $q_0<1$ at the identity and zero average at all stored
+nonconstant frequencies. In one coordinate use the product
+of two independent random unit numbers. The first is uniform
+on fourth roots of unity. The second equals $1$ with
+probability $527/1152$ and otherwise is uniform on
+$(3\pm4i)/5$. The first kills frequencies not divisible
+by four, and the second kills frequency four since the
+real part of $((3+4i)/5)^4$ is $-527/625$. This suffices
+through frequency six. Take independent copies on the three
+coordinates.
+
+Write $\bar w$ for the mean of the nine seed columns $w_j$.
+It is interior to their convex hull in $w_1=1$ by quadratic
+interpolation on the grid. Let $T_i$ be the fraction substitution
+for ordinary letter $i$ (identity for $G,D$) and $\omega_i$
+its added angle (zero except for $G$). Choose a rational $c>0$
+sufficiently large that
+\[
+        w'(w)=\bar w+
+               \frac{A\bar w-\sum_{i=1}^A T_i w}{c}
+\]
+is a convex combination of seed columns whenever $w_1=1$
+with all entries in $[0,1]$. The weights can be affine and
+rational in $w$ by a right inverse on the sum-zero weight
+space, perturbing uniform weights. Write $b=A(1-q_0)/q_0$.
+Use the target stationary column with the following active
+mass distribution and remaining tail masses:
+\[
+ \lambda\sum_{j=1}^9\delta_{(v_j,0)}
+       +\lambda(A+b+c)\,(\text{uniform seed})\otimes \nu,
+ \qquad u=\tfrac12(1-\lambda(9+A+b+c))\quad
+                    \text{in each tail}.
+\]
+Take $m$ so large that $u>\lambda(A+r+1)$.
+
+On active input $(p,q,\theta)$ the residual, before splitting
+into identical letters, contributes the following unnormalized
+outputs.
+\begin{enumerate}
+\item For each ordinary $i$, with weight
+$\lambda(1-q_0)/q_0$ prepare the uniform seed and the phase
+$\theta+\omega_i+\varphi$ where $\varphi$ is sampled from
+$\nu$ conditional on being nonidentity. The total weight is
+$\lambda b$.
+\item With weight $\lambda c$ prepare the seed mixture of
+$w'(w)$ and an independent phase from $\nu$.
+\item Send mass $u-\lambda F_t$ to high and
+$u-\lambda(1-F_t)$ to low.
+\end{enumerate}
+All weights are nonnegative. Together with ordinary $i$, the
+corresponding first contribution averages all stored nonconstant
+frequencies to zero. The total fraction vector from ordinary
+letters and the first two contributions is
+$\lambda(A+b+c)\bar w$ by the formula for $w'$. The remaining
+contributions cancel the test dependence. From either tail
+state, let the residual prepare weight $\lambda(A+b+c)$ of
+the uniform seed with phase law $\nu$. In the opposite tail
+give mass $u$, and in the input tail give the mass needed
+to reach $u$ in aggregate, namely $u-\lambda(A+1)$ from low
+or $u-\lambda(A+r)$ from high. This is again nonnegative.
+
+Thus in every case all outputs including the $J_j$ sum
+on the stored coordinates to the target stationary column,
+and each letter acts linearly on these coordinates. This
+proves validity, stationarity and one-dependence since a
+single unobserved letter erases all prior influence on
+future word probabilities. No joint moments of phase
+and fraction are required. All linear matrices are
+polynomial in $t$ of degree at most two with rational
+coefficients. The stationary column is constant.
+The cylinder $J_j C D$ has probability
+$\lambda^3(1+(r-1)F_t(v_j,0))$, strictly increasing with
+derivative bounded below, since all seed first coordinates
+are below $a$.
+
+\subsection{Quantum realization off the exceptional set}
+
+Fix $t\notin E$. We first produce a finite classical register
+for the fractions whose readout for $(p-L_t(q))^2$ takes
+values $u_s$ strictly between zero and two.
+Take as rectangles all seed images of length less than $N$
+(singletons) and all images of the full square at depth $N$.
+Each has its image under each map contained in a chosen
+rectangle on this list, by dropping the innermost contraction
+as needed. For large $N$ the mismatch is strictly positive
+on all rectangles, since the depth-$N$ images meet $K_0$
+and have diameter at most $\sqrt2 B^{-N}$.
+
+On each rectangle take the independent affine parameters in
+$[0,1]^2$ and tensor Bernstein coefficients of common degree
+$l$ of the six fractional monomials. Use a state $s$ per
+rectangle and coefficient index. Evaluate the mismatch
+linearly on that coefficient vector to obtain $u_s$.
+These values converge uniformly to the polynomial values on
+the corresponding grids as $l$ increases, since $z^j$ has
+coefficient $(k)_j/(l)_j$ in falling factorials at index $k$.
+This gives the desired bounds on $u_s$. The coefficient
+vectors have first entry one. Each substitution acts on them
+by a stochastic transition to the target rectangle. Indeed
+for a parameter change $z\mapsto A(1-z)+B'z$ in $[0,1]$,
+resample $l$ independent Bernoulli trials of parameter $z$
+with success probabilities $A,B'$ according to old value
+zero or one. Conditioning on the old count gives the stochastic
+matrix by uniqueness of the Bernstein expansion. Use independent
+products and constant choices for singleton targets.
+Initial seed vectors are convex combinations by the Bernstein
+partition of unity. Thus the expected readout along any active
+orbit is exactly the desired mismatch.
+
+For each register state $s$ define the trigonometric polynomial
+\[
+                  f_s(\theta)=\tfrac18(M(\sin\theta)+u_s).
+\]
+Every one is strictly between zero and one. For sufficiently
+large $L$ use the unit vectors
+\[
+       v_\theta=L^{-3/2}(e^{i k\cdot\theta})_{
+                                 k\in\{0,\ldots,L-1\}^3}.
+\]
+There are effects $0\preceq E_s\preceq I$ with
+$v_\theta^*E_s v_\theta=f_s(\theta)$ exactly. Indeed write
+$f_s=\sum_h c_h e^{ih\cdot\theta}$ and choose $L$ larger
+than the coordinate frequencies. Set
+\[
+    (E_s)_{jk}=\frac{c_{k-j}}{w_L(k-j)},\qquad
+            w_L(h)=\prod_{b=1}^3(1-|h_b|/L).
+\]
+Counting differences proves equality. The polynomial with
+coefficients $c_h/w_L(h)$ on the original finite support
+converges uniformly to $f_s$. Hence for large $L$ it is in
+$[0,1]$ for all states. The Toeplitz quadratic form is its
+normalized torus integral against
+$|\sum_k x_k e^{-ik\cdot\theta}|^2$, proving both bounds.
+
+Use a direct sum of phase spaces indexed by the classical
+register and two one-dimensional tail spaces, discarding
+off-block entries. A reset prepares the seed register and
+$v_0 v_0^*$, a contraction updates the register while preserving
+the phase, and $G$ acts by the diagonal unitary of the specified
+rotation. The test $C$ uses the effects $E_s,I-E_s$ and
+prepares high or low accordingly. Use the given letter
+probabilities, including scalar weights in the tail spaces.
+
+For the residual, sample the prescribed finite phase shifts
+by the corresponding diagonal unitaries, and prepare the
+specified seed and phase mixtures by discarding the
+appropriate register. The coefficient vectors of the
+six monomials have entries in $[0,1]$ since the coefficients
+of affine interpolation and their pairwise products are
+averages of endpoint products. Hence the affine seed mixture
+$w'(w)$ is valid at each register state. For the two tail
+outputs from an active register $s$ use the positive effects
+$uI-\lambda E_s$ and $uI-\lambda(I-E_s)$.
+
+These maps are CP and their sum preserves trace even on
+arbitrary phase density matrices. The cone of mixtures of
+classical register states carrying phase projectors
+$v_\theta v_\theta^*$, together with the tail states, is
+invariant. On this cone the averaged fractional coefficients
+and the required Fourier moments give exactly the linear
+letter dynamics. Indeed the Fourier moments are read off
+the phase projector at differences $k-j$, and the exposed
+probability is additive in the two lists of moments. The
+residual retains this property by the cancellation formulas.
+There is a stationary density in the cone, since the
+normalized base is compact convex and invariant. Its
+projection must be the target column by the aggregate identity.
+For rational $t$ all superoperators have rational real and
+imaginary parts. There is a unique stationary density by
+the common reset $J_1$ (the remaining channel has trace-norm
+contraction factor at most $1-\lambda$ on Hermitian matrices).
+Hence solving the linear equations gives rational entries.
+The strict positivity used to choose $L$ is needed only
+for each fixed instance.
+
+\subsection{Failure of every finite quantum predictor on the exceptional set}
+
+Fix $t\in E$. Some seed $v_j$ admits a sequence of chronological
+tile words $V_b$ with mismatch tending to zero. Suppose a finite
+quantum predictor has error below a constant $\delta_0$ smaller
+than $(1-\eta)/(2m)$. Take a converging subsequence of its
+trace-normalized states after $J_j V_b$, with limit $\sigma$.
+All fixed future words have positive mass in the limit by
+the uniform conditional lower bound. Thus the conditional
+estimates pass to the limit for every fixed pair $k,n$ after
+the subsequent letters $G^k C D^n$. Put
+\[
+  f(\theta)=\tfrac18 M(\sin\theta),\qquad
+  h(\theta)=\frac{f(\theta)}{1-f(\theta)}.
+\]
+The target next-$D$ conditional tends to (2), since after
+the test the high to low odds are $h(k\omega)$, and every
+$D$ multiplies them by $r$. The limiting CP predictor with
+$T,C,D$ the maps for these three letters satisfies (4)
+because the target probability of $C$ is $\lambda$.
+The leading form of $h$ at zero is $M/8$ of degree six.
+Theorem~\ref{local} is a contradiction if $\delta_0$ is
+also smaller than its effective $\gamma$. This proves the
+quantum gap on the initial alphabet.
+
+\section{The classical obstruction and binary transfer}
+
+For the classical assertion take family I of \cite{first}
+with the equal-weight adjustment in \cite{bits}. We recall
+the features needed here. It has a linear state with an
+active part $m$ and a scalar $z$ whose mass is added to a
+strictly positive active mass functional. Up to letter
+weights $\lambda=1/m_0$ for an alphabet of size $m_0$,
+$D$ scales $z$ by $r>1$ and preserves the active part.
+$J_j$ sends a pure $z$ state to a pure active seed $v_j$
+with clocks $x=y=1$. Letters $A,B_c$ halve $x,y$ respectively.
+The tiles act on the fraction pair. These substitutions
+preserve the first active coordinate and preserve $z$.
+On a pure active state $C$ retains the active part and
+creates a $z$ coordinate proportional to
+\[
+                   (x-y)^2+(p-L_t(q))^2.
+\]
+The initial $z$ mass is positive. All next-letter probabilities
+are within relative error $\eta$ of uniform, the source is
+one-dependent and it has a rational six-dimensional quantum
+instrument for rational $t$. Off $E$ an exact classical model
+exists.
+
+Fix $t\in E$ and $j,V_b$ as above. Suppose a finite classical
+predictor has error below both $(1-\eta)/(2m_0)$ and
+$\lambda(r-1)/3$. For every integer $n\ge1$ take a subsequential
+limit of its normalized columns after the prefix
+\[
+                        D^\ell J_j A^n V_b ,
+\]
+first as $\ell\to\infty$ at each $b$, then as $b\to\infty$.
+Limits exist by compactness of the simplex, and conditional
+estimates on every fixed suffix pass to all such limits
+by the uniform lower bound. On the target side the first
+amplification selects the pure $z$ state before $J_j$, giving
+the stated pure active seed. Hence after further letters
+$B_c^m C D^k$, the limiting target conditional of $D$ as
+$k\to\infty$ is $\lambda$ when $n=m$ and $\lambda r$
+otherwise. In the equal case the test creates no $z$ mass
+in the limiting column, and in the unequal case a positive
+$z$ mass dominates. The active mass stays bounded above
+and below on the pure normalized inputs used here, so taking
+the tile limit before the final amplification is valid
+(passing to convergent fraction subsequences if necessary).
+
+Two of the infinitely many limiting classical columns must
+have identical supports. They bound each other componentwise
+up to positive constant factors, hence so do their masses
+after every common suffix. Take $m$ equal to the first
+column's index. The conditional predictions for further
+$D$ letters eventually have a fixed positive gap, with the
+second larger and the first bounded above. Multiplying
+the ratios makes the quotient of predicted word masses
+unbounded. This contradicts comparability and proves a
+computable classical gap.
+
+For completeness, pass to bits using the coding lemma
+of \cite{bits}. For a source $P$ on $m$ letters satisfying
+the relative bounds with tolerance $\eta$, that lemma
+gives a binary source $Y$ with
+\[
+    Y[11 c_{i_1}11\cdots c_{i_n}11]
+          =2^{-2}(m\,2^{-L})^n P[i_1\cdots i_n],\qquad
+    \left(\frac{1-\eta}{1+\eta}\right)^2
+       \le\frac{2Y[wb]}{Y[w]}\le
+    \left(\frac{1+\eta}{1-\eta}\right)^2 ,
+\]
+where $c_i11$ have common length $L$. It is a fixed-radius
+block function of independent fair bits and $L$ interleaved
+independent copies of the original source, preserving finite
+dependence up to a fixed range enlargement. Exact classical and quantum presentations
+are preserved by a finite buffer and tensor construction.
+All new dimensions are bounded by fixed functions of the old
+dimensions and the code. The linear data are polynomial in
+$t$ and identifying words transfer by the displayed identity.
+
+If a binary predictor has error $\zeta\le1$, initialize a
+predictor on the old alphabet at its normalized state after
+$11$, and take maps $(2^L/m)T_{c_i11}$. On an encoded history
+the conditional ratio is a product of $L$ binary conditional
+ratios times $2^L/m$. Telescoping, the error is at most
+$(2^L/m)L\,2^{L-1}\zeta$, since each factor is at most two.
+These maps retain positivity or complete positivity. This is
+why the predictor need not have mass-preserving sum.
+Choosing $\eta$ small for the required $\eps$, then $\delta$
+small for the two gap bounds, finishes the reductions.
+At fixed size one can decide equality with a stationary
+instrument by polynomial constraints and real quantifier
+elimination. It suffices to match words of lengths less than
+the sum of the two linear dimensions by the reachable span
+argument of \cite{first}. Enumerating sizes proves
+Theorem~\ref{main}.
+
+\section{Scope of the separation}
+
+A putative computable bound on exact memory size in terms
+of input length on the positive instances would decide
+the promise by the same equality test. Even completely
+unbounded finite memory cannot get within the stated
+tolerance on the negative instances. Every finite horizon,
+on the other hand, is exactly reproduced by a finite
+stationary Markov approximation using the visible past
+block of that length. The lower bound concerns a single
+predictor required to work after every finite history.
+It gives no positive lower bound on error averaged over
+the stationary distribution of histories.
+
+The local argument separates the dependence on arithmetic
+from the geometry of the realization. Any other mechanism
+producing the same dense phase probes and amplification
+with a non-square-sum leading form gives the dimension-free
+obstruction, independently of the machine construction.
+Our use of the Motzkin form only needs three angles. The
+strict perturbations in (9) have exact quantum phase
+memories by finite Fourier compression, whereas at a zero
+the required probability has an incompatible local form.
+
+\begin{thebibliography}{9}
+\bibitem{first} \emph{Undecidable finite classical and quantum
+memory}, companion manuscript \texttt{realization.tex}, 2026.
+\bibitem{bits} \emph{Hiding a finite-memory decision inside
+nearly fair bits}, companion manuscript \texttt{binary.tex}, 2026.
+\bibitem{ce} M.-D. Choi and E. Effros,
+\emph{Injectivity and operator spaces}, J. Functional Analysis
+24 (1977), 156--209.
+\bibitem{mot} T. Motzkin, \emph{The arithmetic-geometric
+inequality}, in \emph{Inequalities}, Academic Press,
+1967, 205--224.
+\end{thebibliography}
+\end{document}

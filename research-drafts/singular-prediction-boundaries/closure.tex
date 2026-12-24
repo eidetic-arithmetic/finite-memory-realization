@@ -1,0 +1,836 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=.94in]{geometry}
+\usepackage{mathtools,amssymb,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\mc}{\mathcal}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diag}{diag}
+\title[The cost of approaching a missing quantum memory]%
+{The cost of approaching a missing quantum memory\\
+A sharp logarithmic law at bounded linear rank}
+\date{Research paper}
+\begin{document}
+\begin{abstract}
+There is a rational, stationary, one-dependent process of linear
+rank at most 205 whose next-symbol probabilities can be predicted
+to arbitrary uniform accuracy by finite quantum instruments, while
+no finite quantum instrument generates it. The least Hilbert
+dimension at error $\epsilon$ is of order $\log(1/\epsilon)$.
+The exact processes approaching it have the same rank bound and
+the same dependence bound. There is also a binary example with
+bias as small as desired, dependence range at most 21 and the same
+logarithmic law. The obstruction first appears one degree beyond
+a positive definite sum of squares. Dilation cancels that degree
+and produces a sparse construction. For a lower bound we remove
+arbitrarily high frequencies while preserving essential cancellations.
+\end{abstract}
+\maketitle
+
+\section{The boundary of finite prediction}\label{s:main}
+For a full-support stationary process $P$ on a finite alphabet let
+$P[w]$ denote a word probability. We use
+\[
+   \Delta(P,Q)=\sup_{w,i}\left|\frac{P[wi]}{P[w]}
+                                      -\frac{Q[wi]}{Q[w]}\right|
+\]
+over all finite words, including the empty word, and all next
+symbols. A quantum predictor in dimension $m$ assigns masses
+$Q[w]$ by starting with a density matrix, applying the completely
+positive (CP) maps for the letters in order, and taking trace.
+All masses must be positive. A stationary quantum instrument also
+requires the sum of the maps to preserve trace and fix the initial
+density. The classical versions use nonnegative matrices and
+total mass. The linear rank is the least dimension of a real linear
+representation, allowing signed entries and an arbitrary terminal
+row. Dependence range $k$ means independence across every gap of
+$k$ omitted symbols.
+
+\begin{theorem}\label{t:main}
+For each rational $0<\eta<1/2$ there is a family $P_\xi$,
+$0\le\xi\le1$, of full-support stationary processes with linear
+data rational polynomial in $\xi$, with the following properties.
+\begin{enumerate}
+\item The alphabet has 36 symbols. All conditional probabilities
+lie in $[(1-\eta)/36,(1+\eta)/36]$. The processes are one-dependent
+and have linear rank at most 205.
+\item $P_0$ admits no exact finite quantum predictor. For
+$0<\xi\le1$ there is a stationary finite quantum instrument for
+$P_\xi$ and $\Delta(P_\xi,P_0)=O(\xi)$. The least dimension for
+exact generation of $P_\xi$ is $\Theta(\log(1/\xi))$ as
+$\xi\downarrow0$.
+\item The least Hilbert dimension for error $\epsilon$ on $P_0$
+is $\Theta(\log(1/\epsilon))$ as $\epsilon\downarrow0$. This holds
+even allowing arbitrary quantum predictors for the lower bound
+and requiring stationary instruments for the upper bound.
+There is a positive prediction gap against every finite classical
+predictor, uniformly in $\xi$.
+\end{enumerate}
+There is a second family with all the same conclusions except
+that the alphabet is binary, the bounds on the two probabilities
+are $(1\pm\eta)/2$, the dependence range is at most 21 and the
+linear rank bound is a larger absolute constant.
+\end{theorem}
+
+In particular the approximants in this nonclosure result need
+neither increasing dependence range nor increasing linear rank.
+The large dimension is needed for positivity in the dynamics.
+The binary construction does not give binary one-dependence.
+
+Our starting point is the amplified clock in \cite{robust}.
+There a homogeneous form that is not a sum of squares gives a
+fixed error gap. Here the leading form is already a sum of squares
+at \emph{every} zero. The obstruction to exactness is in the next
+coefficient. To approach the boundary one must make derivatives
+of amplitudes large without using too many frequencies. The exact
+scale of this tradeoff supplies both logarithms in the theorem.
+
+\section{A fifth-degree obstruction}\label{s:jet}
+Use $x=(x_1,x_2,x_3,x_4)$ and one more variable $y$. Put
+\begin{align*}
+ Q(x)&=x_4^2+\sum_{1\le i<j\le4}x_ix_j,\\
+ H(x)&=\sum_{i=1}^3(x_i^2-x_4^2)^2+Q(x)^2,\qquad
+ H_0=H(x)+y^4,\\
+ F&=H_0+\gamma y x_4^4,\qquad
+            \gamma=1/2048,\qquad V=\sum_{i=1}^4 x_i^4+y^4 .
+\end{align*}
+For $\theta\in\T^5=(\R/2\pi\Z)^5$ substitute $(x,y)=\sin\theta$
+coordinatewise and set
+\begin{equation}\label{eq:u}
+           u_\xi(\theta)=(F+\xi V)(\sin\theta)/128.
+\end{equation}
+On the five-cube $[-1,1]^5$, $F\asymp V$ and $0\le F+V<64$.
+Indeed on setting $x_4=1$ we have $H\ge 1/1024$. If
+$|x_i^2-1|<1/32$ for all $i\le3$, each $x_i$ is within $1/32$
+of a sign. At the resulting vertex $Q$ has absolute value at
+least one, and its change is less than $1/2$. This proves the
+bound and by homogeneity $H\ge x_4^4/1024$ everywhere. The
+squares of the differences then control the other fourth powers,
+and $F\ge H_0/2$ on the cube. The upper bound follows term by
+term. Thus $u_\xi<1/2$, the zeros stay fixed, and both $u_\xi$
+and $1-u_\xi$ change by relative factors $1+O(\xi)$ from their
+values at zero parameter, with zeros remaining zero.
+
+\subsection{A functional on the cube}\label{s:cube}
+For quartics in $x$ define
+\[
+ \mathcal L(P)=\sum_{e\ne(1,1,1)}P(e,1)-\tfrac17 P(1,1,1,1),
+                    \qquad e\in\{-1,1\}^3.
+\]
+Every homogeneous quadratic $A$ has
+$\sum_e e_1 e_2 e_3 A(e,1)=0$. Hence $\mathcal L(A^2)\ge0$
+by Cauchy--Schwarz. Equality requires the evaluation vector to
+be proportional to that of $Q$, whose entries are $-e_1e_2e_3$
+at the seven vertices and 7 at the remaining one. In particular
+\[
+ \mathcal L(H)=0,\qquad \mathcal L(x_4^4)=48/7,\qquad
+                 \mathcal L(x_4^2 B^2)>0\quad (B\ne0\text{ linear}).
+\]
+For the last assertion evaluation of $x_4B$ is affine in the signs,
+whereas $Q$ has nonzero pair coefficients.
+
+Suppose $F$ were a sum of squares of real analytic germs.
+Regard the amplitudes together as a real vector. Its terms
+below degree two must vanish. Write its quadratic part as
+$A(x)+yB(x)+y^2 C$. Comparing fourth degrees at $y=0$ gives
+$\mathcal L(\|A\|^2)=0$. Hence each component of $A$ pairs to
+zero with every quadratic by positivity. The coefficient of $y^2$
+in degree four is $\|B\|^2+2 A\cdot C=0$. Multiply by $x_4^2$
+and apply $\mathcal L$ to obtain $B=0$. In degree five the
+coefficient of $y$ must therefore be a pairing of $A$ with
+quadratics, killed by $\mathcal L$. But it is $\gamma x_4^4$.
+This contradiction also applies in the sine coordinates, by the
+local inverse or by comparing the same two degrees.
+
+\subsection{A quantitative version}\label{s:quant}
+We use $\|k\|_\infty$ for frequency size. A trigonometric sum of
+squares means a finite sum of squared moduli of trigonometric
+polynomials. Splitting into real and imaginary parts gives ordinary
+real squares.
+\begin{lemma}\label{l:jet}
+If $U$ is a trigonometric sum of squares whose amplitudes use
+only frequencies of size at most $D$, $D\ge2$, then
+\[
+                     \|U-u_0\|_\infty\ge c D^{-C}
+\]
+for fixed positive constants $c,C$ independent of the number of
+squares.
+\end{lemma}
+\begin{proof}
+Put $e=\|U-u_0\|_\infty\le1$ and write $128U=\|Z\|^2$ with real
+amplitudes. Use $O_D$ for an absolute constant times a fixed
+power of $D$. All coefficient norms of the Taylor terms $Z_j$
+through degree five are $O_D(1)$, by Fourier inversion of the
+bounded vector, with $O(D^5)$ frequencies. The jets of $128U$
+through degree five differ from the required ones by $O_D(e)$,
+by the same argument for the scalar difference.
+
+We have $\|Z_0\|=O(\sqrt e)$, and comparison in degree two gives
+$Z_1=O_D(e^{1/4})$ by testing on the coordinate axes.
+Hence
+\[
+   \|Z_2\|^2=H_0+O_D(e^{1/4}),\qquad
+   2 Z_2\cdot Z_3=\gamma y x_4^4+O_D(e^{1/4})
+\]
+coefficientwise. Write $Z_2=A+yB+y^2 C$ as before.
+Now $\mathcal L(\|A\|^2)=O_D(e^{1/4})$, so every pairing
+$\mathcal L(A\cdot E)$ with a vector of quadratics of norm
+$O_D(1)$ is $O_D(e^{1/8})$ by Cauchy--Schwarz. The $y^2$ equation
+gives $\mathcal L(x_4^2\|B\|^2)=O_D(e^{1/8})$. Positive
+definiteness on the fixed four-dimensional space gives
+$B=O_D(e^{1/16})$. Applying $\mathcal L$ to the coefficient of
+$y$ in the fifth degree now yields
+$\gamma\,48/7=O_D(e^{1/16})$, as required.
+\end{proof}
+
+\section{Cancelling the obstructing degree}\label{s:upper}
+We next build the exact approximants, with only logarithmically
+many groups of frequencies. Call a form strictly a sum of squares
+if it has a positive definite Gram matrix in the column of all
+monomials of half its degree. Write $X=(x,y)$ and $R=\|X\|^2$.
+
+\begin{lemma}\label{l:interior}
+The forms $V$ and $R H_0$ are strictly sums of squares.
+\end{lemma}
+\begin{proof}
+For $V$ subtract a small positive multiple of
+$\sum_{i<j}X_i^2 X_j^2$ from its diagonal expression in the
+coordinates $X_i^2$, retaining positive definiteness, and put
+that multiple on the diagonal for the mixed monomials $X_iX_j$.
+
+If $R H_0$ lacked a positive definite Gram matrix, separation of
+the affine space of Gram matrices from the open positive definite
+cone would give a nonzero functional on sextics, nonnegative on
+squares and zero on $R H_0$. Indeed the separating matrix vanishes
+on the kernel of the surjective Gram map by unboundedness of each
+affine line, and is positive semidefinite. A semidefinite Gram
+matrix already exists, so the paired value must be zero.
+By Cauchy--Schwarz the functional kills every product of a cubic
+with $X_j$ times any of the quadratics
+\[
+                x_i^2-x_4^2\ (1\le i\le3),\qquad Q,\qquad y^2.
+\]
+These products span the sextics. To see this, first work modulo
+$x_i^2-x_4^2$ in the four $x$ variables. In every degree at least
+three, the eight monomials with the first three exponents zero or
+one and the remaining degree on $x_4$ span. Their evaluations at
+$(e,1)$ are the eight independent sign characters. Multiplication
+by $Q$ thus maps onto every degree at least five by its nonzero
+values at all eight points. Finally reduce modulo $y^2$.
+Only degrees six and five in $x$ remain. This contradicts the
+nonzero functional.
+\end{proof}
+
+\begin{lemma}\label{l:global}
+Let $P$ be a real polynomial positive on the five-cube except at
+the origin. If its leading form at zero is strictly a sum of
+squares then $P(\sin\theta)$ is a trigonometric sum of squares.
+This also holds if its leading form is a positive multiple of
+$H_0$ and its fifth degree vanishes.
+\end{lemma}
+\begin{proof}
+In the first case write $P=v^\top M(X)v$ in all monomials of
+degree half the leading degree, with $M$ symmetric polynomial
+and $M(0)$ positive definite. Split off the leading Gram matrix,
+then distribute the higher monomials arbitrarily among entries by
+factoring two monomials from each and symmetrizing. Replace $M$ by
+\[
+                       M+C(\|v\|^2 I-vv^\top).
+\]
+This preserves the polynomial. It gives positive definiteness on
+the cube for large $C$. Near zero this already holds. Elsewhere
+the direction of $v$ has a uniformly positive quadratic value
+and the added term dominates on its orthogonal complement, by
+compactness and a Schur complement.
+
+A strictly positive definite matrix trigonometric polynomial
+$M(\sin\theta)=\sum_h M_h e^{i h\cdot\theta}$ has a trigonometric
+Gram factorization. Indeed, for a box of side $L$ index a block
+matrix by $j,k\in\{0,\ldots,L-1\}^5$ and take entries
+\[
+       M_{k-j}/w_L(k-j),\qquad
+                w_L(h)=\prod_i(1-|h_i|/L).
+\]
+For large $L$ the polynomial with coefficients $M_h/w_L(h)$
+on the original support is still positive definite by uniform
+convergence. Thus the block matrix is positive by integration
+against vector trigonometric polynomials. Evaluate it on the
+column $L^{-5/2}(e^{ij\cdot\theta}v(\sin\theta))_j$.
+Counting equal differences gives $P(\sin\theta)$ exactly.
+
+For the second case write the leading form as $a H_0$. Subtract
+the sum of squares $a H_0(1-R/10)^{2M}$ with $M$ a positive
+integer. The remainder has degree-six part
+$P_6+(aM/5) R H_0$, strictly a sum of squares for $M$ large
+by Lemma~\ref{l:interior}. Thus it is positive in a punctured
+neighborhood. Increasing $M$ only increases this remainder on
+the cube, and ensures positivity also on the compact complement.
+Apply the first case to the remainder.
+\end{proof}
+
+\subsection{A dilation with a missing term}\label{s:telescope}
+Choose a fixed large odd integer $b$ and put $P_b(X)_i=\sin(b\theta_i)$
+when $X_i=\sin\theta_i$. This defines a polynomial map by the
+odd multiple-angle identity. It has linear term $bX$ and
+$\|P_b(X)\|\le b\|X\|$. Set
+\[
+         G=F-b^{-5}F\circ P_b,\qquad
+         S=V-b^{-4}V\circ P_b,\qquad U=F+V .
+\]
+All three, evaluated on the sines, are trigonometric sums of
+squares. For $G$, the bounds by positive multiples of $R^2$
+on $F$ give positivity off zero for large enough $b$.
+Its leading form is $(1-1/b)H_0$ and the fifth degree has
+cancelled exactly. For $U$ the leading form is strictly a sum
+of squares. Apply Lemma~\ref{l:global} twice.
+For $S$ each univariate difference
+$\sin^4\theta-b^{-4}\sin^4(b\theta)$ is nonnegative and is a
+squared modulus by the one-variable Fej\'er--Riesz theorem.
+
+Write $P_b^k$ for the $k$-fold composition. For $N\ge0$ we have
+the polynomial identity
+\begin{align}
+ F+b^{-N}V={}&\sum_{k=0}^{N-1}b^{-5k}G\circ P_b^k
+       + b^{-5N} U\circ P_b^N \label{eq:tel}\\
+       &\quad + b^{-N}\sum_{k=0}^{N-1}b^{-4k} S\circ P_b^k .\notag
+\end{align}
+Both sums telescope. The final sum is important. Without it
+one can stop the expansion to approximate $F$, but the observable
+frequencies may then grow with $N$. Here they cancel, retaining
+the original support. Each block on the right uses a dilation
+of one of three fixed lists of amplitudes. Interpolating between
+consecutive values of $b^{-N}$ now gives every $u_\xi$,
+$0<\xi\le1$, with $O(1+\log(1/\xi))$ such blocks.
+
+\subsection{From sparse squares to a bounded measurement}\label{s:effect}
+The resulting functions are probabilities of effects on quantum
+clocks of dimension $O(1+\log(1/\xi))$. Here are the normalization
+details. Each of $G,S,U$ on the cube is nonnegative and at most
+58 plus $1/2048$, by the bounds on the original terms.
+In \eqref{eq:tel} the scalar coefficients have sum less than
+two for $b\ge3$ (also for $N=0$). Prepare disjoint clock blocks
+with probabilities half the indicated coefficients, adding an
+unused zero-outcome block if needed. Within a block it suffices
+to implement the relevant polynomial divided by 64.
+
+For a fixed trigonometric sum of squares $f<1$, use the unit
+column of phases on a sufficiently large box, with entries
+$L^{-5/2}e^{ij\cdot\theta}$. Each squared amplitude is an exact
+positive quadratic form, by translating its frequency support in
+all ways fitting inside the box and averaging the resulting row
+squares with the column normalization removed. If all supports
+fit in translates of $\{0,\ldots,d\}^5$, use the same number
+$(L-d)^5$ of shifts for each. The sum of the matrices is at most
+\[
+    (L/(L-d))^5 \|f\|_\infty I .
+\]
+Indeed including all shifts with the input vector extended by zero
+gives the Toeplitz form of $f$ by Parseval, as in
+\cite[Section 4.3]{logs}. This is an effect for sufficiently
+large $L$, fixed for the three polynomials. For the $k$-th
+dilation replace each clock frequency $j$ by $b^k j$ without
+changing any matrix size. Translations of the input angle act by
+diagonal unitaries. Mixtures of two constructions give the required
+interpolations. Denote the phase state by $\sigma_\theta$ and
+the effect by $E$, so that $\tr E\sigma_\theta=u_\xi(\theta)$.
+
+\section{A one-dependent source}\label{s:source}
+Take $\omega\in\T^5$ with unit coordinates given by $z/\bar z$
+for $z=2+i,3+2i,4+i,5+2i,6+i$, respectively. The norms
+$5,13,17,29,37$ are distinct primes, and no listed Gaussian
+integer is associate to its conjugate. Thus there is no nontrivial
+multiplicative relation, and every positive integer multiple of
+$\omega$ generates a dense rotation.
+
+The following small quadrature will be useful. Let $\mc S$
+contain the coordinate frequencies obtained by expanding every
+monomial of $F,V$ in sines. Use the union of supports before
+cancellation. In detail, take all pairs of terms of $Q$ multiplied
+together, the pure fourth powers and $y x_4^4$. For each exponent
+vector $a$ take the product of the lists
+$-a_i,-a_i+2,\ldots,a_i$. This covers also the squared differences.
+Then
+\begin{equation}\label{eq:grid}
+ |\mc S|=203,\qquad
+      k\cdot a\not\equiv0\pmod {30}
+                    \quad(k\in\mc S\setminus\{0\}),\qquad a=(1,3,9,8,1).
+\end{equation}
+For both checks run \texttt{closure\_check.py}. Let $\nu$
+be uniform on the cyclic group generated by
+$2\pi a/30$, and $\nu'$ uniform on the 29 nonzero ones.
+Hence convolution with $\nu$ kills every stored nonconstant
+frequency.
+
+\subsection{Letters}\label{s:letters}
+There are active states $\theta\in\T^5$ and two other states
+$L,H$, called tails. All weights below are in units of $1/36$.
+Choose a rational $1<r<1+\eta/2$. Unless specified otherwise
+each letter has weight one.
+\begin{itemize}
+\item $J$ prepares angle zero. $G$ adds $\omega$ to an active
+angle. Each of 29 identical letters adds $\omega+\varphi$ with
+$\varphi$ drawn from $\nu'$. From either tail start these additions
+at zero. Call these 31 letters active letters.
+\item $C$ sends an active angle to $H$ with probability
+$u_\xi(\theta)$ and otherwise to $L$. The letter $\bar C$
+interchanges the two outputs. From either tail both letters prepare
+the uniform mixture of the tails.
+\item $D$ keeps a tail state, with weight one at $L$ and $r$
+at $H$. The letter $\bar D$ uses the same weights and switches
+the tails. On active input both have weight one and prepare the
+uniform mixture of tails.
+\item $W$ prepares the uniform mixture of tails, with weight
+$1-2(r-1)$ at $H$ and one elsewhere.
+\end{itemize}
+The probabilities sum to one at every state and satisfy the
+claimed relative bounds. Store the Fourier moments at $\mc S$
+on the active part and both tail masses, using real and imaginary
+parts for each conjugate pair. This gives at most 205 real
+coordinates. All updates are linear and rational polynomial in
+$\xi$. For example, the Fourier multiplier from $\nu'$ is
+$-1/29$ on all nonconstant stored frequencies. Sines and cosines
+of all the required integer combinations of $\omega$ are rational.
+
+After summing the letters the stored output is a fixed column
+times the input mass. Indeed the active part has the moments of
+$\delta_0+30(\omega+\nu)$ in our units, by \eqref{eq:grid}.
+The two complementary pairs and $W$ give weight $5/2$ in each
+tail on every input. Take this distribution, divided by 36, as
+initial law. Thus the observable process is stationary and
+one-dependent. This is a statement about the stored moments, which
+determine all further word probabilities. It does not require
+equality of unobserved phase distributions.
+
+For $\xi>0$ the construction in Section~\ref{s:effect} gives a
+finite instrument directly. Measure $E,I-E$ on the active part
+for $C,\bar C$, implement additions by mixtures of unitary
+conjugations and use ordinary classical tail cells. Reset to the
+given preparations on the indicated inputs. Ignore coherences
+between active and tail blocks. The sum preserves trace. The
+initial density has stationary word probabilities but need not
+be invariant as a matrix. Average its successive unobserved
+iterates and take a convergent subsequence. Every iterate has
+the same word probabilities, so a limit gives the required
+stationary instrument in the same dimension.
+
+\subsection{Reading from either end}\label{s:two}
+Let $p[w]$ denote a word probability for either of two sources.
+Use the maximum of the two log discrepancies
+\[
+  d_{\pm}(P,Q)=\sup_{w,i}\max\left\{
+     \left|\log\frac{P[wi]Q[w]}{Q[wi]P[w]}\right|,
+     \left|\log\frac{P[iw]Q[w]}{Q[iw]P[w]}\right|\right\}.
+\]
+We claim
+\begin{equation}\label{eq:bi}
+                       d_{\pm}(P_\xi,P_0)=O(\xi).
+\end{equation}
+Call a step a reset if its output distribution is fixed independent
+of the input within its known mode, and independent of $\xi$.
+The mode is known from the preceding letter. Thus $J,W$ always
+reset. The other active letters reset from a tail. Either test
+resets from a tail, and either $D$ letter resets from an active
+state. Between resets there can be at most one test from an
+active angle. Indeed such a test enters the tails, where the only
+nonresetting steps are the two weighted permutations.
+
+For any fragment with at most $j$ tests from active states and
+common initial law, its probability changes by factors between
+$\exp(-Kj\xi)$ and $\exp(Kj\xi)$ for an absolute $K$. This
+follows path by path from the relative bounds following
+\eqref{eq:u}, including the case of a zero transition. In a
+forward conditional cancel the prefix through the last known
+reset in $w$. The remaining numerator and denominator each use
+at most a bounded number of tests from active states, regardless
+of length. For a backward conditional cancel the suffix strictly
+after the first reset recognizable within $w$ itself. The law
+immediately after that step is common for $iw$ and $w$.
+In both arguments the first letter of $w$ may have unknown input
+mode and a single letter may be appended or prepended. Even
+allowing one test for each of these, one between resets and one
+at the reset gives a bound of four. If there is no such reset,
+the bound applies to the whole word. This proves \eqref{eq:bi}.
+
+\section{A lower bound for all predictors}\label{s:lower}
+Only the words $J G^k C D^n$ and their prefixes will be needed.
+In units with all letter weights multiplied by 36 their target
+masses are
+\begin{equation}\label{eq:words}
+     JG^k:\ 1,\qquad JG^k CD^n:\ 1+(r^n-1)u_\xi(k\omega).
+\end{equation}
+A finite classical predictor has a fixed gap. Indeed let $\delta$
+bound the errors in these scaled next-letter ratios. If $\delta$
+is small, the masses after $J G^k$ have positive leading modulus
+and the mass after appending $C$ is comparable. Project onto the
+target rotation by taking the leading exponential and polynomial
+order in $k$ and averaging against continuous tests of $k\omega$.
+All leading phases in a nonnegative model are roots of unity,
+as in \cite[Section 3.1]{clock}. Explicitly keep the vertices of
+the transition graph on paths from the initial support to each
+readout. A component of maximal spectral radius contributes at
+that exponential rate on some progression by nonnegativity and
+Perron--Frobenius. At that modulus every phase in the retained
+graph is a root of unity. Thus only constants survive the
+projection, since no nonzero target character is torsion.
+For each fixed $n$ the lower and upper ratio bounds make the
+projected masses strictly positive, by comparison with $JG^k$.
+Pass the inequalities to the projected constants. Their ratio for
+the next $D$ must be within $\delta$ of both 1 (at the origin)
+and a number tending to $r$ as $n\to\infty$ (at any fixed
+positive response). This proves the gap uniformly in $\xi$.
+
+\subsection{Few amplitudes, with no bound on frequency}\label{s:compress}
+We detail the quantum projection, including the effect of errors.
+Take an $m$-dimensional predictor for $P_0$ with per-letter
+error at most $\delta$ in the scaled ratios, $0<\delta<1/4$.
+Normalize after $J$ and use the scaled CP maps. Let $X_k$ be
+the unnormalized state after $k$ further $G$ letters, with
+$\tau_k=\tr X_k$. We have
+\[
+      1-\delta\le\tau_{k+1}/\tau_k\le1+\delta .
+\]
+The following conclusions use the peripheral CP argument of
+\cite[Section 2]{robust} and the amplitude count of
+\cite[Section 3.2]{clock}. We recall the steps to keep the
+constants independent of the matrices.
+
+Let $c^k k^l$ be the leading order of $X_k$ in Jordan form.
+The leading sum $S(k)$ of matrix-valued unit phases is nonzero
+and positive semidefinite at each $k$ by simultaneous recurrence
+and independence of the eigenvectors. In particular
+$1-\delta\le c\le1+\delta$, by the trace bounds.
+Its mean $B$ contains every $S(k)$ on its support and is an
+eigenmatrix with eigenvalue $c$. Conjugate on that support by
+$B^{1/2}$ and divide the map by $c$ to make it unital. On the
+range of the peripheral projection it acts as an automorphism of
+a $C^*$-algebra $\bigoplus M_{d_i}(\C)$ with inherited order and
+norm. In detail the projection is a limit of powers by recurrence,
+and the product is ordinary multiplication followed by the
+projection. The Schwarz and inverse argument in
+\cite[lines 190--221]{robust} gives the automorphism.
+The images of the diagonal matrix units are positive contractions
+of norm one summing to the identity, hence have mutually orthogonal
+unit eigenvectors of eigenvalue one. Thus $\sum d_i\le m$.
+
+Choose $h$ the order of the permutation of the summands. Then
+$h\le2^m$ by the product of cycle lengths. On $k=h j$ each
+positive readout of $S(k)$ is a sum of terms
+$\tr A V^j R V^{-j}$ with $A,R\succeq0$ and $V$ unitary
+on a summand. Split $A,R$ into rank-one parts and diagonalize
+$V$. This expresses each reading as squared amplitudes using a
+common list of at most $\sum d_i$ unit phases. Average against
+continuous tests of $\theta=jh\omega$. Within a summand group
+the phases whose ratios are $e^{i v\cdot h\omega}$ for
+$v\in\Z^5$. Cross terms from different groups disappear.
+In each group divide by a common phase. The remaining phases
+are characters of $\theta$, with one integer frequency per
+original phase, uniquely by density. There is thus one list of
+at most $m$ frequencies for the projected trigonometric squares
+of \emph{all} positive readouts. The argument first uses character
+tests and then uniform density. The lower Jordan terms disappear
+after division by $c^k k^l$.
+
+Denote by $A(\theta)$ the projected trace and by $U_n(\theta)$
+the projected mass with $CD^n$ appended, multiplied by $r^{-n}$.
+Normalize both by the mean of the trace, which is positive.
+They are nonnegative, with $\int A=1$. Projecting the trace
+bounds at distance $h$ gives
+\begin{equation}\label{eq:inv}
+       \big((1-\delta)/c\big)^h A(\theta)
+       \le A(\theta+h\omega)
+       \le\big((1+\delta)/c\big)^h A(\theta).
+\end{equation}
+Indeed the normalized state at $k+h$ has leading part
+$c^h S(k+h)$ when divided at the order for $k$.
+The exact scaled conditional probabilities along $CD^n$ are
+at least one. Multiplying their relative error bounds and
+projecting against nonnegative tests gives
+\begin{equation}\label{eq:close}
+   (1-\delta)^{n+1} A W_n
+        \le U_n\le (1+\delta)^{n+1} A W_n,\qquad
+      W_n=u_0+r^{-n}(1-u_0).
+\end{equation}
+All the projected inequalities hold everywhere by continuity.
+
+\subsection{How to discard high frequencies}\label{s:discard}
+We claim $\delta\ge \exp(-C m)$ for a fixed $C$. We can assume
+$h\delta\le1/4$, since otherwise this already follows. From
+\eqref{eq:inv} and the normalization,
+\[
+   |e^{i k\cdot h\omega}-1|\,|\widehat A(k)|\le C h\delta .
+\]
+For the chosen algebraic phases the fixed-logarithm
+Baker--W\"ustholz theorem \cite{BW} gives
+\[
+         |e^{i v\cdot\omega}-1|\ge
+                 c_0(1+\|v\|_\infty)^{-C_0}\quad (v\ne0).
+\]
+Indeed take the linear form in the five fixed logarithms and
+$\log(-1)$ by subtracting the nearest integral period. The added
+coefficient is $O(\|v\|_\infty)$ and the form is nonzero by
+multiplicative independence. Consequently
+\begin{equation}\label{eq:low}
+       |\widehat A(k)|\le e^{C m}\delta
+          \qquad(0<\|k\|_\infty\le 10\cdot 3^m).
+\end{equation}
+We do not have such a bound at unrestricted frequencies.
+
+Take $n=\lceil\log_r(1/\delta)\rceil$, for $\delta$ sufficiently
+small. By \eqref{eq:close},
+$\|U_n-Au_0\|_1\le C\delta\log(1/\delta)$.
+Since $u_0$ has fixed support in $[-4,4]^5$, convolution of
+coefficients using \eqref{eq:low} and $\widehat A(0)=1$ gives
+\begin{equation}\label{eq:fourier}
+   |\widehat U_n(k)-\widehat u_0(k)|\le e^{C m}\sqrt\delta
+                   \qquad(\|k\|_\infty\le4\cdot3^m).
+\end{equation}
+
+The following operation is the reason the bound on the
+\emph{number} of frequencies suffices. Start with singleton
+clusters on the at most $m$ amplitude frequencies of $U_n$.
+Merge two clusters whenever a difference across them is in
+$[-4,4]^5$, or equals a difference already present inside any
+one cluster. Stop when neither rule applies. The largest diameter
+after $j$ mergers is at most $4\cdot3^j$ in the sup norm.
+Indeed the joining pair has distance at most the larger of
+four and the old maximum diameter.
+
+In the positive semidefinite Gram matrix for $U_n$, delete the
+blocks between distinct final clusters. This preserves positivity.
+Every Fourier coefficient in the small box is preserved. Every
+other coefficient is either preserved in full or deleted in full,
+by the second merging rule. Thus a cancellation at a frequency
+outside the box is never partially undone. Translate the frequencies
+in each cluster by one of its members to put them in
+$[-4\cdot3^m,4\cdot3^m]^5$, without changing the resulting sum of
+squares $U'$. By \eqref{eq:fourier} and the at most $m^2$ retained
+differences,
+\[
+                      \|U'-u_0\|_\infty\le e^{C' m}\sqrt\delta .
+\]
+Lemma~\ref{l:jet} proves the claim after changing the constant.
+Since this holds for every positive error bound on the predictor,
+it excludes exact prediction as well.
+
+The proof gives the logarithmic lower bound for approximating
+$P_0$ and, by \eqref{eq:bi}, for exact generation of $P_\xi$.
+The construction and \eqref{eq:bi} give the matching upper
+bounds. No assumption that a generator of the approximant shares
+the given hidden-state description entered the lower bound.
+
+\section{A binary transfer with one register}\label{s:code}
+We give the details because two possible losses matter here.
+A bound on the next bit for a single source need not compare
+the histories under two different sources. Also taking a tensor
+power of the memory, as in the general coding lemma of
+\cite{binary}, would lose the logarithmic upper bound.
+
+\subsection{Non-overlapping words}\label{s:words}
+Use $L=11$. Take the first 36 words in lexicographic order of
+the form $0001\,v\,1$ where $v$ has length six and avoids $000$.
+There are 44 choices before restriction. No nonempty proper
+suffix of any codeword is a prefix of any codeword. For lengths
+at most three use the final one. For longer lengths use uniqueness
+of the initial triple zero. Write the selected words as $c_i$.
+
+Given a stationary one-dependent source $P$ on the 36 letters,
+sample independent two-sided fair bits $X$. Independently
+interleave $L$ independent copies of $P$ to give labels $Z_t$ on
+the residues modulo $L$. Replace each codeword starting at $t$
+in $X$ by $c_{Z_t}$. The starts are at least $L$ apart and are
+unchanged by all replacements. Write $Y_P$ for this stationary
+process. A bit at $j$ uses fair bits on $[j-L+1,j+L-1]$ and
+labels on $[j-L+1,j]$. Sets of labels at distances greater than
+$L$ are independent across the sets by one-dependence within each
+residue. Thus $Y_P$ has dependence range at most $2L-1=21$.
+For concatenated words,
+\begin{equation}\label{eq:decode}
+          Y_P[c_{i_1}\cdots c_{i_n}]
+                       =(36\,2^{-L})^n P[i_1\cdots i_n] .
+\end{equation}
+Indeed all the indicated starts must already be eligible in $X$,
+and no other eligible start can touch the interval. Their labels
+are consecutive in one copy of $P$.
+
+\subsection{Continuity in both sources}\label{s:continuity}
+For a finite interval $I$ let $S$ be the codeword starts of $X$
+whose codewords intersect $I$ and $e_t$ their original labels.
+The density formula of \cite{binary} in this setting is
+\[
+  Y_P[w]=2^{-|I|}\mathbb E\!\left[
+       36^{|S|}\Pr_P(Z_t=e_t\ \forall t\in S)
+                         \ \middle|\ X_I=w\right].
+\]
+For a direct proof take the full fair window enlarged on either
+side by $L-1$ bits. Before conditioning on $w$, partition all
+windows into classes under arbitrary replacements at the starts
+in $S$. Non-overlap ensures that $S$ is unchanged. In a class let
+$E_w$ be the set of complete label assignments compatible with $w$,
+possibly empty. Given this class the probability of the observed
+word after replacement is
+\[
+  \sum_{e\in E_w}\Pr_P(Z_S=e)
+   =\sum_{e\in E_w}36^{-|S|}\big[36^{|S|}\Pr_P(Z_S=e)\big].
+\]
+The factor $36^{-|S|}$ is the probability of each original
+assignment in the fair class. Thus the right side is the fair
+average of the displayed density times $\mathbf 1_{\{X_I=w\}}$.
+In particular a partly observed codeword sums \emph{all} compatible
+labels, even for a single visible bit. Average over classes and
+then condition to obtain the formula. This proves full support.
+
+The label probability on any fixed $S$ factors as a product over
+maximal runs with consecutive spacings exactly $L$. Within a
+residue, a gap of at least two indices gives independence, and
+members spaced by exactly $L$ have no intervening start. Thus
+the factor for adjoining a new start to the right is an ordinary
+forward conditional, possibly with empty history. Adjoining on
+the left uses a backward conditional.
+
+Apply the formula to $wb$ on $I=[1,n+1]$, where $|w|=n$,
+$b=0,1$. Couple the two completions with all other bits equal.
+All starts through $n+1-L$ are common, and in the remaining
+$L$ positions at most one start is added. Thus for relative
+source bounds $1\pm\eta$ the expected densities for either bit
+lie between $1\pm\eta$ times a common positive value. Normalizing
+the two gives the asserted $(1\pm\eta)/2$ bounds.
+
+For two one-dependent sources $P,Q$ we have
+\begin{equation}\label{eq:forward}
+   \sup_{w,b}\left|\log\frac{Y_P[wb]Y_Q[w]}{Y_Q[wb]Y_P[w]}\right|
+                                        \le4d_{\pm}(P,Q).
+\end{equation}
+In every completion for either bit, the starts wholly inside
+$[1,n]$ and their labels are fixed by $w$. Their joint likelihood
+ratio is the same positive number for every completion. At most
+one further start crosses the left boundary and at most one
+meets the final bit, including the possibility of a single start
+doing both. Add these in turn at the corresponding ends. The
+ratio of the two densities divided by the common number is
+between $\exp(\pm 2d_{\pm}(P,Q))$ by the factorization above.
+Take expectations and normalize over the two bits. The common
+number cancels, giving \eqref{eq:forward}. This is the use of
+the backward estimate. A product of separate forward bounds over
+the entire interior could grow with $n$.
+
+Reversing the two ends gives the same bound on backward
+conditionals. Conversely take ratios in \eqref{eq:decode} and
+telescope over the $L$ individual bits, in either direction.
+Consequently
+\[
+    L^{-1}d_{\pm}(P,Q)\le d_{\pm}(Y_P,Y_Q)\le4d_{\pm}(P,Q).
+\]
+This comparison holds for arbitrary full-support stationary
+one-dependent inputs to the code.
+
+\subsection{Simulating the runs}\label{s:register}
+By the same factorization, for each maximal run one can instead
+draw fresh consecutive symbols from one register initialized at
+stationarity, independently across runs. The fair schedule is
+independent of the draws. All runs are finite almost surely,
+since consecutive disjoint blocks are eligible with probability
+$36\,2^{-L}<1$ independently.
+
+A finite implementation keeps the next $L$ fair bits, shifts
+by one at each output and appends one independent fair bit.
+If a codeword starts, apply one source instrument step, output
+the first bit of the indicated word and store its remaining
+suffix. While the suffix lasts output its bits and leave the
+register unchanged. When free with no new start, output the
+original bit and reset the register to the initial state. Thus
+consecutive starts use the same register and a gap costs just a
+reset. For a quantum model keep the finite control as diagonal
+blocks. Each transition is CP and the sum preserves trace.
+The Hilbert dimension increases by a constant factor.
+
+For clarity the stationary initialization can be obtained directly.
+Average the finite fair window containing the next $L$ bits and
+the preceding $L-1$ bits. This determines whether there is a
+pending codeword. With none pending take the stationary column.
+With a pending word use each possible label, storing its remaining
+suffix and the source column after that label applied to the
+stationary column, unnormalized. All earlier labels have summed
+out to the stationary column since the sum of source maps fixes
+it. This law is invariant under the step just described. The
+same formulas apply to a linear presentation with stationary
+column and mass row, using the rank-one reset given by their
+product. They preserve rational polynomial data and increase
+linear dimension by only a constant factor depending on the code.
+
+Finally from any binary predictor take letter maps
+$(2^L/36)T_{c_i}$ without changing dimension. By \eqref{eq:decode}
+and telescoping the $L$ conditional factors, binary error
+$\zeta\le1$ gives source error at most
+$(2^L/36)L2^{L-1}\zeta$, since all factors are at most two.
+This transfers both lower bounds. The single-register simulation,
+\eqref{eq:bi} and \eqref{eq:forward} give the upper bounds for
+$Y_{P_\xi}$, completing Theorem~\ref{t:main}.
+
+\subsection{Exact memory under the code}\label{s:exact}
+For any such input the least dimension of a stationary quantum
+instrument is preserved up to a constant factor. The upper bound
+is the simulation. For the reverse direction \eqref{eq:decode}
+gives exact CP maps of the coded dimension. We justify passing
+from these to a stationary instrument without increasing dimension.
+
+In any exact CP predictor let $T$ be the sum of the maps and $X_w$
+the column after $w$. Consistency gives
+$\tr T^n X_w=\tr X_w$. Restrict to the sum of the supports of the
+$X_w$, preserved by all Kraus operators since every image contributes
+positively to some $X_{wi}$. A finite sum of the columns is positive
+definite there. Hence the positive matrices $(T^*)^n I$ are bounded
+by pairing with that sum. A limit point $E$ of their arithmetic
+averages is fixed by $T^*$ and $\tr E X_w=\tr X_w$.
+Each Kraus operator preserves $\ker E$ by positivity. Compress to
+its orthogonal complement and change the state coordinate by
+$X\mapsto E^{1/2} X E^{1/2}$. This gives a trace preserving sum,
+with the same word probabilities. Average unobserved iterates of
+the initial state as in Section~\ref{s:letters}. The argument also
+works on classical coordinates, with positive weights in place of
+a matrix effect.
+
+\section{Where the boundary may move}
+The proof separates three questions. A leading form can exclude
+arbitrarily accurate prediction. The next degree can instead
+exclude only exact generation. Finally the number of frequencies
+needed to hide the latter discrepancy can determine a sharp
+dimension cost even though no degree bound on the frequency labels
+is available. An open question is which higher-order failures
+still admit a logarithmic construction. The cancellation in
+\eqref{eq:tel} works because one dilation removes exactly the
+offending degree and the next Gram matrix can be made strictly
+positive.
+
+A second question is whether a binary one-dependent process can
+exhibit this behavior. The phase averaging used above exploits
+distinct letters whose sum erases the stored frequencies. The
+marker replacement preserves quantitative prediction costs but
+does not do this erasure in a single bit.
+
+\begin{thebibliography}{9}
+\bibitem{BW}
+A.~Baker and G.~W\"ustholz, \emph{Logarithmic forms and group
+varieties}, J. Reine Angew. Math. \textbf{442} (1993), 19--62.
+\bibitem{binary}
+J.~Gray, \emph{Hiding a finite-memory decision inside nearly fair
+bits}, \texttt{binary.tex}, Section 1, together with the refinement on the number of affected starts in
+\texttt{Finite-Memory-Refinements.md}.
+\bibitem{robust}
+J.~Gray, \emph{A uniform prediction gap against all finite quantum
+memories}, \texttt{robust.tex}, Sections 2--4.
+\bibitem{clock}
+\emph{The price of a singular clock}, \texttt{clock.tex},
+Section 3, scalar projection and counting quantum amplitudes.
+\bibitem{logs}
+\emph{The logarithm in a finite clock}, \texttt{logarithms.tex},
+Section 4, in particular the translated amplitude estimate.
+\end{thebibliography}
+\end{document}

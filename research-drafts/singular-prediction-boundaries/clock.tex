@@ -1,0 +1,686 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=.94in]{geometry}
+\usepackage{mathtools,amssymb,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\mc}{\mathcal}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\Rea}{Re}
+\title[The price of a singular clock]{The price of a singular clock\\
+Exact error at every finite memory size}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+A clock is run for an unknown number of ticks. A filter accepts its
+state and one repeatedly observes a further operation. We ask how
+well a finite quantum memory can predict the next ratio of masses
+when the target amplifies a power of the absolute sine. In Hilbert
+dimension $m$ the answer is a minimax problem over even polynomials
+of degree at most $2m-2$. It stays the same if the readout can
+change arbitrarily with the repetition count. A real linear clock
+of dimension $2m-1$ has precisely the same optimum. For the cubic
+cusp moderate amplification admits a sharp solution in dimension
+three. At strong amplification the best error over all finite
+dimensions is never attained, and the excess error is of the same order
+as the inverse cube of the dimension.
+\end{abstract}
+\maketitle
+
+\section{The experiment and its exact value}\label{s:value}
+Fix $\alpha/(2\pi)$ irrational, $s>0$, $r>1$, $0<\lambda<1/r$.
+For $k,n\ge0$ the target is
+\[
+    p(k,n)=\lambda\,\frac{1+r^{n+1}|\sin(k\alpha)|^s}
+                           {1+r^n|\sin(k\alpha)|^s}.
+\]
+This is the amplified conditional table of \cite{robust} with a
+possibly nonsmooth response. For large $n$, even a tiny positive
+response becomes visible. In particular a uniform approximation of
+the response in absolute error alone offers little control.
+
+A clock produces positive masses $w(k,n)$ and reports
+$w(k,n+1)/w(k,n)$. Its error is the largest absolute discrepancy
+(supremum over all integers $k,n\ge0$), divided by $\lambda$.
+The following models will be compared.
+\begin{enumerate}
+\item The quantum clock has a density matrix $\sigma$ in dimension
+$m$ and three completely positive (CP) maps $T,C,D$ there.
+It gives $w(k,n)=\tr D^n C T^k\sigma$. One may require
+\begin{equation}\label{eq:cond}
+             \inf_k \frac{\tr CT^k\sigma}{\tr T^k\sigma}>0 .
+\end{equation}
+There is no constraint on the sum of the maps. These are predictions
+of the given ratios, without a demand to realize a stationary process.
+\item A quantum clock with arbitrary readouts uses
+$w(k,n)=L_n(T^k\sigma)$ for any sequence of positive linear
+functionals. Only the clock is fixed. We do not impose
+\eqref{eq:cond} here.
+\item A linear clock of real dimension $b$ uses $w(k,n)=L_n(A^k v)$,
+with any real matrix, vector and sequence of real linear functionals.
+Only the displayed masses must be positive.
+\end{enumerate}
+
+Put
+\[
+ a=r^{1/s},\qquad p(x)=\frac{1+r |x|^s}{1+|x|^s}.
+\]
+For $m\ge1$ define
+\begin{equation}\label{eq:value}
+ E_m=\min_{\rho>0,\,Q}
+  \sup_{x\ge0}\left|\rho\,\frac{Q(ax)}{Q(x)}-p(x)\right|,
+ \quad Q\in\R[x]\text{ even},\quad Q>0\text{ on }\R,\quad
+                   \deg Q\le 2m-2 .
+\end{equation}
+
+\begin{theorem}\label{t:decision}
+The minimum error in quantum dimension $m$ equals $E_m$,
+with or without \eqref{eq:cond}, even with arbitrary readouts.
+In real linear dimension $b$ it equals $E_{\lceil b/2\rceil}$.
+A minimizing polynomial gives a quantum clock with one Kraus
+operator per map and satisfying \eqref{eq:cond}. In the linear
+model one fixed update after the clock also suffices.
+For rational $s$ and algebraic $r$ every $E_m$ is effectively
+real algebraic.
+\end{theorem}
+
+\begin{theorem}\label{t:price}
+Write $E_\infty=\inf_m E_m$. Then
+\begin{equation}\label{eq:discrete}
+  \min_{j\ge0,\ j\ {\rm even}}\frac{|a^j-r|}{1+a^j}
+              \ \le E_\infty\le 1 .
+\end{equation}
+Exact prediction in some finite dimension is possible precisely
+for even integer $s$, when the least quantum dimension is $1+s/2$.
+If $E_\infty<1$ it is attained. The infimum is computable to
+arbitrary precision for rational $s$ and algebraic $r$.
+
+For every fixed $s$ other than an even integer, all sufficiently
+large $a$ satisfy
+\[
+              E_m>1,\qquad E_m-1=\Theta_{s,r}(m^{-s}).
+\]
+For $s=3$ this holds for $a\ge7$. At the other end, for
+$1<a\le17/5$ and $s=3$,
+\[
+             E_\infty=E_3=\frac{a^4-a^3}{1+a^4},
+                   \qquad E_2>E_3 .
+\]
+\end{theorem}
+
+For example, at $r=8$ the cubic costs $8\lambda/17$ in absolute
+error. At $r=343$ the infimum is $\lambda$ and no finite memory
+attains it. This change is invisible in the test for exact prediction.
+For comparison a classical clock using nonnegative matrices and
+nonnegative readouts always has minimum error $(r-1)/2$ in our
+normalized units, irrespective of size.
+
+Here are the key steps. Keep only the frequencies that follow the
+given rotation. Zoom in on the resulting functions, normalizing each
+on a fixed interval. Allow the readout at the next time to be unrelated
+to the current one. A convex fixed point supplies one polynomial
+comparable to its own dilation. Finally implement that polynomial
+by a change of norm on a space of amplitudes. It is essential to
+count amplitudes before taking pairwise products.
+
+\section{A dilation from arbitrary successive choices}\label{s:fixed}
+A finite-dimensional space of real or complex analytic germs at zero
+will be used only through a simple property. Choose a basis with
+distinct orders of vanishing by eliminating the first nonzero Taylor
+term successively. Analyticity rules out a nonzero flat remainder.
+If a space is spanned by $h$ distinct exponentials $e^{ij\theta}$,
+the orders are at most $h-1$ by the Vandermonde determinant.
+
+\begin{lemma}\label{l:dilate}
+Suppose nonzero real analytic functions $f_n$ are nonnegative
+near zero, all on one fixed neighborhood, and satisfy there
+\begin{equation}\label{eq:ineq}
+ |f_{n+1}(\theta)-p(a^n\sin\theta)f_n(\theta)|
+                                      \le\eta f_n(\theta),\qquad 0\le\eta<r .
+\end{equation}
+Assume the germs are in a fixed finite-dimensional space with
+orders bounded by $N$. Alternatively, assume they are sums of
+squared absolute values of members of a fixed finite list of
+finite-dimensional spaces, with the orders in each of these spaces
+at most $N/2$. Orders refer to nonzero members. Then some even
+polynomial $Q$ of degree at most $N$, strictly positive on $\R$,
+and some $\rho>0$ give cost at most $\eta$ in \eqref{eq:value}.
+\end{lemma}
+\begin{proof}
+Take $J=[-H,H]$ with $p(H)>\eta$. Omit finitely many initial times
+as needed. Put
+\[
+  b_n=\int_J f_n(a^{-n}x)\,dx>0,\qquad
+  F_n(x)=f_n(a^{-n}x)/b_n .
+\]
+The functions $F_n$ are precompact for locally uniform convergence,
+and all their limits are nonnegative polynomials of degree at most
+$N$ with integral one on $J$.
+
+Indeed in the first case replace a basis vector $b$ of order $j$
+by $a^{nj}b(a^{-n}x)$. These functions tend on compact sets to
+nonzero multiples of distinct monomials. The $L^1(J)$ norm
+therefore bounds the coefficient norm uniformly for large $n$ by
+compactness of the coefficient unit sphere. Here $\|F_n\|_1=1$.
+In the second case do this within each space of amplitudes.
+The integral Gram matrices of the rescaled bases have a common
+strictly positive lower bound. Writing $F_n$ as a sum of quadratic
+forms in these bases, their positive semidefinite coefficient
+matrices thus have bounded total trace. This proves the assertion
+also for sums with a varying number of terms.
+
+Let $d_n=b_{n+1}/b_n$. At $\theta=a^{-n}x$, \eqref{eq:ineq}
+compares $d_n F_{n+1}(ax)$ with $p(a^n\sin(a^{-n}x))F_n(x)$.
+The multiplier tends locally uniformly to $p(x)$. Integration over
+$J$ bounds $d_n$ above and away from zero. For the upper bound
+$\int_J F_{n+1}(ax)\,dx\ge1/a$. For the lower bound this integral
+is bounded above, and every limit $P$ of the first functions has
+\[
+                       \int_J (p(x)-\eta)_+P(x)\,dx>0
+\]
+since a nonzero polynomial cannot vanish on an interval.
+
+Take the convex hull $\mc R$ of the subsequential limits of
+$(F_n,d_nF_{n+1})$. This is compact in a finite-dimensional space.
+Every $(P,G)\in\mc R$ satisfies
+\[
+        |G(ax)-p(x)P(x)|\le\eta P(x) \qquad(x\in\R).
+\]
+Write $K$ for the first projection of $\mc R$. Each $G/\int_JG$
+belongs to $K$, since this holds for limit pairs and normalization
+of a convex combination is another convex combination of the
+normalized elements.
+
+There is a pair $(P,\rho P)$ in $\mc R$. Indeed take a finite open
+$\eps$-ball cover of $K$ with centers $P_i$ in $K$, a continuous
+subordinate partition of unity $\phi_i$ and lifts $(P_i,G_i)$ in
+$\mc R$. The map sending $P$ to $\sum_i\phi_i(P)G_i$, normalized
+to integral one, has a fixed point by Brouwer. At this point
+$\sum_i\phi_i(P)P_i$ is within $\eps$ of $P$. Take a limit as
+$\eps\downarrow0$ and use the strictly positive lower bound on
+$\int_J G$. This step replaces any hypothesis of a recurrence in $n$.
+
+Add $P(x)$ and $P(-x)$. The inequality persists by evenness of $p$.
+A positive real zero would propagate to all its forward dilates.
+Remove the power $x^j$ at zero, multiplying $\rho$ by $a^j$.
+The order $j$ is even by nonnegativity. Continuity now gives the
+conclusion at zero as well.
+\end{proof}
+
+The proof uses the scaling of the \emph{target} only through the
+limit of the multipliers. The polynomials are produced by the space
+of readings. In particular $|x|^s$ need not be a polynomial.
+
+\section{Keeping the frequencies of the clock}\label{s:phase}
+We prove the lower bounds in Theorem~\ref{t:decision}. We may assume
+$\eta<r$, since the constant report $\lambda(1+r)/2$ has error
+$(r-1)/2$. Replace each $L_n$ by $\lambda^{-n}L_n$ while deriving
+the lower bounds. The new masses $w_n(k)$ satisfy
+\begin{equation}\label{eq:seq}
+  |w_{n+1}(k)-p(a^n\sin(k\alpha))w_n(k)|\le\eta w_n(k).
+\end{equation}
+
+\subsection{Scalar projection}
+Work throughout with the tail $n\ge n_0$, where $p(a^{n_0})>\eta$.
+Lemma~\ref{l:dilate} uses only this tail. For a real linear clock
+expand $w_{n_0}(k)$ in Jordan form. It is
+positive for all $k$. Let $c>0$ and $l\ge0$ be the leading modulus
+and polynomial degree. For each fixed $n$,
+\[
+       w_n(k)/(c^k k^l)=\sum_{\zeta} q_{n,\zeta}\zeta^k+o(1)
+                                                \qquad(k\to\infty),
+\]
+using at most $b$ fixed unit phases. Indeed
+$w_n(k)\le(r+\eta)^{n-n_0} w_{n_0}(k)$.
+A larger leading term is impossible because a nonzero sum of
+distinct phases has strictly positive Ces\`aro mean square.
+
+Average the left hand side against continuous tests of $k\alpha$,
+starting at $k=1$. For a character only matching phases survive.
+By uniform approximation this gives integration on the circle
+against the density
+\[
+       f_n(\theta)=\sum_{j:\ e^{ij\alpha}=\zeta}
+                             q_{n,\zeta}e^{ij\theta},
+\]
+where the sum runs over matching pairs. It is nonnegative. The
+first density is nonzero since the positive bounded normalized
+sequence has positive mean square and hence positive mean.
+Applying this to both sides of the two linear inequalities in
+\eqref{eq:seq}, with nonnegative continuous tests, gives
+\eqref{eq:ineq} everywhere. Since $p(a^n\sin\theta)>\eta$ on a
+nonempty interval for all $n\ge n_0$, nonvanishing propagates.
+Lemma~\ref{l:dilate} now gives a polynomial of degree at most $b-1$.
+The greatest even degree allowed is $2\lceil b/2\rceil-2$.
+
+If the clock, state and readouts are all entrywise nonnegative in
+some fixed real basis, only roots of unity can be leading phases.
+Indeed retain the vertices on paths from the support of $v$ to
+the support of $L_{n_0}$ in the nonnegative matrix. The largest
+spectral radius of a retained strongly connected component is $c$,
+by Perron--Frobenius applied between fixed entrance and exit paths
+along an available residue class. The reverse bound follows from
+block triangular form. All peripheral phases there are roots of
+unity. For a later readout use its own retained graph. Its leading
+modulus cannot exceed $c$, so again only such phases contribute.
+The only surviving frequency is constant. Thus $f_{n+1}/f_n$
+must be within $\eta$ of both $1$ and $p(a^n)$, giving the claimed
+classical optimum by letting $n$ tend to infinity.
+
+\subsection{Counting quantum amplitudes}\label{s:amplitudes}
+A direct application to Hermitian matrices would give the much weaker
+degree bound $m^2-1$. We keep the amplitude spaces separate.
+
+First remove invisible states. Let $W$ be the space of vectors $u$
+for which $L_n(T^j(uu^*))=0$ for all $n\ge n_0$ and $j\ge0$.
+It is an intersection of kernels of positive semidefinite matrices.
+Each Kraus operator preserves it, since the corresponding sum of
+nonnegative terms vanishes for $j+1$. Compress to $W^\perp$.
+For its orthogonal projection $P$ each Kraus operator $A$ satisfies
+$PA=PAP$, and the readouts are supported on $W^\perp$. Thus every
+tail mass is unchanged. The compressed initial matrix is nonzero
+and can be rescaled. The compressed model has no invisible vector.
+
+Use the peripheral argument of \cite[Peripheral dynamics]{robust}
+through its construction of the automorphism. We spell out the
+points relevant to dimension and to removing \eqref{eq:cond}.
+Normalize $T^k\sigma$ by its own leading $c^kk^l$ in Jordan form.
+The leading sum $S(k)$ of unit phases is positive semidefinite
+for every $k$ by simultaneous recurrence. It satisfies
+$TS(k)=cS(k+1)$ and is not identically zero. Its mean $B$ has
+support containing all the $S(k)$, by positivity and recurrence
+on the compact group of phases. Since $T(B)=c B$, every Kraus
+operator preserves this support. Conjugating by $B^{1/2}$ there
+gives a unital CP map
+\[
+   U(X)=c^{-1}B^{-1/2}T(B^{1/2}XB^{1/2})B^{-1/2}
+\]
+and positive elements $S'(k)=B^{-1/2}S(k)B^{-1/2}=U^kS'(0)$
+in its peripheral space. No condition on the lower frequency of
+the filter has been used.
+
+This space is the range of a unital CP projection obtained as a
+limit of powers of $U$. With its Choi--Effros product it is a
+finite-dimensional $C^*$-algebra with inherited order and norm,
+and $U$ acts by an automorphism \cite[lines 190--221]{robust}.
+Write it as $\bigoplus_i M_{d_i}(\C)$. In fact
+$\sum_i d_i\le m$. The images of the diagonal matrix units are
+positive contractions of norm one summing to the identity.
+A unit vector with eigenvalue one for any one of them is killed
+by all the others, giving that many orthogonal vectors.
+
+A fixed power $U^h$ preserves each summand and acts there by
+unitary conjugation. The leading scalar term $L_{n_0}(S(k))$
+is nonzero for some $k$. Otherwise \eqref{eq:seq} makes all the
+$L_n(S(k))$ zero on this tail. Since $T^jS(0)=c^jS(j)$, any
+nonzero vector in the range of $S(0)$ would be invisible.
+Choose a progression $k=q+h i$ on which the leading term is
+not identically zero.
+
+For every tail readout the leading expression on this progression
+is a sum of terms
+\[
+             \tr(A_n V^i R V^{-i})
+\]
+in the summands, with $A_n,R$ positive semidefinite and $V$ unitary.
+Here the conjugation back by $B^{1/2}$ is included in the functional.
+Decompose the two matrices into rank-one parts and diagonalize $V$.
+The result is a sum of squared moduli of sums of at most $d_j$
+phases per amplitude in summand $j$.
+
+Average as in the scalar argument against tests of
+$\theta=q\alpha+ih\alpha$. Within each amplitude group its phases
+by the equivalence $\zeta/\xi=e^{ijh\alpha}$ for some integer $j$.
+Cross terms between different groups disappear. Within one group,
+factor out a common phase. The remaining terms are multiples of
+$e^{ij(\theta-q\alpha)}$. Thus the projected densities are sums
+of squared absolute values from a fixed finite list of spaces on
+at most $m$ frequencies each. Nonvanishing of the first density and
+propagation follow as before, since the progression is still dense.
+Use the second part of Lemma~\ref{l:dilate} to obtain $N=2m-2$.
+This proves the quantum lower bound.
+
+\section{Installing the polynomial}\label{s:install}
+Let $Q$ in \eqref{eq:value} have degree $2j$ and put
+$v(x)=(1,x,\ldots,x^j)^\top$. There is a real positive definite
+matrix $G$ such that
+\[
+        Q(x)=v(x)^\top G v(x),\qquad G_{lm}=0\quad(l+m\text{ odd})
+\]
+with indices starting at zero. Indeed
+$Q(x)/\|v(x)\|^2$ is bounded away from zero, including at infinity.
+Subtract a small multiple of $\|v\|^2$. The nonnegative univariate
+remainder is a sum of squares of polynomials of degree at most $j$,
+by factoring over $\C$. Add back the multiple of the identity in
+the Gram matrix and average under $x\mapsto-x$.
+
+In dimension $j+1$ prepare the uniform unit vector on the modes
+$0,2,\ldots,2j$. The clock is conjugation by the diagonal unitary
+giving each mode $l$ the phase $e^{il\alpha}$. One fixed matrix
+$H$ maps the resulting amplitude vector at angle $\theta$ to the
+column with entries
+\[
+  e^{i h_l\theta}\sin^l\theta,\qquad
+  h_l=\begin{cases}j&l\equiv j\pmod 2,\\j-1&l\not\equiv j\pmod 2,\end{cases}
+    \qquad 0\le l\le j .
+\]
+Indeed each entry uses only the chosen modes by the binomial
+formula, with the initial normalization absorbed in $H$.
+
+Take $G=R^*R$ with $R$ invertible. Use the two single Kraus
+operators
+\[
+            RH,\qquad
+        \sqrt{\lambda\rho}\ R\diag(1,a,\ldots,a^j)R^{-1}
+\]
+for $C$ and $D$ respectively. The phases $h_l$ agree within each
+parity block, so that
+\[
+             w(k,n)=(\lambda\rho)^n Q(a^n\sin(k\alpha)).
+\]
+In particular \eqref{eq:cond} follows from the positive minimum
+of $Q$ on $[-1,1]$. The arguments $a^n|\sin(k\alpha)|$ are dense
+in the positive half-line. Hence the error equals the cost in
+\eqref{eq:value}.
+
+For the real clock, the $2j+1$ coordinates $1$ and the sine and
+cosine at each of the $j$ positive even frequencies up to $2j$
+are obtained by planar rotations. A real linear map forms the
+even powers $1,\sin^2\theta,\dots,\sin^{2j}\theta$. Use the diagonal
+update with multipliers $\lambda\rho a^{2i}$ and read off the
+linear combination with the coefficients of $Q$. Extra dimensions
+in either construction may be left unused.
+
+\paragraph{Existence of the minimum.}
+A constant polynomial gives cost $(r-1)/2$. For any candidate of
+degree $e$ with cost $\eta<r$ the endpoints give
+\begin{equation}\label{eq:ends}
+                 |\rho-1|\le\eta,\qquad |\rho a^e-r|\le\eta .
+\end{equation}
+Thus in a minimizing sequence at fixed $m$, $\rho$ stays bounded
+above and away from zero. Normalize the coefficient vectors to
+norm one and take a subsequential limit after clearing $Q$ in the
+inequality. The limit is nonzero and nonnegative. Remove any zero
+at the origin as in Lemma~\ref{l:dilate}. We obtain an actual
+minimum. For rational $s$ a substitution $x=y^q$ using its
+denominator $q$ makes feasibility at a given tolerance a real
+closed field question. Quantifier elimination gives the stated
+effectivity. This completes Theorem~\ref{t:decision}.
+
+\section{What increasing the dimension buys}\label{s:limit}
+The inequalities \eqref{eq:ends} give
+\[
+                \eta\ge |a^e-r|/(1+a^e).
+\]
+Only an even integer exponent can give zero. In that case
+$Q(x)=1+x^s$ and $\rho=1$ work, proving the exact size assertion.
+Otherwise the lower bound is positive since the displayed
+sequence tends to one. If a cost $\eta<1$ is possible, then
+\begin{equation}\label{eq:degree}
+                 e\le\log_a\frac{r+\eta}{1-\eta}.
+\end{equation}
+In particular an infimum below one is attained. Once the upper
+bound one is proved, testing tolerances below one by this finite
+degree cutoff gives the computability assertion, by bisection.
+
+\subsection{Approaching one from above}\label{s:approx}
+We prove for all $s>0$ and $a>1$ that
+\[
+                         E_m\le 1+O_{s,r}(m^{-s}).
+\]
+Use the reciprocal coordinate $t=1/x$ and
+$g(t)=(r+t^s)/(1+t^s)$ for $t\ge0$. A positive even polynomial $P$
+of degree $e$ gives a candidate
+\[
+      Q(x)=x^eP(1/x),\quad \rho=r a^{-e},\qquad
+      \rho Q(ax)/Q(x)= rP(t/a)/P(t).
+\]
+Approximating $1+|t|^s$ only on a bounded interval suffices
+if we arrange the tail on the correct side.
+
+We use the elementary estimate that $|u|^\beta$, $\beta>0$,
+has even polynomial approximants of degree $2n$ with uniform
+error $O_\beta(n^{-\beta})$ on $[-1,1]$. Indeed for
+$c_j=\int_0^\pi\sin^\beta\theta\cos(2j\theta)\,d\theta$,
+integration of the derivative of
+$\sin^{\beta+1}\theta\cos((2j+1)\theta)$ gives
+\[
+                (2j+\beta+2)c_{j+1}=(2j-\beta)c_j .
+\]
+Hence $c_j=O_\beta((1+j)^{-\beta-1})$ by multiplying the ratios.
+The cosine series converges absolutely and $\cos(2j\theta)$
+is an even polynomial of degree $2j$ in $\sin\theta$.
+
+Take $T\ge1$ large and $\eps=1/(100r)$. By rescaling with
+$\beta=s/2$, an even polynomial $J$ of degree $d=O_{s,r}(T)$
+approximates $|t|^{s/2}$ within $\eps$ on $[-aT,aT]$.
+Thus $H=1+J^2$ approximates $1+|t|^s$ there to relative error
+at most $2\eps$. Set
+\[
+                  P(t)=H(t)+\eps(t/T)^{2N}
+\]
+with $N>d$ a sufficiently large constant times $T$, rounded up.
+Through $T$ the relative errors are at most $3\eps$, so the
+quotient $rP(t/a)/P(t)$ is within $1/2$ of $g(t)$. On $[T,aT]$
+it is a convex combination of $rH(t/a)/H(t)$ and $ra^{-2N}$.
+It is at most $g(t)+1/2$ and positive.
+
+On $t\ge aT$ the Chebyshev extremal bound outside an interval
+applied to $J$ gives
+\[
+ H(t/a)\le C_{s,r}T^s\left(2t/(aT)\right)^{2d}.
+\]
+This also holds when $t/a$ is still in the interval. Consequently
+\[
+       rP(t/a)/P(t)\le ra^{-2N}
+          +C_{s,r}\eps^{-1} T^s 2^{2d}a^{-2N}\le 1
+\]
+after the indicated choice of $N$. For all $t\ge T$,
+$g(t)\le 1+(r-1)T^{-s}$. This proves the estimate using
+$m=N+1$ and monotonicity.
+
+\subsection{A bound in the complex plane}\label{s:complex}
+We give the converse at strong amplification. Let $Q$ have degree
+$e$ and cost at most $1+\delta$ with $\delta\ge0$. Set
+$P(t)=t^eQ(1/t)$ and $h=\rho a^e/r$. By \eqref{eq:ends},
+$|h-1|\le(1+\delta)/r$. The cost bound becomes
+\begin{equation}\label{eq:rev}
+ \left|(1+|t|^s/r)P(t)-h(1+|t|^s)P(t/a)\right|
+            \le (1+\delta)(1+|t|^s)P(t)/r .
+\end{equation}
+On $|t|\le T$ it yields
+\begin{equation}\label{eq:growth}
+ P(t)\le K(1+|t|^s)P(t/a),\qquad
+          K=\frac{r+1+\delta}{r-1-\delta(1+T^s)}
+\end{equation}
+provided the denominator is positive. Normalize
+$\max_{|t|\le 1/a}P(t)=1$.
+
+\begin{lemma}\label{l:complex}
+Suppose $T\ge1$, $K\le 2$ and $u$ is a positive integer with
+$u\ge s+4$. For complex $z$ with $|z|\le R$ we have
+\begin{equation}\label{eq:complex}
+ |P(z)|\le 4\exp(eR/T)\prod_{j\ge0}(1+R/a^j)^u.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $1\le |t|\le T$ on the real line,
+$K(1+|t|^s)\le(1+t^2)^{u/2}$. For $|t|\le1$, $P(t)\le4$
+by the normalization and \eqref{eq:growth}. Iterating thus gives
+$|P(t)|\le4|V(t)|$ on $[-T,T]$, where
+\[
+                         V(z)=\prod_{j\ge0}(1-iz/a^j)^u .
+\]
+The product converges on compact sets and has no zero in the
+closed upper half-plane.
+
+Take $W(z)=(z+\sqrt{z^2-T^2})/T$ with the branch growing at
+infinity. It has modulus one on the interval and at least one
+above it. For $|t|>T$, the Chebyshev bound gives
+$|P(t)|\le4|V(T)|\, |W(t)|^e$ since $|V(t)|$ increases with
+$|t|$ on the real axis. Thus $|P/(VW^e)|\le4$ everywhere on
+the real boundary. The quotient decays at infinity in the upper
+half-plane because there each factor $|1-iz/a^j|$ is at least
+one and also at least $|z|/a^j$. Apply the maximum principle,
+use $|W(z)|\le R/T+\sqrt{1+R^2/T^2}\le\exp(R/T)$ and reflect.
+\end{proof}
+
+\subsection{Why sufficiently strong amplification changes the answer}
+Suppose there is no uniform positive lower bound on
+$m^s(E_m-1)$ for all sufficiently large $a$, with $s$ fixed
+and not an even integer. Then for $a_i\to\infty$ there are
+candidates of degrees $e_i\le 2m_i-2$ with costs at most
+$1+\delta_i$, where $\delta_i>0$ and $m_i^s\delta_i\to0$.
+Use $T_i=\delta_i^{-1/s}$. The numbers $K_i$ tend to one and
+$e_i/T_i\to0$. Lemma~\ref{l:complex} gives local boundedness on
+the complex plane. Pass to an entire limit along a subsequence
+by Montel's theorem. The maxima on the shrinking normalization
+intervals show that its value at zero is one. For any fixed real
+$t$, \eqref{eq:rev} now forces its value to be $1+|t|^s$.
+This function is not analytic at zero, a contradiction.
+
+The same argument bounds the dimension even if the reading
+functionals are all chosen independently. We next give explicit
+thresholds for the example that led to this calculation.
+
+\section{Cubic thresholds}\label{s:cubic}
+\subsection{A sharp clock of dimension three}\label{s:small}
+Now $s=3$. The discrete minimum in \eqref{eq:discrete} is
+$\gamma=(a^4-a^3)/(1+a^4)$, attained only at $j=4$.
+Indeed only $2,4$ need comparison by monotonicity on the two
+sides, and $1+a^4>a+a^3$. Take
+\[
+       Q(x)=1+b x^2+c x^4,\qquad \rho=1-\gamma ,
+       \qquad
+ \begin{array}{c|cc}
+             & b & c\\\hline
+ 1<a\le 3/2 &1&1\\
+ 3/2\le a\le17/5&13/9&33/14
+ \end{array}
+\]
+Either choice works at the common endpoint. Define
+\[
+  D=(1+a^4)(1+a+a^2),\qquad A=(1+a^3)(1+a)/D,\qquad B=2a^3/D .
+\]
+After clearing the positive denominators $Q(x)(1+x^3)$ and
+dividing by $r-1$, the lower and upper slacks at error $\gamma$
+are $x^2 L$ and $U$, where
+\begin{align*}
+ L &= bA-x+c(1+B)x^2-b(1-A)x^3+cB x^5 ,\\
+ U &= B+b(B-A)x^2+(1+B)x^3-c x^4+b(1+B-A)x^5 .
+\end{align*}
+Both are nonnegative for all $x\ge0$ on the indicated intervals.
+For reproducibility here is the finite rational certificate in
+\texttt{clock\_check.py}. On $a\in[l,h]$ substitute
+$a=(l+h z)/(1+z)$ in $DL,DU$ and multiply by $(1+z)^6$.
+Divide the coefficient of $z^i x^j$ by
+$\binom6i\binom5j$. These are the Bernstein coefficients on the
+unit square with variables $z/(1+z),x/(1+x)$, after division by
+$(1+z)^6(1+x)^5$.
+
+Bisect alternately, starting with $x/(1+x)$, stopping at a
+nonnegative coefficient array. A line of coefficients splits by
+successively averaging neighbors, taking the left and right edges
+of the resulting triangle in increasing parameter order. The
+binomial theorem gives the two restricted Bernstein expansions.
+In table order this yields $2,2$ and $14,11$ rectangles for
+$L,U$. Nonnegativity on each follows from the nonnegative basis.
+This proves the sharp value and the strict dimension threshold.
+
+\subsection{A four-point obstruction at strong amplification}\label{s:large}
+Here take $0<\delta\le .005$ and $T=(.005/\delta)^{1/3}$.
+Suppose $e/T\le 1/5000$ and a candidate of degree $e$ has
+cost at most $1+\delta$. Use \eqref{eq:rev}--\eqref{eq:growth}
+with $K$ enlarged to $1.006$, valid since $r\ge343$.
+Write $l=1.002$. In Lemma~\ref{l:complex} we can now replace
+the constant $4$ and the product by
+\[
+                    K \prod_{j\ge0}(1+lR/a^j)^3 .
+\]
+Indeed $P(t)\le K(1+|t|^3)\le K(1+l^2t^2)^{3/2}$ through one,
+and for $|t|\ge1$,
+$K(1+|t|^3)\le(1+l^2t^2)^{3/2}$. For the last inequality
+$l^3>K$ and $(1+y^2)^{3/2}-y^3$ increases for $y\ge1$ from a
+value exceeding $K$. The same proof works with factors
+$(1-ilz/a^j)^3$. In particular on $|z|=R$,
+\[
+ |P(z)|\le K(1+lR)^3(1+lR/7)^3
+                     \exp\big(R/5000+3lR/42\big).
+\]
+
+Write $P(t)=\sum p_j t^j$. The Cauchy coefficient bounds at
+$R=5,16$ respectively give
+\[
+                  |p_4|<2.6,\qquad \sum_{j\ge6}|p_j|<.034 .
+\]
+For the second use the geometric tail with ratio $1/16^2$.
+Since $0\le P(1)\le 2K$ and $0\le P(0)\le1$, we have
+$|p_2|<4.7$. The normalization on $[-1/a,1/a]$ gives $p_0>.9$.
+
+Use the functional
+\[
+          \Delta f=10 f(0)-15 f(1/3)+6 f(2/3)-f(1).
+\]
+It kills $1,t^2,t^4$ and takes values $2/9,-66/243$ on $t^3,t^5$.
+Its absolute value on $t^j$ for $j\ge6$ is at most one by
+substitution. Thus
+\[
+ \left|\Delta\big[P(t)-hP(t/a)\big]\right|<.034 ,
+\]
+since $0<h/a^j<1$ for $j\ge6$. Let $S_j$ denote the sum with
+all signs positive on $t^j$. In $\Delta[h t^3P(t/a)]$ the
+constant coefficient of $P$ contributes
+\[
+                      h p_0\cdot 2/9>.199 .
+\]
+The absolute value of the rest is less than
+\[
+           (1+1.005/343)\left(\frac{5\cdot66}{49\cdot243}
+                                 +\frac{3S_7}{49^2}\right)<.030 .
+\]
+On the other hand, \eqref{eq:rev} on $0\le t\le1$ gives
+\[
+ \left|\Delta\big[P(t)-h(1+t^3)P(t/a)\big]\right|
+ \le\frac K{343}
+       \big(1.005 S_0+3.01 S_3+2.005 S_6\big)<.134 .
+\]
+This contradicts $.199-.030-.034>.134$.
+
+All these rational comparisons, using an upper Taylor bound on
+the two exponentials, are included in \texttt{clock\_check.py}.
+In particular choosing $\delta=.005/(10000m)^3$ rules out cost
+$1+\delta$ or smaller in dimension $m$. Together with
+Section~\ref{s:approx} this proves Theorem~\ref{t:price}.
+
+\section{What the clock does and does not decide}
+The scalar projection and the normalized convex relation apply to
+other analytic families whenever the rescaled target has a limit.
+There are two extra ingredients in the exact formula. The response is
+globally a function of the same rescaled sine, and every strictly
+positive univariate polynomial has a positive definite Gram
+representation in the full monomial vector. Neither follows in several
+variables. Even an exact local obstruction alone gives no upper bound
+for unrelated singularities of a global target.
+
+The cubic calculation leaves a concrete question. Determine the
+amplifications between $17/5$ and $7$ in the variable $a$ where the
+infimum first ceases to be attained, and decide whether the transition
+is unique. Formula~\eqref{eq:value} gives every finite-size optimum
+there. The degree cutoff \eqref{eq:degree} degenerates precisely at
+the borderline error one.
+
+\begin{thebibliography}{9}
+\bibitem{robust}
+J.~Gray, \emph{A uniform prediction gap against all finite quantum
+memories},
+\href{https://github.com/Jason1649/Math/blob/9e7492dedf2bf3e03b83c8284b090618ffdc0c99/research/realization-limits/robust.tex\#L96-L340}
+{Section 2, local obstruction, peripheral dynamics and scaling}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,691 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=.94in]{geometry}
+\usepackage{mathtools,amssymb,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\mc}{\mathcal}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diag}{diag}
+\title[The logarithm in a finite clock]{The logarithm in a finite clock\\
+Which continuous responses can a memory predict?}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+A dense rotation tests a continuous nonnegative function on the
+circle. After the test a repeated observation amplifies its value.
+We characterize uniform approximability of the resulting predictions
+by finite memories. Apart from the zero function the zeros must be
+finite. At each one the function must be asymptotic to a positive
+constant times an even power of distance times an integer power of
+its logarithm, with the same constant from both sides. No regularity
+beyond continuity is assumed. Signed linear updates and completely
+positive updates give the same class. At a quadratic zero an irrational
+power of the logarithm makes every fixed finite update as bad as a
+constant, while a time-dependent readout can be arbitrarily accurate.
+The criterion also holds for all finite histories of a stationary
+four-symbol process.
+\end{abstract}
+\maketitle
+
+\section{The criterion}\label{s:main}
+Let $h:\T=\R/2\pi\Z\to[0,\infty)$ be continuous. Fix
+$\alpha/(2\pi)$ irrational, $r>1$, $0<\lambda<1/r$ and write
+\[
+       p(v)=\frac{1+rv}{1+v},\qquad
+       p_{k,n}=\lambda p(r^n h(k\alpha)),\qquad k,n\ge0 .
+\]
+Think of $k$ ticks, a filter, and $n$ repetitions of a second
+operation. A predictor supplies positive masses $w(k,n)$ and
+reports $w(k,n+1)/w(k,n)$. The error is its supremum discrepancy
+from $p_{k,n}$, divided by $\lambda$. A finite linear predictor has
+\[
+                 w(k,n)=L D^n C T^k v
+\]
+with real matrices, row and column of compatible sizes. Only the
+masses have to be positive. In the quantum model the maps are
+completely positive (CP) on matrices, $v$ is a density matrix
+and $L$ is trace. All dimensions are finite and may grow with
+accuracy. No bound on the sizes of matrix entries is required.
+
+\begin{theorem}\label{t:main}
+The following are equivalent.
+\begin{enumerate}
+\item Finite linear predictors achieve arbitrarily small error.
+\item Finite quantum predictors achieve arbitrarily small error,
+even with $T$ unitary conjugation on the initial clock,
+$\tr C T^k v=1$ for all $k$, and $\tr D X\le q\tr X$ for $X\succeq0$
+with any prescribed $\lambda r<q<1$.
+\item Either $h\equiv0$, or $h$ has finitely many zeros and at
+each zero $z$ there are an integer $d\ge1$, an integer $\beta$
+of either sign or zero, and $b>0$ such that
+\begin{equation}\label{eq:shape}
+  h(z+t)\sim b\,|t|^{2d}\big(\log(1/|t|)\big)^\beta
+                         \qquad(t\to0).
+\end{equation}
+The parameters may depend on the zero. The equivalence in
+\eqref{eq:shape} is two-sided with one common $b$.
+\end{enumerate}
+\end{theorem}
+
+In particular every strictly positive continuous response works.
+Even a smooth zero at which all derivatives vanish is fatal unless
+the whole response vanishes. Section~\ref{s:process} constructs a
+stationary process for which this same criterion is necessary and
+sufficient for uniform approximation of all next-symbol predictions
+by stationary finite quantum instruments.
+
+\begin{theorem}\label{t:price}
+If at one point
+\begin{equation}\label{eq:envelope}
+    h(z+t)\asymp |t|^s\big(\log(1/|t|)\big)^\beta
+\end{equation}
+with $s>0$ and $\beta\in\R$, every finite linear predictor has
+error at least
+\begin{equation}\label{eq:gap}
+ \min_{\substack{j\ge0,\ j\ {\rm even}\\ j\beta/s\in\Z}}
+                           \frac{|r^{j/s}-r|}{1+r^{j/s}} .
+\end{equation}
+Here $\asymp$ means upper and lower bounds by fixed positive
+multiples near the point. If $\beta/s$ is irrational the optimum
+is exactly $(r-1)/2$.
+\end{theorem}
+
+The integer condition is caused by repeating \emph{one} update.
+Allow an arbitrary positive functional $L_n$ for each $n$ and put
+$w(k,n)=L_n(T^k v)$. For functions as in part 3, now allowing
+arbitrary real $\beta$, we construct arbitrarily accurate quantum
+predictors of this kind. For example, take
+\[
+             h(\theta)=\sin^2\theta
+                 \big(1+\log(1/|\sin\theta|)\big)^{\sqrt 2},
+\]
+extended by zero. The two infima are $(r-1)/2$ and zero.
+
+The problem comes from the amplified table of \cite{robust}.
+The argument in \cite{clock} starts with a prescribed power.
+Here the main difficulty is to infer the scale at which to look
+from one imperfect prediction. A second difficulty is ruling out
+a slowly changing factor, even one with no visible change in any
+fixed number of consecutive readings.
+
+\section{Finding the transition from a single predictor}\label{s:transition}
+Assume $h$ is neither everywhere zero nor everywhere positive.
+Take any predictor of error $\eta<\min(1,(r-1)/2)$.
+Dividing the masses by $\lambda^n$ removes $\lambda$ from the
+inequalities.
+
+\subsection{Two finite-dimensional spaces}\label{s:projection}
+There are nonnegative trigonometric polynomials $f_n$ in one fixed
+finite frequency set, $f_0\not\equiv0$, satisfying
+\begin{equation}\label{eq:ratio}
+  |f_{n+1}(\theta)-p(r^n h(\theta)) f_n(\theta)|
+                                            \le\eta f_n(\theta).
+\end{equation}
+Every coefficient is eventually an exponential polynomial in $n$,
+a finite sum of polynomials in $n$ times nonzero complex bases
+to the $n$-th power.
+
+Here is the projection argument.
+Use the leading exponential and power $c^k k^l$ in the Jordan
+expansion in $k$ of $w(k,0)$. Its positivity gives $c>0$.
+For each fixed $n$, $\lambda^{-n}w(k,n)\le(r+\eta)^n w(k,0)$.
+Thus no larger order contributes to this sequence, since a
+nonzero sum of distinct unit phases has positive Ces\`aro mean
+square. After division by $c^k k^l$ we are left with a sum of
+unit phases and $o(1)$. The coefficients at that order are linear
+in the entries of $(D/\lambda)^n$. Average against continuous
+tests of $k\alpha$. Only phases $e^{ij\alpha}$ survive, giving
+a density $f_n$ with respect to Haar probability measure.
+This follows first for character tests and then by uniform
+approximation. Positivity and the inequalities pass to this density
+using nonnegative tests. The first density has positive integral,
+since the bounded nonnegative sequence at the chosen order has
+positive mean square.
+
+The zero set of $h$ is finite. Otherwise evaluations there span the
+dual of the fixed trigonometric space by uniqueness, and finitely
+many suffice. At all those points $f_n\le(1+\eta)^n f_0$.
+This would give $\|f_n\|_\infty=O((1+\eta)^n)$. Somewhere
+$h$ and $f_0$ are both positive. There the ratios are eventually
+bounded below by a constant greater than $1+\eta$, a contradiction.
+
+\subsection{A narrow window}\label{s:window}
+Fix a zero $z$. In the real space of germs at $z$ choose a basis
+with distinct leading orders, normalizing each leading coefficient
+to one. This is ordinary elimination of Taylor coefficients. Write
+\begin{equation}\label{eq:series}
+  f_n(z+t)=\sum_{i\in I} u_i(n) B_i(t),\qquad
+  B_i(t)=t^i+O(t^{i+1}),\qquad
+  u_i(n)=R_i^n n^{l_i}\big(A_i(g^n)+o(1)\big).
+\end{equation}
+Here $I$ is finite, $R_i>0$, $l_i$ are nonnegative integers and
+$A_i$ are real continuous functions, none identically zero, on the
+closure $K$ of the powers of a common vector $g$ of unit phases.
+Omit eventual zeros. Both forward and backward powers from any
+point are dense in $K$, a compact group. This follows by simultaneous
+recurrence. There is no lower bound assumed on the nonzero values
+of $A_i$.
+
+For either sign put $y=-\log |t|$ and
+$\tau_\pm(y)=-\log_r h(z\pm e^{-y})$. These continuous functions
+tend to infinity. The transition occurs at $n=\tau_\pm(y)+O(1)$.
+Compare the numbers
+\[
+           b_i(n,y)=n\log R_i+l_i\log n-i y.
+\]
+
+\begin{lemma}\label{l:tie}
+At $n=\lfloor\tau_\pm(y)\rfloor$, the two largest numbers
+$b_i(n,y)$ differ by a bounded amount for all sufficiently large
+$y$. In particular there are at least two indices.
+\end{lemma}
+\begin{proof}
+Otherwise along a sequence one index $i$ wins with margin tending
+to infinity. This is still true if $n$ is shifted by any fixed
+integer $k$, keeping $y$ fixed. Pass to limits
+$g^n\to\zeta$, $n-\tau_\pm(y)\to u$. After division by
+$\exp b_i(n+k,y)$ the values at time $n+k$ tend to
+$V(g^k\zeta)$ where $V=(\pm1)^i A_i$. Hence $V\ge0$ throughout
+$K$. The upper bound in \eqref{eq:ratio} gives
+$R_i V(g\xi)\le(r+\eta)V(\xi)$ throughout $K$.
+A zero propagates to a dense orbit, which is impossible.
+We can thus divide to obtain
+\[
+ \left|\frac{R_i V(g^{k+1}\zeta)}{V(g^k\zeta)}-p(r^{k+u})\right|
+                                           \le\eta\qquad(k\in\Z).
+\]
+Positive and negative tails approach every point of $K$, forcing
+the same number to be within $\eta$ of both $r$ and $1$.
+\end{proof}
+
+For either sign, replacing $n$ by $\tau=\tau_\pm(y)$ changes all
+scores by $O(1)$. Thus for some pair of indices
+\begin{equation}\label{eq:line}
+                 y=c\tau+b'\log\tau+O(1).
+\end{equation}
+There are just finitely many possible pairs of coefficients.
+Distinct curves separate without bound as $\tau\to\infty$.
+The continuous path $(\tau_\pm(y),y)$ therefore stays in a fixed
+bounded-width strip about one of them for all sufficiently large
+$y$. This argument does not require monotonicity of $h$.
+
+The two signs give the same curve. If not, for every large integer
+$n$ choose $y$ midway between the two curves at $n$, allowing a
+perturbation of up to a quarter of their separation to avoid all
+the finitely many pairwise score equalities by distances tending
+to infinity. Then $n-\tau_+(y)$ and $n-\tau_-(y)$ diverge in
+opposite directions, by \eqref{eq:line} and bounded derivatives
+of the two eventually increasing curves. Along a subsequence one
+index wins by a diverging margin. The argument of
+Lemma~\ref{l:tie} makes its leading coefficient nonvanishing at
+every phase. The two signs give equal limiting ratios, again
+impossible.
+
+\subsection{A logarithmic strip alone cannot suffice}\label{s:log}
+Since $y\to\infty$, either $c>0$ or $c=0$, $b'>0$.
+In the latter case put $t=n^{-b'} x$, $x>0$. For fixed
+sufficiently small $x$, $\tau_+(-\log t)\ge2n$ eventually, and
+for fixed sufficiently large $x$ it is at most $n/2$.
+Let $R$ be the largest $R_i$, and $l$ the largest $l_i-b'i$
+at this modulus. Divide \eqref{eq:series} by $R^n n^l$.
+Along $g^n\to\zeta$ the limit is the nonnegative polynomial
+\[
+             P_\zeta(x)=\sum_{R_i=R,\ l_i-b'i=l} A_i(\zeta)x^i .
+\]
+At the next time with $t$ fixed the corresponding limit with
+the same divisor is $R P_{g\zeta}(x)$. The Haar mean of $P_\zeta$
+is nonzero as a polynomial by nonnegativity and the distinct
+orders. Average the limiting inequalities over $\zeta$ and
+choose $x$ with positive mean in each of the two ranges. We get
+$|R-1|\le\eta$ and $|R-r|\le\eta$, impossible.
+
+We conclude that $c>0$. Inverting \eqref{eq:line} gives
+\[
+       \tau_\pm(y)=y/c-(b'/c)\log y+O(1).
+\]
+This proves \eqref{eq:envelope} with $s=(\log r)/c$ and
+$\beta=b's$. Both exponents are intrinsic to $h$. Only one
+predictor of the indicated accuracy was used.
+
+\section{What can survive a change of scale?}\label{s:scale}
+Take any $h$ satisfying \eqref{eq:envelope} at $z$ and set
+\[
+            a=r^{1/s},\qquad b'=\beta/s,\qquad
+            t_n=a^{-n} n^{-b'} .
+\]
+For each compact interval of $x$, the functions
+$H_n(x)=r^n h(z+t_n x)$ are bounded there. Whenever $x_n\to x$,
+any subsequential limit $H$ of $H_n(x_n)$ satisfies
+\begin{equation}\label{eq:H}
+                      c_1|x|^s\le H\le c_2|x|^s
+\end{equation}
+for fixed positive constants $c_1,c_2$ independent of $x$.
+For $x\ne0$ this follows by substitution. At zero use
+$|x_n|^s(1+|\log |x_n||)^{|\beta|}\to0$.
+
+\subsection{Two endpoint degrees}\label{s:endpoints}
+Consider any predictor of error $\eta<(r-1)/2$, possibly
+$\eta\ge1$. In Section~\ref{s:projection} start the projection
+instead at $n_0$ large enough that $p(r^{n_0}h)>\eta$ on a
+nonempty interval. Use the leading order of $w(k,n_0)$.
+The same argument works on this tail. The density at $n_0$
+is nonzero and nonvanishing propagates on an open subinterval by
+\eqref{eq:ratio}. Thus \eqref{eq:series} still holds.
+
+Take the lexicographically largest pair
+\[
+              (\rho,l)=\max_i (R_i a^{-i},l_i-b'i)
+\]
+and let $I_*$ consist of the attaining indices. Along $g^n\to\zeta$
+we have, uniformly on compact intervals,
+\begin{align}
+  f_n(z+t_n x)/(\rho^n n^l)&\longrightarrow
+                 P_\zeta(x)=\sum_{i\in I_*}A_i(\zeta)x^i,\label{eq:zoom}\\
+  f_{n+1}(z+t_n x)/(\rho^n n^l)&\longrightarrow
+                 \rho P_{g\zeta}(a x).\notag
+\end{align}
+All $P_\zeta$ are nonnegative on $\R$. The lowest and highest
+indices $i_0,i_1$ in $I_*$ are even. Their coefficients are
+nonnegative and each is nonzero somewhere. At any given $x$ use
+\eqref{eq:H} to bound the multiplier in \eqref{eq:ratio} between
+$p(c_1|x|^s)$ and $p(c_2|x|^s)$ in the limit. Divide by the
+appropriate power of $x$ and let $x$ decrease to zero or increase
+to infinity. For $i=i_0,i_1$ respectively this yields
+\begin{equation}\label{eq:ends}
+ \left|\rho a^i A_i(g\zeta)-v_i A_i(\zeta)\right|
+                      \le\eta A_i(\zeta),\qquad
+                     v_{i_0}=1,\quad v_{i_1}=r ,
+\end{equation}
+with both inequalities required if the indices agree. Each
+endpoint coefficient is strictly positive since zeros propagate.
+Integrating gives $|\rho a^i-v_i|\le\eta$. Therefore
+\[
+          \eta\ge\frac{|a^j-r|}{1+a^j},\qquad
+          j=i_1-i_0,\qquad j b'=l_{i_1}-l_{i_0}\in\Z .
+\]
+This proves Theorem~\ref{t:price}, since the constant report
+$\lambda(1+r)/2$ always works at cost $(r-1)/2$.
+In particular for arbitrarily small errors $s$ must be a positive
+even integer, $\beta$ an integer and $j=s$ for all sufficiently
+accurate predictors. The discrete bounds have no accumulation
+at zero.
+
+\subsection{Ruling out a variable coefficient}\label{s:variable}
+We still have to improve the two-sided bounds in \eqref{eq:envelope}
+to an asymptotic equivalence. A bounded slowly varying oscillation
+could otherwise escape every comparison at a fixed number of steps.
+
+For each sufficiently accurate predictor write
+\[
+        F_\zeta(x)=\frac{P_\zeta(x)}{x^{i_0}A_{i_0}(\zeta)},
+ \qquad \sigma_\zeta=\rho a^{i_0}\frac{A_{i_0}(g\zeta)}{A_{i_0}(\zeta)}.
+\]
+These polynomials have degree $s$, value one at zero, and
+$1-\eta\le\sigma_\zeta\le1+\eta$. If
+$g^n\to\zeta,\ x_n\to x,\ H_n(x_n)\to H$, then
+\begin{equation}\label{eq:transport}
+   \left|\sigma_\zeta F_{g\zeta}(a x)-p(H) F_\zeta(x)\right|
+                                              \le\eta F_\zeta(x).
+\end{equation}
+For $x=0$ use \eqref{eq:ends}. For a fixed integer shift $k$ in
+time the same relation holds with
+$(g^k\zeta,a^k x,r^k H)$, keeping the original angle fixed.
+
+The coefficients of the $F_\zeta$ are bounded independently of the
+predictor as $\eta\to0$. Indeed choose $T>0$ small, $\eta_0>0$
+small, and $\kappa<a$ so that
+$(p(c_2 T^s)+\eta_0)/(1-\eta_0)\le\kappa$.
+For all phases and $|y|\le T$,
+\[
+                 F_\zeta(y)\le \kappa F_{g^{-1}\zeta}(y/a)
+\]
+by \eqref{eq:transport}. Let $M$ be the supremum over these phases
+and this interval, finite for each predictor. By equivalence of
+norms in degree $s$,
+$|F_\zeta(y)-1|\le C_s M |y|/T$. Iterating $k$ times gives
+$M\le\kappa^k(1+C_s M a^{-k})$. Choose $k$ fixed with
+$C_s(\kappa/a)^k\le1/2$.
+
+On any fixed compact interval, uniformly for all the above limit
+triples $(\zeta,x,H)$,
+\begin{equation}\label{eq:alignment}
+                       F_\zeta(x)=1+H+o_{\eta\to0}(1) .
+\end{equation}
+Indeed apply \eqref{eq:transport} at shifts $-k,\ldots,-1$.
+For fixed $k$ this gives
+\[
+       F_\zeta(x)=
+          \frac{1+H}{1+r^{-k}H} F_{g^{-k}\zeta}(a^{-k}x)+O_k(\eta)
+\]
+by telescoping, using the uniform bounds just proved. First
+make $k$ large and then $\eta$ small.
+
+Consequently each $F_\zeta$ is uniformly close on compact sets to
+$1+d_\zeta x^s$, where $d_\zeta=F_\zeta(1)-1$.
+Otherwise take a polynomial limit as $\eta\to0$.
+For each fixed $x$ there exists an $H$ in \eqref{eq:H} at the
+specified phase by compactness. Thus the limit minus one is
+$O(|x|^s)$ at zero, proving the assertion by the degree bound.
+It follows that on every compact interval $J$
+\begin{equation}\label{eq:almost}
+ \limsup_{n\to\infty}\sup_{x\in J}
+       \big|H_n(x)-d_{g^n}x^s\big|\le\eps_J(\eta),\qquad
+                     \eps_J(\eta)\longrightarrow0 .
+\end{equation}
+Indeed a violating subsequence has a further subsequence giving
+a limit triple. No equicontinuity of $H_n$ was used.
+
+Set $D_n=H_n(1)$. Using $D_{n+1}=rH_n(t_{n+1}/t_n)$ and
+$t_{n+1}/t_n\to1/a$ in \eqref{eq:almost} shows that
+$D_{n+1}-D_n\to0$, since the error can be arbitrarily small.
+Take any cluster value $D$. For each predictor separately choose
+a subsequence with $D_n\to D$ and $g^n\to\zeta$.
+Then $D_{n+k}\to D$ for every fixed $k$. By \eqref{eq:almost}
+all $d_{g^k\zeta}$ are within $\eps_J(\eta)$ of $D$, for
+$1\in J$. Density and continuity give this on the whole group.
+Hence every other cluster value lies within $2\eps_J(\eta)$ of
+$D$. Letting the error tend to zero proves $D_n\to D>0$.
+
+We have proved $H_n(x)\to D x^s$ uniformly on compact intervals
+by \eqref{eq:almost}. Write any sufficiently small nonzero $t$ as
+$t_n x$ with $|x|$ bounded above and away from zero. This gives
+\eqref{eq:shape} with $2d=s$ and $b=D/(\log a)^\beta$,
+completing the necessity proof.
+
+\section{Building the clock}\label{s:build}
+Assume part 3 of Theorem~\ref{t:main}. In this section we also
+allow real $\beta$ when constructing time-dependent readouts.
+The true masses for a given angle, normalized to start at one, are
+\[
+          w_n^*(\theta)=\lambda^n
+                    \frac{1+r^n h(\theta)}{1+h(\theta)}.
+\]
+When $h\equiv0$ there is just the multiplier $\lambda$.
+First suppose the set $Z$ of zeros is nonempty.
+
+\subsection{A finite list of amplitudes for all late times}\label{s:late}
+Write $s_z=2d_z$, $c_z=(\log r)/s_z$ and use the constants
+$b_z,\beta_z$ of \eqref{eq:shape}. For $z\in Z$ choose
+$G_z$ to be the squared modulus of a trigonometric polynomial,
+positive outside $Z$, with
+\[
+       G_z(z+t)\sim b_z c_z^{\beta_z}|t|^{s_z},\qquad
+       G_z(z'+t)=O(|t|^{s_{z'}+2})\quad(z'\ne z,\ z'\in Z).
+\]
+Take a product of powers of $|e^{i\theta}-e^{iz'}|^2$ and adjust
+the constant. For $n\ge1$ let
+\[
+       B_n=\sum_{z\in Z} n^{\beta_z}G_z,\qquad
+       W_n=\lambda^n n^L(1+r^n B_n)
+\]
+where $L$ is a nonnegative integer making all $L+\beta_z$
+nonnegative. Then
+\begin{equation}\label{eq:tail}
+        \sup_\theta\left| W_{n+1}/W_n-
+                          \lambda p(r^n h)\right|\longrightarrow0 .
+\end{equation}
+Replacing $B_{n+1}$ by $B_n$ and ignoring the prefactor
+$(1+1/n)^L$ costs $O(1/n)$ in the ratio.
+To compare $p(r^nB_n)$ with $p(r^nh)$, pass to any converging
+sequence of angles. Off $Z$ both arguments tend to infinity.
+At points of $Z$ both vanish. For angles approaching $z$ at
+distance $e^{-y}$ with $y\to\infty$, pass to a limit of $y/n$.
+Below $c_z$ both arguments tend to infinity and above $c_z$ both
+tend to zero, even for an infinite limit. At equality the term
+indexed by $z$ gives $B_n/h\to1$, since $y\sim c_z n$ and the
+two extra powers at every other term beat every power of $n$.
+This also gives convergence of the difference, proving
+\eqref{eq:tail}. For $Z$ empty simply take $W_n=(\lambda r)^n$,
+since $h$ has a positive minimum.
+
+Fix a desired accuracy and a large $N$. We can multiply every
+$W_n$, $n\ge N$, by one common squared modulus $|J|^2$ of a
+trigonometric polynomial so that
+$\widehat W_N=|J|^2W_N$ approximates $w_N^*$ to any required
+relative error. Approximate the continuous strictly positive
+square root of $w_N^*/W_N$ uniformly. This change preserves
+all later ratios. It avoids any need to reproduce the global
+shape of $h$ by the local models.
+
+\subsection{A positive time update}\label{s:pascal}
+Now suppose all $\beta_z$ are integers. Each term of
+$\widehat W_{N+j}$ is its value at $N$ times
+\[
+                  \mu^j (N+j)^p/N^p
+\]
+for $\mu=\lambda$ or $\lambda r$ and a nonnegative integer $p$.
+To realize this factor by \emph{total mass}, put
+$\delta_i=\Delta^i N^p$ for $0\le i\le p$, with $\Delta$
+forward difference in $N$. All are positive. On cells $0,\ldots,p$
+start at zero and use the nonnegative matrix $\mu(I+S)$,
+where $S$ moves cell $i$ to cell $i+1$ with weight
+$\delta_{i+1}/\delta_i$, and kills the last cell.
+The binomial theorem and Newton's formula give total mass
+\[
+          \mu^j\sum_{i=0}^p\binom ji \delta_i/\delta_0 .
+\]
+For fixed $p$, every off-diagonal weight is $O_p(1/N)$.
+Thus all column sums are at most the prescribed $q$ for large
+$N$. This is the Pascal register of \cite{counts} with its output
+weights moved into the transitions. As a CP map use a separate
+matrix unit times the square root of its weight for each transition.
+
+\subsection{Matching the early part in the same instrument}\label{s:padding}
+We give details to ensure that every step can be made a contraction
+in mass on \emph{all} input states. For
+$v_\theta=M^{-1/2}(1,e^{i\theta},\ldots,e^{i(M-1)\theta})^\top$
+and continuous real $w$ put
+\[
+             K_M(w)=M\int_{\T} w(\theta)v_\theta v_\theta^*
+                                                   \,d\theta
+\]
+using Haar probability. This map is positive and unital. Then
+$v_\theta^*K_M(w)v_\theta$ tends uniformly to $w$ by the
+Fej\'er approximation (on any fixed frequency $j$ the factor is
+$(1-|j|/M)_+$, and trigonometric polynomials are uniformly dense).
+
+We also need \emph{exact} squared amplitudes. If
+$U=|\sum_{k=0}^{b}u_k e^{ik\theta}|^2$, the starting frequency
+having been shifted to zero, there is a positive matrix $E$ with
+\begin{equation}\label{eq:pad}
+       v_\theta^* E v_\theta=U(\theta),\qquad
+       E\preceq \frac M{M-b}K_M(U),\qquad M>b.
+\end{equation}
+Take the sum of row squares of
+$x\mapsto\sum_{k=0}^b u_k x_{k+j}$, $0\le j<M-b$, times
+$M/(M-b)$. Evaluation gives the equality. Including all integer
+shifts with zero extension of $x$ gives the upper bound by
+Parseval applied to the product with $\sum x_l e^{-il\theta}$.
+This proof works on a torus of dimension $d$ by using a box of
+side $M$ and a factor $(M/(M-b))^d$.
+
+For $0\le i<N$ use $K_i=K_M(w_i^*)\succ0$, in particular $K_0=I$.
+Use \eqref{eq:pad} separately for every summand of $\widehat W_N$,
+including its scalar weight, and take their sum $K_N$. Since
+$w_{i+1}^*\le\lambda r w_i^*$, choosing the relative matching
+error small enough and then $M$ large ensures
+\[
+                      K_{i+1}\preceq q K_i\quad(0\le i<N).
+\]
+The strict slack $q>\lambda r$ absorbs the padding at the last
+step. Also all $v_\theta^*K_i v_\theta$ for $i<N$ approximate the
+corresponding $w_i^*$ to arbitrarily small relative error since
+there are only finitely many strictly positive functions.
+
+Start the rotation in $v_0$. Conjugation by the diagonal unitary
+with phases $e^{ij\alpha}$ gives $v_{k\alpha}$. The filter copies
+the state isometrically to block zero. On successive blocks of a
+direct sum, use the single Kraus operator
+$K_{i+1}^{1/2}K_i^{-1/2}$ into the next block for $i<N-1$.
+From the last block measure with the summand matrices of $K_N$
+conjugated by $K_{N-1}^{-1/2}$, sending the outcomes to the initial
+cells of the appropriate registers. The registers then use
+Section~\ref{s:pascal}. These are all blocks of one CP map $D$,
+ignoring coherences between the blocks. It has trace at most $q$
+times input trace. The resulting masses are $v_\theta^*K_i v_\theta$
+for $i<N$ and exactly $\widehat W_i$ thereafter. Relative errors
+up to time $N$ can be made arbitrarily small, so the intervening
+ratios are accurate as well. This proves sufficiency in
+Theorem~\ref{t:main}.
+
+For real $\beta_z$ and arbitrary readouts simply use $K_i$ at
+each early time and the same summand matrices at $N$, individually
+rescaled at all later times. No new frequencies are needed.
+For $r=4$ and a quadratic zero, the file
+\texttt{logarithms\_check.py} tests the registers by exact
+arithmetic and samples \eqref{eq:tail} for four powers of the
+logarithm. Only the proof of \eqref{eq:tail} supplies a uniform
+bound.
+
+\section{All histories of a stationary source}\label{s:process}
+A prediction on a chosen list of histories need not tell us what
+happens on unmarked words cut from a stationary run. We give a
+source where there is no further obstruction. The construction
+and the convergence proof work also for dense rotations on tori
+of higher dimension.
+
+Choose $q\in(\lambda r,1)$ and $t,c,d>0$ with $t+c+\max(q,d)<1$.
+Use letters $T,C,D,R$ and countably many states $A_k,B_{k,n}$,
+$k,n\ge0$. The probabilities of $T,C$ are respectively $t,c$
+everywhere. Give $R$ all unused probability and always send it
+to $A_0$. The other updates are
+\[
+\begin{array}{c|ccc|c}
+ \text{input}&T&C&D&\Pr(D)\\\hline
+ A_k&A_{k+1}&B_{k,0}&B_{0,0}&d\\
+ B_{k,n}&A_0&B_{0,0}&B_{k,n+1}&p_{k,n}.
+\end{array}
+\]
+The common reset of positive probability gives a unique stationary
+law by contraction in total variation. Write $P_h$ for the
+stationary output process. Every conditional symbol probability
+is bounded below by a positive constant. After $RT^k CD^n$
+the conditional probability of $D$ is precisely $p_{k,n}$.
+
+\begin{theorem}\label{t:process}
+For circle rotations, $P_h$ can be approximated uniformly in
+next-symbol probabilities on all finite words by stationary finite
+quantum instruments if and only if part 3 of
+Theorem~\ref{t:main} holds. Necessity remains true for arbitrary
+finite linear predictors with positive word masses.
+\end{theorem}
+\begin{proof}
+For necessity read just the marked histories, starting after $R$.
+For sufficiency use the quantum clock from Section~\ref{s:build}.
+On the active block use its rotation with probability $t$ and
+its filter into the other blocks with probability $c$. On the
+other blocks use its map $D$, and reset to $A_0,B_{0,0}$
+on $T,C$, respectively, with the prescribed probabilities.
+On the active block use $D$ to prepare $B_{0,0}$ with probability
+$d$. Both initial preparations are the corresponding phase-zero
+states of the construction. The residual effect is positive
+definite by the trace bound, so it can prepare $A_0$ on $R$.
+All maps ignore cross-block coherences. They form a trace
+preserving instrument in sum. Label each normalized clock state
+and each normalized state after filtering and $n$ steps by the
+corresponding countable label. Mixing with the stationary law for
+the new transition probabilities gives a stationary density matrix
+with exactly that output law.
+
+We verify uniform convergence. Let the new probabilities in the
+last row be $\widetilde p_{k,n}$ with
+$\sup|\widetilde p_{k,n}-p_{k,n}|\to0$. Use common bounds
+$0<q_- \le p_{k,n},\widetilde p_{k,n}\le q<1$.
+Write $w(k,n)=\prod_{i<n}p_{k,i}$ and use tildes for perturbed
+quantities. The stationary state laws converge in total variation.
+Indeed the one-step kernels converge uniformly by rows in total
+variation and all contract by the same factor less than one.
+Thus every fixed word probability converges. A suffix following
+a reset uses only the known state. Once a letter has been observed
+the mode $A$ or $B$ is known. From $B$, either $T$ or $C$ resets.
+Consequently the only histories still needing a uniform estimate
+are
+\[
+                        T^l C D^n\quad(l,n\ge0),
+                       \qquad D^n\quad(n\ge1).
+\]
+A nonempty run of $T$ alone has constant next probabilities.
+
+After $T^l C$ the initial index has a distribution $\nu_l$.
+These distributions converge under perturbation uniformly in $l$,
+since the conditioning letters have constant probabilities and
+their state changes are deterministic. There are constants
+$\epsilon_0,\delta_0>0$ independent of $l$ such that
+\[
+             \nu_l\{k:h(k\alpha)\ge\epsilon_0\}\ge\delta_0
+\]
+if $h$ is not identically zero. Indeed the stationary mass of
+$A_j$ is the mass of $A_0$ times $t^j$, and starting at
+$A_j$ gives index $l+j$. Finitely many consecutive forward
+rotations of any angle hit a fixed open set where $h>\epsilon_0$,
+by density and compactness. The same lower bound, reduced if
+needed, works for the perturbed laws.
+
+The conditional probability of $D$ after $T^l C D^n$ is the
+average of $p_{k,n}$ with weights $\nu_l(k) w(k,n)$.
+For fixed $n$ the averages converge uniformly in $l$ since the
+denominators are at least $q_-^n$. For large $n$ both averages
+are close to $\lambda r$, uniformly in $l$ and in sufficiently
+small perturbations. Fix $H>0$. Indices with
+$r^n h(k\alpha)\le H$ have $w(k,n)\le(1+H)\lambda^n$,
+whereas the mass of indices with $h(k\alpha)\ge\epsilon_0$
+yields a denominator at least a constant times $(\lambda r)^n$.
+A perturbation of relative error at most $\xi$ changes any product
+by factors between $(1-\xi)^n$ and $(1+\xi)^n$. Choose $\xi$
+small enough that $(1+\xi)/(1-\xi)<r$. The exceptional weight
+tends uniformly to zero. On the rest take $H$ large and the
+perturbation small.
+
+For $D^n$ start with the stationary mass on the $B_{k,j}$,
+now with weights multiplied by $\prod_{i=j}^{j+n-1}p_{k,i}$.
+There is positive stationary mass on some $B_{k,0}$ with
+$h(k\alpha)>0$, uniformly under small perturbations.
+The same comparison works with the test
+$r^{n+j}h(k\alpha)\le H$. Initial $A$ states give one fixed
+factor $d$ and then $n-1$ factors from $B_{0,0}$, so the
+same bound applies with $n-1$. If $h\equiv0$ the exact
+constant update suffices throughout. The probability of $R$
+is determined by the other three. This proves the theorem.
+\end{proof}
+
+\section{What information did the logarithm carry?}\label{s:last}
+The dominant modulus of a repeated update provides an exponential
+scale. The polynomial degree of a Jordan term supplies a second
+scale. Two different Taylor orders have to meet at the transition,
+and they must separate at the rate of the prescribed amplification.
+Their difference in polynomial degrees is the logarithmic exponent.
+The recurrence of phases in both directions rules out even a slow
+residual oscillation of the coefficient. All three constraints can
+be tested without knowing the dimension.
+
+For a general continuous response in several variables the first
+question is which of these constraints can be tested on curves.
+A restriction to a real analytic arc still supplies
+\eqref{eq:series} if the projected functions do not all vanish
+on it. Compatibility of the different restrictions is a separate
+question. In particular even a nonnegative homogeneous polynomial
+can fail the sum-of-squares test of \cite{robust} while every
+line restriction is a square.
+
+\begin{thebibliography}{9}
+\bibitem{robust}
+J.~Gray, \emph{A uniform prediction gap against all finite quantum
+memories}, \texttt{robust.tex}, Sections 1--3.
+\bibitem{clock}
+\emph{The price of a singular clock}, \texttt{clock.tex}, Sections
+2--4, especially the scalar projection on the rotation.
+\bibitem{counts}
+J.~Gray, \emph{Multiple acts and finite counting memory},
+Equivalent polynomial positive structures,
+\href{https://github.com/Jason1649/Math/blob/efeac6797/research/relational-possibility/Arithmetic-Geometry-of-Independently-Dilated-Polytopes/Arithmetic-Renormalization/foundations/platonic-epistemic-foundations/rescue-through-turn-50/companions/multiple-acts-and-finite-counting-memory/Multiple-Acts-and-Finite-Counting-Memory.tex\#L2612-L2658}
+{Newton expansion and Pascal registers, lines 2612--2658}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,118 @@
+\section{The coding lemma}
+Let $P$ be a stationary process on an alphabet of size $m\ge2$
+with all words positive. Suppose
+\[
+       (1-\eta)/m\le P[wi]/P[w]\le(1+\eta)/m
+                                                        \tag{1}
+\]
+for all words $w$ and symbols $i$, with $0<\eta<1$.
+Let $C=\{c_1,\ldots,c_m\}$ be a set of binary words of common
+length $l$, all starting and ending with zero and containing
+no consecutive ones. For example use a zero, the bits of a
+fixed-length index code each followed by a zero, and a final zero.
+Write $L=l+2$ and use the delimiter $11$.
+
+\begin{theorem}\label{code}
+There is a stationary binary process $Y$ with these properties:
+\begin{enumerate}
+\item For any $i_1,\ldots,i_n$,
+\[
+ Y[11\,c_{i_1}11\,c_{i_2}11\cdots c_{i_n}11]
+        =2^{-2}(m2^{-L})^n P[i_1\cdots i_n].             \tag{2}
+\]
+\item All words have positive probability and
+\[
+   \left(\frac{1-\eta}{1+\eta}\right)^2
+       \le 2Y[wb]/Y[w]\le
+   \left(\frac{1+\eta}{1-\eta}\right)^2 .              \tag{3}
+\]
+\item If $P$ is $k$-dependent, $Y$ is $(k+2)L$-dependent.
+\item Finite linear, classical and quantum presentations of $P$
+give effectively finite presentations of the same type for $Y$,
+of size bounded in terms of the original size and $L$ alone.
+Rationality of initial states, maps and readouts is preserved.
+Every finite Hankel panel of $P$ is obtained from a finite
+Hankel panel of $Y$ by positive row and column scalings.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Independently sample a two-sided fair bit sequence $X$ and $L$
+independent copies of $P$. Interleave the latter, taking one
+copy on each residue class modulo $L$, to get $Z$. Both inputs
+are stationary under the unit shift since it permutes the
+copies with a time shift. A start $t$ is eligible if the word
+starting there has the form $11\,c_i11$ for some $i$.
+Replace its payload $c_i$ by $c_{Z_t}$. This defines $Y$.
+
+Consecutive eligible starts are separated by at least $L$.
+Indeed there is no other delimiter strictly between the two
+designated ones. Eligible payloads are disjoint, and arbitrary
+replacements by elements of $C$ preserve the set of eligible
+starts. To see the latter, the whole set of delimiter locations
+is unchanged. Any possible eligible payload is the space between
+consecutive delimiters at distance $L$, and these spaces are
+disjoint. In particular no boundary delimiter of an observed
+codeword can be counterfeited by a replacement. The output at
+site $j$ depends only on $X,Z$ on $[j-L,j+L]$. Independence
+of sets of $Z$-coordinates at distances greater than $kL$ follows
+from the independent copies, proving the dependence bound.
+
+Here is an exact density formula. For a finite interval $I$,
+let $S_I(X)$ be the ordered set of eligible starts with payload
+meeting $I$, and $e_t(X)$ the index of the original payload.
+Put
+\[
+ W_I(X)= m^{|S_I|}\Pr\{ Z_t=e_t(X)\ \forall t\in S_I(X)\}.
+\]
+For any prescribed word $w$ on $I$,
+\[
+              Y[w]=2^{-|I|}\mathbb E[W_I(X)\mid X_I=w].
+                                                        \tag{4}
+\]
+Indeed condition on the eligible starts in question and the bits
+outside their complete payloads, using just a large enough finite
+window. The remaining payloads are independent uniform indices by
+replacement invariance and fairness. Resampling them by $Z$ changes
+this conditional distribution by exactly the density $W_I$.
+For the word in (2) no further eligible payload can meet $I$,
+and the indicated starts are consecutive on one residue class.
+Thus (4) proves (2). It also proves positivity since any finite
+index assignment has positive probability. Splitting (2) at the
+delimiter between an arbitrary prefix and suffix gives the
+claimed panel statement, including empty strings.
+
+For (3), couple the completions of $X_I=w$ and $X_{I'}=wb$
+by changing just the next bit, at $a=1+\max I$,
+where $I'=I\cup\{a\}$. The parts of $S_I$ and $S_{I'}$
+with starts $t\le a-L-2$ and their indices agree. Each
+remaining list has at most two starts, because they lie
+between $a-L-1$ and $a-2$ inclusive. By (1) each appended
+factor in the density is in $[1-\eta,1+\eta]$: conditioning
+on fewer past symbols averages the full-past bound, and
+different residues are independent. The common initial
+density cancels pointwise. Taking expectations in this
+coupling proves (3); for the empty prefix the same bound
+follows directly.
+
+Finally the interleaved process has a tensor presentation with
+$L$ registers: apply a letter to the front register and rotate
+it to the back. Use the tensor stationary state and the product
+mass functional. The procedure is an ordinary permutation in the
+classical case and a unitary permutation after a local instrument
+in the quantum case. Include the independent fair bit by splitting
+each map in half. A deterministic sliding-block transform on a
+window of $2L+1$ input pairs can be implemented with a delay of
+$L$: store the last $2L$ pairs, apply the next input map, and
+report the central transformed bit. Use a direct sum over the
+buffer values, summing maps with the same reported bit and
+updating the buffer by a shift. For quantum states dephase the
+classical buffer between steps, giving completely positive maps.
+Initialize the buffer and registers jointly by processing $2L$
+unreported inputs from stationarity. This is invariant under
+one further unreported step by stationarity of the underlying
+registers and additivity over the oldest pair. Thus the delay
+does not change the stationary output law. The construction uses
+only finite sums, products and fixed rational factors.
+\end{proof}
+
