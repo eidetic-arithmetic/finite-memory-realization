@@ -1,0 +1,781 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=.95in]{geometry}
+\usepackage{mathtools,amssymb,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\title[The price of independent observations]{The price of independent observations\\
+Exact identification with single-use ports}
+\date{Research note}
+\begin{document}
+\begin{abstract}
+A call draws one hidden class and supplies exchangeable ports.
+Two calls can be linked by testing equality of classes. A fresh
+call can instead sample one port. All ports are single use.
+With arbitrary dependence between ports of a rival source, how
+many calls identify the class weights and conditional means of
+a deterministic target? We give the exact worst budget at every
+number of classes and ports, allowing even a rival with infinitely
+many classes. For example, with four ports and $m\ge5$ classes
+the answer is $m+\max(3,\lceil(m-2)/2\rceil)$. Four classes are
+exceptional. A tetrahedron takes six calls, a square takes seven
+and four points on a line can take eight. We give the sharp
+seven-call discrepancy for a rotated square. We also determine
+the budget that forces agreement forever for both deterministic
+and arbitrarily correlated targets.
+\end{abstract}
+\maketitle
+
+\section{What is being identified?}\label{s:main}
+A source call draws a class $i$ and, conditionally on it,
+$p$ exchangeable ports. Each port carries a vector in $[0,1]^d$
+with one success probability per channel, $d\ge1$.
+The joint law within a call may be arbitrary. Distinct calls are
+independent. A test can
+\begin{itemize}
+\item link two distinct source calls by testing equality of their
+classes, consuming a port at each end, or
+\item sample one port in a specified channel, consuming the port
+and paying one additional call for the sample.
+\end{itemize}
+Conditional on all port values the sample coins are independent.
+We see just the probability that all tests succeed. Source calls
+and individual sample calls each count one. A link has no additional
+cost. All observations below use these rules alone.
+
+A target draws one of $m$ classes of positive weights $\pi_i$
+and has constant port value $q_i$ in each class. Equal vectors
+in different classes are allowed. A rival can have an arbitrary
+class law on a standard Borel space. We ask for its list of class
+weights and class-conditional mean vectors, up to a common
+permutation, including multiplicities. Equality of this list
+does not assert equality of the laws within calls.
+
+\begin{theorem}\label{t:budget}
+For every $d\ge1$, the least budget $B_p(m)$ that suffices for every
+target is
+\[
+\begin{array}{c|ccccc}
+ &m=1&m=2&m=3&m=4&m\ge5\\\hline
+ p=1&2&\infty&\infty&\infty&\infty\\
+ p=2&2&4&\infty&\infty&\infty\\
+ p\ge3&2&4&6&8&m+\max(3,\lceil(m-2)/(p-2)\rceil).
+\end{array}
+\]
+All lower bounds
+can be witnessed in one channel.
+\end{theorem}
+
+The field-restricted comparison model in \cite{three} motivates
+these rules. Here equality links and samplers are given. There is
+no restriction on the entry field. At three classes independent
+triples recover a multiplication table. At four classes even
+independent third moments may fail. The key is to treat a product
+on two ports as an \emph{unknown column} which a test may compare
+with a product across calls.
+
+\begin{theorem}\label{t:four}
+Suppose $p\ge3$, the four target classes are uniform and all
+success probabilities are strictly between zero and one.
+The minimum identifying budget for this particular target is
+given by the following table. Affine dimension refers to the four
+mean vectors.
+\[
+\begin{array}{lc}
+ \text{configuration}& \text{budget}\\\hline
+ \text{all identical}&4\\
+ \text{affine dimension at least two, not a parallelogram}&6\\
+ \text{nondegenerate parallelogram}&7\\
+ \text{on a line, exactly three coincide}&6\\
+ \text{on a line, only the two middle entries coincide}&7\\
+ \text{on a line, the two middle entries differ}&8
+\end{array}
+\]
+Use either affine ordering of the line. In particular the last
+row includes two copies of each of two different entries.
+\end{theorem}
+
+\begin{theorem}\label{t:square}
+Let $p\ge3$ and $q_i=(1/2,1/2)+\eps z_i$ with $z_i$ the four
+sign pairs. Fix a rotation $R$ of angle $\phi$. Require the
+four rival means to be $(1/2,1/2)+\eps R z_i$ and require exact
+agreement on every test through six calls. For sufficiently small
+$\eps>0$ depending only on $p$, the smallest possible maximum
+absolute discrepancy on tests through seven is
+\[
+                         \frac{\eps^4}{16}|\sin(2\phi)|.
+\]
+\end{theorem}
+
+\section{The products a test can buy}\label{s:measure}
+Given the class $i$, let $g_\alpha(i)$ be the probability of
+success for a multiset $\alpha$ of channel samples from distinct
+ports on one call. Exchangeability makes the assignment of ports
+irrelevant. Write $g_\varnothing=1$ and $f_a=g_{\{a\}}$.
+For the target $g_\alpha=q^\alpha$. Conditional independence
+of the sample coins alone would not justify such a factorization
+for a rival.
+
+A test is a graph of source calls linked by equality, with samples
+at its vertices. The probabilities multiply over connected
+components. In a connected component with $j$ vertices and $k$
+samples the cost is $j+k$. All the classes must agree. With
+atomic weights $\pi_i$ the success probability is
+\begin{equation}\label{eq:test}
+                    \sum_i\pi_i^j\prod_{v=1}^j g_{\alpha_v}(i).
+\end{equation}
+For $j\ge2$ this ignores any diffuse part, which cannot produce
+an equality. For one vertex use the full integral if necessary.
+At any vertex the number of samples plus the link degree is at
+most $p$. One may delete edges down to a tree. For $j\ge2$
+the exact conditions on the sample counts $k_v$ are
+\begin{equation}\label{eq:tree}
+           k_v\le p-1,\qquad k=\sum k_v\le j(p-2)+2 .
+\end{equation}
+Indeed allocate at least one link end per vertex, distributing
+$j-2$ more among unused slots. The resulting positive degrees
+summing to $2j-2$ are realized by a tree by the Pr\"ufer code.
+For $j=1$ the only bound is $k\le p$.
+
+\subsection{Removing the unknown weights}\label{s:weights}
+For $p\ge2$ an unmarked path on $j$ vertices gives the power
+sum of order $j$ of the weights, $j\ge2$. Take the first power
+sum to be one. Through $m+1$ calls this forces the exact multiset
+of $m$ weights, even without a bound on the rival's class space.
+In fact if the atoms have weights $w_i$ and the remaining mass is
+$w_*$, the function
+\[
+                        e^{w_* t}\prod_i(1+w_i t)
+\]
+has logarithmic Taylor coefficients determined through degree
+$m+1$ by these sums. The product converges locally uniformly by
+summability. The coefficient at $m+1$ in the function itself must
+therefore vanish as in the target. All terms contributing to it
+are nonnegative. This excludes any diffuse mass and more than $m$
+atoms. Equality of the polynomial through degree $m$ now recovers
+all the weights. For a uniform $m$ already two and three vertices
+suffice, by zero variance of the mass of a randomly drawn class.
+
+\subsection{Forcing products without knowing the classes}\label{s:squaretest}
+Assume $p\ge3$. To force $g_\alpha=f^\alpha$ at every class
+for all $|\alpha|\le K\le p-1$, with $K\ge2$, it suffices to have
+$2K+4$ calls after identifying the weights. Indeed let $\alpha$
+be of size $k\ge2$ and split off one channel $a$, leaving $\beta$.
+Test the three terms of
+\[
+          \sum_i\pi_i^4
+             \big(g_\alpha(i)-g_\beta(i)f_a(i)\big)^2 .
+\]
+Each uses four connected vertices, adding unmarked vertices as
+needed, with $2k$ samples. This is allowed by \eqref{eq:tree},
+since $2k\le2p-2\le4(p-2)+2$. The equal number of vertices
+in all three terms is essential for unequal weights. The target
+value is zero, so each difference vanishes. Induct on $k$.
+
+\subsection{Paying for the full list}\label{s:universal}
+For $m\ge5$ set
+\[
+ L=\max(3,\lceil(m-2)/(p-2)\rceil),\qquad
+ K=\min(p-1,\lfloor(m+L-4)/2\rfloor).
+\]
+We can force all products through $K$ as above. We can distribute
+any $k\le m$ samples on $L$ connected vertices with at most $K$
+per vertex. Indeed \eqref{eq:tree} holds and $LK\ge m$.
+For the latter, $L(p-1)\ge m$, while
+$L\lfloor(m+L-4)/2\rfloor\ge3\lfloor(m-1)/2\rfloor\ge m$
+for $m\ge5$.
+
+Let $s$ be the number of distinct positive weights and $M$ their
+largest multiplicity. For $k\le M$ we can use the above distribution
+and add up to $s-1$ unmarked vertices, by subdividing links.
+For each fixed monomial of degree $k$ this gives
+\[
+                 \sum_i\pi_i^j f_i^\alpha,\qquad
+                       j=L,L+1,\ldots,L+s-1,
+\]
+where $f_i$ now denotes the vector of means at $i$.
+The cost is at most $M+L+s-1\le m+L$.
+Vandermonde inversion separates the sums over each equal-weight
+group. Within a group of size $l$ the first $l$ powers of every
+linear projection of the means now agree. Newton's identities
+recover their projected multisets. A generic linear functional
+separates the finitely many distinct vectors on both lists, so
+the multisets agree as vectors with multiplicities.
+
+For $m\le4$ and $p\ge3$, put each of the $k$ samples on a
+different vertex of a path. Use $k$ through $M$ and again add
+up to $s-1$ unmarked vertices. This costs at most $2M+s-1\le2m$.
+For $m=2,p=2$ use just $k\le2$ and the same argument. In all
+these cases $m+1\le2m$ covers the unmarked tests too.
+For $m=1$ one equality test forces a single class, and one sample
+per channel suffices in separate tests. This proves all stated
+finite upper bounds.
+
+\section{The matching lower bounds}\label{s:lower}
+\subsection{Rotating whole local laws}\label{s:law}
+Take uniform classes and write $[u]=m^{-1}\sum_i u(i)$.
+An orthogonal matrix $O$ fixing $\one$ need not preserve
+positivity, but it can act on a small family of strictly positive
+columns. This is the construction of \cite[lines 415--431]{three}.
+We give it for arbitrary numbers of ports and channels.
+
+Use a binary string of $pd$ marks on a call, one mark per port
+and channel. In class $i$ give them independent Bernoulli laws
+with means $q_{ia}$. Each string $s$ has a column $P_s$ of
+probabilities over the classes. These laws reproduce the target
+because a port is sampled at most once. Give the rival the
+columns $OP_s$. They sum to $\one$ and retain exchangeability.
+They are positive for $O$ near the identity at a fixed interior
+target. They are also positive uniformly in $O$ when all means
+are near $(1/2,\ldots,1/2)$ by compactness. The binary vectors
+themselves serve as port probabilities. Thus
+\[
+                 f_a=O q_a,\qquad g_\alpha=O(q^\alpha).
+\]
+Here $q_a$ denotes the column over classes for channel $a$.
+A connected component with at most two vertices carrying samples
+is unchanged since $[(Ou)(Ov)]=[uv]$ and $O\one=\one$.
+
+\subsection{The first visible harmonic}\label{s:harmonic}
+Let $m\ge3$, $\theta_i=2\pi i/m$, and use just one channel with
+\[
+  q_i=1/2+\eps\cos\theta_i,\qquad
+  f_i=1/2+\eps\cos(\theta_i+\phi),\qquad
+                    \cos(m\phi)\ne1.
+\]
+Copy that channel if more are required. The multisets differ
+by the Chebyshev polynomial of degree $m$. Use the orthogonal
+map on the $m$ classes acting as translation by $\phi$ on the
+sine and cosine pair at each frequency $1\le k<m/2$, fixing
+constants and the remaining alternating vector if $m$ is even.
+Orthogonality follows from the geometric sum. In particular
+$O(q^j)=f^j$ for $0\le j<m/2$. Choose $\eps$ small enough
+for the preceding construction.
+
+Any component with fewer than $m$ samples also agrees. If every
+vertex has fewer than $m/2$ samples, the rival gives the average
+of a power of $f$ of degree below $m$. The phase disappears on
+averaging. Otherwise exactly one vertex can have $j\ge m/2$
+samples. The product on the others equals $f^l=O(q^l)$ with
+$l<m/2$. The remaining average is $[(O q^j)(O q^l)]=[q^{j+l}]$.
+The weight factor $m^{1-\#\text{vertices}}$ is common throughout.
+
+Thus disagreement takes at least $m$ samples and at least three
+vertices carrying samples in the \emph{same} component. For
+$p\ge3$ combining this with \eqref{eq:tree} gives the claimed
+lower bounds for $m=3$ and $m\ge5$. For $p=2$ no component can
+have three samples, so no budget works for $m\ge3$.
+
+\subsection{Small exceptions}\label{s:small}
+With one port a sample and a link cannot occur on the same call.
+For $m\ge2$, preserving weights and the unconditional one-sample
+law leaves room to change the means. With one class a sample is
+necessary, costing two calls, whatever the number of ports.
+
+With at least two ports and $m\ge2$ uniform classes of identical
+interior mean, take the binary product law above. Add a small
+transfer of probability from the all-zero string to the all-one
+string in the first class and reverse it in the second. The
+unconditional within-call law agrees, as do all connected tests
+with only one sampled vertex. Two sampled vertices cost at least
+four. This settles $m=2$. Conversely, for identical means, once
+uniformity is known, comparing one-sample means and products on
+two linked calls gives zero variance for each class mean. Thus
+four is sharp in this case. The last lower bound, eight for
+$m=4$, will follow from Theorem~\ref{t:four}.
+
+\section{Four equally weighted classes}\label{s:classification}
+Assume the hypotheses of Theorem~\ref{t:four}. Three calls
+already force the rival weights to be uniform. For any nonconstant
+target a rotation of the orthogonal complement of $\one$ arbitrarily
+close to the identity changes some mean column to one outside its
+finite permutation orbit. It passes through five calls, since
+three sampled vertices would cost six. We have thus reduced the
+problem to distinguishing six, seven and eight.
+
+A connected test with at least three sampled vertices and budget
+at most six can only see a product of three singletons. A seventh
+call can add an unmarked vertex or replace one singleton by a
+two-sample column. Conversely, a path realizes the new product,
+placing the two-sample column at one end. Consequently
+\begin{enumerate}
+\item any successful match through six forces equality of all
+moments of the mean vectors through degree three,
+\item for the rotations of Section~\ref{s:law}, these moments
+suffice through six. Through seven it suffices in addition to match
+\begin{equation}\label{eq:firstnew}
+                    [g_{ab} f_c f_d]=[q_a q_b q_c q_d]
+\end{equation}
+for all channels $a,b,c,d$, with repetition.
+\end{enumerate}
+One can apply these statements to affine combinations of the
+channels, including centering. On a single call apply the affine
+maps at distinct ports before taking the conditional product
+expectation. Multilinear expansion just deletes samples or
+changes their labels. It preserves all links.
+
+\subsection{The third moment as a product}\label{s:third}
+Label the four classes by independent signs $X,Y$.
+After subtracting the common mean, write their vectors as
+\[
+                            A X+B Y+C XY .
+\]
+The coefficients are vectors in $\R^d$. A linear projection
+with values $a,b,c$ on $A,B,C$ has second and third moments
+\[
+                         a^2+b^2+c^2,\qquad 6abc.
+\]
+Thus the rank is the dimension of the span of the three linear
+forms $a,b,c$ on the space of projections. Assume it is at least
+two. If $abc$ is nonzero as a polynomial, unique factorization
+determines the three projective factors with multiplicities.
+When pairwise nonproportional, their squares are linearly
+independent. Restrict to a generic plane where their directions
+stay distinct, choose coordinates giving finite slopes and use
+the Vandermonde determinant. Hence the second moments fix their
+absolute scales. With a repeated projective factor the second
+moments give the sum of the two squared scales and the square
+of the third. The absolute product from the cubic then fixes
+the repeated pair of absolute scales up to order. In either
+case the remaining permutations and sign changes of product
+one permute the four sign triples of product one. This recovers
+the configuration.
+
+If the cubic vanishes, exactly one coefficient vanishes and
+the other two are independent. After relabeling, the points
+are the four sums $\pm A\pm B$. Conversely the cubic of a
+parallelogram vanishes by central symmetry. A small proper rotation
+of the two columns $X,Y$, fixing $\one,XY$, preserves the
+second and third moments and changes the configuration. It
+is feasible by Section~\ref{s:law}, so six fails.
+
+\subsection{How seven recovers a missing fourth moment}\label{s:span}
+Tests with two vertices and at most four samples give the Gram
+matrix of the list $\one,f_a,g_{ab}$ for the inner product
+$[uv]$, with all possible channels. For a nondegenerate
+parallelogram the target list spans all of $\R^4$, as affine
+projections recover $X,Y$ and their product recovers $XY$.
+The rival list therefore spans too. Now $f_cf_d$ and $g_{cd}$
+have identical inner products against this list. For $\one,f_a$
+use the moments through three and the Gram matrix. For $g_{ab}$
+use \eqref{eq:firstnew} and the same Gram matrix. This forces
+$g_{cd}=f_cf_d$ for every pair. All fourth moments now agree,
+so the projection argument of Section~\ref{s:universal} proves
+identification at seven.
+
+\subsection{What remains on a line}\label{s:line}
+For a nonconstant collinear target choose one nonconstant channel
+as coordinate, with ordered values $x_1\le\cdots\le x_4$.
+Every other channel is an affine function of this one. Those
+relations hold for rival \emph{means} by equality of the first
+two moments, using the expected squares of the residuals.
+Write $y$ for the four rival coordinate means. By Newton's
+identities through degree three they are the roots of
+\[
+                     P(t)+u,\qquad P(t)=\prod_i(t-x_i),
+                \qquad [y^4]=[x^4]-u .
+\]
+For $g$ the two-port product in the chosen channel, seven
+calls give
+\[
+                      [g^2]=[g y^2]=[x^4].
+\]
+Consequently $[y^4]\ge[x^4]$ by nonnegativity of $[(g-y^2)^2]$,
+so $u\le0$.
+
+The three critical points of $P$, counted with multiplicity,
+lie in the three successive closed root intervals. For four real
+roots the critical values after the shift must have signs
+$\le0,\ge0,\le0$ in that order, by interlacing. If $x_2=x_3$
+the middle critical value of $P$ is zero, so $u\ge0$. A triple
+root also makes an outer critical value zero, forcing $u=0$
+already at six. If just the middle pair coincides, both outer
+critical values are negative. Every sufficiently small $u>0$
+gives four real roots, by alternating signs. If $x_2<x_3$, the
+middle critical value is positive. Every sufficiently small
+$u<0$ gives four real roots, including when an outer pair
+coincides in the original list.
+
+In each moving case order the new roots so $y\to x$.
+Equal means and variances let us map $x$ to $y$ by an
+orthogonal map fixing $\one$ and tending to the identity, by
+a rotation in their centered plane. The other columns transform
+by the required affine relations. The law in Section~\ref{s:law}
+then gives agreement through six, with distinct multisets.
+This proves the case of the middle double root.
+
+For $u<0$ we can demand more. Write
+\[
+           x^2=a+b x+v,\qquad y^2=a+b y+w,
+\]
+where $v,w$ are orthogonal to the respective constant and
+coordinate columns. The regression coefficients agree by the
+first three moments. In the norm from $[\,\cdot\,]$, set
+$r=\|v\|$, $s=\|w\|$. Then $s^2-r^2=-u>0$.
+
+Choose the map $O$ taking $x$ to $y$ so $[(Ov)w]=r^2$.
+This is automatic for $r=0$. For $r>0$ one may follow the
+previous map by a rotation on the two-dimensional complement
+of $\one,y$, making the angle with $w$ equal to $\arccos(r/s)$.
+The extra rotation tends to the identity since both residuals
+converge to the same nonzero vector and $r/s\to1$. We get
+\[
+                 [(O x^2)y^2]=[(a+b x)^2]+r^2=[x^4].
+\]
+This is exactly the last condition in \eqref{eq:firstnew} for
+the chosen coordinate. Expansion gives it for all affine
+channels, since lower terms match by the first three moments
+and orthogonality. Thus seven can fail even with just two
+distinct coordinate values of equal multiplicity. Four
+independent samples suffice at eight. This completes
+Theorems~\ref{t:four} and~\ref{t:budget}.
+
+\section{The size of the new observation}\label{s:size}
+\begin{proof}[Proof of Theorem~\ref{t:square}]
+Use centered units, subtracting $1/2$ and dividing by $\eps$
+before forming any products. Write $F_1=cX-sY$, $F_2=sX+cY$
+for the rival means in these units, with $c=\cos\phi$ and
+$s=\sin\phi$, and $G_{ab}$ for the rival two-port products.
+Agreement through six fixes the Gram matrix in
+Section~\ref{s:span}. Thus $G_{11}=G_{22}=\one$ by zero
+variance. Also $G_{12}$ has norm one and is perpendicular to
+$\one,F_1,F_2$, so $G_{12}=\sigma XY$ with $\sigma=\pm1$.
+
+Over the three products
+\[
+              [G_{12} F_1^2],\quad [G_{12} F_2^2],\quad
+              [G_{12} F_1 F_2]
+\]
+the target values are $0,0,1$, and the rival values are
+$-\sigma\sin(2\phi),\sigma\sin(2\phi),\sigma\cos(2\phi)$.
+The corresponding differences in the original tests are
+scaled by $\eps^4/16$. Indeed every lower-order term agrees
+within six calls, and there are three linked vertices of weight
+$1/4$. The first product already gives the lower bound.
+
+Take $O$ mapping $(\one,X,Y,XY)$ to
+$(\one,F_1,F_2,\sigma XY)$, with $\sigma\cos(2\phi)\ge0$.
+It gives a feasible law for all sufficiently small $\eps$
+uniformly in the angle. The third moments agree. At seven
+all other connected tests agree by the construction, including
+those using $G_{11}$ or $G_{22}$ in \eqref{eq:firstnew}.
+Since $1-|\cos(2\phi)|\le|\sin(2\phi)|$ and disconnected
+tests cannot do better, this proves the formula.
+\end{proof}
+
+\begin{corollary}\label{c:robust}
+Drop the requirement of agreement through six calls but
+retain four \emph{uniform} rival classes with the stipulated
+rotated means. The optimal maximum discrepancy through seven
+is between
+\[
+  \frac{\eps^4 |\sin(2\phi)|}{81(|\sin(2\phi)|+|\cos(2\phi)|)}
+  \qquad\text{and}\qquad
+  \frac{\eps^4 |\sin(2\phi)|}{16}
+\]
+for all sufficiently small $\eps$ as in Theorem~\ref{t:square}.
+\end{corollary}
+
+\begin{proof}
+Without knowing $G_{12}$ we still have
+\[
+ \sin(2\phi)[G_{12} F_1 F_2]
+ +\cos(2\phi)[G_{12}(F_1^2-F_2^2)/2]=0
+\]
+by a pointwise identity for $F_1,F_2$. For the target the
+left side is $\sin(2\phi)$. Each centered fourth product is
+a linear combination of raw tests with coefficient absolute
+sum at most $16(1+1/2)^4/\eps^4=81/\eps^4$. Apply the triangle
+inequality. The same construction gives the upper bound.
+\end{proof}
+
+\subsection{Exact checks}\label{s:checks}
+The accompanying \texttt{ports\_check.py} compares
+\eqref{eq:tree} with exhaustive tree search for 3,418 capacity
+profiles through six vertices and six ports. For four ports,
+$\eps=1/50$ and $(c,s)=(3/5,4/5)$ it constructs the actual
+rational probability of every binary string. With $\sigma=1$
+all 84 two-channel patterns through six agree and three new
+patterns differ at seven. Dropping the second channel gives
+agreement on all 38 patterns through seven and disagreement
+at eight. With $\sigma=-1$ and both channels the maximum error
+at seven is exactly $3/312500000$. Counts are of distinct
+connected sample patterns up to vertex permutation, keeping
+even redundant unmarked vertices. The script uses only the
+Python standard library.
+
+\section{How soon is the entire future determined?}\label{s:future}
+It is possible to know exactly which means a rival has and still
+be wrong about its next observation. Define a prediction budget
+as the least $b$ such that any rival agreeing through $b$ calls
+agrees on every test of arbitrary size. As before, the rival's
+classes are unrestricted. Let $D_p(m)$ be the worst such budget
+over deterministic targets as in Section~\ref{s:main}. Let
+$C_p(m)$ take the worst over \emph{arbitrary} exchangeable port
+laws in each of $m$ positive classes. Keep the channel count fixed
+and positive throughout.
+
+\begin{theorem}\label{t:future}
+For $p=1$ both budgets equal two for every $m$. For $p=2$
+both equal three at $m=1$, four at $m=2$ and $m+1$ for $m\ge3$.
+For $p\ge3$ both equal $p+1$ at $m=1$. For $p\ge3$ and $m\ge2$,
+\[
+\begin{aligned}
+ D_p(m)&=\max\{B_p(m),\,2p+\one_{\{m\ge p\}}\},\\
+ C_p(m)&=mp+\lceil(m-2)/(p-2)\rceil .
+\end{aligned}
+\]
+All lower bounds again use just one channel.
+\end{theorem}
+
+For example six classes with five ports need at most nine calls
+for the means of a deterministic target, eleven to settle its
+entire record and thirty-two to settle the record of an arbitrary
+target. All three numbers are sharp.
+
+\subsection{Changing just one order}\label{s:bern}
+In one channel a class can be described for our purpose by
+$g_0=1,g_1,\ldots,g_p$. For a specified binary string with $k$
+ones the exchangeable probability giving these moments is
+\begin{equation}\label{eq:inverse}
+                       \sum_{j=0}^{p-k}(-1)^j
+                                      \binom{p-k}{j}g_{k+j}.
+\end{equation}
+This is inclusion--exclusion over the zeros. Conversely,
+binomial inversion recovers the required probabilities of all
+ones on specified subsets, including the normalization. At
+$g_j=t^j$ for $0<t<1$ every string has positive mass. Hence a
+sufficiently small change to \emph{any one} positive order,
+keeping all others fixed, is feasible. For multiple channels
+in these examples use the same bit at every channel of a port.
+
+With a single class and $p\ge2$, one link forces a single
+rival class. A single vertex can then give all the $g_\alpha$.
+Changing only $g_p$ in the scalar example shows that $p+1$ is
+necessary. With one port for any $m$, no component needs more
+than two calls and a sample is necessary.
+
+\subsection{Two ports remember only two moments}\label{s:two}
+For $p=2$ and $m\ge2$ recover the weights through $m+1$.
+A connected component on $j\ge2$ vertices has at most two
+samples. If there are two, they are at different vertices.
+The only other data required are thus the averages of
+$g_{ab}$ on a single vertex, the sums of each $f_a$ within
+each weight group, and the sums of $f_af_b$ there. The first
+cost three calls. With $s$ distinct weights the second use
+$j=1,\ldots,s$ and Vandermonde inversion, at cost $s+1$.
+
+For the third subtract the known contributions of singleton
+groups. If $t$ groups remain, use paths with a sample at
+each end and $j=2,\ldots,t+1$, costing at most
+$\lfloor m/2\rfloor+3$. These prices fit the stated budget.
+
+The two-class lower bound is in Section~\ref{s:small}.
+The $m+1$ bound comes from weights alone. For distinct
+positive weights summing to one, perturb the constant term of
+$t\prod_i(t-\pi_i)$ slightly so the simple zero at the origin
+moves to the right. All other roots stay positive and distinct.
+The new weights still sum to one. They agree in power sums
+through $m$ and differ at $m+1$. With identical constant
+means, \eqref{eq:test} gives the desired example.
+
+\subsection{Arbitrary dependence}\label{s:correlated}
+Henceforth $p\ge3$, $m\ge2$. A vertex spending all $p$ ports
+on samples cannot be linked. Its unconditional observation
+is available through $p+1$. The vectors to recover for all
+other tests are
+\[
+                  (g_\alpha(i):1\le|\alpha|\le p-1)
+\]
+jointly within each weight group. For a product of $k\ge2$
+entries put one factor at each of $k$ vertices. Even in the
+worst case, when each needs $p-1$ samples, \eqref{eq:tree}
+allows this with
+\[
+                  j=k+\lceil(k-2)/(p-2)\rceil
+\]
+total vertices. Again add up to $s-1$ unmarked vertices,
+where $s$ counts distinct weights. For $k=1$ start with a
+single vertex and extend by a tail. With largest group size
+$M$ we need $k\le M$, by the same Vandermonde and projection
+argument as in Section~\ref{s:universal}. The cost for $k\ge2$
+is at most $kp+\lceil(k-2)/(p-2)\rceil+s-1$, within the
+claim since $M+s-1\le m$. It also covers $m+1$ for the
+weights and $p+s-1$ for $k=1$.
+
+For sharpness start with uniform classes, $g_j=2^{-j}$,
+and vary only $g_{p-1}$ as in Section~\ref{s:bern}. Take
+two nearby lists for this column with the same first $m-1$
+power sums and different $m$th sums. For instance start with
+$m$ distinct entries near $2^{1-p}$ and perturb the constant
+term of the polynomial with those roots. A component seeing
+a difference must carry at least $m$ vertices with $p-1$
+samples apiece. Condition \eqref{eq:tree} gives exactly the
+displayed cost for $k=m$, attained by using the minimum
+number of unmarked vertices. This proves the formula for
+$C_p(m)$. It also proves that two sources with finite positive
+classes agree forever precisely when the weights and these
+joint lists agree up to a common permutation, and the single
+vertex averages at order $p$ agree.
+
+\subsection{Deterministic targets}\label{s:deterministic}
+Having spent $B_p(m)$ we may take $f=q$ and the weights
+identical. Through $2p$ calls Section~\ref{s:squaretest}
+forces $g_\alpha=q^\alpha$ up to degree $p-2$. For degree
+$p-1$ we know the Gram matrix of the top columns against
+one another and every lower column in the inner product
+$\sum_i\pi_i^2u(i)v(i)$ by linking two vertices. If $m<p$,
+polynomials of degree $\le p-2$ interpolate any prescribed
+function on the distinct vectors $q_i$, using a separating
+projection. In particular each top target column is a linear
+combination of lower columns. The squared norm of the same
+relation for the rival vanishes.
+
+Without this interpolation, allow $2p+1$. Use three vertices
+to find
+\[
+     \sum_i\pi_i^3 g_\alpha(i)^2,\qquad
+     \sum_i\pi_i^3 g_\alpha(i)g_\beta(i) f_a(i),
+              \qquad \alpha=\beta\cup\{a\},\quad|\alpha|=p-1 .
+\]
+Place the two largest factors at the ends of a path. For
+the first use an unmarked middle vertex. Since the product
+$g_\beta f_a=q^\alpha$ is already known, the remaining term
+of the squared difference is known too. This again forces
+$g_\alpha=q^\alpha$. The single vertex averages at degree
+$p$ were available throughout.
+
+For necessity, full agreement implies identification. Also
+$2p$ is necessary with identical interior means and uniform
+classes. Change just $g_{p-1}$ by equal and opposite amounts
+in two classes. One occurrence averages away, and the first
+pair costs $2p$ and detects its variance.
+
+For $m\ge p$, take $m$ distinct scalar means close to $1/2$
+and uniform classes. In $\R^m$ put
+\[
+                W=\operatorname{span}\{\one,q,\ldots,q^{p-2}\}.
+\]
+Reflect the column $q^{p-1}$ across $W$ to give $g_{p-1}$.
+The change is nonzero by Vandermonde and tends to zero as all
+means approach $1/2$, since $W$ contains the constants.
+Use \eqref{eq:inverse} keeping all other orders unchanged.
+With two occurrences the earliest test costs $2p$ and checks
+just the norm. With one occurrence, two vertices can see
+against it at most $p-2$ other samples unless the second
+vertex also carries that order. Three or more vertices have
+at most $2p-3-(p-1)=p-2$ samples left. Thus all observations
+through $2p$ agree by orthogonality. The three-vertex mixed
+product at $2p+1$ detects the change. This proves
+Theorem~\ref{t:future}.
+
+\subsection{An individual decision}\label{s:individual}
+There is a precise version for a fixed \emph{uniform}
+deterministic target. Assume $p\ge3$, $m\ge2$ and interior
+means. Let $b$ be its own budget for identifying weights
+and means. Write $V_k$ for the subspace of $\R^m$ spanned by
+the evaluations of polynomials of degree at most $k$ on its
+means. Set $W=V_{p-2}$.
+
+\begin{theorem}\label{t:individual}
+The prediction budget of this target is $\max(b,h)$, with
+$h$ given as follows.
+\begin{enumerate}
+\item If $W=\R^m$, let $r$ be the first degree with
+$V_r=\R^m$. Then $h=p+r+1$.
+\item If $W\ne\R^m$ and $V_{p-1}=W$, then $h=2p$.
+\item If $V_{p-1}\ne W$ and $W$ has codimension at least
+two, then $h=2p+1$.
+\item In the remaining case, reflect every column of degree
+$p-1$ across $W$. If the reflected list is feasible with the
+original lower columns and the original degree $p$ averages,
+then $h=2p+1$. Otherwise $h=2p$. This is a single finite
+linear feasibility test.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Full agreement implies identification. Throughout the upper
+bounds assume $b$ is covered and label the rival accordingly.
+
+First observe that simultaneous small changes of any
+$g_\alpha$ of positive order are possible. As in
+Section~\ref{s:law} take binary strings of length $pd$.
+The functions giving the $g_\alpha$ are squarefree monomials
+averaged over assignments to distinct ports. Different channel
+multisets have disjoint monomial supports. Including the constant
+function, they are linearly independent on the binary cube by
+multilinear interpolation. Hence the linear map from signed
+masses to these moments and total mass is onto, also on
+exchangeable masses by symmetrizing. A linear right inverse
+and positivity at the independent law give the claim. Moreover,
+any feasible law may be replaced by such an exchangeable
+binary law by tossing fresh independent coins at each port and
+channel given its values. Thus feasibility is exactly a linear
+problem with one nonnegative mass per class and string,
+normalization and exchangeability in each class, the required
+columns, and the specified averages in degree $p$.
+
+In case 1 force the columns of degree $k=2,\ldots,r$ in
+turn. Use the final three-vertex argument of
+Section~\ref{s:deterministic} at degree $k$. It costs only
+$2k+3\le p+r+1$, since the means are known and the third
+square term need not be observed. Every remaining column of
+degree through $p-1$ is then determined by pairing it with
+the spanning family through $r$, at cost at most $p+r+1$.
+For sharpness perturb one column of degree $p-1$ in a nonzero
+direction orthogonal to $V_{r-1}$. Two occurrences cost $2p$.
+Below $p+r+1$ a single occurrence can meet at most $r-1$
+other samples, so agreement holds. The perturbation is visible
+when paired with the spanning family.
+
+In all other cases perturb a top column orthogonally to $W$
+to get agreement below $2p$, taking the perturbation small
+and avoiding unchanged norm. At $2p$ the lower columns are
+forced. Equality of the Gram matrix now says exactly that
+all top columns come from the target by a common orthogonal
+map fixing $W$. Indeed send the generating list to its match
+isometrically and extend on the orthogonal complements. This
+condition, with the order $p$ averages, suffices for agreement
+through $2p$ by the same sample count as in the reflection
+example. A changed top column is detected at $2p+1$.
+If the top columns lie in $W$ they are fixed. Otherwise a
+space $W^\perp$ of dimension at least two permits a small
+feasible rotation changing a column. In dimension one the only
+other possibility is the indicated reflection.
+\end{proof}
+
+\subsection{Equal ranks, different horizons}\label{s:examples}
+Let $m=p=4$. For a tetrahedron $r=1$, so six calls settle
+the entire future. For the square $r=2$ and seven suffice.
+For four distinct scalar means $x_i=a+i t$, $i=0,1,2,3$,
+$t>0$, eight are needed for identification. The complement of
+$W$ is spanned by $(1,-3,3,-1)$. Reflection adds $3t^3/5$ to
+the first cubic entry. For $a=1/100$, $t=3/10$ this would
+give $16201/10^6>1/10^4=x_0^2$. Success on three ports cannot
+be more probable than success on the first two. Hence eight
+settle the record. For $a=1/2$, $t=1/512$ the reflection is
+feasible even keeping every fourth entry fixed, by direct
+substitution in \eqref{eq:inverse}. Nine are necessary.
+
+The check \texttt{prediction\_check.py} verifies the last
+two computations. It tests the perturbations for $3\le p\le7$
+and compares the records of correlated examples for
+$3\le p\le5$, $2\le m\le6$. It uses rational lists with
+matching first $m-1$ power sums. For example at $m=6$ the
+two lists before shifting and scaling are
+$(\pm3,\pm5,\pm8)$ and $(0,0,\pm7,\pm7)$. All 6,883 connected
+patterns through 32 calls are checked in the case $p=5,m=6$.
+
+\begin{thebibliography}{9}
+\bibitem{three} \emph{Exact finite stochastic realization with
+single-use comparisons}, companion manuscript in this directory,
+\texttt{exact-finite-stochastic-realization.tex}, revision
+\texttt{58bbc4ba2}, especially lines 181--210, 235--316 and 415--431.
+\end{thebibliography}
+\end{document}
