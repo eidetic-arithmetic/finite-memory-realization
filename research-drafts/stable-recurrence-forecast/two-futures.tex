@@ -33,8 +33,11 @@ absolute Lagrange coefficients and the individual error allowances.
 This holds for complex data, with no amplitude, separation or
 conditioning bound. A regularized linear solve attains the constant.
 A pair of real signals with distinct positive roots forces it.
-At a single date and for a whole interval we also give estimates
-from longer observation windows.
+At a single date or for a future interval beginning after the
+data, we attain the exact bound in polynomial bit time even for
+binary dates. The estimator has a quantitative margin on each
+finite data set. We use it to compress a banded solve by
+interpolating the effect of whole segments.
 \end{abstract}
 
 \section{Which object has twice the order?}
@@ -325,6 +328,361 @@ per $m$. The upper estimate \eqref{order} places the constant
 inside the power and saves one power of $n/L$ even after using
 $M\le n$.
 
+\section{Exact error with a binary horizon}\label{binary}
+
+\begin{theorem}\label{fast}
+For $w_N=1$ and other weights zero, or $w_k=1$ for all $0\le k\le N$,
+an estimate with error at most \eqref{sharp} can be computed in
+deterministic bit time polynomial in $m,\log(N+2)$ and the bit lengths
+of the complex rational readings and positive rational allowances.
+One can also approximate the particular center \eqref{predict} to
+absolute error $2^{-B}E$ in time polynomial in the same quantities
+and $B\ge1$.
+\end{theorem}
+
+The conclusion is the exact minimax guarantee, even though we round
+the center. Two issues need attention. First, the margin available
+for rounding can be very small. Second, even a banded system with
+$N+1$ block rows can be exponentially long. We prove a quantitative
+margin and compress whole segments of the system.
+
+\subsection{A strict gain on each finite data set}\label{margin}
+
+Put $G=g^\tr u\le R$, and
+$\kappa=\max_{0\le i<m}|y_{m+i}|/\e_{m+i}$. The following estimate
+holds for \emph{all} the weights of Theorem~\ref{main}.
+\begin{lemma}\label{slack}
+Every compatible $s$ satisfies
+\[
+          E-|\widehat T-T(s)|\ \ge\ \frac{R}{25(1+\kappa^2)} .
+\]
+\end{lemma}
+\begin{proof}
+Let the left side be $\delta$, choose a unit complex number $\mu$
+with $\widehat T-T(s)=\mu|\widehat T-T(s)|$, and put $c=b-b^\circ$,
+$r=Ax-b$, $x'=2\widehat x-x$ and $r'=Ax'-b$. Expanding the squares
+in Lemma~\ref{center} gives the identity
+\begin{align*}
+ \delta={}& G-\re(\bar\mu c^\tr x) + R-f(x)/2\\
+ &+\tfrac14\norm{D^{1/2}x'+\mu D^{-1/2}\bar r}^2
+  +\tfrac14\norm{D^{-1/2}r'-\mu D^{1/2}\bar x}^2 .
+\end{align*}
+The first two differences are nonnegative. Use the seminorm with
+squared weights $g_\alpha/u_\alpha$, denoted $\norm{\cdot}_g$.
+Zero-weight coordinates can be omitted in this seminorm.
+Products and quotients of columns in this paragraph are entrywise.
+The first difference and $|c|\le g$, $|x|\le u$ give
+\[
+               \norm{x-\mu u\bar c/g}_g^2\le2\delta.
+\]
+Also
+\[
+               \norm{u\bar c/g+D^{-1}\bar r}_g^2\le2\delta .
+\]
+Indeed $-r/v$ is a convex combination of $c/g$ and
+$-(A-A^\circ)x/(v-g)$ with weights $g/v$ and $1-g/v$.
+Both lie in the unit disk, omitting a term of weight zero.
+For $z=\lambda a+(1-\lambda)b$ in such a combination,
+$\lambda|a-z|^2\le1-|z|^2$ by the variance identity.
+Multiply by $u_\alpha v_\alpha$ and sum. The result is at most
+$R-\norm{D^{-1/2}r}^2\le2R-f(x)\le2\delta$.
+
+Since $g\le v$, the first square in the identity for $\delta$
+now gives $\norm{x-x'}_g\le(2+2\sqrt2)\sqrt\delta$.
+We have $|b|\le\kappa g$. Therefore
+\[
+ R-\delta\le\tfrac12|b^\tr(x-x')|
+              \le\tfrac52\kappa\sqrt{G\delta}.
+\]
+If $\delta<R/2$ use $G\le R$ to conclude. Otherwise the result
+already holds.
+\end{proof}
+
+The order in $\kappa$ here is sharp for this center. At $m=1$,
+$N=0$, unit allowances and constant signal $t\ge3$, give readings
+$t-1,t+1$. The error of \eqref{predict} is
+$3-16/(t^2-2t+5)$ while $E=3$.
+
+\subsection{Turning the forecast into a boundary calculation}
+
+Write $T=N+1$ for the number of future dates in this section. Use
+$P$ for the reversal of the block coordinates, $S$ for the lower
+shift with zero fill, and $F=I$ for a point, $F=I-S$ for a sum.
+These operators on dates act on all $m$ coordinates. The symbol
+$F$ here is separate from the uncertainty matrix in \eqref{charges}.
+
+The following system has a positive definite Hermitian part.
+Its solution is precisely the quadratic minimizer and its scaled
+residual:
+\begin{equation}\label{saddle}
+  K=\begin{pmatrix}D&A^*\\-A&D\end{pmatrix},\qquad
+  K\binom{\widehat x}{z}=\binom{0}{-b},\qquad
+  \widehat T=(b^\tr,0)\binom{\widehat x}{z}.
+\end{equation}
+If $Q$ swaps the two halves, $K^\tr Q=QK$ by symmetry of $A$.
+Thus the solution of the adjoint system with right hand side
+$(\bar b,0)^\tr$ in block notation is the swapped conjugate of
+the solution in \eqref{saddle}, up to sign. Each has energy
+$f(\widehat x)\le2R$ in the Hermitian part $\diag(D,D)$
+when the readings are compatible.
+
+Use the congruence $M=UKU^*$ with $U=\diag(F^\tr,FP)$, multiplying
+the right hand side by $U$ and the output row on the right by $U^*$.
+Both energies are unchanged under this change of variables.
+The new forcing is $-a$ in the second half at date zero and the
+output is $a^\tr$ on the first half at date $N$. In fact
+$FP A=I\otimes H-S\otimes J$ by taking differences of the reversed
+block rows in \eqref{data} for a sum, or just reversing for a point.
+Thus
+\begin{equation}\label{band}
+ M=\begin{pmatrix}
+ F^\tr DF&V^*\\ -V&FPDPF^\tr
+ \end{pmatrix},\qquad V=(I\otimes H-S\otimes J)F .
+\end{equation}
+Grouping the two unknowns at the same date gives bandwidth at most
+two in blocks of size $2m$. The skew-Hermitian part is translation
+invariant within the matrix. For a sum the energy of a pair $(X,Z)$ is
+\begin{equation}\label{gradient}
+ \sum_{k=0}^N\left(
+   \norm{D_k^{1/2}(X_k-X_{k-1})}^2+
+   \norm{D_{N-k}^{1/2}(Z_k-Z_{k+1})}^2\right),
+ \qquad X_{-1}=Z_{N+1}=0,
+\end{equation}
+where $D_k$ is the $k$th diagonal block. For a point omit the
+neighbor terms.
+
+\subsection{The diagonal changes slowly away from the ends}
+
+Write $u_j(l)=U_m(l,j)$ as the degree $m-1$ polynomial in $l$
+from \eqref{u}. It gives $u_j(-1)={\bf1}_{j=m-1}$. Define
+\[
+ p_i(r)=\sum_{j=0}^{m-1}
+      \left(\e_{i+j}u_j(r)+\e_{i+j+1}u_j(r-1)\right).
+\]
+Directly from \eqref{charges},
+\begin{equation}\label{diag}
+ (D_k)_{ii}=\frac{B_i(N-k)}{u_i(k)},\qquad
+ B_i(r)=
+ \begin{cases}
+ p_i(r)&\text{point},\\
+ \sum_{l=0}^r p_i(l)&\text{sum}.
+ \end{cases}
+\end{equation}
+All numerator and denominator polynomials have nonnegative
+coefficients, degree at most $m$, and can be computed in polynomial
+time. For the sum, expand $u_j(l)$ in rising factorials
+$(l+1)^{\overline h}=\prod_{i=1}^h(l+i)$ with empty product one.
+Its factors $l+a$ in increasing order have $a$ at least their
+position. Multiplication sends each current basis term to the next
+one plus $a-h-1$ times itself, with nonnegative multiplier. Summing
+the basis term from $0$ to $r$ gives
+$(r+1)^{\overline{h+1}}/(h+1)$. Summing its shift by $-1$ gives
+$r^{\overline{h+1}}/(h+1)+{\bf1}_{h=0}$. This proves the assertion.
+The same calculation evaluates $E$ in polynomial time for either
+target.
+
+Consider a segment $[a,a+\ell)$ of dates and put
+$\rho=\min(a,T-a-\ell)$. At $\rho>0$ each diagonal weight used
+inside this segment extends holomorphically in a common translation
+$\zeta$ for $|\zeta|\le\rho/(16m)$, changing by less than a quarter
+of its original value in modulus of the difference. Indeed each
+polynomial changes relatively by at most
+$(1+1/(16m))^m-1\le e^{1/16}-1$ by the nonnegative coefficients.
+Divide the two bounds. The estimate covers reversed indices as well.
+
+\subsection{Eliminating the interior without a condition number}
+
+For any matrix $L$ with $W=(L+L^*)/2>0$ call a perturbation
+$\Delta$ of relative size at most $\eta$ if
+\[
+ |u^*\Delta v|\le\eta\,\norm{u}_W\norm{v}_W,\qquad
+                      \norm{u}_W^2=u^*Wu .
+\]
+When keeping a boundary set of coordinates, let $C(L)$ be the
+Schur complement after eliminating all other coordinates. All
+principal blocks are invertible by positivity of their Hermitian
+parts.
+
+\begin{lemma}\label{schur}
+For $\eta<1$, the change of $C(L)$ under such a perturbation has
+relative size at most $\eta/(1-\eta)$ with respect to $C(L)$.
+For a solve with fixed right hand side and fixed output row the
+absolute change of the output is at most $\eta/(1-\eta)$ times
+the product of the original forward and adjoint solution norms
+in $W$.
+\end{lemma}
+\begin{proof}
+Extend prescribed boundary data $v$ to $V$ by making $LV$
+zero on the interior. Likewise extend $u$ to $U$ using $L^*$.
+The squared norms in $W$ of these extensions are exactly the
+energies of the boundary data in the Hermitian part of $C(L)$.
+For example $V^*LV=v^*C(L)v$. This also proves strict positivity
+of that part. For the new extension $V'$ of $v$ we have
+$\norm{V'-V}_W\le\eta\norm{V'}_W$ by testing the difference
+equation against $V'-V$, zero on the boundary. Now
+\[
+          u^*(C(L+\Delta)-C(L))v=U^*\Delta V'.
+\]
+This proves the first assertion. For the second, subtract the full
+systems. The same norm estimate holds for their solutions. Pair
+the residual with the original adjoint solution.
+\end{proof}
+
+In forming a segment take its internal skew entries, the point
+masses for a point, or only the differences with \emph{both}
+endpoints inside for a sum. The two exterior loads in
+\eqref{gradient} are added at the very end. Give every scalar
+coordinate an additional positive weight $\sigma$, specified below.
+Thus every segment has Hermitian part at least $\sigma I$.
+Keep the first and last two dates, with overlaps kept only once.
+Two adjacent segments now join by taking their block sum,
+inserting the missing skew entries and the missing difference
+across their common cut, then eliminating the newly interior
+coordinates. This is exact since the former interiors had no
+connections across the cut. With relative errors on the two
+summaries, their maximum bounds the error before elimination.
+The new edge has nonnegative energy. Charging both segments for
+a missing neighbor treated as zero would invalidate this argument.
+
+Let $C(a,\ell)$ be the resulting exact segment matrix. Its
+Hermitian part is at least $\sigma I$ by the extension identity.
+For translations as in \eqref{diag}, the change of the full
+segment matrix has relative size at most $1/4$, since every
+energy term changes by at most that fraction. Cauchy--Schwarz
+applied to the sum of these terms also controls the bilinear
+form for complex translations. Only the weights are continued,
+leaving the constant skew entries fixed. The interior remains
+invertible. By Lemma~\ref{schur},
+$C(a+\zeta,\ell)-C(a,\ell)$ is analytic and bounded by $1/3$
+in the relative norm at $C(a,\ell)$ on that disk.
+
+\subsection{Reusing a calculation at many starting dates}
+
+Choose an odd integer $p=2r+1\ge3$. Use dyadic lengths $\ell$ and
+starts $a$ divisible by $\ell$. There are two operations.
+
+\begin{itemize}
+\item A direct step at $(a,\ell)$ uses the single site if $\ell=1$.
+Otherwise request the two half segments and join them as just
+described. Save the result of each distinct direct step for reuse.
+\item A request for $(a,\ell)$ uses the following interpolation
+unless it calls for a direct step. Let $h$ be the largest dyadic
+multiple of $\ell$ satisfying
+\[
+             2\ell\le h\le\frac{\rho}{64m(r+1)} .
+\]
+If none exists use a direct step. Otherwise round $a$ to the
+nearest multiple $c$ of $h$. When $c=a$ use a direct step.
+In all other cases interpolate at $a$ using direct steps at
+$c+jh$, $-r\le j\le r$, with this same length $\ell$.
+\end{itemize}
+
+All interpolation nodes are admissible aligned starts at distance
+at most $\rho/(64m)$ from $a$. They lie within a quarter of the
+analytic radius proved above. There are
+$O(mp\log(2T))$ distinct direct starts per length. Indeed when
+$h$ does not exist only $O(mp)$ aligned starts near either end
+are needed. For each fixed $h$, maximality puts the start within
+$128m(r+1)h$ of an end. Hence the requested nodes and directly
+used grid points lie among $O(mp)$ multiples of $h$ near each end.
+This count holds for arbitrary subsets of requests, including
+requests made by direct steps at other grid points.
+Take $[0,T)$ as the union of its aligned dyadic pieces in order of
+decreasing length and join their summaries successively.
+This adds at most $\lfloor\log_2 T\rfloor$ more joins.
+
+For the interpolation error write $t=(a-c)/h$, $|t|\le1/2$.
+The central Lagrange weight has modulus
+$\prod_{j=1}^r(1-t^2/j^2)\le1$. Each other weight divided by the
+central one has modulus
+\[
+       \frac{|t|}{|t-j|}\frac{r!^2}{(r-j)!(r+j)!}\le1 .
+\]
+In particular the sum of absolute weights is at most $p$. Taylor
+expansion of the matrix difference about $a$ through degree $p-1$
+has relative tail at the nodes at most $4^{-p}$ by the Cauchy
+bound above. Interpolation reproduces this polynomial, so the
+exact interpolation error is at most $p4^{-p}$. A node error of
+relative size $\eta$ contributes at most $2\eta$ in the relative
+norm at $a$ before multiplication by its weight. Indeed the
+Hermitian part at the node is bounded by twice that at $a$.
+
+\subsection{Precision and cost}
+
+Choose
+\[
+ \gamma=\frac{1}{512(1+\kappa^2)},\qquad
+ \sigma=\frac{\gamma\min_i\e_i}{T^2\max_j u_j(N)} .
+\]
+For an additional requested accuracy $2^{-B}E$ decrease $\gamma$
+to at most $2^{-B}/16$. By \eqref{diag} and $w_N=1$, every entry
+of $D$ on the diagonal is at least $\min_i\e_i/\max_j u_j(N)$.
+The inverse first-difference matrix has norm at most $T$, so the
+addition $\sigma I$ has relative size at most $\gamma$ in $M$.
+
+Let $b_T$ be the binary length of $T$. Choose $p$ odd so that
+\begin{equation}\label{precision}
+                 (32p)^{2b_T+4}2^{-p}\le\gamma.
+\end{equation}
+There is such a $p$ polynomial in $b_T$ and the bit length of
+$\gamma$, for instance by $\log_2 p=O(\sqrt p)$. Round the real
+and imaginary parts of each entry of each computed segment after
+a direct step, an interpolation or a final join on a dyadic grid of
+mesh at most $\sigma 2^{-p}/(16m)$. There are at most $8m$ complex
+boundary coordinates. Since the exact Hermitian part dominates
+$\sigma I$, each rounding costs at most $2^{-p}$ in relative size.
+
+If the previous request error is at most $\eta\le1/2$, a direct
+step has error at most $2\eta+2^{-p}$ by Lemma~\ref{schur}.
+The request including possible interpolation has error at most
+\[
+   2p(2\eta+2^{-p})+p4^{-p}+2^{-p}
+                    \le 16p(\eta+2^{-p}).
+\]
+The same upper estimate suffices for a single final join.
+Starting at zero, the error after $j\ge1$ levels is at most
+$(32p)^j 2^{-p}$. At most $2b_T+2$ levels suffice. Thus all
+estimates are valid and the final relative error, against the
+regularized system, is at most $\gamma$. Adding the exterior
+loads exactly only improves this comparison.
+
+Apply Lemma~\ref{schur} also to the addition of $\sigma I$ in
+the full system. Its exact boundary matrix changes relatively
+by at most $\gamma/(1-\gamma)$. Combining the two changes gives
+relative error at most $2\gamma/(1-\gamma)<3\gamma$ against the
+original boundary matrix. Both forcing and output are on this
+boundary. The forward and adjoint boundary solutions for the
+original system each have squared energy at most $2R$, by
+\eqref{saddle} and the extension identity. Solve the final small
+system exactly. Its output differs from \eqref{predict} by at most
+\[
+                    2R\frac{3\gamma}{1-3\gamma}\le7R\gamma .
+\]
+Lemma~\ref{slack} proves the claimed error guarantee.
+
+There are $O(mp\log^2(2T))$ distinct direct steps, each requesting
+at most two children and using matrices of size $O(m)$.
+Interpolation at each request uses at most $p$ stored matrices.
+All entries of the full matrix have polynomial bit size by
+\eqref{diag}. Its norm and those of the segments have logarithms
+bounded above by a polynomial, even by multiplying the largest
+entry by the full dimension. Every regularized interior inverse
+has norm at most $1/\sigma$ by its Hermitian part. Thus all exact
+segment matrices have polynomially many integer bits by the Schur
+formula, and the relative bounds give the same for the computed
+ones. The grid uses polynomially many fractional bits. Evaluate
+each individual step exactly on these rounded inputs before the
+next rounding. Inversion of matrices of size $O(m)$ and sums of
+$p$ rational terms with these rational Lagrange weights have
+polynomial bit complexity. The separation into real and imaginary
+parts may equivalently be done throughout. This proves
+Theorem~\ref{fast}.
+
+Returning to Section~\ref{longer}, the interval algorithm needs
+at most $h\le L$ binary-horizon solves. Its bit time is polynomial
+in $m,L,\log(n+2)$ and input precision. With a single target
+date only one residue class is required.
+
 \section{Checks and limits}
 
 The accompanying \texttt{sharp\_forecast.py} implements
@@ -352,6 +710,28 @@ solve failed as singular in another test. The coefficients in
 the two signals grow while their observed difference stays bounded.
 Positive definiteness in exact arithmetic does not justify using a
 fixed machine precision.
+
+The second implementation, \texttt{fast\_forecast.py}, uses
+\eqref{band}. The checks in \texttt{fast\_check.py} compare 60
+unrounded eliminations with the exact dense calculation. Sixteen
+rounded solves on nearly coincident roots agree with the dense
+center to within $2^{-48}E$. A further 36 checks cover the choice
+of residue and the limits of summation in longer blocks. To speed
+up rounding a Schur complement, interval arithmetic can first
+certify a unique nearest grid value for every scalar entry. If
+even one check fails, the code uses exact rational arithmetic.
+
+As a long-date check take $s_j=2^{100}i^j$, $m=1$, unit error
+allowances and exact readings. At $n=2^{60}$ the computed error
+is within one of $2^{21}$, below $E=2n-1$. Here $D_k$ is constant,
+so identical segments are reused in just 60 distinct direct steps.
+This example needs no interpolation. For a separate test of varying
+weights we used just seven interpolation points and a wider spacing
+than the guarantee. For the sum from 2 to $2^{18}$ on the constant
+signal $2^{18}$ with exact readings and unit allowances, only 381
+individual sites were formed. The error was below the allowance.
+These short interpolation rules have no general guarantee from
+Theorem~\ref{fast}. The proved parameters are conservative.
 
 The exact answer for longer blocks with all roots in the disk
 is a separate question. When the weights change sign the triangle
