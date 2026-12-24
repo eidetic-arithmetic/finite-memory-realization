@@ -79,7 +79,7 @@ pdflatex rare.tex
 pdflatex rare.tex
 ```
 
-All seven new original manuscript and checker files are exact blobs from Math commit `731d6799238ce9200c9ef36699f79dbd593d4e6e3` (stability first appeared at `36f4deef20`, rare at `45fab8326a`), path `research/exact-finite-stochastic-realization/`. The cited ports manuscript and its checker are already present unchanged above. Two mathematical proof excerpts from the sources cited in the original bibliographies are provided locally for readers without access to their private-origin links:
+All seven new original manuscript and checker files are exact blobs from Math commit `731d6799238ce9200c9ef36699f79dbd593d4e6e` (stability first appeared at `36f4deef20`, rare at `45fab8326a`), path `research/exact-finite-stochastic-realization/`. The cited ports manuscript and its checker are already present unchanged above. Two mathematical proof excerpts from the sources cited in the original bibliographies are provided locally for readers without access to their private-origin links:
 
 - [Simplex interpolation formula](proof-dependencies/wholes-L249-L267.tex), source `20a36a5f8`, `research/what-a-work-makes-possible/wholes.tex`, lines 249–267.
 - [Unknown population-size moment obstruction](proof-dependencies/moments-L95-L140.tex), source `36f4deef2`, `research/arithmetic-to-physics/clock-reconstruction/sections/moments.tex`, lines 95–140.
