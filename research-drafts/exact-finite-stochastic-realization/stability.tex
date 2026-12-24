@@ -1,0 +1,905 @@
+\documentclass[11pt,letterpaper]{amsart}
+\usepackage[margin=.96in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,booktabs,xcolor}
+\definecolor{sea}{HTML}{175962}
+\usepackage[colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\delta}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\D}{\mathcal D}
+\newcommand{\E}{\mathbb E}
+\newcommand{\gap}{\Delta}
+\newcommand{\sumi}{\sum_{i=1}^m}
+\newcommand{\pa}{\partial}
+\setlength{\emergencystretch}{1.5em}
+\title[Prediction after finitely many noisy tests]{Prediction after finitely many noisy tests}
+\date{}
+\begin{document}
+\begin{abstract}
+A source draws a hidden class and supplies exchangeable ports
+that can be sampled or spent on equality links between calls.
+How well do finitely many noisy probabilities determine every
+future test, however long? At the exact prediction budget for
+arbitrarily dependent targets with at least three ports the
+answer is Lipschitz, uniformly as class weights merge. For
+deterministic targets the smaller exact budget can cost a
+square root. With $p\ge4$ ports and $2p-2$ classes it costs a
+fourth root. We determine the sharp exponent at every budget
+and the first budget giving Lipschitz prediction. Two ports
+give a different sequence of exponents. All constants are
+independent of the number of channels, under lower bounds on
+the positive class weights and on the unconditional failure
+probability in each channel. The competitor may have arbitrarily
+many classes, even a diffuse part.
+\end{abstract}
+\maketitle
+
+\section{The price of a stable prediction}\label{s:main}
+A source call draws a class and releases $p$ exchangeable ports,
+each carrying a vector of success probabilities in $[0,1]^d$.
+Different calls are independent. Ports of one call may be
+arbitrarily dependent. A test can spend a port to sample any
+one channel, paying one extra call, or spend one port on each
+of two distinct calls to require equal classes. Sample coins
+are independent conditional on all port values. Each source
+call also costs one. The observation is the probability that
+all requirements succeed.
+
+Fix $m\ge2$ and $0<c<1/m$. The target has $m$ classes, each
+of weight at least $c$. For each channel assume its unconditional
+success probability is at most $1-c$. A \emph{deterministic}
+target has one fixed vector per class, used at every port.
+The rival may use any class law on a standard Borel space
+and arbitrary exchangeable ports in each class. Let $\gap_b$
+be the largest absolute difference of test probabilities through
+$b$ calls, and $\gap_\infty$ the supremum over all finite tests.
+Call an exponent $\gamma$ valid at $b$ if
+\begin{equation}\label{prediction}
+              \gap_\infty\le C_{m,p,c}\,\gap_b^\gamma
+\end{equation}
+for all such pairs and all $d\ge1$. In particular the constants
+cannot depend on separations of class weights or of conditional
+means.
+
+For $p\ge3$ write
+\begin{equation}\label{numbers}
+ \begin{gathered}
+ r=p-1,\quad t=\left\lceil\frac{m-2}{p-2}\right\rceil,\qquad
+ B=\begin{cases}
+ 2m & 2\le m\le4,\\
+ m+\max(3,t) & m\ge5,
+ \end{cases}\\
+ D=\max\{B,\,2p+\ind_{\{m\ge p\}}\},\quad
+ H=\max\{D,\,m+r+t\},\quad C=mp+t .
+ \end{gathered}
+\end{equation}
+Here $D,C$ are the exact prediction budgets of \cite{ports}
+for deterministic and arbitrary targets, respectively.
+
+\begin{theorem}[Sharp stability with at least three ports]\label{t:main}
+Let $p\ge3$. For arbitrary targets the largest valid exponent
+at $b\ge C$ is one. For deterministic targets the largest
+valid exponent at $b\ge D$ is
+\begin{equation}\label{modulus}
+ \begin{cases}
+ 1 & b\ge H,\\
+ 1/4 & p\ge4,\ m=2p-2,\ b=D,\\
+ 1/2 & \text{otherwise}.
+ \end{cases}
+\end{equation}
+Below the corresponding exact prediction budget, even
+$\gap_b=0$ does not force $\gap_\infty=0$.
+\end{theorem}
+
+For example, six classes with four ports give the following
+worst errors for deterministic targets. In this table $\dd$
+is the allowed discrepancy at the indicated budget.
+\[
+\begin{array}{c|rrrr}
+ b&8&9&10&11\text{ and above}\\\hline
+ \sup_{\gap_b\le\dd}\gap_\infty&
+       \asymp1&\asymp\dd^{1/4}&\asymp\dd^{1/2}&\asymp\dd
+\end{array}
+\]
+Arbitrary targets in the same example need 26 calls even
+for exact prediction. Linear stability already holds there.
+
+\begin{theorem}[One and two ports]\label{t:small}
+For either target convention one port gives exponent one
+from budget two. Two ports with two classes give exponent one
+from budget four. With two ports and $m\ge3$ classes the
+largest exponent at $b=m+1$ is $(m-2)/m$, and from $b=m+2$
+it is one. Under these thresholds for exact prediction there
+are counterexamples with $\gap_b=0$.
+\end{theorem}
+
+All lower bounds use one channel. The fourth-root example has
+fixed, distinct, interior means and equal weights. Its first
+three variations vanish on every available test. One extra
+call detects the first variation. The two-port loss instead
+comes from weights approaching the uniform list. We give a
+separate bound for a fixed nonuniform list.
+
+\section{Reduction to two finite lists}\label{s:lists}
+We recall the observation calculation from
+\cite[Section 2]{ports}. At a vertex of the graph of calls,
+write $A$ for the multiset of sampled channels, $g_A(i)$
+for their joint success probability at distinct ports given
+class $i$. Then $g_\varnothing=1$ and $f_a=g_{\{a\}}$.
+Write $f^A=\prod_{a\in A}f_a$, with repetitions.
+For a deterministic target use $q$ for its vector of means,
+so its columns are $q^A$.
+
+For $j\ge2$ vertices in a connected component one observes
+\begin{equation}\label{test}
+                    \sum_i x_i^j\prod_{\nu=1}^j g_{A_\nu}(i)
+\end{equation}
+over atomic weights $x_i$, since a diffuse part cannot yield
+an equality. For one vertex take the full expectation. The
+cost is $j+k$ with $k=\sum_\nu |A_\nu|$. For $p\ge2$ the
+precise constraints in a connected component are
+\begin{equation}\label{tree}
+ \begin{cases}
+ k\le p& j=1,\\
+ |A_\nu|\le r=p-1,\quad k\le j(p-2)+2& j\ge2 .
+ \end{cases}
+\end{equation}
+Indeed one can retain just a spanning tree. Allocate one
+link end to every vertex and distribute the other $j-2$ in
+the vacant slots. Positive degrees summing to $2j-2$ give
+a tree by the Pr\"ufer code. A vertex without samples can
+be used for padding. Distinct connected probabilities multiply.
+
+We prove upper bounds even if $\dd$ bounds only connected
+discrepancies through $b$. We may take $\dd$ sufficiently
+small in terms of $m,p,c$. All implicit constants below use
+only these parameters, and any indicated finite degree bound.
+
+\begin{lemma}[Discarding a small tail]\label{l:tail}
+Suppose $p\ge2$ and $b\ge m+1$. The rival has $m$ atoms of
+weight bounded below in terms of $m,c$, with all remaining
+mass $O(\dd)$. In any connected observation we may discard
+that remainder without renormalizing, at error $O(\dd)$.
+\end{lemma}
+\begin{proof}
+Unmarked paths give the power sums of the weights at orders
+$2,\ldots,m+1$. For a probability law with atoms $w_i$ and
+diffuse mass $w_*$ put
+\[
+              \sum_{k\ge0}e_k z^k=e^{w_* z}\prod_i(1+w_i z).
+\]
+The series through degree $m+1$ is a fixed polynomial function
+of these sums and the total mass, by taking logarithms.
+Consequently for the rival $e_m\ge c^m/2$ and
+$0\le e_{m+1}=O(\dd)$. Now $(m+1)!e_{m+1}$ is the probability
+that $m+1$ draws are distinct. Given $m$ distinct draws
+the conditional probability of another new one is at least
+the mass outside the largest $m$ atoms. Thus this mass is
+at most $(m+1)e_{m+1}/e_m$. If there are fewer than $m$
+atoms pad with zeros. A list of $m$ distinct draws either
+uses all of these atoms or includes an outside draw. It
+follows that the product of the largest $m$ weights is at
+least $e_m-O(\dd)$. This proves the lower bounds. The total
+omitted contribution to \eqref{test} or to a one-vertex
+average is at most the discarded mass.
+\end{proof}
+
+Use $x_i$ for the retained rival weights and $\pi_i$ for
+the target weights. Both sets lie in a fixed interval
+$[a,1-a]\subset(0,1)$, by $m\ge2$. Write $\sumi$ throughout
+for either retained list. To compare expressions in the two
+lists we write $\D$ for rival minus target, with weights,
+means and other columns replaced together.
+
+\begin{lemma}[Disconnected tests]\label{l:long}
+If all connected tests differ by $O(\eta)$ for $\eta\to0$,
+then all tests differ by $O(\eta)$ uniformly in length.
+\end{lemma}
+\begin{proof}
+Omit isolated unmarked vertices. A component containing a
+sample succeeds with probability at most the unconditional
+success of that sample. An unmarked connected component with
+at least two vertices succeeds with probability at most the
+largest target weight on the target side. Thus on both sides
+all factors are at most $1-c/2$ for small $\eta$. Telescope
+a product of $n$ factors and use boundedness of
+$n(1-c/2)^{n-1}$.
+\end{proof}
+
+\section{Two ways to extrapolate without separating atoms}\label{s:mom}
+The usual exact argument separates distinct weights by
+Vandermonde inversion. Its constants need not stay bounded.
+Instead keep track of the number of marked factors already
+present. Each such factor removes one required power of
+the weight after the first.
+
+\begin{lemma}[Shifted moments]\label{l:shift}
+Consider two lists of $m$ points $(x_i,G_i)$ with
+$a\le x_i\le 1-a$ and $G_i$ vectors of bounded coordinates.
+Assume the first $m$ power sums of $x$ differ by $O(\eta)$.
+For each $1\le k\le m$ suppose we know
+\begin{equation}\label{window}
+ \D\sumi x_i^j G_i^{A}=O(\eta),
+ \qquad |A|=k,\quad j=j_k,\ldots,j_k+m-k ,
+\end{equation}
+for bounded nonnegative starting indices $j_k$. Then
+all mixed moments of any fixed bounded degree differ by
+$O(\eta)$. The constants are independent of the number of
+coordinates, coincidences and separations.
+\end{lemma}
+\begin{proof}
+Take $G_i$ first scalar. Put
+\[
+  P(t,Z)=\prod_{i=1}^m (Z-x_i-tG_i)
+             =\sum_{\ell=0}^m t^\ell P_\ell(Z).
+\]
+Newton's identities give $P_0$ to $O(\eta)$ coefficientwise,
+and the usual recurrence gives all fixed powers of $x$.
+Proceed in order $k$ of the marked variable $G$.
+All $P_\ell$ for $\ell<k$ are known to $O(\eta)$ by the same
+identities applied to the powers of $x+tG$ through degree $m$.
+Only moments with fewer marks enter those coefficients.
+
+Take the coefficient of $t^{k-1}$ in
+$P(t,x_i+tG_i)=0$, multiply by $x_i^jG_i$ and sum. This gives
+\begin{equation}\label{rec}
+ \sumi x_i^j G_i^k\frac{P_0^{(k-1)}(x_i)}{(k-1)!}
+ =-\sum_{\ell=1}^{k-1}\sumi
+         x_i^jG_i^{k-\ell}
+         \frac{P_\ell^{(k-1-\ell)}(x_i)}{(k-1-\ell)!}.
+\end{equation}
+The right side is already controlled. The polynomial multiplying
+the moments on the left has degree $m-k+1$, leading coefficient
+$\binom{m}{k-1}$ and constant term of absolute value at least
+$\binom{m}{k-1}a^{m-k+1}$. Its coefficients are bounded and
+known to $O(\eta)$. Thus the $m-k+1$ consecutive entries in
+\eqref{window} suffice to propagate both forward and backward
+to any fixed range, with error $O(\eta)$. For $k>m$ take
+the coefficient of $t^m$ in the same identity and multiply
+by $x_i^j G_i^{k-m}$. The leading term is $x_i^jG_i^k$ and
+all others use lower powers of $G$.
+
+For vectors, apply the scalar calculation to sums of at most
+a fixed number of coordinates and polarize. In the hypothesis
+the expansion of the $k$th power of each such sum costs only
+a bounded factor. This proves the stated uniformity.
+\end{proof}
+
+This proof also works if only marks through some $k_0\le m$
+are needed, imposing \eqref{window} only up to $k_0$ and
+stopping the induction there.
+
+\begin{lemma}[Uniform interpolation]\label{l:interp}
+At any $n$ nodes of a convex box in $[-1,1]^N$, including
+coincidences, a smooth function $F$ agrees with a polynomial
+of degree at most $n-1$ whose sum of absolute coefficients is
+at most
+\[
+  \sum_{j=0}^{n-1}\frac{2^j}{j!}
+  \sup_z\sum_{i_1,\ldots,i_j}
+                 |\pa_{i_1}\cdots\pa_{i_j} F(z)|.
+\]
+The supremum can be taken on the convex hull. In particular
+for any monomial of arbitrary degree on $[0,1-a]^N$ this
+bound depends only on $n,a$.
+\end{lemma}
+\begin{proof}
+We use the simplex interpolation argument of
+\cite[lines 249--267]{whole}, see also \cite{milman}.
+Write $[z_1,\ldots,z_k]G$ for the integral over the standard
+weight simplex of $G(\sum s_i z_i)$ in its first $k-1$
+weight coordinates, of volume $1/(k-1)!$. For nodes
+$z_1,\ldots,z_n$ take
+\[
+            \sum_{j=0}^{n-1}[z_1,\ldots,z_{j+1}]
+                    D_{x-z_1}\cdots D_{x-z_j}F .
+\]
+The directions inside the integrals are constant. The remainder
+is $[z_1,\ldots,z_n,x]D_{x-z_1}\cdots D_{x-z_n}F$,
+by iterating the fundamental theorem along a split of the
+last simplex weight. It vanishes at every node. Each direction
+contributes a factor at most two to the absolute coefficient
+sum, giving the bound. For a monomial of degree $L$ the sum
+of absolute derivatives of order $j\le L$ is at most
+$(L)_j(1-a)^{L-j}$ with the falling factorial, uniformly
+bounded in $L$ for fixed $j$. Higher derivatives vanish.
+\end{proof}
+
+Two consequences will be used repeatedly.
+\begin{enumerate}
+\item If all mixed moments of bounded degree of $(x_i,G_i)$
+agree to $O(\eta)$ for $G_i=(g_A(i))_{1\le|A|\le r}$,
+then \eqref{test} agrees to $O(\eta)$ for arbitrary $j$.
+Indeed every such expression is a sum of values of a
+monomial in the coordinates $(x_i,x_iG_i)$. Interpolate it
+on the $2m$ points from both lists, using their common
+upper bound $1-a$. Only fixed degrees through $2m-1$ in
+these new coordinates are needed. Single vertices with $p$
+samples must be checked separately. Lemmas~\ref{l:tail} and
+\ref{l:long} then cover every test.
+\item On \emph{one} list of $m$ points $(x_i,f_i)$, suppose
+a signed column $h$ satisfies
+\begin{equation}\label{signed}
+              \sumi x_i^{J+s} h(i) f_i^A=O(\eta)
+                      \quad(s+|A|\le m-1)
+\end{equation}
+for a fixed $J$. Then $\sumi x_i^j h(i) f_i^B=O(\eta)$
+for any fixed $j\ge0,B$. Interpolate $x^{j-J}f^B$ at the
+$m$ nodes. All derivatives of the required orders are bounded
+in the stated norm since $x\ge a$.
+\end{enumerate}
+
+\section{Arbitrary dependence at the full budget}\label{s:arbitrary}
+For $p\ge3$ and $b=C$, use Lemma~\ref{l:shift} with the whole
+vector $G$ of the first consequence above. For one mark begin
+at $j_1=1$, extending by unmarked vertices. For $2\le k\le m$
+use
+\[
+               j_k=k+\left\lceil\frac{k-2}{p-2}\right\rceil .
+\]
+Even if every marked vertex spends $r$ ports this meets
+\eqref{tree}. Put one mark on each of $k$ vertices and
+pad by up to $m-k$ more vertices. The cost is at most
+$kp+\lceil(k-2)/(p-2)\rceil+m-k\le C$.
+For one mark the cost is at most $m+r\le C$.
+Unmarked powers through $m+1$ and single vertices of order
+$p$ are included. The first consequence of Lemma~\ref{l:interp}
+proves linear stability at $C$, with no spacing assumption.
+
+Below $C$, \cite[Section 6.3]{ports} varies only the last
+linkable column of a uniform target near independent binary
+ports with success $1/2$. The first $m-1$ power sums of that
+column agree and the $m$th fails. This gives the exact lower
+bound under our hypotheses. No exponent greater than one
+can hold in any of the linear cases, since a small change
+of order $\eps$ to a common interior success probability
+changes a single sample by $\eps$ and each bounded test by
+$O_b(\eps)$.
+
+\section{Deterministic targets at the exact budget}\label{s:det}
+Take $p\ge3$, $b\ge D$, and use the finite lists from
+Lemma~\ref{l:tail}. For $1\le |A|\le r$ on the rival put
+\[
+        h_A=g_A-f^A,\qquad
+        e_A=g_A-g_{A\setminus\{a\}} f_a
+                  \quad(a\text{ one occurrence in }A).
+\]
+Thus $h_A=e_A+h_{A\setminus\{a\}} f_a$, with $h_\varnothing=0$.
+All these residuals are zero on the target. We treat a multiset
+as a labeled list of positions when taking subsets. No assumption
+of distinct channels is made.
+
+\subsection{Two elementary comparisons}\label{s:two-comparisons}
+For $2\le k=|A|\le r$, at cost $2k+4$ we can measure every
+term of
+\begin{equation}\label{square}
+                          \sumi x_i^4 e_A(i)^2 .
+\end{equation}
+Use four vertices, placing each factor at a separate vertex
+and padding, as in \cite[Section 2.2]{ports}. This gives
+$O(\dd)$ since the target value is zero. The weights are
+bounded below. By induction all $h_A,e_A$ through degree
+$r-1$ are pointwise $O(\sqrt\dd)$, since $D\ge2r+2$.
+This includes degree $r$ if $b\ge2r+4$.
+
+A second comparison buys \emph{linear} control from a split.
+When both products are legal at the same $j$, subtract the
+test for $g_{A\setminus\{a\}} f_a\prod_\nu g_{B_\nu}$
+from the one for $g_A\prod_\nu g_{B_\nu}$. Their target
+values agree, so
+\begin{equation}\label{split}
+           \sumi x_i^j e_A(i)\prod_\nu g_{B_\nu}(i)=O(\dd).
+\end{equation}
+If $e_A$ and the partner residuals $h_{B_\nu}$ are pointwise
+$O(\sqrt\dd)$, replacement of the partners by $f^{B_\nu}$
+costs $O(\dd)$ for any bounded number of factors.
+
+\subsection{Accurate moments of the means}\label{s:accurate}
+For $m\le2r-1$ we first claim
+\begin{equation}\label{means}
+                        \D\sumi x_i^j f_i^A=O(\dd)
+\end{equation}
+in all fixed degrees, including $j=0$.
+For $m\le r$ take $J=3$. For $r+1\le m\le2r-1$ take $J=4$.
+In both cases $J+m\le D$. For a total of $k\le m$ samples
+use $j=J,\ldots,J+m-k$. At these vertex counts any such
+total fits the tree bound. Partition the samples into at most
+$J-1$ blocks of size at most $r-1$. This is possible since
+$m\le(J-1)(r-1)$ in the respective ranges.
+
+For any block $A$ with $2\le |A|\le r-1$ in the $k$ samples,
+the remaining at most $m-2$ positions fit into $J-2$ blocks of
+size at most $r-1$. Apply \eqref{split} and replace the
+partners by products of means. This controls $e_A$ times the
+remaining means to $O(\dd)$ after weighted summation. Apply
+the same comparison as $A$ shrinks, moving one position at a
+time to the remaining set, until $|A|=1$. Hence the assertion
+holds with $h_A$ in place of $e_A$ as well. In the original
+partition expand each $g_A=f^A+h_A$. Terms with one residual
+have just been controlled, and terms with two or more are
+$O(\dd)$ pointwise. Thus the windows \eqref{window} for
+the means hold with $j_k=J$ and $\eta=\dd$. This proves
+\eqref{means} by Lemma~\ref{l:shift}.
+
+\subsection{The last linkable column}\label{s:last}
+We show that in the range $m\le2r-1$ we still have
+\begin{equation}\label{top}
+                         \max_{|A|=r,i}|h_A(i)|=O(\sqrt\dd).
+\end{equation}
+
+If $m\le r$, interpolate the function $q^A$ on the target
+means by a polynomial $P$ of degree at most $m-1\le r-1$
+with bounded sum of absolute coefficients, by
+Lemma~\ref{l:interp}. Let $\widehat P$ replace each monomial
+$f^B$ by $g_B$, using $g_\varnothing=1$. Two vertices give
+\[
+                        \sumi x_i^2(g_A(i)-\widehat P(i))^2
+                                     =O(\dd)
+\]
+at cost at most $2r+2$. Indeed the target norm is zero.
+Also $\sumi x_i^2(f_i^A-P(f_i))^2=O(\dd)$ by \eqref{means}.
+The lower-order pointwise estimates give
+$\widehat P(i)-P(f_i)=O(\sqrt\dd)$. Since $x_i\ge a$,
+these three comparisons prove \eqref{top}.
+
+Suppose $r+1\le m\le2r-1$, so $b\ge2r+3$. At this price
+the fourth vertex in \eqref{square} for the last degree
+may be unavailable. Write $M$ for the maximum on the left
+of \eqref{top} and $E=\dd+M\sqrt\dd$. Fix $2r$ labeled
+sample positions $N$. For $1\le|A|\le r$ put
+\[
+                  L_A=\sumi x_i^3 h_A(i) f_i^{N\setminus A}.
+\]
+For any three nonempty parts $A,B,C$ partitioning $N$, each
+of size at most $r$, a three-vertex test gives
+\begin{equation}\label{triple}
+                           L_A+L_B+L_C=O(E).
+\end{equation}
+Indeed the product of means is controlled by \eqref{means},
+and there is at most one top-order factor in this partition.
+
+We claim all $L_A=O(E)$. Singletons give zero. With one part
+of size $r$, use a singleton and the other $r-1$ positions
+in its complement. This shows that two sets of size $r-1$
+differing by one position have the same value up to $O(E)$,
+by using the complement of their union. Connect any such
+sets by replacements. Thus the values at size $r-1$ are a
+common $l$ up to $O(E)$, and those at size $r$ are $-l$
+up to that error. For $r=2$ this finishes the claim.
+For $2\le k\le r-1$, compare partitions with sizes
+\[
+               (r-1,k,r+1-k),\qquad(r,k-1,r+1-k)
+\]
+by moving any one position from the second to the first.
+It follows that the value on a $k$-set minus that on its
+chosen $(k-1)$-subset is $-2l+O(E)$. Summing from singletons
+to size $r-1$ gives $(2r-3)l=O(E)$, proving the claim.
+
+Now choose $N$ to consist of two copies of the same size-$r$
+list $A$. The test $g_A^2$ on three vertices, one unmarked,
+together with \eqref{means} and the preceding linear bound,
+gives
+\[
+                        \sumi x_i^3 h_A(i)^2=O(E).
+\]
+Therefore $M^2\le C'(\dd+M\sqrt\dd)$, which gives
+\eqref{top}. In particular one does not have to take two
+successive square roots in this range.
+
+\subsection{Where a fourth root is still possible}\label{s:weak}
+If $m\ge2r$ and $b\ge2r+4$, \eqref{square} gives \eqref{top}
+directly. The only remaining possibility is $m=2r$, $r\ge3$,
+$b=2r+3$, by \eqref{numbers}. Write $A=B\cup\{a\}$ of
+size $r$. In the three-vertex square for $g_A-g_B f_a$ the
+terms $g_A^2,g_A g_B f_a$ are available. In the final term
+replace $g_B^2 f_a^2$ by $g_B^2 g_{\{a,a\}}$. This is a
+legal three-vertex test at $2r+3$ and costs only $O(\sqrt\dd)$
+in the value by the lower-order estimate. Thus
+$\sumi x_i^3 e_A(i)^2=O(\sqrt\dd)$, giving the pointwise
+bound $h_A=O(\dd^{1/4})$.
+
+To finish these upper bounds when $m\ge2r$, put
+$J=\max(3,t)$. We have $J+m\le D$, $Jr\ge m$ and
+$J(r-1)+2\ge m$. Thus for $k\le m$ any $k$ samples fit
+on $J$ vertices and we can pad through $J+m-k$. Replacing
+all columns by products of means costs $O(\eta)$ with
+$\eta=\dd^{1/4}$ in the exceptional case and $\eta=\sqrt\dd$
+otherwise. Apply Lemma~\ref{l:shift} to the means to obtain
+all fixed moments at this accuracy.
+
+In every range, expanding bounded products using the pointwise
+bounds and the fixed moments of the means gives fixed moments
+of all columns through order $r$ to $O(\eta)$. Section~\ref{s:mom}
+now controls every future test to the same accuracy.
+
+\section{Exactly when is the error linear?}\label{s:linear}
+We prove the upper bound at $H$. We now have pointwise
+$O(\sqrt\dd)$ for every residual by Section~\ref{s:det},
+since $H>D$ in the exceptional case.
+
+If $m\le r+1$, compare the split \eqref{split} at any order
+$2\le |A|\le r$ against one partner of length $\ell$, with
+$j=3+s$, $s+\ell\le m-1$. The partner has size at most $r$.
+The total cost is at most $r+m+2\le D$, and the tree
+constraint holds. Replace the partner by means at error
+$O(\dd)$ in the sum. This gives \eqref{signed} for $e_A$.
+Hence $e_A$ tested against any fixed monomial in the weights
+and means is $O(\dd)$ after summation. By telescoping, so is
+$h_A$. Expand any fixed product in the columns. Terms with
+at least two residuals are $O(\dd)$ pointwise and those with
+one have just been controlled. Apply \eqref{means} to the
+remaining term. This gives linear stability as in
+Section~\ref{s:mom}.
+
+Suppose $m\ge r+2$, so $t\ge2$. First handle $2\le |A|\le r-1$.
+In \eqref{split} take $j=t+2+s$, where $s+\ell\le m-1$
+and $\ell$ is the total size of the partners. They fit into
+$t$ blocks of size at most $r$, since
+\[
+                     m-1\le t(r-1)+1\le tr.
+\]
+The cost is at most $m+r+t$ and \eqref{tree} holds.
+Again \eqref{signed} gives the linear bound on every lower
+residual tested against any fixed monomial. This step is
+empty if $r=2$. We can now establish \eqref{means} at linear
+accuracy as well. For $k\le m$ take $j=r+t,\ldots,r+t+m-k$
+and use only factors of length at most $r-1$. Indeed
+\[
+                  m\le t(r-1)+2\le (r+t)(r-1).
+\]
+Expand the product using the lower residual estimates and
+apply Lemma~\ref{l:shift}.
+
+For $|A|=r$ take $j=t+1+s$ and again $s+\ell\le m-1$.
+The cost is at most $m+r+t$. If $\ell\le t(r-1)$ put
+the partners in $t$ lower blocks. Subtracting the known
+product of means and the lower linear corrections gives
+\eqref{signed} for $h_A$ at these $s,\ell$.
+
+There is just one possible obstruction. If
+$\ell=m-1=t(r-1)+1$, $s=0$, another top factor is mandatory.
+Label all $r+m-1$ positions by $N$. Put
+\[
+                L_A=\sumi x_i^{t+1}h_A(i) f_i^{N\setminus A}
+                          \qquad (|A|=r).
+\]
+For any disjoint $r$-sets $A,B$ we can use both with $t-1$
+further blocks of size $r-1$. This fills the tree capacity
+$(t+1)(r-1)+2$ exactly. After the same subtractions
+\[
+                             L_A+L_B=O(\dd).
+\]
+Two $r$-sets differing by one position have a common disjoint
+$r$-set, since $|N|\ge2r+1$. Connecting sets by replacements
+shows all $L_A$ agree to $O(\dd)$, and a disjoint pair shows
+they are $O(\dd)$. This completes \eqref{signed}. Hence the
+same linear bound holds for all fixed moments of all columns.
+As before it extends to all tests.
+
+\subsection{A single changed column before linear stability}\label{s:root}
+Suppose $D\le b<H$. Necessarily $m\ge r+2$ and $H=m+r+t$.
+Use one channel, uniform classes and distinct scalar means
+$q_i$ near $1/2$. For an exchangeable binary law on $p$
+ports with all-ones probabilities $g_k$ on $k$ specified
+ports, the probability of one particular string containing
+$k$ ones is
+\begin{equation}\label{binary}
+                   \sum_{\ell=0}^{p-k}(-1)^\ell
+                                 \binom{p-k}{\ell} g_{k+\ell}.
+\end{equation}
+This follows by inclusion--exclusion and conversely gives
+the prescribed moments by binomial inversion. At $g_k=q_i^k$
+all strings have strictly positive probabilities. Thus any
+sufficiently small changes keeping $g_0=1$ are feasible,
+with the bits themselves serving as success probabilities.
+
+Perturb only $g_r$, by $\eps v$ for a fixed column orthogonal
+to $1,q,\ldots,q^{m-2}$ but not $q^{m-1}$, possible by
+Vandermonde. A linear term can be nonzero only if there are
+at least $m-1$ other samples. The total of at least $r+m-1$
+samples requires at least $t+1$ vertices by \eqref{tree},
+hence at least $H$ calls. All discrepancies through $b$
+are therefore $O(\eps^2)$. A connected test carrying the
+changed column and $m-1$ single samples on other vertices
+detects a nonzero linear term. This proves the square-root
+lower bound throughout this interval.
+
+\section{A fourth root is necessary}\label{s:fourth}
+Let $r=p-1\ge3$, $m=2r$, so $D=m+3$. Use the same uniform
+one-channel target with arbitrary fixed distinct $q_i$ near
+$1/2$. We will change all the means, as well as the conditional
+products of lower orders. The sharp cancellation rests on one
+choice of a polynomial of degree $r-2$.
+
+\subsection{Choosing a perturbation}\label{s:choose}
+Write $P(X)=\prod_i(X-q_i)$. With the positive discrete
+masses $1/P'(q_i)^2$ at $q_i$, let $J$ be the monic orthogonal
+polynomial of degree $r-1$. Thus
+\[
+                  \sumi \frac{J(q_i)q_i^l}{P'(q_i)^2}=0
+                           \quad(0\le l\le r-2).
+\]
+Existence and uniqueness follow from the positive definite
+Gram matrix. There is a real root $\tau$ between the extreme
+nodes, by the equation at $l=0$ and the degree bound.
+Write $R(X)=J(X)/(X-\tau)$ and set
+\[
+    \lambda=\sumi\frac{R(q_i)^2}{P'(q_i)^2}>0,\qquad
+    \kappa=\frac{m-3}{m}\lambda .
+\]
+For small $\eps>0$ let $f_i$ be the root near $q_i$ of
+$P(X)-\kappa\eps^2$. The roots stay distinct and real,
+and $f_i=q_i+O(\eps^2)$. Define the two columns
+\begin{equation}\label{vw}
+             v_i=\frac{R(f_i)}{P'(f_i)},\qquad
+             w_i=\frac{f_i-\tau}{P'(f_i)} .
+\end{equation}
+
+The rival in class $i$ has $g_0=1$, $g_1=f_i$, $g_p=f_i^p$,
+and for $2\le k\le r$ has
+\begin{equation}\label{change}
+          g_k(i)= f_i^k-(k-1)\lambda\eps^2 w_i f_i^{k-2}
+                              +\ind_{\{k=r\}}\eps v_i .
+\end{equation}
+Feasibility follows from \eqref{binary} by continuity. The
+linear term will first be visible at $m+1$ samples. The
+quadratic term offsets the cost of seeing its square a call
+earlier. Orthogonality of $J$ will remove their cubic interaction.
+
+\subsection{All observations through the critical budget}\label{s:cancel}
+In this proof sums are unweighted, since every connected
+test carries a common factor $m^{-j}$. Newton's identities
+give
+\[
+ \sumi(f_i^n-q_i^n)=
+ \begin{cases}
+ 0&0\le n<m,\\
+ (m-3)\lambda\eps^2&n=m .
+ \end{cases}
+\]
+For a polynomial $B$ of degree at most $m-1$,
+$\sumi B(f_i)/P'(f_i)$ is its coefficient of $X^{m-1}$
+by Lagrange interpolation at the roots of the translated
+polynomial. Consequently
+\begin{align}
+ \sumi v_i f_i^l&=0\quad (0\le l\le r),&
+ \sumi v_i f_i^{r+1}&=1,\label{v}\\
+ \sumi w_i f_i^l&=0\quad (0\le l<m-2),&
+ \sumi w_i f_i^{m-2}&=1.\label{w}
+\end{align}
+Furthermore
+\begin{equation}\label{vw2}
+ \sumi v_i^2=\lambda+O(\eps^2),\qquad
+ \sumi v_i w_i f_i^l=O(\eps^2)\quad(0\le l\le r-2)
+\end{equation}
+since evaluation at $\eps=0$ gives the defining orthogonality.
+
+A single vertex of order $p$ agrees. All other connected
+tests through $m+3$ have at most $m$ samples by \eqref{tree}.
+Let $n$ be that total and $h$ the number of nonempty
+vertices. In the product expansion of \eqref{change},
+one linear term has zero sum by \eqref{v}, and a single
+quadratic correction contributes zero for $n<m$ by
+\eqref{w}. A linear term together with a quadratic
+correction has order $O(\eps^5)$ after summation by
+\eqref{vw2}, since the remaining power has exponent
+$n-r-2\le r-2$. Three linear terms cannot fit. Two fit
+only at $n=m$, on two vertices of order $r$.
+
+At $n=m$ there are at most three vertices and at least two
+nonempty ones. The coefficient of $\lambda\eps^2$ up to
+$O(\eps^4)$ in the discrepancy is
+\[
+                    (m-3)-(m-h)+\ind_{\{h=2\}}=0 .
+\]
+Here the middle term uses $\sum_{k_\nu>0}(k_\nu-1)=m-h$.
+This proves $\gap_D=O(\eps^4)$, including disconnected tests
+by multiplication. But the three-vertex pattern with sample
+counts $(r,r-1,2)$ is legal and costs $m+4$. Its discrepancy
+is $\eps/m^3+O(\eps^2)$ by \eqref{v}. This proves the
+fourth-root lower bound.
+
+For a check independent of the cancellation argument,
+\texttt{fourth\_root\_check.py} differentiates the product
+for every connected pattern through $D$ at $p=4,\ldots,8$.
+It uses nonuniformly spaced rational $q_i$ and works modulo
+$J(\tau)$ to test all choices of the root together. All three
+coefficients vanish in 2,108 cases. The indicated next pattern
+has derivative one before the common weight factor each time.
+
+The lower examples for $b<D$ in \cite[Sections 3 and 6]{ports}
+use uniform classes and means near $1/2$, including small
+perturbations and rotations of entire binary laws. They
+therefore apply under the present bounds on the target.
+This completes Theorem~\ref{t:main}.
+
+\section{The two-port exponent}\label{s:pair}
+For $p=2$ a linked component is a path with at most two
+samples, necessarily at distinct vertices. Put $y_{ia}=x_i f_a(i)$.
+The only mixed sums needed for linked tests are powers of $x$
+with one or two $y$ factors. An isolated vertex with two
+samples is measured directly. At $b=m+2$, Lemma~\ref{l:shift}
+through two factors gives linear prediction. Indeed one
+factor against powers $0,\ldots,m-1$ uses up to $m+1$ calls,
+and two factors against powers $0,\ldots,m-2$ up to $m+2$.
+Lemmas~\ref{l:interp} and \ref{l:long} apply as before, using
+only these marked orders for interpolation of the powers
+of $x$. This covers $m=2$.
+
+\subsection{One missing moment}\label{s:missing}
+Let $m\ge3$, $b=m+1$. Only the last power $m-2$ against two
+factors is missing. By polarization let $y$ be one $y$ column
+or the sum of two. Write
+\[
+     P(z,T)=\prod_i(z-x_i-Ty_i)=\sum_l T^l P_l(z)
+\]
+on each list. The coefficients of $P_0,P_1$ agree to $O(\dd)$
+by Newton's identities. Those of $P_2$ do too, with the
+possible exception of its constant term. Indeed the power
+sums through degree $m-1$ are controlled through order two
+in $T$, and at degree $m$ through order one. Write
+\begin{equation}\label{gapP}
+                       \D P_2(z)=A+O(\dd)
+\end{equation}
+on any fixed bounded disk. A bound on $A$ gives the same
+bound plus $O(\dd)$ on the missing moment by taking the
+coefficient of $T^2$ in the degree-$m$ Newton identity.
+
+Let $g$ be the largest consecutive gap in the ordered target
+weights. We prove
+\begin{equation}\label{g}
+ |A|\le C_m'\min\{(g+\dd^{1/m})^{m-2},\ \dd/g^2\}
+          \quad(g>0)
+\end{equation}
+with constants depending also on $c$. Use only the first
+bound if $g=0$. Every rival weight lies within $O(\dd^{1/m})$
+of a target weight, by evaluating the target $P_0$ at the
+rival weight and using the product formula. Evaluate
+\eqref{gapP} at the smallest target weight. Each $P_2$ is
+a sum of products of two $y$ values and $m-2$ differences
+from weights. This gives the first bound. For the second we
+may assume $g$ is larger than a sufficiently large multiple
+of $\dd^{1/m}$.
+
+Write the target weights in increasing order and take a break
+$\pi_{s+1}-\pi_s=g$. Let $\Gamma$ be the positively oriented
+circle centered at $\pi_1$ with radius $\pi_s-\pi_1+g/2$.
+Both sets of roots of $P_0$ stay at least $g/4$ away from
+the circle. Its length is $O_m(g)$. On it
+\[
+ F=-P_1/P_0=\sumi\frac{y_i}{z-x_i},\qquad
+              \frac{2P_2}{P_0}=F^2-\sumi\frac{y_i^2}{(z-x_i)^2}.
+\]
+Hence $F=O(1/g)$, $P_2/P_0=O(1/g^2)$,
+$|P_0|\ge(g/4)^m$ and $\D F=O(\dd/g^{m+1})$.
+If $P_0^*$ denotes the target polynomial, subtraction gives
+\[
+           \D(P_2/P_0)=\frac{A}{P_0^*}+O(\dd/g^{m+2}).
+\]
+Each double pole has integral zero. Integrating the two
+identities for $2P_2/P_0$ and using the bound on $\D F$ gives
+\[
+         |A|\left|\frac{1}{2\pi\mathrm i}
+                  \int_\Gamma\frac{dz}{P_0^*(z)}\right|
+                        =O(\dd/g^{m+1}).
+\]
+
+The absolute integral with the displayed normalization is at
+least a positive constant times $g^{1-m}$. For distinct roots
+the residues give, up to sign, the divided difference at
+$\pi_1,\ldots,\pi_s$ of $z\mapsto\prod_{i>s}(\pi_i-z)^{-1}$.
+The derivative of order $s-1$, divided by $(s-1)!$, is a sum
+of positive products with $m-1$ reciprocal factors on the
+whole left interval. Each distance is at most $(m-1)g$.
+Apply the mean value formula for divided differences. Repeated
+roots follow by continuity of the contour integral, including
+when all left weights coincide. This proves \eqref{g}.
+
+Splitting at $g=\dd^{1/m}$ now gives $A=O(\dd^{(m-2)/m})$.
+Apply the preceding interpolation and recurrence with this
+accuracy to prove the upper bound. Moreover a fixed positive
+gap gives linear prediction with constant $O_{m,c}(1+g^{-2})$.
+At an exactly uniform target, the sum of squared deviations
+of the retained weights from $1/m$ is $O(\dd)$ by the first
+two power sums. Thus the first calculation at the center even
+gives $A=O(\dd+\dd^{(m-2)/2})$.
+
+\subsection{Two rotated lists}\label{s:rotated}
+For the matching lower bound let
+$\theta_i=2\pi i/m+\phi$ and take
+\[
+ x_i=1/m+u\cos\theta_i,\qquad
+ y_i=\frac{1}{2m}+\frac{1}{10m}\cos(\theta_i+\alpha),
+ \qquad f_i=y_i/x_i .
+\]
+Here $u>0$ tends to zero and $\alpha=\pi/2$. Use $\phi=0$
+on the target and $\phi=-\pi/m$ on the rival. The weights
+sum to one and satisfy the stated lower bound for small $u$,
+and the means stay in a compact subinterval of $(0,1)$.
+Take the target deterministic.
+
+By the geometric sum over $i$, harmonics of positive order
+below $m$ average to zero. The power sums of $x$ through
+degree $m+1$ differ by $O(u^m)$. The sums of $x^k y$ through
+$k=m-1$ agree exactly. Only at $k=m-1$ can a nonconstant
+harmonic survive, and its contribution is proportional to
+$\cos(m\phi+\alpha)$, zero in both lists. The sums of
+$x^k y^2$ agree through $k=m-3$. At $k=m-2$ their difference
+is a nonzero constant times $u^{m-2}$ since
+$\cos(m\phi+2\alpha)$ changes sign. The coefficient here
+is nonzero by taking the highest frequencies from all
+$m$ cosine factors.
+
+It remains to match the two-sample average on a single vertex.
+At $u=0$ the averages of $y^2/x$ agree because $m\ge3$.
+The difference therefore tends to zero. Correct the rival
+$g_2$ in every class by that same small signed difference,
+which is feasible by \eqref{binary}. No linked test uses this
+column. Hence $\gap_{m+1}=O(u^m)$ and $\gap_{m+2}$ is at
+least a constant times $u^{m-2}$. This proves sharpness,
+including the order $g^{-2}$ of the necessary uniform
+linear constant as nonuniform targets approach uniformity.
+
+The square-root estimate at an exactly uniform three-class
+target is sharp too. Use the fixed column
+$y=(1/6-v,1/6,1/6+v)$ with a small $v>0$. Perturb the three
+equal weights by $u(1,-2,1)$ without changing $y$. Unmarked
+and one-sample moments change by $O(u^2)$ at bounded orders.
+The available two-sample path through four calls uses just
+$\sum y_i^2$, and the isolated observation can be matched as
+above. The five-call sum $\sum x_i y_i^2$ changes by $2uv^2$.
+
+For the exact lower bounds at two ports see
+\cite[Sections 3 and 6.2]{ports}. In the weight example one
+may start arbitrarily close to uniform with distinct weights
+and identical interior means. At one port the only informative
+components are a single link and a single sample, each costing
+two. Apply Lemma~\ref{l:long}. This completes
+Theorem~\ref{t:small}.
+
+\section{What must stay away from the boundary?}\label{s:boundary}
+No separation between target atoms was used. The lower bound
+on the unconditional failure probabilities was used only for
+disconnected products. For connected tests alone it can be
+omitted from the upper bounds. It cannot simply be deleted for
+all tests. Take a channel certain to succeed and replace its
+probability by $1-\eps$. The discrepancy is small at any fixed
+budget and tends to one under sufficiently many repetitions.
+The same obstruction applies to a single-class target by
+splitting off a rival class of small mass and repeating an
+equality link. It also prevents uniform convergence as the
+largest target weight tends to one. For example take two
+classes with weights $1-\eps,\eps$ and identical constant
+means, and a single-class rival.
+
+The exponents concern prediction of observations. Matching
+individual parameters up to a permutation is a different
+question. Even when the prediction estimate is linear, root
+extraction can still be ill conditioned. A second question is
+whether the full dependence of the bounds on small weights
+can be replaced by dependence only on the largest weight when
+the target still has at most $m$ classes. The two-port estimate
+already gives a different dependence on a gap when the weight
+list is specified. For deterministic targets one can also ask
+for the sharp exponent at the \emph{individual} exact budget
+of \cite[Section 6.5]{ports}.
+
+\begin{thebibliography}{9}
+\bibitem{ports}
+\emph{The price of independent observations. Exact identification
+with single-use ports}.
+\href{https://github.com/Jason1649/Math/blob/20a36a5f8/research/exact-finite-stochastic-realization/ports.tex}{\texttt{ports.tex}}.
+\bibitem{whole}
+\emph{Which parts must meet in one encounter?}
+\href{https://github.com/Jason1649/Math/blob/20a36a5f8/research/what-a-work-makes-possible/wholes.tex\#L249-L267}{\texttt{what-a-work-makes-possible/wholes.tex}}.
+\bibitem{milman}
+P. Milman, \emph{A formula for Kergin interpolation in
+$\R^k$}, J. Approx. Theory \textbf{29} (1980), 294--296.
+\end{thebibliography}
+\end{document}

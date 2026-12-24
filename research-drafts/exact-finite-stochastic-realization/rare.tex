@@ -1,0 +1,546 @@
+\documentclass[11pt,letterpaper]{amsart}
+\usepackage[margin=.96in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,booktabs,xcolor}
+\definecolor{sea}{HTML}{175962}
+\usepackage[colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\delta}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\D}{\mathcal D}
+\newcommand{\gap}{\Delta}
+\newcommand{\la}{\mathrm{large}}
+\newcommand{\sm}{\mathrm{small}}
+\newcommand{\iu}{\mathrm i}
+\setlength{\emergencystretch}{1.5em}
+\title[Prediction with rare classes]{Prediction with arbitrarily rare classes}
+\date{}
+\begin{document}
+\begin{abstract}
+A probability law with at most $m$ classes is compared to an
+unrestricted rival by finitely many marked power sums. Each
+order $k$ of the marks comes with its own window of $m-k+1$
+consecutive weight powers. We prove linear extrapolation to all
+sufficiently high powers, without a lower bound on a single class
+weight. A characteristic polynomial suppresses even the diffuse
+part of the competitor at a cost measured by one extra unmarked
+moment. The remaining proof uses shorter windows on the large
+classes and rescales the small classes as a single population.
+For exchangeable ports with arbitrary dependence the first exact
+prediction budget already gives uniform linear accuracy for
+three or more ports. The two-port exponents also survive the
+loss of all lower mass bounds.
+\end{abstract}
+\maketitle
+
+\section{Why small classes matter}\label{s:intro}
+Consider two sources. Each call draws a class independently
+and supplies $p$ exchangeable ports. A port may be spent on
+an equality with a port on another call, or on one sample of
+one channel at an extra cost of one call. Port values are
+vectors in $[0,1]^d$ of success probabilities. The sample
+coins are independent given all ports. We permit arbitrary
+dependence within a call. Tests measure the probability that
+all requirements succeed. See \cite{ports} for the exact
+budgets and \cite{stable} for estimates with positive mass
+bounds.
+
+Let $\gap_b$ be the largest absolute difference through $b$
+calls and $\gap_\infty$ the supremum over all finite tests.
+There are at most $m$ target classes, $m\ge2$. The rival may
+have any law of classes on a standard Borel space. Fix
+$0<c<1/m$. Assume only that the largest target mass and the
+unconditional success probability of each target channel are
+at most $1-c$.
+
+\begin{theorem}\label{t:ports}
+In the model above,
+\[
+                         \gap_\infty \le C_{m,p,c}\gap_b^\gamma
+\]
+with the following sharp exponents for arbitrary targets.
+\begin{center}
+\begin{tabular}{@{}llc@{}}
+\toprule
+Ports & Budget & $\gamma$\\
+\midrule
+$p\ge3$ & $b\ge mp+\lceil(m-2)/(p-2)\rceil$ & $1$\\
+$p=2$, $m\ge3$ & $b=m+1$ & $(m-2)/m$\\
+$p=2$ & $b\ge m+2$ & $1$\\
+$p=1$ & $b\ge2$ & $1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+At all smaller budgets exact agreement can fail to propagate.
+In the two-port row with $b=m+1$, if the largest consecutive
+gap $g$ in the sorted target masses padded with zeros to
+length $m$ is positive, the bound improves to
+$C_{m,c}\gap_b/g^2$. Constants are independent of $d$.
+\end{theorem}
+
+For instance one can send half the classes to zero mass
+on unrelated scales and allow the rival to add arbitrarily
+many classes. There is no loss in the exponent at any budget.
+The statement for one and two ports also holds if the target
+must give the same fixed vector at every port within each
+class. For $p\ge3$ that restriction reduces the exact price,
+and raises a separate question at the reduced price.
+
+The obstacle is already visible in a single observed channel.
+For a list with positive entries at least $a$, backward
+recursion from a late window of power sums can cost $a^{-m}$.
+Dropping a tail by bounding its mass from the probability of
+$m+1$ distinct draws costs the reciprocal product of the
+$m$ masses. Neither estimate is uniform. Indeed, perturbing
+the constant coefficient of $z\prod_{i=1}^m(z-x_i)$ can add a
+small positive atom while preserving the first $m$ powers,
+as in \cite[lines 113--137]{clocks}. We use the next power to
+bound an error after multiplication by a polynomial. This
+requires no estimate of the mass one would have to discard.
+
+\section{A theorem for shifted windows}\label{s:windows}
+Consider a positive population of total mass at most one.
+Its atoms have masses $x_i$ and vectors of marks
+$F_i\in[-1,1]^N$. Its diffuse part of mass $w_*$ carries
+measurable marks in the same box. For a list of coordinates
+$A$, with repetitions allowed, put $F^A=\prod_{a\in A}F_a$
+and define
+\begin{equation}\label{def:M}
+ M_j(A)=\sum_i x_i^j F_i^A+
+       \ind_{\{j=1\}}\int_{\text{diffuse}} F^A\,d\mu
+                          \qquad(j\ge1).
+\end{equation}
+The empty product is one. The first population, the target,
+has at most $m$ atoms and no diffuse part. The second has
+no restrictions other than those stated. Write $\D$ for
+second minus first. Fix $K\ge1$ or $K=\infty$, set
+$q=\min(K,m)$ and choose positive integers $J_1,\ldots,J_q$.
+Set
+\begin{equation}\label{W}
+ W_m=m+\max\big(\{1\}\cup\{J_l-l:1\le l\le q\}\big).
+\end{equation}
+For $s<m$ let $W_s$ use the same definition with the prefix
+through $\min(s,K)$. In particular $W_0=1$.
+
+\begin{theorem}[Uniform extrapolation]\label{t:uniform}
+Suppose
+\begin{align}
+ |\D M_j(\varnothing)|&\le\dd
+                                &&(1\le j\le m+1),\label{plain}\\
+ |\D M_j(A)|&\le\dd
+        &&(1\le l=|A|\le q,\ J_l\le j\le J_l+m-l).\label{marked}
+\end{align}
+For all $j\ge W_m$ and $0\le k=|A|\le K$ one has
+\begin{equation}\label{high}
+ |\D M_j(A)|\le C(1+j+k)^{\max(0,2m-1)}\dd .
+\end{equation}
+The constant depends only on $m$ and the starting indices.
+If all atom masses on both sides are at most $\rho$, $0<\rho<1$,
+then for $j\ge W_m$ one may insert the factor $\rho^{j}$
+on the right, allowing the constant to depend also on $\rho$.
+
+When the larger total mass is one and $m\ge1$, the conclusion
+already holds from $j=W_{m-1}$. When the target total is one
+and its largest weight is at most $1-c$ it holds from
+$j=W_{m-2}$, with constants also depending on $c$.
+\end{theorem}
+
+Only the upper window endpoints go into $W_m$. The statement
+permits different starting indices at different mark degrees
+and no regularity of the marks as functions of the masses.
+
+\subsection{Splitting the populations}\label{s:split}
+For unmarked masses put
+\begin{equation}\label{e}
+ E(t)=e^{w_*t}\prod_i(1+x_i t)=\sum_{n\ge0}e_n t^n .
+\end{equation}
+This entire function has nonnegative coefficients. The
+probability interpretation of $n!e_n$ is the mass of the
+ordered $n$-tuples of distinct points under product measure.
+It follows that
+\begin{equation}\label{decay}
+                     (n+1)e_{n+1}\le e_n.
+\end{equation}
+Each $e_n$ is a fixed polynomial in $M_j(\varnothing)$
+through $j=n$, by taking logarithms at zero.
+
+\begin{lemma}[A separated block]\label{l:block}
+Suppose the larger total mass is one, $m\ge1$, and
+\eqref{plain} holds for sufficiently small $\dd$. There
+is a cut $\alpha>0$ with the following properties.
+\begin{enumerate}
+\item Each population has exactly $h\ge1$ atoms above the
+cut. The cut, and the distances of all masses from the cut,
+are bounded below. The two monic polynomials of the $h$
+large masses differ coefficientwise by $O(\dd)$.
+\item The remaining populations, called small, have totals
+at most $1/2$. For $s=m-h$, their unmarked moments differ by
+$O(\dd)$ through $s+1$.
+\end{enumerate}
+The bounds depend only on $m$. If the target has total one
+and largest weight at most $1-c$, one can require $h\ge2$
+allowing dependence on $c$.
+\end{lemma}
+\begin{proof}
+Pad the target weights with zeros to length $m$. Its total
+is at least $1-\dd$. Choose $\alpha$ in
+$[\xi/(8m),\xi/(4m)]$ at distance at least $\xi/(32m^2)$
+from all its masses, with $\xi=1$ in general and $\xi=c$
+in the last assertion. The forbidden intervals have total
+length less than the available length. The small target
+mass is at most $\xi/4$, so the required number of large
+atoms is present.
+
+Consider $Q(z)=z^m E(-1/z)$ for each population away from
+zero. For the target this is a monic polynomial. For the
+rival $e_{m+1}=O(\dd)$ by \eqref{plain}, and
+\eqref{decay} bounds every later coefficient. Thus
+$\D Q$ and its first derivative are $O(\dd)$ on any fixed
+compact annulus centered at zero. On the circle
+$|z-1|=1-\alpha$, all target factors are bounded away from
+zero, also in a fixed small neighborhood. For small $\dd$
+the rival has no zero in that neighborhood either. The
+nonzero zeros of $Q$ are exactly its atomic masses, with
+multiplicities, by convergence of the product.
+Rouch\'e's theorem gives equal counts inside, since zero lies
+outside. Integrate $z^l Q'(z)/Q(z)$ on the circle for
+$1\le l\le m+1$. The large power sums differ by $O(\dd)$,
+hence so do their polynomial coefficients. Subtracting the
+large sums proves the small-block assertions.
+\end{proof}
+
+\subsection{Suppressing the small block}\label{s:filter}
+Let $S(z)$ be the monic polynomial of the $s$ small target
+masses, padding by zeros. Given a polynomial $B(z)=\sum b_l z^l$,
+write $M_j[B](A)=\sum b_l M_{j+l}(A)$. Thus the diffuse term
+at $j=1$ is multiplied by $B(0)$.
+
+\begin{lemma}[A positive remainder]\label{l:filter}
+Under the conclusions of Lemma~\ref{l:block}, for every
+$j\ge1$ and every list $A$,
+\[
+                 |M_j^{\sm}[S](A)|=O(\dd)
+\]
+on each side, uniformly in $j,|A|,N$.
+\end{lemma}
+\begin{proof}
+The target gives zero. For the small rival, write $e_l$
+for its coefficients in \eqref{e} and form
+$S_*(z)=\sum_{l=0}^s(-1)^l e_l z^{s-l}$. The first $s+1$
+unmarked estimates show $S_*-S=O(\dd)$ coefficientwise
+and $e_{s+1}=O(\dd)$. At each atom of mass $x_i$,
+\[
+        S_*(x_i)=(-1)^s e_s(\text{small rival with atom $i$ removed}),
+\]
+by factoring $1+x_i t$ from \eqref{e}. Every evaluation
+has the same sign, including the value at zero. In fact
+\begin{equation}\label{positive}
+          \sum_i x_i|S_*(x_i)|+w_*|S_*(0)|=(s+1)e_{s+1}.
+\end{equation}
+This is coefficient comparison in $E'(t)$, or selection
+of a distinguished member of a distinct tuple. Boundedness
+of all marks, $x_i^j\le x_i$ and replacement of $S_*$ by
+$S$ prove the assertion. This includes $s=0$.
+\end{proof}
+
+\subsection{Recovering the large block}\label{s:large}
+The polynomial $S$ of the preceding lemma has degree $s$.
+Thus the full windows \eqref{marked} give
+\begin{equation}\label{weighted}
+        \D M_j^\la[S](A)=O(\dd),\qquad
+          J_k\le j\le J_k+h-k,\quad 1\le k=|A|\le\min(h,K).
+\end{equation}
+The $s$ shifts used in suppressing the small block leave
+exactly the right number of entries.
+
+\begin{lemma}\label{l:large}
+On the two large lists, for any fixed $b\ge0$ and any fixed
+$k\le K$, all differences of $\sum x_i^b F_i^A$ with $|A|=k$
+are $O(\dd)$. This includes $b=0$.
+\end{lemma}
+\begin{proof}
+The case $k=0$ follows from Lemma~\ref{l:block} and Newton's
+identities. First use a scalar mark $F$. On each large block put
+\[
+        P(t,z)=\prod_{i=1}^h(z-x_i-tF_i)=\sum_{l=0}^h t^l P_l(z).
+\]
+Suppose the claim holds for mark degrees less than $k$.
+Then the coefficients of each $P_l$ with $l<k$ agree to
+$O(\dd)$ by Newton's identities applied to the sums of
+powers of $x_i+tF_i$. For $1\le k\le h$, set
+$D(z)=P_0^{(k-1)}(z)/(k-1)!$. Taking the coefficient of
+$t^{k-1}$ in $P(t,x_i+tF_i)=0$ gives
+\[
+ \sum_i x_i^b D(x_i)F_i^k
+  =-\sum_{l=1}^{k-1}\sum_i x_i^b F_i^{k-l}
+                     \frac{P_l^{(k-1-l)}(x_i)}{(k-1-l)!}.
+\]
+This is the shifted moment identity of \cite[Section 3]{stable}.
+The right sides agree to $O(\dd)$ for every fixed $b$. We may
+therefore use the target $D$ on both sides of the left sum,
+with error $O(\dd)$.
+
+All roots of $D$ are in the closed large target interval by
+Rolle's theorem with multiplicities. They stay uniformly
+away from all roots of $z^{J_k}S(z)$. For every fixed $b$
+there are polynomials $U,V$ with uniformly bounded degrees
+and coefficients such that
+\begin{equation}\label{bezout}
+             z^b=z^{J_k}S(z)U(z)+D(z)V(z),\qquad
+                  \deg U<h-k+1 .
+\end{equation}
+Indeed multiplication by $z^{J_k}S$ is invertible modulo $D$.
+Its matrix in the monomial basis varies continuously on a
+compact set of separated lists, with nonzero determinant
+also at repeated roots within either list. Division by $D$
+uses a fixed nonzero leading coefficient. Now use
+\eqref{weighted} on the first term of \eqref{bezout} and
+the preceding identity on the second.
+
+For $k>h$ take the coefficient of $t^h$ in $P(t,x_i+tF_i)=0$,
+multiply by $x_i^b F_i^{k-h}$ and sum. The term from $P_0$ is
+$\sum_i x_i^b F_i^k$ and all other terms are already controlled.
+Finally polarize using sums of at most $k$ marks. Their
+products in every required window expand into boundedly
+many entries there. Constants in this fixed-degree argument
+are independent of $N$ and of the chosen coordinates.
+\end{proof}
+
+\subsection{Long products and the induction on population size}\label{s:induct}
+\begin{proof}[Proof of Theorem~\ref{t:uniform}]
+We first prove \eqref{high} without the exponential factor.
+For $m=0$ the rival has total mass at most $\dd$, which
+suffices. Assume the estimate for smaller $m$. First take
+the larger total to be one. For $\dd$ above any fixed positive
+threshold the conclusion follows from boundedness. Otherwise
+apply the splitting and recovery lemmas.
+
+For the large block the estimates hold in every degree at most
+$2h-1$, counting the weight as one coordinate. At the $2h$
+points $(x_i,F_i)$ from the two lists, interpolate $x^j F^A$
+by a polynomial of degree at most $2h-1$ using
+\cite[Lemma 3.2]{stable}. Its absolute coefficient sum is at
+most $C_h(1+j+k)^{2h-1}$, since on the unit box the sum of
+absolute partial derivatives of order $l$ is at most
+$(j+k)^l$. The simplex formula there only differentiates the
+original monomial in constant directions and multiplies by
+the corresponding coordinate differences. Each differentiation
+in a marked coordinate removes one mark before at most one
+is put back. Thus every resulting term has at most $k$ marks,
+also when $K$ is finite. Lemma~\ref{l:large} proves the desired
+bound on the large block, even at $j=1$.
+
+Subtract these large sums from the original windows. The small
+populations satisfy \eqref{plain}--\eqref{marked} with $m$
+replaced by $s$, since each required window is a prefix of
+an original one. All discrepancies there are $O(\dd)$, the
+degrees being bounded. The induction hypothesis gives
+\eqref{high} on this block for $j\ge W_s$. As $s\le m-1$,
+or $s\le m-2$ in the last case, this proves both strengthened
+thresholds for normalized populations.
+
+For arbitrary totals let $T$ be the larger one and omit the
+trivial case $T=0$. Divide both measures by $T$. The first
+moments, including diffuse integrals, scale by $T^{-1}$, and
+all order-$j$ moments by $T^{-j}$. The normalized discrepancy
+on the input windows is at most $\dd T^{-W_m}$. The normalized
+bound just proved, multiplied back by $T^j$, gives
+\eqref{high} for $j\ge W_m$.
+
+Here are the details for the exponential factor. Take
+$0<\rho<1$. When $T\le\rho$ the same normalization gives
+$T^{j-W_m}\le\rho^{j-W_m}$ at $j\ge W_m$. Otherwise normalize
+but choose the cut with $\xi\le\rho$ (and $\xi\le c$ in the
+last case). The normalized input discrepancy is $O_\rho(\dd)$
+for fixed windows. For large discrepancies use the direct
+bound $|M_j(A)|\le\rho^{j-1}$ in the original populations.
+For small discrepancies the two small blocks each have total
+at most $\rho/2$ by the proof of Lemma~\ref{l:block}. The
+normalization argument on these blocks gives the factor
+$\rho^j$ for $j\ge W_s$. On the large block interpolate
+instead at $(Tx_i/\rho,F_i)$ with $x_i$ the normalized mass.
+These coordinates are in the unit box. The fixed-degree
+estimates there cost only a bounded factor, and multiplying
+by $\rho^j$ restores the original moments.
+\end{proof}
+
+The proof does not require recovering all low powers of the
+marks on the full populations. Such recovery would be false.
+For example a single mass $u$ changes its scalar mark from
+zero to one. An input window starting at $J_1>1$ sees at most
+$u^{J_1}$. Its first marked moment changes by $u$.
+
+\section{From windows to tests}\label{s:tests}
+Recall the connected observation rule \cite[Section 2]{ports}.
+For $j\ge2$ linked calls, assign to each call a multiset of
+sampled channels of length at most $r=p-1$. The total number
+$n$ of samples must be at most $j(p-2)+2$ and the cost is
+$j+n$. These conditions suffice by assigning the link ends
+of a spanning tree. At a single vertex one can take up to
+$p$ samples. A nonempty multiset on one vertex gives one
+mark, the conditional probability of joint success at its
+distinct ports. Empty vertices supply extra weight powers.
+Thus the resulting probability is \eqref{def:M} with $k\le j$
+marks. The isolated order $p$ need never be linked.
+
+\subsection{The upper mass bound for the rival}\label{s:max}
+All relevant budgets observe the unmarked moments through
+$m+1$ when $p\ge2$. If $\dd$ is small, the rival has largest
+atom at most $1-c/2$. Indeed apply \eqref{decay} as in
+Lemma~\ref{l:block} on $[1-c/2,1]$. The target polynomial
+has absolute value at least $(c/2)^m$ there, so the rival
+function has no zero there. Thus we may take $\rho=1-c/2$.
+Since $k\le j$, the polynomial in \eqref{high} times $\rho^j$
+is bounded independently of the length and of $d$.
+
+An observed component with a sample succeeds with probability
+at most that of the one unconditional sample. An unmarked
+connected component on at least two vertices succeeds with
+probability at most the probability of one equality. Each
+bound is at most $1-c$ on the target and $1-c/2$ on the rival
+for small $\dd$. Ignore trivial components. Telescoping a
+product shows that a bound on connected discrepancies extends
+to all tests at cost at most $\sup_n n(1-c/2)^{n-1}$. The
+condition on unconditional samples is needed only in this
+last step. For one port all informative components cost two,
+so this also proves that row.
+
+\subsection{Three or more ports}\label{s:many}
+Put $t=\lceil(m-2)/(p-2)\rceil$, $C=mp+t$. Use all nonempty
+marks of size through $r$ and $K=\infty$. Take $J_1=1$ and
+\[
+                     J_l=l+\left\lceil\frac{l-2}{p-2}\right\rceil
+                                 \quad(2\le l\le m).
+\]
+At $J_l$ vertices even $l$ marks of maximum size fit.
+Padding by up to $m-l$ vertices costs at most $C$ in total.
+The unmarked windows are also available. Hence
+Theorem~\ref{t:uniform} proves linear accuracy for all
+$j\ge m+\max(1,t)$. For $m=2$ all tests at $j\le2$ are
+measured directly as connected components. For $m\ge3$
+a connected test on $2\le j\le m+t-1$ vertices costs at most
+\[
+           (p-1)(m+t-1)+2\le mp+t,
+\]
+since $(p-2)t\le m-2+p-3$. Isolated vertices are included.
+This proves the first row of Theorem~\ref{t:ports}.
+
+\subsection{Two ports with the extra observation}\label{s:two}
+Only paths with at most two marked vertices are informative
+among linked components. Both marks are single samples. Put
+$K=2$, $J_1=1$, $J_2=2$. At $b=m+2$ we have the required
+windows through $j=m$ for one and two marks, and the unmarked
+powers through $m+1$. Theorem~\ref{t:uniform} covers every
+$j\ge m+1$. A two-sample isolated vertex is directly observed.
+This proves linear accuracy.
+
+
+\section{The missing two-port observation}\label{s:gap}
+Let $m\ge3$ and $b=m+1$. Compared with Section~\ref{s:two}
+we are missing just $M_m(A)$ for $|A|=2$. Write $g$ for the
+largest gap of the padded ordered target masses $\pi_i$.
+For $g<1/(2m^2)$ every target mass is at least $1/(2m)$,
+since their mean is $1/m$. The estimates in
+\cite[Section 8.1]{stable} give the asserted exponent and,
+for $g>0$, the asserted linear bound. We give a uniform
+linear proof for $g\ge1/(2m^2)$. In this range the target may
+have fewer than $m$ atoms.
+
+Polarize, taking the scalar mark $F$ to be one coordinate or
+a sum of two. Put $y_i=x_iF_i$, $y_*=\int_{\rm diffuse}F\,d\mu$.
+For a variable $T$ consider on each population
+\[
+ Q(z,T)=z^m e^{-(w_*+Ty_*)/z}
+            \prod_i\left(1-\frac{x_i+Ty_i}{z}\right)
+        =\sum_{l\ge0}T^l Q_l(z).
+\]
+On a fixed compact annulus away from zero,
+\begin{equation}\label{Q}
+         \D Q_0,\ \D Q_1=O(\dd),\qquad
+                    \D Q_2=A+O(\dd),
+\end{equation}
+where $A$ is the difference of the constant Laurent
+coefficients in $Q_2$. To see this, through degree $m$
+in $1/z$ after removing $z^m$, use Newton's identities
+on the powers of $x_i+Ty_i$, including $w_*+Ty_*$
+in degree one. The data give the coefficients through order
+two in $T$ except at degree $m$, where only the first two
+coefficients are known. For degrees $n\ge m+1$ the target
+coefficients vanish. On $|T|\le1$ the absolute value of
+each rival coefficient is bounded by $3^n e_n$, using
+$|F|\le2$. Equations \eqref{plain} and \eqref{decay} give an
+$O(\dd)$ tail uniformly on the annulus, also coefficientwise
+through order two in $T$. This proves \eqref{Q}.
+
+Take a break $\pi_{a+1}-\pi_a=g$. The circle
+$\Gamma:|z-1|=1-(\pi_a+\pi_{a+1})/2$ encloses the upper
+block and stays at distance at least $g/2$ from zero and
+every target root. On it both $Q_0$ have absolute value
+bounded below, as do distances to all rival roots by a
+fixed neighborhood argument. Write $P$ for the target $Q_0$.
+On each side
+\[
+ L=-Q_1/Q_0=\frac{y_*}{z}+\sum_i\frac{y_i}{z-x_i},
+ \qquad
+ \frac{2Q_2}{Q_0}=L^2-\sum_i\frac{y_i^2}{(z-x_i)^2}.
+\]
+The series converge uniformly on the circle. The last sum
+has integral zero, including for infinitely many atoms.
+Since $\D L=O(\dd)$ and
+$\D(Q_2/Q_0)=A/P+O(\dd)$, integration gives
+\[
+                |A|\left|\frac1{2\pi\iu}
+                       \int_\Gamma\frac{dz}{P(z)}\right|
+                                    =O(\dd).
+\]
+The normalized integral has absolute value at least one.
+For distinct masses it is the divided difference of
+$\prod_{i\le a}(z-\pi_i)^{-1}$ on the upper nodes.
+The derivative of order $m-a-1$ divided by its factorial
+has constant sign and magnitude at least one on the upper
+interval, by the product rule and distances at most one.
+Apply the divided difference mean value theorem. Repeated
+masses, including zeros, follow by continuity.
+
+Thus $A=O(\dd)$. The coefficient of $T^2$ in the degree-$m$
+Newton identity now recovers the missing moment to $O(\dd)$,
+since its multiplier is nonzero. Polarize and apply
+Section~\ref{s:two}. The matching lower examples for every
+row of Theorem~\ref{t:ports}, including the order $g^{-2}$,
+are those in \cite[Sections 4 and 8]{stable} and
+\cite[Sections 3 and 6]{ports}. They already have masses
+bounded below and work with one channel. This proves
+Theorem~\ref{t:ports}.
+
+\section{What remains at a smaller price?}\label{s:det}
+A deterministic target permits compressing many samples into
+one product of its means, even on rival tests with different
+partitions of the samples. The smaller exact budgets in
+\cite{ports} exploit this. Formula \eqref{positive} still
+suppresses an unrestricted small competitor. But if one uses
+the channel means as marks, a test with $k$ samples need not
+have $k$ vertices. The number of vertices controls the gain
+when scaling back a small population. A test just outside
+the reduced budget may have far fewer than $W_m$ vertices.
+Thus the general extrapolation theorem alone does not resolve
+the sharp uniform rates there.
+
+\begin{thebibliography}{9}
+\bibitem{clocks}
+\emph{Agreement data and the number of clocks}.
+\href{https://github.com/Jason1649/Math/blob/36f4deef2/research/arithmetic-to-physics/clock-reconstruction/sections/moments.tex\#L95-L140}{\texttt{clock-reconstruction/sections/moments.tex}}.
+\bibitem{ports}
+\emph{The price of independent observations. Exact identification
+with single-use ports}.
+\href{https://github.com/Jason1649/Math/blob/36f4deef2/research/exact-finite-stochastic-realization/ports.tex}{\texttt{ports.tex}}.
+\bibitem{stable}
+\emph{Prediction after finitely many noisy tests}.
+\href{https://github.com/Jason1649/Math/blob/36f4deef2/research/exact-finite-stochastic-realization/stability.tex}{\texttt{stability.tex}}.
+\end{thebibliography}
+\end{document}
