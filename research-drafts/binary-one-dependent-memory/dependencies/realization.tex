@@ -1,0 +1,569 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\N}{\mathbb N}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\id}{\operatorname{Id}}
+\newcommand{\eps}{\varepsilon}
+\title{Undecidable finite classical and quantum memory\\
+\large A one-dependent process of rank at most ten}
+\author{Research draft for the Jason Gray mathematics programme}
+\date{December 13, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For stationary stochastic processes presented by rational linear
+representations, we give reductions from halting to finite classical
+realizability and to finite completely positive realizability. The
+input is always valid, one-dependent, of full support, and has Hankel
+rank at most ten. The classical problem remains undecidable given an
+explicit six-dimensional quantum instrument. In the second reduction,
+positive instances already have classical models and negative instances
+have no finite quantum model. Each family has a single scalar parameter,
+identifiable from a marginal. Its exceptional set is computably compact
+of arbitrarily small Hausdorff dimension. The matrices have degree at
+most two in that parameter, are invertible, and only two vary.
+\end{abstract}
+
+\section{The decisions}
+Let $\mathcal A$ be a finite alphabet. A linear presentation consists
+of a column $\xi$, letter maps $M_i$ and a functional $\tau$ over
+$\Q$, with $\tau\xi=1$. Use the chronological convention
+$M_{uv}=M_vM_u$. We require
+\[
+       P[w]=\tau M_w\xi\ge0,\qquad
+       \left(\sum M_i\right)\xi=\xi,\qquad
+       \tau\sum M_i=\tau.
+\]
+These data specify a stationary process on $\mathcal A^{\mathbb Z}$.
+Only passive observation of arbitrary consecutive words is allowed.
+Equality means identical laws for all such observations, including
+conditioning on any positive-probability finite history. The Hankel
+matrix $P[uv]$ has rank at most the displayed dimension.
+
+A finite classical realization uses nonnegative real matrices, total
+mass $\tau$ given by summation and a stationary probability column.
+This is the edge-emitting hidden Markov convention; subdividing
+states by emitted transitions gives an ordinary hidden Markov model.
+A finite quantum realization uses completely positive linear maps
+on complex $d$ by $d$ matrices, trace $\tau$, and a stationary density
+matrix, with trace-preserving sum. No dimension bound is imposed
+on either competitor. Classical models embed by measuring a diagonal
+and preparing a diagonal. The positive and completely positive
+realization problems ask whether such models exist given the
+promised process. Compare Vidyasagar \cite{vid} and Monras--Winter
+\cite{mw}. We do not use the generally undecidable problem of
+checking validity of the input.
+
+\begin{theorem}\label{main}
+Fix rational $0<\eps<1/2$ and $\beta>0$. There are two fixed families,
+indexed by $t\in[0,1]$, of stationary one-dependent processes. In
+both, coordinates on sets separated by at least two time steps are
+independent, all words occur, and the following hold.
+\begin{enumerate}
+\item There is a ten-dimensional presentation with fixed $\xi,\tau$
+and invertible letter matrices polynomial over $\Q$ in $t$ of degree
+at most two. Only two letters depend on $t$. One marginal is strictly
+monotone with derivative bounded away from zero.
+\item There is a fixed positive probability vector $\pi$ on the
+alphabet such that
+\[
+         (1-\eps)\pi_i\le P[wi]/P[w]\le(1+\eps)\pi_i
+\]
+for every $i,w$. Reverse conditionals $P[iw]/P[w]$ are also bounded
+away from zero uniformly.
+\item A common computably compact $E\subset[0,1]$ has Hausdorff
+dimension less than $\beta$. Off $E$ both processes have finite
+classical realizations, rational for rational $t$. On $E$ the
+first family has no finite classical realization, and the second
+has no finite quantum realization. The first always has an explicit
+quantum instrument of Hilbert dimension six with rational superoperator
+entries for rational $t$.
+\item For a fixed integer power of two $B>1$, deciding $B^{-n}\notin E$
+is recursively enumerable complete, under computable many-one
+reductions. Consequently each realization question on promised inputs
+is recursively enumerable complete, even at fixed alphabet and rank
+bound. This holds for classical realization even given a quantum
+instrument. For quantum realization the hard cases separate classical
+sufficiency from failure of all finite quantum systems.
+\end{enumerate}
+\end{theorem}
+
+Here one may replace a presentation by a minimal linear one using
+reachable and observable spans over $\Q$. Invertibility survives
+restriction and quotient by invariant subspaces in finite dimension.
+The fixed polynomial family refers to the initial presentations.
+We make no claim that ten is the least rank permitting either reduction.
+
+\paragraph{Idea and attribution.}
+Gray's receiver construction \cite{gray} uses infinite correspondence
+and dyadic scales to ask if a posterior admits finite stochastic
+memory. Our problem concerns autonomous stationary sampling. We use
+two different slacks on the same clocks. One is a square; the
+other changes sign \emph{between} adjacent clock values. An
+unobserved step resets all dependence, but observing a long word
+can amplify either slack. Passing to limits of finite Hankel blocks
+would force an impossible nonnegative or semidefinite factorization.
+The construction combines these lower bounds with an explicit
+finite invariant polytope off a fractal exceptional set.
+
+\section{Fractions from a fixed machine}
+Take a fixed deterministic universal Turing machine with a two-sided
+tape, blank $b$, initial state $q_0$ and unary input $1^n$ for $n\ge1$,
+whose halting set is recursively enumerable complete. For example
+decode $n-1$ as an index and simulate the indexed machine on its
+own index. Use only left and right moves and halt by missing transition.
+A finite configuration contains the state immediately before the
+scanned symbol. Use a separator $\#$. The following is a fixed list
+of pairs of nonempty words $(h_i,g_i)$:
+\begin{itemize}
+\item $Z\mapsto Z$ for every tape letter $Z$ and
+$\#\mapsto b\#b$;
+\item $qX\mapsto Yp$ for a right move $(q,X)\mapsto(p,Y,R)$;
+\item $ZqX\mapsto pZY$ for a left move $(q,X)\mapsto(p,Y,L)$
+and each tape letter $Z$.
+\end{itemize}
+Let $h,g$ be the concatenating morphisms and put
+$C_0=bq_0 1^n b$, $u_n=C_0\#b$.
+Then
+\[
+            h(W)=u_n g(W) \quad (W\text{ an infinite tile word})
+                    \tag{1}
+\]
+has a solution exactly for a nonhalting computation. In fact the
+first input block through its separator must spell $C_0\#$.
+The state symbol forces the unique legal transition tile; for a
+left move this includes the preceding symbol. All other tape
+symbols must be copied. Thus the block on the right following
+$C_0\#$ starts with the carried blank, then the updated tape and
+head, then another blank and separator, with a blank already
+present for the next block. The extra blanks at both ends ensure
+a neighbor and a scanned cell at every step. This proves the
+claim by induction, including the impossibility of an infinite
+parse at a missing transition. No marker for starting a second
+computation is available. This is a fixed-map version of the
+infinite correspondence method of Blondel--Canterini \cite{bc}.
+
+Encode the output alphabet injectively by positive integer digits
+spaced at least three apart, starting at digit 2 for $1$ and
+digit 5 for $b$. Choose $B$ a sufficiently large power of two so
+all digits are below $B-2$ and
+$\log(\#\mathrm{tiles})/\log B<\beta$.
+Write $[u]$ for the fraction $0.u$ in this base. For any infinite
+or finite strings, unequal digits at a shared position preclude
+equality even with arbitrary tails in $[0,1]$. Let $p,q$ denote
+two fractional coordinates. Each tile acts on these by
+\[
+             (p,q)\longmapsto
+       ([h_i]+B^{-|h_i|}p,\ [g_i]+B^{-|g_i|}q).           \tag{2}
+\]
+Thus applying tiles in reverse chronological order prepends
+the desired strings. Set
+\[
+ L_t(q)=a+t(d+e q),\qquad a=[bq_0]+B^{-2}\frac{2}{B-1},\quad
+ d=B^{-2}\left([b\#b]-\frac{2}{B-1}\right),\quad e=B^{-5}.
+\]
+Here $d>0$ and $[u_n]+B^{-|u_n|}q=L_{B^{-n}}(q)$.
+For $0\le t,q\le1$ the value $L_t(q)$ lies in $[5/B,1]$.
+
+Choose three distinct positive rational seeds for $p$ in
+$(0,1/(2B))$ and three for $q$ in $(1/(2B),1/B)$, using all
+pairs. Let $K$ be the closure of the resulting finite orbits,
+where this means all images under finite tile words including
+the empty one. The only additional limit points arise from
+infinite words by compactness of the full shift and contraction,
+and every such infinite image is obtained as a limit.
+Define
+\[
+          E=\left\{\frac{p-a}{d+e q}:(p,q)\in K\right\}
+                   \cap[0,1].                           \tag{3}
+\]
+The rational map is Lipschitz on the square. The infinite images
+are covered at level $j$ by at most $(\#\mathrm{tiles})^j$
+boxes of diameter $\sqrt2 B^{-j}$; finite images are countable.
+Thus $\dim_H E<\beta$. The uncut image is computably compact
+by truncating at depth $j$ with this effective error. For the
+intersection, elements with $p$ starting in a digit below 5
+are excluded and so are those above 5. A more general endpoint
+argument is given below.
+
+At $t=B^{-n}$ no finite seed image can give equality $p=L_t(q)$.
+Compare the two finite prefixes $h(v)$ and $u_n g(v)$ before
+their seed tails. A proper prefix would leave a next digit at
+least 2 against a tail less than $1/B$, and equal prefixes
+would leave unequal seeds. Thus (1) proves
+$B^{-n}\notin E$ exactly when the machine halts.
+
+
+For an explicit compactness algorithm arrange that the machine
+runs forever on the blank input, so $1\in E$ by the same argument
+with $n=0$. Nonhalting indices are unbounded, hence $0\in E$ as
+well. Clamping the uncut compact image to $[0,1]$ therefore
+produces exactly $E$ and preserves the error bound. In particular
+even effective Hausdorff approximations to this exceptional set
+do not decide membership of its dyadic points.
+
+\section{Two slacks and the stochastic embedding}
+Add clocks $x,y$ taking values in $\mathcal D=\{2^{-j}:j\ge0\}
+\cup\{0\}$. Define
+\[
+ \phi(x,y,p,q)=(1,x^2,xy,y^2,p,q,p^2,pq,q^2)^T,
+ \quad H_t=(p-L_t(q))^2+
+ \begin{cases}
+   (x-y)^2 & \text{family I},\\
+   (x-y)(x-y/2)& \text{family II}.
+ \end{cases}                                             \tag{4}
+\]
+Use $H_t$ also for its linear functional on these nine coordinates.
+It is nonnegative on the indicated clocks: there is no clock strictly
+between $y/2$ and $y$. Coordinates of $\phi$ will be called active.
+Append one scalar $z$, and let $u$ be its unit vector, with zero
+active part. Take rational $\kappa>0$ with rational square root
+and $4\kappa<\eps$. The total functional is
+\[
+   \tau(m,z)=m_0+\kappa(m_{x^2}+m_{y^2}+m_{p^2}+m_{q^2})+z.
+\]
+Normalize any active column $\phi$ by $\tau(\phi,0)$.
+Use the normalized grid of seed pairs with
+$x,y\in\{1,1/2,1/4\}$, together with $u$. Its convex hull $Q_0$
+has dimension nine on $\tau=1$: a polynomial in the indicated
+monomials vanishing on the grid vanishes identically by successive
+quadratic interpolation. Let $\xi$ be the average of these points,
+interior to $Q_0$, and $v$ one normalized seed with $x=y=1$.
+Write $v=(v_m,0)$, $\xi=(\xi_m,\xi_z)$.
+
+Use the following unscaled letter maps $T_i$.
+\begin{itemize}
+\item Each tile acts on active columns by the linear substitution
+induced by (2); the clocks are unchanged. Letters $A,B_c$ halve
+$x,y$ respectively and preserve both fractions. All these letters
+fix the extra coordinate.
+\item The exposure letter $C$ and amplification letter $D$ act by
+\[
+ C(m,z)=(m+zv_m,\ \alpha H_t(m)),\qquad
+ D(m,z)=(m,(1+\kappa)z),\qquad \alpha=\kappa/100 .
+\]
+\item For each of the nine fraction seed pairs use a preparation
+letter $J_j$ sending
+$(m,z)\mapsto(m+zv_{j,m},\alpha m_0)$ with
+$v_j=(v_{j,m},0)$ the corresponding normalized seed at $x=y=1$.
+\end{itemize}
+All maps are invertible. Affine substitutions have nonzero slopes,
+each $J_j$ uses $(v_{j,m})_0>0$,
+and $C$ uses $H_t(v_m)>0$ since the seed is below $5/B$.
+Define a compact convex set $Q$ by taking the convex hull of $u$
+and the normalized active columns over $\mathcal D^2\times K$.
+Every $T_i$ maps its cone into itself. On $Q$ each mass
+$\tau T_i$ differs from one by at most $4\kappa$: the active
+normalizations before and after substitutions lie in
+$[1,1+4\kappa]$, and $0\le H_t(\phi)\le2$.
+
+Take small positive rational weights $\lambda_i$, writing
+$W_t=\sum_i\lambda_iT_i$. Set $M_i=\lambda_i T_i$ and add
+one more letter with matrix
+\[
+                  M_R=\xi\tau-W_t.                       \tag{5}
+\]
+The weights can be chosen independently of $t$ and of the halting
+set. We require the following:
+\begin{enumerate}
+\item $\sum_i\lambda_i<1/2$, and $M_R$ is invertible.
+\item For all $\tau$-normalized columns with coordinates in $[0,1]$,
+the image by $M_R$ has strictly positive mass and its normalization
+lies in the relative interior of $Q_0$.
+\end{enumerate}
+For the first choose the weight of $D$ dominant, so up to common
+scaling $W_t$ is uniformly close to $D$ on the compact parameter
+interval. Then $W_t$ is invertible and $\tau W_t^{-1}\xi>1$
+after sufficiently small common scaling, so (5) is invertible by
+the determinant lemma. The second follows by convergence to the
+interior point $\xi$ after normalization. Both requirements use
+only fixed rational data and uniform strict inequalities decidable
+by real algebraic elimination. We may further shrink the common
+scale below.
+
+The aggregate is $\xi\tau$. Thus the process is stationary and
+any unobserved step gives exact factorization across the step,
+proving one-dependence (extend cylinder independence by the
+monotone class theorem). All normalized reachable columns lie
+in $Q$. The reference probabilities $\pi_i=\lambda_i$ and
+$\pi_R=1-\sum_i\lambda_i$ have the forward bounds in
+Theorem~\ref{main}, using also $\sum_i\lambda_i<1/2$.
+For the reverse bound $M_i\xi$ is in the interior of
+$\operatorname{cone}(Q)$ since $M_i$ is invertible and preserves
+the cone. Compactness in $t$ therefore gives a common $\delta>0$
+with $M_i\xi-\delta\xi$ in the cone, implying $P[iw]\ge\delta P[w]$.
+The probability $P[C]=\lambda_C(1+\alpha H_t(\xi_m))$ is strictly
+increasing with derivative uniformly positive since every active
+seed has $p<5/B$ and $d+e q>0$. All other varying probabilities
+come through (5) and $C$ alone.
+
+\section{The quantum instrument in family I}
+Use the direct sum of a five-dimensional active Hilbert space
+and a line, discarding off-block entries at each step. For
+\[
+                    b=(1,\sqrt\kappa x,\sqrt\kappa y,
+                             \sqrt\kappa p,\sqrt\kappa q)^T
+\]
+the matrix $bb^T$ projects to $\phi$ by taking the corresponding
+real entries and undoing the fixed scales. This is a linear
+projection on Hermitian matrices matching trace to active mass.
+Lift $u$ to the line projector, $v$ to the normalized seed projector,
+and $\xi$ to the same average of lifted points. Its lift $\rho$
+is positive definite because the vectors span.
+
+The ordinary substitutions are congruences on the active block
+with the linear changes of $b$, preserving the indicated projection
+on all inputs by the independent affine formulas. $D$ scales
+the line by $1+\kappa$. The lift of $C$ keeps the active block,
+adds the seed projector with weight $z$, and prepares the line
+with weight $\alpha H_t(m)$. The last functional is positive
+semidefinite on the active block since it is the sum of two
+quadratic squares in (4), written as the trace pairing with a
+sum of two rank-one matrices. The preparations have the same form with the positive first
+diagonal entry in place of $H_t$ and the corresponding seed.
+Thus all lifted maps are completely
+positive on the full matrix algebra. To lift (5), subtract the
+weighted lifts from $X\mapsto\rho\tr X$. The latter Choi matrix
+is positive definite, so the difference remains positive definite
+at sufficiently small common weight scale, uniformly in $t$.
+This additional constraint is again effectively achievable and
+we use the resulting weights for both families. The sum is
+trace preserving, stationary at $\rho$, and projects exactly to
+the given process. All maps have rational superoperator entries
+for rational $t$, without any need for rational square roots in
+a Kraus decomposition.
+
+
+\section{Positive models off the exceptional set}
+Let $t\notin E$. Then $|p-L_t(q)|$ has a strictly positive minimum
+on $K$. For a large integer $H$, take the finitely many fraction
+rectangles consisting of the seed images at depths less than $H$
+(singletons) and all images of the entire unit square at depth $H$.
+They cover $K$. Every tile maps each into a member of this list:
+prepend a digit block, dropping the innermost block when necessary.
+Every depth-$H$ rectangle meets $K$ and has diameter at most
+$\sqrt2 B^{-H}$. Thus the mismatch remains bounded away from zero
+on their union for sufficiently large $H$.
+
+For each clock take the points $1,\ldots,2^{1-K_0}$ in the
+dyadic list and the interval $[0,2^{-K_0}]$. Halving maps each
+piece into a piece. Their product with the fraction rectangles
+gives finitely many boxes. The clock term is nonnegative at
+dyadic pairs and uniformly continuous; as $K_0$ increases these
+clock boxes lie arbitrarily close to $\mathcal D^2$. Consequently
+$H_t$ has a strictly positive lower bound on the union of boxes
+in either family. This last subdivision is essential for the
+second family, since its clock term is negative on parts of a
+continuous square.
+
+For completeness we give the finite invariant construction.
+For each box use its independent affine coordinates on a unit
+cube, with zero slopes for singleton factors. Take tensor
+Bernstein coefficients of common degree $l\ge2$ of each entry
+of $\phi$, grouping entries at each index to a vector $v_{B',i}$
+for box $B'$. Entries lie in $[0,1]$: the underlying variables
+are affine interpolations of endpoints in $[0,1]$, and products
+are averages of products of endpoint values under sampling
+without replacement. Explicitly the coefficient of $u^j$ in
+one variable is $(i)_j/(l)_j$ in falling factorials. The first
+coordinate of each vector is one. The coefficients of $H_t$
+are strictly positive for sufficiently large $l$, since the
+displayed factorial ratio converges uniformly to $(i/l)^j$ for
+each fixed $j$. This works simultaneously on all boxes.
+
+Let $Q'$ be the convex hull of $u$ and all these vectors with
+zero extra coordinate normalized by $\tau$. It contains $Q$ by
+the Bernstein partition of unity and it lies in the normalized
+unit box. Each ordinary active substitution sends an
+unnormalized coefficient vector into the convex hull of the
+target box's unnormalized vectors. Indeed it maps each affine
+coordinate into the next box by some affine map $u\mapsto
+a(1-u)+bu$ with $a,b\in[0,1]$, arbitrarily constant when the
+target is a singleton. Given $i$ successes among $l$ Bernoulli
+trials of parameter $u$, independently resample each trial with
+success chance $b$ on success and $a$ on failure. The new total
+is the Bernstein index for the composed polynomial. Conditioning
+on the old total gives the claimed stochastic transformation
+by uniqueness of coefficients. Take products across coordinates.
+
+It follows that every $M_i$ preserves $\operatorname{cone}(Q')$.
+For $C$ we used positivity of the slack coefficients, for $R$
+the interior guarantee in (5). Use the normalized generators
+as hidden states. Decompose each letter image of each generator
+nonnegatively over the same list. Total mass across letters is
+one. Starting from a decomposition of $\xi$ produces exactly
+the required probabilities. A stationary distribution of this
+finite hidden chain projects to $\xi$ since the aggregate projects
+to $\xi\tau$. For rational parameters all choices can be taken
+rational by linear programming, including stationarity. In
+particular arbitrary real and rational classical realizations
+have identical existence answers on these rational families.
+
+\section{No finite memory on the exceptional set}
+For a finite nonnegative matrix, call a factorization of size
+$r$ classical if $F_{ij}$ is the dot product of two nonnegative
+vectors of length $r$, and quantum if it is $\tr(A_i B_j)$ for
+Hermitian positive semidefinite matrices of order $r$.
+Every finite submatrix of the word Hankel matrix of a realization
+has such a factorization of its memory size. In the quantum case
+apply prefixes to the stationary state and the adjoints of suffixes
+to the identity. This also works for nonstationary initial states.
+
+Both size bounds are closed under row and column rescaling by
+positive numbers and under entrywise limits of a fixed finite
+panel. For the latter restrict to the support of $\sum A_i$ and
+use inverse congruences on the two sides so $\sum A_i=I$.
+The $A_i$ are bounded and $\tr B_j$ is the column sum. Embed
+back into dimension $r$ and take a compact subsequence.
+For classical factors use diagonal matrices in this normalization.
+
+Fix $t\in E$. There are a fixed seed pair $j$ and finite
+compositions of the affine tile maps sending it to $(p_k,q_k)$
+with $p_k-L_t(q_k)\to0$, passing to a subsequence of seeds if
+necessary. Write $V_k$ for the tiles in chronological order,
+reversing the symbolic prefix in (2). Use, for fixed $N$, the
+words
+\[
+             D^\ell J_j A^n V_k B_c^m C D^\ell ,
+               \qquad 1\le n,m\le N.                     \tag{6}
+\]
+They form a Hankel panel cut after $A^n$, with suffix depending
+on $m$. Divide out the product of all letter weights $\lambda_i$
+and the factor $(1+\kappa)^{2\ell}$, by positive row and column
+scaling. Let $\ell\to\infty$ first. The initial amplified column
+after the first scaling tends to $\xi_z u$ and $J_j u=v_j$.
+The terminal amplification followed by scaled mass reads only
+the extra coordinate. Consequently after dividing by the fixed
+positive $\xi_z\alpha(v_{j,m})_0$ (here $v_{j,m}$ denotes the
+active part of the seed), the limit is
+\[
+                   H_t(2^{-n},2^{-m},p_k,q_k).
+\]
+Let $k\to\infty$. The result is the corresponding clock term
+alone, and both limits preserve any finite size bound.
+
+\paragraph{Classical obstruction.}
+In family I the limit vanishes exactly on the diagonal. The
+supports of the $N$ nonnegative row factors must all be different
+because they determine the zero columns. Thus $2^r\ge N$.
+
+\paragraph{Quantum obstruction.}
+In family II put $s_n=2^{-n}$ and suppose the limiting panel
+has quantum factors of order $r$. Consider
+\[
+ U=\{s\in\R:\exists A\succeq0,\quad
+        \tr(A B_m)=(s-s_m)(s-s_m/2)\quad(1\le m\le N)\}.
+\]
+It contains all $s_n$ but omits every intervening interval
+$(s_{m+1},s_m)$ by nonnegativity of the trace product. It has
+at least $N$ connected components. Yet writing $A=Z^*Z$ for
+a complex square matrix $Z$, the equations are equivalent to
+one real polynomial equation of degree at most four obtained
+by summing squared differences in $2r^2+1$ real variables.
+The Milnor bound \cite{mil} gives at most $4\cdot7^{2r^2}$
+components before projection and hence also afterwards.
+This is impossible for unbounded $N$. The same reasoning rules
+out any fixed finite semialgebraic factor cone with nonnegative
+pairing: the equations in the row coordinates and $1,s,s^2$
+reduce by linear algebra to boundedly many, then fixed-format
+real quantifier elimination bounds the components. In particular
+the obstruction is not specific to a given quantum description.
+
+\paragraph{Recursive enumerability.}
+At a proposed size constrain the initial state and transitions
+by polynomial equations and inequalities. Use nonnegative entries
+for classical models and positive semidefinite Choi matrices for
+quantum models, with trace and stationarity constraints. Equality
+of the two series through lengths strictly less than the sum
+of the linear dimensions suffices for all lengths, by stabilization
+of the reachable span in the direct sum starting with the pair
+of initial columns. Use the real vector space of Hermitian
+matrices, of dimension $r^2$ in the quantum case. Thus fixed
+size is decidable by real quantifier elimination. Enumerating
+sizes and using the halting reduction proves Theorem~\ref{main}.
+
+\section{Consequences for observation}
+For either decision there can be no recursive bound in the
+parameter description length on the minimum size on positive
+instances, since this would make the decision total. Even on
+finite data, every negative instance has for every candidate
+size a finite Hankel obstruction in the corresponding
+factorization cone by (6). The existence of a uniform bound
+on \emph{all} nonnegative panel factorization sizes in family I,
+or positive semidefinite panel factorization sizes in family II,
+is itself recursively enumerable complete on the respective
+family, since there it agrees with realizability. In family II
+this holds also for nonnegative panel factorization size. In
+family I the quantum bound holds everywhere. No sufficiency of that factor condition
+is assumed for other processes.
+
+There is also an all-length separation. For a negative instance
+$P$, every stationary competitor $Q$ of the excluded type satisfies
+\[
+                \lim_{l\to\infty}
+                 \|P_{1:l}-Q_{1:l}\|_{\rm TV}=1.           \tag{7}
+\]
+Indeed one-dependence makes $P$ ergodic. In the one-sided sequence
+space the set of sequences on which every word frequency converges
+to its $P$-probability has full $P$ measure. If this set has
+positive $Q$ measure, its restriction and renormalization is
+stationary and equals $P$ by averaging each cylinder over shifts.
+Conditioning any finite realization of $Q$ on this tail event
+still gives a finite realization: here are details to avoid an
+assumption on the ergodic decomposition of quantum instruments.
+
+Let $E_*$ be this shift-invariant event. Its probability as a
+function of an arbitrary starting density matrix $X$ is $\tr(FX)$
+with $0\preceq F\preceq I$ by linearity of the probabilities
+(first for cylinders, then by uniqueness of measures).
+Invariance gives $\sum_i M_i^*(F)=F$. Restrict to the support of
+$F$ and replace each letter by
+\[
+           Y\longmapsto F^{1/2} M_i(F^{-1/2}YF^{-1/2})F^{1/2}
+\]
+using the inverse on the support. Every Kraus matrix preserves
+$\ker F$, since each summand in the fixed effect equation is
+positive. Thus this transformation intertwines the original
+updates with $X\mapsto F^{1/2}XF^{1/2}$ and the sum is trace
+preserving on the support. Starting from the transformed stationary
+state divided by the event probability gives the conditioned law,
+since the event can be tested on the tail after any prefix.
+For classical models use the same construction on diagonal
+states. This contradicts nonrealizability. Hence $P,Q$ are
+mutually singular, which implies (7) by approximation by
+finite cylinders. Conversely every finite-horizon law is
+reproduced exactly by the stationary finite Markov approximation
+on visible blocks at that horizon, using the given conditional
+probabilities. This is a local-to-global failure despite exact
+independence after a single unobserved step.
+
+\begin{thebibliography}{9}
+\bibitem{vid} M. Vidyasagar, \emph{The complete realization problem
+for hidden Markov models: a survey and some new results}, Math.
+Control Signals Systems 23 (2011), \href{https://doi.org/10.1007/s00498-011-0066-7}{doi}.
+\bibitem{mw} A. Monr\`as and A. Winter, \emph{Quantum learning of
+classical stochastic processes: The completely positive realization
+problem}, \href{https://arxiv.org/abs/1412.3634}{arXiv:1412.3634}.
+\bibitem{flw} M. Fanizza, J. Lumbreras and A. Winter,
+\emph{Quantum theory in finite dimension cannot explain every
+general process with finite memory},
+\href{https://arxiv.org/abs/2209.11225}{arXiv:2209.11225}.
+This gives earlier nonquantum examples by nonsemialgebraic
+geometry.
+\bibitem{gray} J. Gray, \emph{Meaning from Possible Action},
+Chapter 5, and \emph{How Small Can an Undecidable Receiver Be?},
+December 2026, in this repository.
+\bibitem{bc} V. Blondel and V. Canterini, \emph{Undecidable problems
+for probabilistic automata of fixed dimension}, Theory Comput.
+Systems 36 (2003), 231--245.
+\bibitem{mil} J. Milnor, \emph{On the Betti numbers of real
+varieties}, Proc. Amer. Math. Soc. 15 (1964), 275--280.
+\end{thebibliography}
+\end{document}

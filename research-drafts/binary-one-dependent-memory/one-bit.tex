@@ -1,0 +1,442 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\Sk}{\mathcal S}
+\newcommand{\Prob}{\mathbb P}
+\setlength{\emergencystretch}{2em}
+\title{One skipped bit\\[4pt]
+\large A qubit, a rank-three process, and the cost of predicting every history}
+\author{Jason Gray mathematics programme}
+\date{24 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We construct nearly fair stationary bits with the following
+properties. One unobserved bit separates the past and future into
+independent processes. Two real matrices on a qubit generate the
+law exactly. No classical predictor of any fixed finite size beats
+the constant prediction of one half in maximum conditional error.
+This holds even with different nonnegative matrices at every date
+and without requiring their sum to preserve mass. To beat the
+constant by a fixed amount through date $N$ takes
+$\Omega(N/\log N)$ states. At sufficiently small fixed error it
+takes $\Omega(N)$. Three is the least possible linear rank.
+The proof encodes many different histories at the same time.
+One continuation picks out any specified one against all the others.
+\end{abstract}
+
+\section{How much help is a clock?}\label{setup}
+
+Use chronological order, so that $M_{uv}=M_vM_u$ for letter
+matrices. A stationary bit process $P$ has \emph{one-dependence}
+if sets of coordinates at mutual distance at least two are
+independent. Its linear rank is the rank of the infinite matrix
+$(P[uv])_{u,v}$ of word probabilities, including the empty word.
+A quantum realization uses a density matrix and completely positive
+maps whose sum preserves trace and fixes that matrix. Word
+probabilities are the traces after the indicated updates.
+
+We allow a classical predictor to start with a probability column
+and to apply nonnegative matrices depending both on the next
+symbol and on the date. Write $Q[w]$ for the sum of the resulting
+column. Width $d$ means at most $d$ coordinates at any one time.
+Even rectangular matrices are allowed. They need not satisfy any
+normalization. We measure
+\[
+  \Delta_N(P,Q)=
+  \max_{\substack{|w|<N\\i=0,1}}
+       \left|\frac{Q[wi]}{Q[w]}-\frac{P[wi]}{P[w]}\right|,
+\]
+with infinite error if any required mass vanishes. The maps and
+initial condition may be chosen afresh for each $N$. In particular
+a lower bound here applies to time-dependent hidden Markov models
+and to mixtures with a finite hidden index counted in the width.
+
+\begin{theorem}\label{main}
+Take $t\in\QQ\cap[3/2,2]$ and put
+\[
+        c=2+t^2+9/t^2,\qquad
+        b=\sqrt{1/4-16/c^2}.
+\]
+There is a stationary one-dependent process $P_t$ of full
+support and rank three with a rational qubit instrument. Its
+conditional next-bit probabilities have infimum $1/2-b$ and
+supremum $1/2+b$. For every fixed $0\le\delta<b$,
+\[
+      \Delta_N(P_t,Q)\le\delta
+       \quad\Longrightarrow\quad d=\Omega_{t,\delta}(N/\log N).
+\]
+For $0\le\delta\le\delta_0(t)$, with $\delta_0(t)>0$, the bound
+is $\Omega_t(N)$. Thus the best uniform error over all dates,
+at \emph{each} finite width, is $b$. The fair coin attains it.
+No stationary process of smaller linear rank can exhibit this gap.
+\end{theorem}
+
+Here $0<b\le\sqrt{65}/66<1/4$, and $b$ can be arbitrarily small
+by taking $t$ close to $\sqrt3$. The superoperators and initial
+state are rational. We do not require rational entries of
+individually normalized Kraus operators.
+
+Binary measurements on a qubit can already preclude a finite
+classical realization by an irrational eigenphase. See
+Fanizza, Lumbreras and Winter \cite[Section 2.3]{FLW} and the
+probability clock references there. The earlier constructions
+in this programme give one-dependence with a larger alphabet,
+or bits with a larger dependence range \cite{limits,clock}.
+A spectral argument for a single repeated letter would not
+suffice here. A predictor given the date can reproduce an
+arbitrary prescribed sequence of answers on that path.
+Our main question is what many different prefixes require of
+the predictor at \emph{one} date.
+
+\section{A reset visible only on the required states}\label{qubit}
+
+Use the matrices
+\[
+ A=\begin{pmatrix}-1&-t\\3/t&-1\end{pmatrix},\qquad
+ J=\begin{pmatrix}0&-1\\1&0\end{pmatrix},\qquad B=AJ,
+ \qquad E=A^TA,\quad F=AA^T .
+\]
+Use $A/\sqrt c,B/\sqrt c$ as the Kraus operators for zero and
+one respectively. Start in $\rho=F/c$. The identity
+\begin{equation}\label{sym}
+      X+JXJ^T=(\tr X)I\quad(X=X^T)
+\end{equation}
+gives $A^TA+B^TB=cI$ by taking $X=E$. This proves trace
+preservation on all complex matrices. Applying \eqref{sym} at
+the input to the two maps shows that their sum sends every real
+symmetric $X$ to $(\tr X)\rho$. In particular $\rho$ is stationary.
+
+The last identity would be false on the full Hermitian space.
+For example both unscaled congruences send $iJ$ to $4iJ$.
+What matters is that the initial state and all subsequent
+conditional states are real symmetric. Summing out a single
+unobserved bit therefore gives
+\[
+               P_t[u0v]+P_t[u1v]=P_t[u]P_t[v].
+\]
+Repeated use gives independence across gaps, including
+interspersed finite sets. Passage to cylinder sigma fields gives
+one-dependence. Invertibility gives full support. The three real
+symmetric coordinates give the upper rank bound.
+
+On a normalized state $X$ the next zero has probability
+$\tr(EX)/c$. Write $0<\lambda_-<\lambda_+$ for the eigenvalues
+of $E$. They differ since $t\ne\sqrt3$. Write $p_\pm=\lambda_\pm/c$.
+As $\det E=16$, these are precisely $1/2\pm b$. Both letters
+have probabilities in $[p_-,p_+]$. We shall approach the endpoints
+using only finite words.
+
+\section{Experiments with short words}\label{words}
+
+Here and below equality of invertible matrices up to a nonzero
+scalar is denoted by $\sim$. This is sufficient both for their
+actions on real lines and for the resulting normalized states.
+Search for words giving inverse actions, including inverses of
+the two positive symmetric matrices just found. The short
+identities are
+\begin{center}
+\begin{tabular}{c|cccccc}
+word&000&100&101&010100&110&00100\\
+\midrule
+matrix up to scale&$I$&$J$&$F$&$E$&$E^{-1}$&$B^{-1}$
+\end{tabular}
+\end{center}
+Indeed $A^2+2A+4I=0$, hence $A^3=8I$. Also
+$J U J=-\det(U)U^{-T}$ for invertible real two by two $U$.
+Thus $BAB=AJ A^2J\sim F$, and $A^{-1}FA=E$.
+The word 110 gives $AB^2=A^2JAJ\sim E^{-1}$.
+Finally $B^{-1}=J^{-1}A^{-1}$. This checks all entries.
+Any product of $A,B$ has a word for its inverse of length
+at most five times the original length.
+
+The operation $E$ concentrates directions toward its large
+eigenline, apart from the small eigenline, denoted by $x$.
+Use $E^{-1}$ repeatedly to prepare $x$. Encode a string by a
+product of invertible matrices. A test applies the inverse of
+the product for a \emph{specified} string and then repeats $E$.
+We first checked how this works with a mixed input. At $t=2$
+the two digit blocks were $110$ repeated three times, followed
+by 000000 or 111111. Each inverse was padded to 48 bits. For
+$n$ digits the final expansion used $m=6n+4$ copies of $E$ and
+the initial preparation $m+6$ copies of $E^{-1}$.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+digits&history length&pairs checked&maximum on match&minimum off match\\
+\midrule
+1&171&4&.378323&.622119\\
+2&288&16&.378323&.622155\\
+4&522&256&.378323&.622155\\
+6&756&4096&.378323&.622155\\
+\bottomrule
+\end{tabular}
+\end{center}
+The entries are next-zero probabilities. Run
+\texttt{python3 -B bits\_check.py}. The comparisons use exact integers
+before rounding. The script also checks the reset identity on a
+basis and every gap of every word through length ten for five
+parameters. The general proof below chooses the lengths by
+inequalities, independently of the experimental choices.
+
+\section{A separate continuation for each history}\label{tree}
+
+\begin{lemma}\label{panel}
+There are constants $C,\eta>0$ depending only on $t$ with the
+following property for all large $n$. There are $2^n$ strings
+$u_s$ of the same length and $2^n$ continuations $v_s$, indexed
+by $s\in\{0,1\}^n$, with $|u_r v_s|+1\le Cn$ for all $r,s$.
+Write $p(0\mid w)=P_t[w0]/P_t[w]$. Then
+\begin{align}
+ p(0\mid u_s v_s)&\le p_-+e^{-\eta n},\nonumber\\
+ p(0\mid u_r v_s)&\ge p_+-e^{-\eta n}\quad(r\ne s),\label{match}\\
+ \frac{P_t[v_s\mid u_r]}{P_t[v_s\mid u_s]}&\ge e^{\eta n}
+                      \quad(r\ne s).\label{mass}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+First build two blocks of the same length whose products separate
+lines. In an orthonormal eigenbasis of $E$, let $x$ be the small
+eigenline, with slope zero. Choose a unit vector $e$ on it.
+Multiplication by $E^{-a}$ multiplies the slope by
+$(\lambda_-/\lambda_+)^a$.
+
+The powers $B^{3j}x$ are dense among lines. Indeed
+$\det B=4$, and
+\[
+          (\tr B)^2/\det B=(t+3/t)^2/4\in(3,4)
+\]
+is rational. Thus $B/2$ is conjugate over the reals to a rotation.
+If the angle were a rational multiple of $\pi$, the displayed
+number, two plus the sum of a root of unity and its inverse,
+would be an algebraic integer. It cannot be an integer. Choose
+$j\ge1$ with $R=B^{3j}$ sending $x$ to a slope between $1/2$
+and one. For a sufficiently large fixed $a$, both
+\[
+                      V_0=E^{-a},\qquad V_1=R E^{-a}
+\]
+send the interval $[-2,2]$ strictly into itself with disjoint
+compact images. They have no pole there, and the absolute values
+of their derivatives in slope are bounded below by a fixed
+positive number. The word for $V_0$ can be padded by $3j$ zeros.
+
+Let $V_s=V_{s_1}\cdots V_{s_n}$, so the blocks are applied
+from the last digit to the first. After the first differing
+digit the two slope values have a fixed separation before applying
+the common initial segment. The derivative bound then gives
+\[
+              |\sin\angle(V_s e,V_r e)|\ge D^{-n}
+                    \qquad(r\ne s)
+\]
+for a constant $D>1$, using bounded slopes. Consequently the
+component perpendicular to $e$ of $V_s^{-1}V_r e$ has absolute
+value at least $D_1^{-n}$ for another constant $D_1$.
+Indeed the absolute determinant of $(V_s e,V_r e)$ is the
+product of their norms times the sine, and one divides by
+$|\det V_s|$. The norms of $V_s^{\pm1}$ are at most exponential
+in $n$ since just two fixed matrices are multiplied.
+
+Prepare with $E^{-k}$ and then apply $V_r$ to obtain $u_r$.
+Apply $V_s^{-1}$ followed by $E^m$ to obtain $v_s$.
+For calculations write $G=E/\lambda_+$,
+$H=\lambda_- E^{-1}$ and $h=\lambda_-/\lambda_+<1$.
+In the eigenbasis $G=\operatorname{diag}(h,1)$ and
+$H=\operatorname{diag}(1,h)$. Suppressing scalars, the state
+after both words is the congruence of $\rho$ by
+\[
+                     W_{sr}=G^m V_s^{-1}V_r H^k .
+\]
+For $r=s$ this is the diagonal matrix with entries $h^m,h^k$
+acting by congruence. For $r\ne s$ its bottom left entry is at
+least $D_1^{-n}$ in absolute value and its top row has norm
+at most $D_2^n h^m$ for a fixed $D_2$. The mass of a congruence
+of $\rho$ is bounded above and below by positive constants times
+the squared Frobenius norm, with the analogous bounds on each
+diagonal entry using the corresponding row. For $m=Ln$ and
+$k=2m$, the first two conclusions therefore hold for all sufficiently
+large fixed integers $L$. Here the probability is the average of
+$p_-,p_+$ weighted by the two diagonal entries.
+
+For \eqref{mass}, up to a factor depending on $s$ alone the
+conditional mass of $v_s$ after $u_r$ is
+\[
+       \frac{\tr(W_{sr}\rho W_{sr}^T)}
+            {\tr(V_r H^k \rho H^k V_r^T)} .
+\]
+All word scalars from the preparation and encoding cancel. The
+denominators are between $D_3^{-n}$ and $D_3^n$ for fixed $D_3$,
+independently of $L$, since $H^k$ fixes $e$. The matching
+numerator is $O(h^{2m})$. The others are at least a fixed positive
+multiple of $D_1^{-2n}$. Increasing $L$ once gives \eqref{mass}
+with a common $\eta>0$ for all three inequalities. All operations
+use a linear number of letters, including the inverse words.
+\end{proof}
+
+\section{What fits through one time slice?}\label{packing}
+
+Normalize each of the classical columns after the words $u_r$ by
+its own mass and call the result $z_r$. Since the histories have
+the same length, the masses of $v_s$ and $v_s0$ conditional on
+$u_r$ are given by two nonnegative linear functionals of $z_r$
+which depend on $s$ alone. This is where the common date is used.
+No comparison of iterates of a single classical matrix is made.
+
+Suppose $\Delta_N\le\delta<b$ for $N\ge Cn$.
+All the indicated conditional word masses of the competitor
+belong to $[\exp(-K n),1]$, for a constant $K=K(t)$.
+Indeed every factor is between $1/2-2b$ and $1/2+2b$.
+Rescale coordinate $j$ of all the $z_r$ by dividing by its maximum
+over $r$, deleting coordinates with maximum zero. The new vectors
+are in $[0,1]^d$ and all coefficients of the rescaled functionals
+are at most one, by testing at a vector attaining that coordinate
+maximum. In particular a large coefficient in an unnormalized
+model causes no loss.
+
+\begin{lemma}\label{round}
+Suppose a finite list of nonnegative forms with coefficients
+at most one has values in $[e^{-K n},1]$ on vectors in $[0,1]^d$.
+For any $a>0$ one can assign at most
+\[
+             \left(2+\frac{K n+\log(2d)}{a}\right)^d
+\]
+labels so that all readings on two vectors with the same label
+agree to a factor at most $2e^a$. For any fixed $\zeta>0$
+one can instead obtain factor $1+\zeta$ with
+$O_{K,\zeta}(n+\log(2d))^d$ labels.
+\end{lemma}
+\begin{proof}
+Give entries below $e^{-K n}/(2d)$ a common mark. Label each
+remaining entry by the integer part of its negative logarithm
+divided by $a$. Removing the marked entries loses at most half
+of any reading and the retained sums agree to a factor $e^a$.
+For the second assertion use threshold $\theta e^{-K n}/d$
+and choose $0<\theta<1$ and $a>0$ so that
+$e^a/(1-\theta)\le1+\zeta$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+The endpoints and the fair-coin upper bound follow from the
+construction and \eqref{match}. Choose $\zeta>0$ such that
+\[
+             (1+\zeta)^2<\frac{p_+-\delta}{p_-+\delta}.
+\]
+For large $n$, no two rescaled vectors have the same fine label
+in Lemma~\ref{round}. Otherwise the competitor's next-zero ratios
+on the test for the first would agree to a factor $(1+\zeta)^2$,
+contrary to \eqref{match}. Thus, assuming $d\le n$ as we may,
+$2^n\le (C' n)^d$, proving the first bound by taking
+$n=\lfloor N/C\rfloor$.
+
+For smaller error use the prices of reaching those tests.
+For $\delta\le p_-/2$ each logarithm of a conditional factor
+changes by at most $2\delta/p_-$. Hence the logarithm of the ratio
+in \eqref{mass} changes by at most $4 Cn\delta/p_-$.
+Take $\delta_0>0$ smaller than $b,p_-/2$ and
+$\eta p_-/(8C)$. The competitor's suffix masses then differ
+by at least a factor $e^{\eta n/2}$. Use the first bound of
+Lemma~\ref{round} with $a=\eta n/4$. For large $n$ the labels
+are again distinct. If $d\le n$ there are at most $C_1^d$ labels
+for fixed $C_1$. This proves the linear assertion.
+
+Finally, for a process of rank at most two take the closed convex
+hull of all conditional future laws after positive prefixes.
+It lies in the affine slice of the row span with empty-word
+entry one, of dimension at most one. It is compact since finitely
+many coordinates give an injection on the span and all entries
+are bounded. It is a point or a closed segment. Prefixing a
+specified letter to the arguments of a future law gives, after
+division by its mass when positive, another member of the hull.
+This holds first on actual rows, then on mixtures by updating
+their weights and on limits by continuity at positive mass.
+Zero mass gives a zero row. Decompose the two updates of each
+endpoint over the endpoints, retaining their masses.
+The resulting nonnegative matrices and the decomposition of the
+initial law realize the process on at most two states. For
+stationary data, averaging the unobserved iterates of the initial
+distribution and passing to a limit gives a stationary realization.
+The lower bound thus also proves the claimed exact rank.
+\end{proof}
+
+\section{The loss in using only the last answer}\label{equality}
+
+A table like \eqref{match} is a collection of equality tests
+performed after conditioning on a potentially rare event.
+One might try to get the linear bound for all $\delta<b$ from
+the last ratios alone. Here is a limitation of that approach.
+
+\begin{proposition}\label{example}
+For each fixed $0<\epsilon<1/2$ and $n\ge2$ there is a
+one-way private-randomness equality test on $n$ bits using
+$O_\epsilon(n/\log n)$ possible messages. The receiver either
+gives a bit or declines. On every input pair the probability of
+giving a bit is at least $\exp(-O_\epsilon(n))$, and given a bit,
+the error is at most $\epsilon$.
+\end{proposition}
+\begin{proof}
+Use base $n$ with $l=\lceil n/\log_2 n\rceil$ digits.
+For a string with digits $x_j$, give messages $(j,+),(j,-)$
+weights $R^{x_j}$ and $R^{-x_j}$ and a special message weight
+$D l$. Normalize. Take $D\ge 2/\epsilon$ and
+$R\ge D l/\epsilon$. The special message yields the answer
+equal with probability $R^{-n}$. On the other messages answer
+unequal with probabilities $R^{-n}R^{\mp y_j}$ respectively,
+using the receiver's digits. Decline otherwise.
+The weights of the two answers up to common scale are $Dl$ and
+\[
+                    \sum_j(R^{x_j-y_j}+R^{y_j-x_j}).
+\]
+For equality the latter is $2l$. For inequality it is at least
+$R$. This gives the errors but taking $R$ of order $l$ would
+cost $O(n\log n)$ in the logarithm of the response probability.
+
+To get the asserted price use instead base
+$q=\max(2,\lfloor n/\log_2 n\rfloor)$ with
+$l=\lceil n/\log_2 q\rceil$, replace the common $R^{-n}$ by
+$R^{-q}$, and take $D=2/\epsilon$, $R=Dl/\epsilon$.
+Now $l=O(n/\log n)$ and the special message alone gives response
+probability at least $Dl R^{-q}/(Dl+2lR^q)=\exp(-O_\epsilon(n))$.
+\end{proof}
+
+Upon producing a bit one can output zero with probability $p_-$
+for equal and $p_+$ otherwise. This gives the two limiting
+probabilities in \eqref{match} up to any fixed positive error.
+The example has a separate test for every requested string. It
+does not reproduce the masses \eqref{mass} or implement a sequence
+of updates. The latter constraints deserve separate attention.
+
+\paragraph{Open questions.}
+What is the order of the necessary width at a fixed error below
+$b$? Is a polynomial number of states sufficient through date $N$?
+Does a binary one-dependent process with near-fair conditionals
+and finite rank exist that lacks \emph{any} finite quantum
+realization? The example here has a qubit from the beginning.
+It is an explicit separation. It does not encode the undecidable
+choice between finite and infinite memory in \cite{limits}.
+
+\begin{thebibliography}{9}
+\bibitem{FLW}
+M.~Fanizza, J.~Lumbreras and A.~Winter,
+\href{https://arxiv.org/abs/2209.11225}{Quantum theory in finite
+dimension cannot explain every general process with finite memory},
+Section 2.3, Theorems 5 and 6.
+\bibitem{limits}
+Jason Gray mathematics programme,
+\emph{Undecidable finite classical and quantum memory},
+\texttt{realization.tex}, Theorem 1.1, and
+\emph{A uniform prediction gap against all finite quantum memories},
+\texttt{robust.tex}, Theorem 1.1, 2026.
+\bibitem{clock}
+Jason Gray mathematics programme,
+\emph{The cost of approaching a missing quantum memory},
+\texttt{closure.tex}, Sections 4 and 6, 2026.
+\end{thebibliography}
+\end{document}
