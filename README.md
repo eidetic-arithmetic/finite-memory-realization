@@ -47,6 +47,8 @@ The Python calculation runs independently and uses exact fractions. It checks a 
 
 - [Finite memory at singular prediction boundaries](research-drafts/singular-prediction-boundaries/README.md): exact finite-clock minimax values, a circle-response criterion for fixed updates, and a bounded-rank stationary family with logarithmic quantum-memory cost near a nonrealizable limit; written research drafts with finite checkers, not new Lean proofs.
 
+- [Exact prediction for an unknown stable recurrence](research-drafts/stable-recurrence-forecast/README.md): exact minimax error from twice the order and a rational estimator for positively weighted futures; written drafts and freshly replayed checks. Distinct from stationary process realization.
+
 ## Credit and licensing
 
 Nick Etz and Jason Gray. Assisted by OpenAI Astra and Anthropic Claude.

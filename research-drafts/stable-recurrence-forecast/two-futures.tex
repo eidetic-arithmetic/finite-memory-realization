@@ -1,0 +1,366 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\e}{\varepsilon}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\tr}{\mathsf T}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\bigo}{\mathcal O}
+\newcommand{\Id}{\mathrm I}
+\setlength{\emergencystretch}{2em}
+\title{Two possible futures of an unknown recurrence\\[3pt]
+\large Exact minimax error from twice the order}
+\author{Jason Gray mathematics programme}
+\date{24 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Observe $2m$ consecutive values of an unknown complex recurrence
+of order at most $m$, with roots in the closed unit disk. The sharp
+error for any nonnegative weighted sum of future values is exactly
+the cost of polynomial interpolation of degree $2m-1$, using the
+absolute Lagrange coefficients and the individual error allowances.
+This holds for complex data, with no amplitude, separation or
+conditioning bound. A regularized linear solve attains the constant.
+A pair of real signals with distinct positive roots forces it.
+At a single date and for a whole interval we also give estimates
+from longer observation windows.
+\end{abstract}
+
+\section{Which object has twice the order?}
+
+A draft tried to refute a forecast by taking a polynomial of degree
+$2m-1$ as the true signal. Such a polynomial needs order $2m$.
+There is a way to use the calculation. For a lower bound two
+signals may fit the same readings. Their \emph{difference} has
+order at most $2m$. In fact the extremal polynomial will arise as
+a limit of differences. The two signals separately can become
+arbitrarily large.
+
+Let $S$ denote forward shift on sequences indexed from zero. A
+signal $s$ has stable order at most $m$ if $P(S)s=0$ for some monic
+$P$ of degree at most $m$ with roots of modulus at most one. Pad
+by zero roots if needed. This includes all allowed transients.
+Take $m\ge1$, $d=2m$, and observe
+\[
+     |s_i-y_i|\le \e_i\qquad(0\le i<d),\qquad \e_i>0.
+\]
+For $N\ge0$ and $w_k\ge0$ with $w_N>0$ the target is
+$T(s)=\sum_{k=0}^N w_k s_{d+k}$. Define
+\begin{equation}\label{u}
+ U_{r}(k,i)=\binom{r+k}{i}\binom{r+k-i-1}{r-i-1}
+ =\prod_{\substack{0\le j<r\\j\ne i}}\frac{r+k-j}{|i-j|}
+ \qquad(0\le i<r,\ k\ge0).
+\end{equation}
+
+\begin{theorem}\label{main}
+The infimum over estimates based on the readings, of the supremum
+of the absolute error over all compatible pairs $(s,y)$, equals
+\begin{equation}\label{sharp}
+                 E=\sum_{k=0}^N w_k\sum_{i=0}^{d-1}\e_i U_d(k,i).
+\end{equation}
+The estimate in Section~\ref{estimate} attains this error bound
+simultaneously for every compatible signal. With rational data,
+allowances and weights it uses only rational arithmetic, polynomial
+in $m,N+1$ and their input bit lengths. The lower bound holds with
+real readings and two signals with distinct positive roots at most
+one, even with all quantities rational when the allowances are rational.
+\end{theorem}
+
+For the very next term with uniform error $\e$, the price is
+$(2^{2m}-1)\e$. Thus the exponential dependence can be forced
+already at the boundary. The prediction need not be a value attained
+by a compatible signal. We impose no continuity on competing
+estimators. The same lower bound holds in expected absolute error
+for randomized estimators by the triangle inequality.
+
+The point forecast in \cite{forecast} gives the sharp long-range
+power up to constants inside the power, even with binary dates and
+longer blocks. Its proof cuts the unstable part out of a fitted
+annihilator. Here we fit no roots. Knowing the diameter of the
+possible values alone would not give the sharp result for complex
+values. Three corners of an equilateral triangle need a disk of
+radius strictly greater than half their diameter. Instead we obtain
+a centrally symmetric ellipsoid containing the unknown extrapolation
+coefficients, and control the cost of its center.
+
+\section{The extremal pair}
+
+Write $\ell_i(t)$ for the cardinal Lagrange polynomials at
+$0,\ldots,d-1$. At $t=d+k$ their signs are $(-1)^{d-i-1}$ and
+their absolute values are \eqref{u}. For $0<h<1/(d-1)$ let $v$
+be the unique combination of $(1-jh)^t$, $0\le j<d$, whose first
+$d$ values are
+\[
+                         v_i=(-1)^{d-i-1}\e_i.
+\]
+The Vandermonde matrix is invertible. As $h$ decreases to zero,
+$v_t$ at each fixed time converges to the polynomial interpolating
+these values. Indeed the annihilator coefficients converge to those
+of $(z-1)^d$ and each finite continuation is continuous in them
+at fixed initial values. No limit of the individual mode amplitudes
+is needed.
+
+Split the $d$ terms into two groups of $m$. Take twice the first
+group and minus twice the second as the two signals. Their
+half-difference is $v$. The midpoint readings fit both and the
+half-difference in their targets tends to \eqref{sharp}. Rational
+$h$ suffices. This proves the lower bound.
+
+With fewer than $d$ readings at $0,\ldots,L-1$, the error is
+unbounded for any nonzero nonnegative weighted sum on dates at
+least $L$. Use $v_t=\prod_{j=0}^{L-1}(a^j-a^t)$ with $0<a<1$.
+It vanishes throughout the block, is positive thereafter and uses
+at most $L+1\le d$ distinct roots. Split as above, padding by
+zero coefficients, and scale arbitrarily.
+
+\section{How much can one recurrence amplify?}\label{single}
+
+For a monic $P$ of degree $r$ with roots $z_1,\ldots,z_r$ in the
+closed unit disk, let $x_{ki}(P)$ be the coefficient of $z^i$ in
+the remainder of $z^{r+k}$ modulo $P(z)$. For any solution of its
+recurrence,
+\[
+                s_{r+k}=\sum_{i=0}^{r-1} x_{ki}(P)s_i .
+\]
+
+\begin{lemma}\label{hook}
+One has $|x_{ki}(P)|\le U_r(k,i)$ with equality and sign
+$(-1)^{r-i-1}$ at $P=(z-1)^r$.
+\end{lemma}
+\begin{proof}
+Use the elementary and complete homogeneous symmetric functions
+$e_a,h_a$ of the roots, with index zero giving one and invalid
+indices giving zero. Put $b=r-i$. The solution with initial data
+one at $i$ and zero elsewhere has ordinary generating function
+\[
+ t^i\frac{\sum_{a=0}^{b-1}(-1)^a e_a t^a}{\prod_j(1-z_j t)} .
+\]
+Subtract $t^i$ and compare coefficients to get
+\[
+            (-1)^{b-1} x_{ki}=\sum_{l=0}^k(-1)^l e_{b+l}h_{k-l}.
+\]
+All monomial coefficients on the right are nonnegative. A term
+chooses a strictly increasing column of $b+l$ indices and a sorted
+list of $k-l$ indices. If the first list index is strictly smaller
+than the first column index, move it to the front of the column.
+Otherwise, when $l>0$, move the first column index to the front of
+the list. Use infinity for a missing list index. These operations
+pair opposite signs. What remains has $l=0$ with all list indices
+at least the first column index. This is the hook Schur polynomial
+calculation, including repeated or zero roots.
+
+It suffices to evaluate at all roots one. The solution of the
+recurrence is then the polynomial of degree less than $r$ through
+the initial values. Lagrange interpolation gives the claimed number.
+\end{proof}
+
+\section{A center that can be computed}\label{estimate}
+
+All transposes $\tr$ below are without conjugation. The adjoint is
+written $*$. We first give the part of the argument independent
+of recurrences.
+
+\begin{lemma}[A symmetric residual]\label{center}
+Suppose $A=A^\tr$ is complex, $b$ is a complex column and $D$ is
+a positive diagonal matrix. Let $x_0$ minimize
+\begin{equation}\label{ell}
+ f(x)=\norm{D^{1/2}x}^2+\norm{D^{-1/2}(Ax-b)}^2 .
+\end{equation}
+For every $x$ with $f(x)\le2R$,
+\[
+                        |b^\tr(x-x_0)|\le R .
+\]
+\end{lemma}
+\begin{proof}
+Reflection $x'=2x_0-x$ preserves $f$. Write $r=Ax-b$ and
+$r'=Ax'-b$. Symmetry gives
+\[
+ b^\tr(x-x')=r^\tr x'-x^\tr r'.
+\]
+Its modulus is at most $\sqrt{f(x)f(x')}$ by Cauchy--Schwarz,
+inserting opposite powers of $D$ in the two factors. Divide by two.
+\end{proof}
+
+\subsection{Making the equations symmetric}
+
+For the $2m$ readings write
+\[
+ H_{ij}=y_{i+j},\qquad J_{ij}=y_{i+j+1},\qquad a_i=y_{m+i}
+                     \qquad(0\le i,j<m).
+\]
+Index blocks by $0\le k,l\le N$, setting $w_j=0$ beyond $N$.
+Define a complex symmetric matrix and column by
+\begin{equation}\label{data}
+             A_{kl}=w_{k+l}H-w_{k+l+1}J,\qquad b_k=w_k a .
+\end{equation}
+A superscript circle means the same objects formed from the true
+signal. Put $x_k=(x_{ki}(P))_{0\le i<m}$ for any degree-$m$
+annihilator of the true signal and stack these columns as $x$.
+The identities we need are
+\begin{equation}\label{identity}
+                    A^\circ x=b^\circ,\qquad
+                    (b^\circ)^\tr x=T(s).
+\end{equation}
+Indeed $H^\circ x_0(P)=a^\circ$ by applying the recurrence at
+each of the first $m$ offsets. Also $H^\circ x_l=J^\circ x_{l-1}$
+for $l\ge1$, since both vectors have entries $s_{m+l+i}$.
+The first identity telescopes and the second uses offset $m$.
+Here $x_0(P)$ is the first block of the unknown, distinct from
+the minimizer in Lemma~\ref{center}.
+
+\subsection{Paying exactly for the uncertainty}
+
+Use $u_{ki}=U_m(k,i)$. The following are entrywise upper bounds
+on the perturbations of $A,b$:
+\begin{equation}\label{charges}
+ F_{ki,lj}=w_{k+l}\e_{i+j}+w_{k+l+1}\e_{i+j+1},\qquad
+ g_{ki}=w_k\e_{m+i}.
+\end{equation}
+Set $v=g+Fu$, $D=\diag(v_\alpha/u_\alpha)$ and $R=u^\tr v$,
+where $\alpha$ runs over block and coordinate pairs. All diagonal
+entries are positive by $w_N>0$. The true $x$ satisfies
+$|x|\le u$, $|Ax-b|\le v$ entrywise, hence $f(x)\le2R$.
+Compute
+\begin{equation}\label{predict}
+ \widehat x=(D+A^*D^{-1}A)^{-1}A^*D^{-1}b,\qquad
+                    \widehat T=b^\tr \widehat x .
+\end{equation}
+The inverse exists by positivity. Lemma~\ref{center} applies to this
+minimizer and \eqref{identity} gives
+\begin{equation}\label{bound}
+        |\widehat T-T(s)|\le R+g^\tr u
+                         =2g^\tr u+u^\tr F u .
+\end{equation}
+
+\begin{lemma}\label{price}
+The last expression in \eqref{bound} equals $E$ in \eqref{sharp}.
+\end{lemma}
+\begin{proof}
+Consider arbitrary initial data $y$ and any two monic polynomials
+$P,Q$ of degree $m$. With $x=x(P)$ and $z=x(Q)$ formed as above,
+\[
+                b^\tr x+b^\tr z-z^\tr A x
+\]
+is the weighted forecast of the order-$2m$ continuation with
+annihilator $PQ$. For disjoint simple roots this follows by
+linearity. Each summand signal belongs to one of the two recurrences,
+so \eqref{identity} cancels the other choice in the expression.
+Polynomial division by monic polynomials is continuous in their
+coefficients. Thus the assertion survives all collisions.
+
+Take $P=Q=(z-1)^m$ (here $z$ denotes the polynomial variable)
+and $y_i=(-1)^{d-i-1}\e_i$. All terms in the expansion have
+positive sign when nonzero. In fact $x_{ki}$ has sign
+$(-1)^{m-i-1}$, as does $y_{m+i}$. In $-x^\tr A x$ the signs of
+$-y_{i+j}$ and $y_{i+j+1}$ both cancel the sign $(-1)^{i+j}$.
+Thus the expression equals $2g^\tr u+u^\tr F u$. The order-$2m$
+continuation is polynomial interpolation of the alternating data,
+giving exactly $E$.
+\end{proof}
+
+This proves the upper bound in Theorem~\ref{main}. All binomial
+coefficients have bit lengths polynomial in $m$ and $\log(N+2)$.
+Clearing denominators and applying the determinant bound to the
+real and imaginary system of size $2m(N+1)$ gives polynomial bit
+complexity in the stated parameters. No test of consistency of the
+observations is required.
+
+\section{The price of an interval}\label{longer}
+
+Let an entire block of $L\ge d$ samples now have error at most
+$\e$. The target is $s_n$ or the sum from $L$ to $n$, $n\ge L$.
+Write $M=1$ or $M=n-L+1$, respectively. The corresponding worst
+error lies between
+\begin{equation}\label{order}
+              M\e(c n/L)^{d-1}\quad\text{and}\quad
+              M\e(C n/L)^{d-1}
+\end{equation}
+for absolute positive $c,C$. For the point upper bound use
+\cite[Theorem 1.1]{forecast} or the construction below.
+
+For the lower bound use the polynomial $T_{d-1}(2j/(L-1)-1)$,
+where $T_a(\cos\theta)=\cos(a\theta)$. Its magnitude on the sample
+is at most one. On the last half of the future interval the
+argument is at least $n/L$, and $T_a(x)\ge x^a$ for $x\ge1$ by
+convexity applied to $e^t,e^{-t}$ when $x=\cosh t$. The rest of
+the future interval contributes with the same sign. Interpolate
+the first $d$ values by the coalescing modes of Section~2. Scale
+by $\e$ divided by the larger of one and their maximum absolute
+combined value on the $L$ samples. This scaling tends to $\e$.
+The same split proves the lower bound. The polynomial has rational
+values on this grid.
+
+For the upper bound set $h=\lfloor L/d\rfloor$. In each residue
+class modulo $h$ that contributes to the target, use the last $d$
+samples of that class before $L$. Each subsequence still has stable
+order at most $m$ by Cayley--Hamilton on the $h$th power of the
+companion matrix. The local target index $j$ is at most
+$d+n/h\le3dn/L$. For $j\ge d$ the sum of the absolute Lagrange
+coefficients is bounded by
+\[
+                \sum_{i=0}^{d-1}\frac{j^{d-1}}{i!(d-i-1)!}
+                 =\frac{(2j)^{d-1}}{(d-1)!}.
+\]
+Apply Theorem~\ref{main} in each class and add absolute errors.
+The residue depends on the target for a point forecast. A single
+such forecast cannot simply be iterated on all intermediate dates.
+
+The example from the draft asked specifically about
+$CL\e(n/L)^{2m+1}$ with an external absolute $C$ and $L\ge2m+2$.
+Even the single legal signal $\e T_{m-1}(2j/(L-1)-1)$ and its
+negative at common zero readings defeat it. Set $L=2m+2$ and
+$n=2L$. The last term alone grows with base at least $3+\sqrt8>4$
+per $m$. The upper estimate \eqref{order} places the constant
+inside the power and saves one power of $n/L$ even after using
+$M\le n$.
+
+\section{Checks and limits}
+
+The accompanying \texttt{sharp\_forecast.py} implements
+\eqref{predict} over the rationals.
+The independent checks in \texttt{sharp\_check.py} include 1,554
+root lists with zeros and collisions, 600 complex forecasts and
+117 evaluations by direct Lagrange products. For the two signals of
+Section~2 the following entries are the target separation divided
+by twice the error bound, at equally spaced roots $1-jh$. Each
+inequality for the actual estimator was checked in exact arithmetic.
+\begin{center}
+\begin{tabular}{llrrrr}
+\toprule
+$m,n$&target&$h=10^{-1}$&$10^{-2}$&$10^{-3}$&$10^{-6}$\\\midrule
+$3,12$&point&0.07828&0.78963&0.97684&0.999977\\
+$3,12$&sum&0.10441&0.80856&0.97911&0.999979\\
+$4,15$&point&0.01111&0.66889&0.96102&0.999960\\
+$4,15$&sum&0.01662&0.68929&0.96383&0.999963\\\bottomrule
+\end{tabular}
+\end{center}
+With $m=3,n=12,h=1/100$ the normal equations for the sum
+gave a prediction error exceeding the allowance by a factor above
+30 in an initial double precision calculation. At $h=1/1000$ a
+solve failed as singular in another test. The coefficients in
+the two signals grow while their observed difference stays bounded.
+Positive definiteness in exact arithmetic does not justify using a
+fixed machine precision.
+
+The exact answer for longer blocks with all roots in the disk
+is a separate question. When the weights change sign the triangle
+bound obtained by replacing them by their absolute values is valid,
+but the alternating polynomial need no longer witness it.
+
+\begin{thebibliography}{9}
+\bibitem{forecast} Jason Gray mathematics programme,
+\href{https://github.com/Jason1649/Math/blob/bfcea39786ac/research/arithmetic-clocks/forecast.tex#L39-L63}{Sharp long-range prediction from twice the recurrence order},
+13 December 2026, Theorem 1.1 and the proof at lines 145--263.
+\end{thebibliography}
+\end{document}

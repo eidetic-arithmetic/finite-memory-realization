@@ -1,0 +1,383 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\coef}{\operatorname{coef}}
+\title{Sharp long-range prediction from twice the recurrence order\\
+\large Unknown complex modes, arbitrary collisions and polynomial bit complexity}
+\author{Research draft for the Jason Gray mathematics programme}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Given a bound $m$ on the order of a complex linear
+recurrence with all roots in the closed unit disk,
+observe a consecutive block of $L\ge 2m$ values with
+uniform error $\eps$. The recurrence itself is unknown.
+At any integer time $n\ge L$ we predict with error
+at most $\eps(Cn/L)^{2m-1}$ using just $2m$ appropriately
+chosen samples, in polynomial time even for binary $n$.
+The exponent $2m-1$ and the minimum block length are
+sharp, already for simple unit roots. No bound on the
+coefficients of the modes or their conditioning is
+needed. The method fits an approximate annihilator,
+then removes its unstable factors by inverting them
+from the future. The unobserved future needed for this
+argument is paid for by a growth bound on the residual
+of the true signal. No unstable forward iteration is
+performed. This problem arose from recovering the zero
+measure of zeta from sparse observations of prime powers.
+\end{abstract}
+
+\section{The observation model}
+Let $S$ be left shift, $(Ss)_j=s_{j+1}$ for $j\ge0$.
+We say a complex sequence has stable order at most $m$
+if $A(S)s=0$ for some monic polynomial $A$ of degree
+at most $m$ with all roots of modulus at most one.
+We allow multiple roots, polynomial growth, complex
+data, zero roots and arbitrary transients permitted by
+the order. A smaller order can be padded by zero roots.
+
+\begin{theorem}\label{main}
+There is a deterministic algorithm using $m,L,n$,
+a positive rational tolerance $\eps$ and access to
+complex rational readings $y_0,\ldots,y_{L-1}$.
+Suppose $1\le m$, $2m\le L\le n$ and
+$|s_j-y_j|\le\eps$ throughout the block for some $s$
+of stable order at most $m$. Its output $z$ satisfies
+simultaneously for all such $s$
+\[
+                      |z-s_n|\le \eps(C n/L)^{2m-1}            \tag{1}
+\]
+with an absolute constant $C$. It reads just $2m$
+positions, fixed before seeing the data. Its bit time
+is polynomial in $m$, the bit length of $n$, and the
+bit lengths of the tolerance and the samples it reads.
+\end{theorem}
+
+The distinction from a norm comparison is algorithmic.
+A difference of two admissible signals has stable order
+at most $2m$. Classical Tur\'an-type propagation thus
+bounds the diameter of the set of possible predictions.
+Finding a signal in a nonlinear spectral model to realize
+this bound is a different task. Our method only computes
+the requested observation. For context on extrapolation
+without separation see R.~Zhang,
+\href{https://arxiv.org/abs/2607.10501}{\emph{Optimal
+Extrapolation Bounds for Sparse Fourier Sums}}. That
+work treats in particular the delicate regime immediately
+outside a continuous observation interval in the
+$L^2$ norm. Here we study worst-case errors at integer
+times and the dependence as the horizon grows.
+
+\section{Propagation with known roots}
+We use absolute constants, increasing them as necessary.
+A factor $C^m$ in the argument always has a universal
+base, independent of the horizon.
+
+\begin{lemma}\label{prop}
+If $v$ has stable order at most $m\ge1$ and
+$\max_{0\le j<m}|v_j|\le E$, then
+\[
+              |v_j|\le C^m E(1+j/m)^{m-1}\qquad(j\ge0).
+                                                               \tag{2}
+\]
+\end{lemma}
+\begin{proof}
+For a degree $m$ annihilator with roots $z_i$,
+multiplication by $\prod_i(1-z_i t)$ converts the
+ordinary generating series into a polynomial of degree
+less than $m$ with coefficients bounded by $2^m E$.
+The reciprocal has coefficient at degree $j$ bounded
+by $\binom{j+m-1}{m-1}$. The result follows from
+the binomial bound, with $m=1$ immediate.
+\end{proof}
+
+\begin{lemma}\label{filter}
+Suppose $p$ is monic of degree $m$, with no constraint
+on its roots. Put $r=p(S)s$ for a sequence $s$ of
+stable order at most $m$, and suppose
+$\max_{0\le j<m}|r_j|\le E$. For $R\ge1$ factor
+\[
+                p=p_-p_+,\qquad d=\deg p_-,\quad k=\deg p_+,
+\]
+with both factors monic, putting roots of modulus at
+most $1+1/R$ in $p_-$, and all others in $p_+$.
+Then
+\[
+                |(p_-(S)s)_j|\le C^m E R^{m-1+k}
+                                  \quad(0\le j\le mR).        \tag{3}
+\]
+\end{lemma}
+\begin{proof}
+The residual $r$ itself has stable order at most $m$,
+since $A(S)$ commutes with the fitted operator.
+Apply (2). If $k=0$ this suffices. Otherwise put
+$u=p_-(S)s$. This sequence grows at most polynomially
+by (2), with a possibly unknown constant.
+Expand $1/p_+(z)=\sum_{l\ge0}b_l z^l$ about zero. Then
+\[
+      u_j=\sum_{l\ge0}b_l r_{j+l},\qquad
+      |b_l|\le \binom{l+k-1}{k-1}(1+1/R)^{-l-k}.              \tag{4}
+\]
+Indeed the series is absolutely convergent on sequences
+of polynomial growth. Substituting $r=p_+(S)u$ gives
+the identity by multiplication of series. This is the
+step which uses the true future only in the proof.
+
+For $j\le mR$ the bound (2) gives
+\[
+       |r_{j+l}|\le C^m E R^{m-1}\exp(l/(4R)),
+\]
+using $(2+x)^{m-1}\le C^m\exp(mx/4)$.
+The sum of the majorants for $|b_l|\exp(l/(4R))$
+is $(1+1/R-e^{1/(4R)})^{-k}\le(2R)^k$, by the
+binomial series and convexity. This proves (3).
+\end{proof}
+
+\section{A forecast without a spectral fit}
+First take $L=2m$ and write $R=n/m\ge2$. Fit a degree
+$m$ monic polynomial $p$ with
+\[
+ \sum_{a=0}^{m-1}(|\Re p_a|+|\Im p_a|)\le2^{m+1},
+ \quad
+ |\Re(p(S)y)_j|,\ |\Im(p(S)y)_j|\le 2^m\eps
+                                     \quad(0\le j<m).        \tag{5}
+\]
+These are rational linear constraints with auxiliary
+variables for absolute values. The true annihilator is
+feasible by the coefficient norm bound $2^m$ from its
+factorization. Any rational feasible choice of polynomial
+bit size will do, as supplied by polynomial-time linear
+programming. For it, $\max_{0\le j<m}|(p(S)s)_j|
+\le C^m\eps$. This remains true if we first perturb
+the fitted polynomial by a sufficiently small amount
+specified below.
+
+Factor as in Lemma~\ref{filter}. Predict by the
+homogeneous recurrence $p_-(S)v=0$, using $v_j=y_j$
+for $j<d$. For $d=0$ predict zero. Write $w=s-v$.
+It has initial errors at most $\eps$ and
+\[
+                    p_-(S)w=u=p_-(S)s .
+\]
+By (3) the forcing through $n$ is bounded by
+$C^m\eps R^{m-1+k}$. This proves (1) already for
+$d=0$. If $d>0$, put
+$B(t)=t^d p_-(1/t)=\prod_{i=1}^d(1-\alpha_i t)$.
+Then
+\[
+                B(t)\sum_{j\ge0} w_j t^j
+                        =P(t)+t^d\sum_{j\ge0}u_j t^j ,
+\]
+with $P$ of degree less than $d$ and coefficients
+bounded by $3^d\eps$. Through index $n$ the sum
+of absolute coefficients of $1/B(t)$ is at most
+\[
+     (1+1/R)^n\binom{n+d}{d}\le C^m R^d .                    \tag{6}
+\]
+Indeed $(1+1/R)^n\le e^m$ and $(m/d)^d\le e^{m/e}$.
+Consequently
+\[
+                     |w_n|\le C^m\eps R^{m-1+k+d}
+                                      = C^m\eps R^{2m-1}.
+\]
+Each fitted root is paid for just once, in (4) for
+the exterior roots or in (6) for those retained.
+
+For an arbitrary block take $h=\lfloor L/(2m)\rfloor$
+and $b=n\bmod h$. Use only $y_{b+jh}$ for
+$0\le j<2m$. These are inside the block.
+The subsequence $s_{b+jh}$ has stable order at most
+$m$, by applying Cayley--Hamilton to the $h$-th power
+of the companion matrix for the true sequence.
+The new target $n'=(n-b)/h$ satisfies
+$2m\le n'\le4mn/L$. Absorb absolute factors into the
+base in (1).
+
+
+\section{Bit complexity and sharpness}
+\begin{proof}[Completion of the proof of Theorem~\ref{main}]
+We give details because binary horizons make forward
+iteration and exact powering with growing denominators
+unsuitable. Work with the reduced $2m$ samples and
+rename the target $n$. After (5) choose a monic
+polynomial $\widetilde p$ given by a product of linear
+factors with complex dyadic rational roots, with
+\[
+              \sum_a|\widetilde p_a-p_a|\le
+                 \min\{1,\eps/(1+\max_{j<2m}|y_j|)\}.
+\]
+This is ordinary polynomial root approximation. For
+example use polynomial-time approximate factorization
+as in V.~Pan, \emph{Univariate polynomials nearly
+optimally}, J.~Symbolic Computation 33 (2002), 701--733.
+The required precision in bits is polynomial. One can
+also use root approximations as a multiset to absolute
+error $\delta$, since every root is bounded by
+$1+2^{m+1}$ by (5), and coefficient error in product
+norm is then at most $m\delta(3+2^{m+1})^{m-1}$ for
+$\delta\le1$. The perturbation changes the fitted
+sample residual by at most $\eps$ and keeps the
+coefficient norm bounded by $C^m$. Use $\widetilde p$
+in the entire proof in place of $p$, including the
+factor split. Compare squared moduli exactly. No
+classification of an exact root close to the separating
+radius is required.
+
+If $d>0$ compute the remainder of $z^n$ modulo the
+retained factor by binary powering and dot its coefficient
+vector with the first $d$ readings. In coefficient
+$\ell^1$ norm the exact remainders of all powers through
+$n$ are bounded by $B_0=C^m(1+n)^m$ with an absolute
+computable constant, by the homogeneous estimate (6)
+applied to the individual initial unit vectors. This
+also bounds reduction of monomials through $2d-2$.
+For instance one may use $B_0=100^m(1+n)^m$ by the
+displayed binomial estimates. Bilinear multiplication
+followed by reduction thus has norm at most $B_0$.
+In the ball of radius $B_0+1$ the error per multiplication
+before rounding is at most $2B_0(B_0+1)$ times the
+larger input error. Use a powering chain of length
+$J\le 2\lceil\log_2(n+1)\rceil+2$ that does not form
+powers above $n$. Round after every operation to
+vector error at most
+\[
+       (1+2B_0(B_0+1))^{-J-1}
+             \min\{1,\eps/(1+\max_{j<2m}|y_j|)\}.
+\]
+Induction bounds every error by the second factor.
+The dot product costs at most an additional $\eps$
+of error. Each operation uses polynomially many bits,
+since reduction within one product uses only degrees
+below $2d$ and the retained polynomial is monic with
+rational coefficients of polynomial bit size. This
+proves the time bound and (1).
+\end{proof}
+
+\begin{theorem}[Necessary cost]\label{sharp}
+For $L\ge2m$ and $n\ge L$ the worst-case error of any
+predictor given even the full block is at least
+$\eps(c n/L)^{2m-1}$ for an absolute $c>0$. For
+$L<2m$ with $n\ge L$ it is unbounded. Simple roots
+of unit modulus suffice for both conclusions.
+\end{theorem}
+\begin{proof}
+For the first assertion use the difference
+\[
+               D_j=A(e^{i\pi j/n}-1)^{2m-1}.
+\]
+Its binomial expansion splits into two sequences of
+at most $m$ modes each, taking their difference.
+The $2m$ roots are distinct. With
+$A=\eps(n/(\pi L))^{2m-1}$ the two sequences differ
+by at most $\eps$ throughout the sample, and by
+$2^{2m-1}A$ at $n$. Rational approximations to the
+common midpoints within $\eps/2$ are valid readings
+for both. For $L<2m$ replace the difference by
+$A\prod_{l=0}^{L-1}(z^j-z^l)$ for a unit $z$ of
+infinite order, with empty product one. There are
+at most $L+1\le2m$ modes. The observations agree,
+and the target difference grows arbitrarily with $A$.
+\end{proof}
+
+For a real-valued obstruction at the same large-horizon
+exponent one can use symmetric pairs when the order
+allows their partition. A completely real example for
+the full stable class at every $m$ uses
+$D_j=A(1-e^{-j/n})^{2m-1}$ and the same split. All
+roots are positive and at most one. Thus allowing
+damping does not improve the worst-case exponent.
+
+There is even a sharp lower bound with positive masses
+of known total. Suppose $s_j$ are the Fourier moments
+of a probability measure supported on at most $m$ points
+on the circle. Put $p=2m-1$ and for $0<\eps\le1$ take
+\[
+    \theta=\min\{\pi/n,\eps^{1/p}/L\},\qquad
+    D_j=2^{1-p}(e^{i\theta j}-1)^p .
+\]
+The positive and negative binomial weights each sum
+in absolute value to one, and each sign uses $m$ distinct
+points. Their moment difference is at most $\eps$
+on the observed block. Half the target separation is
+$\sin(\theta n/2)^p\ge\min\{1,\eps(n/(\pi L))^p\}$.
+Together with the option of predicting zero this gives
+the same exponent up to saturation, without signed weights.
+
+\section{Further forms}
+We spell out two consequences of having bounded the
+actual residual rather than a parameter error.
+
+\begin{corollary}[Repeated sampling at a common clock]
+For a complex matrix of dimension at most $m$ and
+spectral radius at most one, a scalar linear reading
+of its powers admits (1). This includes matrix entries,
+state probabilities and expectations of bounded
+observables on a fixed finite Markov chain, with no
+diagonalizability or reversibility assumption.
+If the roots are on the unit circle and nonzero,
+backwards extrapolation through the beginning of the
+observation window obeys the same bound with the
+time axis reversed.
+\end{corollary}
+\begin{proof}
+Use Cayley--Hamilton and, for reversal, the reciprocal
+characteristic polynomial, normalized to be monic.
+\end{proof}
+
+\begin{corollary}[Continuous point sampling]\label{real}
+Suppose $g$ is an exponential polynomial
+$\sum P_j(t)e^{\lambda_j t}$ with $\Re\lambda_j\le0$
+and $\sum(\deg P_j+1)\le m$. To predict at $x\ge1$
+from readings on $[0,1]$ of pointwise accuracy $\eps$,
+it suffices to query $2m$ points for error at most
+$\eps(Cx)^{2m-1}$, in polynomial bit time for rational
+$x$ and rational samples. The exponent is necessary
+even if the entire interval is given with uniform
+error.
+\end{corollary}
+\begin{proof}
+Take $n=\lceil 2mx\rceil$, step $x/n$, and the first
+$2m$ grid points beginning at zero. The sampled sequence
+has stable order at most $m$. The target is its term
+$n$. For the lower bound use
+$A(e^{i\pi t/x}-1)^{2m-1}$ as above. The pointwise
+noise assumption is important for a deterministic
+choice of samples.
+\end{proof}
+
+
+
+A randomized version handles $L^2$ noise of norm at
+most $\eps$ on $[0,1]$. In the continuous sampling
+oracle model choose $n=\lceil4mx\rceil$ and draw a
+single uniform step
+\[
+                 h\in[(x-1/2)/n,x/n].
+\]
+Query at $t_j=x-(n-j)h$, $0\le j<2m$.
+These points lie in $[0,1]$, each with marginal
+density at most four. For fixed measurable noise
+the expected sum of squared sample errors is at most
+$8m\eps^2$. With probability at least $3/4$ the
+maximum is at most $\sqrt{32m}\eps$. Apply the same
+prediction rule on that grid, with that tolerance
+rounded up within a factor two, absorbing $\sqrt m$
+in $C^m$. Independent repetitions and coordinate
+medians give failure probability $\delta$ at a cost
+$O(m\log(2/\delta))$ samples and an absolute factor
+in the error. This assertion assumes access at random
+real points to the requested precision, allowing another
+$\eps$ of reading error for rational approximation. An adversary in $L^2$ can change all
+rational sample values at zero norm cost.
+
+\end{document}
+
