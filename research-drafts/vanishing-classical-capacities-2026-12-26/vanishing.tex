@@ -1,0 +1,661 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.95in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,allcolors=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle #1|}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cp}{\mathrm{cp}}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\ppt}{\mathrm{PPT}}
+\newcommand{\ea}{\mathrm{EA}}
+\setlength{\emergencystretch}{1em}
+\title{Vanishing classical capacities and perfect joint communication\\[3pt]
+\large Disjoint quantum memories, linear extraction and a Bell code}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-2em}
+\begin{abstract}
+Two finite quantum channels can each have classical capacity
+tending to zero while a single joint use transmits an
+unbounded number of bits with zero error. The first channel
+has $b+o(b)$ output qubits and the code transmits $b-o(b)$
+bits. For either channel separately every output on $n$
+uses, allowing arbitrary entanglement across uses, has
+entropy within $n 2^{-\Omega(b^{1/3})}$ bits of the maximum.
+The main tool is an uncertainty estimate for mutually
+unbiased measurements with different quantum memories for
+different bases. Rotating the memories together across all
+uses allows this estimate to apply after conditioning on
+past outcomes. A short random seed then extracts Pauli
+displacements almost independent of the selected targets.
+\end{abstract}
+
+\section{Vanishing capacities}
+
+Write $C$ for unassisted classical capacity with vanishing
+error, in bits per use. All systems are finite dimensional,
+all logarithms base two. We allow arbitrary encodings and
+decodings across uses, with no shared entanglement between
+the sender and receiver. In the joint code the sender
+entangles the two inputs locally.
+
+\begin{theorem}\label{t:main}
+Let $t$ tend to infinity through powers of two and set
+$b=t^3$. There exist channels $P,Q$ with a common input
+dimension and output dimensions $d_P,d_Q$ such that
+\begin{align}
+ \log d_P &= b+t^2+2t,\label{e:dim}\\
+ S(\mathcal N^{\otimes n}(\rho)) &\ge
+ n\log d_{\mathcal N}- n2^{-\Omega(t)}
+       &&(\mathcal N=P,Q,\ n\ge1)\label{e:entropy}
+\end{align}
+for every input state $\rho$. A single use of $P\otimes Q$
+transmits $b-2t^2$ classical bits with zero error.
+In particular
+\[
+     C(P)+C(Q)\le 2^{-\Omega(t)},\qquad
+     C(P\otimes Q)\ge b-2t^2 .
+\]
+The input and second output each have $2^{O(t^2)}$ qubits.
+\end{theorem}
+
+Indeed, \eqref{e:entropy} bounds the Holevo information
+on every block length by $n2^{-\Omega(t)}$ and the capacity
+bound follows from the Holevo bound and Fano's inequality.
+Equivalently, \eqref{e:entropy} bounds the relative entropy
+to the maximally mixed state. By Pinsker's inequality the
+trace distance to that state is $o(1)$ uniformly on all
+inputs even at block lengths $2^{o(t)}$. Exactly zero
+classical capacity for a finite channel would force it
+to be constant.
+
+\begin{corollary}\label{c:optimal}
+For arbitrary channels $P,Q$ with first output dimension
+$d_P$, one has
+\[
+             C(P\otimes Q)\le\log d_P+2C(Q).
+\]
+Thus the channels in Theorem~\ref{t:main} satisfy
+$C(P\otimes Q)/\log d_P\to1$, with the same limit for
+the number of perfectly transmitted bits in one joint
+use divided by $\log d_P$.
+\end{corollary}
+\begin{proof}
+Write $\chi_n$ for the maximum Holevo information of
+$Q^{\otimes n}$. If $A,B$ are the outputs of $n$ uses of
+$P,Q$ respectively, then for every joint input
+\[
+                          -S(A\mid B)\le\chi_n .
+\]
+Indeed apply $P^{\otimes n}$ first and decompose the
+intermediate state of $A$ and the remaining input as
+a mixture of pure states. By concavity of conditional
+entropy it suffices to bound each pure case. Dilate
+$Q^{\otimes n}$ to an isometry with environment $E$.
+Then $-S(A\mid B)=S(B)-S(E)$ is the difference of
+the Holevo informations at $B$ and $E$ for any pure
+state ensemble of the reduced input to $Q^{\otimes n}$,
+since each pure input gives equal output and environment
+entropies. This proves the bound. In a joint output
+ensemble the Holevo information of $B$ is at most
+$\chi_n$. The remaining contribution is the conditional
+entropy of $A$ given $B$ for the average output minus
+its average over messages, at most $n\log d_P+\chi_n$.
+Regularize and apply the classical coding theorem
+\cite{HSW}.
+\end{proof}
+
+\paragraph{Background and construction.}
+Wang \cite{Cap} obtained extensive superadditivity of classical
+capacity. We build on his Bell coding and in particular
+the selection of graph factors and Pauli noise in
+\cite[Appendix~A]{Cost}. The target here is to send perfectly
+while both individual capacities vanish in absolute terms.
+Our dimensions are much larger than necessary for a linear
+additivity gap in the qubit counts of \emph{both} inputs
+as obtained in \cite{Cap}.
+
+We use one control of $B=200b$ qubits and
+$M=2^{t^2+2t}$ targets of $b$ qubits each.
+The channel $P$ chooses a target, measures the control,
+extracts $2b$ bits linearly from the outcome, uses those
+bits to apply a Pauli displacement to the target and
+sends the target with its index. This is a choice of one
+tensor factor in one of $M$ coordinate systems.
+The second channel $Q$ applies flagged Pauli noise. Its
+noise projected to any one of the factors can be corrected
+on a common Bell code. The main issue is proving
+\eqref{e:entropy} for $P$ with a number of factors
+$2^{o(b)}$, small enough that the entropy estimate for
+$Q$ survives.
+
+\section{Uncertainty with different memories}
+
+For an operator $X$ let $\|X\|_1=\tr\sqrt{X^\dagger X}$.
+A state with a classical register $X$ and a quantum
+register $R$ is written as $\rho_{XR}=\sum_x
+\ket{x}\bra{x}\otimes\rho_x$. We permit subnormalized
+states when specified. Two orthonormal bases in dimension
+$D$ are mutually unbiased if every cross inner product
+has modulus $D^{-1/2}$.
+
+\begin{lemma}\label{l:mub}
+Suppose a state on $A R_1\cdots R_G$ is given, with
+$\dim A=D$. For $1\le i\le G$, let $\rho^i_{XR_i}$
+be obtained by measuring $A$ in basis $i$ from a family
+of pairwise mutually unbiased bases and keeping memory
+$R_i$. For every $K\ge1$ there are subnormalized states
+$\tau^i_{XR_i}$ and positive operators $\sigma_i$ on
+$R_i$ such that
+\begin{align}
+   \tau^i_{XR_i}&\le I_X\otimes \sigma_i,&
+       \tr\sigma_i&\le 1/K,\label{e:dom}\\
+ \frac1G\sum_i\|\rho^i-\tau^i\|_1
+       &\le 2\sqrt{1/G+K/\sqrt D}.\label{e:avg}
+\end{align}
+\end{lemma}
+\begin{proof}
+For each $i$ maximize $\tr(E_i\rho^i)$ over effects
+$0\le E_i\le I$ with $\tr_X E_i\le K I$. Dephasing $X$
+preserves feasibility and value, so write the blocks
+of a maximizer as $E_{i,x}$. Let $P_i$ denote the same
+block operator in basis $i$ of $A$, extended by identities
+on the other memories. If $i\ne j$, then
+\[
+                  \|\sqrt{P_i}\sqrt{P_j}\|_{\op}
+                         \le K/\sqrt D .
+\]
+In fact take two unit vectors expanded in bases $i,j$
+with coefficient vectors $v_x,u_y$ on all memories.
+In the corresponding matrix element each summand is a
+basis inner product times
+$\ip{\sqrt{E_{j,y}}v_x}{\sqrt{E_{i,x}}u_y}$, by commutation
+on distinct memories. Cauchy--Schwarz on $(x,y)$ gives the
+bound since each sum of squared norms is at most $K$.
+Thus the block matrix $(\sqrt{P_i}\sqrt{P_j})_{ij}$
+has norm at most $1+(G-1)K/\sqrt D$, by bounding its
+quadratic form. It has the same norm as $\sum_iP_i$
+by factoring it as a Gram matrix. Taking the expectation
+in the given state bounds the sum of the optima.
+
+By semidefinite duality the $i$th optimum equals
+\[
+ \min\{K\tr\sigma_i+\tr\Delta_i:
+     \rho^i\le I_X\otimes\sigma_i+\Delta_i,\
+                           \sigma_i,\Delta_i\ge0\}.
+\]
+The primal has a strictly feasible small multiple of the
+identity. We may take $\Delta_i$ block diagonal. Each
+optimum is at most one and their average is at most
+$1/G+K/\sqrt D$. Put $S=I_X\otimes\sigma_i$,
+$T=S+\Delta_i$, $L=\sqrt S\,T^{-1/2}$ with inverse on
+the support. Then $L$ is a contraction and
+$\tau^i=L\rho^i L^\dagger\le S$. Moreover
+\[
+ \|(I-L)\sqrt{\rho^i}\|_2^2
+ \le \|(I-L)\sqrt T\|_2^2
+ =\|\sqrt T-\sqrt S\|_2^2\le\tr\Delta_i ,
+\]
+using the Hilbert--Schmidt norm and $\sqrt T\ge\sqrt S$.
+Factoring the difference of states and applying
+Cauchy--Schwarz gives $\|\tau^i-\rho^i\|_1\le
+2\sqrt{\tr\Delta_i}$. Average and use Jensen's inequality.
+\end{proof}
+
+\section{A short seed for linear extraction}
+
+We give the needed special case of Trevisan extraction
+with quantum memory \cite{Trev,DPVR}. Linearity in the
+source for each seed is essential to the Bell code.
+For a classical register of $m$ bits let $U_m$ denote
+the uniform state.
+
+\begin{lemma}\label{l:ext}
+For all large $t$ there are binary linear maps
+$H_s:\F_2^B\to\F_2^{2b}$ indexed by $s\in\F_2^{t^2}$
+with the following property. For any subnormalized
+classical-quantum state $\tau_{XR}\le I_X\otimes\sigma$
+with $\tr\sigma\le2^{-64b}$ and $X\in\F_2^B$,
+\[
+   \EE_s\|\tau_{H_s(X)R}- U_{2b}\otimes\tau_R\|_1
+                           \le 2^{-\Omega(t)} .
+\]
+\end{lemma}
+\begin{proof}
+First construct a single output bit $f_z(x)$ for a
+$t$-bit seed $z=(h,r)$ of two elements of
+$L=\F_{2^{t/2}}$. For a fixed nonzero binary linear
+functional $\lambda$ on $L$ put
+\[
+                f_z(x)=\lambda\left(
+                  r\sum_{j=1}^B x_j h^{j-1}\right).
+\]
+For $x\ne y$, the absolute mean sign
+$|\EE_z(-1)^{f_z(x)+f_z(y)}|$ is at most
+$\eta=B2^{-t/2}$, by averaging over $r$ and counting
+the roots of a nonzero polynomial.
+
+Allow a weaker domination $\rho_{XR}\le I_X\otimes\sigma'$
+with $\tr\sigma'\le 2^{-32b}=:a$ and $\tr\rho\le1$.
+Set $\Omega=\sigma'+a\rho_R$ and
+$Y_x=\Omega^{-1/4}\rho_x\Omega^{-1/4}$ with inverses
+on the support. The trace norm distance for the single
+bit equals $\|\sum_x(-1)^{f_z(x)}\rho_x\|_1$. Its mean
+square is at most
+\begin{align*}
+ (\tr\Omega)\,\EE_z\tr\Big(\sum_x(-1)^{f_z(x)}Y_x\Big)^2
+     &\le 2a\Big(\sum_x\tr Y_x^2+\eta\tr(\sum_x Y_x)^2\Big)\\
+     &\le 2a(1+\eta/a).
+\end{align*}
+The first bound on the norm uses Schatten H\"older with
+exponents $4,2,4$. All trace cross terms are nonnegative.
+For the last step use $Y_x\le\sqrt\Omega$ and
+$\sum_xY_x\le a^{-1}\sqrt\Omega$.
+
+Index the $t^2$ seed positions by $\F_t^2$. Choose $2b$
+distinct polynomials of degree at most four over $\F_t$,
+possible since $t^5\ge2b$. Let $S_i$ denote their graphs,
+each ordered by the argument in a fixed field ordering.
+Any two have at most four common positions. Use
+\[
+                 H_s(x)_i=f_{s|_{S_i}}(x).
+\]
+Compare successive distributions in which the first $i$
+output bits are real and the rest independent uniform,
+retaining the full seed and memory. Fix the seed outside
+$S_i$. Each earlier bit is now a function of at most
+four of the remaining seed bits. Append to the memory
+the tables of these functions, computed from $X$ and
+the fixed seed part. They use at most $16\cdot 2b=32b$
+bits and are independent of the seed inside $S_i$
+jointly with $XR$. The resulting state is dominated by
+$I_X\otimes\sigma\otimes I_{\rm tables}$ since the tables
+are deterministic given $X$. Thus the weaker domination
+holds. Apply the single bit bound and compute the previous
+bits from the tables and the seed, discarding the tables.
+The mean norm distance at this step is at most
+$\sqrt{2(a+\eta)}$. The triangle inequality over $2b$
+steps proves the claim.
+\end{proof}
+
+\section{A channel selecting targets}
+
+Set $G=2^t$. On the $B$-qubit control $A$ use $G$ pairwise
+mutually unbiased stabilizer bases, meaning joint eigenbases
+of commuting Pauli operators. Modulo scalar phases the
+Pauli operators on $k$ qubits are labeled by a binary
+space of dimension $2k$. The sign of commutation is
+$(-1)^{[u,v]}$ for a nonsingular alternating form on
+that space, as follows from $XZ=-ZX$ on each qubit.
+We can use any such form as a coordinate system by taking
+a symplectic basis. Distinct Pauli labels give orthogonal
+matrices in the Hilbert--Schmidt inner product.
+
+For the control identify the labels with $L_0^2$ for
+$L_0=\F_{2^B}$, with form
+$\lambda_0(uv'+vu')$ between $(u,v)$ and $(u',v')$ for
+a nonzero binary linear functional $\lambda_0$.
+The $B$-dimensional subspaces $\{(u,au):u\in L_0\}$
+for distinct $a\in L_0$ are totally isotropic and
+intersect trivially in pairs. Take $G$ of them. In each
+choose Hermitian Pauli generators for a binary basis
+and record their signs as $B$ bits. The joint eigenspace
+projectors are products of the $B$ commuting half sums
+$(I\pm W)/2$. Expanding and taking traces shows that
+each has rank one, and that the trace product of any
+two from distinct bases is $2^{-B}$. This proves the
+required unbiasedness. Every binary parity of a measurement
+outcome thus corresponds to one Pauli operator.
+
+Index the $M$ targets $D_j$ by
+\[
+         j=(g,i,s)\in\F_2^t\times\F_2^t\times\F_2^{t^2}.
+\]
+Here $i$ indexes the control basis, $s$ is the extraction
+seed and $g$ indexes identical copies of the selection
+rule, acting on \emph{different} targets. On $D_j$ use
+Pauli coordinates $u\in\F_2^{2b}$ with nonsingular
+alternating matrix $J_j$, to be chosen later. Denote
+the associated operators by $W_j(u)$.
+
+The channel $P$ samples $j$ uniformly, measures $A$ in
+basis $i$ to obtain $X$, forms $W=H_s(X)$ and applies
+$W_j(J_j^{-1}W)$ to $D_j$. It returns this target and
+the classical index $j$, discarding everything else.
+The following estimate is independent of the chosen
+matrices $J_j$.
+
+\begin{lemma}\label{l:target}
+The channel $P$ satisfies \eqref{e:entropy}.
+\end{lemma}
+\begin{proof}
+For an arbitrary input on $n$ sites, let $\mathbf j$
+be the string of indices and $\mathbf W$ the string
+of displacements before application. For each index
+string let $D_{\mathbf j}$ denote all chosen targets,
+one per site, before displacement. We will prove
+\begin{equation}\label{e:chain}
+   \EE_{\mathbf j} S(\mathbf W\mid D_{\mathbf j})_{\mathbf j}
+                        \ge n(2b-2^{-\Omega(t)}).
+\end{equation}
+Subscripts indicate the state at the specified settings.
+All conditional entropies are von Neumann entropies,
+$S(X\mid R)=S(XR)-S(R)$.
+
+Expand the left side by the chain rule in site order.
+In the term for site $a$, further condition on all
+earlier measurement outcomes, which determine the
+earlier displacements at fixed settings. This can only
+lower the term by strong subadditivity. Fix all bases
+except the one at $a$ and condition on earlier outcomes
+of positive probability. These choices produce a single
+conditional state on $A_a$ and \emph{all} the targets.
+Neither the $g$ indices nor the seeds enter the control
+measurements. The other control sites after $a$ can be
+traced out. In particular the unused random indices
+are still independent uniform and the conditional state
+does not depend on them.
+
+Fix also the seeds at sites other than $a$. For a vector
+of offsets $(h_1,\ldots,h_n)\in(\F_2^t)^n$, take the
+current basis $i$ uniform and set
+\[
+                       g_j=h_j+i\qquad(1\le j\le n)
+\]
+where here $j$ runs over sites. Uniform independent
+offsets recover the original joint law of the current
+basis and all group indices. For fixed offsets and
+each possible $i$, let $R_i$ contain at each site other
+than $a$ the corresponding chosen target. At $a$ let
+it contain \emph{all} targets with group $h_a+i$ and
+basis $i$, for every seed. These $G$ memories are
+pairwise disjoint because at every site their groups
+are different. The current seed is still independent
+of the state on $A_a$ and these memories.
+
+Apply Lemma~\ref{l:mub} with $K=2^{64b}$ and $D=2^B$
+to this conditional state. Apply Lemma~\ref{l:ext}
+to each resulting $\tau^i$ with the independent current
+seed. By the triangle inequality, replacing $\tau^i$
+by $\rho^i$ costs at most twice the distance in
+\eqref{e:avg}, averaged over $i$. Keep only the actual
+chosen targets according to the current seed. Trace
+norm is contractive under this discarding, so the mean
+distance of the state of $W_aD_{\mathbf j}$ from
+$U_{2b}\otimes\rho_{D_{\mathbf j}}$ is at most
+$2^{-\Omega(t)}$. This is uniform in the past,
+offsets and fixed settings.
+
+For states at trace distance $p$ (half trace norm)
+on a system of dimension $d$ and any memory, conditional
+entropies of the system differ by at most
+\[
+             2p\log d+(1+p)H_2(p/(1+p)),
+\]
+where $H_2$ is binary entropy. Indeed the two states
+become equal mixtures on adding the respective opposite
+parts of their difference and normalizing by $1+p$.
+Use the bound $\log d$ on the absolute conditional
+entropy and that mixing increases the mean conditional
+entropy by between zero and the entropy of the mixture
+label, by strong subadditivity and the classical
+label bound. Apply the inequality and concavity to
+the mean distance with $d=2^{2b}$. Each site contributes
+at least $2b-2^{-\Omega(t)}$ to the averaged chain,
+proving \eqref{e:chain}.
+
+Finally, for each fixed $\mathbf j$, compare the actual
+state on $\mathbf W D_{\mathbf j}$ with
+$U_{2bn}\otimes\rho_{D_{\mathbf j}}$. Their relative
+entropy is $2bn-S(\mathbf W\mid D_{\mathbf j})$.
+Displace the targets and discard the string
+$\mathbf W$ in both states. Uniform Pauli displacement
+gives the maximally mixed state, by averaging on the
+Pauli basis. Data processing bounds the entropy deficit
+of the displaced targets by the original relative
+entropy. Average over $\mathbf j$ and use \eqref{e:chain}.
+The classical flag is uniform, proving \eqref{e:entropy}.
+\end{proof}
+
+\section{The second channel and a perfect code}
+
+We adapt the Pauli estimate of \cite[Appendix~A.4--5]{Cost}
+to the large number of targets. Let $N=B+Mb$ be the
+number of input qubits on each side.
+
+\paragraph{Coordinates for the two channels.}
+For fixed index $j$, the branch of $P$ can equally be
+implemented by displacing coherently in the chosen
+control basis, then discarding all systems except $D_j$.
+Denote this unitary by $U_j$. Pulling a target Pauli
+$W_j(u)$ back through $U_j$ multiplies it by the control
+Pauli with sign $(-1)^{u^{\mathsf T}H_s(X)}$.
+The labels therefore have the form
+\[
+          (L_j u,0,\ldots,0,u,0,\ldots,0)
+\]
+in physical coordinates, where $L_j$ is linear, its
+image is isotropic on the control, and $u$ sits on
+the $j$th target. In particular the commutation matrix
+on this graph is $J_j$, and the pairings across graphs
+depend only on the control maps, independently of
+the $J_j$.
+
+Use all graph label spaces and the original control
+label space as one direct sum. This gives a basis of
+the label space since projecting to the physical targets
+recovers the graph inputs. Write $W(v)$ for a Pauli in
+the resulting coordinates $v=(v_0,v_1,\ldots,v_M)$,
+with control block $v_0$. The global commutation matrix
+$J$ is nonsingular. Put $V_y=W(J^{-1}y)$, so conjugating
+$W(v)$ by $V_y$ multiplies it by $(-1)^{v^{\mathsf T}y}$.
+After branch $j$ of $P$, the receiver can restore the
+discarded systems in the maximally mixed state and apply
+$U_j^\dagger$. The resulting channel on $N$ qubits is
+\begin{equation}\label{e:restore}
+                     \rho\mapsto
+                    \EE_{z:z_j=0} V_z\rho V_z^\dagger .
+\end{equation}
+Indeed both maps preserve precisely the Pauli basis
+elements supported on the graph block $j$ and kill the
+rest, the first by taking the partial trace in the
+$U_j$ coordinates. This is equality of channels, hence
+also holds on inputs with a reference.
+
+\paragraph{Noise.}
+Set $r=2t^2$. In each of the $M$ target blocks of a
+dual label $y$ use binary coordinates
+$\F_{2^{b+r}}\oplus\F_2^{b-r}$. Fix any binary linear
+surjection $\pi:\F_{2^{b+r}}\to\F_2^{b-r}$.
+Draw independent uniform field elements $h_j,u_j$
+for each $j$, and put
+\[
+                       y_j=(u_j,\pi(h_j u_j)).
+\]
+Take $y_0$ independent uniform on the entire dual control
+block. The channel $Q$ applies $\overline{V_y}$, revealing
+only the seeds $(h_j)_{j=1}^M$ as classical flags.
+Its output dimension has logarithm $N+M(b+r)$.
+
+\begin{lemma}\label{l:bell}
+For all choices of forms and maps the pair $P,Q$ has a
+one-use zero-error code with $2^{b-r}$ messages.
+\end{lemma}
+\begin{proof}
+Let $\Phi$ be the normalized maximally entangled vector
+on two copies of the input in the conjugation basis.
+For message $m\in\F_2^{b-r}$ form $a_0=0$ and set
+$a_j=(0,m)$ on every target block. Send
+$(V_a\otimes I)\Phi$ through the pair of channels.
+Condition on the flags and restore as in
+\eqref{e:restore}. The vectors $(V_v\otimes I)\Phi$
+form an orthonormal basis by Pauli orthogonality.
+The Bell measurement in this basis returns $a+z+y$
+for the random labels in the two channels. Indeed
+$(I\otimes\overline{V_y})\Phi=(V_y^\dagger\otimes I)\Phi$
+and label arithmetic is binary up to phases.
+At the first channel's chosen block $j$, the measurement
+returns $(u_j,m+\pi(h_j u_j))$. The flag gives $h_j$,
+so the receiver recovers $m$ exactly.
+\end{proof}
+
+\paragraph{Choosing the commutation forms.}
+For $T\subseteq\{1,\ldots,M\}$ let $a_T$ denote the
+nullity of the commutation form restricted to the
+direct sum of graph blocks in $T$. Define
+\[
+                     Z=\sum_T 2^{-r|T|+a_T/2}.
+\]
+We can choose the forms so that
+\begin{equation}\label{e:Z}
+                     Z\le(1+2^{1-r})^M.
+\end{equation}
+Choose each $J_j$ independently uniformly among
+nonsingular alternating matrices on $\F_2^{2b}$. For
+a fixed $T$ adjoin its blocks successively. The next
+matrix has the form
+\[
+                  \begin{pmatrix}
+                        A&C\\ C^{\mathsf T}&J_j
+                  \end{pmatrix}
+\]
+with $A,C$ fixed given the earlier choices. For each
+$v\in\F_2^{2b}$, a kernel vector $(x,v)$ requires
+$Ax=Cv$, giving at most $|\ker A|$ choices, and
+$J_jv=C^{\mathsf T}x$. For $v\ne0$, $J_jv$ is uniform
+on the nonzero functionals vanishing on $v$, by
+invariance under changes of basis fixing $v$ and
+transitivity on those functionals. Thus the conditional
+expected size of the kernel is at most
+\[
+    |\ker A|\left(1+\frac{2^{2b}-1}{2^{2b-1}-1}\right)
+                               \le4|\ker A| .
+\]
+Iteration and Cauchy--Schwarz give
+$\EE\,2^{a_T/2}\le 2^{|T|}$. Sum over $T$ to obtain
+\eqref{e:Z} for some choice, fixed from now on. Existence
+suffices, or one can search over the finite list using
+this exact inequality.
+
+\begin{lemma}\label{l:noise}
+With \eqref{e:Z}, the channel $Q$ satisfies
+\eqref{e:entropy}.
+\end{lemma}
+\begin{proof}
+For a fixed set of seeds at one site, conjugations in
+$Q$ averaged over the hidden noise multiply the Pauli
+coefficient for $\overline{W(v)}$ by the real number
+$\alpha_h(v)=\EE_{y\mid h}(-1)^{v^{\mathsf T}y}$.
+It is zero or one because the hidden noise is uniform
+on a linear space. It vanishes if $v_0\ne0$.
+If $v_0=0$ and $T=\{j:v_j\ne0\}$, then
+\begin{equation}\label{e:weight}
+                  \EE_h|\alpha_h(v)|^2
+                              \le 2^{-(b+r)|T|}.
+\end{equation}
+In one nonzero block the exponent has the form
+$f(u)+g(\pi(hu))$ for linear functionals $f,g$.
+If $g=0$, the mean sign vanishes since $f\ne0$.
+Otherwise it vanishes upon averaging $h$ for $u\ne0$
+by surjectivity of $\pi$, leaving just the probability
+$2^{-b-r}$ of zero. Use independence between blocks.
+
+For any subspace of Pauli labels of dimension $d$ with
+restricted nullity $a$, the sum of squared moduli of
+Pauli expectations of any state over that subspace is
+at most $2^{(d+a)/2}$. Indeed symplectic elimination
+extends the subspace to a nondegenerate one of dimension
+$d+a$ by adjoining dual partners to the $a$ radical
+vectors. The Paulis on the enlarged subspace are a full
+Pauli basis on a factor of dimension $2^{(d+a)/2}$.
+To see the factor, choose a symplectic basis. The
+commuting generators on one side have joint eigenspaces
+of equal dimension, identified by products of the
+generators on the other side, which flip individual
+signs. In these coordinates each pair acts by $Z,X$
+on one qubit. Pauli orthogonality now gives the enlarged
+sum as the factor dimension times the purity of the
+reduced state. The argument also holds after complex
+conjugation.
+
+For $n$ uses, let $\omega_{\mathbf h}$ be the output
+conditional on all seeds. Expand $2^{nN}\tr\omega_{\mathbf h}^2$
+as the sum of squared Pauli coefficients and average
+over the seeds. Group the labels by their nonzero target
+blocks $T_1,\ldots,T_n$ at the sites, ignoring the
+vanishing terms with a nonzero control label. The sum
+of the squared input coefficients in each group is at
+most
+\[
+              \prod_{\nu=1}^n
+                   2^{b|T_\nu|+a_{T_\nu}/2}
+\]
+by enlarging to the subspace supported on those blocks
+and applying the preceding estimate. No independence
+of the input across sites is assumed. Multiplying by
+the factors in \eqref{e:weight} and summing yields
+\[
+                 2^{nN}\EE_{\mathbf h}
+                         \tr\omega_{\mathbf h}^2\le Z^n .
+\]
+By $S(\omega)\ge-\log\tr\omega^2$ and Jensen's inequality,
+the mean entropy deficit of the quantum output is at most
+$n\log Z$. Since $M=2^{t^2+2t}$ and $r=2t^2$, we have
+$\log Z\le(\log e) M2^{1-r}=2^{-\Omega(t^2)}$.
+Uniform flags complete the proof.
+\end{proof}
+
+Together Lemmas~\ref{l:target}, \ref{l:bell} and
+\ref{l:noise} prove Theorem~\ref{t:main}.
+
+\paragraph{Checks.}
+The companion \path{vanishing_check.py} verifies the
+finite-field signs, graph coordinates, noise supports
+and the perfect readout on small examples. Asymptotic
+estimates use the proofs.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Cap} J. Wang,
+\emph{Classical capacity of quantum channels is extensively
+superadditive}, \href{https://hexagonmath.org/pdf/2612.00345v2}
+{hexagon:2612.00345v2}.
+\bibitem{Cost} J. Wang,
+\emph{Entanglement cost is extensively nonadditive},
+\href{https://hexagonmath.org/pdf/2612.01377v1}
+{hexagon:2612.01377v1}.
+\bibitem{Trev} L. Trevisan, \emph{Extractors and pseudorandom
+generators}, Journal of the ACM 48 (2001), 860--879.
+\bibitem{DPVR} A. De, C. Portmann, T. Vidick and R. Renner,
+\emph{Trevisan's extractor in the presence of quantum side
+information}, \href{https://arxiv.org/abs/0912.5514v3}
+{arXiv:0912.5514v3}.
+\bibitem{HSW} B. Schumacher and M. D. Westmoreland,
+\emph{Sending classical information via noisy quantum channels},
+Physical Review A 56 (1997), 131--138.
+A. S. Holevo, \emph{The capacity of the quantum channel with
+general signal states}, IEEE Transactions on Information Theory
+44 (1998), 269--273.
+\end{thebibliography}
+\end{document}

@@ -70,3 +70,7 @@ The [MIT license](LICENSE) covers the code. The manuscript and PDF use [CC BY 4.
 - [Quantum word experiments: width computability and reader separations](research-drafts/quantum-word-experiments-2026-12-26/README.md): Noncomputable CP-width bounds, multi-reader profiles, alphabet/dependence reductions and approximate PSD-width results. Research drafts.
 
 - [Separability and fixed product measurements](research-drafts/separability-and-fixed-product-measurements-2026-12-26/README.md): sharp exchangeable-state measurement gaps, semidefinite lift lower bounds and certified quantum sampling. Twelve research drafts and freshly replayed finite checkers.
+
+## Additional draft — 26 December 2026 UTC
+
+- [Vanishing classical capacities and perfect joint communication](research-drafts/vanishing-classical-capacities-2026-12-26/README.md): a family of channels with vanishing individual capacities but asymptotically optimal one-use joint zero-error transmission relative to the first output size. Research draft.
