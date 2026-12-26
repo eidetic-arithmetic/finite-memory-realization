@@ -1,0 +1,420 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.95in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,allcolors=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle #1|}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\setlength{\emergencystretch}{1em}
+\title{The full Schmidt rank profile of a repeated unitary gate\\[2pt]
+\large Exact tensorization at every input budget}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-2em}
+\begin{abstract}
+A bipartite unitary is used $n$ times in parallel. With
+an upper bound on the Schmidt rank of its joint input,
+how small can the output Schmidt rank be? For almost
+every gate the exact answer is obtained by distributing
+the input budget over individual uses and multiplying
+the corresponding one-use minima. This holds at all
+lengths and all budgets for one and the same gate.
+We also give explicit gates attaining the answer.
+A common rank estimate for the input and the output
+uses vanishing moments along antidiagonals and triangular
+minors. A consequence
+is a four-party complex product test missing the
+conjugate-pair bound strictly at every finite repetition.
+\end{abstract}
+
+\section{The rank profile}
+
+Work over the complex numbers. Let $A=\C^p$, $B=\C^q$,
+$D=pq$ and $l=\min(p,q)$. Regard a vector in $A\otimes B$
+as a matrix of size $p$ by $q$. Its matrix rank is its
+Schmidt rank, denoted by $\operatorname{rk}$. For a
+unitary $U$ on this space and integers $n\ge1$ and
+$1\le r\le l^n$ put
+\[
+     \mu_U(n,r)=\min_{1\le\operatorname{rk}X\le r}
+                       \operatorname{rk}(U^{\otimes n}X).
+\]
+Here the matrix $X$ has dimensions $p^n$ by $q^n$.
+The two laboratories may each entangle all of their
+own registers.
+
+For $1\le j\le l$ put
+\begin{equation}\label{e:profile}
+  s_j=\max\{s\in\{1,\ldots,l\}:
+               (p-s+1)(q-s+1)\ge j(p+q-j)\}.
+\end{equation}
+These are the one-use optima over gates, from the
+dimension argument of Chen, Ji, Kribs, Zeng and Zhang
+\cite[Theorems 26 and 30]{CJK}. They decrease weakly
+with $j$. Define the numbers
+\begin{equation}\label{e:profilepower}
+     m(n,r)=\min\left\{\prod_{i=1}^n s_{j_i}:
+              1\le j_i\le l,\quad\prod_{i=1}^n j_i\le r\right\}.
+\end{equation}
+
+\begin{theorem}\label{t:all}
+For every gate $U$ we have $\mu_U(n,r)\le m(n,r)$.
+For Haar-almost every $U$, simultaneously for all
+$n$ and $r$, equality holds. The explicit gate of
+Section~\ref{s:explicit} has this property too.
+\end{theorem}
+
+In particular the best possible minimum output Schmidt
+rank on product inputs is $s_1^n$. In equal dimensions
+$d$ we have $s_1=d+1-\lceil\sqrt{2d-1}\rceil$.
+For $p=q=4$, $(s_1,s_2,s_3,s_4)=(2,1,1,1)$ and the
+formula for every budget reduces to
+$2^{\max(0,n-\lfloor\log_2 r\rfloor)}$.
+The constraint that each gate in the power is the same
+matters. For example a gate paired with its conjugate
+always maps some product input to a product output.
+
+\paragraph{The upper bound.}
+The projective variety of matrices of rank at most $j$
+has dimension $j(p+q-j)-1$, by choosing an image space
+and then a map onto it. The rank-at-most-$s_j$ variety
+has codimension $(p-s_j)(q-s_j)$, at most
+$j(p+q-j)-1$ by maximality in \eqref{e:profile}.
+Projective dimension therefore ensures that the image
+of the first variety under $U$ meets the second one.
+This proves $\mu_U(1,j)\le s_j$. Take tensor products
+of these inputs to get the claimed upper bound for every
+$r$ and $n$.
+
+\section{Two filtrations on matrices}\label{s:flags}
+Index matrix rows by $0\le a<p$ and columns by
+$0\le b<q$. For $0\le j\le l$ define
+\[
+   H_j=\left\{X:
+        \sum_{a+b=u} a^k X_{ab}=0\ \text{for every }u
+                      \text{ and }0\le k<j\right\},
+                       \qquad 0^0=1.
+\]
+On an antidiagonal of length $h$ the constraints have
+rank $\min(j,h)$ by Vandermonde interpolation. Consequently
+\[
+ \dim H_j=\sum_{\rm antidiagonals}(h-j)_+=(p-j)(q-j).
+\]
+Indeed the number of antidiagonals of length at least
+$t$ is $p+q-2t+1$ for $1\le t\le l$. Also a nonzero
+restriction to any one antidiagonal in $H_j$ has at
+least $j+1$ nonzero entries.
+
+Let $E_j=H_{j-1}\cap H_j^\perp$ for $1\le j\le l$.
+The $E_j$ are orthogonal summands of the entire space.
+At the input use the increasing sequence
+\[
+        R_j=E_1+\cdots+E_j=H_j^\perp,
+                  \qquad \dim R_j=j(p+q-j).
+\]
+At the output use instead
+\[
+       S_j=H_{s_j-1},\qquad
+                   \dim S_j=(p-s_j+1)(q-s_j+1).
+\]
+These spaces increase with $j$ and $\dim S_j\ge\dim R_j$.
+Choose a real orthogonal map $V$ with algebraic entries
+taking $R_j$ into $S_j$ simultaneously. For example take
+real orthonormal bases of $E_1,\ldots,E_l$ by Gram--Schmidt
+on rational bases. Send the concatenated list to the same
+list with the order of the spaces reversed and the order
+inside each unchanged. Since $S_j$ is the sum of the
+$E_i$ with $i\ge s_j$, this works.
+
+
+\section{One rank estimate for both filtrations}\label{s:both}
+
+\begin{lemma}\label{l:distance}
+At each position $i=1,\ldots,n$ let
+$B_{i,1}\supseteq\cdots\supseteq B_{i,l}$ be subspaces
+of a finite-dimensional coordinate space. Suppose a
+nonzero vector of $B_{i,j}$ has at least $j$ nonzero
+coordinates. For any nonempty $\mathcal T\subseteq\{1,\ldots,l\}^n$,
+every nonzero tensor in
+\[
+               \sum_{j\in\mathcal T}
+                        B_{1,j_1}\otimes\cdots\otimes B_{n,j_n}
+\]
+has at least $\min_{j\in\mathcal T}\prod_i j_i$ nonzero
+coordinates.
+\end{lemma}
+\begin{proof}
+The case $n=1$ follows by nesting. For $n>1$ let $a$
+be largest such that every fiber in the first coordinate
+belongs to $B_{1,a}$. Take a linear form vanishing on
+$B_{1,a+1}$ and nonzero on one of the fibers, with
+$B_{1,l+1}=0$. Contracting with it leaves a nonzero tensor
+on the last $n-1$ positions in the analogous sum over
+tails of tuples $j\in\mathcal T$ with $j_1\le a$,
+since terms with $j_1>a$ are killed. By induction there
+are at least
+$\min_{j\in\mathcal T,\ j_1\le a}\prod_{i=2}^n j_i$
+nonzero first-coordinate fibers. Each has at least
+$a$ nonzero entries. Multiplication proves the bound.
+\end{proof}
+
+\begin{lemma}\label{l:triangular}
+For any nonempty $\mathcal T\subseteq\{1,\ldots,l\}^n$,
+every nonzero matrix in
+\[
+           \sum_{j\in\mathcal T}
+            H_{j_1-1}\otimes\cdots\otimes H_{j_n-1}
+\]
+has rank at least $\min_{j\in\mathcal T}\prod_i j_i$.
+\end{lemma}
+\begin{proof}
+For such a matrix $Y$ choose the lexicographically largest
+vector $u=a+b$ with $Y_{ab}\ne0$, using row and column
+multi-indices. Restrict to this antidiagonal. In each
+position $i$ restriction of $H_{j-1}$ to the antidiagonal
+of sum $u_i$ gives nested spaces $B_{i,j}$ satisfying
+Lemma~\ref{l:distance}, by the moment conditions in
+Section~\ref{s:flags}. Thus the chosen antidiagonal of
+$Y$ has at least the stated number of nonzero entries.
+
+Index these entries by increasing row indices $a$ and
+take the corresponding columns $u-a$ in the same list
+order. In this square minor every position below the
+diagonal has index sum larger than $u$, hence vanishes.
+The diagonal entries are all nonzero. This proves the
+rank bound.
+\end{proof}
+
+\begin{corollary}\label{c:both}
+For $1\le r\le l^n$ write
+\[
+     \mathcal R(n,r)=\sum_{\prod j_i\le r}
+                           E_{j_1}\otimes\cdots\otimes E_{j_n},
+     \qquad
+     \mathcal S(n,r)=\sum_{\prod j_i\le r}
+                           S_{j_1}\otimes\cdots\otimes S_{j_n}.
+\]
+Every nonzero input $X$ of rank at most $r$ has a nonzero
+orthogonal projection on $\mathcal R(n,r)$.
+Every nonzero output $Y\in\mathcal S(n,r)$ has rank at
+least $m(n,r)$.
+\end{corollary}
+\begin{proof}
+The orthogonal complement of $\mathcal R(n,r)$ is the
+sum of the spaces with $\prod j_i>r$. Since $E_j\subseteq
+H_{j-1}$, Lemma~\ref{l:triangular} shows that a nonzero
+matrix in this sum has rank greater than $r$. For the
+second statement use the same lemma on the tuples
+$(s_{j_1},\ldots,s_{j_n})$ with $\prod j_i\le r$.
+\end{proof}
+
+As an equivalent polynomial statement of the input
+bound, let $P(x,y)=\sum_{a,b}X_{ab}x^a y^b$
+in two lists of $n$ variables. If $X$ is nonzero of
+rank at most $r$, then some derivative
+\[
+         \left.\prod_i(x_i\partial_{x_i})^{\alpha_i}
+                              P(x,y)\right|_{y=x}
+\]
+is a nonzero polynomial with $\prod_i(1+\alpha_i)\le r$.
+Indeed the coefficients after setting $y=x$ are the
+products of the corresponding moment functionals
+applied to the coefficient array. The moment vectors of
+orders less than $j$ on the individual antidiagonals
+span $R_j$, and the sum of the tensor products of
+$R_{j_i}$ over the same budget equals $\mathcal R(n,r)$
+by downward closure.
+
+
+\section{One gate for every power}\label{s:explicit}
+
+Write $\Pi_j$ for the orthogonal projection onto $E_j$,
+and put
+\[
+       U(z)=V\sum_{j=1}^l z_j\Pi_j,\qquad z\in\C^l .
+\]
+It is unitary when all $|z_j|=1$. We use other parameters
+to establish the necessary polynomial exclusions.
+
+\begin{proof}[Proof of Theorem~\ref{t:all}]
+Fix $n,r$. Call a linear map $T$ on $A\otimes B$ bad
+if there is some nonzero $X$ with $\operatorname{rk} X\le r$
+and $\operatorname{rk}(T^{\otimes n}X)<m(n,r)$.
+Here a zero output counts as bad. This condition is
+algebraic over $\Q$ in the entries of $T$. Indeed both
+rank conditions are vanishing statements for minors.
+These are polynomial with integer coefficients and
+homogeneous in $X$. Their common zero set over the
+affine space of maps times the projective space of
+inputs has closed projection onto the space of maps,
+by projective elimination \cite{Proj}. There is no
+conjugation of any entry in these equations.
+
+For $0<t<1$ specialize $z_j=t^{\log j}$. On a tensor
+summand indexed by $(j_1,\ldots,j_n)$ the scalar before
+$V^{\otimes n}$ is exactly $t^{\log(\prod j_i)}$.
+Take a sequence $t\downarrow0$ and suppose the maps
+are bad, with unit Euclidean witnesses $X(t)$. Pass
+to a subsequence on which $X(t)$ converges to a unit
+vector $X_*$ of rank at most $r$. The first assertion
+of Corollary~\ref{c:both} gives a constant $\eta>0$
+such that for large indices the projection of $X(t)$
+onto $\mathcal R(n,r)$ has norm at least $\eta$.
+
+After applying the scalar weights, the part in
+$\mathcal R(n,r)$ has norm at least $\eta t^{\log r}$,
+whereas the remaining part has norm at most
+$t^{\log(r+1)}$. After $V^{\otimes n}$ the first part
+lies in $\mathcal S(n,r)$ by construction. Therefore
+the normalized outputs have a subsequence converging
+to a unit vector in $\mathcal S(n,r)$. Its rank would
+be less than $m(n,r)$ by closedness of the rank constraint.
+This contradicts Corollary~\ref{c:both}. In particular
+some specialization is good. The use of real logarithms
+only orders a finite list of weights and requires no
+algebraicity of the specialization.
+
+Consequently the bad parameters $z$ lie in the zero set
+of a nonzero polynomial with algebraic coefficients.
+Take the explicit tuple
+\[
+              \gamma=2^{1/l},\qquad
+              z_j=\exp(\mathrm i\,\gamma^{j-1}).
+\]
+The exponents $\mathrm i\,\gamma^{j-1}$ are algebraic
+and independent over $\Q$ by Eisenstein's criterion.
+Every polynomial in the $z_j$ combines exponentials
+of distinct algebraic numbers after collecting terms.
+By Lindemann--Weierstrass no nonzero polynomial over
+the algebraic numbers can vanish here. These parameters
+therefore work simultaneously for all $n,r$.
+
+For the generic assertion, for each $n,r$ choose a
+defining polynomial for bad maps that is nonzero at the
+explicit unitary. Its squared absolute value on the
+unitary group is a nonzero real analytic function on
+a connected real analytic manifold. Its zero set has
+Haar measure zero. Indeed a nontrivial analytic function
+cannot vanish to infinite order. At any zero, a derivative
+of some order vanishes there with nonzero gradient.
+Taking all derivatives in a countable atlas covers the
+zero set by countably many local hypersurfaces. Haar
+measure is a smooth volume here. Take the countable
+union over $n,r$ and apply the upper bound of Section~1.
+\end{proof}
+
+\paragraph{Exponential input budgets.}
+For $0\le a\le\log l$ the theorem gives the rate
+\[
+ \lim_{n\to\infty}\frac1n
+       \log\mu_U(n,\lfloor e^{an}\rfloor)
+     =\min\left\{\sum_j t_j\log s_j:
+         t_j\ge0,\ \sum_j t_j=1,\ \sum_j t_j\log j\le a\right\}
+\]
+for every gate with the simultaneous property. Indeed
+the frequencies of the indices in \eqref{e:profilepower}
+are feasible. Conversely round the counts $nt_j$ down
+for $j>1$ and give the spare positions index one. This
+does not increase the logarithmic input cost and changes
+the average output cost by $O_l(1/n)$.
+
+
+\section{A strict finite-power inequality for product tests}
+
+For a positive test $X$ on several laboratories write
+\[
+         h(X)=\max_{\|x_i\|=1}
+             \ip{\bigotimes_i x_i}{X\bigotimes_i x_i},
+   \qquad g(X)=\sqrt{h(X\otimes\bar X)} .
+\]
+Products group all registers of each laboratory.
+Nilsson \cite[Theorem 1]{Nil} proves $h(X^{\otimes n})\le g(X)^n$,
+with equality at every even $n$ for real $X$. The question
+whether $\lim_n h(X^{\otimes n})^{1/n}=g(X)$ in general
+is explicitly raised there. We separate every finite
+length simultaneously from that candidate limit.
+
+Use two further laboratories $A',B'$ for a copy of the
+input and define
+\[
+       \ket{\psi_U}=D^{-1/2}\sum_{a,b}
+             U\ket{a,b}_{AB}\otimes\ket{a,b}_{A'B'},
+              \qquad X_U=\ket{\psi_U}\!\bra{\psi_U}.
+\]
+\begin{corollary}\label{c:test}
+If $(p-2)(q-2)\ge2$ then the gates attaining
+Theorem~\ref{t:all} simultaneously satisfy
+\[
+           h(X_U^{\otimes n})<D^{-n}=g(X_U)^n
+                                         \qquad(n\ge1).
+\]
+In particular one can use equal local dimensions four.
+\end{corollary}
+\begin{proof}
+Set
+\[
+ b_n(U)=\max_{\|x\|=\|y\|=\|z\|=\|w\|=1}
+               |\ip{z\otimes w}{U^{\otimes n}(x\otimes y)}|.
+\]
+The four-party optimum is $D^{-n} b_n(U)^2$, since
+complex conjugation of the two input vectors is immaterial
+in the maximum. By unitarity $b_n(U)\le1$, with equality
+exactly for a product-to-product transition. This is
+impossible since $s_1\ge2$ in the stated dimensions and
+$\mu_U(n,1)=s_1^n$. This threshold already occurs for
+a single universal entangler \cite{UE}.
+
+Also $g(X_U)=1/D$ for \emph{every} unitary. Indeed
+the same operator norm bound applies to $U\otimes\bar U$
+and is attained by the product of the vectors
+$\sum_j\ket{j,j}/\sqrt p$ on the $A$ inputs and
+$\sum_j\ket{j,j}/\sqrt q$ on the $B$ inputs. Their
+tensor product is the vectorized identity divided by
+$\sqrt D$, fixed by $U\otimes\bar U$.
+\end{proof}
+
+Consequently, for the geometric measure
+$G(v)=-\log h(\ket v\!\bra v)$ of a pure state we have
+\[
+ G(\psi_U^{\otimes n}\otimes\bar\psi_U^{\otimes n})
+                =2n\log D
+                <G(\psi_U^{\otimes n})+G(\bar\psi_U^{\otimes n})
+\]
+under the hypotheses of the corollary. The rank
+argument alone gives no exponential bound on $b_n(U)$,
+so the differences divided by $n$ could tend to zero.
+
+\paragraph{Checks.}
+The companion \path{chirality_check.py} checks the
+antidiagonal bases, the ordering of the two filtrations
+and sample rank profiles by exact arithmetic. It also
+tests the triangular minor argument on small tensor sums.
+The projective argument supplies the uniform conclusion
+over all powers.
+
+\begin{thebibliography}{9}
+\bibitem{CJK} J. Chen, Z. Ji, D. W. Kribs, B. Zeng
+and F. Zhang, \emph{Minimum Entangling Power is Close
+to Its Maximum},
+\href{https://arxiv.org/abs/1210.1296v2}{arXiv:1210.1296v2}.
+\bibitem{Nil} W. Nilsson,
+\emph{Two tests at a time. Sharp repetition bounds for
+separable quantum inputs}, certXiv:2612.00141v2 (2026).
+\bibitem{Proj} R. Hartshorne, \emph{Algebraic Geometry},
+Springer, 1977, Chapter II, Section 4,
+the properness of projective morphisms.
+\bibitem{UE} J. Chen, R. Duan, Z. Ji, M. Ying and J. Yu,
+\emph{Existence of Universal Entangler},
+\href{https://arxiv.org/abs/0704.1473v2}{arXiv:0704.1473v2}.
+\end{thebibliography}
+\end{document}

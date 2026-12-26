@@ -1,0 +1,770 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.95in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,allcolors=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle #1|}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cp}{\mathrm{cp}}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\ppt}{\mathrm{PPT}}
+\newcommand{\ea}{\mathrm{EA}}
+\setlength{\emergencystretch}{1em}
+\title{The price of a classical bit on a quantum channel\\[3pt]
+\large Sharp entanglement tradeoffs and a tensor inequality for depolarization}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-2em}
+\begin{abstract}
+We give explicit channels in dimension $d$ for which a fixed
+positive classical communication rate requires order $\log d$
+units of shared entanglement per use. At each fixed fraction of
+this budget, spending it on a corresponding fraction of uses is
+asymptotically optimal as the dimension grows. The converse is
+exponential even for codes assisted by arbitrary states of
+bounded logarithmic negativity. Our channels have positive partial
+transpose. Giving the parties unlimited states with positive
+partial transpose does not increase their unassisted classical
+capacity, and neither does joint coding yield any advantage with
+another channel of positive partial transpose. The same results
+hold for the Werner--Holevo channels. The main estimate is a
+Schatten norm inequality for tensor powers of the identity map
+plus a multiple of the depolarizing map. A single local operation converts all reduced purity terms to
+joint probabilities of Bell tests. Partial transposition then
+controls their exponential moments.
+\end{abstract}
+
+\section{Communication with limited entanglement}
+
+All systems are finite dimensional. Entropies and rates use
+natural logarithms. For a channel $\cN$, consider codes on
+$\cN^{\otimes n}$ for $M$ equiprobable classical messages.
+The parties start with an arbitrary shared state independent
+of the message. The sender encodes locally, and the receiver
+measures the output and their share of the initial state.
+No other communication is used. Shared randomness is free.
+Write $P_{\rm ok}$ for the average success probability.
+The Schmidt number of a shared state is the least $r$ for
+which it is a mixture of pure states of Schmidt rank at most $r$.
+The state is PPT if its partial transpose is positive semidefinite.
+
+Let $\cC(E)$ be the supremum of achievable asymptotic rates
+$\liminf_n \log M/n$ with $P_{\rm ok}\to1$ and initial Schmidt
+number $r$ satisfying $\limsup_n\log r/n\le E$. A maximally
+entangled state of rank $r$ has entropy of entanglement $\log r$.
+Any protocol starting with it and using pre-processing by local
+operations and classical communication before the message is
+chosen has Schmidt number at most $r$. Indeed each product Kraus
+operator does not increase Schmidt rank on vectors.
+Write $\cC$, $\cC_{\ppt}$ and $\cC_{\ea}$ for classical capacities
+without assistance, with unlimited PPT assistance and with
+unrestricted entanglement assistance, respectively. Our converse
+will also cover subexponential Schmidt number at $E=0$.
+
+\paragraph{Two examples.}
+Use $d=7^\ell$, labeling coordinates by $x\in\F_7^\ell$,
+and define
+\begin{equation}\label{e:W}
+             W\ket{x,y}=\ket{2x+y,-3x-2y}.
+\end{equation}
+We use the unnormalized Choi matrix convention
+\[
+       J(\cN)=\sum_{i,j}\ket i\!\bra j\otimes\cN(\ket i\!\bra j).
+\]
+Consider the channel $\cN_d$ with Choi matrix
+\begin{equation}\label{e:J}
+                   J(\cN_d)=\frac{I-W}{d-1}.
+\end{equation}
+The second example uses the same formula with $W$ replaced by
+the swap in arbitrary dimension $d\ge2$, giving the
+Werner--Holevo channel \cite{WH}.
+A channel is PPT if its Choi matrix is PPT, equivalently
+if transposing its output gives a completely positive map.
+
+\begin{theorem}\label{t:main}
+The channel \eqref{e:J} is unital and PPT. Its normalized
+Choi matrix is entangled. For both examples we have
+\begin{align}
+       \cC(0)=\cC=\cC_{\ppt}&=\log\frac d{d-1},
+       &\cC_{\ea}&=\log\frac{2d}{d-1},\label{e:ends}\\
+       \lim_{d\to\infty}\cC(\alpha\log d)&=\alpha\log2
+       &&(0\le\alpha\le1),\label{e:rates}
+\end{align}
+where the last convergence is uniform. More precisely,
+for each $\eps>0$ there is $c_\eps>0$ such that for all
+large $d$ every block length and initial Schmidt number $r$
+satisfy
+\begin{equation}\label{e:sc}
+       M P_{\rm ok}^2\le
+                   e^{n d^{-c_\eps}}\,
+                   r^{(1+\eps)\log2/\log d}.
+\end{equation}
+More strongly, in this bound $r$ can be replaced by
+$\|\omega^\Gamma\|_1$ for the initial shared state $\omega$,
+where $\Gamma$ denotes partial transpose.
+For every PPT channel $\cM$ and either example,
+\[
+              \cC(\cN_d\otimes\cM)=\cC(\cN_d)+\cC(\cM)
+\]
+where $\cN_d$ here denotes the chosen example.
+\end{theorem}
+
+The PPT qualification on the first channel concerns its output
+with an arbitrary reference. The PPT assistance in \eqref{e:ends}
+concerns the state shared by the communicating parties.
+Equation~\eqref{e:sc} gives an exponential converse above the
+asymptotic line for fixed error tolerance in that line.
+For example a rate bounded away from zero as $d$ grows requires
+$\Omega(\log d)$ initial logarithmic negativity per use. The proof below gives separate
+exponential bounds at the endpoints as well.
+
+The tradeoff between shared entanglement and classical
+communication was studied by Shor \cite{Shor}. For the upper
+bound we work directly at the level of each code. The lower
+bounds will use simple orthogonal projections and a random
+coding argument.
+
+\section{A channel estimate with a reference}
+
+For matrices use Schatten norms with unnormalized trace.
+Let $\cD(X)=\tr(X)I/d$ on $d$ by $d$ matrices. We will use
+only that $\cN$ is a unital trace-preserving completely positive
+map in dimension $d$ satisfying
+\begin{equation}\label{e:expand}
+                 \|\cN-\cD\|_{2\to2}\le K/d
+\end{equation}
+for bounded $K$. The following calculations include general
+$K$ where indicated.
+
+\begin{lemma}\label{l:channel}
+Both examples in Section~1 satisfy \eqref{e:expand} with
+$K=d/(d-1)$. The assertions concerning positivity and entanglement
+of \eqref{e:J} in Theorem~\ref{t:main} hold.
+\end{lemma}
+\begin{proof}
+For the linear permutation, $W$ is a unitary involution since
+the displayed two by two matrix in \eqref{e:W} squares to
+the identity. Every pair among $x,y,2x+y,-3x-2y$ determines
+the others by solving invertible linear equations. Thus grouping
+the four indices of $W$ into any two pairs gives a permutation
+matrix. In particular the partial transpose is unitary and
+Hermitian. Each partial trace is $I$, since equality of one
+output with the corresponding input forces $y=-x$ and then
+both coordinates are fixed. This gives the channel, unitality
+and PPT properties. For the swap, the involution and partial
+trace arguments also give a unital channel.
+
+The map with Choi matrix $W$ is an isometry on matrix space
+in the Hilbert--Schmidt norm, since its matrix in the basis
+of matrix units is the flattening pairing input indices and
+output indices. This is also true for swap, which gives
+transposition. The map preserves trace and identity. On the
+traceless subspace $\cN$ equals this isometry times $-1/(d-1)$,
+giving \eqref{e:expand}.
+
+Finally, a product eigenvector of \eqref{e:W} of eigenvalue
+$-1$ would have support $X\times Y$ invariant under that
+permutation. For any $y\in Y$, $2X+y=X$ by inclusion and
+cardinality. Thus $X$ is invariant under translations by
+$Y-Y$. Similarly $Y$ is invariant under $-3(X-X)$.
+The additive groups generated by differences are vector spaces
+over $\F_7$, so the two difference spans coincide, say with
+$L$. It follows that $X,Y$ are cosets of $L$, and $2X+Y=X$
+gives $Y=-X$. Their product contains a fixed point $(x,-x)$,
+which must have zero coefficient in a $-1$ eigenvector. This is
+impossible. The nonzero positive operator $I-W$ thus has no
+product vector in its range, ruling out separability.
+\end{proof}
+
+Let $\omega$ be an input state on $n$ channel inputs and a
+reference $R$, let $\sigma=\omega_R$ and set
+\[
+        \xi=(\cN^{\otimes n}\otimes\id_R)(\omega),
+        \qquad \tau=(I/d)^{\otimes n}\otimes\sigma .
+\]
+Inverses of states act on the support. Define
+\[
+          B(\xi,\tau)=\tr[(\tau^{-1/4}\xi\tau^{-1/4})^2].
+\]
+For every effect $0\le M_0\le I$, Cauchy--Schwarz gives
+\begin{equation}\label{e:test}
+          \tr M_0\xi\le
+                    \sqrt{B(\xi,\tau)\,\tr M_0\tau}.
+\end{equation}
+Indeed $\tr(M_0\tau^{1/2}M_0\tau^{1/2})\le\tr M_0\tau$.
+We will also use $D(\xi\Vert\tau)\le\log B(\xi,\tau)$.
+For a direct proof pinch $\xi^{\otimes l}$ on the eigenspaces
+of $\tau^{\otimes l}$. There are only polynomially many distinct
+eigenvalues in $l$ for fixed dimension, by counting types.
+Pinching costs $O(\log(l+1))$ in relative entropy since the
+entropy increase is bounded by the log of the number of
+pinching blocks, using a uniform mixture of phase unitaries.
+It cannot increase $B$, since it is an orthogonal projection in
+Hilbert--Schmidt space and commutes with the sandwiching. For
+the resulting commuting pair the inequality follows from scalar
+Jensen for $\log$. Divide by $l$, use multiplicativity of $B$
+and let $l\to\infty$.
+
+\begin{lemma}\label{l:bound}
+For any channel satisfying \eqref{e:expand}, with
+$T=\id+K^2\cD$,
+\begin{align}
+ B(\xi,\tau)&\le(1+K^2/d)^n
+        &&\text{if $\omega$ is PPT across input and reference},
+                                                     \label{e:ppt}\\
+ B(\xi,\tau)&\le\tr[X T^{\otimes n}(X)]
+        &&\text{if $\omega$ is pure and }
+                X=\sqrt{\omega_{\rm input}}. \label{e:pure}
+\end{align}
+For pure inputs and arbitrary $K$ the input dimension alone
+gives $B(\xi,\tau)\le(1+K^2)^n$.
+\end{lemma}
+\begin{proof}
+Regard maps as operators on Hilbert--Schmidt space. Since
+$\cD$ is the orthogonal projection onto the identity and the
+channel preserves that decomposition, we have the positive
+operator inequality
+\[
+        \cN^\dagger\cN\le\cD+(K/d)^2\id.
+\]
+It tensorizes in this order. Put
+$Z=(I\otimes\sigma^{-1/4})\omega(I\otimes\sigma^{-1/4})$
+and let $Z_{SR}$ be its partial trace onto $R$ and the inputs
+in $S\subseteq\{1,\ldots,n\}$. Expanding the tensor product gives
+\begin{equation}\label{e:purities}
+ B(\xi,\tau)=d^n\|(\cN^{\otimes n}\otimes\id_R)(Z)\|_2^2
+       \le\sum_{S\subseteq\{1,\ldots,n\}}
+             (K^2/d)^{|S|}\,\tr Z_{SR}^2 .
+\end{equation}
+Here each depolarized position contributes $1/d$ to the squared
+norm of the marginal tensored with $I/d$.
+
+For PPT inputs, $\omega_{SR}\le I_S\otimes\sigma$ by the
+reduction criterion. Indeed the reduction map
+$A\mapsto(\tr A)I-A$ composed with transposition is completely
+positive, its Choi matrix being identity minus swap. Apply it
+to the partial transpose of $\omega_{SR}$. Consequently
+$Z_{SR}\le I_S\otimes\sqrt\sigma$, giving
+$\tr Z_{SR}^2\le\tr Z_{SR}(I_S\otimes\sqrt\sigma)=1$.
+This proves \eqref{e:ppt}.
+
+For a pure $\omega$, the matrix $Z$ is the outer product of
+a possibly unnormalized vector with input marginal $X$, by
+Schmidt decomposition. Its reduced matrices on $SR$ and the
+complement in the input have identical nonzero spectra. Thus
+\[
+       \tr Z_{SR}^2=\|\tr_S X\|_2^2,\qquad
+       d^{-|S|}\|\tr_S X\|_2^2
+                 =\tr X\left(\prod_{i\in S}\cD_i\right)(X)
+\]
+where $\cD_i$ depolarizes position $i$ and leaves the others
+alone. Substitution gives \eqref{e:pure}. The last bound
+follows from $\|X\|_2=1$ and $\|T\|_{2\to2}=1+K^2$.
+\end{proof}
+
+\section{One local map recovers all the purities}
+
+For a state $\eta$ write $L(\eta)=\log\|\eta^\Gamma\|_1$
+for its logarithmic negativity. It is zero for PPT states,
+additive on products and nonincreasing under local channels.
+The last assertion holds because transposition before and after
+a channel gives a channel by conjugating its Kraus operators,
+and trace norm on Hermitian matrices is contractive. Also
+$L(\eta)\le\log r$ for Schmidt number at most $r$. For a pure
+state with squared Schmidt coefficients $\lambda_j$, the
+partial transpose has trace norm $(\sum_j\sqrt{\lambda_j})^2$
+by diagonalizing the two-coordinate blocks. Use Cauchy--Schwarz
+and trace norm convexity.
+
+Write $\ket{\Omega_d}=d^{-1/2}\sum_i\ket{i,i}$ and
+$\Phi_d=\ket{\Omega_d}\!\bra{\Omega_d}$. On two lists
+of $n$ systems of dimension $d$ denote by $\Phi_i$ the
+Bell projector $\Phi_d$ on the $i$-th pair.
+
+\begin{lemma}\label{l:petz}
+For $\omega$ and $Z$ as in Lemma~\ref{l:bound}, there exists a
+channel from $R$ to a second copy of the $n$ inputs such that
+the resulting state $\eta$ of the two lists satisfies
+\begin{equation}\label{e:bellvalue}
+         \tr\eta\prod_{i\in S}\Phi_i
+                       = d^{-|S|}\tr Z_{SR}^2
+          \qquad\text{for all }S\subseteq\{1,\ldots,n\}.
+\end{equation}
+In particular $L(\eta)\le L(\omega)$.
+\end{lemma}
+\begin{proof}
+Write $\omega=\sum_{j,k}\ket j\!\bra k\otimes\omega_{jk}$
+in the product basis of the inputs. On the support of
+$\sigma=\omega_R$ define
+\[
+      \mathcal R(H)=\sum_{j,k}\ket j\!\bra k\,
+                   \tr(\omega_{kj}\sigma^{-1/2}H\sigma^{-1/2}).
+\]
+It preserves trace there since $\sum_j\omega_{jj}=\sigma$.
+Its Choi matrix, ordered with output first, is
+$[(I\otimes\sigma^{-1/2})\omega(I\otimes\sigma^{-1/2})]^{\mathsf T}$,
+which is positive by full transposition. Extend to a channel by
+sending the orthogonal complement to a fixed state and discarding
+off-diagonal blocks.
+
+Put $\eta=(\id\otimes\mathcal R)\omega$. Tracing out the
+complement of $S$ on the new list simply replaces the blocks in
+the formula for $\mathcal R$ by those of $\omega_{SR}$, denoted
+by $\omega_{jk}^S$. Contract the remaining pairs against the
+maximally entangled projector. This gives
+\[
+    d^{-|S|}\sum_{j,k}
+        \tr(\omega_{kj}^S\sigma^{-1/2}\omega_{jk}^S\sigma^{-1/2}),
+\]
+which is \eqref{e:bellvalue}. The map is local for the cut
+between inputs and reference.
+\end{proof}
+
+\begin{theorem}\label{t:neg}
+Suppose $\cN$ is unital and trace preserving, and for some
+$0\le b\le a$ it satisfies, in Hilbert--Schmidt order,
+\begin{equation}\label{e:ab}
+              \cN^\dagger\cN\le b\cD+\frac{a-b}{d^2}\id.
+\end{equation}
+Define $m(t)=(1-1/d)b^t+a^t/d$. For every $t\ge1$,
+\begin{equation}\label{e:neg}
+             B(\xi,\tau)\le
+                      \exp\left(\frac{L(\omega)+n\log m(t)}t\right).
+\end{equation}
+\end{theorem}
+\begin{proof}
+Expanding the tensor power of \eqref{e:ab} as in
+\eqref{e:purities} and using \eqref{e:bellvalue} gives
+\[
+      B(\xi,\tau)
+          \le\sum_S b^{n-|S|}(a-b)^{|S|}d^{-|S|}\tr Z_{SR}^2
+          =\tr\eta H,\qquad
+      H=\prod_{i=1}^n\big(b I+(a-b)\Phi_i\big).
+\]
+For $t\ge1$ scalar Jensen in the spectral law of $H$ gives
+\[
+       (\tr\eta H)^t\le\tr\eta H^t
+           =\tr\eta^\Gamma(H^t)^\Gamma
+           \le e^{L(\omega)}\|(H^t)^\Gamma\|_{\op}.
+\]
+Each factor of $H^t$ is $b^t I+(a^t-b^t)\Phi_i$.
+Partial transpose replaces $\Phi_i$ by swap divided by $d$,
+so its operator norm after transposition is exactly $m(t)$.
+This proves the bound.
+\end{proof}
+
+For \eqref{e:expand} we may take $b=1$ and $a=1+K^2$.
+For the two examples the sharp choices will be
+$b=1-(d-1)^{-2}$ and $a=2d/(d-1)$.
+
+\section{A sharp rank exponent for depolarization}
+
+There is also a Schatten version of the preceding moment
+bound. It gives the sharp leading coefficient in the exponent
+for fixed noise parameter and large alphabet. All Schatten
+norms still use unnormalized trace.
+
+\begin{theorem}\label{t:hyper}
+For $K\ge0$, $t\ge1$ and arbitrary complex matrices $X$
+on $(\C^d)^{\otimes n}$ one has
+\begin{equation}\label{e:hyper}
+ \tr X^\dagger(\id+K^2\cD)^{\otimes n}(X)
+ \le\left(1+\frac{(1+K^2)^t-1}{d}\right)^{n/t}
+              \|X\|_{2t/(t+1)}^2 .
+\end{equation}
+Consequently for each fixed $\eps,K_0>0$ there is $c>0$
+such that for all sufficiently large $d$ and $0\le K\le K_0$
+the left side is at most
+\begin{equation}\label{e:rank}
+ e^{n d^{-c}}\|X\|_2^2
+             (\rank X)^{(1+\eps)\log(1+K^2)/\log d}
+                                        \qquad(X\ne0).
+\end{equation}
+The leading coefficient of the rank term is sharp even for
+intermediate ranks. Take $X$ of Hilbert--Schmidt norm one
+proportional to the identity on $j$ sites and a pure state on
+the others. Its rank is $d^j$ and the left side is
+$(1+K^2)^j(1+K^2/d)^{n-j}$.
+\end{theorem}
+\begin{proof}
+Identify $X$ with its vectorization. Under this isometry from
+Hilbert--Schmidt space the operator on the left corresponds
+to $H=\prod_i(I+K^2\Phi_i)$. The same partial transpose bound
+as above gives
+\[
+       \|H^{t/2}\|_{1\to2}^2
+            \le \left(1+\frac{(1+K^2)^t-1}{d}\right)^n,
+\]
+where the input norm is trace norm. Indeed a rank-one matrix
+of unit trace norm corresponds to a product unit vector across
+the two lists, and the bound extends to all matrices by
+singular value decomposition and the triangle inequality.
+
+For clarity we give the interpolation step. Set $p=2t/(t+1)$.
+Take $X$ of unit Schatten $p$-norm with singular values $s_j$.
+Write $X(z)$ for the same singular vector expansion replacing
+each nonzero $s_j$ by $s_j^{p(1+z)/2}$. Its Hilbert--Schmidt norm
+is one on $\Re z=0$, and its trace norm is one on $\Re z=1$.
+Test $H^{tz/2}X(z)$ in vectorized notation against any unit
+Hilbert--Schmidt vector and use the three-lines theorem.
+Imaginary powers are unitary since $H$ is positive definite.
+At $z=1/t$ one has $X(z)=X$ and the result gives
+\eqref{e:hyper}, with $t=1$ covered by the endpoint directly.
+
+Choose $t=\log d/((1+\eps)\log(1+K^2))$ if $K>0$. For large
+$d$ this is at least one uniformly for $K\le K_0$. The
+parenthesis in \eqref{e:hyper} is at most
+$1+d^{-\eps/(1+\eps)}$. Apply H\"older on the singular
+values to get $\|X\|_p^2\le(\rank X)^{1/t}\|X\|_2^2$.
+This proves \eqref{e:rank}, with $K=0$ immediate.
+\end{proof}
+
+\paragraph{An entropy consequence.}
+Let $X=\sqrt\rho$ for a density matrix $\rho$ and write
+$q_i=d^{-1}\|\tr_i X\|_2^2$, the Bell success probabilities of
+its canonical purification on the corresponding pairs.
+For every $u>0$,
+\begin{equation}\label{e:entropy}
+          u\sum_i q_i\le S(\rho)+n\log(1+(e^u-1)/d).
+\end{equation}
+Indeed take $K^2=e^{u/t}-1$ in \eqref{e:hyper}, take logs,
+multiply by $t$ and let $t\to\infty$. On the left the derivative
+at zero of $\log\ip{X}{\exp(v\sum_i\Phi_i)X}$ is $\sum_i q_i$,
+using vectorization. The Schatten term tends to $S(\rho)$ by
+differentiating the scalar powers of the eigenvalues.
+Equivalently, if $\bar q=n^{-1}\sum_i q_i\ge1/d$, the binary
+relative entropy $D_{\rm bin}(\bar q\Vert 1/d)$ is at most
+$S(\rho)/n$, by optimizing over $u$.
+
+\section{Coding bounds}
+
+\begin{corollary}\label{c:bounds}
+Under \eqref{e:ab} every $M$-message code over $n$ uses
+with initial shared state $\omega_0$ obeys
+\begin{equation}\label{e:family}
+      M P_{\rm ok}^2
+          \le \inf_{t\ge1}
+             \exp\left(\frac{L(\omega_0)+n\log m(t)}t\right).
+\end{equation}
+In particular, under \eqref{e:expand} the following bounds hold
+with $r=\exp L(\omega_0)$ or any upper bound on this quantity.
+\begin{align}
+ M P_{\rm ok}^2 &\le (1+K^2)^n
+                     &&\text{with arbitrary assistance}, \label{e:all}\\
+ M P_{\rm ok}^2 &\le (1+K^2/d)^n
+                     &&\text{with PPT assistance}, \label{e:pptcode}\\
+ M P_{\rm ok}^2 &\le r(1+K^2/d)^n
+                     &&\text{with $L(\omega_0)\le\log r$}.
+                                                        \label{e:r0}
+\end{align}
+Moreover for bounded $K$ the stronger estimate in the range
+of Theorem~\ref{t:hyper} is
+\begin{equation}\label{e:rcode}
+     M P_{\rm ok}^2\le e^{n d^{-c}}\,
+                   r^{(1+\eps)\log(1+K^2)/\log d}
+                   \qquad\text{with $L(\omega_0)\le\log r$}.
+\end{equation}
+\end{corollary}
+\begin{proof}
+Take the receiver's share as the reference, absorbing local
+processing there into the decoding measurement. Its marginal
+$\sigma$ before decoding is independent of the message. For
+each message $j$ the joint channel input and reference state
+$\omega_j$ results from a local encoding on the initial state.
+Thus $L(\omega_j)\le L(\omega_0)$. Theorem~\ref{t:neg}
+bounds $B$ for every message because the logarithmic negativity
+of its input satisfies this same bound. Apply \eqref{e:test} to
+the decoding effect for that message with common comparison
+$\tau=(I/d)^{\otimes n}\otimes\sigma$. Sum over messages, use
+Cauchy--Schwarz again and note that the effects sum to identity.
+This gives \eqref{e:family}. Under \eqref{e:expand} take
+$b=1$ and $a=1+K^2$. The limit $t\to\infty$ and the choice
+$t=1$ give \eqref{e:all}--\eqref{e:r0}. The choice of $t$
+in the last part of Theorem~\ref{t:hyper} proves \eqref{e:rcode}.
+\end{proof}
+
+\begin{lemma}\label{l:partner}
+Let $\cM$ be an arbitrary channel. Put
+\[
+        R(\cM)=\sup_{n,\omega}\frac1n L\big(
+                (\id\otimes\cM^{\otimes n})(\omega)\big)
+\]
+with arbitrary reference and input state. For $\cN$ as in
+\eqref{e:ab}, the unassisted capacity satisfies
+\begin{equation}\label{e:partner}
+        \cC(\cN\otimes\cM)
+          \le \cC(\cM)+\inf_{t\ge1}
+                         \frac{R(\cM)+\log m(t)}{t}.
+\end{equation}
+In particular if $\cM$ is PPT then $R(\cM)=0$ and the
+increment is at most $\log m(1)$, which under \eqref{e:expand}
+can be taken to be $\log(1+K^2/d)$.
+\end{lemma}
+\begin{proof}
+For any ensemble of joint inputs to $n$ copies of each channel,
+write $J$ for the classical label and $B,R$ for the two lists
+of output systems in the indicated order. First apply
+$\cM^{\otimes n}$, treating its output $R$ as a reference.
+The state for each label has logarithmic negativity at most
+$nR(\cM)$ across the remaining inputs and $R$, by definition.
+Thus by Theorem~\ref{t:neg} the final state
+$\xi_j$ at that label satisfies
+\[
+         D(\xi_j\Vert(I/d)^{\otimes n}\otimes(\xi_j)_R)
+             =n\log d-S(B|R)_{\xi_j}\le n(R(\cM)+\log m(t))/t.
+\]
+Consequently $I(J:B|R)\le n(R(\cM)+\log m(t))/t$, using
+$S(B|R)\le n\log d$ on the average state.
+Also $I(J:R)$ is at most $n\cC(\cM)$ by the classical
+coding theorem for ensembles \cite{HSW}, applied with $n$
+uses of $\cM$ as one block. Adding proves the desired
+Holevo information bound for every ensemble and block length.
+Data processing and Fano's inequality give the stated converse
+for codes. If $\cM$ is PPT then so is every output with a
+reference, since transposing the output gives a completely
+positive map, proving the last claim.
+\end{proof}
+
+For bounded $K$ the last choice of $t$ in the proof of
+Theorem~\ref{t:hyper} bounds the increment in
+\eqref{e:partner} by
+\[
+                (1+\eps)\log(1+K^2)\frac{R(\cM)}{\log d}
+                     +d^{-c}.
+\]
+In particular an increase bounded below by a positive constant
+requires that the other channel be capable of distributing
+$\Omega(\log d)$ logarithmic negativity per use.
+
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+Lemma~\ref{l:channel} supplies the hypotheses of
+Corollary~\ref{c:bounds}. We can slightly improve the constants
+at the endpoints. On Hilbert--Schmidt space both examples satisfy
+\begin{equation}\label{e:sharptwo}
+ \cN_d^\dagger\cN_d=\lambda\id+(1-\lambda)\cD,\qquad
+                       \lambda=(d-1)^{-2}.
+\end{equation}
+Indeed the traceless part of the channel is a scaled isometry.
+Thus in \eqref{e:purities} the exact expansion uses coefficients
+$(d\lambda)^{|S|}(1-\lambda)^{n-|S|}$.
+For PPT inputs this gives
+$B\le(1+(d-1)\lambda)^n=(d/(d-1))^n$.
+For arbitrary inputs take $t\to\infty$ in \eqref{e:neg},
+with $b=1-\lambda$ and $a=1+(d^2-1)\lambda$, obtaining
+$B\le(1+(d^2-1)\lambda)^n=(2d/(d-1))^n$.
+Using these in the same code proof and Lemma~\ref{l:partner}
+proves all the upper bounds in \eqref{e:ends} and the upper
+bound for joint coding with a PPT channel. Independent coding
+gives the reverse inequality for the latter. For \eqref{e:sc}
+apply \eqref{e:rcode} with $\eps/2$ in place of $\eps$ and
+use $\log(1+K^2)\to\log2$.
+
+For the unassisted lower bound take a uniformly random
+coordinate input and measure in the coordinate basis.
+The output is uniform on all coordinates except the forbidden
+one, $-x$ in \eqref{e:W} and $x$ for the swap. This classical
+channel achieves $\log(d/(d-1))$. For instance for random
+independent uniform codewords each wrong word survives all
+exclusions with probability $(1-1/d)^n$.
+
+For the assisted lower bound share one maximally entangled
+pair of rank $d$ per use. The sender encodes by a uniform
+Weyl unitary on the channel half of each pair. Here shifts
+and characters of the cyclic group of order $d$ suffice.
+The state at the receiver is $J(\cN_d)/d$ conjugated on
+the reference by the transposed encoding unitary, since the
+unitary can be moved to the other member of the pair. Averaging
+these states gives $I/d^2$ by the uniform Weyl twirl and unitality.
+Each state is the normalized projector of rank $d(d-1)/2$
+by \eqref{e:J} and the trace. The coding theorem \cite{HSW}
+therefore gives rate $\log(2d/(d-1))$. Applying this scheme
+to a fraction $\alpha$ of uses and the unassisted scheme to
+the rest gives
+\[
+             \cC(\alpha\log d)\ge
+                         \log\frac d{d-1}+\alpha\log2 .
+\]
+Together with \eqref{e:sc} for every fixed $\eps>0$ this
+proves \eqref{e:rates} uniformly.
+\end{proof}
+
+\paragraph{Feedback for the PPT example.}
+For \eqref{e:J} the unassisted capacity remains unchanged if we
+allow arbitrary initial PPT assistance and arbitrary classical
+feedback from receiver to sender between uses. Conditioned on
+the message, the global state remains PPT after every step.
+For a forward transmission, taking the partial transpose on
+the receiver after the step amounts to applying the transposed
+output channel to the previous partially transposed state.
+This preserves positivity by complete positivity. Local operations
+and classical feedback also preserve PPT. Just before each
+transmission write $R$ for the receiver's memory. The same
+conditional mutual information argument as in
+Lemma~\ref{l:partner}, now for one use with PPT input, shows
+that the increase in the receiver's mutual information with the
+message is at most $\log(d/(d-1))$. Between transmissions it
+cannot increase by local processing or sending feedback. Sum
+and apply Fano's inequality. This proof also allows a PPT
+channel as the backward resource, by the same transpose argument.
+
+\section{An average budget and nonvanishing error}
+
+A different budget measures the entanglement of formation
+$E_F(\omega)$ of the initial resource $\omega$, the infimum
+of the average marginal entropy over pure decompositions.
+This also covers a pure initial state with a highly nonuniform
+Schmidt distribution. Here one can trade a fraction of the
+budget directly for a fraction of successful messages.
+
+\begin{theorem}\label{t:average}
+For either example and fixed $0<R\le\log2$, let $s_d(R,\alpha)$
+be the supremum of $\limsup_n P_{\rm ok}$ over sequences of
+codes with $\liminf_n \log M/n\ge R$ and
+$\limsup_n E_F(\omega)/n\le\alpha\log d$. Then
+\[
+          \lim_{d\to\infty}s_d(R,\alpha)
+                    =\min\left\{1,\frac{\alpha\log2}{R}\right\}
+                                \qquad(0\le\alpha\le1).
+\]
+\end{theorem}
+\begin{proof}
+Fix $0<\lambda<R/\log2$ and put
+$r=\lceil d^{\lambda n}\rceil$. Choose $\eps>0$ so that
+$(1+\eps)\lambda\log2<R$. For all sufficiently large fixed
+$d$ the bound \eqref{e:sc} on initial Schmidt number at most
+$r$ gives $P_{\rm ok}\le e^{-c n}$ for all large $n$, with
+$c>0$. For a pure initial state, decompose its vector into the
+part with squared Schmidt coefficients at least $1/r$ and
+the remaining tail. The first part has rank at most $r$.
+The squared norm of the tail is at most the marginal entropy
+divided by $\log r$.
+
+The success probability for fixed encoding and decoding is
+the expectation of an effect on the initial state. Apply the
+triangle inequality after its positive square root to the
+two parts. For a mixed initial state, apply the same triangle
+inequality in the direct sum over an ensemble with square-root
+weights. Taking the infimum over decompositions gives
+\[
+        \sqrt{P_{\rm ok}}\le e^{-c n/2}
+                         +\sqrt{E_F(\omega)/\log r}.
+\]
+This proves the upper bound by letting $\lambda$ increase
+to $R/\log2$.
+
+For the lower bound share a classical flag, with success
+weight $p=\min\{1,\alpha\log2/R\}$. On that branch use
+$\lceil nR/\log2\rceil$ maximally entangled pairs of rank $d$
+and the corresponding time sharing of Section~5. On the other
+branch use no entanglement and allow failure. The average
+budget is at most the weighted cost of the successful branch.
+Its achievable rate exceeds $R$ for fixed $d$, by the
+$\log(d/(d-1))$ term. This gives limiting success at least
+$p$.
+\end{proof}
+
+\section{Channels from the compressed four-tensor}
+
+The general estimates also apply to the channels implicit in
+the companion construction \cite{Bip}. Here the two-copy
+operator-norm behavior and the classical capacity can be
+studied on the same example.
+
+In its notation let $V=(C/3)U$ where $U$ is the random
+compression of the unitary in \cite[Eq.~(2)]{Crossing}.
+We can require all three flattenings of $V$ into pairs of
+indices to have operator norm at most one by
+\cite[Theorem~1.1]{Compression}. The Gaussian coordinate
+estimates and the Hilbert--Schmidt lower bound in \cite{Bip}
+hold simultaneously. Put $q=2d$ and
+\[
+      W'=\ket{00}\!\bra{11}\otimes V+
+                      \ket{11}\!\bra{00}\otimes V^\dagger,\qquad
+      Y=I+\tfrac12 W',\qquad J(\cN)=Y/q ,
+\]
+where each laboratory holds a control bit and a $d$-dimensional
+register. Both partial traces of $W'$ vanish, and $Y$ and
+its partial transpose have spectrum in $[1/2,3/2]$.
+Thus $\cN$ is unital and PPT. The grouping of indices that
+turns its Choi matrix into the matrix of the map on
+Hilbert--Schmidt space places the two terms of $W'$ on disjoint
+row and column blocks. Their norms are at most one by the third
+flattening bound. Consequently \eqref{e:expand} holds with
+dimension $q$ and $K=1/2$.
+
+By Corollary~\ref{c:bounds}, even with arbitrary PPT assistance,
+the classical capacity is at most $\log(1+1/(4q))$. The
+entanglement-assisted capacity is bounded below by a positive
+constant. In fact the same Weyl encoding after sharing
+$\ket{\Omega_q}$ gives rate
+$2\log q-S(Y/q^2)$, at least $1/240$ by the variance bound in
+\cite[Section~2]{Bip}. By \eqref{e:rcode} a fixed positive rate
+again requires logarithmic Schmidt number of order $\log q$
+per channel use.
+
+For comparison, write $\nu_\infty(\cN)$ for the maximum output
+operator norm on density matrices and
+$\nu_\infty^{\rm reg}(\cN)=
+\lim_n\nu_\infty(\cN^{\otimes n})^{1/n}$.
+Maximizing over input and output test vectors gives
+$q\,\nu_\infty(\cN)=h(Y)$ in the notation of \cite{Bip}.
+The product with the conjugate channel then obeys
+\[
+ \nu_\infty^{\rm reg}(\cN\otimes\bar\cN)
+   \ge q^{-2} h(Y\otimes\bar Y)
+   > \nu_\infty^{\rm reg}(\cN)\nu_\infty^{\rm reg}(\bar\cN)
+\]
+by \cite[Section~2]{Bip}. In contrast, the classical capacity
+of the pair is at most $2\log(1+1/(4q))$ by
+Lemma~\ref{l:partner}.
+
+\paragraph{Finite checks.}
+The companion \path{assistance_check.py} verifies permutation,
+partial transpose and matrix-unit formulas, Bell probabilities
+of small projector states and the single-site purity calculation
+by exact arithmetic. The limiting tradeoffs use the proofs.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{WH} R. F. Werner and A. S. Holevo,
+\emph{Counterexample to an additivity conjecture for output
+purity of quantum channels}, Journal of Mathematical Physics
+43 (2002), 4353--4357.
+\bibitem{Shor} P. W. Shor,
+\emph{The classical capacity achievable by a quantum channel
+assisted by limited entanglement},
+\href{https://arxiv.org/abs/quant-ph/0402129}{arXiv:quant-ph/0402129}.
+\bibitem{HSW} B. Schumacher and M. D. Westmoreland,
+\emph{Sending classical information via noisy quantum channels},
+Physical Review A 56 (1997), 131--138.
+A. S. Holevo, \emph{The capacity of the quantum channel with
+general signal states}, IEEE Transactions on Information Theory
+44 (1998), 269--273.
+\bibitem{Bip} \emph{Nonadditivity of the regularized relative
+entropy of entanglement}, companion \path{../separable/bipartite.tex}.
+\bibitem{Crossing} \emph{A conjugation gap for four complex Hilbert
+spaces}, companion \path{crossing.tex}.
+\bibitem{Compression} \emph{The norm of a random compression of a
+linear permutation}, companion \path{compression.tex}.
+\end{thebibliography}
+\end{document}

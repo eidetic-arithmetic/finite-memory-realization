@@ -1,0 +1,413 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.97in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,allcolors=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\e}{\mathrm e}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Er}{E_{\rm R}}
+\newcommand{\Eg}{E_{\rm G}}
+\newcommand{\FT}{\mathcal F}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ket}[1]{|#1\rangle}
+\title{Regularized entanglement is nonadditive on eight qutrits}
+\author{Jason Gray mathematics programme}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+An explicit pure state of eight qutrits has strictly subadditive
+regularized geometric entanglement and regularized relative entropy
+of full separability with its conjugate. Tracing out any one qutrit
+still gives a strict relative entropy gap. In both cases separable
+operations converting the state to its conjugate have exponentially
+small fidelity near unit rate. One retained register on each side
+suffices to constrain the two registers carrying the central phase.
+The cubic phase uses ninth roots of unity.
+\end{abstract}
+
+\section{The state and the claims}
+
+All tensor powers group registers by party. Write $F=\F_3$,
+$\e_3(t)=\exp(2\pi\mathrm i t/3)$ and $H=\C^3$ with position basis
+indexed by $F$. For $t\in F$ put $c(t)=\widetilde t^{\,3}\pmod 9$,
+where $\widetilde t$ is any integral lift. Set
+\[
+ M=\begin{pmatrix}1&1&1\\1&-1&0\\1&1&-1\end{pmatrix},
+ \qquad G=\operatorname{diag}(1,1,-1),\qquad
+ J=\operatorname{diag}(1,-1,1).
+\]
+Then $MGM^{\mathsf T}=J$. The unitary $U_M$ sends $\ket x$ to
+$\ket{Mx}$. To apply the four-register unitary $U$, mix the first
+three inputs by $U_M$, obtaining $z,a,b$. Keep $z$ as the first
+output. On $a,b$ apply
+\[
+       K=(\FT\otimes I)D,\qquad
+       D\ket{a,b}=\exp(2\pi\mathrm i c(a)/9)\e_3(ab)\ket{a,b},
+       \qquad
+       \FT\ket a=3^{-1/2}\sum_u\e_3(ua)\ket u .
+\]
+Apply $U_M^\dagger$ to the fourth input followed by these two
+registers to obtain the last three outputs. Define the normalized
+vector $T=3^{-2}\sum_{x\in F^4}\ket x\otimes U\ket x$.
+Each of the eight registers is a separate party.
+
+For a unit vector $v$, let $\eps(v)$ be its largest absolute overlap
+with a unit product vector and put $\Eg(v)=-2\log\eps(v)$.
+For a state $\rho$ define $\Er(\rho)=\min_{\sigma\in\mathrm{Sep}}
+D(\rho\Vert\sigma)$, where $D$ is quantum relative entropy and
+$\mathrm{Sep}$ is full separability. The superscript $\infty$
+denotes the limit of the measure on $n$ copies divided by $n$.
+These limits exist by subadditivity. Logarithms are natural.
+
+\begin{theorem}\label{t:main}
+There is a constant $\kappa>0$ such that for every $n\ge1$,
+\[
+ \Eg(T^{\otimes n})\ge n(4\log 3+\kappa),\qquad
+ \Eg((T\otimes\bar T)^{\otimes n})=8n\log 3 .
+\]
+One has $\Er^\infty(T)\ge4\log3+\kappa$ and
+$\Er^\infty(T\otimes\bar T)=8\log3$. If $\rho$ is obtained by
+discarding any one party of $T$, then $\Er^\infty(\rho)\ge
+3\log3+\kappa$ and $\Er^\infty(\rho\otimes\bar\rho)=6\log3$.
+\end{theorem}
+
+Write $b_n$ for the maximum absolute transition amplitude of
+$U^{\otimes n}$ between products of four unit vectors. Then
+$\eps(T^{\otimes n})=3^{-2n}b_n$, so the first inequality follows
+from $b_n^2\le\exp(-\kappa n)$. The corresponding transition for
+$U\otimes\bar U$ is one, using the product of local maximally
+entangled pairs on the inputs and on the outputs.
+
+\section{What a retained register forces}
+
+Write $E=F^n$ and $N=3^n$. Its phase space is $E\oplus E$ with
+alternating form $[(a,b),(a',b')]=a\cdot b'-b\cdot a'$. For
+$s=(a,b)$ let $W(s)\ket u=\e_3(b\cdot(u+a/2))\ket{u+a}$.
+A Lagrangian is an $n$-dimensional isotropic subspace. For such a
+space $L$, write $\mathcal B_L$ for the joint eigenbasis of its Weyl
+operators. Each character of $L$ occurs once, because the Weyl trace
+vanishes away from zero. For unit $x$ put
+$f_x(s)=|\langle x,W(s)x\rangle|^2$.
+Thus $0\le f_x\le1$ and $\sum_s f_x(s)=N$ by Weyl orthogonality.
+Write $\lesssim_\eta$ and $\gtrsim_\eta$ for inequalities up to
+polynomial factors in $2/\eta$, with absolute exponents, and put
+$\Delta=\log(2/\eta)$.
+
+We use a graph consequence of bounded-torsion polynomial
+Freiman--Ruzsa \cite{GGMT} from \cite[Lemma~3.1]{Complex}.
+If $A,B$ have size $\lesssim_\eta N$ and at least
+$\gtrsim_\eta N^2$ edges in $A\times B$ have sums in a set of size
+$\lesssim_\eta N$, then there is a subspace of size $\asymp_\eta N$
+and two cosets whose product retains $\gtrsim_\eta N^2$ edges.
+Here $\asymp_\eta$ means both inequalities. The proof in
+\cite{Complex} applies over $F$ since the only field-specific
+step is polynomial Freiman--Ruzsa at fixed exponent.
+
+\begin{lemma}\label{l:stab}
+If a unit vector $x$ has $\sum_s f_x(s)^2\ge\delta N$, then
+it has squared overlap $\gtrsim_\delta1$ with a stabilizer
+vector, a unit vector in some $\mathcal B_L$.
+\end{lemma}
+\begin{proof}
+Put $f=f_x$ and $S=\{s:f(s)\ge\delta/2\}$.
+Then $|S|\asymp_\delta N$. The function $f$ is the matrix
+coefficient of the genuine unitary representation
+$W(s)\otimes\overline{W(s)}$ on $x\otimes\bar x$.
+The squared norm of the sum of its translates over $S$ gives
+$\sum_{s,t\in S}f(s-t)\ge(\sum_S f)^2$. Hence a polynomial
+fraction of pairs have $f(s-t)\ge\delta^2/8$. Their difference
+set has size $\lesssim_\delta N$. Apply the graph assertion on
+$S\times(-S)$, using the difference as the restricted sum.
+The retained left coset of a subspace $V$ has
+$\gtrsim_\delta N$ members of $S$ because each left vertex has
+at most $|V|$ retained edges. The coset carries $f$-mass
+$\gtrsim_\delta N$.
+
+If the form on $V$ has rank $2r$, the density matrix $B$ obtained
+by averaging $\ket{x}\!\langle x|$ under conjugation by
+$W(V)$ commutes with all those Weyl matrices. Each eigenspace
+has dimension at least $3^r$, by taking $r$ symplectic pairs
+and applying their second members to a joint eigenvector of the
+first members. They yield $3^r$ different characters. Therefore
+the $f$-mass on a coset $u+V$ is
+$|V|\langle W(u)^\dagger x,BW(u)^\dagger x\rangle\le|V|3^{-r}$.
+It follows that $r=O(\log(2/\delta))$. Extend the radical of $V$
+to a Lagrangian $L$. The old coset is covered by
+$\lesssim_\delta1$ cosets of $L$, so one still carries
+$f$-mass $\gtrsim_\delta N$.
+Now the average over $W(L)$ dephases in $\mathcal B_L$. The same
+coset identity implies the desired squared overlap.
+\end{proof}
+
+Consider a transition of magnitude at least $\eta$. On either
+side, contract the retained register of $U_M^{\otimes n}$ with
+its designated unit vector. This leaves a two-register vector
+on each side. Both have norm at least $\eta$ because their
+transition through $K^{\otimes n}$ has that magnitude and they
+have norm at most one. Each retained output has a rank-one
+expectation at least $\eta^2$, hence purity at least $\eta^4$.
+
+Let $g_i=G_{ii}$ and $A_i(a,b)=(g_i a,b)$. Weyl pullback by $U_M$
+acts on the two halves by $M^{-1}$ and $M^{\mathsf T}$ respectively.
+Since $M^{-1}J=GM^{\mathsf T}$ and the first row of $M$ is all
+ones, the retained output Weyl label $s$ pulls back to $A_i s$
+at input $i$. The purity assumption therefore says
+$\sum_s\prod_{i=1}^3 f_{x_i}(A_i s)\ge\eta^4N$.
+Cauchy--Schwarz and $f_{x_j}\le1$, $\sum f_{x_j}=N$ give
+$\sum f_{x_i}^2\ge\eta^8N$ for each $i$.
+
+Fix all arguments except one of the three mixer inputs on either
+side. Use a unit Riesz representative of its linear or
+conjugate-linear amplitude functional. At that input the amplitude
+only increases. Lemma~\ref{l:stab} supplies a stabilizer vector
+whose overlap with the representative is polynomially large in
+the current amplitude. Substituting it multiplies the functional
+norm by that overlap. Repeat for all six mixer inputs.
+
+For stabilizer inputs with Lagrangians $L_i$, $f_{x_i}=1_{L_i}$.
+The retained purity is now $|\bigcap_i A_i^{-1}L_i|/N$.
+Thus the intersection has dimension $n-O(\Delta)$. Choose a
+common Lagrangian $L$ containing it, for instance $A_1^{-1}L_1$
+since each $A_i$ preserves isotropy. Every input expands in
+$\mathcal B_{A_i L}$ with at most $3^{O(\Delta)}$ nonzero
+coefficients. Every nonzero squared overlap between basis
+vectors for $L_1,L_2$ equals $|L_1\cap L_2|/N$, by tracing the
+product of their character projections. Expand on both sides
+and keep a term of amplitude $\gtrsim_\eta1$.
+
+On either side the tensor of input bases for $A_i L$ is sent by
+$U_M^{\otimes n}$ to the tensor of output bases for $C_j L$, where
+$C_j(a,b)=(J_{jj}a,b)$. To see this, pull back a tensor of
+output Weyl labels $C_j(a_j,b_j)$ with $(a_j,b_j)\in L$.
+The identity $M^{-1}J=GM^{\mathsf T}$ makes its input labels
+$A_i\sum_j M_{ji}(a_j,b_j)$. This gives a bijection of the
+joint eigenbases. All three output bases have the same position
+projection $P$ and the same momentum projection $Q$, the
+projections of $L$ onto the two halves.
+
+Every stabilizer vector of position projection $P$ is uniform
+in modulus on a translate of $P$, with phase $\e_3(q)$ for
+a polynomial $q$ of degree at most two, up to a scalar phase.
+The pure momentum labels in $L$ are precisely
+$\{0\}\oplus P^\perp$, and their eigenvalues fix the translate.
+The remaining translations act transitively there. A linear
+section of $L\to P$ gives the quadratic phase by the Weyl
+formula, since the form of its momentum section paired with
+the position is symmetric. Fourier transform exchanges the
+two projections up to sign. In particular $Q\supset P^\perp$.
+
+\section{Cancellation in the middle two registers}
+
+For $a\in F^n$ write $c_n(a)=\sum_i c(a_i)$ modulo nine.
+
+\begin{lemma}[Ternary cubic cancellation]\label{l:cubic}
+Let $R=R^\perp\le F^n$ for the usual dot product, and let
+$A$ be an affine subspace of codimension $s$ in a translate of $R$.
+For every polynomial $q$ of degree at most two over $F$ and
+every integer $\gamma$ not divisible by three,
+\[
+ \left|\EE_{a\in A}\exp(2\pi\mathrm i\gamma c_n(a)/9)\e_3(q(a))\right|
+ \le 3^s\theta^n,\qquad
+ \theta=\bigl(1-\tfrac29(1-3^{-1/2})\bigr)^{1/36}<1 .
+\]
+\end{lemma}
+\begin{proof}
+Cubing an integral lift gives
+$c(u+v)-c(u)=c(v)+3(vu^2+v^2u)\pmod 9$.
+Translation thus changes only the phase of degree at most two.
+Expand the indicator of an affine restriction in its $3^s$
+annihilator characters, which add linear terms to $q$.
+It suffices to prove the bound on $R$. The squared bias equals the
+average over $a\in R$ of the phase difference in direction $a$.
+This difference has quadratic phase over $F$ up to a constant
+phase. Its polar form on $R$ is $(x,y)\mapsto 2\gamma\sum_i a_i x_i y_i$.
+The quadratic average in direction $a$ has absolute value at
+most $3^{-r(a)/2}$ for the rank $r(a)$ of that form. Indeed,
+squaring its magnitude and taking a further difference leaves
+a linear character, whose average vanishes unless the direction
+is in the radical. Self-duality and $2\gamma\ne0$ say this
+radical consists of $x\in R$ with $ax\in R$, using entrywise
+multiplication.
+
+In systematic coordinates write $R=\{(u,uB):u\in F^k\}$ for
+$n=2k$, so $BB^{\mathsf T}=-I$. If $a=(u,uB)$, the radical
+condition for $x=(v,vB)$ is
+$v(\operatorname{diag}(u)B-B\operatorname{diag}(uB))=0$.
+Thus the squared bias is at most the average of $3^{-r(a)/2}$,
+where $r(a)$ is this matrix rank.
+We use disjoint row sets $I_1,I_2$ and a common column set $J_0$
+of equal size $t\ge k/9$, with both minors $B_{I_1,J_0}$ and
+$B_{I_2,J_0}$ invertible. The disjoint-minors argument of
+\cite[Lemma~2.1]{Quartic} works over $F$ as follows. Take a pair
+of maximal size $t$. For each other column separately subtract
+combinations of $J_0$ interpolating it on $I_1$ and on $I_2$,
+and restrict both residuals to rows outside $I_1\cup I_2$.
+They cannot have nonzero entries on distinct rows, since
+those rows and the column would enlarge the pair. At least one
+residual therefore has at most one nonzero. Collect those
+residuals in $B_0$ and extend them by zero. Then $B=B_0+N_0$,
+where $\rk N_0\le3t$ since outside the exceptional rows its
+columns are combinations of the $t$ fixed columns.
+At least $k-3t$ rows of $B_0$ are nonzero because $B$ is
+invertible. At most $3t$ rows have more than one nonzero, since
+there is at most one per column. The diagonal matrix
+$I+B_0B_0^{\mathsf T}$ has rank at least $k-3t$, as $-1$ is
+nonsquare. Subtracting $BB^{\mathsf T}=-I$ bounds this rank
+above by $2\rk N_0\le6t$. Thus $t\ge k/9$.
+
+Select rows in $I_1$ where $u_i=0$ and columns in $J_0$ where
+$(uB)_j\ne0$. All these decisions are independent, with
+respective probabilities $1/3,2/3$, since the minor on $I_2$
+makes $u_{I_1}$ and $(uB)_{J_0}$ jointly uniform. The selected
+submatrix of the rank test is the corresponding submatrix of
+$B_{I_1,J_0}$ up to column scalings. The selected rows admit
+as many distinct pivot columns before revealing the column
+mask, and each retained pivot gives a unit of rank. The
+expectation of $3^{-r(a)/2}$ is at most
+$\bigl(1-\tfrac29(1-3^{-1/2})\bigr)^t$. Take square roots and
+use $t\ge n/18$.
+\end{proof}
+
+We now prove $b_n^2\le\exp(-\kappa n)$. First let $4\mid n$.
+Given initial amplitude $\eta>0$, make the replacements and
+align the bases as in Section~2. The contractions of the retained
+registers are scalars of modulus at most one. Move the Fourier
+transform in $K$ to the first of the two right-side vectors.
+The two position spaces on the left are $P,P$. Those on the
+right are $Q',P'$, with $Q'\supset(P')^\perp$.
+
+The intersections of the corresponding position translates
+are nonempty, with directions $W_1=P\cap Q'$ and
+$W_2=P\cap P'$. For each intersection the normalized overlap
+of its supports has magnitude $3^{\dim W_i-(\dim P+\dim V_i)/2}$,
+where $V_1=Q'$ and $V_2=P'$. The transition is at most
+the product of these two numbers, each at most one.
+Thus $W_i$ has codimension $O(\Delta)$ in both its parent
+spaces. The remaining normalized phase average has
+cubic phase $c_n(a)$ modulo nine and phase
+$a\cdot b+q_1(a)+q_2(b)$ modulo three.
+
+On the two direction spaces the kernel $\e_3(a\cdot b)$,
+acting with normalized counting measure, has operator norm
+$3^{-r/2}$ for the pairing rank $r$. In fact its row inner
+products vanish except on equal-row classes, each of relative
+size $3^{-r}$. Translating the two spaces introduces separate
+row and column phases. The transition therefore forces
+$r=O(\Delta)$. Restoring the omitted rows and columns shows
+that the dot product on $P$ has rank $O(\Delta)$. Hence
+$\dim P\le n/2+O(\Delta)$, and $\dim Q'\ge n-\dim P'$
+gives $\dim P\ge n/2-O(\Delta)$.
+
+The isotropic space $W_1\cap P^\perp$ has dimension
+$n/2-O(\Delta)$. It extends to a self-dual $R$. Indeed
+$(1,0,1,1)$ and $(0,1,-1,1)$ span a self-dual plane over $F$.
+Take direct sums, and to adjoin an isotropic $v$ outside the
+current self-dual space replace that space by its intersection
+with $v^\perp$ plus $Fv$. Iterating along an isotropic basis
+preserves the vectors adjoined previously. For each $b$, partition
+the first affine intersection into cosets of $W_1\cap P^\perp$.
+Lemma~\ref{l:cubic} bounds the average over each coset by
+$3^{O(\Delta)}\theta^n$, uniformly in $b$, since $a\cdot b$
+only adds a linear term. The lower bound for the retained
+transition gives $c_0\eta^{C_0}\le\theta^n$ for absolute
+$c_0,C_0>0$. For arbitrary $n$, tensor an optimizer for $b_n$
+$m$ times for $4\mid m$. Use $b_n^m\le b_{mn}$ and let
+$m$ tend to infinity to remove $c_0$ and prove the claimed rate.
+
+\section{Relative entropy and conversion}
+
+For any pure $v$, a test of its rank-one projector gives
+$\Er(v)\ge\Eg(v)$. The relative entropy inequality of
+\cite[Theorem~1.1]{Pair} gives
+\[
+ \Er^\infty(\omega\otimes\bar\omega)
+       \le \sum_i S(\omega_i)-S(\omega)
+\]
+for any multipartite state $\omega$, where $S$ is von Neumann
+entropy. All one-site marginals of $T$ are maximally mixed
+because $T$ is the vector of a unitary. The upper bound is
+therefore $8\log3$. The input--output cut is maximally entangled
+of rank $3^4$, which gives the matching lower bound for the pair.
+
+After erasing one site, $\rho=P/3$ for a rank-three projector $P$.
+The largest expectation of $P^{\otimes n}$ on a product of the
+remaining parties equals $3^n\eps(T^{\otimes n})^2$, by optimizing
+the erased party in the original overlap. The binary support
+test gives
+\[
+             \Er(\rho^{\otimes n})
+                \ge \Eg(T^{\otimes n})-n\log3 .
+\]
+The paired inequality gives $6\log3$ since $S(\rho)=\log3$.
+For the reverse inequality on the remaining input--output cut,
+undo the unitary on the side of that cut opposite to the erased
+site. This exhibits three maximally entangled pairs and one
+local maximally mixed register. Apply the same operations on
+the conjugate and discard both mixed registers. The remaining
+pairs have relative entropy of entanglement $6\log3$ across
+that cut. This proves Theorem~\ref{t:main}.
+
+\begin{theorem}\label{t:convert}
+Write $\omega=T$ or $\omega=\rho$, and respectively $r=0$ or $r=1$.
+Every trace-nonincreasing separable operation $\Lambda$ from
+$n$ copies to $m$ copies satisfies
+\[
+ \big\|\sqrt{\bar\omega^{\otimes m}}
+             \sqrt{\Lambda(\omega^{\otimes n})}\big\|_1^2
+       \le 3^{(4-r)(n-m)}\exp(-\kappa(n+m)).
+\]
+The same holds in the reverse direction.
+\end{theorem}
+\begin{proof}
+Treat the erased party as a register of dimension $a=3^r$,
+trivial when $r=0$. Expand $T^{\otimes n}$ across that register
+as $a^{-n/2}\sum_i\ket i\otimes v_i$, with $v_i$ orthonormal.
+Write $w_j$ for the analogous vectors in $T^{\otimes m}$.
+For a product Kraus operator $L$ on the remaining parties,
+duality against a Hilbert--Schmidt unit matrix on the erased
+register gives
+\[
+ \sum_{i,j}|\langle\bar w_j,Lv_i\rangle|^2
+ \le a^{n+m}\eps(T^{\otimes(n+m)})^2\|L\|_2^2 .
+\]
+Indeed the pairing is a contraction of $T^{\otimes(n+m)}$
+against a product of vectorized matrices, and the matrix
+on the erased register has Hilbert--Schmidt norm one.
+Divide by $a^n$ to account for the input mixture and sum over
+the product Kraus operators. Trace nonincrease gives
+$\sum_L\|L\|_2^2\le 3^{(8-r)n}$. The resulting estimate is the
+probability that the output passes the support test of
+$\bar\omega^{\otimes m}$. The squared fidelity is at most that
+probability by Cauchy--Schwarz on the eigenvalues of the output
+compressed to the target support.
+\end{proof}
+
+\paragraph{Checks.}
+The script \path{eight_check.py} checks the mixer identities,
+the ninth-root phase and the cubic rank formula on the
+length-four self-dual code.
+
+\begin{thebibliography}{9}
+\bibitem{GGMT}
+W. T. Gowers, B. Green, F. Manners and T. Tao,
+\emph{Marton's conjecture in abelian groups with bounded torsion},
+\href{https://arxiv.org/abs/2404.02244v2}{arXiv:2404.02244v2}.
+\bibitem{Complex}
+\emph{Complex product tests can lose an exponential factor},
+companion \path{conjugation.tex}.
+\bibitem{Quartic}
+\emph{Exponential cancellation of a quartic phase on self-dual codes},
+companion \path{../clocks/quartic.tex}.
+\bibitem{Pair}
+\emph{Pairing a state with its conjugate},
+companion \path{paired-entropy.tex}.
+\end{thebibliography}
+\end{document}

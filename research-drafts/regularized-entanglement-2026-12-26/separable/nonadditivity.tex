@@ -1,0 +1,746 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.97in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,allcolors=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\F}{\mathbb F}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Sep}{\operatorname{Sep}}
+\newcommand{\psdr}{\operatorname{rank}_{\rm psd}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\setlength{\emergencystretch}{1em}
+\newcommand{\epp}{\mathrm e_7}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Er}{E_{\rm R}}
+\newcommand{\Gl}{E_{\rm G}}
+\newcommand{\Rob}{E_{\rm L}}
+\newcommand{\FT}{\mathcal F}
+\newcommand{\CZ}{\operatorname{CZ}}
+\newcommand{\id}{\operatorname{id}}
+\title{Nonadditivity of regularized multipartite entanglement\\[3pt]
+\large A pure state separated from its complex conjugate at positive rate}
+\author{Jason Gray mathematics programme}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We construct a pure state of ten seven-level systems for which
+the regularized relative entropy of entanglement is strictly
+subadditive with its complex conjugate. The same example works
+for logarithmic global robustness and geometric entanglement,
+with each measure regularized before comparison.
+The two states have identical spectra across every cut. Yet
+separable operations converting one into the other have
+exponentially small fidelity even at some rates strictly below one.
+The construction is a five-register unitary written as a vector.
+A large product transition forces two linear spaces over the
+field of seven elements. Two controlled phases constrain their
+dimensions in opposite directions. An intervening cubic phase
+cannot be coherent on a space compatible with both constraints.
+Its finite difference is quadratic, which gives the local symmetries
+needed to evaluate relative entropy. A separate inequality
+bounds the effect of catalysts returned with error, allowing
+arbitrary correlations with the output.
+\end{abstract}
+
+\section{Results}
+
+We work with full separability across the designated parties.
+All tensor products and powers regroup registers of the same party,
+allowing arbitrary operations within that party. Logarithms are
+natural. For a normalized vector $v$ put
+\[
+ \eps(v)=\max_{\|x_i\|=1}|\ip{\bigotimes_i x_i}{v}|,
+ \qquad \Gl(v)=-2\log\eps(v).
+\]
+For a density operator $\rho$ write
+\begin{align*}
+ \Er(\rho)&=\min_{\sigma\in\Sep}\tr\rho(\log\rho-\log\sigma),\\
+ \Rob(\rho)&=\log\min\{t:\rho\le t\sigma,\ \sigma\in\Sep\}.
+\end{align*}
+Here $\Sep$ is the convex hull of pure product states and
+relative entropy is infinite for incompatible supports.
+Use a vector as shorthand for its pure state.
+These are the geometric measure on pure states, the relative
+entropy of entanglement and the logarithmic global robustness.
+For each measure $E$ put
+$E^\infty(\rho)=\lim_n E(\rho^{\otimes n})/n$,
+which exists by subadditivity. Complex conjugation in product
+bases is denoted by a bar.
+
+\begin{theorem}\label{t:main}
+There is an explicit unit vector $T\in(\C^7)^{\otimes10}$
+and a constant $\kappa>0$ such that for every
+$E\in\{\Gl,\Er,\Rob\}$ and every $n\ge1$, with $d=7^5$,
+\begin{align}
+       E(T^{\otimes n})&\ge n(\log d+\kappa),\label{e:excess}\\
+       E((T\otimes\bar T)^{\otimes n})&=2n\log d.\label{e:paired}
+\end{align}
+Consequently
+\[
+ E^\infty(T\otimes\bar T)<E^\infty(T)+E^\infty(\bar T).
+\]
+The three measures actually coincide on every tensor product
+of copies of $T$ and $\bar T$, in any proportions.
+\end{theorem}
+
+The distinction between nonadditivity at one copy and
+nonadditivity after regularization is essential. For background
+on the former and on the use of symmetry to identify the
+three measures, see Zhu, Chen and Hayashi \cite{ZCH}.
+In particular, the symmetry step below is a pure-state instance
+of their Propositions 1 and 3. Our use of ten parties leaves
+open the additivity question for regularized relative entropy
+with respect to bipartite separability.
+
+\begin{theorem}\label{t:convert}
+Every trace-nonincreasing separable operation $\Lambda$ from
+$n$ copies to $m$ copies, with both $n,m\ge1$, satisfies
+\begin{equation}\label{e:conversion}
+ \left\langle\bar T^{\otimes m},
+       \Lambda\big((\ket T\!\langle T|)^{\otimes n}\big)
+          \bar T^{\otimes m}\right\rangle
+                 \le d^{n-m}\exp(-\kappa(n+m)).
+\end{equation}
+The same holds with $T,\bar T$ exchanged. This bounds the
+unconditional squared fidelity, including success probability
+in the case of a selected outcome. In particular, even at
+$m=\lfloor (1-\delta)n\rfloor$ for sufficiently small fixed
+$\delta>0$ the bound decays exponentially.
+\end{theorem}
+
+\begin{proof}[Proof of Theorem~\ref{t:convert} from \eqref{e:excess}]
+For a product Kraus operator $K=\bigotimes_j K_j$,
+writing out matrix entries gives
+\[
+   |\ip{\bar T^{\otimes m}}{K T^{\otimes n}}|
+            \le\eps(T^{\otimes(n+m)})\prod_j\|K_j\|_2 ,
+\]
+where the norms on the right are Hilbert--Schmidt. Indeed the
+coefficient tensor contracted against the vectorizations of the
+$K_j$ is a product of $n+m$ copies of $T$, with no conjugation
+on those copies. Sum the squares and use
+$\sum_K\|K\|_2^2\le\tr I=d^{2n}$. This proves the estimate,
+including for local operations and classical communication
+and their limits. Complex conjugation preserves all norms.
+\end{proof}
+
+A catalyst with total dimension $\exp(o(n))$ cannot prevent
+exponential decay at these rates, even allowing it to be spent.
+Indeed its input is dominated by its total dimension times
+the product maximally mixed state. Apply positivity, discard
+the auxiliary outputs and use \eqref{e:conversion}. In contrast,
+the two pure states have the same Schmidt coefficients for every
+bipartition, by conjugation.
+
+\section{Five registers}
+
+Write $F=\F_7$, $\epp(t)=\exp(2\pi\mathrm i t/7)$ and
+$H=\C^7$ in its coordinate basis indexed by $F$. Put
+\[
+ M=I_3-\tfrac23\mathbf1\mathbf1^{\mathsf T}
+   =\begin{pmatrix}5&4&4\\4&5&4\\4&4&5\end{pmatrix}
+                                          \quad\text{over }F .
+\]
+This matrix is orthogonal, and every entry and every two by
+two minor is nonzero. Let $U_M\ket x=\ket{Mx}$ for $x\in F^3$,
+and use
+\begin{align*}
+ \CZ\ket{a,b}&=\epp(ab)\ket{a,b},&
+ V&=(\CZ\otimes I)U_M,\\
+ D\ket t&=\epp(t^3)\ket t,&
+ \FT\ket t&=7^{-1/2}\sum_u\epp(ut)\ket u .
+\end{align*}
+The unitary $U$ on five registers is given by three steps.
+\begin{enumerate}
+ \item Apply $V$ to the first three inputs. Keep the first
+ two outputs and call the third register the middle register.
+ \item Apply $\FT D$ to the middle register.
+ \item Apply $V^\dagger$ to the last two input registers
+ followed by the middle register, giving the last three outputs
+ in that order.
+\end{enumerate}
+Use the normalized vector
+\begin{equation}\label{e:T}
+          T=d^{-1/2}\sum_{a\in F^5}\ket a\otimes U\ket a,
+                                \qquad d=7^5 .
+\end{equation}
+Each of its ten registers is a separate party.
+
+For $n$ copies define $b_n$ as the maximum absolute amplitude
+of $U^{\otimes n}$ from a product of five unit vectors
+to a product of five unit vectors. Each vector is in
+$H^{\otimes n}$. Our main estimate is
+\begin{equation}\label{e:b}
+                         b_n^2\le e^{-\kappa n}.
+\end{equation}
+Indeed $\eps(T^{\otimes n})=d^{-n/2}b_n$ since the input
+is conjugated in passing to the vectorization.
+For $U\otimes\bar U$ the corresponding amplitude is exactly
+one, by taking a maximally entangled vector between copies
+in each laboratory. Their product is carried to the analogous
+product on the output by unitarity. The same fact holds on
+all powers. Thus \eqref{e:b} gives \eqref{e:excess} and
+\eqref{e:paired} for $\Gl$.
+
+
+\section{Local symmetry of the vector}
+
+We prove that a compact group of product unitaries has
+fixed space exactly $\C T$. For a unitary $O$ on the output
+registers let $P=U^\dagger O U$. Then
+$\bar P\otimes O$ fixes $T$. We will use product $O$ for
+which $P$ is also a product. It suffices that the chosen
+$O$ generate the full matrix algebra. In fact, a vector
+represented by the matrix $Z$ in place of $U$ is fixed
+exactly when $OZP^\dagger=Z$, or equivalently $ZU^\dagger$
+commutes with $O$. Take the closure of the group generated
+by the resulting local symmetries, which stays inside the
+compact group of product unitaries.
+
+Let $X\ket t=\ket{t+1}$ and $Z_0\ket t=\epp(t)\ket t$.
+Call scalar multiples of products of $X$ and $Z_0$ Pauli
+operators (using unit scalars), with tensor products understood
+on more registers. Conjugation by $U_M,\CZ,\FT$ preserves
+these operators, as is checked on shifts and characters.
+We can use every Pauli operator on the first two outputs with
+identity elsewhere, since pulling it back through $V$ gives
+a product. For a Pauli operator $Q$ on the final three
+outputs, pull it back through $V^\dagger$ and then through
+$\FT D$ on the middle register. This gives Paulis on the
+last two inputs and a product $C_\lambda Q_0$ on the
+middle register, where $Q_0$ is Pauli and
+\[
+ C_\lambda\ket t=\epp(\lambda t^2)\ket t .
+\]
+Indeed $t^3-(t+a)^3$ is quadratic for a shift by $a$.
+Choose
+\[
+                   O=C_\lambda\otimes C_\lambda\otimes Q
+\]
+using this same coefficient. Pulling back the remaining
+three quadratic phases through $V$ preserves their product,
+since $\CZ$ is diagonal and $M$ is orthogonal. The remaining
+Pauli pulls back to a product. This verifies the required
+property of $P$. The first two output algebras already
+allow us to undo the two compensating phases in the algebra
+generated by $O$. We obtain all Paulis on the five outputs,
+as required.
+
+The conjugate group works for $\bar T$. On any tensor
+product of such vectors use independent groups on the
+different factors, still local after regrouping. Their
+fixed space is the product line, since group averaging
+of vectors is orthogonal projection onto the fixed space.
+To recall the consequence, let $v$ be such a product
+and let $u$ be an optimizing product vector for $\eps(v)$.
+Average the pure state of $u$ over the group. The resulting
+separable state $\sigma$ commutes with the group and hence
+preserves the fixed line, with eigenvalue $\eps(v)^2$.
+Thus $\Er(v),\Rob(v)\le -2\log\eps(v)$. For any separable
+$\tau$ one has $\ip v{\tau v}\le\eps(v)^2$, which yields
+the reverse inequalities by concavity of the logarithm
+and by the defining order bound, respectively.
+
+This also identifies the projective tensor norm
+$\pi(v)=\inf\sum_j |c_j|$ over decompositions into unit
+product vectors with coefficients $c_j$. Pairing with $v$
+gives $\pi(v)\ge1/\eps(v)$. Averaging $u$ itself gives
+$\ip v u v$, of projective norm at most one by convexity.
+Therefore $\pi(v)=1/\eps(v)$ throughout the same family.
+In particular the asymptotic projective norm
+$\lim_n\pi(v^{\otimes n})^{1/n}$ fails multiplicativity too.
+
+\section{A purity estimate with three inputs}
+
+Here we explain how a large transition forces a precise local
+structure. We adapt the argument for five linear images in
+\cite{Complex}. Its graph lemma uses the polynomial
+Freiman--Ruzsa theorem over $\F_7$ \cite{GGMT}.
+For $0<\eta\le1$ write $a\lesssim_\eta b$ for
+$a\le c(2/\eta)^C b$ with absolute $c,C>0$, and
+$a\asymp_\eta b$ for the two inequalities.
+Write $O(\Delta)$ for bounds by an absolute constant
+times $\Delta=\log(2/\eta)$. Thus a loss of $O(\Delta)$
+linear dimensions costs only a polynomial factor.
+
+Put $E=F^n$, $N=7^n$ and $G=E\oplus E$. For $s=(a,b)\in G$
+write
+\[
+ W(s)\ket u=\epp(b\cdot(u+a/2))\ket{u+a},
+ \qquad [s,s']=a\cdot b'-b\cdot a' .
+\]
+Then $W(s)W(s')=\epp(-[s,s']/2)W(s+s')$. For a unit
+vector $x$ set $f_x(s)=|\ip x{W(s)x}|^2$. Orthogonality
+of the Weyl matrices gives
+$0\le f_x\le1$ and $\sum_s f_x(s)=N$.
+A Lagrangian $L$ is an $n$-dimensional subspace of $G$
+with zero alternating form. Its commuting matrices form a
+representation of $L$, with every character occurring once
+since the trace vanishes off zero. Write $\mathcal B_L$
+for an orthonormal joint eigenbasis. A \emph{stabilizer
+vector} is a unit member of such a basis, allowing phases.
+
+\begin{lemma}\label{l:inverse}
+Suppose the first two outputs of
+$U_M^{\otimes n}(x_1\otimes x_2\otimes x_3)$ have joint
+purity at least $\eta^4$, with all $x_i$ unit.
+Then there is a common Lagrangian $L$ such that each $x_i$
+has squared overlap $\gtrsim_\eta 1$ with some member of
+$\mathcal B_L$.
+\end{lemma}
+\begin{proof}
+In the expansion of the purity, the pullback of the first
+two output Weyl labels $s,t$ has labels
+$M_{1i}s+M_{2i}t$ at the three inputs, since $M$ is
+orthogonal. Any two of these three forms give invertible
+coordinates and the third is a linear combination of
+them with both coefficients nonzero. Absorbing nonzero
+field scalars in the arguments of the first two functions,
+the purity inequality reads
+\[
+   \sum_{s,t} f_{x_1}(\alpha s) f_{x_2}(\beta t)
+                         f_{x_3}(s+t)\ge\eta^4 N^2
+\]
+for some $\alpha,\beta\ne0$. Indeed the sum of squared
+Weyl expectations on two outputs is $N^2$ times their
+joint purity. Removing terms with any factor below
+$\eta^4/6$ leaves at least $\eta^4 N^2/2$ pairs because
+any two factors have total product sum $N^2$.
+
+Each of the three images of the retained pairs has size
+at most $6N/\eta^4$. The graph lemma of
+\cite[Lemma~3.1]{Complex} gives a subspace
+$W\le G$ of size $\asymp_\eta N$ and two cosets such
+that $\gtrsim_\eta N^2$ pairs remain in their product.
+Consequently each $f_{x_i}$ has mass $\gtrsim_\eta N$
+on a coset of $W$, since field scaling preserves $W$
+and all fibers have size at most $|W|$ there.
+
+Here is the remaining argument, including the passage from
+an arbitrary space to a Lagrangian. If the form on $W$
+has rank $2r$, averaging $\ket x\!\langle x|$ under
+conjugation by $W(u)$ for $u\in W$ gives a density
+operator $A$ commuting with all those matrices.
+Any nonzero eigenspace has dimension at least $7^r$.
+Choose $r$ symplectic pairs in $W$, diagonalize the first
+members on this eigenspace, and apply the second members
+to obtain $7^r$ distinct joint eigencharacters.
+Therefore
+\[
+ \sum_{s\in a+W} f_x(s)=
+       |W|\ip{W(a)^\dagger x}{A W(a)^\dagger x}
+                                  \le |W|7^{-r}.
+\]
+This gives $r=O(\Delta)$. The radical of $W$ has
+dimension $n-O(\Delta)$ and extends to a Lagrangian $L$
+by adjoining orthogonal vectors while the dimension is
+below $n$. Each old coset is covered by $\lesssim_\eta 1$
+cosets of $L$. For each $x_i$ some new coset still carries
+$\gtrsim_\eta N$ mass. This time the average $A$ is
+diagonal in $\mathcal B_L$ with eigenvalues the squared
+basis coefficients, so the same identity proves the lemma.
+\end{proof}
+
+\paragraph{Two facts about these bases.}
+For $L,L'$ Lagrangians, a vector in $\mathcal B_L$
+has all its nonzero squared overlaps with $\mathcal B_{L'}$
+equal to $|L\cap L'|/N$. Indeed the rank-one character
+projector is $N^{-1}\sum_{s\in L}\overline{\chi(s)}W(s)$.
+Take the trace of the product of two such projectors and
+use character orthogonality on the intersection.
+Also $U_M^{\otimes n}$ sends a tensor of three members of
+$\mathcal B_L$ to such a tensor up to phase. The Weyl
+labels in $L^3$ are preserved as a set because $M$ acts
+by the same linear combinations on both halves.
+
+For unit $x_i,z_1,z_2$ put
+\[
+ \xi(x,z)=(\langle z_1|\otimes\langle z_2|\otimes I)
+             V^{\otimes n}(x_1\otimes x_2\otimes x_3).
+\]
+The amplitude whose maximum defines $b_n$ is
+\begin{equation}\label{e:transition}
+   \left|\left\langle \xi(y,w),(\FT D)^{\otimes n}
+                                 \xi(x,z)\right\rangle\right|.
+\end{equation}
+Here $w_1,w_2$ are the two additional inputs and $z_1,z_2$
+are the first two output vectors. If this is at least
+$\eta$, then both $\xi$ have norm at least $\eta$.
+The first two outputs on either side have joint purity at
+least $\eta^4$, since a rank-one expectation of their
+density matrix is at least $\eta^2$. Their joint purity
+is unchanged by the controlled phase.
+
+\begin{lemma}\label{l:replace}
+Starting with amplitude at least $\eta$, one can replace
+the $x_i$ by members of a common basis $\mathcal B_L$,
+and the $y_i$ by members of a common basis $\mathcal B_{L'}$,
+retaining amplitude $\gtrsim_\eta 1$ in \eqref{e:transition}.
+\end{lemma}
+\begin{proof}
+Fix all but one of these six vectors. Before absolute value
+the amplitude is a linear or conjugate-linear functional
+$\Lambda$ of the remaining vector. For a unit vector $u$
+one has $|\Lambda(v)|=\|\Lambda\|\,|\ip u v|$ identically.
+Its norm is at least the current amplitude. At the maximizing
+argument $u$ apply Lemma~\ref{l:inverse} on this side.
+Some stabilizer vector has squared overlap with $u$
+bounded below by a polynomial in the current amplitude.
+Substitute that vector and repeat. Six substitutions
+retain a polynomial lower bound.
+
+Apply Lemma~\ref{l:inverse} once more to each side.
+Each current stabilizer vector has some squared coefficient
+$\gtrsim_\eta 1$ in the resulting common basis. By the
+intersection formula above each expansion has
+$\lesssim_\eta 1$ nonzero terms, all bounded by one.
+Expand \eqref{e:transition} and select a largest term by
+the triangle inequality.
+\end{proof}
+
+
+\section{Two constraints on the central matrix element}
+
+We describe the position support of a stabilizer vector
+and the effect of the two diagonal phases. All orthogonal
+complements within $E$ now use the usual dot product.
+
+\begin{lemma}\label{l:position}
+Let $P,Q\le E$ be the first and second coordinate projections
+of $L$. Every member of $\mathcal B_L$ is, up to a scalar
+phase, of the form
+\[
+       |P|^{-1/2}\sum_{a\in a_0+P}\epp(q(a))\ket a
+\]
+for a polynomial $q$ of degree at most two. Also
+$Q\supseteq P^\perp$, and the position space after applying
+$(\FT^\dagger)^{\otimes n}$ is $Q$.
+If two members are used as inputs to $\CZ^{\otimes n}$,
+the largest product amplitude at its output is $7^{-r/2}$,
+where $r$ is the rank of the dot product on $P$.
+\end{lemma}
+\begin{proof}
+The elements $(0,b)$ in $L$ have $b$ ranging over $P^\perp$
+by orthogonality and dimensions. Their eigenvalues restrict
+the support to one coset of $P$. Translation by each $a\in P$
+appears in $L$ with a phase, so the support is this whole
+coset and the absolute values are constant. Choose a linear
+section $a\mapsto (a,Ba)\in L$. The form $a\cdot Bb$ on
+$P$ is symmetric. If the eigenvalue at this section is
+$\epp(\lambda(a))$, with $\lambda$ linear, the ratio of
+the coefficient at $a_0+a$ to that at $a_0$ is
+\[
+         \epp\big(Ba\cdot a_0+\tfrac12 Ba\cdot a-\lambda(a)\big).
+\]
+Extend the resulting polynomial to $E$ by a linear complement.
+The Fourier assertion follows by conjugating the Weyl matrices,
+which exchanges the two halves up to sign.
+
+After the controlled phase, use local translations and
+diagonal unitaries to reduce the matrix of coefficients to
+$|P|^{-1}(\epp(a\cdot b))_{a,b\in P}$. The row inner products
+are $1/|P|$ for rows with difference in the radical and
+zero otherwise. The nonzero squared singular values are
+therefore all $7^{-r}$, proving the assertion.
+\end{proof}
+
+\begin{lemma}[Cubic cancellation]\label{l:cubic}
+There is an absolute $\theta<1$ with the following property.
+Let $R=R^\perp\le E$ and let $A$ be an affine subspace of
+a translate of $R$, of codimension $s$ in that translate.
+For every polynomial $q$ of degree at most two,
+\[
+      \left|\EE_{u\in A}\epp\Big(\sum_i u_i^3+q(u)\Big)\right|
+                                  \le 7^s\theta^n .
+\]
+\end{lemma}
+\begin{proof}
+This is the cubic form of the disjoint-minors argument
+in \cite{Quartic}. We include the details of the change
+in degree. Translation only changes the lower terms.
+The indicator of the restriction on $R$ is a sum of $7^s$
+characters with coefficients of absolute value $7^{-s}$.
+Thus the result for $R$ suffices by renormalization.
+
+Write $n=2k$ and $R=\{(x,xB):x\in F^k\}$ in systematic
+coordinates after a permutation, with $BB^{\mathsf T}=-I$.
+By \cite[Lemma~2.1]{Quartic} there are disjoint row sets
+$I_1,I_2$ and a column set $J$, of equal size $t\ge k/9$,
+with $B_{I_1,J},B_{I_2,J}$ both invertible.
+Apply three additive differences on $R$ by repeated
+Cauchy--Schwarz. The eighth power of the bias is at most
+\[
+ \EE_{a,b,c\in R}\epp(6\textstyle\sum_i a_i b_i c_i)
+       =\Pr_{a,b\in R}(ab\in R)
+       =\EE_{x\in F^k}
+           7^{-\rk(\operatorname{diag}(x)B-
+                                      B\operatorname{diag}(xB))}.
+\]
+Here $ab$ denotes entrywise product. Orthogonality gives
+the first equality, and for $a=(x,xB)$ the condition on
+$b=(y,yB)$ is membership of $y$ in the left kernel of the
+displayed matrix.
+
+The rows in $I_1$ with $x_i=0$ and columns in $J$ with
+$(xB)_j\ne0$ select a submatrix of $B_{I_1,J}$ up to
+nonzero column scalings. The masks are jointly independent
+with probabilities $1/7$ and $6/7$ because $x_{I_1}$
+and $(xB)_J$ are jointly uniform by invertibility on $I_2$.
+After selecting the rows, choose as many pivot columns
+as selected rows. Each selected pivot gives one unit of
+rank in the lower bound. The expectation is thus at most
+$(1-(1/7)(6/7)^2)^t$, which proves the claim with
+$\theta=(1-36/343)^{1/144}$.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{e:b}]
+First assume $4\mid n$. Start at amplitude $\eta>0$ and
+make the replacements from Lemma~\ref{l:replace}.
+Write $P,P'$ for the position projections of $L,L'$,
+respectively. After the orthogonal gates, the first two
+vectors on each side are again in the corresponding basis.
+The controlled phases meet separate unit vectors on both
+outputs. Each of the two resulting scalar products and the
+remaining central matrix element must have magnitude
+$\gtrsim_\eta 1$, since all three are at most one.
+By Lemma~\ref{l:position} the two dot-product ranks are
+$O(\Delta)$. Thus
+\[
+          \dim P,\dim P'\le n/2+O(\Delta)
+\]
+since $\dim(P\cap P^\perp)\le n-\dim P$, and similarly
+for $P'$.
+
+In the central matrix element move the Fourier transform
+to the second vector. Its new position projection $Q'$
+contains $(P')^\perp$, so $\dim Q'\ge n/2-O(\Delta)$.
+The absolute value of this matrix element is at most
+\[
+ \frac{|(a+P)\cap(b+Q')|}{\sqrt{|P||Q'|}}
+          \le 7^{-|\dim P-\dim Q'|/2}
+\]
+for the pertinent translates. It follows that the two
+dimensions and the dimension of their intersection are all
+$n/2+O(\Delta)$. In particular the intersection of the
+translates is nonempty, and its direction space
+$P\cap Q'$ contains
+\[
+                   W=P\cap P^\perp\cap Q',
+                    \qquad \dim W=n/2-O(\Delta).
+\]
+Extend this totally isotropic space to a self-dual space
+$R$ in $E$. For completeness the vectors $(1,0,3,2)$
+and $(0,1,-2,3)$ span a self-dual plane over $F$.
+Direct sums give one self-dual space $R_0$ for $4\mid n$.
+To adjoin an isotropic $v\notin R_0$ replace $R_0$ by
+$(R_0\cap v^\perp)+Fv$, which retains all its vectors
+orthogonal to $v$. Iterate along a basis of $W$.
+
+The central matrix element is an average of the cubic
+phase with a quadratic correction over the intersection
+of the translates, times a scalar of modulus at most one,
+by Lemma~\ref{l:position}. Split this intersection into
+cosets of $W$. Each is an affine subspace of a translate
+of $R$ of codimension $O(\Delta)$. Lemma~\ref{l:cubic}
+bounds the absolute value by $7^{O(\Delta)}\theta^n$.
+Combining the bounds gives $c\eta^C\le\theta^n$
+for absolute $c,C>0$.
+
+For arbitrary $n$ take $\eta=b_{mn}\ge b_n^m$ with
+$m$ a multiple of four and let $m$ tend to infinity.
+This gives $b_n\le\theta^{n/C}$, as required.
+Together with Section~3 this proves Theorem~\ref{t:main}.
+\end{proof}
+
+
+\section{Losing one party}
+
+\begin{corollary}\label{c:mixed}
+Let $\rho$ be the state obtained by tracing out any one
+of the ten parties of $T$. Both $\Er^\infty$ and
+$\Rob^\infty$ are strictly subadditive on $\rho,\bar\rho$,
+with the same gap as for $T,\bar T$.
+\end{corollary}
+\begin{proof}
+Let $v$ be any product of copies of $T,\bar T$,
+regrouped by party. Write $A$ for the party to be lost,
+$a$ for its dimension, and $B$ for the remaining parties.
+Since these are vectorized unitaries, the marginal on
+$A$ is $I/a$ and the marginal on $B$ is $P/a$ for a
+rank-$a$ projector $P$.
+
+Take the group of local unitary tuples fixing $v$.
+It is compact with a one-dimensional invariant space
+by Section~3. Its representation on $A$ is irreducible,
+since an invariant proper nonzero subspace would give a
+commuting projector and hence a second fixed vector by
+acting on $v$. Full Schmidt rank on $A$ ensures the two
+vectors would be independent. Identifying invariant
+vectors with intertwining maps from the conjugate of $A$
+into $B$, the range of $P$ is therefore irreducible of
+multiplicity one.
+
+The largest expectation of $P$ on products across the
+remaining parties is $a\eps(v)^2$ by optimizing the last
+vector on $A$. Twirl an optimizing product state on $B$.
+By irreducibility and multiplicity one this separable
+state preserves the range of $P$ and restricts to
+$\eps(v)^2 I$ there. Consequently
+\[
+            \Er(P/a)=\Rob(P/a)=-\log(a\eps(v)^2).
+\]
+Indeed the reverse bounds follow by the binary measurement
+of $P$ or directly by concavity of the logarithm on the
+support and the defining order bound. The subtracted term
+$\log a$ is additive over factors, which proves the claim.
+\end{proof}
+
+\section{Returning a catalyst}\label{s:catalyst}
+
+We give a general way of turning a family of bounds for
+uncatalyzed transformations into a one-use bound with a
+correlated catalyst. The dependence on the logarithm of
+the catalyst dimension is linear in its return error.
+
+\begin{theorem}\label{t:catalysis}
+Fix an input state, an output success effect and numbers
+$A\ge0,B>0$. Suppose for every $k\ge1$ and $1\le j\le k$
+every trace-preserving separable operation on $k$ input
+copies has probability at most $\exp(kA-jB)$ of passing
+the success effect on all of $j$ designated output
+registers. The registers may be correlated.
+
+Take any trace-preserving separable protocol on one input
+and an independent auxiliary state $\omega$ of total
+dimension $D_0$, returning a state $\omega'$ on that
+space, possibly correlated with the output. Write
+$\delta=\|\omega'-\omega\|_1/2$ and let $f$ be its
+success probability. Then
+\begin{equation}\label{e:potential}
+ f B\le A+h_2(f)+\delta\log D_0+
+     (1+\delta)\log(1+\delta)-\delta\log\delta ,
+\end{equation}
+where $h_2(f)=-f\log f-(1-f)\log(1-f)$ and $0\log0=0$.
+\end{theorem}
+
+\begin{proof}
+With the input fixed, evaluate the output effect and its
+complement, discarding the output, to get two completely
+positive maps $\Phi_1,\Phi_0$ on the auxiliary system.
+Their sum is trace preserving. For $0<q<1$ put
+\[
+   \Psi=(1-q)\Phi_0+q e^B\Phi_1 .
+\]
+For an arbitrary auxiliary state $\tau$ we claim
+\begin{equation}\label{e:iteration}
+                 \tr\Psi^k(\tau)\le D_0 e^{kA}.
+\end{equation}
+Indeed, for each term in the expansion, perform $k$ rounds
+with fresh inputs and the returned auxiliary system.
+Do not feed the test outcomes back. All tests may therefore
+be deferred to the end, even though the tests themselves
+need not be separable. For a specified pattern with $j$
+successes its probability is at most that of the designated
+successes alone. Replacing $\tau$ by the maximally mixed
+product state costs a factor at most $D_0$ by positivity.
+The resulting operation on the inputs is separable.
+Hence the pattern probability is at most $D_0 e^{kA-jB}$,
+also valid for $j=0$. Sum with the expansion weights.
+
+Fix $t>0$. The positive operator
+\[
+       Y=\sum_{k\ge0} e^{-k(A+t)}(\Psi^*)^k(I)
+\]
+converges in norm, with
+$I\le Y\le D_0(1-e^{-t})^{-1}I$ by \eqref{e:iteration}.
+It satisfies $\Psi^*(Y)\le e^{A+t}Y$.
+The map $(Z_0,Z_1)\mapsto\Phi_0^*(Z_0)+\Phi_1^*(Z_1)$
+is unital completely positive on the direct sum. Apply
+operator Jensen for $\log$ to $((1-q)Y,q e^B Y)$ and
+use operator monotonicity to obtain
+\[
+ \Phi_0^*(\log Y+\log(1-q)I)
+       +\Phi_1^*(\log Y+(B+\log q)I)
+              \le\log\Psi^*(Y)\le\log Y+(A+t)I .
+\]
+Taking the expectation at $\omega$ bounds $fB$ by
+\[
+ A+t-f\log q-(1-f)\log(1-q)
+                 +\tr(\omega-\omega')\log Y .
+\]
+The last term is at most
+$\delta\log(D_0/(1-e^{-t}))$ by the spectral range.
+Choose $q=f$ by a limit at the endpoints, and
+$t=\log(1+\delta)$ by a limit at zero.
+\end{proof}
+
+Apply Theorem~\ref{t:catalysis} to batches of $n$ copies
+of $T$ and the projection onto $m$ copies of $\bar T$,
+with
+\[
+     A=n(\log d-\kappa),\qquad B=m(\log d+\kappa).
+\]
+We may decrease $\kappa$ to make $A\ge0$.
+The hypothesis follows from Theorem~\ref{t:convert}
+by discarding all untested outputs. With exact marginal
+return, even unbounded catalyst dimensions along a sequence
+cannot give fidelity tending to one above the rate
+$(\log d-\kappa)/(\log d+\kappa)$. For exact independent
+return, iteration gives the stronger exponential bound
+\eqref{e:conversion} itself. Indeed $k$ batches have joint
+success $f^k$ and one can spend the initial factor $D_0$
+just once before taking $k$th roots.
+
+At $m=n$, high fidelity with approximate marginal return
+requires $\delta\log D_0=\Omega(n)$. This order is attainable.
+Take a uniform mixture over $j=1,\ldots,K$ of an auxiliary
+list of $K$ batches with $j$ target batches followed by
+$K-j$ blank product batches. Locally output the first batch,
+shift the list and append a blank. Discard the original
+input. The returned list has trace distance at most $1/K$
+from the original mixture by cancellation of the common
+terms, while $\log D_0=2Km\log d$. Thus the order in the
+dimension-error tradeoff is sharp.
+
+\paragraph{Finite checks.}
+The script \path{nonadditivity_check.py} verifies the local
+phase compensation on Pauli generators, the small symplectic
+spaces in the purity argument and the cubic difference count
+on self-dual planes, all by exact arithmetic. The asymptotic
+bounds use the proofs.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{ZCH}
+H. Zhu, L. Chen and M. Hayashi, \emph{Additivity and
+non-additivity of multipartite entanglement measures},
+\href{https://arxiv.org/abs/1002.2511v5}{arXiv:1002.2511v5}.
+\bibitem{Complex}
+\emph{Complex product tests can lose an exponential factor},
+companion \path{conjugation.tex}, especially Lemma~3.1.
+\bibitem{GGMT}
+W. T. Gowers, B. Green, F. Manners and T. Tao,
+\emph{Marton's conjecture in abelian groups with bounded torsion},
+\href{https://arxiv.org/abs/2404.02244v2}{arXiv:2404.02244v2}.
+\bibitem{Quartic}
+\emph{Exponential cancellation of a quartic phase on self-dual codes},
+companion \path{../clocks/quartic.tex}, Lemma~2.1.
+\end{thebibliography}
+\end{document}

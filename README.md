@@ -74,3 +74,5 @@ The [MIT license](LICENSE) covers the code. The manuscript and PDF use [CC BY 4.
 ## Additional draft — 26 December 2026 UTC
 
 - [Vanishing classical capacities and perfect joint communication](research-drafts/vanishing-classical-capacities-2026-12-26/README.md): a family of channels with vanishing individual capacities but asymptotically optimal one-use joint zero-error transmission relative to the first output size. Research draft.
+
+- [Regularized entanglement, conjugate tests and quantum communication costs](research-drafts/regularized-entanglement-2026-12-26/README.md): PPT bipartite nonadditivity at nearly maximal factor-two savings, logarithmic sign-averaging amplification, triangle and qutrit separations, all-power estimates, and quantum communication tradeoffs. Dated research drafts and source audit, exact originals; fresh full-proof verification not claimed.

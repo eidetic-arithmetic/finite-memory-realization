@@ -1,0 +1,628 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.97in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,allcolors=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\F}{\mathbb F}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Sep}{\operatorname{Sep}}
+\newcommand{\psdr}{\operatorname{rank}_{\rm psd}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\setlength{\emergencystretch}{1em}
+\newcommand{\Er}{E_{\rm R}}
+\newcommand{\E}{\mathsf E}
+\newcommand{\I}{\mathcal I}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\HS}{{\rm HS}}
+\newcommand{\Pair}{\mathcal P}
+\newcommand{\bra}[1]{\langle #1|}
+\title{Nonadditivity of the regularized relative entropy of entanglement\\[3pt]
+\large Bipartite states with positive partial transpose and nearly maximal savings}
+\author{Jason Gray mathematics programme}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\vspace{-2em}
+\begin{abstract}
+We construct bipartite states for which the regularized
+relative entropy of entanglement of the state together with
+its complex conjugate differs from that of just one of them
+by a quantity tending to zero, while both individual values
+tend to infinity. The states have maximally mixed marginals
+and positive definite partial transpose. Their individual
+regularized relative entropies approach the full mutual
+information. For a real state the upper bound is half.
+Reading one local classical bit can nearly double the
+regularized relative entropy in both outcomes. Yet the rate
+at which the state can be converted to its conjugate by
+separable operations can be made arbitrarily small.
+The proof uses a single test whose deviation from the
+identity has small matrix elements between product vectors
+in every tensor power. Two local control bits make
+positivity, partial transpose and all tensor powers compatible.
+\end{abstract}
+
+\section{Two laboratories}
+
+We use finite-dimensional complex Hilbert spaces, natural
+logarithms and von Neumann entropy $S$. All tensor products
+group Alice's registers together and Bob's together. Denote
+the separable states by $\Sep$ and put
+\[
+ \Er(\rho)=\min_{\sigma\in\Sep}D(\rho\Vert\sigma),
+ \qquad \E(\rho)=\Er^\infty(\rho)
+    =\lim_{n\to\infty}\frac{\Er(\rho^{\otimes n})}{n},
+ \qquad \I(\rho)=S(\rho_A)+S(\rho_B)-S(\rho).
+\]
+Here $D$ is quantum relative entropy. The first two
+functionals are subadditive under tensor products by
+using product comparisons. Thus the limit exists and
+$\E$ is homogeneous on integer powers. Conjugation in
+product bases preserves all three functionals. For
+$\Pair(\rho)=\E(\rho\otimes\bar\rho)$ we have
+\begin{equation}\label{e:sandwich}
+ \E(\rho)\le\Pair(\rho)\le
+                  \min\{2\E(\rho),\I(\rho)\}.
+\end{equation}
+The first inequality follows by discarding and the last
+bound by mutual information is the determinant theorem
+of the companion paper \cite[Theorem~1.1]{Pair}.
+In particular $\E\le\I/2$ if $\rho$ is locally unitarily
+equivalent to $\bar\rho$.
+
+\begin{theorem}\label{t:main}
+There are absolute constants $c,a>0$ and states $\rho$
+in unbounded local dimensions $q$ on $\C^q\otimes\C^q$
+with both marginals $\id/q$ such that, writing $L=q^2$
+and $\Gamma$ for partial transpose on Bob,
+\begin{align}
+  \tfrac12\id\ \le\ L\rho,\ L\rho^\Gamma\
+                        &\le\ \tfrac32\id,\label{e:flat}\\
+  c\le \I(\rho)&\le\log(3/2),\notag\\
+  \I(\rho)-q^{-a}\le \E(\rho)&\le\Pair(\rho)\le\I(\rho).
+                                                \label{e:nearly}
+\end{align}
+For $Y=L\rho$, for all $n\ge1$,
+\begin{equation}\label{e:moment}
+   \max_{\sigma\in\Sep}\tr \sigma Y^{\otimes n}
+                                       \le \exp(n q^{-a}).
+\end{equation}
+\end{theorem}
+
+In particular, the regularized relative entropy of
+entanglement is \emph{not fully additive}. It fails
+already on pairs of positive-partial-transpose (PPT)
+states which are conjugates of one another. The relative
+saving compared with the sum approaches $1/2$, the largest
+possible by discarding. This answers the additivity
+question for the separable comparison set highlighted
+in \cite[Introduction]{BRT}. The distinction from
+entanglement cost is important. Wang~\cite{Wang}
+proves extensive nonadditivity for the asymptotic cost
+in Bell pairs under local operations and classical
+communication (LOCC). Our argument concerns the
+regularized relative entropy and uses different states
+and estimates.
+
+\begin{corollary}\label{c:scaling}
+There are full-rank PPT states $\tau_j$ such that
+\[
+ \E(\tau_j)\longrightarrow\infty,\qquad
+ 0\le \Pair(\tau_j)-\E(\tau_j)\longrightarrow0 .
+\]
+For these states $\E(\tau_j)/\I(\tau_j)\to1$. One can
+also arrange $\E(\rho)/\I(\rho)\to1$ in
+Theorem~\ref{t:main} while both $L\rho$ and $L\rho^\Gamma$
+converge to the identity in operator norm, if the constant
+lower bound on $\I$ is dropped.
+\end{corollary}
+\begin{proof}
+For the first assertion take $\tau_j=\rho^{\otimes
+\lfloor q^{a/2}\rfloor}$ along the family. For the last
+assertion we vary a parameter in the proof below.
+\end{proof}
+
+We give the construction in Section~\ref{s:construction}.
+Section~\ref{s:flags} determines the dependence on
+the relative frequencies of the two states up to a
+vanishing error per copy and gives the consequences for
+local measurements. Section~\ref{s:convert} proves an
+exponential converse for conversion by separable operations
+and a bound allowing correlated catalysts.
+
+\section{From an adjoint pair to a positive test}\label{s:construction}
+
+For a matrix $U$ acting on $\C^d\otimes\C^d$ let
+\[
+ b(U)=\max_{\|x\|=\|y\|=\|z\|=\|w\|=1}
+                  |\bra{z,w}U\ket{x,y}|.
+\]
+Write $U_0'=U$ and $U_1'=U^\dagger$.
+The essential point about the following input is the
+simultaneous bound on every list of orientations, including
+lists with equal numbers of both.
+
+\begin{lemma}\label{l:gate}
+There is a constant $\eta>0$ such that for unbounded $d$ one
+can choose $V$ on $\C^d\otimes\C^d$ satisfying
+\begin{align}
+  \|V\|_{\op},\|V^\Gamma\|_{\op}
+       &\le1,\qquad \|V\|_\HS^2\ge d^2/10,\label{e:norm}\\
+  b\Big(\bigotimes_{j=1}^n V_{s_j}'\Big)
+       &\le d^{-\eta n}
+       \qquad(n\ge1,\ s\in\{0,1\}^n).
+                                                   \label{e:gate}
+\end{align}
+\end{lemma}
+\begin{proof}
+We spell out how the hypotheses of the two compression
+results fit together. Set $D=7^\ell$. On basis vectors
+indexed by $x,y\in\F_7^\ell$ put
+\[
+       U_0\ket{x,y}=\exp\Big(\frac{2\pi\mathrm i}7
+                       \sum_{j=1}^{\ell}x_j^5y_j\Big)
+                                  \ket{x+y,x-y}.
+\]
+Use the constants $\alpha,\gamma,u_0>0$ of
+\cite[Theorem~4.1]{Crossing}. Fix
+$0<u<\min(\alpha,u_0,1)$, let $C=7^{\lfloor u\ell\rfloor}$,
+$d=D/C$ and take four independent $D$ by $d$ matrices $G_i$
+of independent circular complex Gaussian entries of variance
+$1/D$. For
+\[
+             U=(G_3\otimes G_4)^\dagger U_0(G_1\otimes G_2)
+\]
+Theorem~1.1 of \cite{Compression} gives, with probability
+tending to one, simultaneous bounds
+$\|U\|_{\op},\|U^\Gamma\|_{\op}\le 3/C$ and
+$\|U\|_\HS^2\ge 0.9d^2/C^2$. Indeed the matrix of the
+underlying linear permutation has four nonzero entries
+and nonzero determinant, and $C$ grows faster than every
+fixed power of $\log d$.
+
+With probability tending to one, for a fixed absolute
+$K$ all four matrices satisfy
+\[
+ \|G_i\|_{\op}\le K,\qquad
+ \|\id_J G_i\|_{\op}\le K C^{-1/2}
+                         \quad(|J|\le D^{1-\alpha}),
+\]
+where $\id_J$ restricts the output to coordinates in $J$.
+For the first bound take $1/4$-nets on the two unit
+spheres with at most $9^{2(D+d)}$ pairs. Each scalar
+matrix element has tail $\Pr\{|Z|>x\}=\exp(-Dx^2)$.
+The supremum on the nets is at least half the norm.
+For the restrictions, the number of choices of $J$ and
+net vectors on the row side together is at most
+$\exp(O(D^{1-\alpha}\log D))=\exp(o(d))$. The column
+side still costs $9^{2d}$, while the tail at
+$K/(2\sqrt C)$ is $\exp(-K^2d/4)$. A sufficiently large
+absolute $K$ therefore works.
+
+Fix a realization satisfying both conclusions.
+Theorem~4.1 of \cite{Crossing} gives
+$b(\bigotimes_j U_{s_j}')\le C^{-(1+\gamma)n}$ uniformly
+in the entire list. Take $V=CU/3$ and any sufficiently
+small $\eta>0$ with $\eta<u\gamma/(1-u)$.
+\end{proof}
+
+Give each party a two-dimensional control register and
+put $q=2d$, $L=q^2$. In the order with the controls first let
+\begin{equation}\label{e:control}
+ W=\ket{00}\bra{11}\otimes V
+     +\ket{11}\bra{00}\otimes V^\dagger,\qquad
+             Y_t=\id+t W,\qquad \rho_t=Y_t/L.
+\end{equation}
+For $0<t\le1/2$ these are positive definite tests and
+states respectively. Indeed $W$ is an off-diagonal
+self-adjoint block matrix of norm $\|V\|_{\op}$ on the
+two active sectors and zero elsewhere. Under partial
+transpose the active sectors become $01,10$ and the
+block becomes $V^\Gamma$. Thus $\|W^\Gamma\|_{\op}\le1$.
+Both partial traces of $W$ vanish, and
+\begin{equation}\label{e:var}
+    \frac{\tr W^2}{L}=\frac{\|V\|_\HS^2}{2d^2}\ge1/20.
+\end{equation}
+
+\begin{lemma}\label{l:control}
+With $z=d^{-\eta}$, for every $n\ge1$,
+\[
+        b(W^{\otimes n})\le z^n,\qquad
+        h(Y_t^{\otimes n})\le(1+t z)^n,
+ \qquad h(X)=\max_{\sigma\in\Sep}\tr\sigma X .
+\]
+\end{lemma}
+\begin{proof}
+Resolve the two output vectors $x,y$ and the two input
+vectors $v,w$ according to their control strings. For a
+string $s$ let $s^*$ flip every bit. By \eqref{e:gate}
+the matrix element of $W^{\otimes n}$ is bounded in
+absolute value by
+\[
+ z^n\sum_s \|x_s\|\|y_s\|\|v_{s^*}\|\|w_{s^*}\|\le z^n .
+\]
+The sum is at most one by Cauchy--Schwarz on the first
+and third factors and the unit bounds on the others.
+Expand $Y_t^{\otimes n}$ over subsets of active copies.
+Tracing out the inactive copies leaves a separable state
+on the active ones, so the bound on the term with $k$
+active copies is $(tz)^k$. Sum over subsets.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+Write $e_t=\log(1+tz)$. Since the marginals are maximally
+mixed, we have
+\begin{equation}\label{e:bounds}
+ \I(\rho_t)=\tr\rho_t\log Y_t\ge t^2/60,
+ \qquad \E(\rho_t)\ge \I(\rho_t)-e_t .
+\end{equation}
+Indeed $(1+x)\log(1+x)\ge x+x^2/3$ for $|x|\le1/2$
+by the second derivative. Use $\tr W=0$ and
+\eqref{e:var}. For the other bound, measure
+$Y_t^{\otimes n}$ on $\rho_t^{\otimes n}$ and on any
+separable $\sigma$, obtaining laws $p,r$ on its
+positive eigenvalues. Relative entropy decreases under
+measurement. Tilting $r$ by the eigenvalue function $y$
+and using nonnegativity of relative entropy gives
+\[
+ D(\rho_t^{\otimes n}\Vert\sigma)\ge D(p\Vert r)
+ \ge \EE_p\log y-\log\EE_r y\ge n\I(\rho_t)-ne_t.
+\]
+Take the infimum, divide by $n$ and pass to the limit.
+Use \eqref{e:sandwich}, take $t=1/2$, $c=1/240$ and
+$0<a<\eta$, dropping finitely many dimensions so that
+$e_t\le q^{-a}$. The upper bound on $\I$ follows from
+$\|Y_t\|_{\op}\le3/2$. Finally $t=\sqrt z$ gives the last
+claim of Corollary~\ref{c:scaling} since
+$e_t/\I(\rho_t)\le60 z/t$.
+\end{proof}
+
+\paragraph{Complex product tests.}
+Put $h_\infty(Y)=\lim_n h(Y^{\otimes n})^{1/n}$ and
+$g(Y)=\sqrt{h(Y\otimes\bar Y)}$. The limit exists by
+supermultiplicativity for positive $Y$. For the same $t=1/2$,
+\[
+ h_\infty(Y_t)\le1+tz
+        <\sqrt{1+t^2/20}\le\sqrt{\tr(Y_t^2)/L}\le g(Y_t)
+\]
+for all sufficiently large $d$. For the last inequality
+each party submits a normalized maximally entangled
+vector between its two copies. Thus the complex
+repetition question of \cite[Section~1.1]{Nil} has a
+negative answer even for two laboratories. Scaling by
+$2/3$ gives an effect for which both outcomes are PPT.
+
+\paragraph{Other entanglement measures.}
+Taking trivial extensions in the definitions bounds
+squashed entanglement, classical squashed entanglement
+and conditional entanglement of mutual information by
+$\I/2$. The example therefore gives strict gaps from
+all three. For the regularized classical squashed
+entanglement $E_{\rm sq,c}^\infty$ the factor of two
+is sharp, since \cite[Theorem~1.1]{Pair} gives
+\[
+              \E(\rho)\le\Pair(\rho)
+                          \le 2E_{\rm sq,c}^\infty(\rho).
+\]
+Here $E_{\rm sq,c}$ is half the infimum of the average
+mutual information over ensembles of arbitrary mixed
+states with the given barycenter.
+
+\section{A local bit and two frequencies}\label{s:flags}
+
+For any state $\rho$ define
+\[
+ \chi_p(\rho)=p\ket0\bra0\otimes\rho+
+                    (1-p)\ket1\bra1\otimes\bar\rho
+                    \quad(0\le p\le1),
+\]
+with the bit held by Alice. Write $\lambda=\max(p,1-p)$.
+
+\begin{proposition}\label{p:flags}
+For all bipartite states,
+\begin{align}
+  \lambda \E(\rho)\le \E(\chi_p(\rho))
+      &\le (2\lambda-1)\E(\rho)+(1-\lambda)\Pair(\rho),
+                                         \label{e:flags}\\
+   \E(\chi_{1/2}(\rho))&=\Pair(\rho)/2.\label{e:fair}
+\end{align}
+For the states in Theorem~\ref{t:main} the bounds in
+\eqref{e:flags} differ by at most $(1-\lambda)q^{-a}$.
+\end{proposition}
+\begin{proof}
+At one copy $\Er$ of a locally flagged ensemble equals
+the average $\Er$ of its members. Dephase the comparison
+state on the flag. This preserves separability and can
+only decrease relative entropy. The result splits into
+the classical relative entropy of the weights and the
+average of the conditional relative entropies. Matching
+the weights and using optimal conditional comparisons
+gives equality.
+
+Apply this identity to $n$ flagged copies. Given the
+count $K$ of the first outcome, put $u=\max(K,n-K)$ and
+$v=\min(K,n-K)$. By discarding, conjugation invariance,
+the definition of regularization and subadditivity, the
+conditional relative entropy of entanglement lies between
+\[
+ \max\{u\E(\rho),\,v\Pair(\rho)\}
+ \quad\text{and}\quad
+ \Er(\rho^{\otimes (u-v)})+
+                 \Er((\rho\otimes\bar\rho)^{\otimes v}).
+\]
+The convention at power zero is zero. Take the expectation
+and divide by $n$. The law of large numbers gives the
+limits of $u/n,v/n$, and the two subadditive sequences
+differ from their limiting linear functions by $o(n)$
+uniformly at indices at most $n$. At $p=1/2$ both
+bounds converge to $\Pair(\rho)/2$. The width claim
+follows from \eqref{e:nearly}.
+\end{proof}
+
+In particular, reading the bit of $\chi_{1/2}(\rho)$
+raises $\E$ in \emph{both} outcomes by a factor tending
+to two along the family, and by an arbitrarily large
+absolute amount for $\tau_j$ of Corollary~\ref{c:scaling}.
+This realizes the failure of full monotonicity associated
+with failure of full additivity in \cite{BHPV}. Even
+measurements whose conditional states converge to the
+input in trace distance can give unbounded increases.
+Read a noisy bit, correct with probability $1/2+s_j$,
+leaving the original flag intact. The two posterior
+states are $\chi_{1/2\pm s_j}(\tau_j)$, each at trace
+distance $s_j$ from the input. By \eqref{e:flags} and
+\eqref{e:fair}, the increase is at least
+\[
+     s_j \E(\tau_j)-\tfrac12(\Pair(\tau_j)-\E(\tau_j)).
+\]
+Take $s_j\downarrow0$ with $s_j\E(\tau_j)\to\infty$.
+The argument for noisy flags parallels \cite{Wang}.
+The ordinary deterministic monotonicity of $\E$ under
+LOCC still holds by data processing on each power.
+
+\begin{theorem}\label{t:half}
+For every joint state $\xi$ of $A_1,\ldots,A_k$ at Alice
+and $B_1,\ldots,B_k$ at Bob, with marginals $\rho_j$ on
+$A_j B_j$,
+\begin{equation}\label{e:half}
+                      2\E(\xi)\ge\sum_{j=1}^k\E(\rho_j).
+\end{equation}
+For every finite separable instrument with outcome
+probabilities $p_j$ and corresponding normalized states
+$\sigma_j$ on input $\xi$,
+\begin{equation}\label{e:half2}
+                2\E(\xi)\ge\sum_j p_j\E(\sigma_j).
+\end{equation}
+The constant two is optimal in each inequality already
+for $k=2$ or two outcomes, respectively, and PPT inputs.
+\end{theorem}
+\begin{proof}
+We give details of the regularization step. For a bipartite
+state $\theta$ put
+\[
+   J(\theta)=\sup_{X>0}\{\tr\theta\log X-\log h(X)\}.
+\]
+Then $J(\theta)\le\Er(\theta)$ by measurement as in
+\eqref{e:bounds}. For any fixed $\theta$,
+\begin{equation}\label{e:measured}
+          \lim_{n\to\infty} J(\theta^{\otimes n})/n
+                                                    =\E(\theta).
+\end{equation}
+Indeed, as in \cite[Section~4]{Yang}, optimize over
+the scale of $X$ to replace $-\log h(X)$ by $1-h(X)$.
+Sion's minimax theorem interchanges the supremum over
+$X>0$ with the minimum over separable $\sigma$ in
+$\tr\theta\log X+1-\tr\sigma X$. The separable set is
+compact and convex, the expression continuous affine
+in $\sigma$ and continuous concave in $X$. At $n$ copies
+we may symmetrize the minimizing $\sigma$ under
+simultaneous copy permutations by convexity of the
+supremum. The number $v$ of distinct eigenvalues of
+this $\sigma$ is polynomial in $n$ for fixed local
+dimensions. Indeed its powers are permutation invariant
+and this vector space is spanned by symmetrized words
+in a fixed basis of the one-copy operator space. Their
+number up to permutation is polynomial, and the first
+$v$ powers starting with the identity are independent.
+
+Pinch $\theta^{\otimes n}$ in those $v$ eigenspaces,
+obtaining $\theta'$. Taking $X$ diagonal in a common
+eigenbasis of $\sigma$ and $\theta'$ gives at least
+$D(\theta'\Vert\sigma)$ by classical optimization,
+using limits for zero entries. Moreover
+\[
+ D(\theta^{\otimes n}\Vert\sigma)-D(\theta'\Vert\sigma)
+              = S(\theta')-S(\theta^{\otimes n})\le\log v .
+\]
+The minimizing value is finite by comparison with the
+maximally mixed state, so the support condition holds.
+Pinching is an average of $v$ phase unitaries, giving
+the entropy bound. This proves \eqref{e:measured}.
+
+Choose arbitrary positive definite $X_j$ on $n$ copies
+of the $j$th pair and use the test
+$\bigotimes_j\sqrt{X_j}$ on $\xi^{\otimes n}$.
+By \cite[Theorem~1]{Nil},
+\[
+ h\Big(\bigotimes_j\sqrt{X_j}\Big)
+       \le \prod_j g(\sqrt{X_j})\le\prod_j h(X_j)^{1/2}.
+\]
+Its logarithm has expectation
+$\tfrac12\sum_j\tr\rho_j^{\otimes n}\log X_j$.
+Thus $2J(\xi^{\otimes n})\ge\sum_j J(\rho_j^{\otimes n})$.
+Use \eqref{e:measured}.
+
+For \eqref{e:half2}, store the outcome in an orthogonal
+local register, embedding the output spaces if needed.
+The resulting trace-preserving map preserves separability
+on each power, so $\E$ cannot increase. Apply the
+one-copy flag identity to $n$ copies of this output.
+For a string with outcome counts $n_j$ the conditional
+$\Er$ is at least its regularization, which by
+\eqref{e:half} applied to groups of identical outcomes
+is at least $\frac12\sum_j n_j\E(\sigma_j)$.
+Average, divide by $n$ and take the limit.
+Optimality follows by using $\rho\otimes\bar\rho$ for
+\eqref{e:half} and reading the fair flag for
+\eqref{e:half2}.
+\end{proof}
+
+The proof of the inequalities in Theorem~\ref{t:half}
+works unchanged for any fixed number of laboratories
+and full separability, since the two-copy bounds used
+there have that generality.
+
+\section{How slowly can a state be conjugated?}\label{s:convert}
+
+We use separable operations, namely trace-preserving maps
+admitting product Kraus operators, including LOCC. We take
+fidelity to be $F(\xi,\zeta)=\|\sqrt\xi\sqrt\zeta\|_1^2$.
+For Theorem~\ref{t:main}, write $e=q^{-a}$, $I_0=\I(\rho)$,
+and take $q$ sufficiently large that $e<I_0$.
+
+\begin{theorem}\label{t:convert}
+For either direction between $\rho$ and $\bar\rho$,
+any rate strictly greater than
+\begin{equation}\label{e:rate}
+                           \frac{e}{I_0-e}
+\end{equation}
+has exponentially vanishing fidelity under separable
+operations. This bound on the rate tends to zero as
+$q\to\infty$. With an arbitrary correlated catalyst
+returned with trace distance $\delta$ in its marginal
+and total dimension $D_0$, fidelity tending to one at
+any such rate requires $\delta\log D_0=\Omega(n)$ for
+$n$ input copies.
+\end{theorem}
+
+\begin{proof}
+Let $\Lambda$ be a separable operation from $n$ copies
+to $m$ copies. Vectorizing the product Kraus operators
+$K_i$ between output and input gives product vectors
+between the laboratories. With $Y=L\rho$,
+\begin{align}
+ \tr\big[\bar Y^{\otimes m}\Lambda(\rho^{\otimes n})\big]
+   &=L^{-n}\sum_i
+    \ip{\operatorname{vec}K_i}
+       {(\bar Y^{\otimes m}\otimes (Y^{\mathsf T})^{\otimes n})
+                                       \operatorname{vec}K_i}
+       \notag\\
+   &\le \exp((n+m)e).
+                                           \label{e:vector}
+\end{align}
+The transpose of $Y$ is $\bar Y$, so there is only
+one orientation in the test on the right. Use
+\eqref{e:moment} and $\sum_i\|K_i\|_\HS^2=L^n$.
+For $0<b<I_0-e$ consider the spectral projection
+\[
+      Q_m=\id\{\bar Y^{\otimes m}\ge \exp(m(b+e))\}.
+\]
+The ideal state $\bar\rho^{\otimes m}$ fails this
+test with probability at most $\exp(-\kappa_b m)$ for
+some $\kappa_b>0$. The logarithms of the eigenvalues
+are independent bounded random variables of mean $I_0$
+under the ideal spectral law. On the actual output the
+success probability is at most $\exp(ne-mb)$ by
+\eqref{e:vector}. Choose $b$ so that this is exponentially
+small in $n$ whenever $\liminf m/n$ is strictly above
+\eqref{e:rate}. With the squared convention for fidelity we obtain
+\[
+             F\le\big(\exp((ne-mb)/2)
+                            +\exp(-\kappa_b m/2)\big)^2
+\]
+by applying the binary measurement. Complex conjugation
+gives the reverse direction.
+
+For the catalyst apply \cite[Theorem~7.1]{Ten} to a batch
+of $n$ inputs and the test $Q_m$. On $k$ batches with
+$j$ designated successes the probability bound is
+$\exp(kne-jmb)$ by discarding untested outputs and
+using \eqref{e:vector} for $kn$ inputs and $jm$ outputs.
+Indeed $Q_m^{\otimes j}\le
+\exp(-jm(b+e))\bar Y^{\otimes jm}$.
+The theorem therefore gives, for probability $f$ of
+success with the catalyst,
+\[
+    fm b\le ne+h_2(f)+\delta\log D_0+
+       (1+\delta)\log(1+\delta)-\delta\log\delta ,
+\]
+where $h_2$ is binary entropy in nats and trace distance
+is half trace norm. High fidelity forces $f\to1$.
+This proves the claim, even when correlations with the
+returned catalyst are allowed.
+\end{proof}
+
+At fixed $q$ and fixed finite rate above the bound the
+order $\delta\log D_0=\Theta(n)$ is attainable if
+approximate return is permitted. Use the uniform mixture
+of lists of $K$ batches with the first $j$ containing
+targets and the rest product blanks, $1\le j\le K$.
+Output the first batch, shift and append a blank locally.
+The marginal error is at most $1/K$ by cancellation and
+$\log D_0=Km\log L$.
+
+\paragraph{Checks and dependencies.}
+The script \path{bipartite_check.py} checks the controlled
+matrix and its partial transpose, the mixed-orientation
+expansion on small powers, vectorization with rectangular
+product Kraus operators and finite flag counts. The
+dimension-independent claims use the proofs. In particular
+the construction is existential, with the simultaneous
+length bound coming from the deterministic theorem of
+\cite{Crossing} and the choice of frames justified by
+\cite{Compression} and the net estimate. The upper bound on
+paired entanglement uses \cite{Pair} and the sharp universal
+factor in Section~\ref{s:flags} uses \cite{Nil}.
+
+\begin{thebibliography}{10}
+\raggedright
+\bibitem{BRT}
+S. Beigi, R. Rubboli and M. Tomamichel,
+\emph{Additivity of quantum relative entropies as a single-copy
+criterion}, \href{https://arxiv.org/abs/2507.05696v3}{arXiv:2507.05696v3}.
+\bibitem{BHPV}
+F. G. S. L. Brand\~ao, M. Horodecki, M. B. Plenio and
+S. Virmani, \emph{Remarks on the equivalence of full additivity
+and monotonicity for the entanglement cost},
+\href{https://arxiv.org/abs/quant-ph/0702136v2}{arXiv:quant-ph/0702136v2}.
+\bibitem{Wang}
+J. Wang, \emph{Entanglement cost is extensively nonadditive},
+Hexagon 2612.01377v1 (2026).
+\bibitem{Nil}
+W. Nilsson, \emph{Two tests at a time. Sharp repetition bounds
+for separable quantum inputs}, second edition,
+\href{https://certxiv.org/abs/certxiv:2612.00141v2}{certXiv:2612.00141v2}.
+\bibitem{Yang}
+D. Yang, \emph{Conditional entanglement of mutual information
+is dimension-independent faithful},
+\href{https://arxiv.org/abs/2612.41308v1}{arXiv:2612.41308v1}.
+\bibitem{Pair}
+\emph{Total correlation pays for a state and its conjugate},
+companion \path{paired-entropy.tex}.
+\bibitem{Crossing}
+\emph{A conjugation gap for four complex Hilbert spaces},
+companion \path{../clocks/crossing.tex}.
+\bibitem{Compression}
+\emph{The norm of a random compression of a linear permutation},
+companion \path{../clocks/compression.tex}.
+\bibitem{Ten}
+\emph{Nonadditivity of regularized multipartite entanglement},
+companion \path{nonadditivity.tex}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,194 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.95in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,allcolors=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathbb F}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\setlength{\emergencystretch}{1em}
+\title{Exponential cancellation of a quartic phase on self-dual codes}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-2em}
+\begin{abstract}
+Over the field of seven elements, the sum of coordinate
+fourth powers has exponentially small phase bias on
+every self-dual linear code. This remains true after
+adding an arbitrary polynomial of degree at most three.
+The proof uses a pair of nonsingular minors with the
+same columns and disjoint rows. These minors supply
+independent coordinates on opposite sides of a random
+matrix whose rank controls the fourth difference.
+\end{abstract}
+
+\section{Uniform cancellation}
+
+Let $p>3$ be prime with $p\equiv3\bmod 4$, for example $p=7$.
+Write $e_p(t)=\exp(2\pi\mathrm i t/p)$ and set
+\[
+       \alpha=1-(1-1/p)^2,\qquad
+       \beta=(1-1/p)^2,\qquad
+       \theta_p=(1-\alpha\beta(1-1/p))^{1/288}<1.
+\]
+Orthogonality on $\F_p^n$ uses the ordinary dot product.
+Write $Q(x)=\sum_{i=1}^n x_i^4$.
+
+\begin{theorem}\label{t:main}
+If $L=L^\perp\le\F_p^n$ and $P$ has degree at most three,
+then for every $z\in\F_p^n$ and $c\in\F_p^\times$,
+\[
+        \left|\EE_{x\in z+L} e_p(c Q(x)+P(x))\right|
+                               \le\theta_p^n .
+\]
+For any affine subspace $H$ of $z+L$ of codimension $s$
+within that coset, the same average on $H$ has absolute
+value at most $\min(1,p^s\theta_p^n)$.
+\end{theorem}
+
+\begin{corollary}\label{c:states}
+Consider the diagonal gate $D\ket t=e_p(t^4)\ket t$.
+For any two affine translates $H,H'$ of self-dual codes
+in $\F_p^n$, define
+\[
+    \ket{H,P}=|H|^{-1/2}\sum_{x\in H}e_p(P(x))\ket x .
+\]
+For arbitrary $P,P'$ of degree at most three,
+\[
+       |\ip{H',P'}{D^{\otimes n}\ket{H,P}}|\le\theta_p^n .
+\]
+In particular this includes affine stabilizer states on
+self-dual codes with arbitrary linear or quadratic phases.
+The two codes need not be equal.
+\end{corollary}
+
+\begin{proof}
+Both cosets have size $p^{n/2}$. A nonempty intersection
+is an affine subspace of some codimension $s$ in $H$.
+Apply the second assertion of Theorem~\ref{t:main} with
+phase correction $P-P'$ and multiply by $p^{-s}$.
+\end{proof}
+
+\section{Disjoint rows}
+
+\begin{lemma}\label{l:minors}
+Suppose $M$ is a $k$ by $k$ matrix over $\F_p$ and
+$MM^{\mathsf T}=-I$. There exist disjoint row sets $R,S$
+and a column set $C$, all of the same cardinality
+$t\ge k/9$, such that $M_{R,C}$ and $M_{S,C}$ are
+both invertible.
+\end{lemma}
+\begin{proof}
+Choose such sets with $t$ maximal, allowing size zero.
+For any column $j\notin C$ subtract a combination of
+columns in $C$ interpolating it on $R$. Separately
+subtract the combination interpolating it on $S$.
+Restrict both residuals to the rows outside $R\cup S$.
+There cannot be a nonzero of the first at $u$ and a
+nonzero of the second at $v\ne u$. Otherwise adjoining
+$u$ to $R$, $v$ to $S$ and $j$ to $C$ enlarges both
+minors, by column subtraction.
+
+Thus one residual is zero or both are supported on a
+common singleton. We obtain $M=N+B$ with $\rk N\le3t$
+and at most one nonzero in each column of $B$. In fact
+use the sparser residuals for $B$ on the remaining rows,
+and zero elsewhere, including columns in $C$. The
+remaining rows of $N$ have column span of dimension
+at most $t$ by construction, and the exceptional rows
+add at most $2t$.
+
+Since $M$ is invertible, at least $k-3t$ rows of $B$
+are nonzero. At most $3t$ rows can have more than one
+entry different from zero. The matrix $I+BB^{\mathsf T}$
+is diagonal, with nonzero entries on all rows having
+at most one such entry since $-1$ is a nonsquare.
+On the other hand
+\[
+    I+BB^{\mathsf T}=BB^{\mathsf T}-MM^{\mathsf T}
+                        =-NB^{\mathsf T}-MN^{\mathsf T}
+\]
+has rank at most $6t$. Consequently $k-3t\le6t$.
+\end{proof}
+
+
+\section{The fourth difference}
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+Translation changes $c Q$ only by terms of degree at most
+three, so we can take $z=0$. Let $f=e_p(c Q+P)$ and
+$\Delta_h f(x)=f(x+h)\overline{f(x)}$. Four applications
+of Cauchy--Schwarz on the additive group $L$ give
+\[
+ |\EE_L f|^{16}
+   \le\EE_{a,b,d,h,x\in L}\Delta_a\Delta_b\Delta_d\Delta_h f(x)
+   =\EE_{a,b,d,h\in L} e_p\left(24c\sum_i a_i b_i d_i h_i\right).
+\]
+Indeed at each step square the previous average, move
+the square inside the average over the step variables
+by Cauchy--Schwarz, and use
+$|\EE_x g(x)|^2=\EE_{x,h}\Delta_h g(x)$.
+The factor $24c$ is nonzero. By character orthogonality
+and $L=L^\perp$ the last expression is the probability
+that $a b d\in L$ for independent uniform $a,b,d\in L$,
+with multiplication coordinatewise.
+
+Write $n=2k$. After permuting positions express
+$L=\{(x,xM):x\in\F_p^k\}$ using row vectors. We have
+$MM^{\mathsf T}=-I$ by self-duality. Given $a,b$,
+write $ab=(u,v)$. For $d=(x,xM)$ the condition is
+\[
+                    x(\diag(u)M-M\diag(v))=0 .
+\]
+Thus the probability is $\EE_{a,b} p^{-\rk T}$ where
+$T=\diag(u)M-M\diag(v)$.
+
+Use $R,S,C$ from Lemma~\ref{l:minors}. For uniform
+$(x,xM)\in L$ the coordinates $x_R$ and $(xM)_C$
+are jointly uniform. Indeed after fixing everything
+outside $S$, varying $x_S$ gives all values on $C$
+by invertibility of $M_{S,C}$. Hence all coordinates
+of $u_R,v_C$ are independent, each the product of
+two independent uniform field elements. On rows in
+$R$ with $u_i=0$ and columns in $C$ with $v_j\ne0$,
+the submatrix of $T$ is the corresponding submatrix
+of $M$ up to invertible column scaling.
+
+The retained rows are independent with probability
+$\alpha$, and the retained columns independent with
+probability $\beta$. If $b_0$ rows are retained,
+these rows of the invertible $M_{R,C}$ admit $b_0$
+pivot columns. Choose the pivots before revealing
+the column mask. Each retained pivot contributes to
+a lower bound on rank. Averaging first over the column
+mask and then over the rows gives
+\[
+       \EE\, p^{-\rk T}
+          \le \EE (1-\beta+\beta/p)^{b_0}
+          =(1-\alpha\beta(1-1/p))^t .
+\]
+Since $t\ge n/18$, the first assertion follows.
+
+For the second assertion the indicator of the affine
+restriction on $L$ is a sum of $p^s$ characters with
+coefficients of absolute value $p^{-s}$, by averaging
+over the annihilator of its direction space. Each
+character extends from $L$ to the ambient space and
+adds just a linear term to $P$. The triangle inequality
+and renormalization give the claimed bound.
+\end{proof}
+
+\paragraph{Checks.}
+The script \path{quartic_check.py} checks the minors
+and mask ranks exhaustively on two small systematic
+codes over $\F_7$. It verifies the fourth-difference
+identity modulo seven and the cancellation probability
+by exact counting on the shorter code.
+\end{document}

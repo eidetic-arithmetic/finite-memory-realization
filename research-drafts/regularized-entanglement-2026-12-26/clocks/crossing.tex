@@ -1,0 +1,633 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.95in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,allcolors=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\ep}{\mathrm e_7}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\setlength{\emergencystretch}{1em}
+\title{A conjugation gap for four complex Hilbert spaces\\[3pt]
+\large Sextic phases on large linear spaces and sparse coordinates of tensor powers}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-2em}
+\begin{abstract}
+For a complex tensor on four Hilbert spaces, the exponential rate of
+the injective norm on its powers can be strictly smaller than the
+rate obtained by pairing it with its conjugate. As a consequence,
+there is a tripartite orthogonal projection test for which the best
+success probability on separable inputs loses an exponential factor
+against the conjugate-pair bound. We use a sparse tensor supported
+on an invertible linear map. Six additive differences suppress
+large sets in its support, while a projection in each of the four
+spaces suppresses small sets. The two estimates meet because the
+sum of sixth powers over the field of seven elements has exponentially
+small phase bias on every linear space of dimension at least
+$(1/2-\delta)$ times the ambient dimension, for an absolute
+$\delta>0$.
+\end{abstract}
+
+\section{The separation}
+
+For a tensor $T$ in a product of finite-dimensional complex Hilbert
+spaces write
+\[
+ \eps(T)=\max_{\|x_i\|=1}|\ip{\bigotimes_i x_i}{T}|,\qquad
+ \eps_\infty(T)=\lim_{n\to\infty}\eps(T^{\otimes n})^{1/n}.
+\]
+For a positive test $X$ put
+\[
+ h(X)=\max_{\|x_i\|=1}\ip{\bigotimes_i x_i}{X\bigotimes_i x_i},
+ \qquad h_\infty(X)=\lim_n h(X^{\otimes n})^{1/n},
+ \qquad g(X)=\sqrt{h(X\otimes\bar X)}.
+\]
+Products group the registers at each laboratory. Limits exist by
+supermultiplicativity and the elementary norm bounds. Bars mean
+conjugation in product bases. Nilsson~\cite{Nil} proves
+$h_\infty(X)\le g(X)$ and asks whether equality always holds.
+The companion papers \cite{Complex,Ten} give strict gaps using
+more laboratories, including consequences for other measures of
+entanglement. We reduce the number of laboratories by a different
+construction.
+
+\begin{theorem}\label{t:main}
+There exist an integer $d$ and a tensor
+$T\in(\C^d)^{\otimes 4}$ such that
+\[
+       \eps_\infty(T)^2 < \frac{\|T\|^2}{d^2}
+                           \le \eps(T\otimes\bar T).
+\]
+Consequently the regularized injective norm is strictly
+supermultiplicative on $T,\bar T$. There also exists an orthogonal
+projection $X$ on three laboratories of equal dimension for which
+$h_\infty(X)<g(X)$.
+\end{theorem}
+
+Indeed, the second inequality follows by testing with the four
+unit vectors $d^{-1/2}\sum_j\ket{j,j}$ across copies, and the
+regularized norm dominates the one-copy norm. For the last claim,
+let $X$ be the partial trace of $\ket T\!\langle T|$ over the
+last laboratory. We construct $T$ so that the marginal in that
+laboratory is the identity. Thus $X$ is an orthogonal projector.
+Maximizing over a vector in the traced laboratory
+gives the norm of a partial inner product. This shows that
+$h(X^{\otimes n})=\eps(T^{\otimes n})^2$ and
+$g(X)=\eps(T\otimes\bar T)$.
+
+\paragraph{Construction.}
+Write $F=\F_7$ and $\ep(u)=\exp(2\pi\mathrm i u/7)$. Choose
+integers $C$ and $\ell$ sufficiently large in that order, put
+$D=7^\ell$ and $d=\lfloor D/C\rfloor$. In four spaces of dimension $D$ set
+\begin{equation}\label{e:raw}
+  T_0=\sum_{x,y\in F^\ell}\ep\left(\sum_j x_j^5 y_j\right)
+        \ket x\otimes\ket y\otimes\ket{x+y}\otimes\ket{x-y}.
+\end{equation}
+Equivalently this is the vectorization of the unitary
+\begin{equation}\label{e:gate}
+       U_0\ket{x,y}=\ep\Big(\sum_j x_j^5 y_j\Big)\ket{x+y,x-y}.
+\end{equation}
+Compress each of the four spaces by restricting its arguments
+to a $d$-dimensional subspace, and apply a final normalization
+on the last space. Section~\ref{s:frames} gives a deterministic
+bound on the restricted form. It is uniform over mixed products
+of $U_0$ and $U_0^\dagger$, which is useful in a further reduction
+of the number of laboratories. Section~\ref{s:exist} gives existence
+of suitable subspaces and the normalization. The estimates give
+arbitrarily small ratios between the two sides of the strict
+inequality in Theorem~\ref{t:main}.
+
+Consider the uncompressed power at length $n$, with
+$N=\ell n$. Every two of $x,y,x+y,x-y$ are invertible coordinates
+on $F^N\times F^N$. Hence Cauchy--Schwarz bounds the absolute sum
+against four unit vectors by one. Equality is possible by using
+vectors concentrated on single coordinates. Compression will rule
+out these concentrated inputs. The main problem is to prove a
+uniform bound on the part coming from large sets.
+
+\section{A sextic phase on arbitrary large spaces}\label{s:sextic}
+
+We need a version of the cancellation argument of \cite{Quartic}
+without self-duality. On $F^N$ use the standard dot product and
+write $Q(u)=\sum_j u_j^6$.
+Products of vectors inside $F^N$ are entrywise.
+
+\begin{theorem}\label{t:sextic}
+There exist $\delta,c>0$ such that for all sufficiently large $N$,
+if $L\le F^N$ and $\dim L\ge(1/2-\delta)N$, then
+\begin{equation}\label{e:bias}
+  \Pr_{a,b,d,e,f\in L}\{a b d e f\in L^\perp\}\le 7^{-cN}.
+\end{equation}
+All variables in averages or probabilities over spaces are
+independent and uniform. In particular for any $z\in F^N$,
+$\lambda\in F^\times$ and polynomial $P$ of degree at most five,
+\[
+       \left|\EE_{u\in z+L}\ep(\lambda Q(u)+P(u))\right|
+                                     \le 7^{-cN/64}.
+\]
+\end{theorem}
+\begin{proof}
+Translation changes only the lower terms. Six additive differences
+of $\lambda Q+P$ give $6!\lambda\sum_i a_i b_i d_i e_i f_i h_i$.
+Repeated Cauchy--Schwarz bounds the sixty-fourth power of the bias
+by the average of its phase over $a,b,d,e,f,h\in L$. Averaging $h$
+gives the probability in \eqref{e:bias}, since $6!\lambda\ne0$.
+
+We prove \eqref{e:bias} by contradiction. Failure gives a sequence
+$N\to\infty$ and $L$ of dimensions $k\ge N/2-o(N)$ with the
+probability at least $7^{-o(N)}$. Write $s=N-k$ and permute
+coordinates to represent $L$ by
+\[
+           (x,xM), \qquad x\in F^k,\quad M\in F^{k\times s}.
+\]
+Use row vectors and put $D_u=\diag(u)$. For the first four
+independent members of $L$ in \eqref{e:bias}, write $x_1,\ldots,x_4$
+for the parameters. Set $u=\prod_{j=1}^4 x_j$ and
+$v=\prod_{j=1}^4(x_j M)$. Conditional on these four members,
+the probability is
+\[
+        7^{-\rk H},\qquad H=D_u+M D_v M^{\mathsf T}.
+\]
+Indeed the free coordinates of the fifth member must belong to
+the left kernel of $H$. Thus
+\begin{equation}\label{e:largerank}
+                   \EE 7^{-\rk H}\ge 7^{-o(N)} .
+\end{equation}
+
+\paragraph{First reduction.}
+Write $r=\rk M$. On the kernel of $M^{\mathsf T}$ the map $H$
+on columns equals $D_u$. Choose $k-r$ coordinates giving
+an isomorphism from that kernel to $F^{k-r}$. The rank is
+at least the number of these coordinates with $u_i\ne0$.
+These events are independent with probability $\beta=(6/7)^4$.
+Hence the expectation in \eqref{e:largerank} is at most
+$(1-\beta+\beta/7)^{k-r}$ and $k-r=o(N)$. As $s\le k+o(N)$
+we also have $s-r=o(N)$ and $r=N/2+o(N)$.
+
+Move an invertible $r$ by $r$ minor $A$ of $M$ to the top left.
+Let $u_0,v_0$ be the first $r$ entries of $u,v$, respectively.
+The leading $r$ by $r$ submatrix of $H$ differs from
+\[
+                   H_0=D_{u_0}+ A D_{v_0} A^{\mathsf T}
+\]
+by a matrix of rank at most $s-r=o(N)$. In particular
+$\EE 7^{-\rk H_0}\ge 7^{-o(N)}$.
+
+\paragraph{Two disjoint minors.}
+Take disjoint row sets $I_1,I_2$ and a column set $J$, all of
+the same maximal possible size $t$, such that $A_{I_1,J}$ and
+$A_{I_2,J}$ are invertible. Allow $t=0$. The entries of
+$u_{I_1}$ and $v_J$ are jointly independent, each a product of
+four uniform field elements. Indeed conditional on $x_j$ outside
+$I_2$, the vector $(x_jM)_J$ is uniform by the second minor,
+independently for each $j$.
+
+Right multiply $H_0$ by $(A^{\mathsf T})^{-1}$. On rows of
+$I_1$ with $u_i=0$ and columns of $J$ with $v_j\ne0$, the
+result is the indicated part of $A$ up to invertible column
+scaling. Given the retained rows, choose an equal number of
+pivot columns of $A_{I_1,J}$ on these rows. Each retained
+pivot gives a unit of rank in a lower bound for $\rk H_0$.
+The row mask has independent inclusion probability $1-\beta$,
+and the independent column mask has inclusion probability
+$\beta$. Averaging first over the column mask gives
+\[
+      \EE 7^{-\rk H_0}
+              \le \big(1-(1-\beta)\beta(1-1/7)\big)^t .
+\]
+Consequently $t=o(N)$.
+
+\paragraph{Approximation by a monomial matrix.}
+We recall the residual argument of \cite[Lemma~2.1]{Quartic}.
+For each column $j\notin J$, subtract a linear combination of
+columns of $J$ interpolating it on $I_1$. Separately subtract
+the combination interpolating it on $I_2$. Restrict both
+residuals to rows outside $I_1\cup I_2$. A nonzero in one and
+a nonzero in the other on distinct rows would extend the two
+minors by column $j$ and those rows, contradicting maximality.
+Thus at least one residual has at most one nonzero coordinate.
+
+Use such a residual in column $j$ of a matrix $B$, set to zero
+on the excluded rows and columns. Outside $I_1\cup I_2$ every
+column of $A-B$ is in the span of the corresponding restrictions
+of the $t$ columns of $J$. This gives $\rk(A-B)\le3t$. Since
+$A$ is invertible, $B$ has at least $r-3t$ independent columns,
+each supported on one row. By replacing the other columns,
+obtain an invertible monomial matrix $B_0$ with
+$\rk(A-B_0)\le6t=o(N)$.
+
+\paragraph{Last reduction.}
+Write the nonzero in row $i$ of $B_0$ as $b_i$ in column
+$\pi(i)$. Replacing $A$ by $B_0$ in $H_0$, with $v_0$ unchanged,
+costs at most $2\rk(A-B_0)$ in rank. The result is diagonal,
+and its $i$-th entry is
+\begin{equation}\label{e:diag}
+  \prod_{j=1}^4 x_{ji}+ b_i^2\prod_{j=1}^4(b_i x_{ji}+z_{ji}).
+\end{equation}
+The vectors $z_1,\ldots,z_4$ here each have at most $7^{o(N)}$ possible
+values. In fact $z_j$, up to the permutation, is the image of
+$x_j$ under the first $r$ columns of $M$ minus $B_0$ padded with
+zero rows. This map has rank at most $\rk(A-B_0)+k-r=o(N)$.
+
+For fixed values of the $z_j$ use \eqref{e:diag} on the
+whole unconditioned space of $x_1,\ldots,x_4$. The entries are independent.
+Each is a nonzero polynomial with coefficient $1+b_i^6\ne0$ of
+$\prod_j x_{ji}$, since $-1$ is a nonsquare. Hence its probability of
+being nonzero is at least $3/7$ by the degree bound over $F$.
+For those fixed vectors the expectation of $7$ to the negative
+diagonal rank is at most $(1-(3/7)(6/7))^r$. The original
+expectation is bounded by summing these unconditioned bounds
+over all possible tuples and paying the rank loss. Thus
+\[
+        \EE 7^{-\rk H_0}\le
+                7^{o(N)} (1-18/49)^r ,
+\]
+contradicting $r=N/2+o(N)$ and the lower bound. This proves
+the theorem.
+\end{proof}
+
+\section{Cancellation on large sets}
+
+Independently in each position choose one of the two polynomials
+\[
+      p_+(X,Y)=X^5Y,\qquad
+      p_-(X,Y)=-(X+Y)^5(X-Y).
+\]
+Indeed the inverse gate takes $x,y$ to $(x+y)/2,(x-y)/2$ and
+uses the negative of the forward phase on that pair. The factor
+$2^{-6}$ is one in $F$. Absorb output dilations in the arguments.
+For any choices $p_i\in\{p_+,p_-\}$ define
+\[
+ \mathcal T(f_1,f_2,f_3,f_4)=
+ \sum_{x,y\in F^N}\ep\Big(\sum_i p_i(x_i,y_i)\Big)
+                f_1(x)f_2(y)f_3(x+y)f_4(x-y).
+\]
+We use counting measure for all function norms. In particular
+$|\mathcal T|\le\prod_i\|f_i\|_2$ by Cauchy--Schwarz.
+
+\begin{lemma}\label{l:large}
+For some constants $0<\rho<1/2$ and $c_1>0$, for all large $N$
+we have the following. If $|f_i|\le1$ and each support has size
+at most $S$, where $7^{\rho N}\le S\le7^N$, then
+\[
+                  |\mathcal T(f_1,f_2,f_3,f_4)|
+                                 \le 7^{-c_1N} S^2 .
+\]
+\end{lemma}
+\begin{proof}
+Take $\rho=1/2-\delta/2$, decreasing $\delta$ in
+Theorem~\ref{t:sextic} if necessary. On any rectangle
+$(a+L)\times(b+L)$, where $L$ meets the dimension hypothesis
+of that theorem, the sum satisfies
+\begin{equation}\label{e:rectangle}
+                |\mathcal T_{\rm rectangle}|
+                          \le 7^{-cN/64}|L|^2.
+\end{equation}
+Indeed, in the average on this rectangle remove one function at
+a time by Cauchy--Schwarz, taking differences along the four
+directions
+\[
+         (0,h_1),\quad(h_2,0),\quad(h_3,-h_3),\quad(h_4,h_4),
+                                          \qquad h_i\in L .
+\]
+Each direction leaves the corresponding argument fixed, including
+in every translate created by previous differences. Explicitly,
+average the current integrand over a shift in that direction,
+pull the invariant factors out of this inner average and bound
+them by one. Square by Cauchy--Schwarz and expand the squared
+inner average using two independent shifts. Translation invariance
+keeps the base point uniform and leaves one uniform shift difference.
+Now apply the same bound twice more, taking differences
+$(h_5,0)$ and $(h_6,4h_6)$ without invariant factors to remove.
+The sixty-fourth power of the original average in absolute value
+is bounded by
+\[
+           \EE_{h_1,\ldots,h_6\in L}
+             \ep\left(\sum_j\prod_{a=1}^6 h_{aj}\right).
+\]
+Indeed the sixth difference is the product of the six formal
+directional derivatives applied to the polynomial, since only
+the leading degree contributes. In a single coordinate the
+first four derivatives give
+\[
+ \partial_Y\partial_X(\partial_X^2-\partial_Y^2)p_+
+            =60X^2,\qquad
+ \partial_Y\partial_X(\partial_X^2-\partial_Y^2)p_-
+            =-240(X+Y)^2.
+\]
+Applying $\partial_X(\partial_X+4\partial_Y)$ gives $120$ and
+$-2400$, respectively. Both are one modulo seven. Hence the
+bound is the probability in \eqref{e:bias} by averaging $h_6$.
+This proves \eqref{e:rectangle}.
+
+To pass from rectangles to arbitrary sets, suppose instead that
+along a sequence $N\to\infty$ the claimed conclusion fails at
+the exponential scale, so that
+$|\mathcal T|\ge \tau S^2$ with $0<\tau\le1$ and
+$\tau=7^{-o(N)}$. We use the graph lemma of
+\cite[Lemma~3.1]{Complex}, based on polynomial Freiman--Ruzsa
+over $F$ \cite[Theorem~1.1]{GGMT}. Its size parameter can be
+any real $S\ge1$, as is immediate from its proof. Specifically,
+if two vertex sets have size at most $S$, at least $\tau S^2/2$
+edges and at most $S$ distinct sums on edges, there is a linear
+space $L$ of size between $(\tau/2)^{O(1)} S$ and
+$(2/\tau)^{O(1)}S$ and two cosets carrying at least
+$(\tau/2)^{O(1)}S^2$ edges in their product. Only this polynomial
+dependence is used here. The ambient space in the graph lemma
+may be any vector space over $F$, by its proof or by embedding
+in an even-dimensional space and intersecting the cosets with
+the original ambient space.
+
+As long as the number of pairs with all four factors nonzero
+is at least $\tau S^2/2$, use these pairs as edges on the
+first two supports. All sums occur in the third support.
+Apply the graph lemma and delete from the first support all
+its current members in the chosen first coset $a+L$. This
+removes at least $(\tau/2)^{O(1)}S$ vertices, so at most
+$7^{o(N)}$ steps occur. The final residual sum has magnitude
+at most $\tau S^2/2$. Consequently for some deleted piece
+the magnitude of its contribution is at least $\sigma S^2$
+with $\sigma=7^{-o(N)}$. In this contribution $f_1$ is restricted
+to the actual deleted piece, which lies in $a+L$ with
+$|L|=7^{o(N)}S$ in logarithmic precision, that is,
+$|\log_7(|L|/S)|=o(N)$.
+
+Group the second variable by cosets $b+L$. If such a coset
+contains $m_b$ members of the second support and $a+b+L$
+contains $n_b$ members of the third, it contributes at most
+$m_b n_b$ in absolute value, by using $y,x+y$ as coordinates.
+As $\sum_b n_b\le S$, cosets with $m_b<\sigma S/2$ together
+contribute at most $\sigma S^2/2$. At most $2/\sigma$ other
+cosets remain. One of their rectangles therefore contributes
+at least $\sigma^2 S^2/4$ in magnitude. But $\dim L$ is at least
+$\rho N-o(N)$, so \eqref{e:rectangle} contradicts this lower
+bound.
+\end{proof}
+
+\paragraph{Unit vectors with large supports.}
+We record how to deal with nonuniform magnitudes. Decompose
+each unit vector $f_i$ by the levels
+$2^{-j-1}<|f_i|\le2^{-j}$ for $0\le j\le 4N$, and a remainder.
+The remainder has norm at most $7^{N/2}2^{-4N}$ and is negligible
+by the general bound. On four nonempty levels let $S_i$ be the
+sizes of their supports and $S=\max_i S_i$. Each entry is
+bounded by $2/\sqrt{S_i}$. If $S\ge7^{\rho N}$ and
+$\min_i S_i\ge 7^{-c_1N/4}S$, Lemma~\ref{l:large} after
+rescaling bounds the contribution by $16\cdot 7^{-c_1N/2}$.
+If the sizes are more disparate, order them as $a\le b\le c\le S$.
+The absolute sum is at most $16\sqrt{ab/(cS)}$ since any two
+arguments determine the others. This is at most
+$16\cdot 7^{-c_1N/8}$. Thus for some $c_2>0$ the entire
+contribution from the remainders and the level tuples with
+$S\ge7^{\rho N}$ is at most $7^{-c_2N}$ for all sufficiently
+large $N$. The polynomial number of levels is absorbed by
+decreasing the exponent.
+
+\section{Arbitrary mixtures of the gate and its adjoint}\label{s:frames}
+
+For a map $W:A\otimes B\to A'\otimes B'$ let $b(W)$ denote its
+largest absolute matrix element between product unit vectors.
+Equivalently it is the injective norm of the four-tensor of
+coefficients of $W$. All products of maps group registers
+according to these four roles.
+
+\begin{theorem}\label{t:frames}
+There are absolute $\alpha,\gamma,u_0>0$ such that the following
+holds for each fixed $K\ge1$ and all $C_0(K)\le C\le D^{u_0}$,
+where $D=7^\ell$. Put $u=\log C/\log D$ and $p=2(1+u)$.
+Let $V_i:\C^{d_i}\to\C^D$ be any four matrices satisfying
+\begin{equation}\label{e:frame}
+    \|V_i\|_{2\to2}\le K,\qquad
+    \|V_i\|_{2\to p}^{p}\le K C^{-(1-\alpha)}.
+\end{equation}
+In place of the second condition it suffices to assume
+\begin{equation}\label{e:sparse}
+          \|\mathbf 1_J V_i\|_{2\to2}\le K C^{-1/2}
+            \qquad\big(|J|\le D^{1-\alpha}\big),
+\end{equation}
+where $\mathbf 1_J$ restricts the output to coordinates in $J$.
+With $U_0$ as in \eqref{e:gate} define
+\[
+         U=(V_3\otimes V_4)^\dagger U_0 (V_1\otimes V_2).
+\]
+For every $n\ge1$ and every list $U_j'\in\{U,U^\dagger\}$,
+\begin{equation}\label{e:any}
+              b\left(\bigotimes_{j=1}^n U_j'\right)
+                              \le C^{-(1+\gamma)n}.
+\end{equation}
+In particular one can take $C=7^{\lfloor\sqrt\ell\rfloor}$
+for all sufficiently large $\ell$.
+\end{theorem}
+\begin{proof}
+We give the bounds uniformly in the dimensions $d_i$.
+Choose $0<\alpha<1/2-\rho$ with $\rho$ as in Lemma~\ref{l:large}.
+Assume $u_0\le1$. If using \eqref{e:sparse}, let $f=V_i v$,
+$\|v\|_2=1$. The coordinates with
+$|f_j|^2>K^2 D^{-(1-\alpha)}$ form a set of size at most
+$D^{1-\alpha}$. On these use \eqref{e:sparse} and
+$|f_j|^{2u}\le K^{2u}$. On the remaining coordinates bound
+$|f_j|^{2u}\le K^{2u} C^{-(1-\alpha)}$. Thus
+\[
+           \|V_i\|_{2\to p}^{p}
+               \le K^p(1/C+C^{-(1-\alpha)}).
+\]
+In either case we may use \eqref{e:frame} with $K$ enlarged
+as a function only of its original value.
+
+The $2\to p$ norm tensorizes for $p\ge2$. To see the upper
+bound, apply the first map of a two-factor product separately
+to the columns of an array. The $\ell^p$ norm over output rows
+of the $\ell^2$ norms within rows is bounded by the $\ell^2$
+norm over columns of their $\ell^p$ norms, by the triangle
+inequality in $\ell^{p/2}$. Thus applying the second map
+within rows gives the product bound. Product vectors give
+the reverse inequality.
+
+In testing the mixed product in \eqref{e:any}, the form is
+$\mathcal T$ on $N=\ell n$ coordinates with the appropriate
+choices of signs in Section~3. Its arguments are unit vectors
+mapped by tensor products of the $V_i$, allowing conjugation
+and coordinate permutations, including the output dilations
+in the adjoint copies. Each such argument $f$ satisfies
+$\|f\|_2\le K^n$ and $\|f\|_p^p\le(K C^{-(1-\alpha)})^n$.
+For any $S$ of size at most $D^{\rho n}$, H\"older gives
+\[
+ \sum_{j\in S}|f_j|^2\le |S|^{u/(1+u)}\|f\|_p^2
+       \le\left(K C^{-(1-\alpha-\rho)}\right)^{n/(1+u)}
+       \le C^{-(1/2+\gamma)n}.
+\]
+The last inequality holds by choosing $\gamma>0$ small, $u_0$
+small, then $C_0(K)$ large, since $1-\alpha-\rho>1/2$.
+
+Apply the level decomposition at the end of Section~3 to
+each argument divided by its norm, assuming all are nonzero.
+Restoring the norms, the remainders and terms with large
+supports together contribute at most
+$K^{4n}7^{-c_2\ell n}$. On the other terms each of the four
+$\ell^2$ norms on its level is at most $C^{-(1/2+\gamma)n/2}$,
+by the bound just proved on the original unnormalized arguments.
+The elementary Cauchy--Schwarz bound therefore gives
+\begin{equation}\label{e:poly}
+     b\left(\bigotimes_{j=1}^n U_j'\right)
+       \le (4N+1)^4 C^{-(1+2\gamma)n}+K^{4n}7^{-c_2\ell n}
+\end{equation}
+for all sufficiently large $n$. Decrease $u_0$ and increase
+$C_0(K)$ if necessary so that $K^4 D^{-c_2}\le C^{-(1+2\gamma)}$.
+Repeat any fixed list $m$ times. The element between the
+products of the optimizing vectors is the $m$-th power of
+the original matrix element. Apply \eqref{e:poly} to this
+longer list, take $m$-th roots and let $m\to\infty$.
+This proves \eqref{e:any} for every length.
+\end{proof}
+
+\section{An orthogonal projection on three laboratories}\label{s:exist}
+
+For completeness we give an existence proof of the subspaces
+for Theorem~\ref{t:main}. In this section take $C$ large and
+fixed, $D=7^\ell$, $d=\lfloor D/C\rfloor$ and $r=d/D$.
+
+\begin{lemma}\label{l:haar}
+Inside any given subspace of $\C^D$ of codimension $O_C(1)$,
+choose a Haar isometry $V:\C^d\to\C^D$ with range in that
+subspace. With probability tending to one as $\ell\to\infty$,
+the isometry satisfies \eqref{e:sparse} with $K=2$. This is
+uniform for a fixed codimension bound.
+\end{lemma}
+\begin{proof}
+For a fixed unit $w\in\C^D$, the variable $\|V^\dagger w\|^2$
+is stochastically dominated by the sum of the first $d$
+squared coordinates of a uniform unit vector in the given
+subspace, in any orthonormal basis there. The possible loss
+is the squared norm of the projection of $w$ to that subspace.
+In dimension $D'=D-O_C(1)$ the sum has the law
+\[
+      (Z_1+\cdots+Z_d)/(Z_1+\cdots+Z_{D'}),
+\]
+where the $Z_i$ are independent mean-one exponentials, by
+normalizing a complex Gaussian vector. The probability of
+exceeding $2/C$ is at most $\exp(-\Omega_C(D))$, by the
+exponential moment bound for each sum at fixed relative error.
+Take a $1/10$-net in the unit sphere of each coordinate space
+supported on a set $J$ in \eqref{e:sparse}. A volume packing
+gives at most $21^{2|J|}$ points per set, and the total is
+$\exp(o(D))$ since $D^{1-\alpha}\log D=o(D)$. The norm on
+each full sphere is at most $10/9$ times the bound on its net.
+Duality gives \eqref{e:sparse}.
+\end{proof}
+
+View the coefficients of $T_0$ as a matrix
+$A:\C^D\to(\C^D)^{\otimes3}$ with columns indexed by the fourth
+coordinate. We have $A^\dagger A=D I$. Also any flattening that
+groups two indices against the other two is a unitary since every
+pair among the four labels determines the others uniquely and all
+the phases have modulus one. We use these facts to guarantee the
+last normalization costs little.
+
+\begin{lemma}\label{l:gram}
+For independent Haar rank-$d$ orthogonal projections $P_1,P_2,P_3$
+on $\C^D$ put
+\[
+                G=A^\dagger (P_1\otimes P_2\otimes P_3)A .
+\]
+Then $\EE\|G-r^3 D I\|_{\rm HS}^2\le 9D^2$.
+\end{lemma}
+\begin{proof}
+Replace the factors one at a time by $rI$. With the other two
+factors fixed, denote the resulting linear map of the variable
+factor by $\Phi$. The other factors are positive contractions.
+For each rank-one projector $Q$,
+\[
+                    0\le\Phi(Q)\le I.
+\]
+Indeed replacing the other factors by identity bounds the
+result from above. It then equals $I$ by unitarity across
+the cut grouping the variable factor and the fourth index.
+
+Sample $P$ as the projection onto a uniformly random $d$-subset
+of a Haar orthonormal basis. Condition on the basis and write
+$Q_j$ for the associated rank-one projections. The membership
+indicators have means $r$, variances at most one and nonpositive
+pairwise covariances. As
+$\operatorname{tr}(\Phi(Q_j)\Phi(Q_k))\ge0$, we get
+\[
+             \EE\|\Phi(P-rI)\|_{\rm HS}^2
+                   \le\sum_j\|\Phi(Q_j)\|_{\rm HS}^2\le D^2 .
+\]
+Sum the three differences using the triangle inequality
+in mean square and use $A^\dagger A=D I$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+Choose the first three isometries $V_i$ with range projections
+$P_i$. By Lemmas~\ref{l:haar} and \ref{l:gram} and Markov's
+inequality they can satisfy \eqref{e:sparse} and
+$\|G-r^3 D I\|_{\rm HS}^2\le18D^2$ simultaneously for all large
+$\ell$. The spectral subspace of $G$ for eigenvalues at least
+$r^3D/2$ has codimension at most $72/r^6=O_C(1)$. By
+Lemma~\ref{l:haar} choose a fourth isometry $V_4$ into this
+subspace also satisfying \eqref{e:sparse}.
+
+Let $T_1$ have fourth flattening
+\[
+              A_1=(V_1^\dagger\otimes V_2^\dagger\otimes
+                              V_3^\dagger) A V_4 .
+\]
+By Theorem~\ref{t:frames}, $\eps_\infty(T_1)\le C^{-(1+\gamma)}$.
+Indeed the first two legs are input indices of $U_0$, so use
+$\bar V_1,\bar V_2$ as input maps in that theorem and
+$V_3,\bar V_4$ as output maps. These conjugations preserve the
+norm bounds.
+
+We have $A_1^\dagger A_1=V_4^\dagger G V_4\ge(r^3D/2) I$.
+Take $T$ with flattening $A_1(A_1^\dagger A_1)^{-1/2}$.
+This is an isometry, so $\|T\|^2=d$ and tracing out the fourth
+factor gives an orthogonal projector. Since the correction is
+on one local space, it multiplies the injective norm on $n$
+copies by at most $(2/(r^3D))^{n/2}$. Thus
+\[
+  \frac{\eps_\infty(T)^2}{\|T\|^2/d^2}
+       \le \frac{2d}{r^3D}\, C^{-2(1+\gamma)}
+       \le 8 C^{-2\gamma}
+\]
+for $D\ge2C$. Taking $C$ sufficiently large proves the theorem.
+\end{proof}
+
+\paragraph{Checks.}
+The companion \path{crossing_check.py} tests the two derivative
+coefficients, flattenings of the raw tensor, the rank probability
+for small codes, the residual-minor construction and the projection
+variance bound. These are finite exact checks. Existence and all
+asymptotic bounds use the proofs.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Nil} W. Nilsson, \emph{Two tests at a time. Sharp
+repetition bounds for separable quantum inputs}, second edition,
+December 2026, certXiv:2612.00141v2.
+\bibitem{Complex}
+\emph{Complex product tests can lose an exponential factor},
+companion \path{../separable/conjugation.tex}.
+\bibitem{Ten}
+\emph{Nonadditivity of regularized multipartite entanglement},
+companion \path{../separable/nonadditivity.tex}.
+\bibitem{GGMT}
+W. T. Gowers, B. Green, F. Manners and T. Tao,
+\emph{Marton's conjecture in abelian groups with bounded torsion},
+\href{https://arxiv.org/abs/2404.02244v2}{arXiv:2404.02244v2}.
+\bibitem{Quartic}
+\emph{Exponential cancellation of a quartic phase on self-dual codes},
+companion \path{quartic.tex}.
+\end{thebibliography}
+\end{document}

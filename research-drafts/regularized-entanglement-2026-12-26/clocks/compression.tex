@@ -1,0 +1,266 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.88in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,allcolors=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\ket}[1]{|#1\rangle}
+\setlength{\emergencystretch}{1em}
+\title{The norm of a random compression of a linear permutation\\[3pt]
+\large Bounds at the singular-value scale in all three matrix arrangements}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-2em}
+\begin{abstract}
+Four independent Gaussian matrices compress the four indices
+of a unitary supported on a linear permutation over a finite field.
+We prove a bound on the operator norm of the result at the scale
+of its root mean square singular value. The estimate holds
+simultaneously for the three ways to group the indices in pairs.
+A rank estimate in the moment expansion leaves only permutations
+close to those encoding plane trees.
+\end{abstract}
+
+\section{The compression}
+
+Let $F$ be a finite field, $D=|F|^\ell$, $1\le d\le D$ and
+$C=D/d$. Fix an invertible two by two matrix $M$ over $F$
+whose four entries are nonzero. Let $U_0$ be the unitary on
+$\C^D\otimes\C^D$ defined by
+\[
+     U_0\ket{x,y}=\zeta(x,y)\ket{ax+by,cx+ey},\qquad
+     x,y\in F^\ell,\qquad M=\begin{pmatrix}a&b\\ c&e\end{pmatrix},
+\]
+with arbitrary phases $|\zeta|=1$. Let $V_1,\ldots,V_4$ be
+independent $D$ by $d$ random matrices with independent circular
+complex Gaussian entries of mean zero and variance $1/D$. Write
+\[
+          U=(V_3\otimes V_4)^\dagger U_0(V_1\otimes V_2).
+\]
+
+\begin{theorem}\label{t:main}
+Suppose that $d\to\infty$ and $C$ grows faster than every
+fixed power of $\log d$. With probability tending to one,
+\[
+                \|U\|_{\op}\le (2+o(1))/C
+\]
+simultaneously for every flattening of the four indices into two
+pairs, including partial transpose. On the same event
+\[
+                \|U\|_{\rm HS}^2=(1+o(1))d^2/C^2.
+\]
+\end{theorem}
+
+Indeed the four raw labels $x,y,ax+by,cx+ey$ have the property
+that any two determine the other two by an invertible linear map
+with all entries nonzero. Regrouping them preserves the model,
+allowing the independent Gaussian matrices to be conjugated or
+reordered. Thus a probability bound for one arrangement suffices
+by the union bound.
+
+\section{Counting permutations}
+
+Write $|\pi|=k-\#\text{cycles}(\pi)$ for the transposition
+length in the symmetric group on $k$ letters, including fixed
+points as cycles. Indeed one transposition can change the cycle
+count by only one and each cycle of length $j$ can be built with
+$j-1$ transpositions. For permutation matrices $P_\pi$,
+\[
+                   \rk(P_\pi-I)=|\pi|
+\]
+over any field, since the kernel consists of vectors constant
+on cycles.
+
+\begin{lemma}\label{l:count}
+Fix a $k$-cycle $\gamma$ and suppose $k\ge2$.
+The number of permutations $\pi$ with
+$|\pi|+|\gamma\pi|=k-1+t$ is at most $4^k k^{12t}$.
+\end{lemma}
+\begin{proof}
+Write $\sigma=\pi$ and $\tau=(\gamma\pi)^{-1}$, so
+$\sigma\tau=\gamma^{-1}$. Make a bipartite multigraph with
+vertices the cycles of $\sigma$ and $\tau$ on the two respective
+sides. Join the cycles containing $j$ by an edge labelled $j$.
+The graph is connected by transitivity of the product. Its
+vertices have cyclic edge orders given by the two permutations.
+The number of vertices is $k+1-t$. Keep a spanning tree and
+delete the other $t$ edges, leaving induced cyclic orders at
+all vertices. Denote the corresponding permutations by
+$\sigma',\tau'$, extended by fixing the deleted labels.
+
+The product $\sigma'\tau'$ on the remaining labels is a single
+cycle. Indeed removing a leaf edge from a tree with at least
+two edges removes one fixed point from one permutation and
+deletes the label from a longer cycle of the other. This simply
+deletes the label in their product without destroying a cycle,
+and the one-edge tree starts the induction.
+
+There are at most $k^t$ choices of the deleted labels.
+Removing one label from a permutation and extending back by
+a fixed point costs at most one transposition. Hence
+$\sigma'\tau'$ has distance at most $2t$ from $\gamma^{-1}$.
+There are at most $k^{4t}$ possibilities, by taking $2t$ steps,
+each a transposition or identity.
+
+For each fixed product on the tree, its ordered pair of
+permutations can be chosen in at most $4^k$ ways. Root the tree
+at the first-side endpoint of its least label, with that edge
+first. Cyclic orders determine a rooted ordered tree, by starting
+the children after the parent edge at each nonroot vertex. The
+trees of the prescribed size have at most $4^k$ shapes, by
+recording a depth-first traversal as a word of up and down steps.
+The shape recovers the two sides by parity of depth and all the
+cyclic orders. It recovers the labelling as well, by starting at
+the prescribed least label and iterating the known product cycle
+in the abstract tree and on the labels. Finally reinsert the
+deleted labels in a prescribed order. In each permutation each
+label has at most $k$ choices, including a new singleton cycle
+if needed. Multiplying the bounds gives at most $4^k k^{7t}$,
+sufficient for the lemma.
+\end{proof}
+
+\section{A rank cost for the four permutations}
+
+We write $P_i=P_{\pi_i}$, with $P_\pi$ sending the $j$-th
+coordinate vector to the $\pi(j)$-th. For a tuple of four
+permutations of $k$ letters and a fixed $k$-cycle $\gamma$ put
+\begin{align*}
+   R &=
+      \begin{pmatrix}
+           a(P_1-P_3)&b(P_2-P_3)\\
+           c(P_1-P_4)&e(P_2-P_4)
+      \end{pmatrix},
+      & r&=\rk_F R ,\\
+   T &=|\pi_1|+|\pi_2|+|\gamma\pi_3|+|\gamma\pi_4|,
+      & s&=r+T-2(k-1).
+\end{align*}
+
+\begin{lemma}\label{l:cost}
+One has $s\ge0$. For $k\ge2$ the number of tuples with given
+$r,s$ is at most $4^k k^{40(r+s)}$.
+\end{lemma}
+\begin{proof}
+Start at $P_1=P_2=I$, $P_3=P_4=P_{\gamma^{-1}}$.
+The rank there is $2(k-1)$ since
+$R=M\otimes(I-P_{\gamma^{-1}})$. Changing any one
+permutation costs in rank at most its transposition distance
+to the target, since it affects just one block row or column
+by scalar multiples of the difference of two permutation
+matrices. This gives the first assertion.
+
+As every entry of $M$ is nonzero, $r$ bounds the distance
+between each of $\pi_1,\pi_2$ and each of $\pi_3,\pi_4$
+by considering individual blocks. Thus $\pi_2$ is within
+$2r$ of $\pi_1$. Consequently
+\[
+     T\ge 2(|\pi_1|+|\gamma\pi_1|)-4r,\qquad
+     0\le t:=|\pi_1|+|\gamma\pi_1|-(k-1)\le (s+3r)/2.
+\]
+The lower bound on $t$ is the triangle inequality.
+For $r+s=0$, Lemma~\ref{l:count} gives at most $4^k$
+choices and all four permutations are equal. Otherwise summing
+that lemma over at most $k$ possible $t$ gives at most
+$4^k k^{1+6(s+3r)}$ choices for $\pi_1$. Here
+$t\le k-1$ since each length is at most $k-1$. Given this
+first permutation, the distance bounds give at most $k^{8r}$
+choices for the other three, proving the stated bound.
+\end{proof}
+
+\section{The Gaussian moment}
+
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+Take $\gamma=(1\,2\,\cdots\, k)$. Use double indices
+$i_j,l_j\in\{1,\ldots,d\}^2$ for the compressed output and
+input, respectively. We claim that
+\begin{equation}\label{e:wick}
+ \EE\tr[(UU^\dagger)^k]
+     \le D^{-4k}\sum_{\pi_1,\ldots,\pi_4}
+                            d^{4k-T}D^{2k-r}.
+\end{equation}
+Expand the trace as a sum of products
+\[
+             \prod_{j=1}^k U_{i_j,l_j}
+                      \overline{U_{i_{\gamma(j)},l_j}}.
+\]
+Each entry of $U$ expands in raw labels $x,y$ as a phase
+times one Gaussian entry from each of the four legs,
+conjugated on the output legs. Match these entries to the
+corresponding ones of the conjugate factors. In leg $h$
+match factor $j$ to conjugate factor $\pi_h(j)$.
+The expectation is the sum over such matchings imposing equality
+of both raw and compressed indices, at cost $D^{-1}$ per match.
+Indeed for a single circular Gaussian $Z$ here,
+$\EE Z^a\bar Z^b=\mathbf 1_{a=b}\,a!\, D^{-a}$
+by integrating its uniform argument and exponential squared
+modulus. Independence gives the stated rule, including the
+multiplicity for repeated indices.
+
+For the compressed input indices these equalities leave one
+choice per cycle of $\pi_1,\pi_2$, and for the outputs one per
+cycle of $\gamma\pi_3,\gamma\pi_4$. Thus there are
+$d^{4k-T}$ choices. For the raw labels let $X,Y$ denote
+the two lists of the $k$ inputs of the unconjugated factors,
+with entries in $F^\ell$. The raw inputs of the conjugate
+factors are now fixed as $P_1 X,P_2 Y$. The raw outputs must obey
+\[
+            aP_1 X+bP_2 Y=P_3(aX+bY),\qquad
+            cP_1 X+eP_2 Y=P_4(cX+eY).
+\]
+These are exactly the equations of $R$ on each of $\ell$
+independent coordinates, giving $D^{2k-r}$ choices.
+Dropping the phases by the triangle inequality proves
+\eqref{e:wick}. For $k=1$ there is equality since the paired
+labels then agree everywhere, so
+$\EE\|U\|_{\rm HS}^2=d^2/C^2$.
+
+Each summand including the prefactor in \eqref{e:wick} is
+\[
+               d^2 C^{-2k}\,C^{-r} d^{-s}.
+\]
+For $k\ge2$ with $k^{40}\le\min(C,d)/2$, Lemma~\ref{l:cost}
+and two geometric sums therefore give
+\begin{equation}\label{e:moment}
+      \EE\tr[(UU^\dagger)^k]\le 4d^2(4/C^2)^k .
+\end{equation}
+Take $k=\lceil(\log d)^2\rceil$, which meets the condition
+eventually. Since $\|U\|_{\op}^{2k}\le\tr[(UU^\dagger)^k]$,
+the probability that $\|U\|_{\op}>2\exp(2/\log d)/C$ is at most
+$4d^2\exp(-4k/\log d)=o(1)$.
+
+Finally for $\EE[(\tr[UU^\dagger])^2]$ the same elementary expansion
+\eqref{e:wick} applies with $k=2$ and $\gamma$ the identity, since
+each output index is matched within one trace instead of cycling
+between them. Now $T=\sum_i|\pi_i|$. Dropping the factor
+$D^{-r}\le1$ gives
+\[
+       \EE\|U\|_{\rm HS}^4
+       \le (d^2/C^2)^2 \sum_{\pi_1,\ldots,\pi_4} d^{-T}
+       =(d^2/C^2)^2 (1+1/d)^4 .
+\]
+The relative variance of the squared Hilbert--Schmidt norm thus
+tends to zero. Chebyshev's inequality and a union bound finish
+the proof.
+\end{proof}
+
+\paragraph{Scope.}
+Only $C/(\log d)^{80}\to\infty$ is needed in this proof.
+The higher growth condition is convenient, for example when
+$C$ is $D^u$ with fixed $0<u<1$.
+The arbitrary phases include both signs of the finite-field
+phase used in the companion \path{crossing.tex}.
+
+\paragraph{Checks.}
+The script \path{compression_check.py} enumerates the four
+permutations at small moment orders. It compares direct
+matching counts with the rank formula and checks the two
+defect bounds over the field of seven elements.
+\end{document}

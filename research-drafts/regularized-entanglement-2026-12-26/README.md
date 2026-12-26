@@ -1,0 +1,26 @@
+# Regularized entanglement, conjugate tests and quantum communication costs
+
+**Research drafts, 26 December 2026 UTC.** Eleven manuscripts, a sign-averaging proof note, and the accompanying source audit are grouped here because their proofs share the same phase, comparison, compression and all-power estimates. These are dated research manuscripts, not refereed publications or new Lean certifications. The original sources and PDFs are preserved byte-for-byte, with the authorship and citations in those sources unchanged.
+
+## Principal results (claims in the manuscripts)
+
+- [Bipartite nonadditivity](separable/bipartite.pdf) ([TeX](separable/bipartite.tex), [audit source](separable/bipartite-audit.tex)): full-rank PPT states with maximally mixed marginals and `I - q^{-a} <= E_R^infty <= E_R^infty(pair) <= I`, for fixed positive mutual information and unbounded local dimension. The ratio of the sum to the paired cost approaches two, the maximal possible ratio by discarding; this does not assert equality at fixed dimension. The all-copy estimate is for separable comparisons, not PPT comparisons. The supplied source audit reconstructs the decisive mixed-adjoint, Gaussian compression and PPT nonadditivity arguments; it has not been independently re-audited for this release, and no audit PDF existed at the pinned source.
+- [Sign averaging](separable/Sign-Averages.md): extends the same family to logarithmic entanglement growth in local dimension, with inverse-polynomial cost for the conjugate, and a global label-decoding versus separable-measurement gap.
+- [Paired entropy](separable/paired-entropy.pdf): the paired regularized relative entropy of a finite-dimensional multipartite state is bounded above by its one-copy total correlation. The determinant and independent Schur filling steps address different spectral labels. An open variational question remains.
+- [Three-space triangle](separable/triangle.pdf): tensors in three spaces with equal local dimension and one uniform marginal exhibit a power loss in the regularized injective norm compared to the conjugate pair. Consequences include a projection-test gap, bipartite mixed-state and tripartite pure-state entanglement gaps of order log dimension, and strict nonadditivity of regularized minimum output Rényi entropy at sufficiently high orders only.
+- [Eight qutrits](separable/eight.pdf), [ten laboratories](separable/nonadditivity.pdf), [complex product tests](separable/conjugation.pdf): all-power separations for pure states, including regularized geometric entanglement and relative entropy, robustness in the ten-party example, and exponential conversion obstructions. The eight-qutrit relative entropy gap also survives erasure of one qutrit. These statements count grouped copies within each party; finite-length strictness alone does not give an asymptotic gap.
+
+## Supporting manuscripts and further communication results
+
+- [Crossing](clocks/crossing.pdf): four-space conjugation gap by sextic phases and sparse-coordinate estimates, including all mixed words in a gate and its adjoint.
+- [Compression](clocks/compression.pdf): simultaneous operator-norm estimates at the RMS singular-value scale for the three balanced Gaussian-compressed matrix arrangements under the stated growth conditions.
+- [Quartic phase](clocks/quartic.pdf): exponential cancellation on self-dual codes over the field of seven elements, with lower-degree perturbations.
+- [Chirality](clocks/chirality.pdf): exact generic tensorization of the Schmidt-rank profile with an input budget, plus explicit attaining gates. A Schmidt-rank test by itself does not bound overlap exponents.
+- [Assistance](clocks/assistance.pdf): sharp large-dimension entanglement tradeoffs and exponential converse for the stated PPT and Werner–Holevo channel constructions; not a statement for all quantum channels.
+- [Vanishing classical capacities and perfect joint communication](../vanishing-classical-capacities-2026-12-26/README.md) is a separate dated draft published in this same repository. It concerns asymptotically vanishing, not literally zero, individual classical capacities and perfect one-use joint transmission.
+
+## Source and verification boundaries
+
+Pinned original source snapshot: `e71e3202d257e08064d2c33e4ab9152c03c7ced2`. All 36 original files in this edition were copied exactly; [Git source-blob IDs](SOURCE-BLOBS.tsv) and [SHA-256 checksums](SHA256SUMS) are included. Relative placement keeps manuscript dependencies and Python checker imports together. [HORIZONS.md](HORIZONS.md) is a short editorial guide to open questions, not a copy of the private program-wide handoff. The source program reports replay of the earlier conjugation/entanglement checks and newer bipartite, crossing, compression and ternary checks; this publication step verified bytes and Git tree but did **not** freshly execute the original checkers or reconstruct the mathematical proofs. The finite scripts complement rather than establish the unrestricted repetition theorems. Run `python3 -B` on each checker after obtaining its local dependencies. No fresh LaTeX build or formal proof audit is claimed.
+
+Small explicit bipartite examples, exact conversion rates, lower Rényi-order separation, the exact paired variational formula and the minimum possible number of parties remain distinct open questions.

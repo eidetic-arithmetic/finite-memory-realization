@@ -1,0 +1,947 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.97in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,allcolors=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\F}{\mathbb F}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Sep}{\operatorname{Sep}}
+\newcommand{\psdr}{\operatorname{rank}_{\rm psd}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\setlength{\emergencystretch}{1em}
+\newcommand{\E}{\mathsf E}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\HS}{{\rm HS}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\e}{\mathrm e_7}
+\newcommand{\bias}{\operatorname{bias}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\bra}[1]{\langle #1|}
+\title{Three complex Hilbert spaces and a triangle of phases\\[3pt]
+\large A power loss in the regularized injective norm,\\
+projection tests and minimum output entropy}
+\author{Jason Gray mathematics programme}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+There are unit vectors in the tensor product of three complex
+Hilbert spaces of equal dimension $d$ whose injective norm on
+every $n$th power is at most $d^{-(3/4+c)n}$ for an absolute
+$c>0$. Pairing with the conjugate achieves at least $d^{-3/2}$
+on just two factors. We make one marginal exactly uniform. This
+gives a rank-$d$ orthogonal projection on two $d$-dimensional
+spaces, nonadditivity of regularized minimum output R\'enyi
+entropy at high orders, and a gap proportional to $\log d$ for
+regularized relative entropy of entanglement. The construction
+puts a phase on a matrix multiplication tensor and restricts
+its three arguments. A large correlation forces affine
+structure after adjoining the squares of the three variables.
+Forward and backward elimination then force sparse sets of
+coordinate pairs. At the boundary of these counts, a putative
+cancellation would have to match individual coordinates and
+simultaneously reverse a scalar and its square.
+\end{abstract}
+
+\section{A projection and a channel}\label{s:result}
+
+For $T\in A\otimes B\otimes C$ put
+\[
+  \eps(T)=\max_{\|x\|=\|y\|=\|z\|=1}
+           |\ip{x\otimes y\otimes z}{T}|,\qquad
+  \eps_\infty(T)=\lim_n \eps(T^{\otimes n})^{1/n}.
+\]
+Each space is a finite-dimensional complex Hilbert space.
+Products group copies of each space together, permitting
+arbitrary entanglement among those copies. The limit exists
+by supermultiplicativity. Write $\bar T$ for conjugation in
+a product basis.
+
+\begin{theorem}\label{t:main}
+There is an absolute $c>0$ such that for unbounded $d$ there
+are unit tensors $T\in(\C^d)^{\otimes3}$ with third marginal
+$I/d$ and
+\begin{equation}\label{e:eps}
+       \eps(T^{\otimes n})\le d^{-(3/4+c)n}
+                      \qquad\text{for every }n\ge1 .
+\end{equation}
+In particular
+$\eps_\infty(T)^2\le d^{-3/2-2c}< d^{-3/2}
+\le\eps(T\otimes\bar T)$.
+\end{theorem}
+
+The last inequality uses one normalized identity vector in
+each pair of corresponding spaces. For two laboratories and
+a positive test $P$ let $h(P)$ be its maximum expectation on
+a product state and $h_\infty(P)=\lim_n h(P^{\otimes n})^{1/n}$.
+Let $\E$ denote regularized relative entropy of entanglement
+with respect to separable states across the indicated
+laboratories. All logarithms in entropies are natural.
+
+\begin{corollary}\label{c:projector}
+There is an orthogonal projection $P$ of rank $d$ on
+$\C^d\otimes\C^d$ such that
+\begin{align}
+          h(P^{\otimes n})&\le d^{-(1/2+2c)n}
+                  \quad(n\ge1),&
+          h(P\otimes\bar P)&\ge d^{-1}.\label{e:proj}
+\end{align}
+For $\rho=P/d$ we have
+\[
+    \E(\rho)\ge(1/2+2c)\log d,\qquad
+    \E(\rho\otimes\bar\rho)\le\log d .
+\]
+For the pure state of $T$ on three laboratories the corresponding
+bounds are $(3/2+2c)\log d$ and $3\log d$.
+\end{corollary}
+\begin{proof}
+Take $P=d\tr_C\ket T\bra T$. The third marginal condition
+gives the rank and projection property. Maximization over a
+vector in the third space gives
+$h(P^{\otimes n})=d^n\eps(T^{\otimes n})^2$. The product of
+two normalized identity vectors gives $\tr(P^2)/d^2=1/d$.
+Measure the support projector on $n$ copies of the state and
+a separable comparison. The binary relative entropy is at
+least minus the logarithm of the product value of that
+projector. For $T$ this value is $\eps(T^{\otimes n})^2$.
+Divide by $n$ and use the total correlation bound of
+\cite[Theorem~1.1]{Pair} on each paired state.
+\end{proof}
+
+For a quantum channel $\mathcal N$, let $S_{\alpha,\min}$
+be the minimum output R\'enyi entropy of order $\alpha>1$,
+with $S_\alpha(\omega)=-\log\tr(\omega^\alpha)/(\alpha-1)$
+and $S_\infty(\omega)=-\log\|\omega\|_{\op}$. Write a
+superscript $\infty$ on the minimum for its limit per use
+on tensor powers. The channel $\bar{\mathcal N}$ has
+conjugated Kraus matrices.
+
+\begin{corollary}\label{c:channel}
+There are channels from dimension $d$ to dimension $d$ with
+environment dimension $d$ for which
+\[
+ S_{\alpha,\min}^\infty(\mathcal N)\ge(1/2+2c)\log d,\qquad
+ S_{\alpha,\min}^\infty(\mathcal N\otimes\bar{\mathcal N})
+                       \le \frac{\alpha}{\alpha-1}\log d
+\]
+simultaneously for $1<\alpha\le\infty$ with limiting
+coefficient one at infinity. Thus the regularized minimum
+is strictly subadditive for every $\alpha>1+1/(4c)$,
+including infinity.
+\end{corollary}
+\begin{proof}
+Use any isometry onto the range of $P$ followed by tracing out
+the second space. The largest possible output eigenvalue is
+$h(P)$ since on pure inputs it is the maximum squared product
+overlap of a unit vector in the range, and convexity of the
+operator norm suffices for mixed inputs. The same formula
+holds for every product of channels so constructed, with the
+corresponding product projection. Apply \eqref{e:proj} and
+$S_\infty\le S_\alpha\le\alpha S_\infty/(\alpha-1)$, and use
+subadditivity of the minimum to upper bound its regularization
+by the one-use value.
+\end{proof}
+
+\paragraph{Scope.}
+The channel comparison concerns the \emph{regularized}
+quantity, one fixed finite-dimensional channel and its
+complex conjugate. For perspective, \cite{LLNW} gives
+one-use minimum output entropy violations for all orders,
+and \cite{Wang} gives extensive superadditivity of
+classical capacity for channel pairs using different
+noise distributions. Our conclusion for minimum output
+entropy is restricted to the orders in
+Corollary~\ref{c:channel}. Nothing about the joint
+von Neumann entropy follows from the one large
+eigenvalue used here.
+
+\paragraph{The mechanism.}
+Fix $F=\F_7$, $\e(u)=\exp(2\pi\mathrm i u/7)$, and write
+$D=7^\ell$. Our unnormalized tensor in three spaces of
+dimension $D^2$ is
+\begin{equation}\label{e:triangle}
+  T_0=\sum_{x,y,z\in F^\ell}
+      \e\Big(\sum_i (x_i y_i z_i+x_i^2 y_i^2 z_i^2)\Big)
+      \ket{x,y}\otimes\ket{y,z}\otimes\ket{z,x}.
+\end{equation}
+On $n$ copies we use $N=\ell n$ scalar positions.
+In the following form arguments are functions on pairs
+of strings in $F^N$, with counting measure:
+\begin{equation}\label{e:form}
+ \mathcal T(f,g,h)=\sum_{x,y,z}
+              \e\big(\mathcal B(v(x),v(y),v(z))\big)
+                 f(x,y)g(y,z)h(z,x).
+\end{equation}
+Here
+\[
+   v(x)_i=(x_i,x_i^2),\qquad
+   \mathcal B(a,b,c)=\sum_{i=1}^N\sum_{j=1}^2
+                                    a_{ij}b_{ij}c_{ij}.
+\]
+Even discarding phases,
+$\sum |f(x,y)g(y,z)h(z,x)|\le\|f\|_2\|g\|_2\|h\|_2$ by
+matrix multiplication and Cauchy--Schwarz. This is sharp on
+single coordinates. More seriously, one can let a different
+variable vanish on each of three disjoint thirds of the
+positions. The phase then disappears while each variable
+retains two thirds of the positions. A proof using only
+total support sizes would miss this example.
+
+We will compress each space by a factor $C$, gaining a
+strict power beyond $C^{-3/4}$ in \eqref{e:form}. Section
+\ref{s:spread} passes from arbitrary sets to linear spaces.
+Section~\ref{s:reverse} proves the decisive strict gain by
+counting restrictions in both orders. Section~\ref{s:lists}
+shows that the gain survives taking unions, even when one
+has to predict the restricted coordinates from earlier ones.
+Sections~\ref{s:assemble} and \ref{s:frames} finish the proof.
+The earlier four-space result \cite{Crossing} uses a different
+support and a sextic estimate on a single common subspace.
+Here the three variables may live on different sets with
+no initial addition relations between them.
+
+\section{From arbitrary marginals to multilinear bias}\label{s:spread}
+
+For a trilinear form $B$ on $U,V,W$ over $F$ write
+\[
+       \bias(B;U,V,W)=
+                \EE_{u\in U,v\in V,w\in W}\e(B(u,v,w)).
+\]
+This is a nonnegative real number. For example it equals
+$\EE_u 7^{-\rk B(u,\cdot,\cdot)}$ by averaging over the
+other two variables. Averages over sets use uniform independent
+variables unless otherwise specified.
+
+\begin{lemma}\label{l:partition}
+Fix $\beta>0$ and $\lambda>0$. Every nonempty
+$A\subset F^{2N}$ admits a partition, apart from a set
+of relative size at most $7^{-\lambda N}$, into at most
+$7^{(2\beta+\lambda)N}$ nonempty pieces. Each lies in an
+affine space $a+U$. Its uniform law $\mu$ satisfies
+\begin{equation}\label{e:spread}
+      \mu(x+H)\le7^{-\beta(\dim U-\dim H)}
+              \qquad(H\le U,\ x\in a+U).
+\end{equation}
+\end{lemma}
+\begin{proof}
+While the remaining fraction exceeds $7^{-\lambda N}$,
+maximize the remaining mass of a coset times
+$7^{-\beta\dim U}$ over all affine spaces $a+U$. Take
+the remaining points in this coset as the next piece.
+Comparison with its subcosets gives \eqref{e:spread}.
+Comparison with the whole space gives the count.
+\end{proof}
+
+\begin{lemma}\label{l:mix}
+Fix $\beta,\tau>0$. There is an integer $j\ge1$, depending
+only on these constants, such that the $2^j$-term iterated
+difference of a law satisfying \eqref{e:spread} has largest
+atom at most $7^{-\dim U+\tau N}$ for all large $N$.
+One step takes two independent copies and subtracts them.
+\end{lemma}
+\begin{proof}
+Translate to $U$, with $b=\dim U$. Convolution with any
+law on $U$ preserves the coset bounds, and so does reflection.
+For an iterate $\nu$ put $M=1/\|\nu\|_2^2$, so $1\le M\le7^b$.
+For a small $\theta>0$ to be fixed, let $r=7^{-\theta N}$.
+We show that while $M<7^{b-\tau N}$,
+\[
+          \|\nu*\widetilde\nu\|_2^2 < r/M,\qquad
+                    \widetilde\nu(x)=\nu(-x).
+\]
+Suppose otherwise. Discard atoms of $\nu$ of size above
+$16/(rM)$, of total mass at most $r/16$, and those below
+$r/(256M)$, of squared norm at most $r/(256M)$.
+In the convolution the $\ell^2$ error from both inputs
+together is at most
+$2(r/16+\sqrt r/16)/\sqrt M$ by Young's inequality.
+The remaining convolution thus has squared norm at least
+$r/(2M)$. Outputs of size below $r/(4M)$ contribute at most
+$r/(4M)$ to the squared norm. Every output is at most
+$1/M$ by Cauchy--Schwarz, so a set of at most $4M/r$
+outputs carries mass at least $r/4$.
+
+There are now two input sets of size at most $256M/r$
+and at least $r^3 M^2/1024$ pairs whose sums lie in the
+chosen output set, using the reflected inputs on one side.
+By the graph lemma \cite[Lemma~3.1]{Graph}, a coset of a
+subspace of size at most $(2/r)^{O(1)}M$ carries at least
+$(r/2)^{O(1)} M$ first inputs. That lemma uses polynomial
+Freiman--Ruzsa in exponent seven \cite[Theorem~1.1]{GGMT}.
+We use its proof with size parameter $M$, rounding up if
+necessary, inside $F^{2N}$ and intersecting with $U$.
+Every retained input has mass at least $r/(256M)$.
+Thus for an absolute $K$ the mass of this coset is at
+least $(r/2)^K$ and its codimension in $U$ is at least
+$\tau N-K\log_7(2/r)$. For sufficiently small fixed
+$\theta$ this contradicts \eqref{e:spread}.
+
+Consequently $M$ increases by a factor at least $7^{\theta N}$
+at each step until reaching the threshold and never decreases
+thereafter. Since $b\le2N$, a bounded number of steps suffice.
+One further difference bounds the largest atom by $1/M$.
+\end{proof}
+
+\begin{proposition}\label{p:box}
+For every $\delta,\beta>0$ there is $\theta>0$ such
+that the following holds for all large $N$. Let the three
+independent laws on affine spaces with direction spaces
+$U,V,W\le F^{2N}$ each satisfy \eqref{e:spread}. If
+$\bias(\mathcal B;U,V,W)\le7^{-\delta N}$, then for any
+complex functions of modulus at most one,
+\[
+ \left|\EE\,\e(\mathcal B(a,b,c)) f(a,b)g(b,c)h(c,a)\right|
+                                                  \le 7^{-\theta N}.
+\]
+\end{proposition}
+\begin{proof}
+Square by Cauchy--Schwarz, taking the inner expectation
+over $a$ and dropping the factor independent of $a$.
+The phase now has first argument $a-a'$ for two
+independent copies. Repeat on $b$ and then $c$, dropping
+the appropriate independent factors each time.
+The eighth power is bounded by the bias using the three
+difference laws. Repeating the same three operations
+without weights, the $8^j$-th power is bounded by the
+bias at the $j$th iterates.
+
+Apply Lemma~\ref{l:mix} with $\tau=\delta/48$. For
+this fixed $j$, the iterates have densities at most
+$7^{\tau N}$ with respect to uniform on the three
+linear spaces. Pull out $7^{3\tau N}$ and incorporate
+the remaining bounded densities as one-variable factors.
+The three Cauchy--Schwarz steps on the uniform laws now
+give the upper bound
+$7^{3\tau N}\bias(\mathcal B;U,V,W)^{1/8}$ on the bias
+at the iterates. Uniform differences are uniform.
+This proves the assertion.
+\end{proof}
+
+\section{Restrictions in opposite orders}\label{s:reverse}
+
+Regard $U\le F^{2N}$ as a space of strings of $N$ pairs.
+At position $i$ let
+\[
+ U_i^+=\{u_i:u\in U,\ u_j=0\ (j<i)\},\qquad
+ U_i^-=\{u_i:u\in U,\ u_j=0\ (j>i)\}.
+\]
+In either order these dimensions sum to $\dim U$. Call
+an image full if it equals $F^2$. For given earlier
+coordinates in the indicated order the possible values
+at $i$ in $a+U$ are empty or a translate of this image.
+If it is not full, the first coordinate $x_i$ of a lifted
+pair $(x_i,x_i^2)$ therefore has at most two possibilities.
+
+Let nonempty $A,B,C_0\subset F^N$ have lifts in translates
+of $U,V,W$, respectively. Define the number
+\begin{align}
+ k(A,B)=\max\big\{&
+ N-\log_7|A|,\ N-\log_7|B|,\notag\\
+ &\#\{i:U_i^+\ne F^2\text{ or }V_i^+\ne F^2\},
+ \ \#\{i:U_i^-\ne F^2\text{ or }V_i^-\ne F^2\}\big\}.
+                                                    \label{e:k}
+\end{align}
+The associated spaces are implicit in this notation.
+
+\begin{theorem}\label{t:charge}
+There are absolute $\delta,\sigma>0$ such that for all
+sufficiently large $N$,
+\begin{equation}\label{e:charge}
+ \bias(\mathcal B;U,V,W)\ge7^{-\delta N}
+ \quad\Longrightarrow\quad
+ k(A,B)+k(B,C_0)+k(C_0,A)\ge(3/2+\sigma)N.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Suppose the implication fails. Take a sequence $N\to\infty$
+along which the bias is at least $7^{-o(N)}$ and the sum
+of the three numbers is at most $3N/2+o(N)$.
+
+\paragraph{Eliminating mixed triples.}
+There are only $o(N)$ positions where $U_i^+,V_i^+$ are
+full and $W_i^-$ is nonzero. Indeed at each such position
+choose three vectors of $U,V,W$ vanishing, respectively,
+strictly before, before and after that position and with
+nonzero contribution there. This is possible by choosing
+the first two pairs to select a nonzero component of
+the third. Denote the resulting three families by
+$u_i,v_i,w_i$. They are separately independent. For
+uniform $w\in W$ form the matrix
+\[
+                      \big(\mathcal B(u_i,v_j,w)\big)_{i,j}
+\]
+on these positions. Expose the coefficients of $w$
+in a basis containing the $w_i$, first outside the family
+and then in decreasing order of position. The coefficient
+of $w_i$ affects no entry with at least one index greater
+than $i$, and affects the $ii$ entry with nonzero slope.
+When extending the square submatrix on larger indices,
+take any nonsingular minor of its current rank. Adjoining
+row and column $i$ gives a determinant affine with
+nonzero slope in the fresh coefficient, using the empty
+minor at rank zero. Thus with conditional probability
+at least $6/7$ the rank increases by at least one.
+If there are $m$ positions, the average of seven to the
+negative rank is at most $(1-(6/7)^2)^m$. The full
+matrix on $U,V$ has at least this rank, proving $m=o(N)$
+by the bias hypothesis. The same argument works in every
+permutation and with the orders reversed.
+
+\paragraph{Counting full images.}
+Outside the exceptional positions write $a_i^+,a_i^-$
+for the numbers of full images among the three spaces
+in each order. At such a position
+\[
+                 \binom{a_i^+}2+\binom{a_i^-}2\le3 ,
+\]
+with equality only when all three images in one order
+are full and all three in the other are zero. Indeed
+if both counts are at most two the left side is at most
+two, and three full images in one order force every
+opposite image to vanish by the previous paragraph.
+For each edge the maximum of its two restriction counts
+in \eqref{e:k} is at least their average. Summing these
+averages gives
+\[
+      3N-\frac12\sum_i
+                \left(\binom{a_i^+}2+\binom{a_i^-}2\right).
+\]
+The upper bound on the sum of the $k$'s forces equality
+at all but $o(N)$ positions.
+
+Write $I$ for the positions full in the forward order
+with zero reverse images, simultaneously in all spaces,
+and $J$ for the opposite positions. From either dimension
+sum for $U$ we get $|I|=|J|=N/2+o(N)$, and similarly
+$\dim U,\dim V,\dim W=N+o(N)$. Each of the three edge
+counts is at least $N/2-o(N)$, hence at most $N/2+o(N)$.
+The first two terms in \eqref{e:k} imply
+\begin{equation}\label{e:large}
+              |A|,\ |B|,\ |C_0|\ge7^{N/2-o(N)} .
+\end{equation}
+
+\paragraph{Graphs of invertible maps.}
+Discard $o(N)$ further positions from the larger of
+$I,J$ so their sizes are equal. Set $m=2|I|=2|J|$,
+indexing the two scalar coordinates separately.
+Projection of $U$ onto either set of $m$ coordinates
+is surjective, by the full images in the corresponding
+order. Both kernels have dimension $o(N)$. The same
+holds for $V,W$. There are invertible $m$ by $m$ matrices
+$F_1,F_2,F_3$ such that all pairs of restrictions of
+members of $U$ to $I,J$ have the form
+\begin{equation}\label{e:near}
+                         (x,xF_1+z),\qquad z\in Z_1
+\end{equation}
+in row notation, with $\dim Z_1=o(N)$, and likewise for
+the other two spaces. Indeed choose a linear section
+over $I$. Its projection onto $J$ has rank at least
+$m-o(N)$, since the omitted kernel has dimension $o(N)$.
+Modify that map by rank $o(N)$ to make it invertible.
+The image of the modification and the projection of the
+kernel together give $Z_1$.
+
+We may work with the trilinear form on the three graphs
+$(x,xF_i)$ themselves and retain bias at least $7^{-o(N)}$.
+Here are the rank details. Parametrize a uniform member
+of $U$ by $x$ and an independent uniform kernel vector.
+For each value, changing $xF_1+z$ to $xF_1$ may alter
+many diagonal entries. Instead first fix $z$ at one of
+its $7^{o(N)}$ possible values, summing over all such
+values and dropping the condition that produced $z$.
+For the other two spaces restrict to their linear sections
+over $I$ and replace the two maps to $J$ by the invertible
+modifications. Restriction cannot increase matrix rank,
+and the two modifications together cost $o(N)$ in rank.
+The positions outside $I,J$ give a further $o(N)$ rank
+loss, as each scalar coordinate contributes rank at most
+one. Hence for some fixed $z$ and $D_x=\operatorname{diag}(x)$,
+\[
+ \EE_{x\in F^m}7^{-\rk(D_x+F_2 D_{xF_1+z} F_3^{\mathsf T})}
+                                            \ge 7^{-o(N)} .
+\]
+Here $F$ still denotes the field of seven elements. In particular there is
+a set of at least $7^{m-o(N)}$ choices of $x$ with rank
+$o(N)$, by truncating above a threshold $o(N)$ larger
+than twice the negative base-seven logarithm of the lower
+bound plus $\sqrt N$. Subtract one of these choices from
+all of them. Subadditivity of rank cancels the fixed $z$
+and leaves the same density with rank $o(N)$. Thus
+\begin{equation}\label{e:rank}
+ \EE_{x\in F^m}7^{-\rk(D_x+F_2 D_{xF_1} F_3^{\mathsf T})}
+                                            \ge 7^{-o(N)} .
+\end{equation}
+This is the bias on the graphs. We may permute the
+matrices in \eqref{e:rank} by symmetry of the trilinear
+average.
+
+\paragraph{Common monomial matrices.}
+Choose two disjoint row sets $R,S$ and a column set $K$,
+all of the same maximum size $r$, such that
+$(F_2)_{R,K}$ and $(F_1)_{S,K}$ are both invertible.
+The vectors $x_R$ and $(xF_1)_K$ are independent uniform.
+Right multiply the matrix in \eqref{e:rank} by
+$(F_3^{\mathsf T})^{-1}$. On rows of $R$ with $x_i=0$
+and columns of $K$ with $(xF_1)_j\ne0$, the result is the
+corresponding part of $F_2$ up to invertible column
+scaling. Given the rows, choose the same number of pivot
+columns in $K$. The number retained bounds the rank below.
+Averaging first over the column mask and then the row
+mask bounds the left side of \eqref{e:rank} above by
+$(1-(1/7)(6/7)^2)^r$. Therefore $r=o(N)$.
+
+For each column outside $K$, interpolate it separately
+from the columns of $K$ on the respective row sets $R,S$
+in the two matrices. Restrict the two residuals to rows
+outside $R\cup S$. A nonzero in one residual and a
+nonzero on a different row in the other would extend
+the two minors, contradicting maximality. In each
+matrix at most $3r$ columns can have zero residual,
+since such columns lie in the span of the $r$ chosen
+columns and $2r$ coordinate vectors. Thus except for
+$O(r)$ columns the residuals each have a single nonzero
+on the \emph{same} row. In each matrix the residual
+matrix, extended by zero, differs from the original by
+rank $O(r)$, accounting also for the discarded columns.
+At least $m-O(r)$ of the singleton columns can therefore
+be chosen on distinct rows. Extend that matching to
+a permutation. We have proved that $F_1,F_2$ are within
+rank $o(N)$ of monomial matrices with one common
+permutation. Apply the argument also to $F_1,F_3$.
+Two monomial matrices at rank distance $o(N)$ agree on
+all but $o(N)$ columns. To see this, multiply by one
+inverse and note that a cycle of length $l>1$ contributes
+at least $l-1$ to the rank of the difference from identity,
+and every wrongly scaled fixed point contributes one.
+Consequently we can use a common permutation for all three.
+
+Write the approximations as $M_1,M_2,M_3$ with nonzeros
+$b_{1i},b_{2i},b_{3i}$ in row $i$ and column $\pi(i)$.
+The preceding argument passing to \eqref{e:rank} works
+without change for these new maps since the additional
+rank errors are $o(N)$. For the monomial matrices the
+matrix in \eqref{e:rank} is diagonal, with entries
+\[
+                       x_i(1+b_{1i}b_{2i}b_{3i}).
+\]
+The $x_i$ are independent. Hence
+\begin{equation}\label{e:sign}
+               b_{1i}b_{2i}b_{3i}=-1
+                          \qquad\text{for all but }o(N)
+                          \text{ scalar indices }i .
+\end{equation}
+
+\paragraph{The square coordinate.}
+For $v(A)$ use the affine version of \eqref{e:near}
+with $M_1$ in place of $F_1$. The residual now lies in
+a translate of a space of dimension $o(N)$. Fix one value
+losing at most a factor $7^{o(N)}$ in \eqref{e:large}.
+Fix the coordinates outside $I,J$ at the same cost.
+The remaining lifts on $J$ are determined by the $|I|$
+symbols on $I$, leaving at least $7^{|I|-o(N)}$ different
+input strings.
+
+On each position of $J$, the requirement on the two
+outputs is an equation of the form
+\begin{equation}\label{e:poly}
+                    (b X^{s}+u)^2=b' Y^{t}+u',
+            \qquad s,t\in\{1,2\},\quad b,b'\ne0 ,
+\end{equation}
+where $X,Y$ denote input symbols on $I$, possibly the same.
+If a positive fraction of these equations are not
+polynomial identities, we can choose a positive fraction
+using disjoint input symbols, since each symbol is used
+in at most two equations. Each nonidentity holds for at
+most a fraction $4/7$ of uniform choices by the polynomial
+degree bound. This contradicts the remaining string count.
+An identity requires the same input symbol, first its
+linear coordinate then its square, and $b'=b^2$.
+The same holds independently for $B,C_0$. Thus on all
+but $o(N)$ positions the common permutation sends a pair
+to a pair in order and the three scales in its second
+coordinate are squares of those in its first. This
+contradicts \eqref{e:sign}, since $(-1)^2\ne-1$.
+\end{proof}
+
+\section{Controlling unions of sparse restrictions}\label{s:lists}
+
+We use one site to mean a block of $\ell$ scalar positions.
+There are $n$ sites and $N=n\ell$. An output symbol at a
+site is a pair of strings in $F^\ell$, so the site alphabet
+has size $D^2$, $D=7^\ell$. Let
+$V:\C^d\to\C^{D^2}$ be an isometry and suppose
+\begin{equation}\label{e:sparse}
+     \|\id_J V\|_{\op}^2\le 4/C
+                 \quad\text{whenever } |J|\le D^{2-\alpha}
+\end{equation}
+for a parameter $C>4$ and small $\alpha>0$.
+Here $\id_J$ restricts to the coordinates in $J$.
+For a unit vector $f=V^{\otimes n}v$ regard $|f|^2$ as
+a probability law $P$ on the $n$ outputs. In any fixed
+order of the sites, conditional on all earlier outputs
+of positive probability, the next output law gives mass
+at most $4/C$ to every set of size $D^{2-\alpha}$ or
+less. Indeed the as yet unmeasured vector still lies in
+the tensor product of the remaining ranges. The claim
+follows by applying the operator norm bound on the next
+site, with identities on the other sites.
+
+\begin{lemma}\label{l:list}
+For each $\zeta>0$ there exist $\alpha,\beta_0>0$
+such that for all large $\ell,C$ the following holds.
+Take a union $\mathcal U$ of at most $7^{\beta_0 N}$
+sets $A\times B$ as in \eqref{e:k}, with possibly
+different affine spaces for each set, all satisfying
+$k(A,B)\ge wN$ for a fixed $0\le w\le1$.
+Then for any such $f$,
+\[
+                  P(\mathcal U)\le4 C^{-(w-\zeta)n}.
+\]
+\end{lemma}
+\begin{proof}
+We may assume $0<\zeta<1$. Split into four unions by
+which term in \eqref{e:k} certifies the bound. We use
+the elementary chain rule argument below. All entropies
+and divergences in this proof use natural logs.
+
+For any of the four unions $E$ of positive probability,
+let $Q=P(\,\cdot\mid E)$. Then
+\begin{equation}\label{e:chain}
+     -\log P(E)=D(Q\Vert P)
+            =\sum_{i=1}^n\EE_Q D(Q_i\Vert P_i)
+\end{equation}
+for the conditional next-site laws given the past in a
+chosen order. For any event of next-site symbols of
+$P_i$-mass at most $4/C$ and $Q_i$-mass $a_i$, the
+conditional divergence is at least $a_i\log(C/4)-\log2$
+by the binary bound. The events can depend on the past.
+
+First suppose every set in $E$ has $|A|\le7^{(1-w)N}$.
+Under $Q$ the first string has entropy at most
+$(1-w+\beta_0)n\log D$ by the union bound on its
+cardinality. At each site take the first-coordinate
+symbols of conditional marginal probability at least
+$D^{-(1-\alpha)}$ under $Q_i$. Together with arbitrary
+second-coordinate symbols they form an event of
+size at most $D^{2-\alpha}$. If its mass is $a_i$,
+conditional first-coordinate entropy is at least
+$(1-a_i)(1-\alpha)\log D$. The sum of the expected
+conditional entropies given both pasts is at most the
+entropy of the first string by conditioning. Hence
+\[
+              \sum_i\EE_Q a_i\ge
+                      n\left(1-\frac{1-w+\beta_0}{1-\alpha}\right).
+\]
+This also handles the second-coordinate alternative.
+
+Next suppose the forward restriction count is at least
+$wN$ for every set. Use forward site order. The reverse
+case uses reverse order throughout. Choose a label $Z$
+of a set containing the sampled point, by any fixed rule,
+so $H_Q(Z)\le\beta_0 n\log D$. Call a site restricted
+for that label if at least $\xi\ell$ of its positions
+have a nonfull image at one or both vertices in the
+chosen order. Every label has at least $(w-\xi)n$
+restricted sites. Given that label and the past, at
+a restricted site the number of possible pairs is
+at most
+\[
+       D^2(2/7)^{\xi\ell}=D^{2-\kappa},
+                        \qquad\kappa=\xi\log_7(7/2).
+\]
+Indeed expose the scalar positions consecutively and
+use the two possibilities bound preceding \eqref{e:k}.
+
+It is important that the next-site event in
+\eqref{e:chain} cannot use the label. Use instead all
+symbols of $Q_i$-mass at least $D^{-(2-\alpha)}$ and
+write $a_i$ for their total conditional mass. For a
+fixed past and a restricted label $z$ write $R$ for
+the next-site law under $Q$ also conditioned on $Z=z$.
+The complementary event has $Q_i$-mass at most
+$D^{-(\kappa-\alpha)}$ on the support of $R$. Thus
+if its $R$-mass is $b_i$,
+\[
+       D(R\Vert Q_i)\ge b_i(\kappa-\alpha)\log D-\log 2 .
+\]
+For unrestricted labels use just nonnegativity.
+Summing over pasts and labels and applying the chain
+rule for mutual information gives
+\[
+ \sum_i\EE_Q a_i\ge n\left(w-\xi-
+           \frac{\beta_0+\log 2/\log D}{\kappa-\alpha}\right),
+\]
+since the sum of the expected divergences is at most
+$H_Q(Z)$. This converts a possibly long list of sets
+into a single prediction from the past at each site.
+
+Choose $\xi$ sufficiently small compared with $\zeta$,
+then $\alpha$ small compared with $\kappa$ and $\zeta$,
+then $\beta_0$ sufficiently small. For all large $\ell$
+the two lower bounds are at least $(w-\zeta/2)n$.
+Use \eqref{e:chain} and take $C$ sufficiently large
+to absorb $n(\log 4+\log 2)$. Sum over the four cases.
+\end{proof}
+
+\section{The repeated form}\label{s:assemble}
+
+\begin{theorem}\label{t:power}
+There are absolute $\alpha,\gamma,u_0>0$ such that
+for all sufficiently large $\ell,C$ with $C\le D^{u_0}$,
+if $V_1,V_2,V_3$ are any isometries into $\C^{D^2}$
+satisfying \eqref{e:sparse}, then
+\[
+       |\mathcal T(f,g,h)|\le C^{-(3/4+\gamma)n}
+                  \qquad(n\ge1)
+\]
+for unit vectors $f,g,h$ in the ranges of
+$V_1^{\otimes n},V_2^{\otimes n},V_3^{\otimes n}$
+respectively.
+\end{theorem}
+\begin{proof}
+Use $\delta,\sigma$ from Theorem~\ref{t:charge},
+decreasing $\sigma$ to be below $1/4$ if necessary.
+Apply Lemma~\ref{l:list} with $\zeta=\sigma/12$,
+fixing $\alpha,\beta_0$. Choose $\beta,\lambda>0$
+such that $2(2\beta+\lambda)\le\beta_0$ and use
+Proposition~\ref{p:box} with these $\beta,\delta$,
+obtaining $\theta>0$. Fix
+$0<r<\min(\lambda,\theta)/10$.
+
+\paragraph{Reducing to three vertex sets.}
+Split each function into levels
+$2^{-j-1}<|f|\le2^{-j}$ for $0\le j\le 8N$,
+and a remainder of norm at most $7^N 2^{-8N}$.
+Terms involving a remainder are negligible by the
+absolute sum bound, even after summing over the
+polynomial number of choices. For a triple of nonempty
+levels, let $m_f,m_g,m_h$ count their supported edges.
+Entries in the first are bounded by $2/\sqrt{m_f}$
+and similarly for the others. At each vertex partition
+the strings according to the two positive degrees in
+the two incident levels, each in a dyadic interval
+$[2^j,2^{j+1})$. Vertices of zero degree in either
+level contribute nothing. There are only polynomially
+many choices of classes.
+
+For one choice $A,B,C_0$ of the three vertex classes,
+if there are fewer than $7^{-rN}\sqrt{m_f m_g m_h}$
+supported triangles the absolute contribution is at
+most $8\cdot7^{-rN}$. Otherwise, by counting at the
+first vertex there are at most $4m_f m_h/|A|$
+triangles, since the two degrees at each of its
+members are at most $2m_f/|A|$ and $2m_h/|A|$.
+Repeating cyclically yields
+\begin{equation}\label{e:volume}
+              |A||B||C_0|\le 64\cdot 7^{3rN}
+                                             \sqrt{m_f m_g m_h}.
+\end{equation}
+
+\paragraph{Large and small bias.}
+Partition the lifted vertex sets as in
+Lemma~\ref{l:partition}. Triples involving the omitted
+portions cost at most
+$3\cdot 8\cdot 64\cdot 7^{(3r-\lambda)N}$ by
+\eqref{e:volume}. For each triple of pieces whose
+direction spaces have bias at most $7^{-\delta N}$,
+use Proposition~\ref{p:box} on the restrictions of
+the three levels, rescaling each by its entry bound.
+The lift is injective, so these are legitimate functions
+of the lifted variables. Summing the piece volumes,
+the total contribution here is at most
+$8\cdot64\cdot7^{(3r-\theta)N}$.
+
+Every remaining triple of pieces satisfies
+\eqref{e:charge}. For each of its three edges round
+the corresponding $k$ down to an integer. Write these
+integers as $w_1N,w_2N,w_3N$, so
+\[
+                 \sum_{i=1}^3 w_i\ge3/2+\sigma-3/N.
+\]
+Group triples with the same three integers. On the
+first edge take the union $E_1$ of all pairs of pieces
+occurring in the group, each regarded as a Cartesian
+product. There are at most $7^{\beta_0N}$ such sets.
+Define $E_2,E_3$ in the same manner. Dropping the
+phases and including all triangles on these edge
+sets, the contribution of the group is bounded by
+\[
+       \|\id_{E_1} f\|_2\|\id_{E_2}g\|_2\|\id_{E_3}h\|_2
+            \le 8 C^{-(\sum_i w_i-3\zeta)n/2}.
+\]
+Here we used Lemma~\ref{l:list} on the original unit
+vectors, since restricting to levels can only decrease
+the norms. The partition into pieces prevents repeated
+counting inside the group. Only polynomially many
+groups occur. This is where a separate exponential
+cost per piece would have lost the result.
+
+\paragraph{All lengths.}
+For some absolute $b>0$, the resulting bound for
+large $N$ is a polynomial in $N$ times
+\[
+                      7^{-bN}+C^{-(3/4+\sigma/4)n}.
+\]
+Take $u_0>0$ sufficiently small and $\gamma=\sigma/4$.
+The first term is then no larger than the second.
+For any fixed length and vectors repeat the triple
+independently $m$ times. The value is raised to the
+$m$th power, and the new vectors remain in the required
+ranges. Apply the estimate, take $m$th roots and let
+$m\to\infty$ to remove the polynomial factor.
+\end{proof}
+
+\section{Normalizing the third space}\label{s:frames}
+
+Fix $0<u<\min(\alpha,u_0,1/4)$ with the parameters of
+Theorem~\ref{t:power}. Let $C=7^{\lfloor u\ell\rfloor}$,
+$d=D^2/C$, and $s=1/C$. A Haar isometry
+$V:\C^d\to\C^{D^2}$ into any fixed subspace of
+codimension $o(D^2)$ satisfies \eqref{e:sparse} with
+probability tending to one as $\ell\to\infty$. To see
+this, for a fixed unit vector $z$ the variable
+$\|V^\dagger z\|^2$ is bounded stochastically by
+\[
+                 (X_1+\cdots+X_d)/(X_1+\cdots+X_M)
+\]
+with $M=D^2-o(D^2)$ the subspace dimension and $X_i$
+independent standard exponentials. This follows by
+projecting onto the subspace and normalizing a complex
+Gaussian vector there. The probability of exceeding
+$2/C$ is at most $\exp(-\Omega(d))$ by the exponential
+moment bound. Take a $1/4$-net on each sphere supported
+on a coordinate set of size at most $D^{2-\alpha}$,
+of cardinality at most $9^{2D^{2-\alpha}}$ by volume
+packing. Even after summing over all sets the number
+of net vectors is $\exp(O(D^{2-\alpha}\log D))=\exp(o(d))$.
+On each sphere the supremum is bounded by $4/3$ times
+the net supremum. Duality gives the assertion.
+
+Regard \eqref{e:triangle} as a matrix
+$R:\C^{D^2}\to\C^{D^2}\otimes\C^{D^2}$ with columns
+indexed by $(z,x)$. Its columns have disjoint supports
+of size $D$, so $R^\dagger R=D I$. For any rank-one
+projection $Q$ on either of the first two spaces,
+\begin{equation}\label{e:fiber}
+       R^\dagger(Q\otimes I)R\le I,\qquad
+       R^\dagger(I\otimes Q)R\le I .
+\end{equation}
+For the first inequality, contracting the first leg
+against a unit vector $f(x,y)$ gives a block matrix
+from $(z,x)$ to $(y,z)$ with one block per $z$.
+Each block has entries $\overline{f(x,y)}$ times phases,
+so has Hilbert--Schmidt norm one. The second inequality
+uses blocks indexed by $x$.
+
+\begin{lemma}\label{l:gram}
+Let $P_1,P_2$ be independent Haar rank-$d$ orthogonal
+projections on $\C^{D^2}$ and put
+$G=R^\dagger(P_1\otimes P_2)R$. Then
+\[
+                 \EE\|G-s^2 D I\|_\HS^2\le4D^3 .
+\]
+\end{lemma}
+\begin{proof}
+Replace the projections by $sI$ one at a time. With
+the other positive contraction fixed, let $\Phi$ be
+the linear map from the variable factor to the Gram
+matrix. Sample that projection as the sum of a uniform
+$d$-subset of a Haar orthonormal basis of rank-one
+projections $Q_j$. Conditional on the basis, membership
+indicators have mean $s$, variance at most one and
+nonpositive pairwise covariances. By \eqref{e:fiber}
+we have $0\le\Phi(Q_j)\le I$, so their mutual trace
+products are nonnegative and
+\[
+    \EE\|\Phi(P_i-sI)\|_\HS^2\le
+          \sum_j\tr(\Phi(Q_j)^2)\le
+          \tr\Phi(I)\le\tr(R^\dagger R)=D^3 .
+\]
+Use the triangle inequality in mean square.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+Choose the first two isometries $V_i$ with range
+projections $P_i$ to satisfy \eqref{e:sparse} and
+$\|G-s^2 D I\|_\HS^2\le8D^3$ simultaneously by
+Lemma~\ref{l:gram} and Markov's inequality.
+The eigenspace of $G$ for eigenvalues below $s^2 D/2$
+has dimension at most $32 D C^4=o(D^2)$.
+Choose a third isometry $V_3$ into its orthogonal
+complement also satisfying \eqref{e:sparse}.
+
+Put $R_1=(V_1^\dagger\otimes V_2^\dagger) R V_3$.
+For the tensor with these coefficients,
+Theorem~\ref{t:power} bounds the injective norm of
+its $n$th power by $C^{-(3/4+\gamma)n}$.
+Conjugating an isometry entrywise as required by
+the placement of complex conjugates preserves
+\eqref{e:sparse}. As
+$R_1^\dagger R_1\ge(s^2 D/2)I$, the matrix
+\[
+                R_2=d^{-1/2}R_1(R_1^\dagger R_1)^{-1/2}
+\]
+gives a unit tensor $T$ with third marginal $I/d$.
+This last change acts only on the third space, at
+operator norm cost at most $\sqrt{2}C/\sqrt{dD}$.
+Thus for every $n\ge1$,
+\[
+  \eps(T^{\otimes n})^{1/n}
+        \le C^{-3/4-\gamma}\frac{\sqrt{2}C}{\sqrt{dD}}
+        =\sqrt{2}d^{-3/4} C^{-\gamma}.
+\]
+Taking any $0<c<u\gamma/(2-u)$ and $\ell$ sufficiently
+large proves the theorem.
+\end{proof}
+
+\paragraph{Checks.}
+The companion \path{triangle_check.py} tests the
+trilinear ranks, the two orders of pivots, the
+disjoint-minor reduction and the obstruction from the
+square coordinate on finite examples. The constants
+and existence statements are obtained from the proofs.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Pair}
+\emph{Total correlation pays for a state and its conjugate},
+companion \path{paired-entropy.tex}.
+\bibitem{Crossing}
+\emph{A conjugation gap for four complex Hilbert spaces},
+companion \path{../clocks/crossing.tex}.
+\bibitem{Graph}
+\emph{Complex product tests can lose an exponential factor},
+companion \path{conjugation.tex}.
+\bibitem{GGMT}
+W. T. Gowers, B. Green, F. Manners and T. Tao,
+\emph{Marton's conjecture in abelian groups with bounded torsion},
+\href{https://arxiv.org/abs/2404.02244v2}{arXiv:2404.02244v2}.
+\bibitem{LLNW}
+D. Leung, B. Lovitz, I. Nechita and P. Wu,
+\emph{Counterexamples to additivity of minimum output
+$p$-R\'enyi entropy of quantum channels for all $p\ge0$},
+\href{https://arxiv.org/abs/2607.15210v2}{arXiv:2607.15210v2}.
+\bibitem{Wang}
+J. Wang, \emph{Classical capacity of quantum channels
+is extensively superadditive},
+\href{https://hexagonmath.org/abs/2612.00345v2}{Hexagon 2612.00345v2}.
+\end{thebibliography}
+\end{document}

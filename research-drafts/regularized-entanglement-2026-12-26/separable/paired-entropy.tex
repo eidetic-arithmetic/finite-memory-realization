@@ -1,0 +1,518 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.97in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,allcolors=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\F}{\mathbb F}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Sep}{\operatorname{Sep}}
+\newcommand{\psdr}{\operatorname{rank}_{\rm psd}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\setlength{\emergencystretch}{1em}
+\newcommand{\Er}{E_{\rm R}}
+\newcommand{\I}{\mathcal I}
+\newcommand{\Pair}{\mathcal P}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\vecop}{\operatorname{vec}}
+\newcommand{\conv}{\operatorname{co}}
+\newcommand{\id}{\operatorname{id}}
+\title{Total correlation pays for a state and its conjugate\\[3pt]
+\large An upper bound for regularized relative entropy of entanglement}
+\author{Jason Gray mathematics programme}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every finite-dimensional multipartite state $\rho$, the
+regularized relative entropy of entanglement of
+$\rho\otimes\bar\rho$ is at most $\sum_i S(\rho_i)-S(\rho)$,
+with the copies of each party grouped together. The coefficient
+is sharp for pure bipartite states. In particular, a bipartite
+state locally unitarily equivalent to its conjugate has
+regularized relative entropy at most half its mutual information.
+We first treat the normalized projector onto an arbitrary subspace,
+even one containing no product vectors. A rectangular Young diagram
+selects a determinant representation of dimension one on that
+subspace. A polynomial of sublinear degree isolates the required
+vector in the ambient representation at subexponential cost. The
+determinant character then allows all nearby partitions on both
+sides to be filled independently. Matching spectral components
+and compressing locally give the theorem.
+\end{abstract}
+
+\section{The inequality}
+
+Let $\mathcal H=\bigotimes_{i=1}^a \mathcal H_i$, with
+$L=\dim\mathcal H<\infty$. Throughout, tensor products and
+powers group copies by party. Let $\Sep$ be the convex hull of
+product states across the parties. Write
+\[
+ \Er(\rho)=\min_{\sigma\in\Sep}D(\rho\Vert\sigma),\qquad
+ \Er^\infty(\rho)=\lim_{n\to\infty}\frac{\Er(\rho^{\otimes n})}n,
+ \qquad \Pair(\rho)=\Er^\infty(\rho\otimes\bar\rho).
+\]
+Here $D$ is quantum relative entropy, all logarithms are natural,
+$S$ is von Neumann entropy, and the bar means complex conjugation
+in local orthonormal bases. The limit exists by subadditivity.
+Define total correlation by $\I(\rho)=\sum_i S(\rho_i)-S(\rho)$.
+
+\begin{theorem}\label{t:main}
+For every such state,
+\begin{equation}\label{e:main}
+                     \Pair(\rho)\le\I(\rho).
+\end{equation}
+The right hand side can be replaced by
+$\inf_{k\ge1}(\conv\I)(\rho^{\otimes k})/k$, where
+$\conv$ takes the infimum of the average over finite ensembles
+of arbitrary states with the prescribed barycenter.
+\end{theorem}
+
+For a pure bipartite state with Schmidt vector of squared
+coefficients $\lambda$, both sides of \eqref{e:main} are
+$2H(\lambda)$. Indeed $\Er$ on a pure bipartite state is
+the entropy of either marginal. Dephasing in Schmidt bases
+gives the upper bound, and $\sigma\le\sigma_A\otimes I_B$
+for separable $\sigma$ gives the lower bound by operator
+monotonicity of the logarithm. For two parties the convexified
+version bounds $\Pair/2$ by regularized classical squashed
+entanglement, with the convention of half the conditional
+mutual information.
+
+\begin{corollary}\label{c:real}
+If $\rho$ and $\bar\rho$ are locally unitarily equivalent, then
+$2\Er^\infty(\rho)\le\I(\rho)$. In general, every state
+with $2\Er^\infty(\rho)>\I(\rho)$ certifies strict
+nonadditivity of $\Er^\infty$ with its conjugate.
+\end{corollary}
+\begin{proof}
+Regularization is homogeneous on integer powers and invariant
+under local unitaries. Complex conjugation preserves relative
+entropy and separability.
+\end{proof}
+
+\section{Estimates used in the proof}
+
+We recall a few details to distinguish a bound at one block
+length from one that survives taking the root limit of a tensor
+test. We use convexity of $\Er$ from joint convexity of relative
+entropy, invariance under local unitaries, and monotonicity
+under discarding systems from data processing. Also
+$0\le\Er(\rho)\le\log L$ by the maximally mixed product state.
+
+\begin{lemma}\label{l:continuity}
+For states $\rho,\omega$ of total dimension $L$, let
+$\eps=\|\rho-\omega\|_1/2$. For any further state $\xi$,
+\[
+ |\Er(\rho\otimes\xi)-\Er(\omega\otimes\xi)|
+     \le\eps\log L+g(\eps),\qquad
+ g(t)=(1+t)\log(1+t)-t\log t .
+\]
+The same bound holds for $|\Er^\infty(\rho)-\Er^\infty(\omega)|$.
+\end{lemma}
+\begin{proof}
+For a mixture with probabilities $p_j$ the difference between
+the average $\Er$ and $\Er$ of the mixture lies in $[0,H(p)]$.
+For the upper bound use a common separable comparison for the
+mixture in the individual relative entropies. The difference
+from relative entropy of the mixture is its entropy minus the
+average entropy, at most $H(p)$.
+For $\eps>0$, write $\rho-\omega=\eps(\eta_+-\eta_-)$
+by the positive and negative parts. Use the two expressions
+for $(\rho+\eps\eta_-)/(1+\eps)$ and tensor with $\xi$.
+Apply the mixture bound and note
+$\Er(\eta_\pm\otimes\xi)\in[\Er(\xi),\Er(\xi)+\log L]$.
+This proves the first claim. Switch one factor at a time
+in the tensor powers and divide by the length for the second.
+\end{proof}
+
+\begin{lemma}[Local expansion]\label{l:cost}
+Suppose $\sigma$ is separable and $K=\sum_j c_j K_j$
+with each $K_j$ a product of local contractions. Then
+$K\sigma K^\dagger\le (\sum_j |c_j|)^2\tau$ for some
+separable state $\tau$. If $\omega\le t\tau$ for density
+operators, then $D(\omega\Vert\tau)\le\log t$.
+\end{lemma}
+\begin{proof}
+Cauchy--Schwarz gives
+$K\sigma K^\dagger\le(\sum|c_j|)\sum |c_j|K_j\sigma K_j^\dagger$.
+The sum on the right is a subnormalized separable operator
+after division by $\sum|c_j|$ (with the zero case immediate).
+Complete it by a product state if necessary.
+The second claim is operator monotonicity of the logarithm,
+with a limit on kernels.
+\end{proof}
+
+\paragraph{Schur--Weyl notation.}
+For a space $H$ of fixed dimension $b$ use the orthogonal
+decomposition
+\[
+                H^{\otimes n}
+             =\bigoplus_{\lambda}\mathbb S_\lambda(H)\otimes V_\lambda
+\]
+over partitions of $n$ with at most $b$ parts. Here $V_\lambda$
+is the irreducible symmetric group module of dimension
+$f_\lambda$, and $\mathbb S_\lambda(H)$ is the corresponding
+irreducible unitary group module. We use Schur--Weyl duality
+and the dimension formulas in \cite{FH}. In particular
+$\dim\mathbb S_\lambda(H)\le(n+b)^{b(b-1)/2}$ by the Weyl
+dimension formula, and with zero parts appended,
+\[
+ f_\lambda=
+  \frac{n!\prod_{i<j}(\lambda_i-\lambda_j+j-i)}
+       {\prod_{i=1}^b(\lambda_i+b-i)!}
+    =\exp\{n H(\lambda/n)+O_b(\log(n+1))\}.
+\]
+The estimate follows from the multinomial coefficient since
+all additional factors cost at most a polynomial. The normalized
+identity on $H^{\otimes n}$ puts mass
+$\dim\mathbb S_\lambda(H) f_\lambda/b^n$ on each summand.
+Thus the mass of the partitions with
+$|\lambda_i-n/b|\le n^{2/3}$ for all $i$ tends to one,
+by the entropy deficit from uniformity, Pinsker and the
+polynomial number of partitions.
+
+An inclusion $H\subset\mathcal H$ identifies each summand
+with a subspace of the same label in the larger space, by
+the symmetric group action. On $H$, adding $q$ full columns
+of height $b$ to a partition tensors the unitary representation
+with the character $\det^q$, since this adds $q$ to each
+highest-weight entry.
+
+
+\section{A determinant in a separable state}
+
+Fix an arbitrary subspace $H\subset\mathcal H$ of dimension
+$r\ge1$ with orthogonal projector $P$. The subspace need
+not respect the parties. For $m=rq$ write
+$\nu=(q,\ldots,q)$ with $r$ parts.
+Denote by $\tau_\nu$ the normalized identity on
+$\mathbb S_\nu(H)\otimes V_\nu$ inside $\mathcal H^{\otimes m}$.
+Its first factor has dimension one.
+
+\begin{lemma}\label{l:rectangle}
+As $m$ tends to infinity through multiples of $r$,
+\[
+           \Er(\tau_\nu\otimes\bar\tau_\nu)
+                            \le m\log(L/r)+o(m).
+\]
+\end{lemma}
+\begin{proof}
+Let $|\Omega\rangle=L^{-m/2}\vecop(I)$ be the normalized
+maximally entangled vector across the two lists of $m$
+copies of $\mathcal H$. Here
+$\vecop(I)=\sum_j e_j\otimes\bar e_j$ in any orthonormal
+basis. This vector factors across the parties. Apply a
+uniform random permutation of the $m$ positions to the
+first list alone, obtaining a separable mixed state $\sigma_m$.
+Every such permutation is a product over parties.
+
+Put $U_\nu=\mathbb S_\nu(\mathcal H)$ and $f=f_\nu$.
+The state $\sigma_m$ dominates the positive operator
+\begin{equation}\label{e:dom}
+  \frac{f}{L^m}\,
+  |\vecop(I_{U_\nu})\rangle\langle\vecop(I_{U_\nu})|
+       \otimes\frac{I_{V_\nu}}f\otimes\frac{I_{\bar V_\nu}}f .
+\end{equation}
+Indeed in Schur bases the unnormalized identity vector
+is the sum over partitions of the two identity vectors
+on the unitary and symmetric group factors tensored
+together. Averaging kills cross terms between partitions.
+On $V_\nu$ it replaces the first member of the identity
+pair by $I/f$ and leaves the unnormalized identity on
+the other member, by irreducibility. This gives
+\eqref{e:dom}. No physical projection onto a Schur summand
+is required for this order inequality.
+
+On the first list define
+\[
+           B_m=\frac1m\sum_{i=1}^m (I-P)_i .
+\]
+The sum acts on distinct positions. Its spectrum is in
+$\{0,1/m,\ldots,1\}$, its kernel is $H^{\otimes m}$,
+and it commutes with all permutations. In the $\nu$ summand
+it is $B_\nu\otimes I_{V_\nu}$ where the kernel of $B_\nu$
+is the one-dimensional $\mathbb S_\nu(H)$. Fix a unit vector
+$u$ in that line.
+
+For $m\ge2$ take $s=\lceil\sqrt m\,\log^2(m+1)\rceil$
+and use the Chebyshev polynomial $T_s$ to set
+\[
+  p(x)=\frac{T_s((1+1/m-2x)/(1-1/m))}
+              {T_s((1+1/m)/(1-1/m))}.
+\]
+It is one at zero and of magnitude at most
+$2\exp(-c s/\sqrt m)$ on $[1/m,1]$ by the hyperbolic
+cosine formula. Its sum of absolute coefficients is
+at most $\exp(O(s))$ by the three-term recurrence.
+Consequently
+\begin{equation}\label{e:rankone}
+ \left\|(p(B_\nu)\otimes I)\vecop(I_{U_\nu})
+                          -u\otimes\bar u\right\|_2=o(1)
+\end{equation}
+by the polynomial dimension bound on $U_\nu$.
+
+Expand $I-P$ in product matrix units once and for all,
+with total absolute coefficient sum $c_P$. The same bound
+works for the average $B_m$ using padded matrix units.
+Products of local contractions remain local contractions.
+Thus $p(B_m)$ has an expansion as in Lemma~\ref{l:cost}
+of coefficient sum $\le\exp(O_P(s))=\exp(o(m))$.
+Tensor with identity on the second list. Conjugating
+\eqref{e:dom} and using Lemma~\ref{l:cost}, we find a
+separable state dominating
+\[
+       e^{-o(m)}\,\frac{f}{L^m}\,\omega_m ,
+\]
+where $\omega_m$ is the state in \eqref{e:dom} with
+the unitary-group vector replaced by the normalized
+filtered vector and the external scalar omitted.
+The filtered vector has norm at least one, since its
+component along $u\otimes\bar u$ is unchanged.
+By \eqref{e:rankone} the trace distance from $\omega_m$
+to $\tau_\nu\otimes\bar\tau_\nu$ tends to zero.
+The two lemmas and $\log f=m\log r+O_r(\log(m+1))$
+give the required estimate. In the continuity bound
+the ambient logarithmic dimension is $2m\log L$.
+\end{proof}
+
+\section{Filling two different partitions independently}
+
+\begin{proposition}\label{p:flat}
+For $\rho=P/r$ one has $\Pair(\rho)\le\log(L/r)$.
+\end{proposition}
+\begin{proof}
+Let $q=\lfloor n/r-n^{2/3}\rfloor$ for large $n$, put
+$m=rq$, $t=n-m=o(n)$ and $\nu=(q^r)$.
+For each partition $\lambda$ with at most $r$ rows
+satisfying $|\lambda_i-n/r|\le n^{2/3}$, set
+$\mu=\lambda-\nu$, a partition of $t$. As above write
+$\tau_\lambda,\tau_\mu$ for the normalized identities
+on the corresponding summands for $H$.
+
+We claim that the uniform permutation average of
+$\tau_\nu\otimes\tau_\mu$ on $n$ positions is exactly
+$\tau_\lambda$. Indeed its support as a $U(H)$ module
+consists only of copies of $\det^q\otimes\mathbb S_\mu(H)$,
+which is $\mathbb S_\lambda(H)$. Averaging keeps this
+support inside the $\lambda$ summand. The average commutes
+with both the diagonal $U(H)$ and the symmetric group,
+so is scalar on this summand. The use of $U(H)$ here
+identifies the average. Only permutations are applied.
+
+For any two such partitions $\lambda,\lambda'$ we may
+therefore form $\tau_\lambda\otimes\bar\tau_{\lambda'}$
+from $\tau_\nu\otimes\bar\tau_\nu$ by adjoining two
+$t$-site states and independently permuting the two lists.
+Convexity, local unitary invariance and subadditivity give
+\[
+ \Er(\tau_\lambda\otimes\bar\tau_{\lambda'})
+ \le \Er(\tau_\nu\otimes\bar\tau_\nu)+2t\log L
+ \le n\log(L/r)+o(n)
+\]
+uniformly over both partitions. Their equality is unnecessary.
+This is why the perfectly matched label in \eqref{e:dom}
+suffices.
+
+The state $\rho^{\otimes n}$ is a mixture of the
+$\tau_\lambda$, with mass $1-o(1)$ on the indicated
+partitions. Use the product mixture on the two lists,
+convexity and the bound $2n\log L$ on the exceptional
+terms. Divide by $n$ and take the limit.
+\end{proof}
+
+\section{From a flat spectrum to arbitrary states}
+
+\begin{lemma}\label{l:convex}
+$\Pair$ is convex.
+\end{lemma}
+\begin{proof}
+Let $\rho=\sum_{i=1}^b p_i\rho_i$. Use independent
+label words of length $n$ on the two lists in
+$\rho^{\otimes n}\otimes\bar\rho^{\otimes n}$.
+Using a permutation within each list, match all possible
+occurrences of each $i$ across the two lists.
+If $m_i$ is the smaller count, then $\EE m_i/n\to p_i$
+and the expected number of unmatched factors is $o(n)$.
+
+On each component bound $\Er$ by subadditivity over the
+matched blocks $(\rho_i\otimes\bar\rho_i)^{\otimes m_i}$
+and use $\log L$ per leftover. For fixed $\gamma>0$
+the cost of the $i$th block is at most
+$m_i(\Pair(\rho_i)+\gamma)+O_{i,\gamma}(1)$ by convergence.
+Convexity of $\Er$ lets us average these bounds. Divide
+by $n$, take the limit and then let $\gamma$ decrease to
+zero. This proves the assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+First we show
+\begin{equation}\label{e:ambient}
+                       \Pair(\rho)\le\log L-S(\rho).
+\end{equation}
+For $k\ge1$ write $\rho^{\otimes k}=\sum_i p_i P_i/r_i$
+using the distinct positive eigenvalues and their spectral
+projections of ranks $r_i$. There are at most $(k+1)^L$
+such terms by counting multiplicities in the product basis
+of eigenvectors. By homogeneity on powers, convexity of
+$\Pair$ and Proposition~\ref{p:flat},
+\[
+   k\Pair(\rho)\le k\log L-\sum_i p_i\log r_i
+                =k(\log L-S(\rho))+H(p).
+\]
+Division by $k$ gives \eqref{e:ambient} in the limit.
+
+Finally for each party project onto an eigenbasis typical
+subspace of its marginal on $k$ copies, of dimension at
+most $\exp(k(S(\rho_i)+\gamma))$ for fixed $\gamma>0$.
+These projections have probabilities tending to one by
+the law of large numbers applied to negative log eigenvalues
+on the marginal support. By the union bound their product
+also has probability tending to one. Normalize the projected
+state to $\rho'_k$. Its trace distance to $\rho^{\otimes k}$
+is $o(1)$ by projecting a purification, so
+$S(\rho'_k)=kS(\rho)+o(k)$ by entropy continuity.
+Apply \eqref{e:ambient} on the compressed local spaces.
+Local isometric embedding preserves $\Er$ in both directions
+by the embedding and its local channel left inverse.
+Lemma~\ref{l:continuity} applied on the two lists now gives
+\[
+    k\Pair(\rho)=\Pair(\rho'_k)+o(k)
+               \le k(\I(\rho)+a\gamma)+o(k).
+\]
+Take $k$ to infinity and $\gamma$ to zero.
+Convexity and homogeneity give the asserted strengthening.
+\end{proof}
+
+
+\section{Converting a gap between tests to a gap between states}
+
+For a nonzero positive operator $Y$ on the parties put
+\[
+ h(Y)=\max_{\sigma\in\Sep}\tr(Y\sigma),\qquad
+ h_\infty(Y)=\lim_n h(Y^{\otimes n})^{1/n},\qquad
+ g(Y)=\sqrt{h(Y\otimes\bar Y)} .
+\]
+The limit exists by supermultiplicativity. Nilsson
+\cite[Theorem~1]{Nil} gives $h_\infty(Y)\le g(Y)$.
+The following conversion needs only a strict inequality
+for the particular test under consideration.
+
+\begin{theorem}\label{t:convert}
+For any fixed number of parties and any $Y$ as above, there
+exist states $\omega_n$ on the same number of parties, using
+local spaces from $n$ copies, with
+\begin{align}
+ 2\Er^\infty(\omega_n)-\Pair(\omega_n)
+   &\ge 2\Er^\infty(\omega_n)-\I(\omega_n)\notag\\
+   &\ge 2n\log\!\frac{g(Y)}{h_\infty(Y)}-O_Y(\log(n+1)).
+                                                \label{e:gap}
+\end{align}
+If one uses $\|Y\|_2/\sqrt L$ in place of $g(Y)$,
+the error is zero and one can take
+$\omega_n=(Y^2/\tr Y^2)^{\otimes n}$.
+\end{theorem}
+\begin{proof}
+First, for any state $\rho$ supported on the support of $Y$,
+\begin{equation}\label{e:measure}
+             \Er^\infty(\rho)\ge
+                        \tr\rho\log Y-\log h_\infty(Y).
+\end{equation}
+Measure $Y^{\otimes n}$ on $\rho^{\otimes n}$ and on
+any separable comparison state. For the resulting laws
+$p,q$ and eigenvalue function $y\ge0$ one has
+$D(p\Vert q)\ge\EE_p\log y-\log\EE_q y$ by tilting $q$
+by $y$. Use data processing, minimize, divide by $n$ and
+pass to the limit. With $\rho=Y^2/\tr Y^2$ this gives
+\[
+  2\Er^\infty(\rho)-(\log L-S(\rho))
+      \ge 2\log\frac{\|Y\|_2}{\sqrt L\,h_\infty(Y)} .
+\]
+This proves the last claim since $\I(\rho)\le\log L-S(\rho)$.
+
+For the general claim we use the vectorized form of the
+two-copy test,
+\[
+       g(Y)=\max_{\sigma=\bigotimes_i\sigma_i}
+                     \|\sigma^{1/4}Y\sigma^{1/4}\|_2
+\]
+with $\sigma_i$ density matrices. Indeed testing on a
+product of unit vectors is vectorizing a product $A$
+of matrices of unit Hilbert--Schmidt norm. The squared
+objective is $\tr(YAYA^\dagger)$. With $A=W|A|$ a
+product polar decomposition, Hilbert--Schmidt
+Cauchy--Schwarz gives the geometric mean of the bounds
+from $|A|$ and $W|A|W^\dagger$. Hence positive local
+matrices suffice. This is the argument of
+\cite[Lemma~2.1]{Yang} with any number of parties.
+
+Choose a maximizing product $\sigma$. Put $Z=Y^{\otimes n}$.
+Use as a resolution of identity the products $Q$ of local
+spectral projections of $\sigma_i^{\otimes n}$. Their
+number $b$ is polynomial in $n$ for the fixed spaces.
+The pinching inequality
+$Z\le b\sum_Q QZQ$ follows by Cauchy--Schwarz on the
+$b$ components of a vector after applying $\sqrt Z$.
+Sandwich by $(\sigma^{\otimes n})^{1/4}$ and take the
+Hilbert--Schmidt norm, which is increasing in positive order.
+Writing $s_Q$ for the eigenvalue of $\sigma^{\otimes n}$
+on $Q$ gives
+\[
+        g(Y)^n\le b\Big(\sum_Q s_Q \|QZQ\|_2^2\Big)^{1/2}
+             \le b^{3/2}\max_Q
+                     \frac{\|QZQ\|_2}{\sqrt{\rank Q}} .
+\]
+Here $s_Q\rank Q\le1$. Choose a maximizing $Q$ on the right
+and regard $Y'=QZQ$ as an operator on the product of the
+local ranges. Then $h_\infty(Y')\le h_\infty(Y)^n$ by
+isometric inclusion of the local tests in every power.
+Use the last claim at one copy for $Y'$ and take
+$\omega_n=(Y')^2/\tr((Y')^2)$. The loss is at most
+$3\log b$, as required.
+\end{proof}
+
+Thus any strict separation of the two rates for a fixed
+number of parties gives strict nonadditivity of the
+regularized relative entropy for that number of parties.
+No symmetry of the test or irreducibility of its range
+is needed.
+
+\paragraph{Finite checks.}
+The script \path{paired_entropy_check.py} checks dimension
+and branching identities for the rectangular construction,
+the rational polynomial filter on small spectra and
+the vectorized pinching estimates. Asymptotic bounds use
+the proofs above.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{FH}
+W. Fulton and J. Harris, \emph{Representation Theory:
+A First Course}, Graduate Texts in Mathematics 129,
+Springer (1991), especially Lectures 4, 6 and 15.
+\bibitem{Nil}
+W. Nilsson, \emph{Two tests at a time. Sharp repetition
+bounds for separable quantum inputs}, second edition,
+December 2026.
+\href{https://certxiv.org/abs/certxiv:2612.00141v2}{certXiv:2612.00141v2}.
+\bibitem{Yang}
+D. Yang, \emph{Conditional entanglement of mutual information
+is dimension-independent faithful},
+\href{https://arxiv.org/abs/2612.41308v1}{arXiv:2612.41308v1}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,534 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.97in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,allcolors=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\F}{\mathbb F}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Sep}{\operatorname{Sep}}
+\newcommand{\psdr}{\operatorname{rank}_{\rm psd}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\setlength{\emergencystretch}{1em}
+\newcommand{\epp}{\mathrm e_7}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\vecop}{\operatorname{vec}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\bx}{\mathbf x}
+\newcommand{\by}{\mathbf y}
+\title{Complex product tests can lose an exponential factor\\[3pt]
+\large Conjugation, self-dual codes and asymptotic tensor norms}
+\author{Jason Gray mathematics programme}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A product test can have strictly smaller asymptotic acceptance
+rate on its own powers than on repetitions paired with its complex
+conjugate. This answers a question of Nilsson. Our example is a
+fixed rank-one projector. Equivalently, the regularized injective
+Hilbert norm of complex tensors need not be multiplicative, even
+between a vector and its conjugate.
+We build a unitary with exponentially small product-to-product
+amplitude in every parallel power. At either end, large amplitude
+would force a sumset problem on the phase space of five independent
+inputs. Polynomial Freiman--Ruzsa and the linear maps in the circuit
+force a common self-dual code. A quartic phase between the ends has
+exponentially small matrix elements between all such codes.
+\end{abstract}
+
+\section{A strict gap in the root limit}
+
+For a vector $T$ on finitely many complex Hilbert spaces, put
+\[
+ \eps(T)=\max_{\|x_j\|=1}\left|\ip{\bigotimes_jx_j}{T}\right|,
+ \qquad
+ \eps_\infty(T)=\lim_{n\to\infty}\eps(T^{\otimes n})^{1/n}.
+\]
+For a positive operator $X$ define
+\[
+ h(X)=\max_{\|x_j\|=1}
+        \ip{\bigotimes_jx_j}{X\bigotimes_jx_j},
+ \quad h_\infty(X)=\lim_{n\to\infty}h(X^{\otimes n})^{1/n},
+ \quad g(X)=\sqrt{h(X\otimes\bar X)} .
+\]
+All tensor products group registers by laboratory. A laboratory
+may use any vector across its copies. The limits exist by
+supermultiplicativity and the Euclidean and operator norm bounds.
+The bar uses a fixed product basis. Nilsson \cite[Theorem~1]{Nil}
+proves $h_\infty(X)\le g(X)$ with equality for tests real in some
+product basis, and asks in Section~1.1 whether equality holds in
+general.
+
+\begin{theorem}\label{t:gap}
+There is a rank-one orthogonal projector $X=\ket T\!\langle T|$
+on twelve laboratories, ten of dimension $7$ and two of dimension
+$7^2$, with
+\[
+           h_\infty(X)<g(X)=7^{-7}.
+\]
+For the same unit vector,
+\[
+  \eps_\infty(T)\eps_\infty(\bar T)
+                <\eps_\infty(T\otimes\bar T)=7^{-7}.
+\]
+Taking the partial trace over either large laboratory gives a
+positive test on eleven laboratories with the same strict gap.
+\end{theorem}
+
+The second assertion is a strict failure of additivity for the
+regularized geometric measure $-\log\eps_\infty^2$. The last
+assertion follows because maximizing over a purifying vector
+gives exactly the norm of a partial inner product. This argument
+works also on all powers and conjugate pairs.
+One can split each large laboratory into two laboratories of
+dimension seven, with the same conclusions for the rank-one test.
+We do not require any asymptotic exponent from Nilsson's theorem
+in the proof.
+
+\paragraph{Strategy.}
+Write $H=\C^7$ and $K=H^{\otimes2}$. We construct a fixed unitary
+$U:H^{\otimes5}\otimes K\to K\otimes H^{\otimes5}$.
+Define $b_n(U)$ as the maximum of
+\begin{equation}\label{e:transition}
+ \left|\left\langle
+       z\otimes\bigotimes_{i=1}^5 y_i,\
+       U^{\otimes n}\left(\bigotimes_{i=1}^5 x_i\otimes w\right)
+             \right\rangle\right|
+\end{equation}
+over unit vectors $x_i,y_i\in H^{\otimes n}$ and
+$z,w\in K^{\otimes n}$. Our main estimate is
+\begin{equation}\label{e:rate}
+                          b_n(U)\le 2^{-c n}
+                        \qquad(n\ge1)
+\end{equation}
+for some absolute $c>0$.
+
+To deduce Theorem~\ref{t:gap}, let $d=7^7$ and set
+\[
+            T=d^{-1/2}\vecop(U)
+             =d^{-1/2}\sum_a\ket a\otimes U\ket a
+\]
+in the input and output laboratories. Then
+$\eps(T^{\otimes n})=d^{-n/2}b_n(U)$.
+The analogous product amplitude for $U\otimes\bar U$ is one.
+Indeed use a maximally entangled vector between the two copies of
+each input laboratory. Their product goes to the corresponding
+product for the output laboratories by unitarity. The same works on
+every power, and the operator norm is one. This proves the claims
+from \eqref{e:rate}, including after splitting the two large
+laboratories.
+
+\section{The unitary}
+
+Work over $F=\F_7$ and write $\epp(t)=\exp(2\pi\mathrm i t/7)$.
+Put $E=F^n$, $N=7^n$ and $G=E\oplus E$.
+Use the coordinate basis $\{\ket x:x\in E\}$ of $H^{\otimes n}$.
+For $s=(a,b)\in G$ put
+\[
+ W(s)\ket x=\epp\big(b\cdot (x+a/2)\big)\ket{x+a},
+ \qquad
+ [s,s']=a\cdot b'-b\cdot a'.
+\]
+The Weyl matrices satisfy
+$W(s)W(s')=\epp(-[s,s']/2)W(s+s')$ and
+$\tr(W(s)^\dagger W(s'))=N\,\mathbf 1_{s=s'}$.
+For several systems use the product matrices and the sum of
+the alternating forms. For a unit vector $x$ write
+\[
+       f_x(s)=|\ip{x}{W(s)x}|^2,
+       \qquad 0\le f_x\le1,\qquad \sum_s f_x(s)=N.
+\]
+The identity follows by expanding $\ket x\!\langle x|$
+in the orthogonal basis. For a density operator $\rho$ on a
+space of dimension $N^r$ the analogous sum is
+$N^r\tr(\rho^2)$.
+
+\paragraph{Five linear images.}
+The following maps on $G\oplus G$ act separately at every
+coordinate. Put
+\[
+ B=\begin{pmatrix}2&0\\0&3\end{pmatrix},
+ \qquad C=\begin{pmatrix}0&1\\1&0\end{pmatrix},
+ \qquad
+ \ell(s,t)=(s,t,s+t,s+Bt,s+Ct).
+\]
+At $n=1$ the image is a nondegenerate symplectic subspace of
+$(F^2)^5$. Indeed the matrix of the restricted alternating
+form in the displayed parametrization is
+\[
+ \begin{pmatrix}
+   0&4&1&4\\-4&0&-3&-1\\-1&3&0&7\\-4&1&-7&0
+ \end{pmatrix},
+                \qquad \det=2\pmod 7.
+\]
+Choose a symplectic map $S$ of $(F^2)^5$ carrying the first
+two coordinate planes together onto this image. Such a map
+is obtained by taking symplectic bases there and on the
+orthogonal complement. Every choice works. Choose $V$ on
+$H^{\otimes5}$ with
+\[
+                  V^\dagger W(u)V=W(Su).
+\]
+This is possible since the assignment preserves products
+and adjoints and bijects the Weyl basis. The resulting
+automorphism of the full matrix algebra is unitary conjugation,
+as is seen by choosing an orthonormal basis for the images of
+the diagonal matrix units and adjusting phases with the
+off-diagonal ones. On $n$ copies we use the same map on
+each coordinate.
+
+
+\paragraph{Joining two copies of the circuit.}
+View $V$ as mapping five inputs to $K\otimes J$ where
+$J=H^{\otimes3}$ and $K$ consists of the first two outputs.
+On $J$ let
+\[
+  R=D\otimes I_H\otimes I_H,\qquad
+   D\ket t=\epp(t^4)\ket t .
+\]
+Apply $V$ to the five inputs, retain $K$ as the first output
+laboratory, apply $R$ to $J$, and apply $V^\dagger$ to the
+additional input $K$ followed by this $J$. This gives the unitary
+$U$ with the order of registers in \eqref{e:transition}. In
+particular, for
+\[
+   \xi(\bx,z)=(\langle z|\otimes I)V^{\otimes n}
+                                  \bigotimes_i x_i
+                   \ \in J^{\otimes n},
+\]
+the amplitude in \eqref{e:transition} is exactly
+\begin{equation}\label{e:amplitude}
+            |\ip{\xi(\by,w)}{R^{\otimes n}\xi(\bx,z)}|.
+\end{equation}
+If this is at least $\eta>0$, each $\xi$ has norm at least
+$\eta$. The reduced density matrix on $K^{\otimes n}$ of
+$V^{\otimes n}\bigotimes_i x_i$ then has expectation at least
+$\eta^2$ in $z$, hence purity at least $\eta^4$. Expand this
+purity in the Weyl basis of the first two outputs. Their Weyl
+labels run bijectively through the image of $\ell$ on pulling
+back. Thus
+\begin{equation}\label{e:five}
+     \sum_{s,t\in G}\prod_{i=1}^5 f_{x_i}(\ell_i(s,t))
+                              \ \ge\ \eta^4 N^2 ,
+\end{equation}
+and likewise with $y_i$ in place of $x_i$.
+
+\section{From a large sum to a common linear space}
+
+In what follows $A\lesssim_\eta B$ means
+$A\le c(2/\eta)^C B$ for absolute $c,C>0$, with $0<\eta\le1$.
+We write $A\asymp_\eta B$ for both inequalities and
+$r=O_\eta(1)$ for $|r|\le C\log(2/\eta)$ when counting
+dimensions. Thus a loss of $O_\eta(1)$ dimensions costs a
+polynomial factor. All implied constants are independent of
+$n$. We give the additive argument for arbitrary weights.
+
+\begin{lemma}\label{l:graph}
+Let $A,B_0\subset G$ have sizes $\lesssim_\eta N$ and let
+$\mathcal E\subset A\times B_0$ have size $\gtrsim_\eta N^2$.
+If $\{s+t:(s,t)\in\mathcal E\}$ has size $\lesssim_\eta N$,
+there are a subspace $W\le G$ of size $\asymp_\eta N$
+and cosets $a+W,b+W$ with
+\[
+   |\mathcal E\cap((a+W)\times(b+W))|\gtrsim_\eta N^2 .
+\]
+\end{lemma}
+\begin{proof}
+Write $D_0$ for the restricted sumset. We give the graph
+step to ensure retention of edges. First delete left vertices
+of degree below $|\mathcal E|/(2|A|)$, retaining at least half
+the edges. Let $m$ be the new left size and $\delta$ the new
+density. Then $m\asymp_\eta |B_0|\asymp_\eta N$ and
+$\delta\gtrsim_\eta 1$. Mark an ordered pair of left vertices
+bad if it has fewer than $\delta^2 |B_0|/100$ common neighbors.
+For a uniformly random right vertex let $S$ be its neighborhood.
+By Jensen,
+\[
+ \EE |S|^2\ge\delta^2 m^2,\qquad
+ \EE\#\{\text{bad pairs in }S^2\}\le\delta^2 m^2/100 .
+\]
+For some choice, the first quantity inside the expectation
+minus fifty times the second is at least $\delta^2m^2/2$.
+Delete from this $S$ each vertex with more than $|S|/4$
+bad partners there. The remaining set $A'$ has size at
+least $|S|/2$. Any two members have at least $|S|/2$ common
+good partners in $S$.
+
+Every good difference is a difference of members of $D_0$
+in at least $\delta^2|B_0|/100$ ways, one for each common
+neighbor. Hence there are $\lesssim_\eta N$ good differences.
+Each difference in $A'-A'$ is a sum of two good differences
+in $\gtrsim_\eta N$ ways by the partners just found.
+Consequently $|A'-A'|\lesssim_\eta N$ and
+$|A'+A'|\lesssim_\eta N$ by the standard sum-difference
+inequality $|A'+A'|\le |A'-A'|^2/|A'|$ (Pl\"unnecke's
+inequality applied with summand $A'$ and starting set $-A'$).
+
+By Gowers, Green, Manners and Tao \cite[Theorem~1.1]{GGMT}
+in exponent seven, $A'$ is covered by $\lesssim_\eta 1$
+cosets of a subgroup $W$ of size at most $|A'|$. It is an
+$F$-subspace. The original degree cutoff ensures that some
+coset $a+W$ carries $\gtrsim_\eta N^2$ edges, which also
+forces $|W|\gtrsim_\eta N$. Delete right vertices with fewer
+than half the average number of such edges, using $|B_0|$
+as denominator. Each remaining right vertex $t$ has
+$\gtrsim_\eta N$ neighbors in $a+W$, so $D_0$ has that
+many members in $a+t+W$. This allows $\lesssim_\eta 1$
+right cosets, one of which carries the required number
+of edges.
+\end{proof}
+
+\begin{lemma}\label{l:images}
+Suppose functions $f_i:G\to[0,1]$ each have sum $N$
+and satisfy \eqref{e:five} in place of $f_{x_i}$.
+There exist a subspace $L\le E$, with
+$2\dim L=n+O_\eta(1)$, and cosets $a_i+(L\oplus L)$
+such that
+\[
+               \sum_{u\in a_i+(L\oplus L)} f_i(u)
+                                        \gtrsim_\eta N
+                        \qquad(1\le i\le5).
+\]
+\end{lemma}
+\begin{proof}
+In the sum of \eqref{e:five}, the part where a particular
+$f_i<\eta^4/10$ is at most $\eta^4 N^2/10$. Indeed omit
+that factor after pulling out the upper bound and retain two
+other factors giving bijective joint coordinates. Use
+$\ell_1,\ell_2$ when possible and otherwise $\ell_3,\ell_4$,
+since $B-I$ is invertible. Thus there are at least
+$\eta^4 N^2/2$ pairs for which every factor is at least
+$\eta^4/10$. Each of their five images has size at most
+$10N/\eta^4$.
+
+Apply Lemma~\ref{l:graph} to the first two coordinates with
+the sum as third. Restrict to the resulting cosets, retaining
+$\gtrsim_\eta N^2$ pairs. For $M=B,C$ any particular value
+of $s+Mt$ occurs on at most $|W\cap MW|$ such pairs.
+Its range has size $\lesssim_\eta N$. Hence
+\[
+       \dim W-\dim(W\cap MW)=O_\eta(1)\qquad(M=B,C).
+\]
+For equal-dimensional spaces, dimension minus intersection
+dimension satisfies the triangle inequality and is invariant
+under invertible maps. The same estimate holds for the finite
+group $\Gamma$ generated by $B,C$ since its word lengths
+are absolutely bounded. The intersection
+$W_0=\bigcap_{M\in\Gamma}MW$ therefore loses only
+$O_\eta(1)$ dimensions and is invariant under both maps.
+The two projections onto the coordinate axes are polynomials
+in $B$, and $C$ interchanges the axes. It follows that
+$W_0=L\oplus L$ for some $L\le E$.
+
+Each of the five images is now contained in
+$\lesssim_\eta 1$ cosets of $W_0$, by subdividing the
+two input cosets and using invariance. Each image still has
+size $\gtrsim_\eta N$ since no fiber contains more than $|W|$
+pairs. Choosing a large coset separately for each image
+proves the result.
+\end{proof}
+
+
+\section{Why the code has to be self-dual}
+
+Write $L^\perp$ for the ordinary dot-product orthogonal
+complement in $E$. For a self-dual subspace $P=P^\perp$
+use the orthonormal basis $\mathcal B_P$ consisting of
+\begin{equation}\label{e:code}
+     |P|^{-1/2}\sum_{u\in a+P}\epp(b\cdot u)\ket u ,
+           \qquad a,b\in E/P ,
+\end{equation}
+choosing representatives. Changing them affects at most
+a constant phase. Orthogonality follows by disjoint support
+or character orthogonality. This is exactly the joint
+eigenbasis of the commuting Weyl matrices on $P\oplus P$.
+The distinct eigencharacters are seen by acting with
+$W(s,0)$ and $W(0,t)$ for $s,t\in P$.
+
+\begin{lemma}\label{l:pauli}
+Suppose $4\mid n$ and \eqref{e:five} holds for the five
+unit vectors $x_i$. Then for some common self-dual $P$,
+each $x_i$ has squared overlap $\gtrsim_\eta 1$ with
+some vector of $\mathcal B_P$.
+\end{lemma}
+\begin{proof}
+For any subspace $M\le G$ on which the alternating form
+has rank $2r$, put
+\[
+ A_M=\frac1{|M|}\sum_{u\in M}
+                W(u)\ket x\!\langle x| W(u)^\dagger .
+\]
+It is a density matrix commuting with every $W(u)$ for
+$u\in M$. Every nonzero eigenspace has dimension at least
+$7^r$. Indeed take $r$ symplectic pairs inside $M$ and
+choose a simultaneous eigenvector in that eigenspace for
+the commuting first members. Applying the second members
+in all powers gives $7^r$ distinct joint eigencharacters.
+Consequently on any coset,
+\begin{equation}\label{e:twirl}
+   \sum_{u\in a+M} f_x(u)=
+       |M|\ip{W(a)^\dagger x}{A_M W(a)^\dagger x}
+                      \le |M|\,7^{-r}.
+\end{equation}
+
+Apply Lemma~\ref{l:images}. On $M=L\oplus L$ the alternating
+rank equals twice the rank of the dot product on $L$.
+The lower bound on the first coset and \eqref{e:twirl} yield
+$r=O_\eta(1)$. The totally isotropic space $L\cap L^\perp$
+has dimension $n/2-O_\eta(1)$. It extends to a self-dual $P$.
+To see this, the dot product in dimension four admits the
+totally isotropic plane spanned by $(1,0,3,2),(0,1,-2,3)$
+over $F$. Direct sums give a self-dual space in every
+dimension divisible by four. Given a self-dual space $P_0$
+and an isotropic vector $v$ outside it, replace it by
+$(P_0\cap v^\perp)+Fv$. This is again self-dual and retains
+all its previous members orthogonal to $v$. Iterating along
+a basis of $L\cap L^\perp$ gives the extension.
+
+Each old coset is covered by $\lesssim_\eta 1$ cosets
+of $P\oplus P$. For each $i$ some new coset still carries
+$\gtrsim_\eta N$ mass. Now $A_{P\oplus P}$ is just dephasing
+of $\ket{x_i}\!\langle x_i|$ in $\mathcal B_P$, since the
+joint characters are distinct. Its largest eigenvalue is
+the largest squared basis overlap. The identity in
+\eqref{e:twirl} and $|P\oplus P|=N$ prove the claim.
+\end{proof}
+
+\paragraph{From overlap to a test on code vectors.}
+An overlap with one basis vector by itself says nothing
+about that vector's contribution to the desired amplitude.
+The next step exploits the uniformity of the inverse statement
+over the other arguments and over all maximizing vectors.
+
+\begin{lemma}\label{l:replace}
+If \eqref{e:amplitude} is at least $\eta>0$ and $4\mid n$,
+one may replace all ten $x_i,y_i$ by vectors of the form
+\eqref{e:code}, allowing different self-dual spaces for
+different vectors, retaining amplitude $\gtrsim_\eta 1$.
+The two vectors $z,w$ are unchanged.
+\end{lemma}
+\begin{proof}
+With all other arguments fixed the expression before absolute
+values is a functional $\Lambda$, linear or conjugate linear,
+of norm at most one in one selected argument. If the
+present amplitude is $\delta>0$, its norm is at least
+$\delta$. Take a unit Riesz representative $u$ after
+normalizing the functional. Thus
+$|\Lambda(v)|=\|\Lambda\|\,|\ip{u}{v}|$ for all $v$.
+Use $u$ in this argument of the circuit. At this maximizing
+input the purity bound and Lemma~\ref{l:pauli} on its side
+give an allowed code vector $\alpha$ with
+$|\ip{u}{\alpha}|\gtrsim_\delta 1$. Hence
+$|\Lambda(\alpha)|\gtrsim_\delta 1$. Repeat for the fixed
+number of arguments.
+\end{proof}
+
+\begin{lemma}\label{l:align}
+In Lemma~\ref{l:replace} we can further arrange a common
+code for all five $x_i$ and a common code for all five $y_i$,
+still retaining amplitude $\gtrsim_\eta 1$.
+The two common codes may differ.
+\end{lemma}
+\begin{proof}
+After the first replacements apply Lemma~\ref{l:pauli}
+again on each side, at the retained amplitude. This gives
+a common basis $\mathcal B_P$ on the first side in which
+each current code vector has some squared coefficient
+$\gtrsim_\eta 1$. For a vector from $\mathcal B_Q$ all
+its nonzero coefficients in $\mathcal B_P$ have the same
+absolute value. Indeed the intersection of the two affine
+supports is empty or a translate of $P\cap Q$, and the
+character sum there is zero or has absolute value
+$|P\cap Q|$. The normalization is the same throughout.
+Thus each expansion has only $\lesssim_\eta 1$ terms.
+Do this also on the other side, expand the amplitude and
+choose a largest term by the triangle inequality. All
+coefficients have magnitude at most one.
+\end{proof}
+
+\section{The phase between the two codes}
+
+If each input belongs to $\mathcal B_P$, the vector
+$V^{\otimes n}\bigotimes_i x_i$ is again a product of
+five vectors in that same basis, up to a scalar of modulus
+one. Indeed $S$ and $S^{-1}$ preserve $(P\oplus P)^5$
+since every block acts by scalar linear combinations on
+the two coordinates of $G$. Conjugation therefore preserves
+the joint eigenbasis, whose eigenspaces are one dimensional.
+
+It follows that after Lemma~\ref{l:align} the first vector
+$\xi(\bx,z)$ is a scalar of magnitude at most one times
+three code vectors in product. The same holds for
+$\xi(\by,w)$ with its own code. The first pair of the
+three systems in \eqref{e:amplitude} contributes a matrix
+element of $D^{\otimes n}$ between two vectors of
+\eqref{e:code}. By \cite[Corollary~1.2]{Quartic} it is
+at most $\theta^n$ in absolute value for an absolute
+$\theta<1$. This is the step where the characteristic
+and the choice of the power four matter. For orientation,
+the proof in that companion takes four additive differences
+on one self-dual space. The resulting probability that the
+entrywise product of three independent codewords lies in
+the code decays exponentially. Two disjoint sets of rows
+giving nonsingular minors on the same columns make the
+random rank estimate uniform over the code.
+
+All other factors have magnitude at most one. Thus for
+$4\mid n$ any original positive amplitude $\eta$ obeys
+$c_2\eta^{C_2}\le\theta^n$, with absolute positive constants.
+For every $n$ and every multiple $m$ of four,
+$b_n(U)^m\le b_{mn}(U)$ by tensoring the inputs and outputs.
+Letting $m$ tend to infinity gives
+$b_n(U)\le\theta^{n/C_2}$. This proves \eqref{e:rate} and
+Theorem~\ref{t:gap}.
+
+\paragraph{Scope.}
+The gap is for grouped powers with a fixed finite number
+of laboratories. It does not settle the version restricted
+to two laboratories. Strict loss at every finite length
+alone would not have resolved the root question.
+The proof uses a polynomial inverse theorem to convert
+an exponential estimate on codes into an exponential
+estimate against arbitrary complex inputs.
+
+\paragraph{Finite checks.}
+The companion \path{conjugation_check.py} constructs a
+symplectic completion, tests the five projections and the
+Weyl commutation law, and checks the common-basis and
+coset calculations on small spaces. The separate script
+\path{../clocks/quartic_check.py} checks the minors argument
+and the fourth-difference count. The asymptotic conclusion
+uses the proofs.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Nil}
+W. Nilsson, \emph{Two tests at a time. Sharp repetition
+bounds for separable quantum inputs}, second edition,
+December 2026.
+\href{https://certxiv.org/abs/certxiv:2612.00141v2}{certXiv:2612.00141v2}.
+\bibitem{GGMT}
+W. T. Gowers, B. Green, F. Manners and T. Tao,
+\emph{Marton's conjecture in abelian groups with bounded torsion},
+\href{https://arxiv.org/abs/2404.02244v2}{arXiv:2404.02244v2}.
+\bibitem{Quartic}
+\emph{Exponential cancellation of a quartic phase on self-dual codes},
+companion \path{../clocks/quartic.tex}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,736 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.96in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor,booktabs}
+\usepackage[colorlinks=true,allcolors=blue!45!black]{hyperref}
+\definecolor{ink}{HTML}{193954}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\ER}{E_{\rm R}}
+\newcommand{\E}{E_{\rm R}^{\infty}}
+\newcommand{\pair}{\mathcal P}
+\newcommand{\I}{\mathcal I}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Sep}{\operatorname{Sep}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle #1|}
+\newcommand{\proj}[1]{\ket{#1}\bra{#1}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\tv}{\tfrac12\|\cdot\|_1}
+\newcommand{\src}[1]{\texttt{#1}}
+\newcommand{\eph}{\mathrm e_7}
+\newcommand{\vct}{\operatorname{vec}}
+\setlength{\emergencystretch}{1.8em}
+\pagestyle{myheadings}
+\markright{\small\textsc{Regularized relative entropy}\quad / \quad Independent audit}
+\hypersetup{pdftitle={A state and its conjugate: independent audit of bipartite nonadditivity}}
+\title{\color{ink}A state and its conjugate\\[3pt]
+\large Independent audit of bipartite nonadditivity\\
+and the sharp factor of two}
+\author{}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\vspace{-1.6em}
+\begin{abstract}
+We examine the claim in \src{bipartite.tex} that separable comparison
+states can approximate a bipartite state and its conjugate together
+at essentially the cost of either one. The two delicate bounds run
+in opposite directions. The upper bound must handle independently
+drawn representation labels. The lower bound must work for a single
+test, with arbitrarily many uses, arbitrary local entanglement among
+uses and every word in a gate and its adjoint. We reconstruct both
+bounds and distinguish the limiting ratio from equality at a fixed
+dimension. All entropies are in nats.
+\end{abstract}
+
+\section{The question and its quantifiers}
+
+Fix a finite list of finite-dimensional laboratories. In every
+power, the registers at a given laboratory are grouped. Write
+$\Sep$ for full separability across these groups,
+$\ER(\omega)=\min_{\sigma\in\Sep}D(\omega\Vert\sigma)$ and
+$\E(\omega)=\inf_n\ER(\omega^{\otimes n})/n$. Product comparisons
+give subadditivity, so the infimum is the limit. Restricting to a
+subsequence of multiples proves homogeneity on integer powers.
+A bar denotes conjugation in product bases. It preserves the
+comparison set and the relative entropy. Put
+\[
+ \pair(\omega)=\E(\omega\otimes\bar\omega),\qquad
+ \I(\omega)=\sum_i S(\omega_i)-S(\omega).
+\]
+Data processing under discarding and product comparisons give
+$\E\le\pair\le2\E$. Thus a ratio $2\E/\pair$ approaching two
+is optimal when the denominator is positive. This is a question
+about two different states. Homogeneity alone settles identical
+factors.
+
+The source under review is \src{bipartite.tex} at \src{32740636c},
+checked against \src{c8f6eb062}. The upper bound uses
+\src{paired-entropy.tex}, Theorem 1.1. The lower bound uses
+\src{../clocks/crossing.tex}, Theorem 4.1, and
+\src{../clocks/compression.tex}, Theorem 1.1. Only the former needs
+the graph argument in \src{conjugation.tex}, Lemma 3.1, and the
+residual interpolation in \src{../clocks/quartic.tex}, Lemma 2.1.
+The catalyst statement separately uses \src{nonadditivity.tex},
+Theorem 7.1. The sharp inequality for many marginal pairs needs a
+separate repetition inequality. Neither of these latter two results
+is needed to disprove full additivity.
+
+\section{Why one copy of the mutual information suffices}\label{s:pair}
+
+\begin{theorem}\label{th:pair}
+For any finite number of laboratories,
+$\pair(\omega)\le\I(\omega)$. The right side can be replaced by
+$\inf_{k\ge1}(\operatorname{co}\I)(\omega^{\otimes k})/k$,
+using the lower convex envelope over all mixed-state ensembles.
+\end{theorem}
+
+\paragraph{Two estimates on separable comparisons.}
+Let $L$ be the total dimension. If $K$ is a linear combination of
+products of local contractions with sum of absolute coefficients
+$M$, then for separable $\sigma$,
+\begin{equation}\label{eq:expansion}
+ K\sigma K^\dagger\le M\sum_j |c_j|K_j\sigma K_j^\dagger
+                         \le M^2\tau,\qquad \tau\in\Sep .
+\end{equation}
+The first inequality is weighted Cauchy--Schwarz on every vector,
+the second completion of a subnormalized separable operator.
+Thus one may apply a nonlocal linear combination in an order
+estimate at cost $2\log M$. No physical implementation of $K$ is
+assumed. Domination $\omega\le s\tau$ implies
+$D(\omega\Vert\tau)\le\log s$ by operator monotonicity, first
+regularizing kernels.
+
+If $\delta=\|\omega-\omega'\|_1/2$, then for an unchanged tensor
+factor $\xi$,
+\begin{equation}\label{eq:cont}
+ |\ER(\omega\otimes\xi)-\ER(\omega'\otimes\xi)|
+ \le\delta\log L+g_0(\delta),\qquad
+ g_0(x)=(1+x)\log(1+x)-x\log x .
+\end{equation}
+Indeed the drop on mixing from the mean of $\ER$ belongs to
+$[0,H(p)]$ by convexity and using one optimal comparison for the
+mixture in each summand. Write
+$\omega-\omega'=\delta(\eta_+-\eta_-)$ with normalized positive
+and negative parts for $\delta>0$. Apply the mixing estimate to
+the two expressions for $(\omega+\delta\eta_-)/(1+\delta)$ after
+tensoring with $\xi$. Both auxiliary costs are between $\ER(\xi)$
+and $\ER(\xi)+\log L$ by discarding and using the product maximally
+mixed state. This proves \eqref{eq:cont}, including $\delta=0$ by
+continuity of the bound. Telescoping one replacement at a time
+gives the same estimate for $\E$ on $\omega,\omega'$.
+
+\paragraph{The matched block and its normalization.}
+Fix a rank-$r$ subspace $H$ of the global space, with projector
+$P$. Use Schur--Weyl notation $U_\lambda\otimes V_\lambda$ for
+the global space at a given length, with $V_\lambda$ the symmetric
+group factor of dimension $f_\lambda$. In fixed dimension $b$,
+$\dim U_\lambda\le(n+b)^{b(b-1)/2}$ and
+$\log f_\lambda=nH(\lambda/n)+O_b(\log(n+1))$ at length $n$.
+These follow from the Weyl dimension and hook formulas, since the
+ratio of $f_\lambda$ to the multinomial coefficient lies between
+reciprocal polynomial and polynomial bounds. We use the standard
+Schur--Weyl and highest weight facts in Fulton and Harris,
+\emph{Representation Theory}, Lectures 4, 6 and 15.
+
+At length $m$ start with $L^{-m/2}\vct(I)$, the product over
+laboratories of normalized identity vectors between the lists.
+Permute the first list uniformly, applying the same permutation
+at all laboratories. The resulting separable state dominates,
+for each shape $\nu$,
+\begin{equation}\label{eq:twirl}
+ \frac{f_\nu}{L^m}\,
+ \proj{\vct(I_{U_\nu})}\otimes
+            \frac{I_{V_\nu}}{f_\nu}\otimes\frac{I_{\bar V_\nu}}{f_\nu}.
+\end{equation}
+Here $\vct(I_U)=\sum_j e_j\otimes\bar e_j$ is unnormalized.
+Schur orthogonality kills the cross terms between shapes and
+replaces $\proj{\vct(I_V)}$ by $I_V/f\otimes I_{\bar V}$.
+This accounts for exactly one factor $f_\nu$, not its square.
+The positive summand need not be separable.
+
+\paragraph{Extracting the determinant.}
+Take $m=rq$, $\nu=(q^r)$. The kernel of
+$B=m^{-1}\sum_i(I-P)_i$ is $H^{\otimes m}$. Permutation invariance
+gives $B_\nu\otimes I_{V_\nu}$ on the indicated block, with
+one-dimensional kernel on $U_\nu$ by the determinant character
+on $H$. Write $u$ for its unit vector. For $m\ge2$ put
+\[
+ p_s(x)=
+ \frac{T_s((1+1/m-2x)/(1-1/m))}
+      {T_s((1+1/m)/(1-1/m))}.
+\]
+It fixes zero in the sense $p_s(0)=1$. On $[1/m,1]$ it is bounded
+in modulus by $2e^{-2s/\sqrt m}$ since
+$\operatorname{arcosh}((m+1)/(m-1))=2\operatorname{artanh}(1/\sqrt m)$.
+The coefficient sum is $e^{O(s)}$ by the Chebyshev recurrence.
+Expanding $I-P$ in product matrix units shows the expansion cost
+$M$ of $p_s(B)$ in \eqref{eq:expansion} is at most $e^{O_L(s)}$,
+uniformly in $P$. The average over positions costs no extra factor.
+
+Apply this polynomial only on the first list. In \eqref{eq:twirl}
+the vector becomes $u\otimes\bar u$ plus an orthogonal error
+of norm at most $2\sqrt{\dim U_\nu}\,e^{-2s/\sqrt m}$. Its norm
+is at least one. Taking $s=\lceil C_L\sqrt m\log(m+1)\rceil$ makes
+the error $O_L(m^{-3})$. The original larger choice works too.
+Normalize, use \eqref{eq:expansion} and \eqref{eq:cont} in dimension
+$L^{2m}$, and write $\tau_\nu$ for the normalized identity of the
+shape in $H^{\otimes m}$. This proves
+\begin{equation}\label{eq:flatcore}
+ \ER(\tau_\nu\otimes\bar\tau_\nu)
+ \le m\log L-\log f_\nu+O_L(\sqrt m\log(m+1)).
+\end{equation}
+The continuity step follows the order bound on the normalized
+filtered state. Small vector error alone need not imply a lower
+operator bound on the desired line.
+
+\paragraph{Two independent diagrams.}
+For $P/r$ the shape probability is
+$\dim\mathbb S_\lambda(H) f_\lambda/r^n$. Except for probability
+$O_L(n^{-3})$ all row lengths are within $h=C_L\sqrt{n\log(n+1)}$
+of $n/r$, by the dimension estimates and Pinsker's inequality.
+Take $q=\lfloor n/r-h\rfloor$ at sufficiently large $n$.
+Every such $\lambda$ is $(q^r)+\mu$ for a partition $\mu$ of
+$t=n-rq=O_L(h)$. The permutation average of
+$\tau_\nu\otimes\tau_\mu$ equals $\tau_\lambda$. Indeed on $H$
+the unitary representation is a sum of copies of
+$\det^q\otimes\mathbb S_\mu(H)=\mathbb S_\lambda(H)$, and after
+averaging it commutes with both group actions. Only permutations
+are used as channels. For any other typical $\lambda'$ use its
+own suffix on the conjugate list and independent permutations.
+Pay $2t\log L$ by subadditivity for the two suffixes. Averaging
+over the product law of the labels, including the crude
+$2n\log L$ on exceptions, yields the quantitative flat bound
+\begin{equation}\label{eq:flat}
+ \ER\big(((P/r)\otimes(\bar P/r))^{\otimes n}\big)
+ \le n\log(L/r)+O_L(\sqrt n\log(n+1)).
+\end{equation}
+This includes $r=1$ and $r=L$. Merely conditioning two independent
+shapes to coincide would not give this estimate.
+
+\paragraph{Removing both flatness assumptions.}
+For a fixed finite mixture $\omega=\sum_i p_i\omega_i$ expand
+each list independently. If $m_i$ is the smaller of the two
+counts of label $i$, then $\EE m_i=np_i+O(\sqrt n)$ by the
+variance bound. Locally reorder the lists in each component.
+The expected total number of unmatched sites is $O(\sqrt n)$.
+Given $\epsilon>0$, the paired block of length $m_i$ costs at most
+$m_i(\pair(\omega_i)+\epsilon)+O_{i,\epsilon}(1)$ by convergence,
+including zero. Average by convexity of $\ER$, divide by $n$ and
+let $\epsilon\downarrow0$ after taking the limit. This proves
+convexity of $\pair$ without assuming additivity or a flag formula
+for the regularization.
+
+Group the positive eigenvalues of $\omega^{\otimes k}$ by value,
+with ranks $r_j$ and total masses $p_j$. There are at most
+$(k+1)^L$ values. Applying the preceding result and
+\eqref{eq:flat} at each \emph{fixed} $k$ gives
+\[
+ k\pair(\omega)\le k\log L-\sum_j p_j\log r_j
+                 =k(\log L-S(\omega))+H(p).
+\]
+Let $k\to\infty$ to obtain the ambient bound. Finally compress
+each marginal on $k$ copies to its spectral typical space of
+dimension at most $e^{k(S(\omega_i)+\epsilon)}$, ignoring null
+eigenvalues. The product projection succeeds with probability
+$1-o(1)$ by the union bound. Projecting a purification proves
+trace distance $o(1)$ after normalization, so entropy changes by
+$o(k)$. The two-list distance is at most twice this distance.
+Local isometries have local channel left inverses, and on the
+second list we use the conjugate embedding. Apply the ambient
+bound to the compressed state and \eqref{eq:cont} to both lists.
+Division by $k$ followed by $\epsilon\downarrow0$ proves
+Theorem~\ref{th:pair}. Convexity and homogeneity give its last
+assertion. No estimate with a dimension-dependent constant was
+passed through a growing-dimension limit.
+
+\section{An estimate for every word in a gate and its adjoint}\label{s:words}
+
+For a map on two registers let $b$ be the maximum absolute matrix
+element between two product unit vectors. On a list of maps this
+means four unrestricted vectors, one per input or output role.
+We prove the deterministic part before choosing the matrices.
+Write $F=\F_7$, $\eph(x)=\exp(2\pi\mathrm i x/7)$, $D=7^\ell$ and
+\[
+ U_0\ket{x,y}=\eph\Big(\sum_i x_i^5 y_i\Big)\ket{x+y,x-y},
+ \quad U=(G_3\otimes G_4)^\dagger U_0(G_1\otimes G_2).
+\]
+Here the $G_i$ map into $\C^D$. Set $U_+=U$, $U_-=U^\dagger$.
+
+\begin{proposition}\label{p:word}
+There are $\alpha,\gamma,u_0>0$ such that for fixed $K\ge1$,
+$C$ sufficiently large depending on $K$ and $C\le D^{u_0}$,
+the conditions
+\[
+ \|G_i\|_{\op}\le K,\qquad
+ \|\id_JG_i\|_{\op}\le K/\sqrt C\quad (|J|\le D^{1-\alpha})
+\]
+imply
+$b(\bigotimes_{j=1}^n U_{s_j})\le C^{-(1+\gamma)n}$
+for every $n\ge1$ and every $s\in\{+,-\}^n$.
+\end{proposition}
+
+\subsection{A quantitative sixth difference}
+
+For $N=\ell n$ the four functions after the local maps are evaluated
+at $x,y,x+y,x-y$ in $F^N$. In reverse coordinates the inputs of
+the forward gate are $(x+y)/2,(x-y)/2$. Absorb these dilations
+in the output functions. Since $2^6=1$ in $F$, the phase at each
+scalar coordinate is one of
+\[
+ p_+=X^5Y,\qquad p_-=-(X+Y)^5(X-Y).
+\]
+This inverse change of variables matters. A bare minus sign would
+give different differencing coefficients in the two orientations.
+
+\begin{lemma}\label{l:bias}
+If $L_0\le F^N$ has dimension $k\ge(1/2-10^{-6})N$, then
+for independent uniform $a,b,c,d,e$ on $L_0$,
+\[
+ \Pi:=\Pr[abcde\in L_0^\perp]\le 7^{-10^{-6}N},
+\]
+where multiplication is coordinatewise and orthogonality uses
+the dot product.
+\end{lemma}
+\begin{proof}
+Use systematic coordinates $(x,xM)$ and write $s=N-k$,
+$r=\rk M$, $A=k-r$, $B=s-r$. Put $u=\prod_{j=1}^4 x_j$,
+$v=\prod_{j=1}^4(x_jM)$ for independent uniform row vectors.
+Conditioning on these vectors and exposing the fifth gives
+\[
+ \Pi=\EE 7^{-\rk H},\qquad H=D_u+M D_v M^{\mathsf T},
+ \qquad D_z=\diag(z).
+\]
+Choose $A$ coordinates that parametrize $\ker M^{\mathsf T}$.
+On this kernel $H$ acts by $D_u$, so with $\beta=(6/7)^4$,
+\begin{equation}\label{eq:three1}
+ \Pi\le(1-6\beta/7)^A .
+\end{equation}
+Move a nonsingular $r$-minor $R$ to the upper left and truncate
+$u,v$ to $u',v'$ of length $r$. The rank of $H$ is at least
+$\rk H'-B$ for $H'=D_{u'}+R D_{v'}R^{\mathsf T}$.
+
+Choose two disjoint row sets $I_1,I_2$ giving nonsingular minors
+of $R$ on the same columns $J$, of maximum common size $t$.
+Conditional on coordinates outside $I_2$ in each $x_j$, the
+coordinates $(x_jM)_J$ are independent uniform. Thus the masks
+$u'_{I_1}=0$ and $v'_J\ne0$ (entry by entry) are jointly
+independent with selection probabilities $1-\beta,\beta$.
+On those rows and columns $H'R^{-\mathsf T}$ is a submatrix of
+$R$ up to column scaling. Choose pivot columns for all selected
+rows \emph{before} revealing the column mask. Each surviving pivot
+counts toward rank. Averaging in this order gives
+\begin{equation}\label{eq:three2}
+ \Pi\le 7^B(1-6\beta(1-\beta)/7)^t .
+\end{equation}
+
+For each other column interpolate from $J$ on $I_1$ and separately
+on $I_2$. Outside both sets the two residuals cannot have nonzeros
+in distinct rows, for those would extend the minors. Choose a
+residual of support at most one and extend by zero, also on $J$.
+The resulting matrix differs from $R$ by rank at most $3t$,
+counting $2t$ exceptional rows and the span of $J$. At least
+$r-3t$ independent singleton columns can be retained. Completing
+to an invertible monomial matrix $R_0$ costs at most $3t$ more.
+This uses the interpolation from \src{quartic.tex} without assuming
+self-duality.
+
+Replacing the two outer $R$ factors in $H'$ by $R_0$ costs at
+most $12t$ in rank. Write $b_i\ne0$ for the entry in row $i$ of
+$R_0$. After reindexing, the diagonal entries become
+\[
+  \prod_{j=1}^4 x_{ji}+
+       b_i^2\prod_{j=1}^4(b_i x_{ji}+z_{ji}).
+\]
+Each vector $z_j$ is the image of $x_j$ under a map of rank at
+most $A+6t$. For each \emph{fixed} error tuple integrate over all
+$x_j$, without conditioning on the tuple. Entries are then
+independent and the coefficient $1+b_i^6=2$ is nonzero. The
+degree-four zero bound gives nonvanishing probability at least
+$3/7$. Summing the nonnegative estimates over all error tuples
+is an upper bound for the actual expectation. Hence
+\begin{equation}\label{eq:three3}
+ \Pi\le 7^{B+36t+4A}(31/49)^r .
+\end{equation}
+If $A\ge10^{-5}N$ use \eqref{eq:three1}. Otherwise
+$B\le 12\cdot10^{-6}N$ and $r\ge(1/2-11\cdot10^{-6})N$.
+For $t\ge10^{-3}N$ use \eqref{eq:three2}, and below this threshold
+use \eqref{eq:three3}. For example each of the three parenthesized
+bases is at most $7^{-1/10}$, as seen by taking tenth powers.
+These bounds give the stated constants.
+\end{proof}
+
+Let $\mathcal T(f_1,f_2,f_3,f_4)$ be the counting sum with the four
+arguments and phases above. Any two arguments determine $x,y$.
+Thus its absolute sum is at most $\prod_i\|f_i\|_2$.
+For functions bounded by one and $x,y$ in two prescribed cosets
+of the same $L_0$ as in Lemma~\ref{l:bias}, the sum is at most
+\begin{equation}\label{eq:rectangle}
+ |L_0|^2\,7^{-10^{-6}N/64}
+\end{equation}
+in absolute value. To see this, difference the normalized average
+in directions
+\[
+ (0,1),\ (1,0),\ (1,-1),\ (1,1),\ (1,0),\ (1,4),
+\]
+each multiplied by a fresh uniform element of $L_0$. Average over
+a shift, pull out the factors fixed by the shift, and square by
+Cauchy--Schwarz over the base point and old shifts. Two independent
+shifts reduce to a uniform base point and an independent difference.
+The first four steps remove each of the four functions including
+its translates. The last two act on the phase alone.
+The fourth derivatives are $60X^2$ and $-240(X+Y)^2$, respectively,
+and the sixth are $120$ and $-2400$, both $1$ modulo seven.
+Every term of degree below six disappears. Integrating the last
+shift therefore gives exactly $\Pi$, proving \eqref{eq:rectangle}
+even for arbitrary coordinatewise choices of orientation.
+
+\subsection{From cosets to arbitrary supports}
+
+Set $\rho_* = 1/2-5\cdot10^{-7}$. We claim that for $|f_i|\le1$,
+each supported on at most $S$ points, $7^{\rho_*N}\le S\le7^N$,
+there is $c_1>0$ such that
+\begin{equation}\label{eq:supp}
+ |\mathcal T(f_1,f_2,f_3,f_4)|\le 7^{-c_1N}S^2
+\end{equation}
+for all sufficiently large $N$. Here are details of the only
+additive-combinatorial input. A graph on sets of size at most
+$S$ with $\tau S^2$ edges and at most $S$ edge sums has a left
+coset of size at most $S$ containing at least
+$(\tau/2)^{O(1)}S$ left vertices, with the same lower bound on
+the size of its subspace.
+
+Indeed, let $B$ be the right side, $m$ the left size and $p$
+the density. Call two left vertices bad partners if they have
+fewer than $p^2|B|/100$ common neighbors. For a uniform right
+neighborhood $R$ the expectation of $|R|^2$ minus fifty times
+the number of ordered bad pairs in it is at least $p^2m^2/2$.
+Choose such a neighborhood and delete vertices with more than
+$|R|/4$ bad partners in it. At least half remain and any two
+survivors have at least $|R|/2$ common good partners in $R$.
+Good differences have at least $p^2|B|/100$ representations by
+edge sums, so their number is at most $100S^2/(p^2|B|)$.
+Each difference of survivors is a sum of two good differences
+in at least $|R|/2$ ways. Since $p\ge\tau$ and both sides
+have size at least $\tau S$, the survivor set $A$ has size
+at least $(\tau/2)^{O(1)}S$ and difference set of size at most
+$(2/\tau)^{O(1)}S$. The sum-difference inequality
+$|A+A|\le |A-A|^2/|A|$ follows by Pl\"unnecke with starting
+set $-A$. Theorem 1.1 of Gowers--Green--Manners--Tao
+\href{https://arxiv.org/abs/2404.02244}{(arXiv:2404.02244v2)} in exponent seven covers $A$ by $(2/\tau)^{O(1)}$
+cosets of one subgroup of size at most $|A|$. This is a linear
+space over the prime field. Pigeonholing proves the claim.
+Only a large left piece is needed here, so one may omit the
+additional edge retention in \src{conjugation.tex}.
+
+If \eqref{eq:supp} failed at exponential scale, along a sequence
+we would have $|\mathcal T|\ge\tau S^2$ with $\tau=7^{-o(N)}$.
+While at least $\tau S^2/2$ supported pairs remain, use them as
+edges, with sums in the third support. Delete the selected left
+piece from the first function. There are at most $7^{o(N)}$
+deletions. The residual costs at most $\tau S^2/2$ in absolute
+value. By the triangle inequality one deleted piece has contribution
+at least $\sigma S^2$, $\sigma=7^{-o(N)}$. Its support lies in
+$a+L_0$ with $\rho_*N-o(N)\le\dim L_0\le\log_7 S$.
+
+For the second argument in $b+L_0$, let $m_b,n_b$ count the
+second and third supports in $b+L_0,a+b+L_0$, respectively.
+The absolute contribution is at most $m_b n_b$ by using $y,x+y$
+as coordinates. Since $\sum_b n_b\le S$, the cosets with
+$m_b<\sigma S/2$ cost at most $\sigma S^2/2$. There are at most
+$2/\sigma$ others. One rectangle must contribute at least
+$\sigma^2 S^2/4$, contradicting \eqref{eq:rectangle}. This argument
+selects by amplitude after deletion. A large count alone would
+not imply a large complex sum.
+
+For unit vectors split each into levels
+$2^{-j-1}<|f_i|\le2^{-j}$ for $0\le j\le4N$ and a remainder
+of norm at most $7^{N/2}2^{-4N}$. On nonempty levels of sizes
+$a\le b\le c\le S$ each entry is bounded by twice the reciprocal
+square root of its level size. For $S\ge7^{\rho_*N}$ and
+$a\ge7^{-c_1N/4}S$, \eqref{eq:supp} costs at most
+$16\cdot7^{-c_1N/2}$. Otherwise, when $S$ is large and $a$ below
+that cutoff, the two smallest supports cost at most
+$16\sqrt{ab/(cS)}\le16\cdot7^{-c_1N/8}$. Thus all large terms
+and remainders together cost $7^{-c_2N}$ for some $c_2>0$,
+absorbing the polynomial number of levels.
+
+\subsection{Small supports with arbitrary local entanglement}
+
+\begin{proof}[Proof of Proposition~\ref{p:word}]
+We give a second argument for the small terms. It uses conditional
+entropy, as in the later list estimate of \src{triangle.tex},
+Lemma 4.1, specialized here to one small set. Choose
+$0<\alpha<1/2-\rho_*$. An argument of the form is obtained from a
+unit vector by $n$ local maps, allowing conjugation, reordering and
+the inverse dilations. Divide each map by $K$ to make it a
+contraction $T$. Complete it to an isometry with lower block
+$(I-T^\dagger T)^{1/2}$, with the extra coordinates marked as
+failures. The output law $P$ in the coordinate basis has, at
+every prefix of positive probability, conditional mass at most
+$1/C$ on any ordinary set of at most $D^{1-\alpha}$ next symbols.
+Indeed the remaining input may be entangled, but the reduced
+density matrix at this site has trace one and the relevant
+effect is at most $I/C$.
+
+For $E$ of at most $D^{\rho_* n}$ ordinary strings with $P(E)>0$
+let $Q=P(\cdot\mid E)$. At each prefix use the set of next
+symbols having conditional $Q$-probability at least
+$D^{-(1-\alpha)}$ and let its conditional $Q$-mass be $a_j$.
+The entropy chain rule and binary data processing give
+\begin{align*}
+ (1-\alpha)\log D\sum_j\EE_Q(1-a_j)&\le H(Q)\le\rho_*n\log D,\\
+ -\log P(E)=D(Q\Vert P)&\ge
+ \sum_j\EE_Q a_j\log C-n\log 2 .
+\end{align*}
+Consequently the original, unnormalized argument has squared mass
+on $E$ at most
+$(2K^2 C^{-\theta})^n$, $\theta=1-\rho_* /(1-\alpha)>1/2$.
+The zero-probability case is automatic. Choose small $\gamma>0$
+and large $C$ so this is at most $C^{-(1/2+\gamma)n}$.
+
+For comparison, the source proof splits a single image at squared
+magnitude $K^2D^{-(1-\alpha)}$. With $u=\log_D C$ and $p=2(1+u)$
+this gives $\|G_i\|_{2\to p}^p\le K^p(C^{-1}+C^{-(1-\alpha)})$.
+Tensorization uses the triangle inequality in $\ell^{p/2}$ on
+squared columns, valid since $p\ge2$. H\"older then gives the
+squared-mass exponent $(1-\alpha-\rho_*)/(1+u)>1/2$ for $u$
+sufficiently small, before absorbing constants. Both proofs bound
+the mass of an arbitrary set in the full product alphabet.
+
+Form the levels on normalized images, then restore their norms.
+On small supports use the preceding mass estimate on the original
+images. The four square roots give $C^{-(1+2\gamma)n}$ per tuple.
+On large supports restore at most $K^{4n}$. Thus for $N=\ell n$
+large the total is at most
+\[
+ (4N+1)^4 C^{-(1+2\gamma)n}+K^{4n}D^{-c_2 n}.
+\]
+Choose $u_0$ so $u_0(1+2\gamma)<c_2$ and take $C$ large to make
+the second term at most $C^{-(1+2\gamma)n}$. For an arbitrary
+fixed word of length $n$ repeat the entire word $m$ times,
+using tensor products of its four optimizing vectors. Its
+$m$th power is bounded by the estimate at length $mn$.
+Taking $m$th roots removes the polynomial even for $n=1$.
+This uses the lower, supermultiplicative direction only.
+\end{proof}
+
+\section{One common choice of four matrices}\label{s:compression}
+
+The two requirements on a compressed gate are of different kinds.
+The deterministic proposition needs sparse rows. The positive test
+needs a large Hilbert--Schmidt norm relative to \emph{both} operator
+norms. We reconstruct the latter comparison by counting the
+multiplicity of Gaussian contractions.
+
+\begin{lemma}\label{l:random}
+Fix $0<u<\min(\alpha,u_0,1)$, $C=7^{\lfloor u\ell\rfloor}$,
+$d=D/C$. For all sufficiently large $\ell$ there are four
+$D$ by $d$ matrices satisfying Proposition~\ref{p:word} and
+\[
+  \|U\|_{\op},\ \|U^\Gamma\|_{\op}\le3/C,\qquad
+  \|U\|_{\HS}^2\ge 0.9d^2/C^2 .
+\]
+Here $\Gamma$ is transposition of Bob's indices.
+\end{lemma}
+\begin{proof}
+Use independent circular complex Gaussian entries of variance
+$1/D$. A fixed unit matrix element has tail $e^{-Dx^2}$ at $x$.
+A $1/4$-net in complex dimension $b$ costs at most $9^{2b}$
+points, and two such nets recover at least half the norm.
+At threshold $K/2$ on the full matrix and $K/(2\sqrt C)$ on
+a row restriction the tail exponents are $-DK^2/4$ and
+$-dK^2/4$. For the latter, all row sets and row nets together
+cost $\exp(O(D^{1-\alpha}\log D))=\exp(o(d))$ since $u<\alpha$.
+The column nets cost $9^{2d}$. Thus the required sparse and full
+bounds hold with probability tending to one for large fixed $K$.
+
+For any balanced arrangement the raw relation has inputs $x,y$
+and outputs $ax+by,cx+ey$ after relabeling, with $M=\left(
+\begin{smallmatrix}a&b\\c&e\end{smallmatrix}\right)$ invertible
+and all entries nonzero. Otherwise two of the four raw labels
+would fail to determine the other two. Moving a leg to the other
+side can conjugate its Gaussian matrix. This preserves the joint
+law of the four independent frames for each arrangement. We need
+only a union bound across arrangements.
+
+Write $|\pi|=k-\#\mathrm{cycles}(\pi)$ and $\gamma=(1\ \cdots\ k)$.
+In $\tr[(UU^\dagger)^k]$, the $j$th unconjugated factor has indices $(i_j,l_j)$
+and its conjugate counterpart $(i_{\gamma(j)},l_j)$.
+Contract the four legs separately, matching $j$ with
+$\pi_i(j)$ on leg $i$. A single entry obeys
+$\EE Z^a\bar Z^b=\id_{a=b}a!D^{-a}$, so even coincident labels
+are counted with the correct multiplicity. Put
+\[
+ T=|\pi_1|+|\pi_2|+|\gamma\pi_3|+|\gamma\pi_4|,\quad
+ R=\begin{pmatrix}
+ a(P_1-P_3)&b(P_2-P_3)\\
+ c(P_1-P_4)&e(P_2-P_4)
+ \end{pmatrix},\quad r=\rk_F R ,
+\]
+where $P_i e_j=e_{\pi_i(j)}$. The compressed choices number
+$d^{4k-T}$. The two conjugate raw input lists are $P_1X,P_2Y$.
+Their outputs must match $P_3(aX+bY),P_4(cX+eY)$. This gives
+$D^{2k-r}$ choices, since the equations apply in each of $\ell$
+coordinates. Bounding phases by one, each tuple therefore costs
+\begin{equation}\label{eq:wick}
+ D^{-4k}d^{4k-T}D^{2k-r}
+   = d^2 C^{-2k} C^{-r}d^{-s},\qquad s=r+T-2(k-1).
+\end{equation}
+
+Here are the counting details needed when $k$ grows. At
+$(1,1,\gamma^{-1},\gamma^{-1})$ the rank is $2(k-1)$.
+Changing one permutation costs at most its transposition distance
+in rank, since it changes a single block row or column and
+$\rk(P_\pi-I)=|\pi|$ over any field. Thus $s\ge0$. By individual
+blocks every cross distance is at most $r$, hence
+$\pi_2,\pi_3,\pi_4$ have distances from $\pi_1$ at most $2r,r,r$.
+It follows that
+\[
+  0\le t=|\pi_1|+|\gamma\pi_1|-(k-1)\le(s+3r)/2 .
+\]
+
+For fixed $t$ encode $\pi_1$ and $(\gamma\pi_1)^{-1}$ by the
+bipartite graph of their cycles, with a labeled edge per letter
+and rotations given by the two permutations. The product is
+$\gamma^{-1}$, so the graph is connected. It has $k+1-t$
+vertices. Delete $t$ edges to a spanning tree in at most $k^t$
+choices, preserving rotations. The induced product fixes removed
+letters and is one cycle on the remainder by leaf deletion.
+Each deletion changes the product by at most two transpositions,
+so there are at most $k^{4t}$ possible products for $k\ge2$.
+Root the ordered tree at the left end of the least remaining
+edge, starting there with that edge. The depth-first walk gives
+at most $4^k$ shapes. The product cycle and starting label recover
+all labels by following the abstract cycle on this shape.
+Reinsertion in fixed order into the two permutations costs at
+most $k^{2t}$. Thus $4^k k^{7t}$ choices suffice. The three other
+permutations cost at most $k^{8r}$ by transposition balls.
+Summing over $t$ gives at most $4^k k^{40(r+s)}$ tuples, treating
+$r=s=0$ separately, when only $t=0$ occurs.
+
+For $k=\lceil\log^2 d\rceil$, $k^{40}\le\min(C,d)/2$ eventually.
+Summing \eqref{eq:wick} gives at most $4d^2(4/C^2)^k$ for the
+expected trace. The probability of exceeding $3/C$ in operator
+norm is at most $4d^2(4/9)^k=o(1)$. The stronger threshold
+$2e^{2/\log d}/C$ in the companion also works.
+At $k=1$ the phases cancel exactly, giving mean $d^2/C^2$
+for $\|U\|_{\HS}^2$. In the square of this trace use $k=2$ with
+$\gamma$ the identity. Dropping $D^{-r}$ bounds the second
+moment divided by the mean squared by $(1+1/d)^4$.
+Chebyshev and a finite union bound complete the proof.
+\end{proof}
+
+\paragraph{Order of choices.}
+Fix one successful realization at each large $\ell$.
+For $V=CU/3$ both operator norms are at most one and
+$\|V\|_{\HS}^2\ge d^2/10$. Every word in $V,V^\dagger$ has
+$b$ at most $(C^{-\gamma}/3)^n\le d^{-\eta n}$ for any
+fixed $0<\eta<u\gamma/(1-u)$ eventually. The integer rounding
+costs $O(1)$ in $\log C$. There is no union over $n$ or over
+an infinite collection of test vectors in the probability
+argument. The moment order $k$ estimates a single operator norm.
+It plays no role as an upper limit on the repetition length.
+
+\section{The controlled operator, positivity and the gap}\label{s:gap}
+
+\begin{theorem}\label{th:verdict}
+Theorem 1.1 and Corollary 1.2 of \src{bipartite.tex} hold with
+separable comparisons. In unbounded local dimensions $q$ there
+are states $\rho$ with both marginals $I/q$, with $\rho$ and
+$\rho^\Gamma$ between $I/(2q^2)$ and $3I/(2q^2)$, and with
+\[
+ 1/240\le\I(\rho)\le\log(3/2),\qquad
+ \I(\rho)-q^{-a}\le\E(\rho)\le\pair(\rho)\le\I(\rho)
+\]
+for some absolute $a>0$. In particular $2\E(\rho)/\pair(\rho)\to2$.
+\end{theorem}
+\begin{proof}
+Use a control qubit at each lab. With $q=2d$, $L=q^2$, write
+\[
+ W=\ket{00}\bra{11}\otimes V+\ket{11}\bra{00}\otimes V^\dagger,
+ \qquad Y=I+tW,\qquad \rho=Y/L,\quad 0<t\le1/2 .
+\]
+Each active block has spectrum given by the signed singular values
+of $V$. For $W^\Gamma$ the controls become $01,10$ and the
+blocks are $V^\Gamma,(V^\Gamma)^\dagger$. The spectral bounds
+follow, including both kernels of the inactive blocks of $W$.
+Either partial trace kills the cross term. Also
+$\tr W^2/L=\|V\|_{\HS}^2/(2d^2)\ge1/20$.
+
+Set $z=d^{-\eta}$. For four unit vectors, write $x_s,y_s$ for
+the two output components with control string $s$, and $v_s,w_s$
+for the input components. With $s^*$ the bitwise complement, the
+absolute matrix element of $W^{\otimes n}$ is at most
+\[
+ z^n\sum_s\|x_s\|\|y_s\|\|v_{s^*}\|\|w_{s^*}\|\le z^n .
+\]
+Indeed the two output strings must agree, both inputs must be
+complementary to them, and each surviving block is exactly one
+of the words already bounded. Cauchy--Schwarz on $x,v$ and the
+unit bounds on $y,w$ remove the sum without a $2^n$ loss.
+This step would fail for a bound only on $V^{\otimes n}$.
+
+For $h(X)=\max_{\sigma\in\Sep}\tr(\sigma X)$, expansion over
+active sites and local tracing on their complement give
+\begin{equation}\label{eq:all}
+  h(Y^{\otimes n})\le\sum_{j=0}^n\binom nj(tz)^j
+                         =(1+tz)^n,\qquad n\ge1 .
+\end{equation}
+Every reduced comparison is separable across the two remaining
+groups. The estimate applies by convexity even if each lab has
+entangled all its registers.
+
+Uniform marginals imply $\I(\rho)=\tr\rho\log Y$.
+For $|x|\le1/2$, $(1+x)\log(1+x)\ge x+x^2/3$ by the second
+derivative. Thus $t^2/60\le\I(\rho)\le\log(1+t)$.
+For any $X>0$ and state $\xi$, spectral measurement of $X$
+under $\xi$ and $\sigma$ gives laws $p,r$. Relative entropy
+decreases under measurement. Nonnegativity against the tilt
+$xr(x)/\EE_r x$ gives
+\begin{equation}\label{eq:test}
+ D(\xi\Vert\sigma)\ge D(p\Vert r)\ge
+              \tr\xi\log X-\log\tr\sigma X .
+\end{equation}
+If a positive $p$-mass has zero $r$-mass the bound is immediate.
+This works without commutation of $\sigma$ and $X$ and without
+requiring the measurement to be local. Apply it to
+$X=Y^{\otimes n}$ and $\xi=\rho^{\otimes n}$. Equations
+\eqref{eq:all} and \eqref{eq:test} give
+$\ER(\rho^{\otimes n})\ge n(\I(\rho)-\log(1+tz))$.
+Take the limit at fixed $q$, then use Theorem~\ref{th:pair}.
+Set $t=1/2$ and take any $0<a<\eta$ after discarding finitely
+many dimensions. The strict gap follows once $2q^{-a}<1/240$.
+\end{proof}
+
+\paragraph{Scaling and the two-copy test.}
+For $\tau=\rho^{\otimes\lfloor q^{a/2}\rfloor}$, homogeneity gives
+$\E(\tau)\to\infty$ and $0\le\pair(\tau)-\E(\tau)\le q^{-a/2}$.
+This amplification preserves strict positivity and PPT. One
+should not carry the same constant spectral interval through
+tensoring. Separately $t=\sqrt z$ eventually gives
+$\log(1+tz)/\I(\rho)\le60\sqrt z$ and both scaled operators
+converge to identity in norm.
+
+For $g(X)=\sqrt{h(X\otimes\bar X)}$, a product of local identity
+vectors normalized across the two copies gives
+$g(Y)^2\ge\tr Y^2/L\ge1+t^2/20$. Supermultiplicativity of $h$
+on positive tensors and the norm upper bound give existence of
+the root limit. At fixed $t=1/2$ it is at most $1+tz<g(Y)$
+eventually. Scaling by $2/3$ preserves the strict inequality
+and gives a two-outcome measurement with both effects PPT.
+For a state locally equivalent to its conjugate,
+$2\E=\pair\le\I$, so the present states eventually cannot
+have that equivalence. The PPT condition is on the examples.
+Replacing $\Sep$ by PPT comparisons would give zero on them.
+\end{document}
