@@ -1,0 +1,1011 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,xcolor,mathtools,microtype}
+\usepackage[colorlinks=true,allcolors=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\CP}{\mathrm{cp}}
+\newcommand{\fin}{\operatorname{FIN}}
+\newcommand{\allfin}{\operatorname{ALLFIN}}
+\newcommand{\Word}[1]{\mathsf{#1}}
+\newcommand{\Sig}[1]{\Sigma^0_{#1}}
+\newcommand{\Pie}[1]{\Pi^0_{#1}}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cP}{\mathcal P}
+\setlength{\emergencystretch}{1.5em}
+\title{Finite quantum memory with no computable bound\\[2pt]
+\large The information in a bound and the cost of recovering a finite obstruction list}
+\author{Jason Gray mathematics programme}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+One stationary binary process of fixed finite linear rank has the following property.
+For every fixed number of consecutive words, all its probability tables
+admit completely positive factorizations of bounded width. Yet every
+upper bound as a function of that number computes the halting problem.
+The necessary width eventually exceeds every computable function, even
+for equal word lengths and just two alternating readers. The source
+has a finite rational positive matrix instrument, finite dependence
+and uniformly nearly fair predictions. More generally we realize the
+problem of bounding any lower semicomputable integer sequence.
+Finiteness at a fixed number of words is $\Sig2$-complete starting
+at three words for positive instruments. Finiteness separately at
+every number is $\Pie3$-complete. Consequently recovering the finite
+basis of all failing reader assignments has exactly the degree of the
+third Turing jump. The construction makes a local arithmetic error pay
+for a missing sum of squares, even when an experiment can split
+arbitrarily long computation records.
+\end{abstract}
+
+\section{What does a bound reveal?}\label{sec:main}
+
+Let $P[w]$ be the cylinder probabilities of a stationary law on a finite
+alphabet. For a nonempty string $a=a_1\cdots a_k$ of reader names,
+give reader $i$ a tuple of words, one for every occurrence of $i$.
+Each reader's tuple ranges over an arbitrary finite list. The table
+on the product of the lists is
+\begin{equation}\label{eq:table}
+                        P[w_1w_2\cdots w_k].
+\end{equation}
+Process the readers once each, in order of first occurrence. The first
+prepares a positive semidefinite (PSD) matrix, the interior readers
+apply completely positive (CP) maps, and the last applies a positive
+linear functional. Each factor depends only on that reader's tuple.
+No normalization is required. The width is the largest matrix order.
+One reader has width one. Write $W_P(a)$ for the supremum over lists
+of the minimum width, and $W_P^{=}(a)$ for the same quantity when
+all words in a table have the same length, allowed to grow.
+We allow the empty word. Put
+\[
+            w_P(k)=W_P(12\cdots k),\qquad
+            r(a)=1+\#\{j<k:a_j\ne a_{j+1}\}.
+\]
+Thus $r(a)$ counts runs of identical names. The two readers in
+$12121$ receive three words and two words, respectively.
+A bound here may depend on the number of words. A single finite
+instrument with fixed CP letter maps would bound $w_P(k)$ by the
+same number for all $k$.
+
+The inputs in our strongest constructions have a \emph{positive
+instrument}. There is a density matrix $e$ and one positive linear
+map per letter, with sum trace preserving and fixing $e$. Apply the
+maps in time order and take trace. A positive map preserves the PSD
+cone. It need not do so after tensoring with an identity. Rational
+data mean rational entries in real and imaginary coordinates.
+We also consider rational linear presentations of promised laws,
+where a vector, linear maps and a functional give the probabilities.
+Dependence range $s$ means independence of two finite sets of
+positions at distance greater than $s$.
+
+\begin{theorem}[A single law]\label{thm:single}
+Fix any $\eta>0$. There is a stationary law $P$ with a finite rational
+positive instrument for which all $W_P(a)$ are finite, and
+\begin{enumerate}
+\item for every total computable $g:\N\to\N$, all sufficiently large
+$k$ and \emph{every} assignment $a$ with $r(a)=k$,
+\[
+                             W_P^{=}(a)>g(k);
+\]
+\item even if given just an arbitrary integer upper bound for
+$W_P^{=}(1212\cdots)$ as a function of the alternating length, one
+can decide the halting problem. Conversely the halting problem
+computes the exact finite widths of all assignments.
+\end{enumerate}
+The law can be one-dependent with uniform marginal on three
+letters, or have dependence range at most eighteen on two letters. It has full support, and after every
+history every next-letter probability divided by its uniform value
+is within $\eta$ of one.
+\end{theorem}
+
+The assertions for every run count include strings longer than $k$.
+Extra slots inside a run require some care for the equal-length
+version. All our lower witnesses allow padding in the active part of
+the experiment.
+
+Call $h:\N\to\N$ lower semicomputable if its subgraph
+$\{(i,t):0\le t\le h(i)\}$ is computably enumerable. We take
+$\N=\{0,1,\ldots\}$. An upper bound is a pointwise integer
+majorant, with no effectivity required of it.
+
+\begin{theorem}[All problems of finding a bound]\label{thm:bounds}
+Uniformly from an index for such an $h$ one can construct a law as
+in Theorem~\ref{thm:single} with every width finite and the following
+two algorithms. They concern the specified $h$, with no assumption
+that it grows fast.
+\begin{enumerate}
+\item From any upper bound for $h$ compute a bound for
+$W_P(a)$ simultaneously over all $a$ with $r(a)\le k$, as a
+function of $k$.
+\item From any upper bound for the equal-length widths on the two
+alternating readers compute an upper bound for $h$.
+\end{enumerate}
+These transformations can query the supplied bound as an oracle.
+They also work with a bound for $w_P(k)$ alone in the second assertion.
+In particular every computably enumerable Turing degree occurs as
+the least degree of a bound.
+\end{theorem}
+
+\begin{theorem}[Exact decision levels]\label{thm:complexity}
+Under computable many-one reductions the following statements hold.
+\begin{enumerate}
+\item For any fixed $a$ with $r(a)\ge3$, finiteness of $W_P(a)$ is
+$\Sig2$-complete on positive instruments. The same holds for
+$W_P^{=}(a)$. With a rational linear presentation of a promised
+law the threshold is $r(a)\ge2$. Below the respective thresholds
+finiteness is automatic.
+\item Finiteness separately at every assignment is $\Pie3$-complete,
+already on positive instruments. One can equivalently use all
+$w_P(k)$, and the complexity result also holds with equal lengths
+throughout, or with just the two alternating readers of all lengths.
+\item Let $\mathcal I(P)=\{a:W_P(a)=\infty\}$. Recovering its
+finite minimal basis from a positive instrument has Turing degree
+$\mathbf 0'''$.
+\end{enumerate}
+For each fixed prediction tolerance the lower bounds on positive
+instruments hold in a single polynomial family in one rational
+parameter, of fixed matrix order and alphabet size, even with
+one-dependence and uniform marginal on just three letters.
+They also hold in one such binary family with dependence range at most
+eighteen. The signed case uses its own fixed family.
+\end{theorem}
+
+Here $\Sig2$ means an existential integer followed by a universal
+integer with a computable test, and $\Pie3$ means a universal
+integer followed by a $\Sig2$ test. We use these classes relative to
+the input promises, with all reductions landing within the promises.
+The degrees $\mathbf 0',\mathbf 0'',\mathbf 0'''$ are the successive
+halting oracles starting from computable sets.
+
+\paragraph{Relation to earlier obstructions.}
+The fixed-trigger examples of \cite{hierarchy,trigger} separate
+adjacent numbers of words and make finiteness for a fixed number of
+slots recursively enumerable complete on a promise family. Their
+successful side can have one stationary CP generator. That route
+cannot give the decision levels above. Indeed existence of a finite
+stationary CP generator for given rational series data is recursively
+enumerable. Guess the dimension and use real quantifier elimination,
+checking equality of series on words shorter than the combined linear
+dimension by stabilization of the reachable span. The present examples
+need arbitrarily large and possibly noncomputably growing widths
+even when every individual length of assignment is successful.
+The reader classification \cite{readers} allows any one prescribed
+finite obstruction basis. Here even the question whether that basis
+is empty is complete at the third level.
+
+\paragraph{The mechanism.}
+Use an unbounded number of phases. Seeing an entire phase at one
+reader lets that reader take a matrix square root. A fixed set of cuts
+can split only boundedly many phases. We use this to restrict attention
+to finitely many indices of an enumerable relation. At each such
+index we must distinguish a finite section from an infinite one.
+An integer error makes this possible, but only if a reader can see
+a whole computation record. We put in arbitrarily many records and
+charge their errors \emph{separately}. Boundedly many records pay
+a positive floor. With many records some reader sees one whole,
+and errors on the split ones still have small square formulas.
+On the hard side we may repeat a single correct record. This second
+use of the cuts lets finiteness of one section govern the required
+precision without checking an entire infinite computation at once.
+
+\section{Separated squares and effective tests}\label{sec:background}
+
+We record the ingredients from \cite{date,readers} in the form needed
+below. A separated square in $p$ inputs is
+\[
+                \left|\sum_{j=1}^s \prod_{i=1}^p f_{ij}(x_i)\right|^2 .
+\]
+The functions may be arbitrary complex functions. A bounded formula
+means a finite sum with bounds on both the number of squares and
+the numbers $s$, uniform over the finite lists under consideration.
+
+\begin{lemma}\label{lem:tools}
+For a fixed number of readers, bounded CP width and bounded
+separated-square formulas are equivalent with computable conversions
+of bounds. The latter are stable under sums, products, grouping
+of inputs in any order, and piecewise use on finite partitions
+into product cells. The bounds in these operations are effective.
+The set of finite tables of a given shape of width at most $d$
+is closed and semialgebraic, effectively in $d$ and the shape.
+\end{lemma}
+\begin{proof}
+At a passage from order $d_1$ to order $d_2$ a CP map has at most
+$d_1d_2$ Kraus operators. Use scalar end spaces, expand each
+Kraus path in matrix entries, and square its modulus. Conversely for
+each amplitude prepare the first vector of factors, multiply by
+diagonal matrices of intermediate factors, and finish with a row
+acting on the result. Use the corresponding maps on outer products
+and direct sums over squares. Products distribute, grouping multiplies
+local factors, and product cells can be imposed by multiplying by local
+indicators. Choi matrices and real quantifier elimination give the
+semialgebraic test, including inequalities on the width by padding.
+
+For closure, at each passage choose a basis of reached PSD matrices
+of maximum volume in their real span. There are at most $d^2$.
+Every reached matrix has coefficients bounded by one in absolute
+value by column replacement. By congruence normalize the sum of the
+basis to identity on its support. Every reached matrix is now between
+zero and identity, since the coefficients are at most one. Transfer
+the maps by undoing and applying the successive congruences on the
+supports, padding by zero. They remain CP. The image of the identity
+at an interior step is at most $d^2 I$ since the images of the basis
+are reached. The last effect has trace at most $d^2$ times the
+maximum entry. A zero table is trivial. The resulting compact bounds
+on all factors prove closure.
+\end{proof}
+
+We will also use the following elementary effective form of
+interpolation. Suppose a real expression is multilinear in the
+vectors of local features (constant coordinates are allowed).
+Suppose the coefficients and feature bounds are effectively bounded
+and on their product of ranges the expression is at least a given
+$\epsilon>0$. It is a bounded sum of products of nonnegative
+functions, with computable bounds. Indeed use the coefficient bounds
+on a slightly enlarged box to bound the gradient. Choose a fine
+rational rectangular mesh so that oscillation within a product box
+is below $\epsilon/2$. All vertex values in every box meeting the
+product of ranges are positive. Multilinear interpolation inside those
+boxes gives the claim, using local indicators to assign boundary
+points. No test for whether a box is occupied is needed for the
+bound. We always use this construction with independent word slots
+before grouping, or with the local features already combined within
+a reader.
+
+\begin{lemma}[Obstruction at a diagonal]\label{lem:diag}
+Let $F$ be a real homogeneous polynomial in blocks of three variables.
+In a product of reader tori give each block two independent endpoint
+arguments $u_i,v_i\in\T^3$, $\T=\R/(2\pi\mathbb Z)$, held by
+different readers. Other blocks may use the same pair of readers.
+If $F$ is nonnegative and not a sum of real polynomial squares, then
+\[
+                   F\big((\sin(u_i+v_i))_i\big)
+\]
+has unbounded CP width on finite product grids. One may restrict to
+integer multiples of any fixed dense circle rotation independently
+in each coordinate. For any given $d$ and rational $F$ with these
+properties, one can effectively find a finite grid of rational circle
+points and an integer $b\ge1$ such that adding any constant in
+$[0,2^{-b}]$ still leaves width greater than $d$ there.
+\end{lemma}
+\begin{proof}
+Closure permits passage from dense grids to arbitrary finite grids.
+If the widths were bounded, the compact bounds of Lemma~\ref{lem:tools}
+and the finite intersection property would provide common factors
+on the entire product of tori. For one reader, fix all other factors
+and take a basis among their linear tests on its factor. To prescribe
+the readings for all these tests is a finite list of linear equations
+whose right sides are polynomials in circle coordinates. Every
+remaining test is automatic by the existence of the original factors.
+On the compact convex feasible set with the same PSD and size bounds
+choose the unique matrix of minimum squared Euclidean norm. This
+choice is semialgebraic by real quantifier elimination. Repeat for
+every reader, using the current other factors at each step. Positive
+square roots of Choi matrices now give semialgebraic Kraus entries,
+analytic on a dense open subset of each reader torus by semialgebraic
+stratification.
+
+The locus $u_i+v_i=0$ for all $i$ projects openly and surjectively
+to each individual reader's variables. A finite intersection of dense
+open sets therefore puts one point of the locus in all the analytic
+patches. Fix one end of each block and use $\sin(u_i+v_i)$ as
+local coordinates at the other end. Expansion of the Kraus paths
+gives an analytic sum of real squares near zero. Its first nonzero
+homogeneous part is a polynomial sum of squares, a contradiction.
+Readers with no varying arguments can be included as points.
+Finally rational circle points are dense. Search their finite grids
+and the integers $b$ by the semialgebraic test of Lemma~\ref{lem:tools}.
+Closure ensures a successful interval on a grid where the unperturbed
+width exceeds $d$.
+\end{proof}
+
+\section{An arithmetic test that tolerates a partial reading}\label{sec:arithmetic}
+
+Choose a universal computably enumerable relation, with sections
+$S_{e,m}\subseteq\N$, $e,m\in\N$. For every uniformly enumerable
+sequence of sets there is an index $e$ giving that sequence of sections,
+effectively in a program. By the Davis--Putnam--Robinson--Matiyasevich
+theorem \cite{dpr,matiyasevich}, fix one integer polynomial $P_0$
+and one tuple length $l$ such that
+\begin{equation}\label{eq:mr}
+ t\in S_{e,m}\ \Longleftrightarrow\
+ \exists v\in\N^l\quad P_0(e,m,t,v)=0 .
+\end{equation}
+We can use any effective universal polynomial for the relation.
+Alternatively the effective choice of this fixed polynomial follows
+by applying the constructive Diophantine representation theorem to
+a fixed universal enumerator. We do not need a bound on the number
+of witnesses of one $t$.
+
+We use $n_*=2$ for the positive instrument and $n_*=1$ for the
+extension to signed presentations. Fix $q=1/2$, let $D_0$ be the
+degree in the first argument of $P_0$, and write
+\[
+ p_s(m,t,v)=s^{D_0}P_0((1-s)/s,m,t,v).
+\]
+This is a polynomial after expansion. Use $s=1/(e+1)$ in all
+computability conclusions. Let $n\ge n_*$ be the number of phases.
+A record consists of nonnegative integers $u=(m,t,v)$. Put
+\begin{align}
+ E_s(u,n)&=p_s(m,t,v)^2+q^t+
+                (q^{m+n_*}-q^n)^2 ,\label{eq:err}\\
+ R_s(u_1,\ldots,u_j;n)&=q^j+\sum_{\nu=1}^j E_s(u_\nu,n).
+                                                       \label{eq:records}
+\end{align}
+In particular no condition compares the $v$'s of different records.
+
+\begin{lemma}\label{lem:charge}
+If $S_{e,n-n_*}$ is bounded by $T\ge0$, every record pays at least
+\[
+            \gamma(e,n,T)=
+                  \min\{s^{2D_0},q^T,(1-q)^2 q^{2n}\}>0 .
+\]
+If it contains $t\ge1$, some list pays just $(1+t)q^t$ in total.
+\end{lemma}
+\begin{proof}
+A wrong index incurs the last bound by geometric spacing.
+At the correct index a nonzero integer polynomial value incurs the
+first bound. A zero incurs the second. Conversely repeat a record
+from \eqref{eq:mr} with the correct index exactly $t$ times.
+\end{proof}
+
+The scale $q^t$ is indexed by the \emph{output} of the enumeration.
+If the charge decayed to zero with the length of $v$, the uniform
+lower bound in this argument could fail at a single output with
+infinitely many witnesses. We avoid any finite-fold hypothesis.
+
+\section{One positive calculation for all phase counts}\label{sec:phases}
+
+Use the cyclic forms of \cite{hierarchy} with the following choice of
+weights. For $n\ge2$, $x_1,\ldots,x_n\in\R^3$, put, cyclically in $i$,
+\[
+ d_i=\prod_{j=1}^n x_{j,i},\qquad
+ e_{h,i}=x_{h,i-1}\prod_{j\ne h}x_{j,i},\qquad
+ E_h'=\sum_i e_{h,i}^2,\qquad
+ B=\sum_i d_i^2-2\sum_{i<j}d_i d_j .
+\]
+Define
+\[
+ F_2=B+E_1',\qquad F_n=B+\sum_{h=1}^n E_h'\quad(n\ge3).
+\]
+The prime distinguishes the monomial squares from record errors.
+For $n=1$ in the signed extension, take $F_1$ to be $F_2$ on
+two three-vectors in a \emph{single} phase.
+Any other phase uses only the first three of six available angles.
+Its three-vector consists of their sines.
+
+\begin{lemma}\label{lem:forms}
+Each $F_n$ is nonnegative and is not a polynomial sum of squares.
+For $n\ge2$, fixing any one phase gives a sum of squares in the
+remaining vectors. Moreover, for $k$ successive slots forming $n$
+phases by consecutive runs of rotations and switches, there is a
+computably bounded separated-square formula in the slots whenever
+$n\ge k$ and $n\ge2$, uniformly even as $n$ varies.
+\end{lemma}
+\begin{proof}
+Write $\cB(X)$ for the real Choi map on symmetric three by three
+matrices, with diagonal $X_{ii}+X_{i-1,i-1}$ and off-diagonal
+$-X_{ij}$. It is positive. On $xx^\top$ the first two orders of
+principal minors are nonnegative, and for $(a,b,c)=(x_1^2,x_2^2,x_3^2)$
+the determinant is $a^2 b+b^2 c+c^2 a-3abc\ge0$.
+For $z_i=\prod_{j\ne h}x_{j,i}$ one has
+\[
+                  B+E_h'=z^\top\cB(x_h x_h^\top)z .
+\]
+This proves positivity and the fixed-phase assertion, using for
+$n=2$ that either contraction is a nonnegative quadratic.
+
+In a polynomial sum of squares for $F_n$ each amplitude must be
+homogeneous linear in every vector group by its highest and lowest
+degrees in that group. The square coefficient of a monomial of
+multidegree $(1,\ldots,1)$ is the squared norm of its coefficient
+vector. Thus only the displayed diagonal and exceptional monomials
+can occur. For $i\ne j$, the coefficient of $d_i d_j$ pairs two
+complementary strings of choices of $i,j$. No exceptional monomial
+has an allowed complement. For $n\ge3$ the complementary exceptional
+choice would reverse the predecessor cycle. For $n=2$ only $E_1'$
+is present, again without its reverse. Hence the three coefficient
+vectors of the $d_i$ would be unit vectors with all pairwise inner
+products $-1$, an impossibility.
+
+For the last assertion record on finite product cells which phases
+meet slot boundaries. Each of these at most $k-1$ phases has its angles
+given by sums of slot-local angles, so all its sines separate by
+addition. All wholly local phases of a slot can be treated as a list.
+The cells can specify which lists are nonempty, whether $n=2$ or
+$n\ge3$, and the location of a designated local phase. These are
+finite choices: one need only record whether successive boundaries
+lie within the same phase, the control states at the boundaries,
+and the numbers of local phases truncated at three. Allowing empty
+slots and phases of zero rotation causes no problem if each phase
+begins with a start symbol. There is a local phase when $n\ge k$.
+Use its square root for the displayed quadratic, multiplying out
+the other entries of $z$ by taking local products in each slot.
+For $n\ge3$, the remaining $E_h'$ at boundary phases are individually
+separated squares. For whole phases $h$ in a single slot and a fixed
+$i$, factor out the squared product of the $i$-coordinates of every
+phase outside that list. The remaining sum of squares, omitting
+the designated $h$ if appropriate, is one nonnegative local number.
+This gives bounds independent of the lengths of all lists. For $n=2$
+use the fixed-phase quadratic directly.
+\end{proof}
+
+\subsection{A finite parser}\label{sec:parser}
+Here and below a parser is a finite-state control with a finite
+dimensional linear state. We give the construction to track positivity,
+uniformity and the parameter dependence. Ignore a padding letter
+$\Word D$ during active parsing. Use the syntax
+\begin{equation}\label{eq:syntax}
+ (\Word B\,(\Word H^*\Word S)^{l+2})^* \ \Word V\
+  (\Word A\,\{\Word G_1,\ldots,\Word G_6\}^*)^n\ \Word C ,
+                         \qquad n\ge n_* .
+\end{equation}
+Each $\Word B$ starts one record, with fields in the order $m,t,v$,
+each encoded by the number of $\Word H$'s before its separator
+$\Word S$. Each $\Word A$ starts a phase at zero. $\Word G_i$
+rotates the $i$th angle by $\omega$, where
+$(\cos\omega,\sin\omega)=(3/5,4/5)$. The multiples are dense since
+a rational algebraic integer cannot equal $2\cos\omega=6/5$.
+Let $L$ count data letters strictly before $\Word C$, including
+$\Word V$ and excluding all padding. At the valid test $\Word C$
+place fractions $f$ and $1-f$ on two flags $U$ and $L_0$, where
+\begin{equation}\label{eq:f}
+             f=\delta\lambda^L\big(F_n+R_s(u_1,\ldots,u_j;n)\big).
+\end{equation}
+Here $\delta,\lambda>0$ are sufficiently small fixed rationals.
+In particular $0\le f\le1/2$. Invalid commands before completion
+send everything to $L_0$. After either outcome all ordinary data
+commands and $\Word C$ fix both flags. Padding $\Word D$ is the
+identity except that it multiplies $U$ by a rational $b>1$.
+A further command $\Word J$ resets at any time to a fresh start,
+preserving mass.
+
+\begin{lemma}\label{lem:implement}
+For $n_*=2$ this parser uses positive matrix maps of fixed finite
+order, trace preserving except for the indicated gain on $U$.
+The state at the start and all pre-test maps are rational and
+independent of $s$. The test is polynomial in $s$ with rational
+coefficients and valid on $[0,1]$. For $n_*=1$ the same holds for
+a signed linear presentation, with mass in place of trace and
+uniformly bounded unit-mass active prefixes.
+\end{lemma}
+\begin{proof}
+We first describe unscaled operations. Use direct sums indexed by
+control and branch, discarding all off-block entries. An amplitude
+vector $v$ with transition $v\mapsto Tv$ is kept as $vv^\top$,
+updated by congruence. A squared final linear reading is therefore
+a positive effect. Nondeterministic choices mean sums of these
+updates in separate branches, with no interference upon merging.
+Only finitely many registers are needed.
+\begin{enumerate}
+\item A scalar multiplied by $q$ at each $\Word B$ pays $q^j$.
+For the record sum keep a waiting scalar and at each $\Word B$
+also start a new branch of that same weight, leaving the waiting
+scalar available. The new branch reads the current record. Branches
+completed at different times can be added in the same registers.
+Keep the vector of monomials up to the degree of $P_0$ in the fields
+so far, starting at the zero tuple, including the constant monomial.
+Adding one to a field is a fixed integer matrix by the binomial
+formula. Freeze the monomials at the end of the record. Use the
+squared linear functional $p_s$ on these monomials at the test.
+
+In parallel keep a scalar multiplied by $q$ for each count of $t$ in
+the selected record, and a two-coordinate amplitude starting at
+$(q^{n_*},1)$. Multiply its first coordinate by $q$ for each count
+of $m$ in that record, the other by $q$ for every phase start.
+The squared difference gives exactly the last term of
+\eqref{eq:err}. The three readings thus sum over all records.
+\item For $F_n$ with $n\ge2$ generate the six-vector of three sines
+and three cosines by rotations of $(0,0,0,1,1,1)$. At the end of
+the first phase apply $\cB$ to the real part of the principal sine
+block of its outer product. On complex Hermitian matrices this real
+part is the restriction of $X\mapsto(X+X^\top)/2$, a positive
+complex-linear map. For each later phase tensor the accumulated
+matrix with the fixed initial outer product, rotate the second
+factor, and compress by $K=\sum_i |i\rangle\langle i,i|$ using
+the sine entries. This multiplies on both sides by the diagonal
+of the current three-vector. A final reading against the all-ones
+vector gives $B+E'_1$.
+
+For $n\ge3$ add the remaining terms by three branches, one per
+coordinate $i$, choosing exactly one exceptional phase $h\ge2$.
+At each phase read the square of the $i$th sine, except for the
+predecessor coordinate at the chosen phase. Keep a bit for whether
+the choice has occurred, and take the sum of the two possible
+moves when it is still available. Accept only paths with a choice.
+The finite control suppresses these extra terms for $n=2$.
+\item If $n_*=1$ also allow one phase. Keep the tensor product of
+two sine-cosine vectors for its two triples and their joint outer
+product. A fixed signed linear reading there gives $F_2$ on the
+two sine blocks. Discard this auxiliary branch if a second phase
+starts.
+\end{enumerate}
+
+Use the same rational multiplier $\lambda$ on the live matrix
+updates of every data letter, small enough that each full update
+is trace nonincreasing. This is effective by bounding the finitely
+many adjoints at the identity. Tensoring with unnormalized initial
+vectors is included in these costs. Send missing trace to a blank
+state which follows the control and pays only $L_0$. Scale the initial
+live matrices by a common small rational and fill to trace one.
+Scale the last positive reading by another common rational so its
+effect is at most half the identity. These choices are uniform in
+$s$ by coefficient bounds. Their product, initial times final,
+is $\delta$. Every live path passes through exactly $L$ scaled
+letters since waiting, carrying and completed registers are scaled
+too. This proves \eqref{eq:f}. For the signed variant use a separate
+conserved mass, scale the live updates to have norm at most one
+and use mass minus the high reading at $L_0$. Nonnegativity on
+reached states follows from the formula, with the same type of
+uniform scaling. All active prefixes from the unit start have an
+effective common norm bound.
+\end{proof}
+
+\subsection{One-dependent normalization}\label{sec:normal}
+Use the reset construction of \cite[Section 4]{readers}. For
+completeness, write $\tau$ for mass. Take a basis $Y_1,\ldots,Y_d$
+from the valid unit active prefixes and the two unit flags for their
+joint span. This is effective by closing the rational span of the
+start and flags under the ordinary transitions, keeping only actual
+active prefixes and the flags. A transition ending a program has
+image in the already included flag span. In particular the basis
+can be chosen independently of $s$. Extend its dual functionals
+$\ell_i$ rationally to the ambient space, with $\sum_i\ell_i=\tau$
+by defining the last one by subtraction. Write $e_0=d^{-1}\sum_iY_i$.
+Let $T_*$ be the sum of all ordinary commands, including reset,
+padding and test, and let $a_0$ be their number. Divide each by
+an integer $M>a_0$, and give each of $M-a_0$ new letters the map
+\[
+           \frac1{M-a_0}\sum_i Y_i g_i,\qquad
+           g_i=\tau/d-\ell_i T_*/M .
+\]
+Take $M$ large enough that $g_i\ge1/(2d)$ on all unit active
+prefixes and flags, and in the positive case on every density matrix.
+The boundedness proved above and fixed coefficient bounds suffice
+uniformly for $0\le s\le1$, $1<b\le2$. This is an effective choice.
+In the positive case the added operations are CP.
+
+The aggregate preserves mass on the ambient space and equals
+$e_0\tau$ on the invariant span. Starting at $e_0$ gives a stationary
+one-dependent process, since summing over any one letter separates
+the two sides. More explicitly, gaps split every finite joint law
+into factors on the successive runs of specified positions. Every
+normalized reached column is a convex combination of unit prefixes
+and flags. Relative to $1/M$, ordinary conditional probabilities
+are in $[1,b]$, and those of added letters are in
+$[1-(b-1)/(M-a_0),1]$. Take $b$ close enough to one for the desired
+tolerance. All letter matrices are polynomial in $s$ with rational
+coefficients, the initial vector is constant, and all these bounds
+are independent of the enumerator index.
+
+\section{The exact threshold and both effective bounds}\label{sec:transfer}
+
+Write $P_e$ for the law at $s=1/(e+1)$ and fix the tolerance.
+The following is the main construction theorem. The bounds are
+uniform in $e$ in the sense of algorithms taking $e$ as input.
+
+\begin{theorem}\label{thm:transfer}
+For every assignment with $k=r(a)$,
+\begin{equation}\label{eq:threshold}
+ W_{P_e}^{=}(a)<\infty\ \Longleftrightarrow\
+ W_{P_e}(a)<\infty\ \Longleftrightarrow\
+ \forall n\in[n_*,k-1]\quad S_{e,n-n_*}\text{ is finite}.
+\end{equation}
+An empty index range imposes no condition. In addition:
+\begin{enumerate}
+\item From $e,k$ and upper bounds on the elements of the listed
+sections one can compute a common upper bound for $W_{P_e}(a)$
+over all assignments of at most $k$ runs.
+\item There is a total computable $B(n,d)$ such that if
+$t\in S_{e,n-n_*}$ and $t\ge B(n,d)$, every assignment of
+at least $n+1$ runs has $W_{P_e}^{=}(a)>d$.
+\end{enumerate}
+These assertions hold also in a fixed binary coding, with the same
+lower implication.
+\end{theorem}
+
+\subsection{Upper bound under arbitrary cuts}\label{sec:upper}
+Consecutive slots of one reader can be concatenated, so we need
+only $k$ chronological words. Work first with independent slots.
+Regrouping into readers costs a computable amount by
+Lemma~\ref{lem:tools}. It suffices to show that the table is a
+bounded sum of separated squares. Discard the common positive
+per-letter scalings, which factor by slot. We detail the reduction
+because a word may interrupt any number of programs.
+
+The added letters and $\Word J$ are resets, finite sums of fixed
+preparations times positive readings on the reached cone. In each
+word expand only the first and last reset, once if identical.
+The intervening word contributes one nonnegative local scalar
+for each pair of terms. After specifying reset types and expanding
+$e_0$, each summand is a product of such weights and expressions
+\[
+                         g T_{v_p}\cdots T_{v_1}Y ,
+\]
+with $p\le k$, one reset-free fragment $v_i$ per participating
+slot, $Y$ a fixed preparation, and $g$ a terminal mass or reset
+reading up to scalar factors. The same slot may occur in several
+such expressions. For a flag start only a product of local gains
+is needed. For an active start prepend its fixed prefix to the first
+fragment. A fixed scalar covers the empty sequence.
+
+By specifying the incoming and outgoing finite control at each
+boundary, partition into product cells. A failed parse before testing
+pays $g(L_0)$. An unfinished valid parse pays a uniformly positive
+multilinear expression in bounded fragment matrices, hence admits
+effective interpolation as in Section~\ref{sec:background}. Indeed the
+positive trace-preserving active updates have uniformly bounded
+products on Hermitian matrices by their action on the positive and
+negative parts. For the signed calculation the live updates are
+contractions and the active mass is carried separately. These
+arguments use only legal pre-test fragments between the specified
+controls. On success the expression becomes
+\[
+                 g(L_0)(1-f)+g(U)b^{\#\Word D\text{ after test}}f .
+\]
+The gain separates, and $1-f\ge1/2$ has the same interpolation
+argument. Strip off $\delta\lambda^L$ from $f$. Its exponent is a
+sum of local lengths. We must give a bounded separated-square formula
+for $F_n+R_s$.
+
+The control and the number of starts in each fragment, truncated
+at $k+2$, suffice to distinguish $n<k$ with its exact value from
+$n\ge k$, and $j<k$ with its exact value from $j\ge k$.
+At most $k-1$ records cross boundaries, since they have disjoint
+interiors. One may designate all such records on finitely many
+product cells by recording which boundaries lie in a record, its
+current field, and whether it ends in the next fragment. This
+also identifies the portions of a single record crossing several
+boundaries, including empty fragments. Counts in such a record
+are sums of local counts. Thus each $p_s$ expands by the binomial
+formula into a bounded sum of products of local functions. Powers
+$q^m,q^t,q^n$ separate multiplicatively. Each crossing record
+therefore gives boundedly many separated squares. For the arbitrarily
+many whole records in one fragment, sum the local $p_s^2+q^t$ there,
+and for the last term in \eqref{eq:err} use the local PSD matrix
+\[
+       \sum_{\nu\ \mathrm{whole\ there}}
+           \binom{q^{m_\nu+n_*}}{-1}
+           \begin{pmatrix}q^{m_\nu+n_*}&-1\end{pmatrix}.
+\]
+Its square root applied to $(1,q^n)^\top$ gives two separated
+squares. This works with or without omitting a designated whole
+record. No interpolation of unbounded record features is involved.
+
+For $k=1$ there is nothing to prove. If $n\ge k\ge2$, use
+Lemma~\ref{lem:forms} and the preceding record formulas, with
+$q^j$ a separate product. Suppose $n<k$. There are now only
+boundedly many angles, each a sum of local angles. If $j<k$,
+combine $F_n$ with the constant $q^j\ge q^{k-1}$ by interpolation
+in bounded local trigonometric features, leaving all record
+squares as they are. If $j\ge k$, at least one whole record is
+available. Choose the first, specifying its slot by local conditions.
+Since $n$ is fixed on the cell, its \emph{entire} payment is local.
+By Lemma~\ref{lem:charge} it is at least the effective constant
+$\gamma=\gamma(e,n,T)$ from a section bound $T$. Use interpolation
+on $F_n+\gamma$ and take the square root of the unused nonnegative
+local payment. Apply the record formulas to the rest. This proves
+the upper assertion. Every partition above uses a bounded number
+of finite control states, truncated counts and boundary choices.
+All counts of terms, feature bounds for interpolation and positive
+margins are computable from the indicated data. In particular the
+argument computes an integer bound without producing a factorization
+on an infinite domain.
+
+\subsection{A finite obstruction visible at common lengths}\label{sec:lower}
+Fix $n\ge n_*$ and a section element $t\ge1$. Use
+Lemma~\ref{lem:charge} to choose the list of $t$ identical records.
+Choose successive slots in the first $n+1$ runs, one per run.
+Consecutive chosen readers differ. Split the $i$th phase across
+the $i$th and $(i+1)$st chosen slots. Its first half begins with
+$\Word A$ and rotates the coordinates by an arbitrary vector of
+nonnegative integer multiples of $\omega$. Its second half supplies
+independent increments of the same kind. An interior chosen slot
+holds the end of one phase followed by the start of the next.
+For $n=1$ split all six coordinates at the same cut.
+Place $\Word J$, the records and $\Word V$ before all phase data,
+starting at the beginning of the very first slot. Place $\Word C$
+and then $\Word D^h$ at the end of the very last slot. Fill every
+unused position by $\Word D$ during active parsing. For each finite
+grid and $h$ every sufficiently large choice of common length works.
+
+Remove the ordinary letter scalings and multiply by
+$b^{-h}\delta^{-1}\lambda^{-L}$. All these scalings are positive
+and factor by reader, even though $L$ can vary. The entries become
+\[
+         F_n+\underbrace{(1+t)q^t}_{\text{record cost}}
+                    +b^{-h}\delta^{-1}\lambda^{-L}(1-f).
+\]
+Let $h$ tend to infinity, then use density of the rotations and
+Lemma~\ref{lem:tools}. A bound $d$ on the original widths gives
+the same bound for $F_n+(1+t)q^t$ on all finite grids at this
+split. Fixed readers with no varying input can be absorbed by
+composition. Among the first $n+1$ runs there are only finitely
+many reader strings up to renaming. For each, Lemma~\ref{lem:diag}
+applies since each split uses two different readers, regardless
+of other returns. Take the largest $b'$ supplied by that lemma.
+Compute $B(n,d)\ge1$ so that $(1+t)2^{-t}\le2^{-b'}$ whenever
+$t\ge B(n,d)$. This contradicts the bound $d$ in the asserted range.
+The lower implication and hence \eqref{eq:threshold} follow.
+
+\subsection{Binary alphabets}\label{sec:binary}
+We give the details of the transfer of bounds. Use the marker
+construction of \cite[Section 7]{static} and
+\cite[Section 7]{readers}. Choose $M$ distinct binary strings
+$c_i$ of length $a_0'-2$, each beginning and ending in zero
+and containing no $11$, for a fixed sufficiently large $a_0'$.
+In independent fair bits an eligible start is a substring $11c_i11$.
+These starts are separated by at least $a_0'$ positions.
+Consecutive eligible starts at exactly that spacing make a run.
+Replace the payloads of each run by a sample of our stationary
+source, independently over runs. Denote the resulting law by $Y$.
+
+Replacement preserves all eligible starts. On specified positions
+only the eligible payloads meeting those positions matter.
+By one-dependence, the conditional law on their indices factors
+over runs within that subcollection, even after omitting intermediate
+eligible sites. The identifying fair-bit windows lie within distance
+$a_0'$ of the positions. This gives $3a_0'$-dependence. The cylinder
+identity is
+\[
+ Y[11c_{i_1}11\cdots c_{i_j}11]
+                  =2^{-2}(M2^{-a_0'})^j P_e[i_1\cdots i_j].
+\]
+The next-bit probability relative to $1/2$ lies between
+$((1-\epsilon)/(1+\epsilon))^2$ and its reciprocal when the source
+tolerance is $\epsilon$. Indeed relative to fair bits the density
+on a prefix is obtained by averaging products of the source factors
+$M P_e[wi]/P_e[w]$ in the eligible runs meeting the prefix.
+The omitted original payloads are uniform independent indices by
+replacement invariance. Upon extending by one bit, couple fair
+completions differing only there. At most two final factors on
+each side can change, by the spacing of eligible starts
+\cite[Section 7]{static}. Choose $\epsilon$ sufficiently small.
+
+Scan fair bits at delay $a_0'$, keeping the finite bit window,
+unemitted payload, a counter to the end of the run, and one source
+register. On a new eligible start apply one source map, resetting
+to $e_0$ at mass if a new run begins. The initial stationary pieces
+are nonnegative multiples of $e_0$ or of a letter applied to
+$e_0$: sum over the finite fair-bit window and the retained last
+index, using stationarity for the unobserved earlier run. This
+gives fixed finite data polynomial in $s$. It preserves positivity
+of an instrument by direct sums and nonnegative routing.
+The same routing on signed series computes the sampling law.
+
+In a $k$-slot table fix the classical buffer states at all word
+boundaries. Internal paths are then local choices. On each path
+the source sees words, unchanged carries, and possibly extra resets
+$e_0\tau$. These resets have the same form as in
+Section~\ref{sec:upper}. A retained initial letter is prepended
+in the first slot, with its scaling included. Thus the source
+table on path tuples has a bounded CP factorization, effectively
+with the given section bounds. Sum over the internal paths with
+nonnegative weights inside each reader's factor. Direct sum over
+the finite boundary choices. For the upper bound one first
+concatenates identical consecutive readers, so the number of
+boundaries is controlled by the number of runs.
+
+For the lower bound, use source slot lengths $j-1,j,\ldots,j$
+for large $j$, permitted by the padding above. Encode each letter
+by $c_i11$ and prepend $11$ in the first slot. Sum over all
+$a_0'-2$ additional initial bits in that slot, restoring the
+cylinder identity by stationarity. Every binary slot now has
+length $ja_0'$. Summing the first reader's factors and removing
+positive scalings preserves a width bound, including when that
+reader returns. Thus the very same $B(n,d)$ suffices. This proves
+Theorem~\ref{thm:transfer}.
+
+\subsection{Three letters, and a fixed binary range}\label{sec:three}
+We can keep the full conclusion of Theorem~\ref{thm:transfer}
+with a uniform marginal on three letters and with binary dependence
+range at most eighteen. Both bounds are independent of all the
+registers of the chosen Diophantine polynomial.
+
+Use the parser of Section~\ref{sec:parser} as an accumulator with
+no restarts, no padding and no $\Word C$ in its input alphabet.
+At the end of the input evaluate \eqref{eq:f} on a valid program
+and zero on any other string. Call this outcome $f_0$.
+The maps are independent of $s$ and only the final reading uses it.
+For $n_*=2$ the maps are positive and trace preserving. For either
+value of $n_*$, Section~\ref{sec:upper} gives effective width bounds
+for both $f_0,1-f_0$ under the finite section bounds. We use only
+the single program part of that proof. The same lower grids of
+Section~\ref{sec:lower} now use only the records, $\Word V$ and
+the phase data. Use empty strings in unused slots. Scaling the
+first outcome gives $F_n+(1+t)q^t$ exactly on the rotation grid.
+
+Apply \cite[Theorem 1.1]{three}. Its two-sided conclusion is
+quantitative in the way needed here. On a prescribed finite grid
+its padded signal, after separate positive scalings, tends to
+either outcome. Hence a width bound for common lengths applies
+unchanged to both outcomes on arbitrary word lists. Conversely,
+the finite control states at slot boundaries and the types of
+completed tests at those boundaries form an effective finite list.
+The formulas in \cite[Section 4]{three} multiply at most $k-1$
+nonlocal test charges on each cell before summing local paths in
+each factor. Thus the separated-square bounds yield computable
+upper bounds, contracting runs before counting boundaries.
+
+For positive instruments even the stationary initial density in
+this transfer is independent of $s$. In the physical implementation
+of \cite[Section 2]{three}, the two uses of the final test in letters
+$B,C$ occur at equal weights in opposite orientations. Their sum on
+a terminating block uses the sum of the two effects, which is trace.
+The aggregate is therefore independent of $s$, and so is its unique
+stationary density. In the signed implementation one uses the fixed
+visible initial vector directly. All individual letters remain
+polynomial in $s$. For binary output use the payloads
+$0000,0010,0100$ of \cite{three} with $a_0'=6$ in
+Section~\ref{sec:binary}. The scan may insert resets to the stationary
+preparation between segments. The path proof uses its visible
+representation as a fixed mixture of flags, so such a reset merely
+abandons any active computation. The lower transfer allows the
+first slot to be shorter by one letter by the neutral pads of
+\cite[Section 3]{three}. This proves all stated refinements.
+
+\section{Consequences for computation}\label{sec:deductions}
+
+\begin{proof}[Proof of Theorem~\ref{thm:complexity}]
+For a fixed assignment and a rational presentation, failure of a
+given integer bound is computably enumerable. Enumerate finite
+lists and use Lemma~\ref{lem:tools}. Thus finiteness is $\Sig2$,
+and finiteness at every assignment is $\Pie3$. These upper bounds
+apply with any of the stated restrictions on the lists or assignments.
+For unrestricted word lengths, grouping the distinct-reader experiment
+shows that all $w_P(k)$ finite suffices for every assignment.
+For equal lengths, the same argument applies to the experiment on
+the same number of distinct slots. A positive instrument gives a
+two-word PSD factorization by reached state and pulled-back effect.
+Consecutive slots with one name can be combined. This proves the
+automatic assertions.
+
+For clarity, finiteness of an enumerable section is $\Sig2$-complete,
+and finiteness of every section is $\Pie3$-complete. Given a test
+$\exists x\,\forall y\,R(i,x,y)$ with computable $R$, at stage
+$j$ enumerate into section $i$ the least $x\le j$ passing all
+$y\le j$, using $j+1$ if none exists. The sequence is eventually
+constant if a witness exists and tends to infinity otherwise.
+This proves both hardness statements, adding the universal
+quantifier on $i$ in the second. The standard upper bounds follow by
+bounding the enumerated elements. For the fixed-assignment reduction
+use only section zero and leave all others empty. For the all-assignment
+reduction take the given sequence of sections. Theorem~\ref{thm:transfer}
+gives precisely the required decisions at $n_*=2$, and at $n_*=1$
+for signed inputs. Arbitrarily long alternating strings suffice on
+the hard side. The polynomial family and probability assertions
+were established in Sections~\ref{sec:parser}--\ref{sec:three}.
+
+Finally, contract adjacent repetitions in reader strings.
+Order the resulting strings by taking a subsequence and allowing
+identification of names. Passing from a longer assignment to
+such a smaller one uses empty words and grouping.
+Lemma~\ref{lem:tools} therefore makes $\mathcal I(P)$ upward closed.
+This is a well-quasi-order \cite{readers}. Indeed in an infinite
+bad sequence with first length $l$, all later strings have fewer than
+$l$ different names, and Higman's lemma on that fixed alphabet
+gives a contradiction. Thus each upward set has a finite basis.
+Given a proposed finite list of members we can ask whether every
+assignment outside its upward closure has finite width, a $\Pie3$
+test. With $\mathbf 0'''$ enumerate lists, checking membership of
+each listed string too. Some list passes. Delete redundancies to
+obtain the minimal basis, using canonical names in order of first
+occurrence. Conversely the empty basis detects the $\Pie3$-complete
+case. This proves the degree assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:bounds}]
+Take $n_*=2$, with $S_{e,i}=\{t:0\le t\le h(i)\}$.
+All sections are finite. For a requested run bound $k$, upper
+bounds on $h(i)$ for $0\le i\le k-3$ give the desired answer by
+Theorem~\ref{thm:transfer}. Conversely, given a bound $d$ at
+alternating length $i+3$, one has
+\[
+                         h(i)<B(i+2,d).
+\]
+The same holds for a bound at $i+3$ distinct readers. All of this
+is uniform. For an enumerable set $A$ use as $h(i)$ the last stage
+at which an element $\le i$ enters a fixed enumeration without
+repetitions, or zero if none does. A bound on $h$ decides $A$
+by simulation. The set $A$ itself computes $h$ by waiting for
+the finitely many known members. This gives the asserted least
+degree, including the computable case.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:single}]
+Take a fixed effective programming language with binary descriptions,
+a universal interpreter, and integer outputs on halting. Put
+\[
+ h(i)=\max\big(\{0\}\cup
+  \{\text{runtime and absolute output of each halting program
+                 of length at most }i\}\big),
+\]
+where both numbers from each such run are included in the maximum.
+This is finite and lower semicomputable by parallel simulation.
+Any majorant decides halting by its runtime bound. Furthermore
+$h(i)$ eventually exceeds every total computable function of $i$:
+hard-code the binary integer $i$ using $O(\log(i+2))$ bits including
+a delimiter, and run the fixed program for that function plus one.
+For a given $g$ apply this to the computable function
+$i\mapsto B(i+2,g(i+3)+1)$. The second part of
+Theorem~\ref{thm:transfer} now gives the required strict lower bound
+at every sufficiently large run count. The converse oracle assertion
+follows by testing successive integer widths for a counterexample
+with the halting oracle, which terminates by finiteness.
+\end{proof}
+
+\begin{corollary}\label{cor:law}
+The following uniform descriptions hold.
+\begin{enumerate}
+\item Up to computable conversions of pointwise bounds, the possible
+finite memory requirements $k\mapsto w_P(k)$ are exactly the problems
+of bounding finite-valued lower semicomputable sequences.
+\item A uniformly specified family of upward sets of run counts
+excluding $1,2$ is realizable as the infinite-width sets of a
+computable sequence of finite rational positive instruments if
+and only if membership in the sets is $\Pie2$ uniformly. In this
+statement an assignment is to fail exactly when its number of runs
+belongs to the given set. Equal-length failures can be required at
+the same time. For signed presentations only $1$ must be excluded.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+In the first part necessity is enumeration of violations of a
+bound for a fixed $k$. Sufficiency is Theorem~\ref{thm:bounds},
+using the distinct-reader version. In the second part necessity
+is the fixed-assignment upper bound. Given the $\Pie2$ test for
+membership of $k$, uniformly enumerate section $k-n_*-1$ to be
+infinite exactly on membership, by the stage construction in the
+proof of Theorem~\ref{thm:complexity} applied to the complement.
+Upward closure and \eqref{eq:threshold} give the prescribed answer.
+\end{proof}
+
+A finite basis can therefore conceal two different computational
+difficulties. One is finding whether there are any obstructions.
+The other persists even after one is given a correct empty list.
+It is the cost of bounding the finite experiments that remain.
+
+\paragraph{Finite checks.}
+\path{bounds_check.py} checks the determinant, the support of the
+possible Gram matrix, the tensor compression and the exceptional
+phase branches. It exercises the monomial and record updates on
+a sample integer polynomial, tests coincident boundaries and verifies
+a small reset calculation. It uses exact rational arithmetic.
+The Diophantine representation, the infinite-grid argument and
+the computability conclusions use the proofs above.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{dpr} M. Davis, H. Putnam and J. Robinson,
+The decision problem for exponential Diophantine equations,
+\emph{Ann. of Math.} (2) \textbf{74} (1961), 425--436.
+\bibitem{matiyasevich} Yu. V. Matiyasevich,
+Enumerable sets are Diophantine, \emph{Soviet Math. Dokl.}
+\textbf{11} (1970), 354--358.
+\bibitem{hierarchy} \emph{Every finite quantum threshold in one
+65-dimensional positive family}, cyclic forms and positive updates,
+\path{research/finite-information/working-notes/successive-cuts/hierarchy.md}.
+\bibitem{trigger} \emph{Undecidability at any prescribed first unresolved slot},
+\path{research/finite-information/working-notes/successive-cuts/undecidability.md}.
+\bibitem{readers} \emph{Who reads which words? All patterns of
+infinite quantum width in a stationary law}, companion manuscript,
+\path{research/obstructions-and-realization/clocks/readers.tex},
+Sections 1 and 4--7.
+\bibitem{three} \emph{Three letters suffice. Preserving every grouping
+of a finite linear experiment}, companion manuscript,
+\path{research/obstructions-and-realization/clocks/three.tex}.
+\bibitem{date} \emph{What a quantum clock can hide},
+\path{research/realization-limits/date.tex}, Section 3.
+\bibitem{static} \emph{Positive matrix dynamics need not admit any
+finite completely positive realization},
+\path{research/realization-limits/static.tex}, Sections 3 and 7.
+\end{thebibliography}
+\end{document}

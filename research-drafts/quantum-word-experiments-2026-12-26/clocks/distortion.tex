@@ -1,0 +1,593 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\I}{\mathcal I}
+\newcommand{\ps}{\preccurlyeq}
+\newcommand{\Ch}{\mathcal B}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\code}{\operatorname{code}}
+\newcommand{\PiTwo}{\Pi^0_2}
+\newcommand{\HH}{\mathcal H}
+\setlength{\emergencystretch}{1em}
+\title{Quantum word experiments at arbitrary bounded distortion\\[2pt]
+\large Smoothing with a matrix known to two readers}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-2em}
+\begin{abstract}
+One law can realize a prescribed pattern of infinite completely
+positive widths simultaneously at every finite multiplicative
+distortion. We prove this for the full effective classification,
+including the local computational prices. An approximate factorization
+is not forced to have analytic factors. We give each reader one
+linear observation of a random matrix and use this matrix to
+integrate the reader's input along affine planes. Joint integration
+preserves the test exactly. Individually the unobserved slope
+produces enough Fourier decay to force a polynomial square bound
+on the Choi biquadratic form. No finite distortion permits that
+bound. On the easy side any two different slopes give an estimate
+of the matrix, with the entire error paid by separated squares.
+\end{abstract}
+
+\section{All finite factors at once}\label{sec:main}
+Let $C\ge1$ be finite. A table $K$ has width at most $d$ at
+distortion $C$ when there is a table $T$ of CP width at most $d$
+on the same product of lists satisfying
+\begin{equation}\label{eq:sandwich}
+                         C^{-1}K\le T\le C K
+\end{equation}
+entry by entry. No compatibility between tables is required.
+Use $W_P(a;C)$ for the supremum of these minimum widths in the
+reader experiment $a$ on a stationary law $P$, and $E_P(a;C)$
+for the same quantity with a common word length on each table.
+Here each reader receives the tuple of its words and supplies one
+factor depending only on that tuple, in order of first occurrence.
+The table entry is the probability of the chronological concatenation
+of all words. The factors are a PSD column, completely positive
+maps and a positive effect, with no normalization. At one reader
+the answer is one. We follow \cite{profiles} and number names from
+zero, contracting adjacent repetitions when using the order $b\ps a$.
+This means that the reduced $a$ has a subsequence of the length
+of the reduced $b$ whose equalities imply those of $b$.
+
+\begin{theorem}\label{thm:main}
+All conclusions of the effective profile theorems
+\cite[Theorems 1.1 and 2.1]{profiles} hold with one family, simultaneously
+for every finite distortion. More explicitly, take $n_*=3$ for
+positive matrix instruments and $n_*=2$ for signed linear
+presentations. For every fixed tolerance $\eta>0$ there is a
+fixed-dimensional polynomial family of stationary one-dependent
+laws on three letters, with uniform marginal, full support and
+next-letter probabilities within relative $\eta$ of uniform on
+every history. The family has rational coefficients and, at
+$s=1/(e+1)$, gives
+\begin{align}
+ E_{P_e}(a;C)<\infty
+   &\quad\Longleftrightarrow\quad W_{P_e}(a;1)<\infty
+       \label{eq:answer}\\[-2pt]
+   &\quad\Longleftrightarrow\quad
+     \forall b\in\mathcal D(a)\quad S_{e,\code(b)}
+                              \text{ is finite}. \notag
+\end{align}
+Here $\mathcal D(a)$ consists of reduced canonical $b\ps a$ of length
+at least $n_*$, and $S$ is a universal enumerable relation on their
+integer codes. The same holds for a binary family of dependence
+range at most eighteen with the corresponding relative bounds.
+\begin{enumerate}
+\item The upper bound on $W_{P_e}(a;1)$ is computable from $e,a$
+and bounds on the elements of the indicated sections.
+\item If $E_{P_e}(a;C)\le d$, bounds on the elements of every
+indicated section are computable from $a,d,\lceil C\rceil$ alone.
+\end{enumerate}
+\end{theorem}
+
+In particular, any uniformly $\PiTwo$ family of upper sets omitting
+the forbidden short assignments can be realized exactly at every
+finite distortion on the same laws. Here $\PiTwo$ means a universal
+integer followed by an existential integer and a computable test.
+To do this enumerate into each section the lengths of initial
+segments of the universal tests for which witnesses have appeared.
+Necessity under the unrestricted width definition at fixed rational
+distortion follows as for exact width, by real quantifier elimination,
+empty insertions and grouping. The latter operation preserves
+\eqref{eq:sandwich} with a computable change of width by expanding
+and regrouping squared scalar Kraus paths. For rational $C$ the
+finite-grid test with \eqref{eq:sandwich} is semialgebraic. For
+arbitrary $C$ we will only need the weaker test with $\lceil C\rceil$.
+
+The same family yields a single law whose exact widths are finite
+at all assignments, whereas even a bound on the distorted widths
+of alternating readers gives the halting problem, at each fixed $C$.
+Take the section at each canonical alternating string of length
+$i+3$ to be the initial segment ending at the largest halting time
+or absolute output among programs of length at most $i$, including
+zero. Leave all other sections empty. The implication follows from
+the second bound. As in \cite{bounds}, the maximum eventually exceeds
+every computable function of $i$ by hard-coding $i$ in binary.
+Consequently the distorted alternating widths eventually exceed every
+computable function too.
+
+\section{A quartic with no comparable squares}\label{sec:choi}
+We use the Choi form on two three-vectors, with cyclic coordinates,
+\begin{equation}\label{eq:F}
+ F(u,z)=\sum_i(u_i z_i)^2-2\sum_{i<j}u_i z_i u_j z_j
+                          +\sum_i(u_{i-1}z_i)^2 .
+\end{equation}
+It is nonnegative by the positive Choi map, as recalled in
+\cite[Section 3]{profiles}.
+
+\begin{lemma}\label{lem:impossible}
+No sum of squares $Q$ of real homogeneous quadratic polynomials
+satisfies $C^{-1}F\le Q\le C F$ on $\R^6$.
+\end{lemma}
+\begin{proof}
+Every quadratic amplitude vanishes when $u=0$ or $z=0$, so is
+bilinear. Testing the coordinate pairs where $F$ vanishes leaves
+only $u_i z_i$ and $u_{i-1} z_i$. When $u=z$ is any sign vector,
+$F=0$. The three distinct sign characters $u_{i-1}u_i$ are linearly
+independent together with the constant, so every coefficient of
+$u_{i-1}z_i$ vanishes. On $u=e_{i-1},z=e_i$ we now have $Q=0$
+and $F=1$.
+\end{proof}
+
+\section{Averaging the input of one reader}\label{sec:average}
+Apply the following argument to the Choi matrices of individual
+factors, including scalar end spaces. All integrations are in real
+coordinates. The matrix dimension can be arbitrary but fixed.
+
+\begin{lemma}\label{lem:radon}
+Put $m=16$. For $j=1,\ldots,h$, $h=1$ or $2$, let
+$x_j\in\R^3$, $z_j\in\R^m$, $R_j\in\R^{3\times m}$.
+Let $Y(x,z,p)$ be a bounded Borel PSD matrix supported in fixed
+compact boxes, with an auxiliary parameter $p$ in a Euclidean box.
+Take a smooth compactly supported probability density $\rho(z)$.
+Write
+\[
+ A(w,R,p)=\int Y\big((w_j-R_j z_j)_j,z,p\big)\rho(z)\,dz .
+\]
+For almost every $(w,R,p)$ in bounded boxes, along a single
+deterministic sequence $t_n\downarrow0$, the matrices
+$A(w+t_n v,R,p)^{1/2}$ admit an expansion through degree two in
+$t_n v$ with remainder $o(t_n^2)$, simultaneously for all $v$
+in a specified countable set. The constant term is $A(w,R,p)^{1/2}$.
+The sequence can serve finitely many such functions.
+\end{lemma}
+\begin{proof}
+Take Fourier transforms in the $w$ variables. Suppress $p$ and work
+entrywise. At frequency $\xi=(\xi_j)_j$ we have
+\[
+       \widehat A(\xi,R)
+          =\int\widehat Y(\xi,z)\rho(z)
+                     \exp\big(-i\sum_j\xi_j^\top R_j z_j\big)\,dz .
+\]
+For $|\xi|\ge1$ take a $j$ and a coordinate of $\xi_j$ of
+magnitude at least $|\xi|/\sqrt{3h}$. Integrate the squared
+modulus in the corresponding row of $R_j$, enlarging that row's
+domain to $\R^m$. The frequency in $z_j$ is affine in that row
+with Jacobian at least $(|\xi|/\sqrt{3h})^m$. Plancherel in $z_j$
+and Cauchy--Schwarz on the other bounded $z$ variables give
+\[
+        \int_{\text{box}}\!|\widehat A(\xi,R)|^2\,dR
+         \ \le\ C_1(1+|\xi|)^{-m}\int|\widehat Y(\xi,z)|^2\,dz .
+\]
+For $|\xi|<1$ use Cauchy--Schwarz directly. Integrating also in
+$\xi,p$ shows that $A$ has eight square-integrable derivatives
+in $w$. For almost every $(R,p)$ it has a $C^2$ representative
+in $w$, for example by Fourier inversion and Cauchy--Schwarz
+since $8>2+3h/2$.
+
+Use the rank argument of \cite[Lemma on cubic approximation]{moving}.
+For each rank, translations of its indicator on bounded boxes
+converge in $L^1$ locally as the displacement tends to zero.
+Take a subsequence with almost everywhere convergence simultaneously
+for the countably many specified directions, functions and ranks.
+For almost every center the original values coincide with the
+smooth representative there and at every one of these countably
+many translates, and for each direction the ranks eventually agree.
+At rank zero the assertion follows. At other ranks the positive
+spectrum has a gap at the center. A smooth matrix function on a
+neighborhood is obtained by applying the square root only on a
+contour surrounding that positive cluster, assigning zero on the
+cluster near zero. It agrees with the PSD square root at the center
+and at all sufficiently late translates of the same rank. Its second
+Taylor polynomial proves the assertion, with the same coefficients
+for every direction.
+\end{proof}
+
+
+\section{The modified finite experiment}\label{sec:experiment}
+Use the syntax of \cite[Section 4]{profiles}, with the following
+changes to its vector fields. We recall the construction so the
+places where fixed dimension matters are explicit. A valid input
+first contains $j$ records of integers $(c_\nu,t_\nu,v_\nu)$ with
+$v_\nu$ of fixed dimension. Then it contains $n\ge n_*$ successive
+vertices. At vertex $i$ write a nonnegative integer label $\lambda_i$,
+a nonnegative slack $h_i$, and for $i\ge2$ a signed nonzero jump
+$d_i$. A field is written by unary strokes with a separator, using
+a sign symbol for jumps. Next give two packets in order,
+\[
+                 P_i=(X_i,Z_i,A_i),\qquad
+                 P'_i=(X'_i,Z'_i,A'_i),
+      \quad X_i\in[-1,1]^3,\ Z_i\in[-1,1]^m,\
+               A_i\in[-1,1]^{3\times m}.
+\]
+Every real coordinate is the sine of a nonnegative integer multiple
+of the rotation with cosine $3/5$ and sine $4/5$, likewise written
+by unary strokes. End the vertex with any number $r_i$ of further
+packets $P_{ic}$ copying the \emph{first} type. Copies may differ
+arbitrarily from the original. Use explicit start and end symbols
+for records, vertices and copies. This is a regular syntax.
+
+From the packets compute
+\begin{align}
+ R&=A_2-A_1,\quad L_i=X_i+RZ_i,\quad U=L_2-L_1,\notag\\
+ R'&=A'_n-A'_{n-1},\quad
+ V=X'_n-X'_{n-1}+R'(Z'_n-Z'_{n-1}),\label{eq:packet}\\
+ D_i&=L_i-L_1-\lambda_i U,\qquad B_i=A_i-A_1-\lambda_i R .\notag
+\end{align}
+Write $\|\cdot\|$ for the Euclidean norm in all entries.
+Let $b=(\lambda_1,\ldots,\lambda_n)$ and $a_0=\code(b)$, using
+binary digits $1$ followed by $1^{\lambda_i}0$ for each $i$.
+The enumerable relation $S$ has empty section at every code other
+than a reduced, canonically labeled string of length at least $n_*$.
+For $s=1/(e+1)$ the polynomial
+$p_s(c,t,v)=s^D P((1-s)/s,c,t,v)$ uses the integer Diophantine
+representation of \cite[Section 4]{profiles}, with $D=\deg_e P$,
+so that $t\in S_{e,c}$ exactly when some nonnegative integer tuple
+$v$ gives zero. Use the polynomial expansion, also at $s=0$.
+Define $q=1/2$ and retain the charges
+\begin{align*}
+ J&=\sum_i(\lambda_i+h_i-n)^2+
+                      \sum_{i=2}^n(\lambda_i-\lambda_{i-1}-d_i)^2,\\
+ T_s&=q^j+\sum_\nu\big(p_s(c_\nu,t_\nu,v_\nu)^2+
+                                      (c_\nu-a_0)^2+q^{t_\nu}\big).
+\end{align*}
+For a sufficiently large absolute integer $H$, specified below, the
+new unscaled reading is
+\begin{equation}\label{eq:G}
+ G_s=F(U,V)+H\sum_i\left(\|D_i\|^2+\|B_i\|^2+
+                    \sum_c\|P_{ic}-P_i\|^2\right)
+                    +\sum_i q^{r_i}+J+T_s .
+\end{equation}
+Read $f_s=\delta\alpha^{\text{length}}G_s$ on valid inputs and zero
+on invalid ones, with small positive fixed rationals $\delta,\alpha$.
+
+\paragraph{Why a fixed positive implementation still works.}
+The operations in \cite[Section 4]{profiles} apply to each
+polynomial on a fixed number of selected packets. Store each required
+sine and cosine by rotations, include a constant coordinate, and
+tensor these amplitude vectors to read a fixed polynomial linearly.
+On outer products, squared readings use positive effects, and
+sums over a selected vertex or copy use finite branches, allowing
+one choice of a start symbol per selection. Thus each charge in
+\eqref{eq:G} other than $F$ uses CP maps. In particular a branch
+computing $D_i$ or $B_i$ keeps only the selected label and packet
+and the first two first packets. The code is read by doubling and
+adding digits. All record variables need only monomials through a
+fixed degree, updated by the binomial formula.
+
+For $n\ge3$, produce $UU^\top$ and apply the positive Choi map
+at the end of $P_2$, before reading $P'_2$. Guess the penultimate
+vertex at its second packet and check that exactly one later vertex
+occurs. Tensor the Choi output with the fresh initial density for
+the amplitude yielding $V$, using CP congruences on this factor,
+and read the resulting product against $\sum_i e_i\otimes e_i$.
+Thus no non-CP map needs to be applied to a tensor extension. In the
+signed case one can keep both amplitudes in one tensor product from
+the beginning and use a signed quadratic reading. The same common
+scaling, blank and test argument of \cite[Section 4]{profiles}
+gives trace-preserving letter updates and $0\le f_s\le1/2$ in
+the positive case, with only the terminal test depending on $s$.
+The signed case uses a norm bound on all scaled updates. No
+dimension depends on the vertex or label count.
+
+\section{Estimating the matrix from two packets}\label{sec:easy}
+We check precisely the additional work on the finite side.
+A separated square is a squared modulus of a finite sum of products
+of reader-local functions. Sums and products of sums of separated
+squares retain that property. Say a real separated expression $c$
+has a square bound $M$ if $M^2-c^2$ is a sum of separated squares.
+Every sine coordinate has bound one by its cosine, even on a word
+split between readers by angle addition. Coefficients known to
+one reader have any ordinary uniform bound as a square bound.
+Products multiply bounds, and sums can use the sum of the bounds
+by the weighted Cauchy--Schwarz identity. These operations have
+effective term counts. In particular each coordinate of $V$ has
+bound $2+4m$, so
+\[
+                 M_V-\|V\|^2,\qquad M_V=3(2+4m)^2
+\]
+is a sum of separated squares.
+
+Suppose one reader knows packets $\widetilde P_i,\widetilde P_h$
+at two different labels and knows those labels. They may be
+whole master packets or whole copies. Write
+$\Delta=\lambda_h-\lambda_i$, denote errors by
+$\delta P_j=\widetilde P_j-P_j$ and put
+\[
+ \widetilde R=(\widetilde A_h-\widetilde A_i)/\Delta,\qquad
+ y=\big(\widetilde X_h-\widetilde X_i+
+                  \widetilde R(\widetilde Z_h-\widetilde Z_i)\big)/\Delta .
+\]
+The two exact error equations are
+\begin{align*}
+ \widetilde R-R&=(B_h-B_i+\delta A_h-\delta A_i)/\Delta,\\
+ y-U&=\big(D_h-D_i+\delta X_h-\delta X_i+
+          R(\delta Z_h-\delta Z_i)+
+          (\widetilde R-R)(\widetilde Z_h-\widetilde Z_i)\big)/\Delta .
+\end{align*}
+Let $S$ be the sum of squared norms of
+$D_i,D_h,B_i,B_h,\delta P_i,\delta P_h$.
+After substitution each coordinate of $y-U$ is a sum of at most
+$N_0=4+6m$ multiples of individual entries in this list, with
+coefficients of square bound two. Indeed $1/\Delta$ is local
+and has absolute value at most one. Each entry of $R$ is a
+difference of sines. The copied $Z$ differences are local.
+Consequently
+\begin{equation}\label{eq:budget}
+               M_S S-\|y-U\|^2,\qquad M_S=12 N_0^2
+\end{equation}
+is a sum of separated squares whenever all entries of the errors
+have finite separated expansions. For each coordinate first use
+$N_0\sum t_j^2-(\sum t_j)^2$ on its summands. Then use the
+coefficient bounds and allow each squared entry of $S$ up to
+$N_0$ occurrences in that coordinate. This loose count suffices.
+
+By the quadratic completion in \cite[Lemma 3.1]{profiles},
+$F(U,V)+217\|y-U\|^2\|V\|^2$ is a sum of separated squares
+since $y$ is locally known. Take $H=217 M_S M_V$. The remaining
+charge is also a sum of separated squares by \eqref{eq:budget}
+and the square bound for $V$. Thus $F$ and precisely the selected
+charges are paid. Importantly, the coefficients $R$ need not
+be known to that reader.
+
+\paragraph{Arbitrary interruptions.}
+Here is the complete use of this replacement in the proof of
+\cite[Section 5]{profiles}. Contract consecutive slots with the
+same reader, leaving $k$ slots. Fix the finite syntax controls at
+the boundaries by product cells. Invalid cells give constants.
+On valid cells, $1-f_s\ge1/2$ has bounded multilinear features
+from the scaled fragment maps and admits effective nonnegative
+interpolation. Remove the positive local factors of $f_s$.
+All charges except $F$ already have bounded CP formulas on
+unscaled fragments, even when their scalar values are unbounded.
+To omit a designated term, disallow the branch selecting its
+specific marker at its known location within its own slot. A
+bounded global index can also be tracked by finite control.
+These changes still give one CP map per slot for each charge.
+The first and last two vertices can be located by local counts
+truncated at three from both ends. Their coordinates have bounded
+separated expansions. Thus $F+\epsilon$ admits effective interpolation
+for every known $\epsilon>0$ by the box argument of \cite{profiles}.
+
+If $n\ge2k$, choose two consecutive whole vertices in one slot.
+At most $k-1$ vertices are split, so such a pair exists. If their
+labels agree, a whole jump square is at least one and local.
+Otherwise use the two master packets above. In this case the
+indices may be unbounded, but both selected vertices are local.
+If $n<2k$, fix its exact value. Clip each fragment contribution
+to each label and slack at $n+1$. An incorrect label-plus-slack
+sum pays at least one, with a separated-square remainder after
+subtracting one. In the excess case put $Y=\lambda_i+h_i-n-1$,
+a sum of nonnegative local functions and a nonnegative constant
+after clipping. The remainder is $Y^2+2Y$. In the deficit case
+the sum is fixed.
+
+The other cells have known labels and code. A copy or record
+count below $k$ pays a known positive floor. Otherwise select
+one whole record and one whole copy per vertex by local tests,
+since at most $k-1$ boundaries can split occurrences in any list.
+If the label string is inadmissible or belongs to $\mathcal D(a)$,
+its section has a supplied finite bound $T$, taking zero for an
+empty section. The local record pays at least
+$\min(1,s^{2D},q^T)$ by its code error, nonzero polynomial or
+bounded output. In every case of a positive payment use it with
+$F$ by interpolation, restoring any unused local amount.
+In the remaining case two selected copies of differently labeled
+vertices must be owned by one reader, or else the slots of
+these copies exhibit the forbidden subsequence. Apply the
+two-packet estimate. The errors have bounded term counts here
+because all selected master indices are bounded, labels fixed,
+and the copied values local. All remaining charge branches are
+unchanged. This proves the effective exact upper bound for both
+outcomes of the accumulator.
+
+
+\section{Smoothing all readers simultaneously}\label{sec:hard}
+Fix an admissible $b=(\lambda_1,\ldots,\lambda_n)$ and let reader
+$\lambda$ hold a single first packet $(X_\lambda,Z_\lambda,A_\lambda)$,
+reused at every occurrence of that label. In this section subscripts
+on unprimed input packets refer to labels, and those on primed
+packets refer to positions. The readers at the final two positions
+each hold one additional, primed packet, independently. They are
+different readers. For these inputs consider the kernel
+\begin{equation}\label{eq:kernel}
+ K_b=F(U,V)+H\sum_{i=1}^n(\|D_i\|^2+\|B_i\|^2)
+\end{equation}
+of \eqref{eq:packet} with the indicated repetition. In particular
+$R=A_1-A_0$ in label notation since the first two labels are
+$0,1$. All inputs are in their closed real cubes.
+
+\begin{lemma}\label{lem:hard}
+For every finite $C$, the widths of $K_b$ at distortion $C$ are
+unbounded on finite grids. For each integer $C,d\ge1$ one can
+compute a rational grid and $\epsilon>0$ such that the width at
+distortion $C$ exceeds $d$ on this grid even for $K_b+\gamma$,
+for every $0\le\gamma\le\epsilon$.
+\end{lemma}
+\begin{proof}
+Assume the widths are bounded by $d$. Each finite approximation
+table has entries bounded by $C\max K_b$. Use the maximum-volume
+basis normalization of \cite[Section 6]{readers}. At every cut
+between readers conjugate the sum of a maximum-volume basis of
+reached columns to the identity on its support. The basis
+coefficients of any reached column are bounded by one, so all
+columns lie between zero and identity. Every interior map sends
+the identity to at most $d^2 I$, and each final effect has trace
+at most $d^2 C\max K_b$. A zero table is trivial. This supplies
+compact bounds on all factors. Compactness on their full product
+and the finite intersection property give one factorization
+satisfying \eqref{eq:sandwich} at every input.
+
+\paragraph{A measurable choice is enough.}
+With all other factors fixed, the admissible choices at a reader
+have compact graph over its input cube. Each fixing of the other
+inputs imposes closed inequalities, continuous in this reader's
+input and factor. Arbitrary intersections preserve closedness.
+Fibers are nonempty. A Borel choice follows directly by successive
+closed subdivisions of a bounding box of the factor, at each step
+taking the first subbox meeting the fiber. Existence of an intersection
+with any fixed closed box is a closed condition by compact projection.
+The nested boxes converge to a factor in the fiber. Repeat over
+all readers. No semialgebraic regularity of the factors is assumed.
+
+\paragraph{A choice of planes.}
+Use the following parameters, ranging independently over sufficiently
+small open boxes around zero. The first packets have a common
+vector $w$, a matrix $A_*$ and a matrix $R$. The last two primed
+packets have independent parameters $w',A'_*,R'$ of the same
+respective dimensions. For small displacements $u,z\in\R^3$ set
+\begin{align}
+ A_\lambda&=A_*+\lambda R,\qquad
+        X_\lambda=w+\lambda u-R Z_\lambda,
+                                           \label{eq:planes}\\
+ A'_{n-1}&=A'_*,\quad A'_n=A'_*+R',\qquad
+ X'_{n-1}=w'-R' Z'_{n-1},\quad X'_n=w'+z-R' Z'_n.\notag
+\end{align}
+Choose all $Z$ variables independently with smooth probability
+densities supported in small compact cubes. All inputs remain
+in the interiors of their domains. The boxes may depend on $b$.
+The reconstructed $R,R'$ are exactly the two parameters with
+those names. Consequently $U=u$, $V=z$, and every discrepancy
+in \eqref{eq:kernel} vanishes for every choice of the $Z$'s.
+
+Fix the parameters. Average each factor over its own independent
+$Z$ variables using \eqref{eq:planes}. At a label holding a
+primed packet average both variables jointly with their product
+density. The averaged factors are still CP. Their scalar reading
+is the average of the whole table by multilinearity and independence.
+It lies between $C^{-1}F(u,z)$ and $C F(u,z)$.
+
+\paragraph{Why the expansion applies at a common center.}
+For a reader with just a first packet, its averaged Choi matrix
+has the form in Lemma~\ref{lem:radon}, with position $w+\lambda u$,
+slope $R$ and auxiliary parameter $A_*+\lambda R$. The map
+\[
+                   (w,R,A_*)\longmapsto(w,R,A_*+\lambda R)
+\]
+is invertible linear. Thus almost every choice of the original
+parameters is good for the lemma, even for large labels. For a
+reader with a second packet use both sets of variables, with the
+second position either $w'$ or $w'+z$ and the second auxiliary
+parameter $A'_*$ or $A'_*+R'$. This is again an invertible change
+of coordinates on the full parameter space. Use zero extension of
+the factors outside their cubes. The lemma therefore holds at
+almost every common parameter choice, simultaneously for all
+readers, using one sequence and the projected directions arising
+from $(u,z)\in\Q^6$. Independence of $R$ from the \emph{entire}
+list of observations is unnecessary. What matters is that its
+joint distribution with one observed matrix has a density.
+
+Take one such choice and expand the Choi square roots along
+$(t_n u,t_n z)$ for rational $(u,z)$. Unvectorizing their columns
+as Kraus operators and multiplying gives a vector of scalar
+amplitudes
+\[
+                  a_0+t_n a_1(u,z)+t_n^2 a_2(u,z)+o(t_n^2),
+\]
+with fixed homogeneous polynomials of the indicated degrees.
+The upper bound $Ct_n^4 F(u,z)$ on the squared norm forces
+$a_0=a_1=0$ on all rational directions. Dividing the two bounds
+by $t_n^4$ gives
+\[
+               C^{-1}F(u,z)\le\|a_2(u,z)\|^2\le C F(u,z).
+\]
+By continuity this holds on every direction. Taking real and
+imaginary parts contradicts Lemma~\ref{lem:impossible}.
+
+For the effective statement the finite-grid feasibility set
+under \eqref{eq:sandwich} is closed, by the same compact bounds
+applied in any bounded neighborhood of the given table. Hence
+some violating grid remains violating under small perturbations
+and a small positive shift. Enumerate rational grids and dyadic
+tolerances, checking the whole interval of shifts by real quantifier
+elimination.
+\end{proof}
+
+\section{Word experiments and the local price}\label{sec:transfer}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Use the three-letter transformation of \cite{three} on the new
+accumulator. The upper bound of Section~\ref{sec:easy} is exact,
+so \cite[Sections 4 and 6]{three} and the effective transfer of
+\cite[Section 7]{profiles} apply without change. The physical
+aggregate is independent of the polynomial test since the two
+orientations of each terminal reading occur with the same weight.
+The stationary positive instrument thus has constant initial
+density. The signed visible initial column is constant as well.
+The binary construction uses the same length-six spacing as
+\cite{three}. All data remain polynomial with rational coefficients.
+
+We spell out the lower transfer. A bound at distortion $C$ is
+preserved by positive row scalings local to each reader, summing
+over options held by one reader, and limits on fixed grids.
+The first two operations follow by scaling or summing the factors,
+using positivity of the target weights, and the third by compactness.
+They allow the binary marker identity with initial padding and the
+two successive limits of the three-letter panel
+\cite[Section 3]{three}. Thus a width bound $d$ for the equal-length
+experiment on $a$ gives the same bound at distortion $C$ for
+the accumulator on unrestricted lists in $a$. For $b\ps a$
+insert empty inputs in unused positions and group readers of the
+approximation table before imposing repeated inputs for each label.
+This costs at most a computable function of $a,d$ in width and
+keeps the distortion.
+
+If $t\ge1$ lies in $S_{e,\code(b)}$, give each vertex $i$ the
+prescribed label, slack $n-\lambda_i$ and jump
+$\lambda_i-\lambda_{i-1}$ when required. Begin the first slot with
+$t$ copies of a correct record for this output. Use $t$ exact
+copies of each first packet. Fix unused primed data. Removing
+$\delta\alpha^{\rm length}$ gives precisely
+\[
+                          K_b+(n+1+t)2^{-t}
+\]
+on the product inputs, initially for sine coordinates from the
+fixed rotation. By density and closedness this gives the same
+distortion bound on all finite grids. Use Lemma~\ref{lem:hard}
+at the computed width and integer distortion $\lceil C\rceil$.
+Compute a threshold above which $(n+1+t)2^{-t}\le\epsilon$.
+No such $t$ can be in the section. This proves both lower assertions.
+\end{proof}
+
+\paragraph{Scope.}
+The distortion is imposed on each joint word entry. A per-letter
+logarithmic tolerance accumulated over a word would allow the factor
+to grow with length. The zero-test limit used here requires one
+finite factor independent of all lengths. A bound by one finite
+factor already permits arbitrary variations of that factor below
+the bound, including dependence on the full table and on the entry.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{readers} \emph{Who reads which words? All patterns of infinite
+quantum width in a stationary law}, companion \path{readers.tex}.
+\bibitem{three} \emph{Three letters suffice}, companion \path{three.tex}.
+\bibitem{profiles} \emph{All effective profiles of quantum word
+experiments}, companion \path{profiles.tex}.
+\bibitem{bounds} \emph{Finite quantum memory with no computable bound},
+companion \path{../complexity/bounds.tex}.
+\bibitem{moving} \emph{Predicting nearly fair bits with a changing clock}, proof of the lemma on
+cubic approximation at translated points,
+\path{research/realization-limits/moving-predictions.tex}.
+\end{thebibliography}
+\end{document}

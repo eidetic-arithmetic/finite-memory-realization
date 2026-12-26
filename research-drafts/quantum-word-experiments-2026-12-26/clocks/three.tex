@@ -1,0 +1,553 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\I}{\mathcal I}
+\title{Three letters suffice\\[2pt]\large Preserving every grouping of a finite linear experiment}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-2em}
+\begin{abstract}
+Take any finite linear accumulator which returns a number in $[0,1]$
+after an arbitrary word. We put both outcomes of its final test into
+a stationary one-dependent process on three letters, with a uniform
+marginal and predictions arbitrarily close to uniform. For every
+assignment of words to readers, finite completely positive width
+survives in both directions. The lower witnesses use equal lengths.
+A positive or completely positive implementation of the accumulator
+passes to the process. The construction uses two letters to transmit
+data and the third to erase all visible information in the sum.
+It works by assigning different weights to the initial state and
+to two opposite encodings of the same active computation.
+\end{abstract}
+
+\section{An experiment with two outcomes}
+Use the word experiments of \cite{readers}. A reader assignment
+$a=a_1\ldots a_k$ gives one word $w_j$ to reader $a_j$ for each
+position $j$. Each reader receives a tuple from a finite list of its
+possible tuples and uses it as a single input. For a nonnegative series
+$g$ on words, write $W_g(a)$ for the supremum of the least completely
+positive (CP) widths of the tables $g(w_1\cdots w_k)$ on these product
+lists. Use order of first appearance for the readers. The factors are
+a PSD state, CP maps and a PSD effect, without normalization.
+At one reader the width is one. Put $E_g(a)$ for the variant with a
+common length for all words, which may vary between experiments.
+Classical widths use nonnegative states, matrices and effects.
+
+A finite linear accumulator over a finite alphabet $\Gamma$ specifies
+a vector $v$, real matrices $T_i$ and a linear functional $h$ with
+\[
+               f(w)=h T_wv\in[0,1]\quad(w\in\Gamma^*),
+                   \qquad T_{uv}=T_vT_u .
+\]
+Its outcomes are $f$ and $1-f$. Rational data are allowed.
+In a positive implementation $v$ is a density matrix, each $T_i$ a
+positive trace-preserving map and $h$ an effect between zero and
+identity. A CP implementation also requires complete positivity.
+A classical implementation uses stochastic transitions and probabilities
+instead. Finite direct sums with classical control are allowed.
+
+\begin{theorem}\label{thm:wrapper}
+Given an accumulator and $\eta>0$, a finite linear presentation of a
+stationary one-dependent process $P$ on three letters can be constructed
+with uniform marginal and all conditional letter probabilities in
+$[(1-\eta)/3,(1+\eta)/3]$, with full support. Simultaneously for every
+reader assignment $a$,
+\begin{equation}\label{eq:equiv}
+ W_P(a)<\infty
+ \quad\Longleftrightarrow\quad E_P(a)<\infty
+ \quad\Longleftrightarrow\quad
+ W_f(a),\,W_{1-f}(a)<\infty.
+\end{equation}
+The same statement holds for classical widths.
+A positive, CP or classical implementation gives a stationary instrument
+of the respective kind. Rational input data give rational output data
+in the corresponding construction.
+\end{theorem}
+
+\begin{corollary}\label{cor:uniform}
+The one-dependent conclusions of \cite[Theorem 1.1]{readers}
+all hold on the same three letters, with uniform marginal. In particular
+the positive instrument version is available for every allowed upper
+set excluding $12$. The binary version has dependence range at most
+$18$, independently of the upper set and tolerance. Three is the least
+alphabet size giving every such profile under one-dependence,
+even if the target profiles are restricted to positive instruments.
+\end{corollary}
+
+The result concerns finiteness at each assignment. It does not
+bound the cost of converting a specific factorization or give a
+stationary decoder from the finiteness conditions.
+
+\section{A positive way to complete two letters}\label{sec:lift}
+Choose a rational $0<x<\min(1/10,\eta/4)$ and write
+\begin{equation}\label{eq:parameters}
+ l=1-x,\qquad \beta=1-7x/8,\qquad
+ p=(1-3x/4)/3,\qquad d=x/p,\qquad k=x/32,\qquad m=l+d/2 .
+\end{equation}
+Here $k$ is a weight, independent of the number of words.
+The useful inequalities are
+\begin{equation}\label{eq:slack}
+  l<\beta< m,\quad d<4x,\quad
+  \beta+2k\le3p,\quad 3p\le 2-m,\quad 3p<1.
+\end{equation}
+For the fourth use $d/(2x)=3/(2(1-3x/4))<7/4$.
+
+First use a deterministic control for reading two letters $A,B$.
+It starts in a state $v_0$ containing a fresh accumulator. Each $A$
+continues the computation. Each $B$ either continues or terminates
+with a binary test whose probability $g$ is $f$ on the decoded input,
+$1-f$ on that input, or zero on an error. The choice to terminate
+and the choice of test use only the finite control. A continuing step
+can apply an accumulator transition. Section~\ref{sec:code} gives the
+code. Adjoin a scalar of value one on each live computation for the
+linear implementation. In a positive model take this scalar by trace.
+
+Let $T_A,T_B$ hereafter denote the continuing maps of this enlarged
+control, setting $T_B=0$ on a terminating branch. Let $\psi$ be the
+linear reading zero on continuing branches and $g-1/2$ on unit
+terminating branches. All this uses the next $B$ as the test symbol.
+The active control itself need not be a stochastic source.
+
+Use visible coordinates $(a,u,y)$ with mass $a$. The following unit
+columns describe the states used to implement the coordinates:
+\[
+ L=(1,0,0),\qquad U=(1,1,0),\qquad
+ X_\sigma(w)=(1,1/2,\sigma w),\quad \sigma\in\{-1,1\},
+\]
+where $w$ is a reached live control vector. Put $e=(1,p,0)$ and let
+$\tau$ read the mass. Use these unscaled maps, dividing all three by
+three in the actual source:
+\begin{align}
+ A(a,u,y)&=(a,\ k(a/2+u),\ k(a v_0+T_Ay)),\label{eq:A}\\
+ B(a,u,y)&=(l a+d u,\ \beta(u+\psi(y)),\ \beta T_B y),\label{eq:B}\\
+ C&=3e\tau-A-B .\label{eq:C}
+\end{align}
+Crucially $X_+(w)$ and $X_-(w)$ have midpoint with $u=1/2$,
+whereas $e$ has $u=p$. One may attack the construction at
+\eqref{eq:C}, since subtraction is not generally a positive operation.
+
+\paragraph{Exact nonnegative decomposition.}
+Write $J_\sigma=X_\sigma(v_0)$. On a live input $X_\sigma(w)$,
+let $A_\sigma^*$ be the live continuation $X_\sigma(T_A w)$.
+Let $B_\sigma^*$ be $X_\sigma(T_Bw)$ on continuation, and on
+termination set
+\[
+          B_\sigma^*=g_\sigma U+(1-g_\sigma)L,\qquad
+             g_+=g,\quad g_-=1-g.
+\]
+Thus $A^*_{-\sigma}, B^*_{-\sigma}$ flip the orientation.
+The rows below give the complete unscaled updates:
+\[
+\begin{array}{c|l|l}
+ \text{input} & A & B\\ \hline
+ L & kJ_++(1-k)L & l L\\
+ U & kJ_++kU+(1-2k)L & \beta U+(l+d-\beta)L\\
+ X_\sigma(w) & kJ_++kA_\sigma^*+(1-2k)L
+                    & \beta B_\sigma^*+(m-\beta)L
+\end{array}
+\]
+Put $s=3p-2k-\beta$. The third letter acts as
+\begin{align*}
+ CL&= kJ_-+(3p-k)U+(2-l-3p)L,\\
+ CU&= kJ_-+sU+(2-l-d-3p+\beta+k)L,\\
+ CX_\sigma(w)&= kJ_-+k A_{-\sigma}^*+\beta B_{-\sigma}^*
+                                       +sU+(2-m-3p)L .
+\end{align*}
+These identities follow by substitution. All coefficients are
+nonnegative by \eqref{eq:slack} and $2-l-d>1-3x$.
+In particular the read of either orientation is paid without
+subtraction at the level of physical branches. The $A$-letter
+resets with weight $k$ from \emph{every} input. These two features
+will be used in the lower bound.
+
+The positive cone generated by these unit columns is invariant.
+From $e=(1-p)L+pU$ all normalized reached states are convex
+combinations of them, so the mass ratios for $B$ range in $[l,l+d]$,
+for $C$ in $[2-l-d,2-l]$ and for $A$ equal one. These bounds imply
+the required predictions. The sum of the scaled maps equals $e\tau$,
+giving stationarity and independence across any omitted letter.
+Since $l+dp=1$, the marginal is uniform.
+
+A physical implementation has two flag states and a separate copy
+of every active register for each sign. Apply the displayed
+nonnegative formulas on the full blocks using trace for replacement
+by fixed states. In particular the two opposite tests are positive
+effects even off the reached states. This gives positive maps on
+the full space, CP or classical when the accumulator has that kind
+of implementation. The sum preserves trace and projects in the
+visible coordinates to $e\tau$. To start the physical instrument
+in a stationary state, note that its aggregate has a fixed reset
+of probability $k/3$ to $J_+$ on every input. The remaining map
+is a positive strict contraction in trace norm on the Hermitian part
+by positive and negative decomposition. Hence the stationary density
+is unique and is the solution of a nonsingular linear system obtained
+by moving that remaining map to the left. It is rational for rational
+data and projects to $e$.
+
+
+\section{One surviving preparation}\label{sec:code}
+Number the accumulator letters $1,\ldots,D$, taking $D\ge1$ by
+adding an identity if necessary. Put $M=D+1$. A data block is
+$B^r A$, $r\ge1$. It applies the command numbered by $r\bmod M$,
+with zero meaning the identity. The control starting at $v_0$
+recognizes a successful read on
+\begin{equation}\label{eq:code}
+        BAA\ \ B^j A\ \
+          (B^{r_1} A)\cdots (B^{r_t} A)\ \ AA B ,
+                 \qquad j\in\{1,2\}.
+\end{equation}
+The selector $j=1$ gives $f$, $j=2$ gives $1-f$. The last $B$
+is the terminating test. A mismatch on a $B$ terminates with
+probability zero for the high outcome. A mismatch on an $A$
+leaves a failed state which terminates this way at the next $B$.
+This is deterministic. After the selector or a block, a further
+$A$ announces that $AB$ must follow. At least the selector is
+mandatory. Only residues, bounded syntax and the type of test are
+retained. All actual accumulator operations occur at the closing
+$A$ of a data block.
+
+Write $R$ for the part of \eqref{eq:code} before the final $B$,
+with $a_R,b_R$ occurrences of $A,B$ respectively. Use the physical
+word
+\begin{equation}\label{eq:panel}
+                       A^N R B^{1+h},\qquad N\ge1,\ h\ge2 .
+\end{equation}
+Only positive orientations occur, since $C$ is absent.
+The only fresh preparation able to give a successful read is the
+reset at the last $A$ of the prefix $A^N$. Indeed the body of a
+success must begin with $BAA$ followed by $B$. Earlier resets first
+see $A$. A later start inside the data has no such header because
+the $A$'s are isolated except at the final triple $AAA$, where
+$BAA$ is followed by $A$. A start after the final $A$ sees $BB$
+and fails. There are no other tests that return a positive high
+weight. In particular after the first two $B$'s of the tail all
+mass is on flags. The total mass immediately before the unique
+possible preparation is one, since $A$ preserves mass.
+
+Let $g$ be the selected outcome on the transmitted word. After
+these first two tail symbols the coefficient of $U$ is exactly
+\begin{equation}\label{eq:signal}
+                k^{a_R}\beta^{b_R+2}\big(k g+p k^N\big).
+\end{equation}
+The first term follows the unique preparation, with continuation
+weights $k,\beta$ and test weight $\beta g$. A branch leaving that
+computation for $L$ cannot later reach $U$ except through a fresh
+success. The second term follows the initial $U$ without leaving it.
+It is independent of the data after rescaling.
+
+For $t\ge0$ the total mass from $B^t L$ is $l^t$. From $B^tU$ it is
+\[
+       \beta^t+(l+d-\beta)(\beta^t-l^t)/(\beta-l).
+\]
+Thus dividing by $\beta^t$ gives respective limits $0$ and
+$c=d/(\beta-l)>0$. For each fixed $N$ and each finite collection
+of input words, scale the probability of \eqref{eq:panel} by
+\[
+          \frac{3^{|\mathrm{panel}|}}
+                {c k^{a_R+1}\beta^{b_R+1+h}} .
+\]
+The limit as $h\to\infty$ is $g+p k^{N-1}$, and the subsequent
+limit as $N\to\infty$ is $g$. The scalings are products of positive
+reader-local scalars and a common constant.
+
+\paragraph{Equal lengths and the error term.}
+Encode each slot independently by its data blocks, adding the prefix
+and selector to the first slot and the end and tail to the last.
+Insert identity blocks after the data of each slot, before the end
+on the last slot. These give every sufficiently large padding length
+with a bounded number of blocks. Indeed choose $u\in\{1,\ldots,M\}$
+congruent to that length modulo $M$. Use $u$ blocks each of length
+$M+1$, then increase one of the runs by the remaining multiple of
+$M$. Choose a common length above all these thresholds for every
+word on the grid. Thus $a_R$ remains bounded independently of $h$
+for fixed data, although $b_R$ can grow.
+
+It is necessary to control the suppressed mass under this padding.
+On any unit live state, $t$ consecutive $B$'s have total mass at most
+$C_0\beta^t$ for a fixed $C_0$. Before a test the live weight is
+$\beta^i$ after $i$ steps, and the leak to $L$ is a geometric sum
+bounded by $(m-\beta)\beta^t/(\beta-l)$. At most one test can occur.
+Its flag outputs satisfy the displayed two-flag estimate, and the same
+leak bound includes the test step. This holds on flags as well by
+increasing $C_0$. Since $A$ preserves mass, the mass on $L$ after
+the first two tail symbols is at most
+$C_0^{N+a_R+1}\beta^{b_R+2}$. Its scaled contribution then tends to
+zero with $(l/\beta)^{h-1}$ uniformly in the long pads. Padding by
+many short blocks without controlling the number of $A$'s would
+not give this argument.
+
+Both CP and classical bounded width are closed under entrywise limits
+on a fixed finite grid \cite[Section 6]{readers}. For CP factors
+one conjugates a maximum-volume basis sum of the reached columns
+to the identity on its support at each cut, bounding every reached
+column and thus the maps and effects. The classical coordinate changes
+are diagonal. Therefore $E_P(a)<\infty$ implies finiteness for both
+outcomes on all input lists. The construction also permits any
+sufficiently large lengths differing by fixed offsets.
+
+\section{Accounting for all other words}\label{sec:upper}
+Suppose both outcomes have finite width at a given assignment.
+We prove that $W_P$ is finite there. For any fixed number of readers,
+bounded CP width is equivalent to a bounded number of squared moduli
+of sums of products of reader functions, with bounded product counts.
+Expand scalar Kraus paths for one direction and use diagonal maps on
+amplitudes in the other \cite[Section 1]{readers}. Classical width
+uses bounded sums of products of nonnegative functions. Both classes
+are closed under sums and products with bounds depending only on the
+previous bounds and the number of operations.
+
+Expand each letter by the nonnegative formulas of
+Section~\ref{sec:lift}. A path specifies choices of terms including
+the flag outcome at tests. Its control has finitely many possibilities,
+the two flags or the live syntax state with a sign. The register
+itself is not part of this finite control. A reset or flag replacement
+needs only the current mass. Between resets an active computation
+has just one input, initialized by a reset. Termination charges a
+factor $f(w)$ or $1-f(w)$ on the decoded command word $w$, or a
+constant for syntax errors. This remains true when a $C$ step flips
+the sign or chooses to execute the continuing $A$ operation instead
+of the $B$ operation. Abandoned active computations and an unfinished
+final computation contribute no additional reading. Their outgoing
+mass uses only the displayed scalar weights.
+
+Fix the finite control at the slot boundaries. On this specification
+each slot has an independent finite list of internal paths, possibly
+very large, for each word. A path can be checked locally with the
+given incoming and outgoing controls. Treat a word and its local
+path as one enlarged input. Scalar transition weights and the
+charges for complete computations inside a slot are now local factors.
+Only completed computations occupying more than one slot require
+additional work. Each crosses at least one boundary and their interiors
+are disjoint. There are at most the number of boundaries of them.
+
+To make that assertion uniform over the enlarged lists, partition
+each slot by whether its incoming computation continues through it,
+is abandoned or is tested there, and whether it starts an outgoing
+computation. Include the test type or error for an incoming computation
+tested there. This uses finitely many local alternatives even if a
+slot contains arbitrarily many complete computations. These alternatives
+determine which fragments belong together. For one completed computation
+the decoded word is the concatenation of local strings, placing a
+command at its closing symbol, with the initial decoding control fixed
+for each slot. Insert empty strings in all unused slots. Its charge
+therefore has the assumed bounded formula on the enlarged lists,
+by applying the original assignment to those decoded strings. Repeated
+visits to a reader cause no issue since its single input contains
+all its local paths. Multiply the finitely many formulas and sum
+over the finite partitions with local indicators.
+
+Finally implement this formula with CP or nonnegative factors.
+For each reader sum its factor over its local path tuples for the
+specified word tuple. Multilinearity gives the required sum without
+increasing the width. A direct sum over the finitely many boundary
+controls gives the result. This proves the remaining implication of
+\eqref{eq:equiv} and Theorem~\ref{thm:wrapper}.
+
+
+\section{One implementation at all lengths}\label{sec:global}
+An \emph{unnormalized realization} of a scalar series uses a positive
+column, fixed maps of the specified kind for the letters and a positive
+final functional. There are no trace conditions. Denote its least size
+by $D(g)$, using the classical, positive or CP convention throughout
+this section. Write $D_{\rm stat}(P),D_{\rm date}(P)$ for the least
+stationary instrument size and the least common size for arbitrary
+horizons with arbitrary date-dependent instruments, respectively, as
+in \cite{cuts}. All sizes may be infinite.
+
+\begin{theorem}\label{thm:global}
+In each of these three conventions the same process satisfies
+\[
+ \max\{D(f),D(1-f)\}\ \le\ D_{\rm date}(P)\ \le\
+ D_{\rm stat}(P)\ \le\
+             C (D+1)\max\{D(f),D(1-f)\},
+\]
+where $C$ is absolute and $D$ is the number of command letters
+(with $D\ge1$). Thus an external date can reduce the size by at
+most a fixed factor at fixed command alphabet.
+\end{theorem}
+
+We give the return argument for series explicitly. It does not
+assume that the test at a cut is a faithful mass or even a consistent
+word probability.
+
+\begin{lemma}\label{lem:return}
+Let $g$ be a bounded nonnegative finite-rank series. Suppose that for
+each length $n$ the chronological table on $n$ independent slots
+offering a single letter or the empty word has width at most $d$.
+Then $D(g)\le d$.
+\end{lemma}
+\begin{proof}
+Take the minimal linear space of future columns
+$b_w:v\mapsto g(wv)$, their letter maps $S_i b_w=b_{wi}$, and the
+final reading $h_0$ at the empty word. Finite lists of words of
+length at most some $t$ suffice both to span the column space and
+to separate it by future evaluations. Ignore the zero series.
+
+At each interior cut at least $t$ slots from both ends, normalize
+a maximum-volume reached basis to have sum the identity as in
+Section~\ref{sec:code}. Work on its support. The reached span $W$
+contains the identity. On this span sending the reached column
+of a slot string to $b_w$, where $w$ is its concatenation, defines
+a surjection $\pi$ by testing relations on the fixed future words
+and filling with empty words. The maps $\pi$ are uniformly bounded:
+each future reading on the identity is at most $d^2\sup g$, so the
+same bound holds in absolute value on the Hermitian unit ball in
+$W$ by positivity. The fixed tests separate the quotient. Also
+$b_{\varnothing}$ has a PSD lift bounded by the identity.
+
+Between any two such cuts, each string of choices gives a positive
+map of norm at most $d^2$ on Hermitian matrices, because it sends
+the identity to a sum of at most $d^2$ reached columns. It intertwines
+the quotient projections with the letter product. In particular we
+can implement every single letter across \emph{the same} two cuts
+by empty padding. Future evaluation at the empty word has a bounded
+positive lift on the second cut by empty padding there as well.
+
+Take increasingly long experiments and pairs of interior cuts with
+data $(W,\pi)$ at the two ends approaching one another. These exist
+by compactness, fixing the ambient size and dimension of the span,
+representing spans by orthogonal projections and extending $\pi$ by
+zero on the orthogonal complement. Pass to a subsequence with one
+common limiting pair, and simultaneous limits for the initial lift
+at the first cut, all single-letter lifts between the cuts, and the
+final functional at the second cut. Positivity and CP are closed.
+Projecting a vector of the limiting span onto the varying first spans
+and passing to the limit proves invariance of that span and the
+intertwining formulas. Thus the limiting data give $g$ on every
+word. This adapts the simultaneous lifting argument of \cite{cuts}
+using bounded final readings in place of a trace constraint.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:global}]
+If the date size is $d<\infty$, group its chronological steps into
+the equal lengths of Section~\ref{sec:code}. That proof gives
+width at most $d$ on the tables in Lemma~\ref{lem:return}, separately
+for each outcome. This argument uses no regrouping of nonconsecutive
+slots and the same compactness works for positive maps, whose cones
+are closed. This proves the lower bound. The middle inequality follows
+from the definition.
+
+Conversely take unnormalized realizations of the two outcomes and
+combine them by direct sum. Denote the combined initial column and
+letter maps by $v,T_i$, and the two effects by $h_1,h_0$, each
+zero outside its own block. Then
+\[
+              (h_1+h_0)T_wv=1\qquad(w\in\Gamma^*).
+\]
+Use the physical construction of Section~\ref{sec:lift} with
+$h_1+h_0$ in place of the trace on active registers and $h_1,h_0$
+for the two outcomes. In particular an error, an interruption or
+a replacement uses the sum of the effects. All branch maps are still
+positive on the full space, and CP or classical in those cases.
+The number of control states is at most an absolute constant times
+$D+1$, since only one run residue, a selector, a sign and fixed syntax
+are needed. Every actual active history carries a scalar multiple of
+$T_wv$. Consequently the terminal functional $H$ given by these
+masses and ordinary flag masses gives the same process $P$ starting
+from the initial flag mixture.
+
+For completeness we normalize without assuming any faithfulness
+of $H$. Let $T$ be the aggregate of these scaled letter maps.
+Restrict all blocks to the joint support of the reached columns.
+It is invariant in the sense needed for the maps, since a finite
+sum $X$ of reached columns is positive definite there, and every
+positive input on this support is dominated by a multiple of $X$.
+The positive effects $(T^*)^n H$ are uniformly bounded there:
+their value at $X$ is $H(X)$ by consistency of the observed law.
+A subsequential Ces\`aro limit $H_*$ is fixed by $T^*$ and agrees
+with $H$ on every reached column. Use $H_*^{1/2}$ for a congruence
+and restrict to its support, undoing the congruence there before
+each update. This gives a trace-preserving sum. Indeed on input
+in the kernel, each output after congruence vanishes by positivity
+and the fixed-effect identity. Mixed entries vanish as well, by
+testing each positive output functional on a rank-one perturbation
+of a kernel vector. Thus the congruence intertwines all letter maps
+on the whole original supported space. The same argument is diagonal
+classically. Finally take a Ces\`aro limit of the transformed initial
+state under the new aggregate. It is stationary and still gives $P$
+by stationarity of the law. No size was added.
+\end{proof}
+
+\section{Every profile on a common alphabet}
+\begin{proof}[Proof of Corollary~\ref{cor:uniform}]
+Take the programs of \cite[Sections 2--4]{readers} before the
+stationary completion. An accumulator first reads a tag selecting
+a generator and then the data commands of that program. At the
+end it reads the high effect of the program if syntactically ready
+for the test, and zero otherwise. Tags after initialization are
+errors. Thus there are no restarts in the accumulator. For a
+generator of length at least three the trace-preserving active
+implementation with its blank and control gives the required
+positive accumulator. The two-position exception uses the signed
+finite-rank version. The empty profile uses a constant accumulator.
+
+On an assignment outside the desired upper set, the argument of
+\cite[Section 5]{readers} on a single valid segment gives finite
+width for both outcomes. Validity, the tag and the terminal control
+are finite-state conditions, handled on finitely many product cells.
+On each invalid cell the outcomes are constants. On an assignment
+inside the upper set use the indicated generator, transmit all
+copies exactly, rescale the high reading by the inverse of the
+common copy weight and take the number of copies to infinity.
+This is the finite-grid obstruction of \cite[Section 6]{readers},
+without a flag tail. The same single-edge restriction witnesses
+infinite classical width for every assignment with at least two
+readers when the upper set is nonempty. Apply Theorem~\ref{thm:wrapper}.
+
+For binary output take the three payloads $0000,0010,0100$
+between markers $11$. The spacing in the construction of
+\cite[Section 7]{static} is six, so the dependence range is at most
+eighteen. Start with sufficiently small three-letter tolerance.
+The transfer proof in \cite[Section 7]{readers} applies. For the
+upper bound an additional reset to the stationary preparation is
+just a flag mixture replacement in Section~\ref{sec:upper}. For the
+lower bound Section~\ref{sec:code} allowed the first source slot
+one letter shorter than the rest. Equivalently, use the buffer scan
+with the visible initial column $(1,p,0)$ whenever a new run begins.
+In the positive version any stationary physical lift of that same
+column gives the same law.
+
+Finally every stationary one-dependent binary law is invariant under
+time reversal. For any finite set of positions, the probability that
+all are ones factors as the product of all-one run probabilities
+over its consecutive components. This depends only on the multiset
+of run lengths. Inclusion-exclusion gives reversal invariance on
+all cylinders. Hence the infinite-width profile is closed under
+reversal of the reader assignment, by reversing each word and
+reordering the reader factors in separated squares. The upper set
+generated by $1213$ excludes $12$ and lacks this symmetry. Its
+reversal $1232$ is not above $1213$ since the equalities occur in
+different positions. Thus even a positive instrument cannot in
+general reduce the three letters to two at dependence range one.
+\end{proof}
+
+\paragraph{Scope of the checks.}
+The accompanying \path{three_check.py} checks the branch identities,
+the absence of a second successful preparation on finite codewords,
+the exact signal formula and the padding calculation using rational
+arithmetic. It is independent of the compactness and normalization
+arguments. Signed active branches have a predecessor in the finite
+matching construction of \cite{word}. Here their common midpoint
+differs from the reset, allowing a single positive remainder letter.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{readers} \emph{Who reads which words? All patterns of infinite
+quantum width in a stationary law}, companion \path{readers.tex}.
+\bibitem{cuts} \emph{When finite experiments fit one memory},
+\path{research/realization-limits/many-cuts.tex}, Sections 2--3.
+\bibitem{static} \emph{Positive matrix dynamics need not admit any
+finite completely positive realization},
+\path{research/realization-limits/static.tex}, Section 7.
+\bibitem{word} \emph{An exponential price for one more word},
+\path{research/finite-information/one-more-word.md}, stationary source.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,664 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\N}{\mathbb N}
+\newcommand{\I}{\mathcal I}
+\newcommand{\ps}{\preccurlyeq}
+\newcommand{\Ch}{\mathcal B}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\code}{\operatorname{code}}
+\newcommand{\PiTwo}{\Pi^0_2}
+\title{All effective profiles of quantum word experiments\\[2pt]
+\large Fixed memory for an arbitrary number of named readers}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-2em}
+\begin{abstract}
+A program specifies, at the second universal level of the arithmetical
+hierarchy, which assignments of words to readers should have infinite
+completely positive width. Subject only to the elementary order on
+assignments, one can compile the program into a single parameter of
+one fixed finite-dimensional rational family. This holds even on three
+letters, with one-dependence and nearly uniform predictions. For
+positive instruments the only additional restriction is finiteness
+at two successive words. The same construction prices finite
+assignments locally, up to computable conversions using only
+assignments below the one being priced. We use six phase coordinates
+per vertex. One unknown vector is encoded by an arbitrary number of
+distinct slopes. Two unequal slopes reveal it, whereas all returns
+to a single slope can be made to reveal only one observation.
+\end{abstract}
+
+\section{An effective inverse theorem}\label{sec:main}
+Take $\N=\{0,1,\ldots\}$. A reader assignment $a$ is a nonempty string
+up to renaming. In the experiment on a stationary law $P$, reader
+$r$ receives all words in positions with name $r$, and the desired
+entry is $P[w_1\cdots w_k]$. Use the supremal completely positive
+width $W_P(a)$ on finite product lists of reader tuples, without
+normalization, and its common-length version $E_P(a)$, as in
+\cite{readers,three}. In particular the order of readers is the order
+of their first occurrences and the maps between them must be completely
+positive (CP). Each factor can use one reader's entire tuple.
+A single reader costs one.
+
+Contract adjacent repetitions and rename by integers in order of
+first appearance, starting at zero. Write $b\ps a$ if a subsequence
+of the reduced $a$ has the length of the reduced $b$ and its
+equalities imply those of $b$. Thus selected readers may be identified.
+For example $010\ps012$ and $012\not\ps0101$. Strings in this paper
+always have this zero-based convention. We identify strings
+equivalent under $\ps$ when listing a finite lower set.
+
+\begin{theorem}\label{thm:main}
+For a sequence $(\mathcal U_i)_{i\in\N}$ of collections of assignments,
+the following conditions are equivalent.
+\begin{enumerate}
+\item There is a computable sequence of rational linear presentations
+of stationary laws $P_i$ with
+$\mathcal U_i=\{a: W_{P_i}(a)=\infty\}$.
+\item Each $\mathcal U_i$ is upward closed under $\ps$ and omits the
+single reader $0$. Membership $(i,a)\mapsto [a\in\mathcal U_i]$ is
+uniformly $\PiTwo$, that is, definable by a universal integer followed
+by an existential integer and a computable predicate.
+\end{enumerate}
+For rational positive matrix instruments the equivalent condition
+has just one extra exclusion, $01\notin\mathcal U_i$ for all $i$.
+
+For every fixed relative tolerance $\eta>0$, in either version there
+is a \emph{single} polynomial family in one scalar with rational
+coefficients and fixed finite dimension that suffices for all such
+sequences. From the membership test and $i$ one computes one rational
+parameter. The laws are stationary and one-dependent on three letters,
+with uniform marginal and every conditional letter probability in
+$[(1-\eta)/3,(1+\eta)/3]$, with full support. They simultaneously
+give $\mathcal U_i=\{a:E_{P_i}(a)=\infty\}$. There is also a binary
+family with dependence range at most eighteen and the corresponding
+relative prediction bounds.
+\end{theorem}
+
+The finite-basis theorem of \cite{readers} does not give this conclusion.
+Its positive construction builds a separate tensor with a number of
+legs depending on the graph of each generator. An effective membership
+test need not even decide whether the basis is empty \cite{bounds}.
+The family here must have fixed dimension \emph{before} any of
+the strings or the membership program are known. The profile theorem
+also imposes no symmetry under reversal. For instance, use the upper set of $0102$ on indices of
+programs that enumerate infinitely many integers, and the empty
+set otherwise. Binary one-dependence forces symmetry under reversal,
+as shown in \cite[Section 6]{three}.
+
+\paragraph{Necessity.}
+Bounded CP width at a fixed number of readers is equivalent to
+bounded formulas as sums of squared moduli of finite sums of
+products of reader functions. Both term counts must be bounded.
+Indeed expand scalar Kraus paths for one direction, and use diagonal
+maps on amplitudes for the other \cite[Section 1]{readers}. Thus
+finiteness survives grouping and insertion of empty words. Adjacent
+repetitions may be contracted by concatenation. This proves upward
+closure of the infinite-width set. The single reader exclusion is
+automatic and a positive instrument gives a PSD factorization for
+$01$ using a reached state and the pulled-back effect.
+Failure of a proposed bound is computably enumerable, by testing
+finite tables with real quantifier elimination on Choi matrices.
+Thus infinite width is uniformly $\PiTwo$.
+
+\section{The more precise assertion}\label{sec:prices}
+Use $n_*=3$ for positive instruments and $n_*=2$ for signed linear
+presentations. Call a string admissible if reduced, canonically
+renamed and of length at least $n_*$. For such a string
+$b=(\lambda_1,\ldots,\lambda_n)$ let $\code(b)$ be the positive
+integer with binary expansion starting with $1$ and then appending
+$1^{\lambda_i}0$ for each $i$. This is injective and computable.
+For an arbitrary tuple of nonnegative integers use the same encoding.
+Fix one universal computably enumerable relation on admissible
+codes with sections $S_{e,c}\subseteq\N$, taking other sections empty. The parameter will be $s=1/(e+1)$.
+For an assignment $a$ write
+\[
+                  \mathcal D(a)=\{b\ps a:b\text{ admissible}\}.
+\]
+This is a finite computable list.
+
+\begin{theorem}\label{thm:prices}
+There is one family $P_e$ as in Theorem~\ref{thm:main} satisfying
+simultaneously
+\begin{equation}\label{eq:price}
+ E_{P_e}(a)<\infty\quad\Longleftrightarrow\quad W_{P_e}(a)<\infty
+ \quad\Longleftrightarrow\quad
+      S_{e,\code(b)}\text{ is finite for every } b\in\mathcal D(a).
+\end{equation}
+The following bounds are effective.
+\begin{enumerate}
+\item From $e,a$ and bounds on the elements of the sections in
+\eqref{eq:price} one computes an upper bound on $W_{P_e}(a)$.
+\item There is a total computable $B(a,b,d)$ such that if
+$b\in\mathcal D(a)$ and $E_{P_e}(a)\le d$, then every element
+of $S_{e,\code(b)}$ is less than $B(a,b,d)$. This function does
+not require the enumerator index $e$.
+\end{enumerate}
+\end{theorem}
+
+To deduce sufficiency in Theorem~\ref{thm:main}, uniformly enumerate
+$S_{e,\code(b)}$ to be infinite exactly on membership of $b$.
+For a test $\forall x\,\exists y\,R(i,b,x,y)$ enumerate $t$ as
+soon as witnesses for every $x\le t$ have appeared. Use the universal
+index for this algorithm with $i$ included. Apply upward closure
+and the exclusions in \eqref{eq:price}. In particular the construction
+need never compute any finite basis.
+
+For finite-valued lower semicomputable costs $h(b)$, enumerate
+$0,\ldots,h(b)$ in the corresponding section by enumerating the
+subgraph. At a given assignment $a$, bounds for the costs on
+$\mathcal D(a)$ and a bound for that experiment convert to each
+other computably. Thus the locality of the conversions concerns
+the exact reader identifications and returns, even between two
+assignments with the same number of runs.
+
+\section{A common slope with a paid error}\label{sec:slope}
+For $u,z\in\R^3$ use the real Choi biquadratic form
+\begin{equation}\label{eq:choi}
+ F(u,z)=z^\top\Ch(uu^\top)z,\qquad
+ \Ch(X)_{ii}=X_{ii}+X_{i-1,i-1},\qquad
+ \Ch(X)_{ij}=-X_{ij}\quad(i\ne j),
+\end{equation}
+with cyclic coordinate indices. The map is positive on real symmetric
+matrices. Indeed for rank one all minors of principal orders one and
+two are nonnegative. The determinant for squared input coordinates
+$a,b,c$ is $a^2b+b^2c+c^2a-3abc\ge0$. The polynomial $F$ is not a
+sum of real polynomial squares \cite{choi}. To recall the argument,
+the amplitudes would have to be bilinear by the highest and lowest
+degrees in each group. Their only possible monomials are
+$u_i z_i$ and $u_{i-1} z_i$, since the square coefficients are the
+squared norms of the corresponding coefficient vectors. The reversed
+terms $u_i z_{i-1}$ are absent. Thus the three vectors for $u_i z_i$
+would be unit vectors with all pairwise inner products $-1$.
+
+\begin{lemma}\label{lem:slope}
+Suppose $u,z$ are sums of products of local functions, as are
+real vectors $D_1,\ldots,D_r$ for $r\le4$. Assume
+$12-\|z\|^2$ is a sum of separated squares. If a single reader
+knows $y$ with
+\[
+                       y-u=\sum_{j=1}^r c_jD_j,\qquad |c_j|\le1,
+\]
+where the coefficients are also known to that reader, then
+\[
+                  F(u,z)+H\sum_j\|D_j\|^2,\qquad H=12000,
+\]
+is a sum of separated squares. The term bounds are effective
+in the input term bounds.
+\end{lemma}
+\begin{proof}
+The square-root calculation in \cite[Lemma 3.1]{readers} gives
+that $F(u,z)+H_0\|u-y\|^2\|z\|^2$ has a polynomial square formula
+with coefficients depending only on $y$, uniformly bounded in degree
+and number of squares. Here $H_0=217$ suffices. For clarity write
+$\Ch((y+t)(y+t)^\top)=B^2+\sum t_iL_i+\Ch(tt^\top)$ with
+$B=\Ch(yy^\top)^{1/2}$. In its eigenbasis with eigenvalues $b_j$,
+solve $BT_i+T_iB=L_i$ by dividing entries by $b_j+b_l$,
+using zero for zero denominator. The discriminant estimate
+$|v^\top L_i v|\le 2\sqrt{2}\|Bv\|\|v\|$ follows from
+$\|\Ch(e_i e_i^\top)\|\le2$ and positivity on the line.
+Testing eigenvectors and their pairwise sums and differences bounds
+every entry of $T_i$ by $2\sqrt{2}$. Hence the squared Frobenius
+norm of the horizontal stack of the three $T_i$ is at most $216$.
+Subtract $\|(B+\sum t_i T_i)z\|^2$ from $F(y+t,z)$.
+In the monomials $t_i z_j$ the remaining Gram matrix is bounded
+below by $-217 I$, since \eqref{eq:choi} itself has a Gram matrix
+bounded below by $-I$. This proves the stated square formula.
+
+The unused charge is a sum of squares by $H\ge 4\cdot12 H_0$,
+the hypothesis on $z$ and the PSD matrix $4I-cc^\top$ on the
+list of discrepancies. Its square root again belongs to the one
+reader. Products and sums of the finite expressions separate with
+effective term counts.
+\end{proof}
+
+
+\section{The single accumulator}\label{sec:accumulator}
+We describe one finite linear accumulator giving a response
+$f_s(w)\in[0,1/2]$ on every word, with $s\in[0,1]$. It will then
+be converted to three letters by \cite[Theorem 1.1]{three}.
+Use an integer polynomial $P$ and fixed tuple length $L_0$ with
+\[
+ t\in S_{e,c}\quad\Longleftrightarrow\quad
+           \exists v\in\N^{L_0}\quad P(e,c,t,v)=0 ,
+\]
+by the Diophantine representation theorem
+\cite{dpr,mat}. Put $D_0=\deg_e P$ and use the polynomial
+$p_s(c,t,v)=s^{D_0}P((1-s)/s,c,t,v)$ after expansion.
+Let $q=1/2$.
+
+\paragraph{Syntax.}
+Use finitely many distinct start and separator symbols, a unary
+letter to write nonnegative integers, and a rotation letter to write
+angles $r\omega$ for $r\in\N$, where
+$(\cos\omega,\sin\omega)=(3/5,4/5)$. The multiples are dense since
+$2\cos\omega=6/5$ is not an algebraic integer. Use a separator after
+each field and angle, even for zero. The following list specifies a
+regular language, with an explicit start and end for every record,
+vertex and copy.
+\begin{enumerate}
+\item First write $j\ge0$ records $(c_\nu,t_\nu,v_\nu)$ of nonnegative
+integers, each with $L_0+2$ fields, and a delimiter.
+\item Then write $n\ge n_*$ vertices. At vertex $i$ give two
+nonnegative integers $\lambda_i,h_i$, and, if $i\ge2$, a signed
+nonzero integer $d_i$ (one sign symbol and a positive unary length).
+Next write two triples of angles in order, with vectors of sines
+$u_i,v'_i$. Finally write $r_i\ge0$ copies, each with a triple of
+angles giving the sine vector $u_{ic}$, $1\le c\le r_i$.
+\end{enumerate}
+Allowing an end-of-input test, set $f_s=0$ on every word outside
+this syntax. In particular the language makes no claim about the
+truth of any integer certificate. All the following quantities refer
+to a well-formed word of length $L$.
+
+\paragraph{Prices.}
+Put $C=\code(\lambda_1,\ldots,\lambda_n)$ and set
+\begin{align}
+ U&=u_2-u_1,\qquad Z=v'_n-v'_{n-1},\qquad
+       D_i=u_i-u_1-\lambda_i U,\qquad D_{ic}=u_{ic}-u_i,
+                                                        \label{eq:diff}\\
+ J&=\sum_i(\lambda_i+h_i-n)^2+
+                \sum_{i=2}^n(\lambda_i-\lambda_{i-1}-d_i)^2,
+                                                        \label{eq:jumps}\\
+ R_s&=q^j+\sum_{\nu=1}^j
+        \left[p_s(c_\nu,t_\nu,v_\nu)^2+(c_\nu-C)^2+q^{t_\nu}\right],
+                                                        \label{eq:records}\\
+ G_s&=F(U,Z)+H\sum_i\left(\|D_i\|^2+\sum_c\|D_{ic}\|^2\right)
+                         +\sum_i q^{r_i}+J+R_s,           \label{eq:g}\\
+ f_s&=\delta\,\alpha^L G_s .                            \label{eq:f}
+\end{align}
+The constants $\alpha,\delta>0$ will be sufficiently small fixed
+rationals. The Diophantine representation includes the computable
+restriction to admissible codes, so that noncanonical labels or
+adjacent repeats have an empty section.
+
+\paragraph{Finite realization.}
+We give the details of bounded dimension since the labels, copy
+counts and number of different readers are all unbounded.
+An amplitude with linear updates over the rationals is stored as
+the outer product of its vector. Transition by congruence and
+final squared linear reading are CP. Finite nondeterministic choices
+add such updates with no interference, keeping direct sums for the
+possible finite control states. A path can select a distinguished
+record, vertex, neighboring pair or copy, by having a waiting state,
+choosing to start at the corresponding marker and accepting only
+if the selection and the required later events occur. In particular
+each desired selection has exactly one accepting path. Arbitrarily
+many paths on a long input cost a fixed number of control states.
+All sums in \eqref{eq:jumps}--\eqref{eq:g} other than $F$ use only
+these operations.
+\begin{itemize}
+\item Count $n$ by adding one at each vertex start. Read $C$ starting
+at one, applying $x\mapsto 2x+1$ per label stroke and $x\mapsto2x$
+at the end of each label. These are linear amplitude updates with a
+constant coordinate. A selection of one record keeps its fields
+by addition, using all their monomials up to the fixed polynomial
+degree. Each increment is linear on this vector by the binomial
+formula. Freeze the selected data. The two squares in the record
+use final linear readings, and $q^{t_\nu}$ uses scalar weight $q$
+per stroke of the selected field. The floor $q^j$ is a scalar
+product over the record starts.
+\item For $J$ select a vertex or an adjacent pair and store the
+required fields in parallel with $n$. The sign of $d_i$ is finite
+control. For $\sum_i q^{r_i}$ select one vertex and multiply by
+$q$ at each of its copy starts.
+\item A vector of three sines and cosines begins at known values
+and updates by rotations in its three coordinate planes. Store
+the angles of the first two $u$ triples and those of a selected
+vertex for $D_i$. Here and below storing angles means retaining
+these sine and cosine coordinates. Take tensor products of the
+separate amplitude registers for the selected label and the angle
+vectors to read $\lambda_i U$ linearly, with constant coordinates
+for the lower-degree terms. Simultaneous operations on a letter
+use the tensor product of its updates, including when the selected
+vertex is one of the first two. A selected copy and its vertex
+give $D_{ic}$. Each coordinate is squared separately.
+\end{itemize}
+
+It remains to generate $F(U,Z)$. For $n_*=3$ form $U$ from the
+first two triples of the $u$ type and apply $\Ch$ to the real
+part of the resulting outer product. This map is positive on
+complex Hermitian matrices by real positivity and the positive
+real-part map, with complex-linear extension. The application is at
+the end of the $u$ triple of vertex two, \emph{before} its $v'$
+triple. Both $v'$ triples needed for $Z$ are still available,
+even at $n=3$. Guess the penultimate vertex at its $v'$ marker,
+checking that exactly one further vertex follows. Tensor the
+Choi output with the fixed initial density for the $Z$ amplitude
+and act only by congruences on that factor to form $ZZ^\top$.
+The final vector $\sum_i e_i\otimes e_i$ reads $F$.
+The only non-CP operation used here precedes attachment of the other
+factor. For $n_*=2$ use the tensor product of the two difference
+amplitudes with a fixed signed quadratic reading instead. One may
+guess the last two vertices even at the first vertex.
+
+For $n_*=3$, scale every live matrix update on every letter by one
+common positive rational $\alpha$ making it trace nonincreasing,
+using bounds on the finitely many adjoints at identity.
+Pay unused trace into a blank state. Scale the initial branches
+together and fill the rest of the initial density with blank. Use a
+common rational multiple of the final positive reading bounded by
+half the identity, possible uniformly on $[0,1]$ by coefficient
+bounds. The blank never contributes. Enforce syntax by a deterministic
+control. Thus every letter is trace preserving and \eqref{eq:f}
+holds with $\delta$ the product of the two common initial and final
+scale factors. Each branch, including all waiting and frozen states,
+is scaled on every letter. The positive realization has a constant
+initial column and constant letter maps, with parameter dependence
+only in the polynomial final test. For the signed case choose
+$\alpha$ by a common norm bound and $\delta$ by the resulting
+uniform terminal bound. Nonnegativity follows from the formula.
+All valid prefix products in the live calculation are effectively
+bounded after scaling.
+
+
+\section{No unintended obstructions}\label{sec:upper}
+Fix $e$ and the reader assignment $a$. Concatenate consecutive words
+of one reader, leaving $k$ slots. The case $k=1$ is immediate.
+Assume bounds $T_b$ on the elements of every section in
+\eqref{eq:price}. We give effective bounds on separated-square
+formulas for \emph{both} outcomes of the accumulator on this
+assignment. Bounds on the functions themselves are needed only
+where interpolation is invoked.
+
+\paragraph{Three rules for cuts.}
+\begin{enumerate}
+\item Track the initial and final finite control of every fragment
+on product cells. This can be done locally by specifying the run
+of boundary states and imposing the corresponding local indicators.
+For a fixed regular syntax it costs a computably bounded number
+of cells. The same applies to counters truncated at given finite
+thresholds. The complement $1-f_s$ on a valid cell has a uniform
+lower bound $1/2$ and is a multilinear expression in the bounded
+scaled matrix products of the slots. Box interpolation gives a
+computable number of nonnegative products. Indeed on the bounded
+feature domain choose rational boxes small enough that variation
+within a product box is less than half the margin, using the
+coefficient bounds. Use ordinary multilinear interpolation at all
+its vertices on each occupied product cell. Only a bound on the
+number of boxes is needed. Invalid cells have constant outcomes.
+For $f_s$ remove the positive local factors of $\delta\alpha^L$.
+\item Each charge other than $F$ in $G_s$ is already a CP computation
+on the unscaled registers above. Compose across slots and expand
+Kraus paths. There is an effective separated-square formula at
+fixed $k$ even with arbitrarily large field values, counts and
+matrix entries. A designated term can also be omitted from such
+a sum when its selection marker is located by its own slot on the
+cell. Erase precisely the transition choosing that marker at that
+location in the corresponding branch. The resulting product for
+the slot is still one CP map of the same order. For an adjacent
+pair select the first vertex as marker and check that a second
+follows. Terms requiring a bounded global index of a record or
+vertex can instead use a counter truncated just past that index.
+\item $U$ and $Z$ have bounded separated expressions with computable
+term counts. The first two and last two vertices can be located
+by boundary counts truncated at three from both ends. Angles are
+sums of local angles, so their sines and cosines separate. Also
+$12-\|Z\|^2$ is a sum of separated squares by
+\[
+  4-(\sin u-\sin v)^2=2\cos^2 u+2\cos^2 v+(\sin u+\sin v)^2 .
+\]
+Consequently $F(U,Z)+\epsilon$ for any known $\epsilon>0$ has
+an effective bound by interpolation on these trigonometric features.
+\end{enumerate}
+All uses of the second rule concern the nonnegative charge registers
+even in the signed case. In particular they do not claim a CP
+computation of $F$ itself.
+
+\paragraph{Many vertices.}
+For $n\ge 2k$ there must be a pair of consecutive whole vertices
+inside one slot. Indeed at most $k-1$ vertices cross boundaries
+and otherwise there could be at most one whole vertex in each
+slot. A whole vertex is recognized from its start through its end
+symbol inside the slot, so a first such pair can be chosen by local
+tests. Write $i,i+1$ for this pair. Their actual index need not be
+bounded or revealed to other slots.
+If the labels coincide, the pair term
+$(\lambda_{i+1}-\lambda_i-d_{i+1})^2$ in $J$ is a local number at
+least one. Omit this term, use interpolation on $F+1$, and add
+the unused local amount as a square.
+Otherwise that slot knows
+\[
+         y=\frac{u_{i+1}-u_i}{\lambda_{i+1}-\lambda_i},
+         \qquad y-U=\frac{D_{i+1}-D_i}{\lambda_{i+1}-\lambda_i}.
+\]
+Both coefficients have absolute value at most one. Remove the two
+chosen discrepancies from the charge computations, and apply
+Lemma~\ref{lem:slope}. The vectors $D_i,D_{i+1}$ here have bounded
+term counts using the two local labels and vectors and the first
+two master vectors. This proves the bound independently of any
+section whose strings are long.
+
+\paragraph{Few vertices.}
+For $n<2k$ fix its value on the cell. For each vertex specify
+each slot's contribution to $\lambda_i,h_i$ truncated at $n+1$.
+If $\lambda_i+h_i>n$, the corresponding square in $J$ pays at
+least one. Removing that square leaves a CP computation for the other
+terms. To subtract one from the removed square put
+$X=\lambda_i+h_i-n-1$. On this cell $X$ is a sum of nonnegative
+local functions and a nonnegative constant, by subtracting the
+truncated contributions first. Thus
+$(X+1)^2-1=X^2+2X$ has the required formula. Use $F+1$ as before.
+If $\lambda_i+h_i<n$ that square is a positive integer fixed on
+the cell and works directly.
+
+We are left with known labels in $[0,n]$, and in particular $C$ is
+known. Fix each copy count and the record count truncated at $k$.
+If some $r_i<k$ or $j<k$, use the corresponding floor $q^{r_i}$
+or $q^j$ with $F$ in interpolation and omit that floor from its
+charge computation. Otherwise the records and each vertex's copies
+have at least one whole occurrence, since the respective interiors
+are disjoint and there are at most $k-1$ boundaries. The first
+whole occurrence in each list is chosen by local tests.
+
+For labels not constituting an admissible string the section at $C$
+is empty. If the string $b$ is admissible and $b\ps a$, use the
+given section bound $T_b$. In either situation a selected whole
+record is local and contributes at least
+\[
+           \epsilon=\min\{1,\ s^{2D_0},\ q^{T_b}\},
+\]
+using $T_b=0$ for the empty section. Indeed a wrong code incurs an
+integer square, a nonzero polynomial at the right code has absolute
+value at least $s^{D_0}$, and a zero at the right code has output
+$t_\nu\le T_b$. Remove this record's contribution, use $F+\epsilon$
+by interpolation and restore the unused nonnegative local amount.
+
+Finally suppose $b$ is admissible and $b\not\ps a$. Assign each
+vertex to the slot of its chosen whole copy. If each pair of
+different labels was assigned to different readers, consecutive
+vertices would be assigned to distinct slots and the assignments
+would exhibit $b\ps a$. So some two vertices $i,h$ with distinct
+labels have chosen copies in one reader, possibly in distant slots.
+For those copies, with indices $c,c'$, the reader knows
+\[
+  y=\frac{u_{ic}-u_{hc'}}{\lambda_i-\lambda_h},\qquad
+  y-U=\frac{D_i-D_h+D_{ic}-D_{hc'}}{\lambda_i-\lambda_h}.
+\]
+All coefficients have modulus at most one. The four corresponding
+charges can be removed as above. They have bounded separated
+expressions since the labels and vertex indices are fixed, the
+master sines separate by angle addition and the two copies are
+locally known. Lemma~\ref{lem:slope} finishes the proof.
+
+This gives an effective upper bound using only the finite list
+$\mathcal D(a)$. In particular there is no search for an upper bound
+on the witnesses $v_\nu$ for a finite enumerable section.
+
+
+\section{An obstruction on the exact pattern}\label{sec:lower}
+Fix an admissible $b=(\lambda_1,\ldots,\lambda_n)$. Consider one
+slot per vertex and one reader per distinct label, according to $b$.
+Give each label $\lambda$ just one angle triple $\theta_\lambda$.
+Its holder uses \emph{the same input on all returns}. Put
+$w_\lambda=\sin\theta_\lambda$ componentwise. Give the last two
+vertices two additional independent triples $\phi,\psi$ respectively.
+Their readers differ. In the notation of \eqref{eq:diff} use
+$u_i=w_{\lambda_i}$ and $Z=\sin\psi-\sin\phi$.
+Set
+\begin{equation}\label{eq:kernel}
+           K_b=F(U,Z)+H\sum_{i=1}^n
+                \|w_{\lambda_i}-w_0-\lambda_i U\|^2,\qquad
+                U=w_1-w_0.
+\end{equation}
+Here canonical naming forces $\lambda_1=0,\lambda_2=1$.
+
+\begin{lemma}\label{lem:hard}
+The CP widths of $K_b$ are unbounded on finite product grids.
+For every $d$ one can compute a grid of rational circle inputs and
+a rational $\epsilon>0$ on which $K_b+c$ has width greater than
+$d$ for every $c\in[0,\epsilon]$.
+\end{lemma}
+\begin{proof}
+Suppose a common width bound exists. By the compactness and
+semialgebraic selection argument of \cite[Section 6]{readers},
+the kernel is a sum of real analytic squares on a product of
+dense open subsets of the individual reader tori. For precision,
+on each finite grid normalize the sum of a maximum-volume basis
+of reached columns at every cut to the identity on its support.
+This bounds the columns by identity and each map's image of identity
+by $d^2 I$. The last effect has trace bounded by $d^2$ times the
+entry bound. Compactness gives common factors. For each reader
+replace its factors by the minimum-norm choices satisfying the
+same bounds and a finite basis of the linear readings with other
+inputs fixed. The targets are polynomials on circles. Quantifier
+elimination gives semialgebraic choices, whose Choi square roots
+are real analytic on dense open sets by stratification.
+
+Set all $\theta_\lambda$ equal and set $\phi=\psi$. This locus
+projects openly onto each reader's entire input space, because
+there is only one $\theta$ per label and no reader receives both
+additional triples. Choose a point in the analytic patches with
+all cosines nonzero. Locally vary
+\[
+                 w_\lambda=w_0+\lambda u,\qquad
+                      \sin\psi=\sin\phi+z
+\]
+keeping $w_0$ and $\phi$ fixed. These variations lift analytically
+on the circle patches by the inverse function theorem. All penalties
+in \eqref{eq:kernel} disappear exactly, leaving $F(u,z)$. Its
+lowest homogeneous part would be a sum of polynomial squares, which
+contradicts \eqref{eq:choi}.
+
+The same compact bounds prove closedness of width at most $d$
+on each fixed finite grid. Hence some finite grid still violates
+this bound after small perturbations of all inputs and a sufficiently
+small nonnegative constant shift. Rational circle points are dense.
+Search finite such grids and positive dyadic tolerances by the
+semialgebraic test, quantifying over the whole shift interval.
+\end{proof}
+
+Suppose $t\ge1$ belongs to $S_{e,\code(b)}$. At each vertex use
+$h_i=n-\lambda_i$ and the true nonzero jump
+$d_i=\lambda_i-\lambda_{i-1}$ for $i\ge2$.
+Use $t$ records, all identical and correct for the given output $t$,
+with their witnessing integers, placed before the vertex data
+in the first slot. Use $t$ copies of the actual first triple at
+each vertex. Fix the unused $v'_i$ to zero. After removing the
+positive factor $\delta\alpha^L$, which separates across slots,
+the reading is
+\[
+                            K_b+(n+1+t)q^t .
+\]
+Indeed all jumps, label slacks, copy discrepancies, code mismatches
+and polynomial errors vanish. By density of the angle multiples
+and closedness, a bound on the width of the accumulator at $b$
+holds for this shifted kernel on every finite grid.
+
+For any $a$ with $b\ps a$, a width bound at $a$ gives a computable
+width bound at $b$ by empty insertions followed by grouping the
+selected readers. In particular the argument allows the same
+angle data at distinct selected occurrences even if those occurrences
+had different readers before grouping. Group first, then impose the
+common input on the grouped reader. Without this order, repeated
+positions in the diagonal argument could obstruct open projection.
+For the new width bound apply Lemma~\ref{lem:hard} and compute
+$B$ large enough that $(n+1+t)q^t\le\epsilon$ for all $t\ge B$.
+The construction of $B$ uses only $a,b,d$. This proves the lower
+implication for the accumulator.
+
+\section{From the accumulator to one stationary law}
+\begin{proof}[Proof of Theorem~\ref{thm:prices}]
+Apply the three-letter construction of \cite{three} to the command
+accumulator. The forward conversion of term bounds there is
+effective: at a fixed number of slots, partition by the finite
+control at the boundaries, allowing each slot to use its own list
+of internal paths. Each completed computation crossing a boundary
+uses one outcome of the accumulator applied to the strings of
+commands read in the respective slots, with empty strings elsewhere.
+There are at most as many such computations as boundaries. The
+rest are local factors. Multiply their separated-square formulas,
+implement them by CP maps and sum each reader's factors over its
+paths. This is a computable bound from Section~\ref{sec:upper}.
+In the reverse direction the equal-length panel of
+\cite[Section 3]{three} realizes the response by reader-local
+rescalings and entrywise limits on every finite grid with no
+increase in width. This proves \eqref{eq:price} with both effective
+conversions.
+
+The visible linear presentation is polynomial in $s$ by the
+explicit branch formulas of \cite[Section 2]{three}. In the positive
+version, the physical aggregate itself is independent of $s$.
+Indeed the only variable readings occur at a successful termination.
+At the second letter the two outcomes are used in one order, at the
+third in the opposite order and with exactly the same coefficient.
+The sum is independent of the test. The fixed input density obtained
+from the aggregate in that proof is therefore constant and rational.
+Thus the polynomial-family assertion holds for instruments including
+their starting densities.
+
+Finally apply the binary marker transfer with payloads
+$0000,0010,0100$ between markers $11$ as in \cite[Section 6]{three},
+starting at a sufficiently small fixed three-letter tolerance.
+Initial buffer pieces are fixed combinations of the stationary
+density and its one-letter images, so polynomial dependence persists.
+The upper proof on buffer paths adds only finite boundary data,
+identity steps and resets at the current mass. Use the visible stationary
+flag mixture at each reset and in computing initial pieces. This
+gives the same probabilities as the physical stationary lift and
+fits the same finite-control calculation. The reverse proof sums
+over initial padding on one slot and uses the cylinder identity,
+again with no increase in the hypothesized width. The lower panel
+of \cite{three} allows the first slot one letter shorter than
+the rest as required. All constants and dimensions are independent
+of $e$.
+\end{proof}
+
+\paragraph{Checks and dependencies.}
+The companion \path{profiles_check.py} tests collisions, the
+integer codes and slack rules, and the exact slope identities.
+The squared arithmetic test with repeated records and its output
+rather than witness penalty come from \cite[Sections 3--5]{bounds}.
+Here it is the \emph{whole reader string} that supplies the section
+index. The chronological break in \eqref{eq:choi} needs only two
+early positions and two late positions, sharing one position
+when $n=3$. This avoids any increase of register size with the
+length, interleaving or number of names of the chosen string.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{readers} \emph{Who reads which words? All patterns of infinite
+quantum width in a stationary law}, companion \path{readers.tex}.
+\bibitem{three} \emph{Three letters suffice}, companion \path{three.tex}.
+\bibitem{bounds} \emph{Finite quantum memory with no computable bound},
+companion \path{../complexity/bounds.tex}.
+\bibitem{choi} M.-D. Choi, Positive semidefinite biquadratic forms,
+\emph{Linear Algebra Appl.} \textbf{12} (1975), 95--100.
+\bibitem{dpr} M. Davis, H. Putnam and J. Robinson, The decision
+problem for exponential Diophantine equations, \emph{Ann. of Math.}
+(2) \textbf{74} (1961), 425--436.
+\bibitem{mat} Yu. V. Matiyasevich, Enumerable sets are Diophantine,
+\emph{Soviet Math. Dokl.} \textbf{11} (1970), 354--358.
+\end{thebibliography}
+\end{document}

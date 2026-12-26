@@ -1,0 +1,504 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ps}{\preccurlyeq}
+\newcommand{\I}{\mathcal I}
+\setlength{\emergencystretch}{1em}
+\title{Two letters and two omitted sites\\[2pt]
+\large A binary representation theorem for experiments on words}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-2em}
+\begin{abstract}
+Two omitted letters can erase a computation on an arbitrary number
+of word inputs. We compile every bounded finite linear experiment
+with a binary response into a stationary two-dependent binary process,
+arbitrarily close to a fair coin in every prediction. The experiment
+can be recovered by rescaled cylinder probabilities on equal lengths.
+Conversely, at each fixed grouping of words into readers, bounds on
+the two response tables give bounds on every grouped table of the
+process. All effective profiles of infinite quantum width can thus
+be realized at the least possible dependence range on a binary
+alphabet, simultaneously at all bounded multiplicative distortions.
+The construction uses alternating scales for an active calculation.
+On pairs used for padding, the calculation travels at exactly the
+growth rate of the background, even on arbitrarily long runs.
+\end{abstract}
+
+\section{The representation theorem}
+Use the conventions of \cite{three}. A finite linear experiment on an
+alphabet $\Gamma$ of $D\ge1$ commands specifies a real vector $v$,
+linear maps $T_i$ and a reading $h_0$ with
+\[
+                f(w)=h_0 T_w v\in[0,1],\qquad T_{uv}=T_vT_u .
+\]
+The responses are $f$ and $1-f$. A normalized positive implementation
+uses a density matrix, positive trace-preserving maps and an effect
+between zero and identity. For a completely positive (CP) implementation
+all maps must be CP. A classical one uses probabilities and stochastic
+transitions. Finite direct sums are allowed.
+
+A reader assignment $a=a_1\ldots a_k$ assigns one word slot to each
+occurrence of each name. A reader receives one tuple of words, namely
+the words for all its slots. On a product of finite lists of such
+tuples take the table $g(w_1\cdots w_k)$ of a nonnegative series $g$.
+The CP width of a table is the minimum size in a factorization by
+a positive semidefinite state, CP maps and a positive effect in order
+of first appearance of the readers. Each factor uses only the tuple
+of its reader. There is no normalization, and one reader costs one.
+Write $W_g(a;C)$ for the supremum over lists of the least width
+achieving a table between $1/C$ and $C$ times this table, for
+$1\le C<\infty$. In $E_g(a;C)$ all words on a grid have one common
+length. Classical widths use nonnegative factors.
+
+\begin{theorem}\label{thm:binary}
+Given an experiment and $\eta>0$, one can construct a stationary
+binary law $P$ with a finite linear presentation, independent across
+any gap of two omitted letters, with full support and all predictive
+probabilities in $[(1-\eta)/2,(1+\eta)/2]$. For CP widths and for
+classical widths, simultaneously for all $a$ and $C$,
+\begin{equation}\label{eq:lower}
+ \max\{W_f(a;C),W_{1-f}(a;C)\}\le E_P(a;C)\le W_P(a;C).
+\end{equation}
+If both response widths at $C=1$ are finite, $W_P(a;1)$ is bounded
+computably in them, $a$ and $D$. A normalized positive, CP or
+classical implementation gives a stationary instrument of the same
+kind. These constructions preserve rationality. A polynomial dependence
+on a parameter in the final test alone gives polynomial data in the
+law and in the corresponding stationary instrument, including its
+initial state.
+\end{theorem}
+
+\begin{corollary}\label{cor:profile}
+The profile and price theorems of \cite{profiles,distortion} hold on
+a binary alphabet with dependence range at most two. This is the
+least uniform range possible, even restricting to positive instruments.
+There is no assertion of exactly fair one-letter marginals.
+\end{corollary}
+
+More explicitly, order assignments by $b\ps a$ when, after contracting
+adjacent repetitions, $a$ has a subsequence of the length of $b$
+whose equalities imply those of $b$. For any uniformly $\Pi^0_2$
+sequence of upward sets excluding one reader, there is a computable
+sequence of such laws whose assignments of infinite width are exactly
+these sets, for either width $E$ or $W$ simultaneously at all finite
+distortions. Here $\Pi^0_2$ denotes a universal integer followed by
+an existential integer and a computable predicate. Exclude additionally
+two successive distinct readers to obtain positive instruments. One
+fixed-dimensional rational polynomial family suffices for all the
+sequences, as in \cite{distortion}. The target width in this assertion
+is CP width.
+
+\section{Physical paths and signed coordinates}\label{sec:physical}
+Take a rational $0<\epsilon<\min(\eta,1/8)$ and set
+\[
+ l=1-\epsilon,\quad h=1+\epsilon,\quad c_\sigma=1+\sigma\epsilon
+ \quad(\sigma=\pm1),\qquad
+ \beta=1/4,\quad r=1/100,\quad \gamma=(1-\beta)/8.
+\]
+Use letters $A,B$. In unscaled units each letter takes the mass
+and sign of a unit input of sign $\sigma$ to
+\[
+\begin{array}{c|cc}
+              & \text{total mass}&\text{default output sign}\\ \hline
+          A   & c_\sigma &-\sigma\\
+          B   & c_{-\sigma}&\sigma .
+\end{array}
+\]
+The actual matrices will be divided by two. Except for a binary
+test every branch uses the default sign. A passive flag of each
+sign is available.
+
+The other states carry a finite control and an accumulator. A unit
+live vector $w$ holds a reached accumulator state, its control and a
+scalar one, using the trace for this scalar in a physical
+implementation. The control starts at $w_0$ with fresh accumulator.
+From $w_0$ it ignores the first letter and enters a parser. At a
+parser state it either consumes the current letter and continues,
+possibly applying an accumulator command, or tests the response
+$g=f$ or $1-f$ on the command word so far. The decision to test
+and the choice of response depend on the previous control alone,
+irrespective of the letter being consumed. Syntax errors enter a
+continuing state in which there can never be a test. The exact
+language is given below.
+
+There are two phases, $X$ and $Y$. Both allow ordinary live
+vectors. Phase $Y$ has an additional isolated state $\dagger$,
+without a register. The following rules give branch masses on a
+unit input. In every case send any unused mass to the passive flag
+of the default sign.
+
+\begin{enumerate}
+\item On $B$, from either a passive flag or any $X$ state, launch
+$X(w_0)$ with mass $r/c_\sigma$.
+\item On an ordinary $Y(w)$ pass the full mass to $X(w)$,
+without reading the letter into the parser. On $Y(\dagger)$ the
+only special branch is a launch of $X(w_0)$ on $A$ with mass
+$7r/c_{-\sigma}$.
+\item On $X(w_0)$ continue to the ordinary $Y$ state after ignoring
+the letter, with mass $\beta c_\sigma$ for either letter.
+\item On $X$ with a continuing parser, send the updated parser to
+ordinary $Y$ with mass $c_\sigma$ for $A$ and $\beta c_\sigma$
+for $B$. On $B$ also send $\gamma c_\sigma$ to $Y(\dagger)$.
+\item On $X$ at a test, send $\beta c_\sigma g$ to the passive
+flag of the \emph{opposite} of the default sign. This uses a test
+of total mass $\beta c_\sigma$ with the other outcome going
+to the default flag.
+\end{enumerate}
+The first rule is additive to all the $X$ rules. There is always
+room, since on $B$
+\[
+ (\beta+\gamma)h<l/2,\qquad r/l<l/2
+\]
+and $7r/l<l$. These are genuine nonnegative paths even if the
+accumulator is only a signed linear experiment. Along each path
+the actual accumulator contains a reached vector, so every
+response used is a probability.
+
+We exhibit a small linear projection of these paths. In coordinates
+$(m,z,x,y)$, let $\tau$ read $m$. The unit columns are
+\begin{align*}
+ P_\sigma&=(1,\sigma,0,0),\\
+ X_\sigma(w)&=(1,\sigma,\sigma c_\sigma w,0),\\
+ Y_\sigma(w)&=(1,\sigma,0,\sigma w)
+                      \quad(w\text{ ordinary or }\dagger).
+\end{align*}
+Write $y_o$ for the ordinary part and $y_d$ for the $\dagger$
+coordinate. Write $u$ for the ordinary live mass functional, so
+$u(w)=1$ on a unit live vector, and put $s(y)=u(y_o)+8y_d$.
+Let $R_A,R_B$ on the $X$ register give the continuing outputs
+in $Y$, \emph{dividing} branch masses by $c_\sigma$ and suppressing
+signs. For instance if $w$ is a continuing parser vector,
+\[
+     R_A w=w'_A,\qquad R_B w=\beta w'_B+\gamma\dagger
+\]
+with $w'_i$ the updated vector. On $w_0$ both maps give $\beta$
+times the first parser vector. At a test both maps vanish.
+Define $\psi$ to be $\beta g$ on a unit vector due for a test
+and zero elsewhere. These are linear rules on the control
+direct sum, with constants implemented by $u$. They satisfy
+\begin{equation}\label{eq:zero}
+              s(R_B-R_A)=0,\qquad (R_B-R_A)w_0=0.
+\end{equation}
+The first identity uses $\beta+8\gamma=1$. It holds on the whole
+register since ordinary continuations preserve the scalar coordinate.
+
+The unscaled projected matrices are, in the same coordinate order,
+\begin{align}
+ A(m,z,x,y)&=\big(m+\epsilon z,\ -z-\epsilon m+2\psi(x),\notag\\[-4pt]
+   &\hspace{29mm} -hl\,y_o-7r y_d w_0,\ -R_A x\big),\label{eq:A}\\
+ B(m,z,x,y)&=\big(m-\epsilon z,\ z-\epsilon m-2\psi(x),\notag\\[-4pt]
+   &\hspace{29mm} hl\,y_o+r(z-u(y_o)-y_d)w_0,\ R_B x\big).\label{eq:B}
+\end{align}
+Indeed the full mass on passing from ordinary $Y$ to $X$ gives
+$c_\sigma c_{-\sigma}=hl$ for either letter. The $B$ launch
+is absent precisely in phase $Y$. The test changes the signed
+mass by twice the mass of the flipped branch with the indicated
+sign. This verifies both matrices on all the unit columns.
+
+Write $M=(A+B)/2$. By \eqref{eq:zero},
+\begin{align}
+ M(m,z,x,y)&=\big(m,-\epsilon m,\tfrac r2(z-s(y))w_0,
+                      \tfrac12(R_B-R_A)x\big),\notag\\
+ M^2&=e\tau,\qquad e=(1,-\epsilon,-r\epsilon w_0/2,0).
+                                      \label{eq:reset}
+\end{align}
+Thus $Me=e$. Use $e$ as the initial state. It has the physical
+decomposition
+\begin{equation}\label{eq:initial}
+       (l/2)P_+ + (h/2-t)P_- + tX_-(w_0),\qquad
+                      t=r\epsilon/(2l).
+\end{equation}
+The law is stationary and independent across two omitted letters
+by \eqref{eq:reset}. The physical rules give the required prediction
+bounds and full support. Its marginal probability of $B$ is
+$(1+\epsilon^2)/2$.
+
+For a normalized implementation, take separate copies for every
+control and sign, with scalar blocks for flags and $\dagger$.
+Each rule acts on a full block using trace for replacement.
+Off-diagonal blocks are discarded. Tests use the given two
+effects with a nonnegative remainder. This yields a positive
+instrument, CP or classical when specified. The aggregate
+preserves trace and is independent of the test, because the two
+letters pay the same opposite displacements to the flags. Take
+the Ces\`aro limit under this aggregate starting at
+\eqref{eq:initial}. It projects to $e$ and is stationary. It is
+rational for rational data, since a positive trace-preserving map
+has bounded powers by positive and negative decomposition, so this
+limit is projection onto the kernel along the image of identity
+minus the aggregate. In particular the initial state is constant
+when only the test varies. The polynomial assertion follows from
+the rules and \eqref{eq:A}--\eqref{eq:B}.
+
+\section{An equal-length experiment}\label{sec:panel}
+Number the commands from $1$ to $D$. After the ignored letter at
+$w_0$, the parser recognizes
+\begin{equation}\label{eq:logical}
+ A BB\quad A^j B\quad
+     (A^{t_1}B)\cdots(A^{t_n}B)\quad BB ,
+         \qquad j=2,3,\qquad t_i\ge4.
+\end{equation}
+The next parser step is the test, on either letter. The selector
+$j=2$ requests $f$ and $j=3$ requests $1-f$. Runs $t_i=4,\ldots,D+3$
+apply commands $t_i-3$, and all longer runs are the identity.
+The closing $B$ of a data block applies its command. Another $B$
+after a selector or completed block announces the final two
+$B$'s. All errors persist forever without a test. This uses
+$O(D+1)$ controls with an absolute constant.
+
+For a logical word $V$ of \eqref{eq:logical}, put $\widehat V$
+for its physical encoding by $A\mapsto AA$, $B\mapsto BA$.
+Use an even number $n$ of data blocks, and transmit the physical
+word
+\begin{equation}\label{eq:physical}
+           B^N\quad AA\quad\widehat V\quad B\quad B^J
+                \qquad (N\ge4,\ J\ge1).
+\end{equation}
+The intended launch is on the last $B$ of the prefix $B^N$.
+The $AA$ after the prefix consumes the ignored letter and
+the first passage through $Y$. The single $B$ before $B^J$ is
+the test. In this arrangement all logical steps are in phase $X$.
+
+\begin{lemma}\label{lem:unique}
+Every test on every path from \eqref{eq:initial} in
+\eqref{eq:physical} comes from the intended launch and occurs on
+the indicated test letter. There is no test on either tail.
+\end{lemma}
+\begin{proof}
+A computation that tests must continue from its launch through
+ordinary $Y$ states. Its parser therefore sees letters of only
+one parity. On the parity opposite to the intended one, the full
+subsequence is an initial run of $B$'s, a run of $A$'s and a
+final run of $B$'s. It cannot contain $ABB$ followed by the $A$
+required by the selector. On the intended parity the subsequence
+is a run of $B$'s followed by the ignored $A$, the logical word
+and then only $B$'s. In the logical word, $ABB$ followed by $A$
+occurs only at the start. Indeed all $B$'s after the header are
+isolated until the final group, which has no further $A$.
+Thus the first letter read by a successful parser has a unique
+position. Its launch must have occurred exactly three physical
+letters earlier, at the last prefix $B$.
+The initial $X_-(w_0)$ cannot serve in its place. Deterministic
+parsing then forces the indicated test.
+\end{proof}
+
+Let $p$ be one plus the number of logical $A$'s, counting also the
+ignored $AA$ pair, and $q=n+5$ the number of logical $B$'s.
+The latter is odd. We compute with unscaled masses. Until the test,
+every path from each initial sign has the same sign at each time.
+Each $AA$ preserves it and contributes the factor $hl$ in total
+mass. Each $BA$ flips it and contributes $c_{-\sigma}^2$
+for incoming sign $\sigma$. In particular paths from initial
+sign $-$ reach the test at sign $+$.
+
+Let $L_N$ be the mass launched at the last prefix $B$ from
+initial sign $-$, including the initial weight in \eqref{eq:initial}.
+All this mass is in $X_-(w_0)$. Then
+\begin{equation}\label{eq:launch}
+             \frac{r}{4l}\le h^{-N} L_N\le \frac{r}{2l}.
+\end{equation}
+Indeed the total mass from that initial sign just before launch is
+$(h/2)h^{N-1}$. At most half is in $Y$, since only $X$ can go
+there on $B$ and its outgoing mass to $Y$ is at most
+$(\beta+\gamma)h<l/2$. On all remaining mass the launch rate
+is $r/l$. In particular $L_N$ depends only on $N$ and the fixed
+construction, independently of every word in the experiment.
+
+Now follow just this launch until the test, discarding a path as
+soon as it leaves the intended computation. The ignored $AA$ has
+continuation weight $\beta hl$. Every subsequent $AA$ has full
+weight $hl$. The successive $BA$ pairs have continuation weights
+$\beta c_{\sigma_i}^2$, with $\sigma_i=(-1)^i$ for $1\le i\le q$. Indeed
+$X$ continues on $B$ with weight $\beta c_{\sigma_i}$, then
+$Y$ passes through $A$ with weight $c_{\sigma_i}$. At the test
+the flipped branch has weight $\beta h g$. The total mass from
+initial sign $-$ with sign $-$ just after the test is consequently
+\begin{equation}\label{eq:signal}
+ U_{N,p,q}\,g,\quad
+ U_{N,p,q}=L_N (hl)^p\beta^2 h
+             \prod_{i=1}^q(\beta c_{\sigma_i}^2).
+\end{equation}
+No other branch from that initial sign can have this sign at
+that time, by Lemma~\ref{lem:unique}.
+
+Division of the probability of \eqref{eq:physical} by
+\[
+  2^{-|\text{physical word}|}\,U_{N,p,q}\,h^J
+\]
+therefore gives $g$ up to a nonnegative error bounded by
+\begin{equation}\label{eq:error}
+        K_q\big((l/h)^J+(l/h)^N\big)
+\end{equation}
+for a finite constant depending only on $q$ and the fixed construction.
+Indeed residual mass from initial sign $-$ grows at rate $l$ on
+the final run. Its total before that run is at most
+$h^N(hl)^p h^{2q+1}$. The mass from initial sign $+$ before
+that run is at most $l^N(hl)^p h^{2q+1}$ and grows at most at
+rate $h$ thereafter. Use \eqref{eq:launch} and \eqref{eq:signal}.
+The cancellation of $(hl)^p$ in this estimate is essential.
+In particular $p$ can grow much faster than either tail.
+
+
+\paragraph{Padding on a fixed product of lists.}
+Choose $N$ even and $J$ odd. Assign each word to its own data
+blocks. For every slot fix an even block count larger than the
+largest word length there and fill any remaining blocks with
+identities. This fixes $n$ and $q$ across the grid, independently
+of the two tails. Give the prefix through the selector to the
+first slot and the final two encoded $B$'s, test and tail to the
+last. Every slot now has even physical length. In each slot at
+least one identity run can be increased arbitrarily, contributing
+two physical letters per extra logical $A$. Thus all slots can
+have any sufficiently large common even length. This fixes $p$
+as well, for a given choice of tails and length. Each encoding
+depends only on the corresponding word, and the scaling is common.
+
+Send $N,J$ to infinity and choose a common length each time.
+By \eqref{eq:error} the rescaled tables tend to the selected
+response table. A width bound on the distorted tables survives
+these rescalings and the limit. Indeed on a finite grid the
+approximating entries are bounded, so pass to an entrywise
+convergent subsequence, then use closedness of bounded CP or
+classical width \cite[Section 6]{readers}. This proves
+\eqref{eq:lower}.
+
+\section{All words and one memory}\label{sec:upper}
+We record a slightly stronger converse. For $k$ slots and finite
+$W_f(a;C),W_{1-f}(a;C)$ there is a computable bound on
+\begin{equation}\label{eq:upper}
+                     W_P(a;C^{k-1})
+\end{equation}
+in the two widths, $D$ and $a$ alone.
+
+Expand the physical paths of Section~\ref{sec:physical}, using
+the two test outcomes as separate branches. A path has a finite
+control consisting of sign, phase, parser state or flags. Only
+completed computations have a charge besides the scalar branch
+weights. Each charge is $f$ or $1-f$ of the command word of that
+computation. The initial active state, if present, starts fresh.
+Leaving a computation through $\dagger$ or replacing it by a new
+launch uses no charge.
+
+Fix the control at every slot boundary. Enlarge each reader input
+by a choice of an internal path in each of its words, respecting
+the boundary conditions. On these lists partition locally by the
+fate of an incoming computation (continued, discarded or tested,
+with response type) and by whether an outgoing computation was
+launched inside. Include a new computation at the initial
+boundary if prescribed by \eqref{eq:initial}. The number of such
+partitions is bounded using the finite control and $k$. Charges
+entirely inside a word can be paid exactly by a local scalar.
+The remaining completed computations each cross a boundary,
+and no two use the same boundary, so there are at most $k-1$.
+Their spans are determined on each product cell. For each such
+computation the commands it reads are a concatenation of local
+strings, placing a command in the slot of its closing $B$ and
+using empty words elsewhere. Therefore its charge admits the
+stated approximation on the enlarged lists with the original
+reader assignment.
+
+Take the product of the approximating tables by tensoring their
+factors. Multiply the local scalars and use indicators of the
+local partitions. The distortion is at most $C^{k-1}$. For each
+reader and fixed original input sum its factor over the allowed
+choices of its local paths. By multilinearity this sums the
+approximants without further loss. Sum over boundary controls
+and finite partitions by direct sums. All sizes are computably
+bounded since the number of controls is $O(D+1)$. This proves
+\eqref{eq:upper} and finishes Theorem~\ref{thm:binary}.
+
+
+One can also ask for a single memory working chronologically,
+rather than separate reader factorizations. For a series $g$
+write $d(g)$ for the minimum size of a fixed realization with a
+positive initial column, fixed letter maps and a positive final
+functional, with no normalization conditions. Write $d_{\rm stat}$
+for stationary instrument size and $d_{\rm date}$ for the least
+size sufficient on all finite horizons with the maps allowed to
+vary by date and horizon. Use any one of the positive, CP or
+classical conventions throughout, allowing infinite values.
+
+\begin{theorem}\label{thm:global}
+For the very same binary law, putting $d=\max(d(f),d(1-f))$,
+\[
+              d\le d_{\rm date}(P)\le d_{\rm stat}(P)
+                         \le K(D+1)d
+\]
+with an absolute constant $K$.
+\end{theorem}
+\begin{proof}
+Use the return lemma of \cite[Section 5]{three}. For each number
+of chronological slots, offer one command or the empty word in
+every slot. Group the date-dependent instruments into the common
+lengths of Section~\ref{sec:panel}, and take the limit for each
+response. This gives the chronological table of that response in
+width $d_{\rm date}(P)$, since the positive convention also has
+closed bounded width with the order fixed. The return lemma gives
+the first inequality. The middle one is immediate.
+
+For the last, take the direct sum of the two response realizations,
+using the sum $H$ of their final functionals for mass. Every input
+word takes the initial column to a column of $H$-mass one. In
+the physical rules replace active trace by $H$ and the two test
+effects by the two functionals. Thus also the branch to $\dagger$
+uses $H$. All maps have the required positivity properties, and
+each actual computation still follows an accumulator word with
+mass one before applying its branch weight. Starting at the
+mixture \eqref{eq:initial}, this realizes $P$ with the new
+unnormalized maps in the claimed size. Apply the normalization
+argument of \cite[Section 5]{three} on the joint support of
+reached columns. A fixed positive effect obtained by Ces\`aro
+averaging gives the required trace after congruence and compression.
+A stationary initial state follows by a second Ces\`aro average.
+Neither step increases the size.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:profile}]
+Take the experiments of \cite{distortion} before the stationary
+completion. They have a parameter appearing only in their final
+test. On each assignment the finite bounds in that proof are for
+both exact responses, and its converse recovers the section bounds
+from any finite distorted bound on the designated response.
+Apply \eqref{eq:lower} and \eqref{eq:upper} with the same polynomial
+family of experiments. This preserves both price assertions and
+gives all the profiles with the stated predictions.
+
+For optimality, every stationary one-dependent binary law is
+reversible. Probabilities prescribing ones on a finite set factor
+over the consecutive components of that set, so are unchanged by
+reversal. Inclusion-exclusion gives every cylinder. Reversing the
+individual words and reordering the factors in a bounded expansion
+by squared sums of products preserves bounded CP width, also at
+any fixed distortion \cite{readers,three}. Thus such a law cannot
+give the upward set of $0102$, since its reversal $2010$ does
+not lie in that set. This set excludes two successive distinct
+readers and is therefore available even for positive instruments
+at dependence range two.
+\end{proof}
+
+\paragraph{Checks.}
+The accompanying \path{two_check.py} tests the physical projection,
+the two-step identity, uniqueness of the test, signal mass and
+equal-length padding by rational arithmetic on finite examples.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{three} \emph{Three letters suffice},
+companion \path{three.tex}.
+\bibitem{readers} \emph{Who reads which words? All patterns of
+infinite quantum width in a stationary law}, companion \path{readers.tex}.
+\bibitem{profiles} \emph{All effective profiles of quantum word
+experiments}, companion \path{profiles.tex}.
+\bibitem{distortion} \emph{Quantum word experiments at arbitrary
+bounded distortion}, companion \path{distortion.tex}.
+\end{thebibliography}
+\end{document}

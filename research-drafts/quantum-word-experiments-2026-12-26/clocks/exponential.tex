@@ -1,0 +1,736 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ps}{\preccurlyeq}
+\newcommand{\I}{\mathcal I}
+\setlength{\emergencystretch}{1em}
+\title{Exponential quantum width under exponential distortion\\[2pt]
+\large A polynomial obstruction in fixed dimension}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-2em}
+\begin{abstract}
+We construct a fixed nonnegative polynomial whose two-party
+tables on grids of mesh $2^{-n}$ have positive semidefinite
+rank $2^{\Omega(n)}$, even allowing entrywise distortion
+$2^{\Omega(n)}$ and positive shifts of the order of the mesh.
+The unperturbed tables have bounded ordinary rank. Approximating
+the set of separable states of a fixed $28$ by $28$ bipartite
+system to Hausdorff error $\epsilon$ requires a semidefinite
+lift of size $\Omega(\epsilon^{-1/5000})$.
+The proof smooths the two factors along separate planes and
+replaces each averaged matrix locally by a polynomial. Cholesky
+entries have bounded algebraic complexity on lines, giving a
+common region for a controlled second-order expansion without
+any lower bound on the nonzero eigenvalues.
+For stationary sources, every successive increase in the number
+of word slots can take bounded quantum width to exponential
+width at exponential distortion, already in one family of binary
+two-dependent laws with fixed-size positive matrix instruments.
+\end{abstract}
+
+\section{A fixed polynomial}
+Use cyclic indices in $\{1,2,3\}$ and put
+\begin{equation}\label{eq:F}
+ F(u,z)=\sum_i(u_i z_i)^2-2\sum_{i<j}u_i z_i u_j z_j
+                          +\sum_i(u_{i-1}z_i)^2 .
+\end{equation}
+It is nonnegative by the positive Choi map, as recalled in
+\cite[Section 3]{profiles}. Take $m=12$. On each block of four coordinates use the matrices
+\[
+ I_*(a,b,c,d)=(-b,a,-d,c),\qquad J_*(a,b,c,d)=(-c,d,a,-b)
+\]
+of left multiplication by the quaternion units $i,j$.
+Use them blockwise on $\R^m$ and define $\Phi(A)$ to have
+rows $A^\top,(I_* A)^\top,(J_* A)^\top$. They are orthogonal of
+equal length. Thus
+\begin{equation}\label{eq:slope}
+       \|\Phi(A)^\top\xi\|=\|A\|\,\|\xi\|\qquad(\xi\in\R^3).
+\end{equation}
+A packet is a tuple $P=(X,Z,A)$ of a three-vector and two
+$m$-vectors, with entries in $[-1,1]$. For packets $P_0,P_1$
+put
+\[
+ U(P_0,P_1)=X_1-X_0+\Phi(A_1-A_0)(Z_1-Z_0).
+\]
+
+Use two packets at each party and form
+\begin{equation}\label{eq:K}
+ K((P_0,P'_0),(P_1,P'_1))
+     =F\big(U(P_0,P_1),U(P'_1,P'_0)\big).
+\end{equation}
+
+\begin{theorem}\label{thm:grid}
+Take $\alpha=1/5000$.
+For every sufficiently small $\delta>0$ and any finite
+$\delta$-net of the input cube at each party, take any table $L$
+on their product with $L\ge0$ and $|L-K|\le\delta$ entrywise.
+Every table $T$ satisfying
+\[
+              \delta^\alpha L\le T\le \delta^{-\alpha} L
+\]
+has complex PSD rank greater than $\delta^{-\alpha}$.
+\end{theorem}
+
+Here a size $d$ PSD factorization has entries
+$\tr(Y_0Y_1)$ for positive semidefinite $d\times d$ matrices
+depending only on the respective party's input. This is
+precisely two-reader CP width. On a dyadic mesh, even $K+\delta$
+itself has ordinary rank bounded by a constant, by expanding
+the fixed polynomial into monomials. Theorem~\ref{thm:grid}
+gives polynomially growing PSD rank in the number of rows.
+
+
+\section{Controlling small denominators}
+
+Throughout, $d^{O(1)}$ allows an absolute multiplicative constant.
+The Euclidean dimension and the list of directions will be fixed.
+The two Cholesky factors in the next lemma are evaluated at
+\emph{different} positions. Their centers are required to agree.
+
+\begin{lemma}\label{lem:chol}
+Let $Q_0,Q_1$ be strictly positive Hermitian $d\times d$ polynomial
+matrices of degree at most four on the unit cube in $\R^6$, and write
+$Q_i=J_iJ_i^*$ with $J_i$ the lower triangular Cholesky factor.
+Suppose for all points $x,y$ of the cube
+\[
+               \tr(Q_0(x)Q_1(y))\le M_0^2.
+\]
+Fix a finite list of pairs of directions $v_0,v_1\in\R^6$.
+Outside a set of measure at most $1/2$, each center $W$ satisfies
+\[
+ J_0(W+\tau v_0)^*J_1(W+\tau v_1)
+    =\sum_{j=0}^2\tau^j P_j(v_0,v_1)
+                 + O(M_0 d^{16}|\tau|^3)
+\]
+simultaneously for all the given pairs and $|\tau|\le c d^{-3}$.
+Here $c>0$ depends only on the list. The coefficients are common
+Taylor polynomials homogeneous of the indicated degrees, and the
+error bound holds in Frobenius norm.
+\end{lemma}
+\begin{proof}
+For either matrix, the $(i,j)$ Cholesky entry for $i\ge j$
+equals the minor on rows $1,\ldots,j-1,i$ and the first $j$
+columns, divided by the square root of the product of the leading
+minors of sizes $j-1,j$. The empty minor is one. This follows by
+writing the minor using $JJ^*$. In particular \emph{a whole
+column uses the same denominator}. Thus each entry of the
+product on a line has form $p(\tau)/\sqrt{q(\tau)}$ with degrees
+$O(d)$ and $q$ a product of four leading minors on the two
+respective lines. The numerator can be complex. The denominator
+is strictly positive on the lines inside the cube.
+
+For each nonzero direction slice the cube by parallel lines.
+On each chord use the two endpoints and the real parts of
+\emph{all complex roots} of the leading minors along that line.
+There are $O(d^2)$ marks since each leading minor of size $j$
+has degree at most $4j$ and is positive on the chord. Delete the
+$\rho$-neighborhoods of these marks with $\rho=c_1 d^{-2}$,
+measured along the line. The volume removed summed over all the
+directions is at most $1/2$ for $c_1$ sufficiently small by
+slicing. These sets are measurable by real quantifier elimination.
+A zero direction contributes no roots or restrictions.
+
+For a retained $W$, on $|\tau|\le c d^{-3}$ the two line
+segments are inside the cube. The ratio $q(\tau)/q(0)$ is a
+product of $O(d)$ factors $1-\tau/\zeta$, where $|\zeta|$
+is at least a fixed multiple of $d^{-2}$ by the deletion.
+Therefore it and its reciprocal are bounded by constants on
+that interval. The derivatives through order three of
+$\sqrt{q(0)/q(\tau)}$ are bounded by $d^{O(1)}$, for instance by
+logarithmic differentiation of this product. The absolute value
+of every amplitude is bounded by $M_0$ since the squared
+Frobenius norm is the trace in the hypothesis. Consequently
+$|p(\tau)/\sqrt{q(0)}|\le O(M_0)$ there. The Markov inequality
+for univariate polynomials on an interval gives derivative bounds
+through order three of $M_0 d^{O(1)}$ for this normalized
+polynomial, by applying the inequality successively to real and
+imaginary parts. Quantitatively, for each order $j\le3$ this is
+$O(M_0 d^{5j})$ since the Markov factor uses degree squared
+and inverse interval length. The reciprocal square root of
+the normalized denominator costs $O(d^{3j})$ at the same
+order, using $O(d)$ roots and distance at least $c_0 d^{-2}$.
+The product rule, Taylor's theorem and summation
+over $d^2$ entries prove the lemma. All the derivatives come from
+one smooth two-input function at $(W,W)$, so the Taylor
+coefficients really are common to all the directions.
+\end{proof}
+
+\section{A quantitative smoothing argument}
+\begin{proof}[Proof of Theorem~\ref{thm:grid}]
+Suppose $T$ has a size $d$ factorization and
+$C^{-1}L\le T\le C L$, for $C\ge1$.
+Normalize the two PSD factors to hold the bounds
+\begin{equation}\label{eq:normal}
+                  0\le Y_i\le I,\qquad
+             \tr(Y_0 Y_1)=T/M,\qquad M=c_2 d^2 C .
+\end{equation}
+Indeed on the joint support of the first factors, conjugate a
+maximum-volume basis sum to the identity. Every first factor
+is bounded by it since the basis coordinates are bounded by
+one. The dual conjugate of a second factor has trace at most
+$d^2\max T$, using the basis sum. Divide it by $M$ with
+$c_2=1+\max K$. Compression and zero extension are harmless.
+The zero table is excluded by the positive values of $K$ and
+the net hypothesis.
+
+Extend each $Y_i$ to its entire cube by nearest-net selection
+with a fixed rule for ties, then by zero outside. On the cube
+the same bounds hold using a table within $c_3\delta$ of $K$,
+by the bounded derivatives of $K$. Take parameters
+$w,w'\in\R^3$ and $R,R',A_*,A'_*\in\R^m$ in small
+fixed open cubes about zero. For small displacements $u,z$
+use
+\begin{align*}
+ A_i&=A_*+iR,& X_i&=w+iu-\Phi(R)Z_i,\\
+ A'_i&=A'_*+(1-i)R',& X'_i&=w'+(1-i)z-\Phi(R')Z'_i .
+\end{align*}
+Choose the $Z_i,Z'_i$ independently with fixed smooth probability
+densities supported in small interior cubes. All inputs remain
+in the original cubes. The polynomial $K$ is now exactly $F(u,z)$
+for every choice of these variables. Average each $Y_i$ separately
+over its own two variables. Writing $\bar Y_i$ for these averages,
+independence gives
+\begin{equation}\label{eq:average}
+ \frac{F(u,z)-c_3\delta}{MC}
+ \le \tr(\bar Y_0\bar Y_1)
+ \le \frac{C(F(u,z)+c_3\delta)}{M}.
+\end{equation}
+
+
+\paragraph{Regularity in the common six variables.}
+Write $W=(w,w')$. We can fix all the slope and observed-matrix
+parameters so that each averaged factor as a function of its six
+position coordinates has $C^{4,1/4}$ norm at most $d^{O(1)}$
+after replacement on a null set. Here is the smoothing estimate,
+a variant of \cite[Lemma 3.1]{distortion}. Use Fourier transforms
+in the position vectors. At frequencies $\xi,\xi'\in\R^3$ the
+integral for each averaged entry, suppressing the party index,
+has the form
+\[
+ \int \widehat Y(\xi,\xi',Z,Z',A,A')\rho(Z)\rho'(Z')
+    e^{-i(\xi^\top\Phi(R)Z+(\xi')^\top\Phi(R')Z')}\,dZ\,dZ'
+\]
+with $\rho,\rho'$ the two fixed densities. Hold $A,A'$ fixed
+and integrate its squared modulus over bounded slope boxes.
+If $|\xi|\ge1$, enlarge the first slope domain to all of
+$\R^m$. The map $R\mapsto\Phi(R)^\top\xi$ has absolute
+Jacobian $|\xi|^m$ by \eqref{eq:slope}. Use Plancherel in $Z$.
+Do the same independently for $|\xi'|\ge1$ and $Z'$, using
+Cauchy--Schwarz on bounded variables for small frequencies.
+The resulting upper bound is
+\[
+ c_4(1+|\xi|)^{-m}(1+|\xi'|)^{-m}
+             \int |\widehat Y|^2\,dZ\,dZ'.
+\]
+Changing from the observed $A,A'$ to $A_*,A'_*$ with slopes
+fixed has Jacobian one. Integrating over these parameters and
+frequencies, Plancherel gives a constant bound on the squared
+Fourier norm with weight
+$(1+|\xi|)^m(1+|\xi'|)^m$, averaged over the parameters.
+Sum over both factors and all their entries and choose parameters
+with this sum $O(d^2)$.
+
+Since $m=12>2(4+1/4)+3$, Cauchy--Schwarz now bounds the Fourier
+$L^1$ norm weighted by $(1+|\xi|+|\xi'|)^{4+1/4}$ by $O(d)$
+entrywise. Fourier inversion gives four derivatives with the
+fourth H\"older of exponent $1/4$. The representatives are
+still PSD contractions. Furthermore \eqref{eq:average} holds
+for them everywhere in the indicated small open boxes. Indeed
+the map
+\[
+ (w,w',u,z)\longmapsto
+      \big((w,w'+z),(w+u,w')\big)
+\]
+is invertible, so replacement changes the inequalities only on
+a null set and continuity restores them everywhere.
+
+\paragraph{One expansion with a polynomial loss.}
+Put $t=\delta^{1/8}$ and take a common cube of side
+$T_0=t^{24/25}$ centered at zero in the six position variables.
+On that cube replace each averaged matrix by its Taylor polynomial
+of degree four at zero plus $2E I$, where $E=c_6 d^2 T_0^{17/4}>0$
+bounds the Taylor error in operator norm. This gives strictly
+positive polynomial matrices $Q_i$ with errors at most $3E$.
+The error in the trace of the product, at any two positions,
+is $O(d E(1+E))=O(d^5 t^{102/25})$. For arbitrary positions
+$x,y$ in the cube, the corresponding $u,z$ in \eqref{eq:average}
+have sizes $O(T_0)$. Since $F$ is quartic and $C/M\le1$, it
+follows that
+\[
+                  \tr(Q_0(x)Q_1(y))\le O(d^5 T_0^4) .
+\]
+The estimate for pairs of different positions will keep the
+amplitude error small.
+
+Apply Lemma~\ref{lem:chol} after scaling this cube to unit size.
+For displacements $(u,z)=t v$, $v=(u_v,z_v)$ in the finite list
+specified below, use the direction pairs $(0,z_v),(u_v,0)$.
+Choose any retained common center $W$, expressed back in the
+original units. Suppose $t/T_0=t^{1/25}\le c d^{-3}$, as we
+shall arrange. Then
+\begin{equation}\label{eq:amp}
+ J_0(W+t(0,z_v))^*J_1(W+t(u_v,0))
+                  =P(v)+O(d^{19}t^{51/25})
+\end{equation}
+where $P$ is a matrix polynomial of degree at most two in the
+real variables $v$. Indeed the error uses
+$T_0^2(t/T_0)^3=t^{51/25}$ and $16+5/2<19$. Its square has the same exponent
+$102/25$ as the product trace error. At every direction $v$
+with $F(v)=0$ on our list, the upper bound of
+\eqref{eq:average} and $\delta=t^8$ give
+\begin{equation}\label{eq:small}
+                      \|P(v)\|_F\le O(d^{19}t^{51/25}).
+\end{equation}
+
+\paragraph{The finite zero test.}
+Use the following fixed set of zeros. On each axis space $u=0$
+or $z=0$ take the grid $\{-1,0,1\}^3$. Include the pairs
+$(e_i,e_j)$ where $F=0$, and $(s,s)$ for every sign vector
+$s\in\{-1,1\}^3$. Any scalar polynomial of degree at most two
+vanishing on these sets vanishes also at
+$v_*=(e_1,e_2)$, where $F(v_*)=1$. Indeed the grids make the
+polynomial bilinear. The coordinate zeros leave only $u_i z_i$
+and $u_{i-1}z_i$. The three distinct sign characters $s_{i-1}s_i$
+are independent together with the constant, so every coefficient
+of $u_{i-1}z_i$ vanishes. This proves the assertion.
+It follows by linear algebra that evaluation at $v_*$ is a fixed
+linear combination of the listed zero evaluations on all degree
+at most two polynomials. Include $v_*$ in the list of directions.
+Applying the linear combination entrywise yields \eqref{eq:small}
+at $v_*$ too.
+
+But \eqref{eq:average} gives at that direction
+\[
+ \frac{t^4-c_3t^8}{c_2 d^2 C^2}
+       \ \le\ \|\text{left side of }\eqref{eq:amp}\text{ at }v_*\|_F^2+O(d^5 t^{102/25})
+       \ \le\ O(d^{38}t^{102/25}).
+\]
+For sufficiently small $\delta$ this requires
+$1\le c_5 d^{40} C^2 t^{2/25}$. If $d,C\le\delta^{-\alpha}$,
+then the expansion requirement $t^{1/25}\le c d^{-3}$ holds
+for small $\delta$ since $24\alpha<1/25$. But the last necessary
+inequality fails since $8\alpha(40+2)<2/25$.
+\end{proof}
+
+\section{Approximating separable states}\label{sec:sep}
+Let $\mathcal S_{p,p}$ be the convex hull of
+$aa^*\otimes bb^*$ for unit vectors $a,b$ of dimension $p$
+over either $\R$ or $\mathbb C$. Measure distances by Frobenius
+norm. A semidefinite lift of size $d$ means an affine image of
+an affine section of the cone of real symmetric or complex
+Hermitian PSD matrices of order $d$.
+
+\begin{theorem}\label{thm:sep}
+For $p=28$, every set at Hausdorff distance at most $\epsilon$
+from $\mathcal S_{p,p}$ requires a semidefinite lift of size
+$\Omega(\epsilon^{-\alpha})$ as $\epsilon\downarrow0$, with
+the absolute exponent of Theorem~\ref{thm:grid}. Either convention
+for the state space can be paired with either convention for the
+lift. The same lower bound holds in trace norm.
+\end{theorem}
+\begin{proof}
+For the first party use the two $28$-vectors
+\[
+ a=(1,X_0-\Phi(A_0)Z_0,Z_0,A_0),\qquad
+ b=(1,X'_0+\Phi(A'_0)Z'_0,Z'_0,A'_0).
+\]
+For each input $y=(P_1,P'_1)$ of the second party,
+\[
+             K=F(L_y a,M_y b)
+\]
+for real linear maps $L_y,M_y$. In fact the unprimed expression
+is $X_1+\Phi(A_1)Z_1-(X_0-\Phi(A_0)Z_0)
+ -\Phi(A_1)Z_0-\Phi(A_0)Z_1$. The primed expression has the
+reversed difference of the $X$'s and the same signs for the
+bilinear terms.
+
+This is a nonnegative biquadratic on arbitrary real vectors
+$a,b$. Write it as
+$\tr(H_y(aa^\top\otimes bb^\top))$ using a real symmetric
+coefficient array symmetric in each pair of local indices.
+There is a uniform bound $D_0\ge1$ on $\|H_y\|_F$ by compactness,
+using a fixed linear choice of coefficients. For complex $a,b$
+the expectation on $aa^*\otimes bb^*$ is the sum of four values
+of the real form on the real or imaginary parts of each vector.
+Indeed symmetry removes the antisymmetric imaginary part in each
+local matrix. Thus $\tr(H_y\,\cdot)$ is nonnegative on the entire
+separable set in both conventions. Its value at the state
+\[
+                  \rho_x=\frac{aa^\top\otimes bb^\top}
+                                  {\|a\|^2\|b\|^2}
+\]
+of first input $x=(P_0,P'_0)$ is $K(x,y)/D_x$ where
+$D_x=\|a\|^2\|b\|^2$ lies in a fixed compact subinterval of
+$(0,\infty)$.
+
+Suppose $\mathcal L$, within Hausdorff error $\epsilon>0$, has
+a lift of size $d$. For every $x$ choose $B_x\in\mathcal L$
+within $2\epsilon$ of $\rho_x$. Then the table
+\[
+       D_x\left(\tr(H_y B_x)+D_0\epsilon\right)
+\]
+is nonnegative, within $3D_x D_0\epsilon$ of $K$, and has PSD
+rank at most $d+1$ on every finite grid. For the last assertion,
+compress the affine section to the joint support of its feasible
+matrices. A finite convex combination gives a positive definite
+feasible matrix there. For each $y$ pull the affine functional
+$\tr(H_y\,\cdot)+D_0\epsilon$ back through the projection.
+It is nonnegative on the section, so by semidefinite strong
+duality with strict primal feasibility, it equals a PSD reading
+plus a nonnegative constant there. Explicitly, on
+$\mathcal A(X)=b_0$, the minimum value in the sense of infimum
+of $\tr(C_y X)+c_y$ equals $c_y+\lambda\cdot b_0$ for some
+$\lambda$ with $C_y-\mathcal A^*\lambda\succeq0$. Use this
+matrix and the scalar minimum in a direct sum against a lift of
+$B_x$ and a scalar one, scaling the latter two blocks by $D_x$.
+The zero-dimensional support case uses just the scalar.
+Real PSD factors also serve in the complex convention.
+
+Take $\delta=3D_0\epsilon\max_x D_x$ and any finite $\delta$-nets.
+Theorem~\ref{thm:grid} gives the result. Trace norm dominates
+Frobenius norm.
+\end{proof}
+
+This lower bound concerns a fixed state space as the required
+precision increases. The dimension is constant. An elementary
+upper bound polynomial in $1/\epsilon$ follows by taking a net
+of product vectors and using the simplex on the resulting
+finite list of states as a lift.
+
+
+\section{Exponential cost of one more word}\label{sec:words}
+A word experiment has a fixed number of slots. Each slot receives
+one word. Words may be assigned to readers, each holding its tuple
+as one input. On any product of finite lists of reader inputs
+take the probability of the full chronological concatenation.
+A CP factorization of size $d$ uses a PSD column, completely
+positive maps and a PSD effect of matrix order $d$, one factor
+per reader in order of first appearance. A single reader costs
+one. There are no normalization conditions. At distortion $C\ge1$
+one may factor any table between $1/C$ and $C$ times the table
+in question, entrywise. For chronological width use a different
+reader for each slot. These are the conventions of
+\cite{readers,distortion}.
+
+\begin{theorem}\label{thm:word}
+Fix a relative tolerance $\eta>0$. There is a fixed-dimensional
+rational polynomial family of stationary positive matrix instruments
+on two letters, with dependence range at most two, full support
+and every next-letter probability within relative $\eta$ of the
+fair coin. For each $k\ge2$ the member with parameter $1/k$ has
+the following properties.
+\begin{enumerate}
+\item At up to $k$ word slots, with \emph{any} assignment, CP
+width is bounded at distortion one on unrestricted finite lists.
+\item At $k+1$ slots with two alternating readers, even with
+all words of one common length $N$, the required CP width can
+exceed $2^{c N}$ at distortion $2^{c N}$ for all sufficiently
+large even $N$. Here $c>0$ can depend on $k$ and $\eta$.
+\item The second assertion holds also for chronological width,
+possibly reducing $c$.
+\end{enumerate}
+There is also such a family of one-dependent instruments on
+three letters with uniform marginal and predictions within
+relative $\eta$ of uniform.
+\end{theorem}
+
+In particular the separation uses one fixed source for arbitrarily
+long experiments at the prescribed transition. Exponential order
+in $N$ is sharp by simply storing the observed inputs at fixed $k$.
+The dates and lengths of the successive slots can be given to a
+factorization in advance.
+
+\subsection{A finite experiment}
+The experiment will read a nonempty list of $n\ge2$ phases.
+Each phase holds the data of endpoints $0,1$ in that order
+on odd phases and in the reverse order on even phases. Each
+endpoint holds two packets, unprimed and primed. Write $P_{i,h}$
+and $P'_{i,h}$ for the packets of endpoint $i=0,1$ in phase $h$.
+Encode each scalar by a finite word of signs, starting at zero
+and applying $x\mapsto(x+\sigma)/2$ for sign $\sigma$. Use
+delimiters for all fields and phases. This is a fixed regular
+syntax. At parameter $0\le s\le1$ set
+\begin{align}
+ U&=U(P_{0,1},P_{1,1}),\qquad
+ V=U(P'_{1,n},P'_{0,n}),\notag\\
+ S_h&=\sum_{i=0,1}\|P_{i,h}-P_{i,1}\|^2,\notag\\
+ G_s&=F(U,V)+H\sum_{h=2}^n S_h+(1-sn)^2 .
+                                                    \label{eq:response}
+\end{align}
+The notation $U$ for the first vector also uses the function
+defined in Section 1. Choose the fixed rational $H$ as below.
+The experiment on a valid word $w$ returns
+$f_s(w)=\kappa\lambda^{|w|} G_s$ for sufficiently small fixed
+positive rational $\lambda,\kappa$, and returns zero on invalid
+inputs.
+
+There is a normalized positive implementation in fixed dimension,
+with only the final test depending on $s$. Here are details.
+An affine register for a sign word uses a constant coordinate.
+Tensor powers of the corresponding linear updates compute any
+fixed set of monomials of bounded degree in a bounded number of
+fields, with bounded degree independent of lengths. On outer
+products of real amplitude columns use CP congruences for these
+updates and positive tests for squares of linear readings. Count
+$n$ by one increment per phase in such an amplitude, giving the
+last square by the final test. For the sum over phases branch
+at any chosen later phase marker, retaining the two initial
+packets, to compute that phase's discrepancies. Reject paths
+without a choice. This uses only finite classical control and
+CP branch maps. For the first term form $UU^\top$ at the end of
+the first phase and apply the positive Choi map of
+\cite[Section 3]{profiles}. Guess the final phase at its start
+and verify it is last. Tensor the Choi output with the fresh
+amplitude density for calculating $V$ and act by congruences on
+this second factor. Read the two final matrices against
+$\sum_i e_i\otimes e_i$ to obtain $F(U,V)$. No positive map
+is applied to an entangled extension. The sign in \eqref{eq:F}
+and the cyclic term are obtained from the map
+\[
+      X\longmapsto
+          \operatorname{diag}(2X_{ii}+X_{i-1,i-1})_{i=1}^3 - X .
+\]
+All the maps can be taken on complex Hermitian blocks.
+
+Combine these programs by direct sum, rescaling the fixed
+preparations to total trace one and compensating in the test.
+Scale all letter updates by $\lambda$ small enough to be
+trace-nonincreasing on every block and direct the missing mass
+to an absorbing blank. The fixed-dimension test effects have
+bounded norms for $0\le s\le1$. Uniform scaling by $\kappa$
+gives effects between zero and half the identity, zero on the
+blank and on nonaccepting controls. This realizes both responses
+with a rational preparation and rational trace-preserving
+positive maps, polynomial in the test.
+
+
+\subsection{All interruptions on the finite side}
+Fix $s=1/k$. Bounded CP width on a fixed reader list is equivalent
+to a bounded sum of squared moduli of bounded sums of products
+of reader-local functions \cite[Section 1]{readers}. We call
+these separated squares. Expand scalar Kraus paths in one
+direction and use diagonal operators on amplitudes in the other.
+Thus bounded sums and products preserve finiteness, as do finite
+partitions by local tests.
+
+The response $1-f_s$ is at least $1/2$. It is a multilinear
+function of the bounded fragment maps of a trace-preserving
+positive implementation. On the product of lists it has a
+bounded nonnegative separated formula by box interpolation.
+Indeed split the bounded local coordinate ranges into sufficiently
+small boxes. On every product box used, the multilinear function
+has positive values at the corners by uniform continuity, as
+some product input there gives at least $1/2$. Interpolation
+gives the formula with nonnegative local coefficients. When a
+reader occurs several times, one may use separate coordinates
+for each occurrence inside its box. A positive lower bound on
+any bounded multilinear expression works this way, allowing also
+finite sums of products after enlarging the local features.
+
+For $f_s$ fix the finite syntax controls at all word boundaries,
+partitioning by product cells. Discard invalid cells and remove
+the positive length scalings, which are local. The first and last
+phases can be located by local counts of phase markers clipped
+at two, from either end. Coordinates of their packets are bounded
+separated expressions on these cells by composing the local
+affine updates. Thus $F(U,V)+\epsilon$ has a bounded nonnegative
+formula for any fixed $\epsilon>0$ by the same interpolation.
+All the charges $S_h$ together have a bounded separated-square
+formula even for unbounded $n$, since the unscaled discrepancy
+branch above is CP. Its maps can be grouped into slots and
+then regrouped into readers using the scalar expansion.
+
+Partition further by the number of phase starts in each slot,
+clipped at $k+1$. If $n\ne k$, the last square in
+\eqref{eq:response} pays at least $1/k^2$ for interpolation.
+The remaining part of that square is nonnegative and known if
+$n<k$. If $n>k$ it is
+\[
+                       k^{-2}(n-k-1)(n-k+1).
+\]
+Each factor is a sum of a nonnegative constant and local
+nonnegative counts above the clipping threshold.
+
+Suppose $n=k$. Now the exact count is fixed. Among the $k$
+phases one is wholly contained in one slot since at most
+$k-1$ cuts were made. Its index $h$ and location may be fixed
+on a finite local partition by specifying which phase, if any,
+each cut interrupts. The reader of this phase knows
+$y=U(P_{0,h},P_{1,h})$. We show that
+\[
+                         F(U,V)+H S_h
+\]
+is a sum of separated squares. The other discrepancies are
+individual squares of bounded separated expressions since $n$
+is fixed.
+
+Say a real separated expression $x$ has square bound $M$ when
+$M^2-x^2$ is a sum of separated squares. The decoded coordinates
+have bound one even on split fields. Indeed one fragment acts
+by $x\mapsto a x+(1-a)b$ with $0\le a\le1$, $|b|\le1$,
+both local. Use
+\[
+ 1-(a x+(1-a)b)^2=a(1-x^2)+(1-a)(1-b^2)+a(1-a)(x-b)^2 .
+\]
+Products multiply square bounds and sums add them by weighted
+Cauchy--Schwarz. In particular $M_V-\|V\|^2$ is a sum of separated
+squares with $M_V=3(2+4m)^2$.
+
+Using tildes for the phase $h$ packets and no tildes for the
+first phase, put $\Delta X_i=\widetilde X_i-X_i$ and likewise
+for $A,Z$. Then
+\begin{align*}
+ y-U={}&\Delta X_1-\Delta X_0+
+                \Phi(A_1-A_0)(\Delta Z_1-\Delta Z_0)\\
+       &+\Phi(\Delta A_1-\Delta A_0)
+                             (\widetilde Z_1-\widetilde Z_0).
+\end{align*}
+Each coordinate is a sum of at most $N_0=2+4m$ multiples of
+entries in $S_h$ with coefficients of square bound two. This
+uses the signed permutations in $\Phi$. By the sum-of-squares
+Cauchy--Schwarz inequality,
+\[
+       M_S S_h-\|y-U\|^2,\qquad M_S=12N_0^2
+\]
+is a sum of separated squares. Indeed use $N_0\sum t_j^2-
+(\sum t_j)^2$ for each coordinate and allow up to $N_0$
+occurrences of every entry per coordinate.
+
+By quadratic completion \cite[Lemma 3.1]{profiles},
+\[
+             F(U,V)+217\|y-U\|^2\|V\|^2
+\]
+is a bounded sum of separated squares since $y$ is local.
+Take $H=217 M_S M_V$. The remainder also has such a formula
+by the last two square bounds. This includes the case $h=1$,
+when $y=U$. We have proved finiteness for both responses on
+all the indicated lists.
+
+
+\subsection{The exposed tables have linear word length}
+\begin{proof}[Proof of Theorem~\ref{thm:word}]
+Apply the binary and ternary representations of \cite{two,three}
+to the experiment. Their upper bounds and the previous subsection
+give the first assertion. Their aggregates are independent of
+the final test, so the stationary initial states are constant in
+the parameter, as required.
+
+Take $n=k$ phases and cut between the two endpoints of each
+phase, allocating markers to either neighbor by a fixed convention.
+This gives $k+1$ slots, each with endpoints of just one label,
+alternating between $0$ and $1$. At each label repeat the same
+unprimed packet everywhere. Use its primed packet only in the last
+phase, fixing the earlier primed fields. The reading $G_{1/k}$
+is exactly $K$. Use $b$ signs per coordinate, including the fixed
+fields. These values are the midpoints of $2^b$ equal intervals
+in $[-1,1]$, giving a net of mesh $O(2^{-b})$ in the fixed
+dimension. The command length is fixed on the grid and is
+$O_k(b)$. Thus $f_s$ is $K$ times a scalar at least $\exp(-C_k b)$
+for some $C_k$.
+
+We give the finite-precision details since limiting recovery
+with unbounded lengths would not suffice.
+For any fixed $D_1>0$, both representations give rescaled
+probability tables within $\exp(-D_1 b)$ of $f_s$ entrywise,
+with each slot of any sufficiently large even length
+$N\ge C_{k,D_1}b$. Constants can also depend on $\eta$.
+The rescalings are products of positive reader-local factors.
+
+For the binary construction \cite[Section 3]{two}, give each
+slot an even number of data blocks just larger than its number
+of commands, so that an identity block in each slot can be
+extended by any number of logical $A$'s. The number $q$ of
+logical $B$'s is $O_k(b)$ independently of padding.
+The two exterior runs of lengths $L,J$ give an error at most
+\[
+             C_7^{q+1}\big(\theta^L+\theta^J\big)
+                   \qquad (0<\theta<1,\ C_7>1).
+\]
+Indeed the explicit signal has one factor $\beta c_\sigma^2$
+per logical $B$, at least $\beta l^2$ in the notation there.
+In the background estimate each such pair costs at most $h^2$,
+and the normalized launch rate is bounded below. All $AA$ pairs
+used for padding cancel in the ratio. Taking $L$ even and $J$
+odd, both sufficiently large constant multiples of $b$ up to
+rounding, suffices. The unpadded length of every slot is still
+$O_{k,D_1}(b)$.
+
+For the ternary construction \cite[Section 3]{three} use the
+same names $L,J$ for the initial $A$ run and the final $B$ run
+after the test letter. Choose minimum positive command residues
+and use the bounded number of identity blocks per slot from
+that proof. The number $a_R$ of $A$'s in the body remains
+$O_k(b)$ independently of padding. Write $\xi$ for the activation
+weight denoted $k$ there. The scaled error is bounded by
+\[
+             C_8 \xi^{L-1}
+                    +C_8^{L+a_R+2}\theta_1^{J-1},
+               \qquad 0<\xi,\theta_1<1,\quad C_8>1 .
+\]
+Indeed the scaled high signal tends to $f_s+p\xi^{L-1}$
+with error a constant times $(l/\beta)^{J-1}$ by the two-flag
+formula there. The background estimate there gives a factor
+$C_0^{L+a_R+1}\xi^{-a_R-1}$ times this decay, absorbing all
+constant factors into $C_8$. Take first $L$ and then $J$
+large enough, both $O_{k,D_1}(b)$. The padding and scalings
+are local even if the number of identity blocks varies by word.
+
+
+Choose $D_1>C_k+2$. Undo the command scalar as well. The
+resulting tables satisfy the hypotheses of Theorem~\ref{thm:grid}
+with $\delta=C_9 2^{-b}$ for a fixed sufficiently large $C_9$.
+Local rescalings preserve distortion and width. For any sufficiently
+large even $N$ take $b$ a sufficiently small fixed positive
+multiple of $N$ rounded down. The grid theorem now proves the
+alternating-reader bound.
+
+Finally chronological lists may include all the individual word
+choices used by the two readers. Group the factors of a size $d$
+CP approximation according to the alternating labels, then
+restrict to the prescribed repeated packet inputs. This costs at
+most $d^{O(k)}$ in two-reader width with no distortion loss.
+Indeed take at most $d^2$ Kraus operators per map and expand each
+scalar amplitude as a sum over at most $d^k$ index paths, each a
+product of two reader functions. A squared modulus of a sum of
+$r$ such products has PSD rank at most $r$, and a direct sum adds
+the widths. Reducing $c$ for fixed $k$ proves the last assertion.
+\end{proof}
+
+\paragraph{Scope.}
+The distortion is multiplicative on every joint word entry.
+A fixed additive tolerance on the original cylinder probabilities
+would eventually allow the zero table. The construction in
+\cite{distortion} treats all assignments at once for constant
+multiplicative factors. The present theorem prices a prescribed
+chronological transition, without asserting an exponential rate
+simultaneously for every effective profile.
+
+\paragraph{Checks.}
+The companion \path{exponential_check.py} checks finite identities
+for the zero evaluations, slope Jacobian, product-state embedding,
+Cholesky denominators and phase protocol. The uniform estimates
+and asymptotic conclusions use the proofs.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{readers} \emph{Who reads which words? All patterns of infinite
+quantum width in a stationary law}, companion \path{readers.tex}.
+\bibitem{profiles} \emph{All effective profiles of quantum word
+experiments}, companion \path{profiles.tex}.
+\bibitem{distortion} \emph{Quantum word experiments at arbitrary
+bounded distortion}, companion \path{distortion.tex}.
+\bibitem{two} \emph{Two letters and two omitted sites},
+companion \path{two.tex}.
+\bibitem{three} \emph{Three letters suffice},
+companion \path{three.tex}.
+\end{thebibliography}
+\end{document}

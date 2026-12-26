@@ -66,3 +66,5 @@ The [MIT license](LICENSE) covers the code. The manuscript and PDF use [CC BY 4.
 - [Classical phase-width classification](research-drafts/binary-one-dependent-memory/classical-phase-width-2026-12-26/README.md): exact exponents for strictly positive phase functions and finite-margin tests, with a fresh exact checker.
 
 - [One more word: width and precision](research-drafts/word-width-separation-2026-12-26/README.md): dated stationary 14-letter separation at adjacent word counts, and the exponential-precision scale for fixed slot count. Written research drafts and freshly replayed finite checkers.
+
+- [Quantum word experiments: width computability and reader separations](research-drafts/quantum-word-experiments-2026-12-26/README.md): Noncomputable CP-width bounds, multi-reader profiles, alphabet/dependence reductions and approximate PSD-width results. Research drafts.
