@@ -1,0 +1,5 @@
+# Verification, 26 December 2026 UTC
+
+Fresh replay of exact original `reversible_check.py` under Python 3 and SymPy 1.14 completed with all assertions enabled. It checked four rational rank-three qubit examples with explicit positive word inverse scales and dual Lorentz square; rank-three nonquantum example with inverse scales 1/216 and 1/46656 and inconsistent form, including independent determinant-one characteristic polynomial obstruction; rank-two rational exact two-state HMM; rank-four, five and six rational examples. The rank-five dimension-four Clifford lift was checked exactly on all 10 letter/basis pairs and weighted normalization. No changes to the checker or sources.
+
+`python3 -B reversible_check.py` and `sha256sum -c SHA256SUMS` reproduce these checks. The earlier static manuscript has no standalone checker supplied in its source folder; it is included as a written dependency only. No fresh LaTeX rebuild or independent audit of the classification, asymptotic bounds, bias rigidity, or size-19 undecidability proof was done.

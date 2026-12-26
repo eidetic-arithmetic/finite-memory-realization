@@ -1,0 +1,799 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\T}{\mathbb T}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\eps}{\varepsilon}
+\title{Positive matrix dynamics need not admit any finite\\
+completely positive realization}
+\author{Research draft for the Jason Gray mathematics programme}
+\date{December 13, 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We separate positive matrix dynamics from finite quantum
+dynamics for stationary classical output processes. In the
+negative examples a single positive semidefinite factorization
+of size nineteen works simultaneously for every prefix and
+suffix. The letters preserve the full matrix cone. Nevertheless
+no finite completely positive instrument, of any dimension,
+can produce the process. In fact the decision is recursively
+enumerable complete given such positive presentations. All
+sources are one-dependent with full support and near-uniform
+conditional probabilities. A binary version has fixed finite
+dependence. The proof inserts a Choi positive map between
+two independent phase probes. A completely positive model
+would turn the Choi biquadratic into a sum of squares via
+simultaneous analytic lifts on the peripheral orbits.
+\end{abstract}
+
+\section{The distinction}
+
+A positive matrix presentation uses a density matrix $\xi$
+in $M_d(\C)$ and complex-linear positive maps $M_i$ with
+trace-preserving sum fixing $\xi$. The probability of a word
+is $P[w]=\tr M_w(\xi)$ with $M_{uv}=M_v M_u$. This gives a
+stationary process on a finite alphabet. Positivity means
+preservation of the positive semidefinite cone. For a quantum
+instrument each letter must in addition be completely positive
+(CP), meaning it stays positive tensored with the identity
+on every ancillary matrix space. The question here concerns
+the output law. The competitor may change dimension, initial
+state and all maps. Only the probabilities of all words must
+agree.
+
+The positive presentation gives the global Hankel factorization
+\[
+         P[uv]=\tr A_u B_v,\qquad
+         A_u=M_u(\xi)\succeq0,\qquad
+         B_v=M_v^*(I)\succeq0.                           \tag{1}
+\]
+In particular no lower bound from unbounded positive semidefinite
+rank is possible. Even finding an invariant positive semidefinite
+cone with positive letter dynamics is immediate on our inputs.
+The distinction goes beyond testing the Choi matrices of
+the presented maps. For instance transposition alone is easily
+simulated by keeping both orientations in a direct sum and
+swapping them. The complete realization problem allows every
+finite replacement \cite{mw}.
+
+\begin{theorem}\label{main}
+Fix rational $0<\eps<1/2$. There is a fixed alphabet of size
+$m$ and a polynomial family of positive presentations in
+$M_{19}(\C)$ with constant stationary density and rational
+coefficients of degree at most two in $t\in[0,1]$. Its
+stationary processes are one-dependent and satisfy
+\[
+          (1-\eps)/m\le P[wi]/P[w]\le(1+\eps)/m
+\]
+for every letter and finite past, including the empty one.
+One cylinder strictly monotonically identifies $t$. For a
+fixed power of two $B>1$, the set of $n\ge1$ for which the
+process at $t=B^{-n}$ is exactly realizable by a finite
+quantum instrument is recursively enumerable complete.
+On rational positive instances a rational instrument suffices,
+where rationality refers to real and imaginary parts of states
+and superoperator entries.
+\end{theorem}
+
+A binary consequence, with fixed enlarged dimension and
+finite dependence, is proved in the last section. The
+finite Hankel obstructions of \cite{first} do not apply to
+these negative instances. The issue is how a proposed
+realization acts on each side of an intermediate observation.
+
+\section{A two-sided orbit test}
+
+The following criterion will be used inside the proof.
+For a finite-dimensional power-bounded CP map $T$, take
+the list of all unit-modulus eigenvalues and possibly extra
+unit complex coordinates. Let $g_0$ be this tuple and
+$K$ the closure of its nonnegative powers in a torus.
+It is a compact group by recurrence. If $g_0^{k_j}\to g$
+with $k_j\to\infty$, then $T^{k_j}$ tends to a CP map $T_g$,
+obtained by multiplying peripheral eigenspaces by the
+corresponding coordinates and killing the rest. Peripheral
+Jordan blocks are simple by power boundedness.
+
+\begin{lemma}\label{gram}
+For every $X\succeq0$, $T_g(X)$ is an analytic Gram matrix
+on $K$. More precisely it is a sum of matrices $Y(g)^*Y(g)$
+with $Y$ finite linear combinations of characters with
+matrix coefficients. Extra finitely many unit coordinates
+may be adjoined to $g_0$ in making this statement.
+\end{lemma}
+
+\begin{proof}
+Here are details of the peripheral argument of \cite{gap}
+in the power-bounded case. Put $S(g)=T_g(X)$ and let $B$
+be its Haar mean. If $B=0$, all $S(g)$ vanish. Otherwise
+$TB=B$ and every $S(g)$ is supported on $\operatorname{supp}B$.
+The Kraus matrices preserve this support. On it the map
+\[
+            U(Z)=B^{-1/2}T(B^{1/2}Z B^{1/2})B^{-1/2}
+\]
+is unital CP and carries $S'(g)=B^{-1/2}S(g)B^{-1/2}$ to
+$S'(g_0g)$. Adjoin all peripheral phases of $U$ if needed,
+pulling the functions back. A sequence of powers returning
+to the identity in the torus gives a unital CP projection
+$F$ onto the peripheral space of $U$. The matrices $S'(g)$
+belong to that space. With product $x\circ y=F(xy)$ it is
+a $C^*$-algebra with inherited order by the Choi--Effros
+theorem \cite{ce}, and $U$ acts by an automorphism.
+Indeed the inverse is a limit of restrictions of powers,
+so Schwarz for both directions, followed by $F$, gives
+multiplicativity by polarization. A direct proof of the
+product assertion is also given in \cite{gap}.
+
+Let $y$ be the positive square root of $S'(1)$ in this
+algebra. Then $S'(g_0^k)=F((U^k y)^*U^k y)$. The matrix
+$U^k y$ is a finite linear combination of peripheral
+characters evaluated at $g_0^k$. Extend by continuity to
+$K$ and use a Kraus decomposition of $F$. Undoing the
+conjugation by $B$ yields the claimed Gram factors.
+\end{proof}
+
+Use independent phase variables on $\T^s=\R^s/(2\pi\mathbb Z)^s$.
+Let $\omega$ generate a dense orbit.
+
+\begin{corollary}\label{double}
+Suppose a continuous function $f$ on $\T^s\times\T^s$ satisfies
+\[
+     f(k\omega,l\omega)=\tr E\,T^l P T^k(X)
+                                      \qquad(k,l\ge0),    \tag{2}
+\]
+where $X,E$ are positive semidefinite, $P$ is CP and $T$
+is power-bounded CP in fixed finite dimension. Then the
+lowest nonzero homogeneous term of a Taylor expansion of
+$f$ at any point, if it exists, is a sum of squares of
+real polynomials.
+\end{corollary}
+
+\begin{proof}
+Apply Lemma~\ref{gram} to $T,X$ and $T^*,E$, adjoining
+all phases needed on either side and the coordinates of
+$\omega$. Taking independent recurrent sequences for $k,l$
+gives
+\[
+     f(\pi g,\pi h)=\tr (T^*)_h(E)\,P(T_g(X)),
+\]
+where $\pi$ is the projection onto the target torus.
+The right side is a sum of absolute squares of analytic
+functions. Indeed for Gram factors $Y^*Y,Z^*Z$ and a
+Kraus operator $A$ of $P$ one gets
+$\tr Z^*Z A Y^*Y A^*=\|ZAY^*\|_F^2$.
+The projection $\pi$ is surjective by density. It has
+local analytic sections, since a closed subgroup of a
+torus is a finite union of translates of a subtorus and
+its identity component must project onto the connected
+target (equivalently use Smith normal form and a linear
+right inverse on Lie algebras). Apply such sections
+independently on the two sides. In a sum of real analytic
+squares, taking the terms of lowest order gives a sum
+of polynomial squares, since their leading squares cannot
+cancel.
+\end{proof}
+
+\section{The positive map}
+
+For a real symmetric $3$ by $3$ matrix $W$ define
+\[
+ \mathcal B(W)=
+ \begin{pmatrix}
+ W_{11}+W_{33}&-W_{12}&-W_{13}\\
+ -W_{12}&W_{22}+W_{11}&-W_{23}\\
+ -W_{13}&-W_{23}&W_{33}+W_{22}
+ \end{pmatrix}.
+\]
+This is the Choi positive map \cite{choi} on the real
+symmetric part. Its trace is $2\tr W$. To verify positivity,
+take $W=xx^T$ and put $a=x_1^2,b=x_2^2,c=x_3^2$.
+The order-one and order-two principal minors are nonnegative
+and the determinant is
+$a^2 b+b^2 c+c^2 a-3abc$, nonnegative by arithmetic-geometric
+mean. Extend by sums of rank-one matrices.
+
+The polynomial
+\[
+             H(x,y)=y^T\mathcal B(xx^T)y                 \tag{3}
+\]
+is not a sum of real polynomial squares. In such a sum one
+could take homogeneous quadratic squares by highest degree.
+Vanishing when either variable group is zero forces each
+quadratic to be bilinear. The only allowed monomials are
+$x_i y_i$ and $x_i y_{i+1}$ with cyclic indices, by the
+absent coefficients of the other $x_i^2y_j^2$. The coefficient
+vectors of the three diagonal monomials must be unit vectors
+having all pairwise inner products $-1$, since the other
+possible cross pairings for $x_i x_j y_i y_j$ are absent.
+This is impossible. We exploit this local obstruction by
+placing the two groups of variables on opposite sides of
+one intermediate map.
+
+
+\section{The fixed positive instrument}
+
+Use the nine seed pairs $v_j=(p_j,q_j)$, contraction tiles
+$(p,q)\mapsto (a_i+b_i p,c_i+d_i q)$ and affine function
+$L_t(q)=a+t(d+e q)$ of \cite{first}. They have the following
+properties. The seeds form a three-by-three rational grid in
+$[0,1]^2$ with $p_j<a$, the contractions preserve the square,
+$a,d,e>0$ are rational and $L_t$ takes values in $[0,1]$.
+Writing $K_0$ for the closure of the finite orbits of the seeds,
+let
+\[
+ E=\{t\in[0,1]:\min_{(p,q)\in K_0}(p-L_t(q))^2=0\}.
+\]
+Membership of $B^{-n}$ in the complement of $E$ is recursively
+enumerable complete. This uses only the correspondence
+construction in the second section of \cite{first}. It will
+let a single positive map pass from a strictly positive
+observable polynomial to one with a singular zero.
+
+Take the same rational rotation as in \cite{gap}, with phases
+given by
+\[
+              (2+i)/(2-i),\quad(3+2i)/(3-2i),\quad
+              (4+i)/(4-i).
+\]
+Its angle vector $\omega$ generates a dense subgroup of
+$\T^3$ by unique factorization in $\mathbb Z[i]$ at the
+three distinct Gaussian prime norms. Write
+\[
+ z_\theta=(\sin\theta_1,\sin\theta_2,\sin\theta_3,
+            \cos\theta_1,\cos\theta_2,\cos\theta_3)^T,
+ \qquad R_\varphi z_\theta=z_{\theta+\varphi},
+\]
+where $R_\varphi$ denotes the corresponding real orthogonal
+block rotation. The notation $z_0$ refers to all angles zero.
+
+The stage-one space consists of blocks of sizes six and three,
+stage two of blocks of sizes six, one and one, and the final
+two one-dimensional blocks are called high and low. These
+sum to nineteen. Discard off-block entries and use the real
+symmetric part of each block. On arbitrary complex inputs
+this is the complex-linear operation $(W+W^T)/2$, positive
+on Hermitian positive semidefinite matrices. All subsequent
+descriptions on real symmetric blocks are extended complex-linearly.
+Use total trace as mass.
+
+Choose rational $0<\chi<1$ with $\chi^2<\eps$ and put
+$\alpha=1/16$, $\beta=\chi^2/16$. Pure stage-one inputs
+will mean the pair of matrices
+\[
+    X=z_\theta z_\theta^T,\qquad Y=b b^T,\qquad
+    b=(1,\chi p,\chi q)^T,\qquad
+    d_{p,q}=\tr X+\tr Y=4+\chi^2(p^2+q^2),               \tag{4}
+\]
+normalized by $d_{p,q}$. We describe unscaled letters. Each
+listed action on a stage is the identity on the unmentioned
+stages unless otherwise indicated.
+\begin{itemize}
+\item $J_j$ resets every input to the normalized stage-one
+column at $v_j,\theta=0$, times input mass.
+\item Each tile replaces $Y$ by $A_iYA_i^T$, where $A_i b$
+is $b$ with the two affine substitutions applied. This follows
+from the first entry of $b$ being one. It preserves $X$.
+\item $G$ conjugates $X$ by $R_\omega$ and the stage-two
+six-dimensional block by $R_{-\omega}$.
+\item The switch $P$ sends stage one to stage two. Denote the
+three output blocks by $(Z,h,l)$. Let $X_3$ be the leading
+three-by-three submatrix and put
+\[
+ \begin{split}
+  Z&=\alpha\,(\mathcal B(X_3)\oplus 0_3),\\
+  h&=\beta\, b_t^T Y b_t,\qquad
+      b_t=(-(a+td),\chi^{-1},-te\chi^{-1})^T,\\
+  l&=\tr X+\tr Y-\tr Z-h .
+ \end{split}                                             \tag{5}
+\]
+This is positive and mass preserving, since $\tr Z\le
+2\alpha\tr X$ and $\beta\|b_t\|^2<1$.
+\item The test $C$ sends stage two to high and low with
+high mass $h+\tr(Z z_0 z_0^T/3)$, and all remaining mass
+to low. This is positive since $\|z_0\|^2=3$.
+\item The letter $D$ multiplies the high mass by
+$r$ with rational $1<r<1+\eps$.
+\end{itemize}
+The switch and test are only applied to their indicated stages.
+Other input blocks add by linearity. On (4), after the
+switch followed by a rotation of stage two by $R_{-\phi}$
+and the test, the high probability is precisely
+\[
+       f_{p,q,t}(\theta,\phi)=
+       \frac{\alpha H(\sin\theta,\sin\phi)/3+
+                    \beta(p-L_t(q))^2}{d_{p,q}} .         \tag{6}
+\]
+The squares are scalar, and $\sin$ acts componentwise.
+
+\subsection{An interior reset shared by all dimensions}
+
+We describe the reset argument carefully, since the finite
+quantum realizations below will have no uniform dimension
+bound. Let $\mathcal V$ be the real span of (4) over the
+square and torus, all real symmetric stage-two columns and
+both tails. Each unscaled map $T_i$ just defined preserves
+$\mathcal V$. There is a finite list of normalized preparations
+$W_j$ spanning $\mathcal V$ with rational entries. In (4)
+use the nine seed pairs and finitely many rational phase
+points from the dense rotation orbit. Indeed the six
+fraction monomials are interpolated by the grid, and the
+phase span is exhausted in finite dimension by the dense
+orbit. The two sets of entries share only linear constraints
+also satisfied on the full domain, as seen by vanishing of
+linear functionals on the product. The phase list can be
+found effectively by comparing the rank with the finite
+Fourier coefficient rank. For each stage-two block and
+each tail use basis projectors and normalized projectors
+onto pairwise sums of basis vectors within the block.
+
+Let $\rho$ be the arithmetic mean of this list. As a matrix
+on all nineteen coordinates it is positive definite, since
+the stage-one vectors $z_\theta$ and $b$ each span their
+respective spaces. For an alphabet of sufficiently large
+fixed size $m$, give each of the $a_0$ unscaled letters
+weight $\lambda=1/m$ and take $m-a_0$ identical equal shares
+of the residual map
+\[
+            R(U)=\rho\,\tr U-\lambda \sum_i T_i(U).        \tag{7}
+\]
+For sufficiently small $\lambda$ this is positive on all
+positive semidefinite inputs by the strict lower eigenvalue
+of $\rho$ and uniform boundedness on trace-one inputs.
+The aggregate is a rank-one reset with stationary column
+$\rho$, hence the process is one-dependent.
+
+We will also need a particular realization of (7) by
+preparing list elements. Choose fixed rational linear
+functionals $l_j$ on $\mathcal V$ such that
+$U=\sum_j W_j l_j(U)$ there, extending them linearly to
+the ambient real block space. This is possible by a right
+inverse. For $U\in\mathcal V$ the residual becomes
+\[
+       R(U)=\sum_j W_j
+        \left(\frac{\tr U}{N}
+                      -\lambda l_j\Big(\sum_i T_i(U)\Big)\right),
+                    \qquad N=\#\{W_j\}.                  \tag{8}
+\]
+For sufficiently small $\lambda$ these coefficients are
+nonnegative on the normalized physical columns in $\mathcal V$
+by boundedness. Formula (8) will remain usable on all
+matrix spaces below, provided each stored coordinate there
+is given by a linear functional of uniformly bounded operator
+norm. The required bound is independent of the realized
+dimension. The precise lifts are given in the next section.
+
+From $\rho$, every reachable normalized column is a convex
+combination of pure inputs (4), positive normalized stage-two
+blocks and tail states. This follows from the substitutions,
+positivity, and (8). On these columns all unscaled masses
+are within $\eps$ of one. For the tiles use the ratio of
+two numbers in $[4,4+2\chi^2]$, and for $D$ use $r<1+\eps$.
+Choose $m>2a_0$ so the split residual letters satisfy the
+same relative bounds. All next-letter probabilities are
+therefore as in Theorem~\ref{main}. The cylinder $J_j P C D$
+has probability
+\[
+       \lambda^4\left(1+(r-1)\,
+             \frac{\beta (p_j-L_t(q_j))^2}{d_{p_j,q_j}}\right),
+\]
+strictly increasing with derivative bounded away from zero.
+
+
+\section{Quantum realization when the mismatch stays positive}
+
+Fix $t\notin E$. The fraction coordinates admit a finite
+Bernstein construction as in \cite{first,gap}. We give the
+properties and argument needed for the present normalization.
+Use singleton rectangles of all seed images of length less
+than $n$, together with the images of the square by all words
+of length $n$. The tiles map each rectangle into a target
+one, by dropping the innermost tile when necessary.
+The non-singletons meet $K_0$ and shrink uniformly, so
+$(p-L_t(q))^2$ has a strictly positive lower bound on their
+union for sufficiently large $n$.
+
+On each rectangle use independent affine coordinates on a
+unit square, allowing constant components. Take tensor
+Bernstein coefficients of the six monomials of degree
+through two at a large common Bernstein degree. Use an
+index $s$ for the rectangle and coefficient position,
+and write $Y_s$ for the resulting coefficient matrix of
+$bb^T$. Its entries lie in $[0,1]$, since the coefficients
+of products are averages of products of endpoint values.
+In particular $(Y_s)_{11}=1$ and
+\[
+    d_s=3+\tr Y_s\in[4,4+2\chi^2],\qquad
+    0<u_s=b_t^TY_s b_t<2 .
+\]
+The last bounds hold at sufficiently high degree by uniform
+convergence of the scalar coefficients to the grid values
+of the mismatch. For example the coefficient of $z^j$ at
+index $k$ and degree $l$ is $(k)_j/(l)_j$ in falling
+factorials, uniformly approaching $(k/l)^j$.
+Each seed matrix is a convex combination of $Y_s$ on its
+singleton rectangle. For tile $i$ there is a stochastic
+transition $p_i(s'|s)$ satisfying
+\[
+            A_iY_s A_i^T=\sum_{s'}p_i(s'|s)Y_{s'} .
+\]
+In fact an affine change $z\mapsto a(1-z)+b'z$ in $[0,1]$
+corresponds to resampling each of $l$ Bernoulli trials
+with success chance $a$ or $b'$ according to old value zero
+or one. Condition on the old count and use uniqueness of
+Bernstein coefficients, taking products for the two coordinates.
+
+\subsection{Preserving the unobserved phase through a switch}
+
+Take normalized phase vectors
+\[
+             V_\theta=L^{-3/2}(e^{ik\cdot\theta})_{
+                                      k\in\{0,\ldots,L-1\}^3}.
+\]
+Store one such vector at stage one and two independently
+addressable registers at stage two. For every $s$ the
+following trigonometric polynomial on six angles is
+strictly between zero and one:
+\[
+       f_s(\theta,\phi)=
+          \frac{\alpha H(\sin\theta,\sin\phi)/3+
+                          \beta u_s}{d_s}.              \tag{9}
+\]
+For the upper bound use
+$H(\sin\theta,\sin\phi)/3\le 2\|\sin\theta\|^2\le6$.
+For sufficiently large common $L$ each (9) is the exact
+expectation of a quantum effect $E_s$ on
+$V_\theta\otimes V_\phi$. Indeed if $c_h$ are its Fourier
+coefficients, use matrix entries
+\[
+        (E_s)_{jk}=
+          \frac{c_{k-j}}{\prod_{a=1}^6(1-|k_a-j_a|/L)} .
+\]
+Take $L$ beyond the finite frequency support. Counting
+differences proves the expectation formula. The Fourier
+polynomial with these adjusted coefficients on the given
+support tends uniformly to (9). Hence it lies in $[0,1]$
+for large $L$. Integrating it against
+$|\sum_j x_j e^{-ij\cdot(\theta,\phi)}|^2$ on the normalized
+torus gives the Toeplitz quadratic form, proving
+$0\preceq E_s\preceq I$. Strict positivity is needed only
+for this fixed instance.
+
+The quantum space is a direct sum with the following
+blocks, discarding coherences between them.
+\begin{itemize}
+\item For each $s$ at stage one a phase register.
+Its states $V_\theta V_\theta^*$ represent
+$(z_\theta z_\theta^T,Y_s)/d_s$. This is a linear
+description of what the model must reproduce. The matrix
+$Y_s$ need not itself be positive semidefinite.
+\item For each $s$ at stage two a pair of phase registers.
+The product at angles $\theta,\phi$ represents the raw
+stage-two column (5) for the previous normalized pair,
+with the block $Z$ further conjugated by $R_{-\phi}$.
+\item A separate ordinary copy of each stage-two block
+and each tail, representing its real symmetric part.
+These allow arbitrary physical stage-two preparations
+in the list $W_j$.
+\end{itemize}
+Use the term \emph{projection} for the linear rule reading
+these represented columns. Its construction and norm control
+are made explicit below.
+
+On these blocks implement the unscaled maps as follows.
+Each preparation $W_j$, including all the $J_j$ outputs,
+has an immediate lift by the seed rectangles or ordinary
+blocks. The tile on stage one changes $s$ to $s'$ with
+weight $p_i(s'|s)d_{s'}/d_s$, retaining the phase. This
+weight need not be a probability before the common factor
+$\lambda$ and the residual. It gives exactly the projected
+substitution, including its change of mass.
+The letter $G$ acts by the diagonal phase unitary adding
+$\omega$ at stage one and on the second register at stage
+two, and by $R_{-\omega}$ on the ordinary stage-two block.
+The switch keeps the first register and appends the second
+in $V_0V_0^*$, going to stage two with the same $s$.
+The test on these blocks uses $E_s,I-E_s$ to prepare
+high or low, so (9) gives exactly (5) followed by the
+test. On the ordinary blocks use the indicated ordinary
+rotation and measurement, and scale high for $D$.
+All unspecified actions on other stages are identities.
+These are CP maps $\widehat T_i$. On the convex cone
+generated by the displayed phase projectors, ordinary
+positive blocks and tails, the projection intertwines
+the unscaled maps with the original $T_i$. This follows
+entrywise from their formulas and is valid before normalization.
+
+\subsection{A bounded projection and the residual}
+
+The projected entries on the phase states just listed
+are real trigonometric polynomials of uniformly bounded
+degree with uniformly bounded coefficients. The factors
+$Y_s,\chi,\alpha,\beta,d_s^{-1},t$ are all in fixed
+bounded sets with $\chi$ fixed positive, and the rotations
+in the raw entries are quadratic after conjugation.
+For each frequency $h$, the expectation of a matrix unit
+on the phase projector gives $e^{ih\cdot\theta}$ divided
+by the dimension. To have a dimension-independent norm
+instead use the truncated shift of difference $h$ with
+ones on all such entries, divided by
+$\prod_a(1-|h_a|/L)$. Its expectation is exactly the
+character and its norm is bounded by $2^6$ if $L$ is at
+least twice the largest absolute frequency, as we may
+assume. Use real and imaginary Hermitian parts. This
+constructs coordinate functionals with a common effective
+norm bound, also on the direct sum over $s$ by taking
+the maximum. Write $\Pi$ for this projection on all
+Hermitian matrices. The zero-frequency matrix used is
+$I$, so it preserves trace identically, by the constant
+mass of each represented phase state. Ordinary blocks
+use real parts for the projection only, without physically
+implementing transposition.
+
+For all Hermitian inputs define the lifted residual by
+preparing the lifted list elements with weights
+\[
+              \frac{\tr U}{N}
+               -\lambda\, l_j\Big(\sum_i T_i(\Pi U)\Big).
+                                                        \tag{10}
+\]
+The uniform norm bounds just given, the fixed right inverse
+and bounded coefficients of all original maps give a
+single effective constant bounding the norm of the second
+functional before the factor $\lambda$. Thus for sufficiently
+large $m$ all these effects are positive on the entire
+quantum space, independently of $t,n,L$ and the Bernstein
+degree. The preparation operation is CP.
+
+To ensure trace preservation on the entire space observe
+that, for every block, the coordinate polynomials used
+for $\Pi$ are evaluated by the same linear rule on the
+Fourier characters. Every homogeneous linear constraint
+defining $\mathcal V$ holds on the represented phase inputs,
+so it holds coefficientwise and hence for $\Pi U$ on
+arbitrary inputs. Also
+\[
+              \tr\widehat T_i(U)=\tr T_i(\Pi U)
+\]
+on all Hermitian matrices. For the only mass-changing
+active letter, a tile, both sides are constant times
+trace on a given register block by the fixed $Y_s$.
+All other letters preserve mass except the identical
+scalar scaling of high. Consequently summing (10) and
+the scaled ordinary maps preserves trace on the full
+space. On the represented inputs (10) realizes (8)
+exactly, and the convex cone used above remains invariant.
+
+There is a stationary density in the normalized base of
+this cone, by compactness, convexity and invariance.
+Its projection must be $\rho$ by (7). The resulting
+instrument therefore realizes the required process.
+All choices of $m$ can be fixed before the input parameter
+is known. For rational $t$ the lifted preparations at
+rational phase points use projectors with rational
+real and imaginary parts, and the same holds for all
+superoperators by the rational formulas. The common
+reset $J_1$ gives uniqueness of the stationary density,
+since removing it from the aggregate leaves a CP map
+of trace-norm contraction factor at most $1-\lambda$
+on Hermitian matrices. Solving the rational stationary
+equations gives rational entries.
+
+
+\section{No finite CP dynamics at a match}
+
+Fix $t\in E$. Suppose a finite CP instrument reproduces
+the process. Write its maps divided by the letter weights
+$\lambda$ as $Q_i$ for the unscaled letters. We only use
+its prescribed word probabilities. In particular this part
+does not require stationarity of the competing initial state.
+For each finite word $w$, let $\sigma_w$ denote its normalized
+posterior density. Restrict the matrices to the span of their
+supports. Every Kraus operator preserves this span by positivity
+and concatenation. Some finite convex combination
+$\sigma_*$ of these densities is strictly positive there.
+
+Put $T=Q_G$, $A=Q_D/r$. The powers of both are uniformly
+bounded. Indeed $\tr T^k(\sigma_w)=1$ and
+$\tr A^k(\sigma_w)\le1$ by the target word probabilities
+for every word $w$. Apply these bounds to $\sigma_*$.
+Every trace-one positive input on the restricted space
+is dominated by a common multiple of $\sigma_*$, so
+positivity gives a uniform trace-norm bound on powers,
+first on positive inputs and then on arbitrary matrices
+by linearity. Choose a converging subsequence of
+$(A^*)^n(I)$ as $n\to\infty$, with positive semidefinite
+limit $F$. Put $E_*=Q_C^*(F)$.
+
+There is a seed $v_j$ and a sequence of chronological
+tile words $V_b$ with $(p_b,q_b)\to(p_*,q_*)$ and
+$p_*=L_t(q_*)$. After $J_j V_b$ the target is the
+normalized (4) at these fractions with angle zero.
+Take a converging subsequence
+$\sigma_{J_j V_b}\to X_*$. Test the following continuations:
+\[
+                         G^k P G^l C D^n .
+\]
+Divide the conditional word probabilities by
+$\lambda^{k+l+n+2} r^n$. On the target the high
+mass after $C$ is read with coefficient one and low
+with coefficient $r^{-n}$. First take the subsequence
+in $n$, then in $b$. For every $k,l\ge0$ we obtain
+\[
+ \tr E_*\,T^l Q_P T^k(X_*) =
+    \frac{\alpha}{3d_{p_*,q_*}}\,H(\sin(k\omega),\sin(l\omega)).
+                                                        \tag{11}
+\]
+All operations were on finite-dimensional bounded states
+and effects at each step of the limits. No lower bound
+on the probability of $J_j V_b$ independent of $b$ is
+needed, since we condition before passing to limits.
+
+By Corollary~\ref{double} the lowest nonzero homogeneous
+term at zero on the right of (11) must be a sum of
+squares. It is exactly the positive multiple of (3)
+with $x=\theta,y=\phi$, since the sine has linear
+term the identity. This contradicts Section~3.
+Thus no finite CP model exists on $E$.
+
+For each candidate dimension the exact realization question
+is decidable by real quantifier elimination on Choi matrices,
+trace constraints and the stationary density, equating the
+word probabilities through lengths strictly less than the sum
+of the two linear dimensions. The latter bound follows by
+stabilization of the reachable span in the direct sum.
+Enumerating the candidate dimensions and using the reduction
+from \cite{first} proves Theorem~\ref{main}.
+
+\section{A binary form preserving ordinary positivity}
+
+A sliding-block code using tensor products of positive maps
+requires care. Ordinary positivity on matrices need not
+survive tensoring with an identity. Here we give a
+single-register version adapted to one-dependence.
+
+\begin{theorem}
+For every rational $\eps'>0$ there is a fixed finite
+dimension and a fixed finite dependence range for which
+the finite CP realization problem is recursively enumerable
+complete on rational positive matrix presentations of binary
+processes with all conditional bit probabilities within
+$\eps'$ of $1/2$. A common finite size bounds the global
+positive semidefinite factorization (1) on all inputs.
+\end{theorem}
+
+\begin{proof}
+Choose $m$ payloads $c_i$ of common length $l$ starting
+and ending in zero and containing no consecutive ones.
+Set $L=l+2$. In independent fair bits $X$ call $t$ eligible
+when $11 c_i11$ starts there for some $i$. Eligibility
+is invariant under replacing any eligible payload by any
+other. Indeed delimiter positions are unchanged and
+eligible payloads lie in disjoint spaces between consecutive
+delimiters at distance $L$. Distinct starts are at least
+$L$ apart.
+
+Group eligible starts into runs, continuing from one
+start to the next exactly at distance $L$. Almost surely
+all runs are finite since arbitrarily long intervals
+without delimiters occur in both directions. Conditional
+on $X$, sample independently for each run a segment of
+the stationary source $P$ of the corresponding length.
+Replace its eligible payloads by those sampled indices.
+Call the resulting stationary binary process $Y$.
+
+For a finite set of sites $I$ let $S_I$ be the eligible
+starts whose payload meets $I$. Conditional on $X$, the
+law of the indices on $S_I$ is a product of stationary
+source laws over the runs \emph{within $S_I$}. Indeed
+deleting even one intervening index from a source run
+makes its two sides independent by one-dependence.
+Apply this at all gaps by induction. Thus the conditional
+law of the output on $I$ depends only on $X$ within
+distance $L$ of $I$. For two sets at distances greater
+than $3L$, the two start sets share no run in the union
+of the two start sets, and those two bit neighborhoods
+are disjoint. The conditional law factors by the same
+argument and then the unconditional law factors by
+independence of the input bits. This proves $3L$-dependence.
+
+For a consecutive interval $I$ the change of density
+relative to fair bits, conditional on everything except
+the complete eligible payloads meeting $I$, is
+\[
+      W_I(X)=\prod_{\text{runs }R\text{ in } S_I}
+                    m^{|R|} P[(i_t(X))_{t\in R}] ,
+\]
+where $i_t(X)$ is the original payload index.
+This follows because the omitted payloads are conditionally
+independent uniform indices by replacement invariance.
+In particular
+\[
+  Y[11 c_{i_1}11\cdots c_{i_n}11]
+                =2^{-2}(m2^{-L})^n P[i_1\cdots i_n].     \tag{12}
+\]
+In the density formula for appending one bit at position
+$a$, couple the two fair completions by changing just that
+bit. The ordered lists of starts through $a-L-2$ and their
+payloads agree. Each list has at most two remaining starts,
+between $a-L-1$ and $a-2$. Each appended factor of the
+density is between $1-\eps$ and $1+\eps$ by the conditional
+bounds on $P$, whether starting a run or extending it.
+Taking expectations conditional on the fair prefix and
+on its extension, the resulting density ratio lies in
+\[
+       \left[
+       ((1-\eps)/(1+\eps))^2,
+       ((1+\eps)/(1-\eps))^2
+       \right].
+\]
+This bounds $2Y[wb]/Y[w]$, and we may take $\eps$ as small
+as needed at the start.
+
+To generate $Y$, scan the fair bits with delay $L$.
+When the bit at $t+L+1$ arrives one knows whether $t$
+is eligible, in time to output the bit at $t+1$ and
+then its payload. If eligible and the previous eligible
+start was exactly $L$ steps earlier, apply the next
+source map to the single stored register. Otherwise
+start from the stationary source density. One can simply
+reset the register after $L$ steps without a new eligible
+start. Store the last $L+2$ bits, the remaining payload,
+and the finite counter in a classical buffer. This gives
+a finite direct sum of matrix spaces. Discard the
+off-diagonal buffer blocks, route each input block by
+the fair bit and the possible source letter, and sum
+maps with equal reported bit and buffer update. Each
+operation uses positive maps and classical routing, so
+is positive, and CP whenever the source is CP.
+
+For clarity, a stationary initialization can be obtained
+from a fixed finite segment of the fair bits. Track the
+last eligible start if it occurred within $L$ steps,
+its payload to the extent still buffered, and the current
+fair bit window. Conditional on the bits, the joint
+unnormalized source matrix and most recent sampled
+index $i$ are $M_i(\xi)$ whenever that start is retained,
+by stationarity of the unobserved earlier symbols in
+its run. With no such start the register is reset at
+$\xi$. These rules, summed over the finite fair-bit
+window determining the stored data, give an invariant
+joint buffer state and register. Index information
+no longer retained is simply summed out. Hence the
+initial state and maps are rational for rational inputs.
+The delay does not change the stationary law.
+
+Conversely a finite CP model for $Y$ would, by (12),
+give CP maps $(2^L/m)M_{c_i11}$ with initial state the
+normalized posterior after $11$, reproducing $P$ on
+all words. The proof of (11) needed only this positivity,
+complete positivity of the maps, and the output word
+probabilities. It never used mass preservation off the
+reachable states. Thus the same contradiction holds on
+$E$. The exact fixed-size test and enumeration conclude
+the proof.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{mw} A. Monr\`as and A. Winter, \emph{Quantum learning of
+classical stochastic processes: the completely positive realization
+problem}, J. Math. Phys. 57 (2016), 015219.
+\bibitem{choi} M.-D. Choi, \emph{Positive semidefinite
+biquadratic forms}, Linear Algebra Appl. 12 (1975), 95--100.
+\bibitem{ce} M.-D. Choi and E. Effros, \emph{Injectivity and
+operator spaces}, J. Functional Analysis 24 (1977), 156--209.
+\bibitem{first} \emph{Undecidable finite classical and quantum
+memory}, companion manuscript \texttt{realization.tex}, 2026.
+\bibitem{gap} \emph{A uniform prediction gap against all finite
+quantum memories}, companion manuscript \texttt{robust.tex}, 2026.
+\bibitem{bits} \emph{Hiding a finite-memory decision inside
+nearly fair bits}, companion manuscript \texttt{binary.tex}, 2026.
+\end{thebibliography}
+\end{document}

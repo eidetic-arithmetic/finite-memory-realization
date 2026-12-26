@@ -1,0 +1,968 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.00in,headheight=15pt,headsep=18pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,xcolor,fancyhdr}
+\definecolor{sea}{HTML}{00665F}
+\definecolor{ink}{HTML}{153750}
+\usepackage[colorlinks=true,allcolors=sea]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\heading}[1]{\section[#1]{\color{ink}#1}}
+\newcommand{\papertitle}[3]{%
+\hypersetup{pdftitle={#1},pdfauthor={Jason Gray mathematics programme}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea}FINITE INFORMATION}
+\fancyhead[R]{\small\sffamily\color{ink}#2}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\thispagestyle{plain}
+\noindent{\small\sffamily\bfseries\color{sea}FINITE INFORMATION\hfill #3}\par
+\medskip
+\noindent{\LARGE\bfseries\color{ink}#1}\par
+\smallskip\noindent{\large Jason Gray mathematics programme}\par
+\bigskip}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.1em}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\Int}{\operatorname{int}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\G}{\mathcal G}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\ps}{\operatorname{rank}_{\rm psd}}
+\newcommand{\lra}{\longleftrightarrow}
+\begin{document}
+\papertitle{When finite tables determine a quantum model}{Reversible binary records}{REALIZATION}
+
+\noindent\textbf{Abstract.}
+For one-dependent stationary bits with reversible minimal updates
+we classify the existence of finite classical and quantum memory.
+The quantum test is a single quadratic form, recoverable from
+probabilities of runs of zeros. It is equivalent to bounded positive
+semidefinite rank of all finite past--future tables. When each inverse
+can be written as a word, failure forces Hilbert dimension at least
+of order $\sqrt{\log N}$ at the middle of a length-$2N$ experiment.
+In this word-inverse regime at rank at least three, a fixed finite classical predictor cannot
+improve on the fair coin uniformly over histories. The same holds
+with an arbitrary clock for bias at most one quarter. A small-bias rigidity theorem locates where a nonquantum
+example must lose reversibility.
+
+\heading{The different finite bounds}
+
+Write $P[w]$ for word probabilities, $P[\varnothing]=1$.
+Use a minimal real presentation with initial column $e$, mass row
+$\tau$ and letter actions $M_0,M_1$, in chronological order
+$M_{uv}=M_vM_u$. Thus
+\[
+ P[w]=\tau M_we,\qquad
+ \Span\{M_we\}=\R^r,\qquad \Span\{\tau M_w\}=(\R^r)^* .
+\]
+Here $r$ is the rank of the infinite table $(P[uv])_{u,v}$.
+Assume stationarity and independence of coordinates across
+one omitted bit, including finite blocks. Summing out that bit gives
+$P[u0v]+P[u1v]=P[u]P[v]$. Hence on the whole minimal space
+\begin{equation}\label{reset}
+             A=2M_0,\quad B=2M_1,\qquad A+B=2e\tau.
+\end{equation}
+For $K=\cl\operatorname{cone}\{M_we\}$ call the updates
+\emph{reversible} if both $A$ and $B$ are invertible and map $K$
+onto itself. We say they have \emph{word inverses} if each
+inverse is a positive multiple of a word matrix. Word inverses
+imply reversibility. Neither hypothesis refers to reversal of
+the stationary time series.
+
+Let $\Hh_N=(P[uv])_{|u|=|v|=N}$. A complex PSD factorization of
+size $d$ has entries $\tr(X_uY_v)$ for positive semidefinite
+Hermitian matrices of size $d$. Its minimum size is $\ps\Hh_N$.
+A generator of the length-$2N$ law with positive matrix updates
+has such a factorization at date $N$, using its forward states and
+backward effects. The dimensions and maps at other dates may
+vary freely. A stationary quantum instrument uses one density
+matrix and fixed completely positive (CP) letter maps whose sum
+preserves trace and fixes the density. Classical generators use
+nonnegative columns and maps, with mass the sum of entries.
+
+\begin{theorem}[Classification]\label{classification}
+Suppose the updates are reversible and $r\ge3$. Set
+\[
+ f=\tau A^{-1},\quad V=\ker f,\quad
+ \alpha=1/(f A^{-1}e).
+\]
+Then $f e=1$, $0<\alpha<1$. The following are equivalent.
+\begin{enumerate}
+\item The numbers $\ps\Hh_N$ are bounded.
+\item Exact generation at every finite horizon is possible with
+one dimension bound, even if the bound is used only for positive
+updates depending on date and horizon.
+\item One finite stationary quantum instrument realizes $P$.
+\item There exists a symmetric bilinear form $Q$ satisfying
+\begin{equation}\label{criterion}
+       Q(e,\cdot)=f,\qquad A^{\mathsf T}QA=\alpha Q,\qquad
+                      Q|_V<0 .
+\end{equation}
+\end{enumerate}
+The form is unique when it exists. The instrument may use just
+one Kraus operator per letter, in dimension $2^{\lceil(r-1)/2\rceil}$.
+Under the promise of word inverses, failure of \eqref{criterion}
+gives $\ps\Hh_N=\Omega_P(\sqrt{\log N})$.
+\end{theorem}
+
+\begin{theorem}[Classical memory and bias]\label{classical}
+For reversible updates the nonnegative ranks of $\Hh_N$ are
+bounded exactly when $r\le2$, precisely the range with a finite
+classical generator. For $r\ge3$ put
+\[
+                             b=\tfrac12\sqrt{1-\alpha}.
+\]
+The infimum and supremum of the next-zero probabilities are
+$1/2-b$ and $1/2+b$. If $b\le1/32$, the quantum test always
+passes. If there are word inverses, a nonnegative predictor
+of width $d$ with worst conditional error
+$\delta<\min(b,1/2-b)$ through length $N$ must have
+\[
+             d=\Omega_{P,\delta}(N/\log N),\qquad
+             d=\Omega_P(N)\quad\text{if }\delta\le\delta_0(P)
+\]
+for some $\delta_0(P)>0$. Here the error is the maximum absolute
+difference of next-bit mass ratios over both bits and every
+history shorter than $N$. All required masses must be positive.
+Updates may depend on the date and need not sum to a stochastic
+map. With word inverses and fixed maps the best uniform error at every
+finite width is $b$ at all biases. For arbitrary clocks with word
+inverses this holds when $b\le1/4$.
+\end{theorem}
+
+The condition on the inverse matters. In the general realization
+problem, even a common bounded PSD factorization with positive
+updates leaves the CP question undecidable \cite{positive}. The
+two rank-three processes of \cite{bit,beyond} both have word
+inverses and lie on opposite sides of \eqref{criterion}. The proofs
+below use the mass comparison of \cite[\S4]{bit} and a polynomial
+elimination argument from \cite[\S2]{beyond}. The new issue is
+to produce tests without assuming an irrational exponent or a
+particular pair of two-by-two matrices.
+
+\heading{The two reflections forced by one missing bit}
+
+The cone $K$ spans and $e$ is interior. Indeed $e$ is the sum
+of all word columns at each fixed length, and finitely many
+lengths together span. Also $\tau$ is strictly positive on
+$K\setminus\{0\}$. Every future test is nonnegative on $K$ and
+their sum at each length is $\tau$. A point killed by $\tau$
+would therefore be killed by all future tests. In particular $K$
+is proper and all words have positive probability.
+The group $\G$ generated by $A,B$ acts irreducibly. An invariant
+subspace killed by $\tau$ is zero by observability. Any other one
+contains $e$ by \eqref{reset}, hence is everything.
+
+Write $C=BA^{-1}=2ef-I$. Since $f$ is strictly positive on $K$,
+the slice $f=1$ is compact. On that slice the normalized action
+of $C$ has linear part $-I/(2fe-1)$ with $2fe-1>0$.
+For $r\ge2$ the diameter is positive, so $fe=1$.
+In coordinates $(a,x)=ae+x$, $x\in V$, central symmetry gives
+\[
+   K=\{(a,x):a\ge\|x\|\},\qquad C(a,x)=(a,-x)
+\]
+for a norm on $V$. Put $Ae=(1,su)$ with $\|u\|=1$ and
+$0<s<1$. Here $fAe=\tau e=1$ and $s=0$ would give rank one.
+
+The reflection $ACA^{-1}=2(Ae)fA^{-1}-I$ preserves the plane
+through $e$ and $u$ and interchanges its two boundary rays.
+It cannot fix either ray since its sole positive eigenline is
+interior. Evaluating on $(1,\pm u)$ gives
+\[
+ fA^{-1}(a,x)=\frac{a-s\phi(x)}{1-s^2},\qquad
+ \phi(u)=1,\qquad \alpha=1-s^2.
+\]
+Consequently, with $\gamma=(1+s)/(1-s)>1$,
+\begin{align}
+ H&=ACA^{-1}C=\exp((\log\gamma)L),\qquad
+ L(a,x)=(\phi(x),au),\label{boost}\\
+ H^t&=\gamma^t y_+l_+ +\gamma^{-t}y_-l_- +P_0,
+  & y_\pm&=(1,\pm u),\quad l_\pm=(f\pm\phi)/2 . \label{split}
+\end{align}
+Here $\phi$ is extended by zero on $e$, and $P_0$ projects onto
+$\ker\phi\cap V$ along the plane. These identities follow by
+multiplication, or by acting on the three spaces separately.
+The powers $H^{\pm n}$ preserve $K$, so their scaled limits show
+$l_\pm\ge0$ on $K$ and $\|\phi\|_*=1$.
+
+For a state $z$ normalize $Az$ to $(1,x)$ on the $f$-slice.
+Its next-zero probability before this update is
+\begin{equation}\label{prob}
+       \frac{\tau Az}{2\tau z}
+       =\frac{fA(1,x)}2 .
+\end{equation}
+On the $f$-slice, $fA$ and $fA^{-1}$ have reciprocal ranges by
+projective inversion. Thus the range of \eqref{prob} is
+$[(1-s)/2,(1+s)/2]$. The two values occur on the rays
+$A^{-2}y_\pm$, respectively with signs $\pm$.
+As $K$ is generated by histories, these are the infimum and
+supremum on histories. In particular $b=s/2$.
+
+\paragraph{Reading the certificate from runs.}
+The columns $e,Ae,\ldots,A^{r-1}e$ are a basis. Their full
+cyclic span is stable under $B$ by \eqref{reset}, hence is the
+whole space. Likewise $\tau,\tau A,\ldots,\tau A^{r-1}$ span
+the dual. Therefore
+\[
+  m_i=\tau A^i e=2^iP[0^i]\qquad(0\le i\le 2r-1)
+\]
+determine the minimal pair in that basis. Solve the invertible
+Hankel system $(m_{i+j})_{0\le i,j<r}$ against $(m_{i+r})_{i<r}$
+to get $A^r e$ in the basis. A form satisfying \eqref{criterion}
+must have
+\begin{equation}\label{candidate}
+     Q(A^i e,A^j e)=\alpha^i fA^{j-i}e\qquad (i\le j<r).
+\end{equation}
+Thus on promised rational inputs the test uses rational arithmetic.
+The dimension of the state space and the validity and reversibility
+promises are given. No finite run test here verifies those promises.
+
+\heading{A bounded table gives a boundary orbit}
+
+Suppose that the PSD ranks of $\Hh_N$ are bounded by $d$.
+All shorter words on either side may be included. Sum over
+\emph{initial} padding on the left by stationarity and terminal
+padding on the right by consistency. The corresponding independent
+sums preserve the factor size. This observation applies equally
+to nonnegative ranks.
+
+\begin{lemma}\label{sandwich}
+There is a closed convex semialgebraic cone $D$ with
+\[
+       K\subset D\subset K^{\rm out}
+       :=\{z:\tau M_w z\ge0\text{ for every }w\}.
+\]
+For bounded nonnegative ranks $D$ can be taken polyhedral.
+No invariance of $D$ is assumed.
+\end{lemma}
+\begin{proof}
+First factor the whole countable table at once. Enumerate rows
+by $i\ge1$ and use finite initial rectangles. Compress to the
+support of $R=\sum_i 2^{-i}X_i$ and change coordinates by
+congruence so the new weighted sum is the identity. The row
+matrices then satisfy $0\le X_i\le2^i I$ and the column matrices
+have trace at most one, since the entries are probabilities.
+Pad by zeros to the common size and take a diagonal subsequence.
+The same normalization works on diagonal matrices.
+
+On the real span of the row factors the assignment $X_u\mapsto
+M_ue$ is well-defined and linear, since the column tests separate
+points of the minimal space. Map the PSD cone intersected with
+this span into the minimal space and take the closure. Positivity
+of all column pairings gives the inclusions. Projection and closure
+preserve semialgebraicity by real quantifier elimination. In the
+diagonal case a linear image of a polyhedral cone is polyhedral.
+\end{proof}
+
+\begin{lemma}\label{contact}
+There is a nonzero $p\in K$ such that $g^{-1}p\in\partial D$
+for every positive word $g$ in $A,B$ including the identity.
+\end{lemma}
+\begin{proof}
+Normalize each generator by a positive scalar to absolute
+determinant one. The positive semigroup is unbounded.
+Otherwise its compact closure consists of invertibles and is a
+group. Indeed two high powers arbitrarily close together give
+positive powers tending to the identity, by boundedness of the
+inverses on the compact set. The preceding powers approximate
+the inverse. This group would contain all powers of $H$, since
+the scalars cancel in its commutator expression, contradicting
+\eqref{split}.
+
+Divide an unbounded sequence of these products by their norms
+and take a nonzero singular limit $T$. Some $p\in K\setminus\{0\}$
+satisfies $Tp=0$. Otherwise the projective maps on the compact
+base converge uniformly to the projective map of $T$. A uniform
+limit of surjections of a compact space onto itself is onto,
+impossible for a singular map on this spanning base.
+The form $\tau T$ is nonzero because $T$ preserves $K$, and is a
+limit of rescaled future tests. Thus $\tau Tg$ supports $D$ at
+$g^{-1}p\in K$. This proves the assertion.
+\end{proof}
+
+A nonzero homogeneous polynomial vanishes on these contacts.
+Indeed the boundary of a semialgebraic set lies in the union of
+the zeros of the finitely many nonzero polynomials in a sign
+description. Take their product and any nonzero homogeneous part,
+using closure of the boundary under positive scaling.
+
+\heading{The orbit has at most one quadratic obstruction}
+
+We give a dichotomy that will also work without a factorization.
+Take any nonzero $p\in K$. Let $\mathcal O$ consist of all positive
+rescalings of $g^{-1}p$ for positive words $g$. Its span is invariant
+under the inverses and hence under the generators. It is therefore
+the whole space. Write
+\[
+        \D=\Span_{\R}\{gLg^{-1}:g\in\G\}.
+\]
+For every homogeneous polynomial vanishing on $\mathcal O$,
+the entire space of such polynomials of its degree is stable
+under substitution by $\G$. Indeed substitution by each inverse
+preserves the space and is injective in finite dimension.
+It is also stable under all $H^t$. After substitution the coefficients
+depend on $\gamma^t$ by Laurent polynomials, and integer powers
+already preserve the space. A Laurent polynomial vanishing at
+infinitely many positive arguments is zero.
+Thus every such polynomial vanishes on the images of $\mathcal O$
+under arbitrary products of conjugates of the real powers $H^t$.
+
+\begin{lemma}[Orbit dichotomy]\label{orbit}
+For $r\ge3$ put $k=\dim(\R p+\D p)-1$. One of the following holds.
+\begin{enumerate}
+\item $k=r-1$, and no nonzero polynomial vanishes on $\mathcal O$.
+\item $k=r-2$, and there is a nondegenerate symmetric form
+$Q(a,x)=a^2-q(x)$, written on the diagonal, with $q(u)=1$.
+It has $Q(e,\cdot)=f$ and $Q\circ A=\alpha Q$.
+Every homogeneous polynomial vanishing on $\mathcal O$ is
+divisible by $Q$, which itself vanishes there.
+\end{enumerate}
+In both cases products of $k$ conjugates of $H^t$, each with its
+own exponent near zero, applied to $p$ and normalized by $f$,
+parametrize an open patch about $p/fp$ in the slice $f=1$
+or in its section by $Q=0$, respectively.
+\end{lemma}
+\begin{proof}
+The space $\D$ is stable under conjugation by $\G$. The same
+Laurent polynomial argument for $H^t$ and differentiation show
+$[L,\D]\subset\D$. Conjugating this inclusion shows that $\D$
+is a Lie algebra. Conjugation by $C$ splits it into its block
+diagonal and off-diagonal parts. Write $W\subset V$ for the set
+of lower-left columns of its off-diagonal matrices. It contains
+$u$ from $L$. Every block diagonal member preserves $\R e+W$ by
+taking its commutator with the off-diagonal members. The latter
+preserve this subspace by their shape. Therefore, since $Ae\in
+\R e+W$ and $W\subset\D e$,
+\[
+                   AW\subset \D(Ae)\subset\R e+W.
+\]
+Cyclicity of $e$ under $A$ gives $W=V$.
+
+At any $y=(1,v)$ in the normalized orbit the off-diagonal
+matrices act as
+\[
+    X=\begin{pmatrix}0&\psi\\ w&0\end{pmatrix},
+     \qquad Xy=(\psi(v),w).
+\]
+As $w$ is arbitrary these images have dimension at least $r-1$.
+The dimension including the radial direction is constant on the
+orbit by conjugation. If it is $r$, choose $r-1$ conjugates of
+$L$ giving independent directions modulo $p$. The product of the
+corresponding flows and a scalar parameter has surjective derivative
+at the identity. The polynomial stability above proves the first
+case by the inverse function theorem.
+
+Otherwise an off-diagonal element with $w=0$ has $\psi(v)=0$
+on the entire orbit, so $\psi=0$ by spanning. We have a unique
+linear assignment $w\mapsto\psi_w$. The radial column $y$ must
+lie in the graph of $w\mapsto\psi_w(v)$. Consequently
+$\psi_v(v)=1$ on the orbit. Put $q(w)=\psi_w(w)$ and
+$Q(a,x)=a^2-q(x)$. In particular $\psi_u=\phi$.
+By polynomial stability, differentiation of $Q$ along $Xy$
+gives
+\[
+             2\psi_w(v)=\psi_w(v)+\psi_v(w).
+\]
+The spatial projections of the normalized orbit span $V$, so
+the pairing is symmetric. The independent conjugates modulo the
+radial direction now give an open patch of $Q=0$ by the inverse
+function theorem since the derivative in $a$ is nonzero at $a=1$.
+This works at every orbit point.
+
+For clarity, divide any polynomial vanishing on $\mathcal O$
+by $a^2-q(x)$ as a monic polynomial in $a$. The remainder
+$aR(x)+S(x)$ vanishes on an open patch of $a=\sqrt{q(x)}$.
+If $q$ has rank at least two, $S^2=qR^2$ forces $R=S=0$
+by unique factorization since $q$ is not a square up to a scalar.
+If $q$ has rank one, $q(u)=1$ gives $q=\ell^2$ for a linear
+form $\ell$. Both planes $a=\pm\ell(x)$ must contain orbit
+points away from their intersection by spanning, so the remainder
+vanishes on open pieces of both planes. Again it is zero.
+
+In particular every $g\in\G$ preserves $Q$ up to a nonzero
+multiplier. Its radical is invariant, hence zero by irreducibility.
+This also rules out rank one for $q$ because $r\ge3$. The multiplier
+for $A$ is $Q(Ae)=1-s^2=\alpha$, and that for $C$ is one.
+\end{proof}
+
+\begin{proof}[Necessity in Theorem~\ref{classification}]
+Apply Lemma~\ref{orbit} to the contact from Lemma~\ref{contact}.
+A nonzero homogeneous polynomial vanishing on $\partial D$ rules
+out the open orbit. If $D$ were polyhedral the polynomial could be
+a product of linear factors, impossible since the nondegenerate
+quadratic $Q$ of rank at least three is irreducible. This proves
+the classical obstruction as well.
+
+Factor the boundary polynomial as $Q^j R$ with $Q\nmid R$.
+Some normalized contact $(1,v)$ has $R(1,v)\ne0$ by
+Lemma~\ref{orbit}. Near it the boundary of $D$ lies on $Q=0$.
+In coordinates along the interior direction $e$, the cone $D$
+is the epigraph of a finite convex positively homogeneous function
+$g$ on $V$. Indeed $-e\notin D$, and every line parallel to $e$
+eventually enters the interior in the positive direction.
+Continuity now gives $g(x)=\sqrt{q(x)}$ near $v$.
+For any $w$ orthogonal to $v$ under the pairing of $q$,
+convexity of $\sqrt{1+t^2 q(w)}$ near zero forces $q(w)\ge0$.
+As $q(v)=1$ and $q$ is nondegenerate, $q$ is positive definite.
+This is \eqref{criterion}.
+\end{proof}
+
+For rank at most two the $\tau=1$ base of $K$ is a point or a
+closed segment. Use its endpoints as states, decomposing each
+letter image into the endpoints with coefficients summing to the
+new mass. The initial mixture for $e$ is stationary by uniqueness
+of barycentric coordinates and \eqref{reset}. The resulting finite
+classical generator also gives a quantum instrument. This finishes
+the bounded-rank part of Theorem~\ref{classical}.
+
+\heading{A single instrument on the Lorentz cone}
+
+Suppose \eqref{criterion} holds. Give $V$ the Euclidean norm
+from $-Q|_V$, written $|\cdot|$. Both $A$ and $B=CA$ preserve
+the cone $a\ge|x|$ bijectively since $Ae$ lies in its interior.
+
+We record the lift explicitly. Put $m=r-1$, $j=\lceil m/2\rceil$
+and $D=2^j$. On $j$ tensor factors use $2j$ Hermitian matrices
+\[
+    Z^{\otimes(i-1)}\otimes U\otimes I^{\otimes(j-i)},\qquad
+    U=X,Y,\quad 1\le i\le j ,
+\]
+with the usual Pauli matrices $X,Y,Z$. They square to the identity
+and anticommute in pairs. Let $\Gamma(x)$ use the first $m$
+as a linear combination in orthonormal coordinates. Then
+\[
+ \Gamma(x)^2=|x|^2I,\qquad \tr\Gamma(x)=0,\qquad
+                  S(a,x)=(aI+\Gamma(x))/D
+\]
+embeds the cone into positive matrices. The product $P$ of all
+$2j$ matrices is unitary and implements $C$ by congruence.
+
+For a Euclidean unit vector $w$, conjugation by $P\Gamma(w)$
+implements reflection in $w^\perp$, by anticommutation.
+Thus every spatial orthogonal transformation lifts unitarily.
+Congruence by $\exp(t\Gamma(w)/2)$ implements the boost with
+generator $(a,x)\mapsto(\langle w,x\rangle,aw)$, as follows
+by differentiating. Express $A$ as $\sqrt{\alpha}$ times a
+boost times a spatial orthogonal transformation. To see this,
+match $Ae/\sqrt\alpha$ by the boost. The remaining isometry of
+$Q$ fixes $e$, hence is spatial orthogonal. Including the scalar
+by a square root gives an invertible matrix $J$ implementing
+$A$ by congruence and $PJ$ implementing $B$.
+
+The matrix $T=J^*J$ belongs to the span of $I,\Gamma(V)$ by
+this decomposition. Since $\tr(TS(a,x))=fA(a,x)=\tau(a,x)$,
+its scalar coefficient is one. Thus $T+P^*TP=2I$. Take the
+two Kraus operators and initial density
+\[
+       K_0=T^{1/2}JT^{-1/2}/\sqrt2,\qquad
+       K_1=T^{1/2}PJT^{-1/2}/\sqrt2,\qquad \rho=T/D .
+\]
+Their adjoint squares sum to $I$. In the encoding
+$T^{1/2}S(z)T^{1/2}$ the trace is $\tau z$, and the two maps
+implement $A/2,B/2$. The density is stationary by \eqref{reset}.
+This proves sufficiency. The other implications through the
+finite date-dependent experiment and its middle cut are immediate.
+
+\heading{Why small reversible moves always pass}
+
+We prove the assertion for $s\le1/16$. In the norm
+$\|(a,x)\|_\infty=\max(|a|,\|x\|)$ the unit ball is the convex
+hull of the two signed bases of $K$. The range computation after
+\eqref{prob} gives
+\[
+ \|A\|\le 1+s,\qquad \|A^{-1}\|\le(1-s)^{-1},\qquad
+ \|H-I\|\le\gamma-1\le 2/15 .
+\]
+For the third bound apply \eqref{boost} in block coordinates
+using $\|\phi\|_*=1$. All three spectral projections in
+\eqref{split} have norm at most two.
+
+Set $J_0=AHA^{-1}$. This does not commute with $H$. Otherwise it
+would preserve the plane of the two simple eigenlines of $H$.
+Since $Ae$ lies there, so would $J_0 Ae=AHe$, forcing the plane
+to be $A$-invariant, contrary to cyclicity for $r\ge3$.
+Now $\|J_0-I\|\le(17/15)(2/15)<1/5$. Define
+$J_{n+1}=HJ_nH^{-1}J_n^{-1}$. If $\|U-I\|,\|H-I\|<1/5$,
+\[
+ \|HUH^{-1}U^{-1}-I\|
+ \le \frac{2\|H-I\|\|U-I\|}
+           {(1-\|H-I\|)(1-\|U-I\|)}
+ \le \tfrac58\|U-I\| .
+\]
+
+None of the $J_n$ commute with $H$. Indeed, if the displayed
+commutator commutes with $H$ then $Z=UHU^{-1}$ commutes with
+$H$. In its spectral splitting each diagonal block of $U$ is
+invertible by the projection bound. The diagonal blocks of
+$ZU=UH$ now give $Z=H$.
+
+Let $\mathfrak a$ consist of matrices $X$ for which $\exp(tX)$
+preserves $K$ bijectively with determinant one at every real
+$t$. This is a real vector space by the exponential product
+formula and closedness at invertible limits. It is stable under
+conjugation by $\G$. It is nonzero since a subsequential limit
+of $(J_n-I)/\|J_n-I\|$ belongs to it. Indeed taking the powers
+$\lfloor t/\|J_n-I\|\rfloor$ gives its exponential in the limit.
+
+As before, conjugation by $C$ splits the two block types.
+A block diagonal element kills $e$, since its exponential fixes
+the ray of $e$ and dividing by its scale there gives an isometry
+of the norm ball. Determinant one forces this scale to be one.
+For an off-diagonal generator $(a,x)\mapsto(\psi(x),aw)$,
+$w=0$ forces $\psi=0$, since the resulting shear could not keep
+the first coordinate nonnegative for all $t$. Otherwise the flow
+preserves the plane of $e,w$ and fixes each boundary ray in it
+by continuity. Evaluating the generator on either ray gives
+\[
+                             \psi_w(w)=\|w\|^2 .
+\]
+Thus $W=\mathfrak a e\subset V$ is nonzero by irreducibility,
+and $w\mapsto\psi_w$ is linear and unique there.
+
+Every block diagonal member preserves $W$ by conjugating with
+its flow fixing $e$, so all members preserve $\R e+W$.
+Conjugation by the real powers of $H$ preserves $\mathfrak a$
+by Laurent interpolation from integer powers. Hence
+$[L,X_w]\in\mathfrak a$ for each off-diagonal member $X_w$.
+Applying this bracket to $(0,w)$ gives spatial part
+$\|w\|^2u-\phi(w)w$. Thus $u\in W$.
+As in Lemma~\ref{orbit}, $Ae\in\R e+W$ now gives $W=V$.
+The norm squared is quadratic by the displayed identity. This
+makes $K$ a Lorentz cone. Its automorphisms preserve its quadratic
+form up to scale by the boundary argument of Lemma~\ref{orbit},
+so \eqref{criterion} holds.
+
+\heading{Classical prediction at a common date}
+
+For the remaining bounds assume word inverses. Every fixed
+element of $\G$ can be implemented by a word up to positive
+scale. We first build many simultaneous comparisons. Normalize
+positive columns by $f$ and nonzero positive rows by evaluation
+at $e$, where positivity refers to $K$. Both bases are compact.
+Use any fixed Euclidean norms for estimates.
+
+\begin{lemma}\label{ping}
+For every $n$ there are $2^n$ group elements $g_i$ with
+representatives for $g_i$ and $g_i^{-1}$ of lengths $O(n)$,
+constant separately on each list, such that
+\[
+             l_+g_i^{-1}g_j y_-\ge e^{-Cn}
+                   \quad(i\ne j),\qquad
+             \|g_i^{\pm1}\|\le e^{Cn}.
+\]
+The constant $C$ depends only on the process.
+\end{lemma}
+\begin{proof}
+We need one $g\in\G$ with
+\begin{equation}\label{transverse}
+ l_+g^{\pm1}y_->0,\qquad l_-g^{\pm1}y_->0,\qquad
+ l_+g^{\pm1}y_+>0 .
+\end{equation}
+To see this, apply the last assertion of Lemma~\ref{orbit} to
+$p=y_-$. A product of the indicated flows gives a patch
+spanning the space, as does the inverse product since it has
+the opposite derivative at the identity. A quadric patch spans
+by nondegeneracy and $r\ge3$. Hence none of the first two
+functions in \eqref{transverse} are identically zero as Laurent
+polynomials in the positive parameters $\gamma^{t_j}$. The
+remaining functions are nonzero at the identity. Their product
+cannot vanish on the entire product grid of integer powers of
+$\gamma$, by univariate interpolation in succession.
+At that grid all terms are nonnegative by positivity on $K$.
+
+Put $g_0^*=I,g_1^*=g$ and use as two letters for this construction
+\[
+               T_i=g_i^* H^{-m}(g_i^*)^{-1}\qquad(i=0,1)
+\]
+with $m$ large and fixed. On the column base take small closed
+neighborhoods $U_i$ of the normalized $g_i^*y_-$ and on the row
+base neighborhoods $V_i$ of the normalized $l_+(g_i^*)^{-1}$.
+By \eqref{transverse} and \eqref{split},
+$T_i$ sends $U_0\cup U_1$ into $U_i$ after normalization, while
+right multiplication by $T_i^{-1}$ sends $V_0\cup V_1$ into
+$V_i$. Indeed the relevant dominant coefficients on the two
+unions are bounded below by positive constants. We can also
+ensure every pairing $V_i U_j$ for $i\ne j$ is bounded below
+by a common positive number.
+
+Take products of $n$ letters in this two-letter list. In
+$l_+g_i^{-1}g_j y_-$ cancel the common leftmost factors of the
+two products. The first remaining letters differ, giving the
+uniformly positive pairing after normalization. Before normalization
+the two scaling factors are each at least $e^{-C'n}$ by invertibility
+of the fixed letters and compactness of the bases. To equalize
+word lengths pad the unconjugated letter by the words for $g$
+and $g^{-1}$ next to one another, and do the same for the inverse
+list. This proves the lemma.
+\end{proof}
+
+For $m$ an integer multiple of $n$ to be chosen, take histories
+and continuations implementing, respectively,
+\[
+            U_j=g_j H^{-2m},\qquad V_i=A^{-2}H^m g_i^{-1}.
+\]
+Normalize $H^{-2m}e$ by multiplying by $2\gamma^{-2m}$, so
+it equals $y_-+\gamma^{-4m}y_+$. On the diagonal the resulting
+column before $A^{-2}$ is $\gamma^{-m}y_-+\gamma^{-3m}y_+$.
+Off the diagonal the $y_+$ component is at least
+$\gamma^m e^{-Cn}$ by the lemma, while the sum of the other
+components has norm at most $e^{C'n}$ by \eqref{split}. Choose
+$m/n$ sufficiently large. The conditional next-zero probabilities
+after these words tend uniformly to $1/2-b$ on the diagonal
+and $1/2+b$ elsewhere by \eqref{prob}.
+
+Write $u_j,v_i$ for the actual words. Moreover for some $\eta>0$
+and all large $n$,
+\begin{equation}\label{ratio}
+        \frac{P[v_i\mid u_j]}{P[v_i\mid u_i]}
+                      \ge e^{\eta n}\qquad(i\ne j).
+\end{equation}
+Indeed the scalar for the continuation cancels and so do the
+history scalars upon conditioning. The normalized input masses
+$\tau g_j(y_-+\gamma^{-4m}y_+)$ lie between $e^{-C''n}$ and
+$e^{C''n}$ by strict positivity on the compact base and the
+two-sided norm bounds. The output mass on the diagonal has
+order $\gamma^{-m}$, while off the diagonal it is at least a
+constant times $\gamma^m e^{-Cn}$. Increase $m/n$ once to
+absorb the input factors.
+
+\paragraph{Counting at one date.}
+Normalize the predictor states after $u_j$ by their own masses.
+The predicted conditional masses of $v_i,v_i0$ are nonnegative
+linear forms on these columns, common across $j$ because the
+date is common. If $\delta<\min(b,1/2-b)$, all these masses lie
+between $e^{-K n}$ and $1$ for some fixed $K$. For a single fixed finite
+system with $\delta<b$ all positive word masses of length $O(n)$
+lie between $e^{-K'n}$ and $e^{K'n}$ for a system-dependent $K'$.
+Indeed each has a positive path, the finitely many positive entries
+have positive minimum, and the operator norms are bounded.
+Scale all continuation forms by a common $e^{-2K'n}$ in this case
+to obtain the same bounds with adjusted $K$, preserving all
+comparisons. This argument gives no uniform floor for arbitrary clocks.
+
+Scale each coordinate of the columns by its maximum, omitting
+zero coordinates and adjusting all forms inversely. Both the
+coordinates and the new coefficients lie in $[0,1]$ by testing
+each form at a coordinate maximum. For $0<\theta<1$ ignore
+coordinates below $\theta e^{-Kn}/d$ and label each other one
+by the integer part of its negative log divided by $a>0$.
+There are at most
+\[
+           \left(2+\frac{Kn+\log(d/\theta)}a\right)^d
+\]
+labels. Two columns with the same label agree on each reading
+to a factor at most $e^a/(1-\theta)$ by bounding the ignored
+mass. Choose $a,\theta$ small fixed so that the square of this
+factor is less than $(1/2+b-\delta)/(1/2-b+\delta)$.
+The final predictions force distinct labels for all $2^n$
+histories for large $n$. If $d\le n$, taking logs gives
+$d=\Omega(n/\log n)$. This rules out every fixed finite predictor
+at error below $b$.
+
+For sufficiently small $\delta$, each log conditional changes
+by at most $2\delta/(1/2-b)$. Since the test lengths are $O(n)$,
+\eqref{ratio} still holds for the predictor with $\eta/2$
+in place of $\eta$. Take $a=\eta n/4$ and $\theta=1/2$.
+For $d\le n$ only a bounded number of labels per coordinate
+remain, yet all the columns must be separated. This gives the
+linear bound. The word lengths are bounded by a fixed multiple
+of $n$, completing Theorem~\ref{classical}. For exact tables
+the same linear nonnegative rank lower bound follows by using
+the factorizations of the shorter rows and columns obtained by
+padding, normalizing each row by $P[u_j]$, and applying just
+the log comparison to \eqref{ratio}.
+
+\heading{A degree bound independent of the number of tests}
+
+It remains to quantify the quantum obstruction. We will work
+with polynomial families of candidate rows, which need not
+be reachable away from a specified finite grid. The following
+variant of the elimination argument in \cite[\S2]{beyond}
+allows the number of columns to be arbitrary.
+
+\begin{lemma}\label{eliminate}
+Fix Hermitian PSD matrices $Y_j$ of size $d$ and real polynomials
+$F_j(t)$ of degree at most $a$ in any finite number of parameters.
+Say $t$ passes when some $X\succeq0$ has
+$\tr(XY_j)=F_j(t)$ for all $j$.
+For a finite list of segments whose first endpoints pass and
+whose last endpoints have a strictly negative $F_j$, there is
+one nonzero real polynomial of degree at most $\exp(C_a d^2)$
+having a zero on each segment.
+\end{lemma}
+\begin{proof}
+Write $X=ZZ^*$ and collect the entries of $Z$ in real coordinates
+with one additional scalar $v$, a list $z$ of length $m=2d^2+1$.
+Take a common radius $R$ large enough to include a witness at
+each starting point and use
+\[
+ P(t,z)=\sum_j(\tr(ZZ^*Y_j)-F_j(t))^2+
+                      (\tr(ZZ^*)+v^2-R^2)^2 .
+\]
+For a fixed even $D>\max(4,2a)$ put
+$P_\epsilon=P+\epsilon\sum z_i^D$.
+For small positive $\epsilon$ the minimum over $z$ is below
+$\sqrt\epsilon$ at all first endpoints and above $2\sqrt\epsilon$
+at all last endpoints. It is continuous along the segments by
+uniform coercivity. Thus for any $\sqrt\epsilon<h<2\sqrt\epsilon$
+each segment contains a point with $P_\epsilon=h$ and
+$\partial_z P_\epsilon=0$.
+
+Take the $(D-1)^m$ monomials with each $z$-exponent below $D-1$.
+Multiply each by $P_\epsilon-h$ and replace each available
+$z_i^{D-1}$ by $-\partial_iP/(D\epsilon)$, in a fixed order.
+Total degree in all variables falls with each replacement.
+The matrix of the resulting combinations of the listed monomials
+is $L(t)-hI$, with degrees at most $D+(D-2)m$.
+It annihilates a nonzero vector of monomial values at each
+specified critical point. Choose $h$ in the given interval so
+the determinant at $t=0$ is nonzero, possible by its leading
+term in $h$. The determinant has degree at most
+$(D+(D-2)m)(D-1)^m$, as required.
+\end{proof}
+
+\begin{lemma}[Separated grids]\label{grid}
+Fix $\gamma>1$, $k$ and a nonzero Laurent polynomial $J$
+in $k$ variables. For all sufficiently large integers $M$ one
+can choose fixed positive integers $c_i$ so that on
+\[
+ \mathcal T_M=\prod_{i=1}^k
+       \{\gamma^{c_i M+j}:0\le j\le M\}
+\]
+one has $|J|\ge e^{-CM}$. No nonzero polynomial of degree
+at most $M$ can have a zero within $e^{-cM^3}$ of every point
+of $\mathcal T_M$, for any fixed $c>0$ and all sufficiently
+large $M$.
+\end{lemma}
+\begin{proof}
+Choose a positive integer weight vector giving distinct weights
+to the finitely many exponents of $J$. Multiply it by a large
+integer so the leading gap dominates the change from all the
+$j$'s. One monomial dominates the sum of the others exponentially,
+giving the first assertion. For the second, normalize the
+polynomial to maximum absolute coefficient one. Its gradient
+in the unit neighborhoods of the grid has size at most $e^{C'M^2}$
+by bounding the coordinates by $e^{O(M)}$. The grid values must
+then be at most $e^{C'M^2-cM^3}$. Interpolate in each variable on
+its $M+1$ nodes. Their pairwise separations exceed a fixed positive
+constant, and the product of the coefficient norms of the $k$
+univariate Lagrange basis polynomials is at most $e^{C''M^2}$ by
+the product formula. All coefficients would tend to zero.
+\end{proof}
+
+\heading{A quantitative boundary obstruction}
+
+Assume word inverses and failure of \eqref{criterion}. We
+construct segments as in Lemma~\ref{eliminate} requiring degree
+greater than $M$ from words of length only $O(M^3)$. This
+also addresses the case where a quadratic identity holds
+but its spatial part has the wrong signature.
+
+Apply Lemma~\ref{orbit} with $p=y_+$. Choose $k$ fixed group
+elements $g_i$ giving its local parametrization. Set
+\[
+ G(t)=\prod_{i=1}^k g_i
+    \big(t_i y_+l_++t_i^{-1}y_-l_-+P_0\big)g_i^{-1},
+ \qquad
+       \frac{G(t)y_+}{fG(t)y_+}=(1,v(t)).
+\]
+In the open case $k=r-1$. In the other case $k=r-2$,
+$q(v(t))=1$ wherever the denominator is nonzero, and $q$
+has a negative direction. Indeed the identity holds by the
+polynomial stability in Lemma~\ref{orbit}, and positive definiteness
+would give \eqref{criterion}.
+
+Take the numerator of a $k$-rowed minor of the derivative of
+$v$ nonzero at $(1,\ldots,1)$ as $J$ in Lemma~\ref{grid}.
+At each grid point $t$ the matrix $g=G(t)$ is a group element
+implemented up to positive scale in $O(M)$ letters, and so is
+its inverse. The norms of both are at most $e^{CM}$. The
+denominator is positive and at least $e^{-CM}$ by the base
+bound. Here and below constants $C$ may increase. It follows
+that on a ball of radius $e^{-CM}$ about each grid point the
+denominator stays positive and all first and second derivatives
+of $v$ are bounded by $e^{CM}$. Indeed these are rational
+functions of fixed Laurent polynomials with arguments and
+reciprocals bounded by $e^{O(M)}$. At the center the derivative
+has a right inverse on its image of norm at most $e^{CM}$ by
+the minor bound.
+
+Use $L=M^3$ and $\epsilon=\gamma^{-L/3}$.
+For each grid point put $y=(1,v(t))$. The normalized column
+of $gH^L e$ is within $e^{CM}\gamma^{-L}$ of $y$ by
+\eqref{split}. Also the test row $\tau H^{-L}g^{-1}$ normalized
+at $e$ is within $e^{CM}\gamma^{-L}$ of
+\[
+                         \ell=\frac{l_-g^{-1}}{l_-g^{-1}e}.
+\]
+Indeed in the two dominant terms the normalization denominators
+after division by $\gamma^L$ are bounded below by $e^{-CM}$.
+For the row this uses strict interiority of $e$ and the inverse
+norm bound. Both are word data of length at most $C_0M^3$.
+
+Consider the shifted parametrization
+\[
+                        z(t)=(1,(1-\epsilon)v(t)).
+\]
+At a grid point $z(t)$ belongs to the convex hull of the
+$f$-normalized word columns through length $C_0M^3$. In fact
+a fixed finite set of such columns contains a neighborhood of
+$e$ in its convex hull by the spanning and averaging argument
+of Section 2. Give the close column above weight $1-\epsilon$
+and absorb its error by changing $e$ within that neighborhood.
+
+We next find $t'$ within $e^{-cM^3}$ of $t$ where the indicated
+word test is strictly negative on $z(t')$. Write $d=\epsilon^{1/3}$.
+In the open case take a Euclidean unit direction $w$ with
+$\ell(0,w)\le-c_1<0$ uniformly. This is possible since
+$\ell e=1$, $\ell y=0$ and $v(t)$ is bounded.
+Solve $v'(t)a=w$ with $|a|\le e^{CM}$ and take $t'=t+da$.
+Then $v(t')=v(t)+dw+O(e^{CM}d^2)$. The resulting negative
+term of order $d$ dominates both the shift and the error in
+the true word test.
+
+In the quadric case write $q(v,w)$ for the polar pairing.
+Here $\ell=Q(y,\cdot)$, because $Q(y_+,\cdot)=2l_-$ and the
+group acts by positive similarities of $Q$. The tangent space
+$q(v(t),w)=0$ has a unit vector with $q(w)\le-c_1<0$ uniformly.
+For example subtract the $q$-projection on $v(t)$ from a fixed
+negative vector and normalize, using boundedness of $v(t)$.
+The image of $v'(t)$ is precisely this tangent space.
+Choose $a,t'$ as before. The exact quadratic identity gives
+\[
+ \ell(1,v(t'))=1-q(v(t),v(t'))=
+       \tfrac12 q(v(t')-v(t))\le -c_1 d^2/4
+\]
+for large $M$. This still dominates $\epsilon$ and the test error.
+Thus both cases have the required negative endpoint.
+
+Clear the positive denominators along the segments by replacing
+$z(t)$ with the polynomial column
+\[
+ \widehat z(t)=\left(\prod_i t_i\right)
+       \left((1-\epsilon)G(t)y_++\epsilon(fG(t)y_+)e\right).
+\]
+Take $F_w(t)=\tau M_w\widehat z(t)$ for all words $w$ of length
+at most $N=\lceil C_0M^3\rceil$. These polynomials have degree
+at most $2k$. In a size-$D$ factorization of $\Hh_N$, include
+shorter rows and columns by padding. Every starting point passes
+with the same column factors because the candidate column is a
+nonnegative combination of word columns. Each segment ends with
+a negative specified entry. Lemmas~\ref{eliminate} and \ref{grid}
+give
+\[
+                             e^{C D^2}>M .
+\]
+Taking $M=\lfloor(N/C_0)^{1/3}\rfloor$ for a general large $N$
+and using padding proves the lower bound of
+Theorem~\ref{classification}. \hfill$\square$
+
+\begin{corollary}[Tolerance]\label{approx}
+Under the hypotheses of Section 9, the same order
+$\Omega_P(\sqrt{\log N})$ holds for entrywise relative error at
+most $e^{-C N}$ in $\Hh_N$, for some $C=C(P)>0$. Consequently a
+positive matrix predictor with worst conditional error $\delta$
+through length $2N$ has width at least
+\[
+              \Omega_P\!\left(\sqrt{\log\min\{N,\log(1/\delta)\}}\right)
+\]
+as the minimum tends to infinity. All updates may depend on date.
+\end{corollary}
+\begin{proof}
+For the relative assertion pad as before. All padded errors
+stay within the given relative tolerance. In the segment argument
+the sum of the squared residuals at the initial endpoint can
+therefore be made at most $e^{C_1N-2CN}$ using the same nonnegative
+combination of approximate rows. There are at most $2^{N+1}$
+tests and each exact entry of the polynomial row is at most
+$e^{O(M)}$ at a node since $\tau M_w$ is uniformly bounded
+by testing on a fixed spanning set of histories. At the other
+endpoint the squared residual of the negative test is at least
+$e^{-C_2N}$. Indeed the normalized deficit is at least a fixed
+multiple of $\epsilon^{2/3}$, the clearing factor is at least
+$e^{-O(M)}$, and the true word test has value at $e$ at least
+$(1/2-b)^N$. Increase $C$ so the two ranges are disjoint.
+In Lemma~\ref{eliminate} choose the ball to include the initial
+approximate witnesses, a small enough perturbation, and a level
+strictly between the residual ranges. The same determinant gives
+the assertion.
+
+For the conditional claim apply the relative result at a horizon
+$2n$ with $n$ a small constant times $\min\{N,\log(1/\delta)\}$.
+Each factor changes relatively by at most $\delta/(1/2-b)$,
+hence the whole word relatively by $O_P(n\delta)$, below
+$e^{-Cn}$ for that choice. This is a dimension-dependent
+obstruction. It leaves open a positive prediction gap
+independent of quantum dimension.
+\end{proof}
+
+\heading{Reading examples and limits}
+
+In the qubit family of \cite{bit} the scaled determinant on real
+symmetric matrices is $Q$. In coordinates $(X_{11},X_{22},X_{12})$
+it is $c^2(X_{11}X_{22}-X_{12}^2)/16$ for
+$c=2+t^2+9/t^2$. In the three-dimensional signed example of
+\cite{beyond}, $A$ is the forward three-cycle divided by six,
+$e$ the first coordinate column, and $f=(1,6,7)$.
+A form preserved up to scale by that cycle would have equal
+off-diagonal entries. Equivalently \eqref{criterion} requires
+$\alpha=1/42$ whereas the determinant would require $1/36$.
+The test explains this obstruction from the whole action without
+a computation of eigenvalue exponents.
+
+For rational examples passing the test in every rank $m+1\ge2$,
+let $R$ be the signed cycle of $m$ spatial coordinates, the
+last returning to minus the first. Let $U$ be a nontrivial
+rational boost in the first spatial direction, with positive
+time component. Set
+\[
+ D=U\diag(1,R)U^{-1},\quad e=(1,0),\quad f(a,x)=a,\quad
+ A=D/(fDe),\quad \tau=fA,\quad B=(2ef-I)A .
+\]
+Then \eqref{reset} holds, $\tau e=1$ and the Lorentz cone proves
+positivity. The columns $D^j e$ span. In the conjugated coordinates
+their mean over $2m$ steps gives the time component, and the
+signed spatial cycle spans the rest. The same reasoning for the
+dual rows shows minimality. Since $D^{2m}=I$, the inverse of
+$A$ is projectively a word and $B^{-1}=A^{-1}BA^{-1}$.
+Rational boosts can approach the identity by taking
+$(\cosh t,\sinh t)=((1+z^2)/(1-z^2),2z/(1-z^2))$ for small
+rational $z>0$. Thus the bias can be arbitrarily small in
+every rank. The file \texttt{reversible\_check.py} tests the
+run reconstruction, inverse words and form equations over the
+rationals. It also checks a four-dimensional quantum lift for
+rank five.
+
+The classification concerns exact realization. The general
+gap between one static cut and completely positive updates
+remains outside the reversible hypothesis. Even here the least
+Hilbert dimension between $\lceil\sqrt r\rceil$ and the Clifford
+bound is a further question. The lower endpoint is the real
+dimension bound on Hermitian matrices.
+
+\enlargethispage{1.6\baselineskip}
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{bit} Jason Gray mathematics programme,
+\emph{One skipped bit}, \texttt{one-bit.tex}, Sections 2--5.
+\bibitem{beyond} Jason Gray mathematics programme,
+\emph{One-dependent bits beyond finite quantum memory},
+\texttt{no-qubit.tex}, Sections 1 and 2.
+\bibitem{positive} Jason Gray mathematics programme,
+\texttt{static.tex}, Theorem 1.1 and the binary continuation.
+\end{thebibliography}
+\end{document}
