@@ -62,3 +62,5 @@ The [MIT license](LICENSE) covers the code. The manuscript and PDF use [CC BY 4.
 ## Additional dated research continuation(s) — 26 December 2026 UTC
 
 - [Prediction and clock widths](research-drafts/binary-one-dependent-memory/prediction-and-clock-2026-12-26/README.md): sharp nearly-fair minimax prediction, finite-cut and clock separations. Research drafts with six fresh finite checks.
+
+- [Classical phase-width classification](research-drafts/binary-one-dependent-memory/classical-phase-width-2026-12-26/README.md): exact exponents for strictly positive phase functions and finite-margin tests, with a fresh exact checker.

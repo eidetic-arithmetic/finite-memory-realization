@@ -33,3 +33,7 @@ The rank-three comparison with earlier results of Fanizza, Lumbreras and Winter 
 ## New continuation — 26 December 2026 UTC
 
 [Prediction and quantum clocks](prediction-and-clock-2026-12-26/README.md): sharp nearly-fair bias minimax, finite cut widths, and clock/stationary positive-realization separation. The near-fair nonreversible rank-three example remains open.
+
+## Further dated continuation — 26 December 2026 UTC
+
+[The classical cost of adding phases](classical-phase-width-2026-12-26/README.md): Strict positive-direction decomposition determines exact classical phase-width exponents; this is not a resolution of the near-fair rank-three quantum obstruction.
