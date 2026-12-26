@@ -1,0 +1,461 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\I}{\mathcal I}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\E}{\mathbb E}
+\setlength{\emergencystretch}{1em}
+\title{Testing the distribution inside a collision\\[2pt]
+\large A bound with any fixed number of iterated logarithms}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-2em}
+\begin{abstract}
+We use a hierarchy of partitions in the two-proof test for
+separability. Each register specifies one part and holds the next
+test's entire register space for that part. Two matching indices
+from opposite proofs thus supply an independent pair for a test
+one level down. Counting repeated indices itself controls how
+the parts are sampled. At any fixed depth this replaces the
+double logarithm in the denominator of the constant-error
+semidefinite lower bound by an arbitrarily long fixed iterate
+of the logarithm.
+\end{abstract}
+
+\section{The bound}
+Use the exact embedding and threshold conventions of
+\cite[Section 1]{constant}. Denote by $\log^{(h)}$ the $h$-fold
+iterate of the natural logarithm.
+
+\begin{theorem}\label{thm:main}
+For every fixed integer $h\ge1$ and $0<s<c<1$, any common
+semidefinite formulation in local dimension $d$ with soundness
+threshold $s$ and upper threshold $c$ has matrix order $r$ with
+\[
+                  \log r\ge\Omega_{h,s,c}
+                         \left(\frac{\log^2 d}{\log^{(h+1)}d}\right).
+\]
+This holds for both the product and the equal-product problem,
+real or complex states and either convention for the lift.
+\end{theorem}
+
+All constants in the argument may depend on the fixed depth.
+The proof needs no estimates uniform in $h$.
+
+
+Use the graph, functional and random hiding maps of
+\cite[Sections 2--3]{constant}, with $T=20n$ vertices, maximum
+degree $\Delta=16$, label alphabet of size $q$ before hiding,
+and at least $\gamma T$ bad edges after decoding every assignment.
+We construct real measurement effects with the following properties.
+The honest vector belongs to each of the two local spaces and
+is determined only by the row, the assignment before hiding.
+The test depends only on the column. Every product input has
+acceptance bounded away below the value that the functional
+assigns on the honest vectors. The gap may be very small but
+stays fixed as $T$ and $q$ increase.
+
+\section{Reading labels in a tree of parts}
+Use a regular rooted tree of depth $h$ with successive branching
+numbers $M_1,\ldots,M_h$ and one vertex per leaf, so
+$T=M_1\cdots M_h$. All branching numbers tend to infinity.
+Give a leaf space $\C^q$ with its ordinary label basis.
+The honest vector is its assigned basis vector. If a node
+has $M$ children with the same space $\mathcal H$, use
+\[
+ \mathcal K=\Sym^r(\C^M\otimes\mathcal H),\qquad
+ r=\lfloor a\sqrt M\rfloor,\qquad
+     \psi=\left(M^{-1/2}\sum_{i=1}^M |i\rangle\otimes\psi_i\right)^{\otimes r}.
+\]
+Here $\psi_i$ are the children's honest vectors and $a>0$
+is a constant fixed separately at each level. Use $\psi$ as
+the honest vector at the node. A basis measurement of the node
+in the full tensor product recursively gives a list of leaf
+indices and labels, allowing multiplicities. The number $K$ of
+entries returned is the product of the $r$'s from the present
+level down. At the root this is $\Theta(\sqrt T)$. For an honest
+vector, every label read at any vertex agrees with its assigned
+one and the distribution of indices is independent of all labels.
+
+
+At any node with $U$ leaves below it, let $\pi(\phi)$ denote
+the subprobability of leaf indices obtained by first erasing
+every occurrence after the first of each leaf, leaving holes,
+then selecting a uniform one of the $K$ original list positions
+measured on $\phi$. Thus $K\pi(\phi)(j)$ is the probability
+that leaf $j$ occurs at least once.
+Put $e(\phi)=\|\pi(\phi)-\operatorname{Unif}[U]\|_1$. At a leaf
+this number is zero. Above the leaves it also counts the
+missing mass caused by repetitions. We need control of the
+distribution at every node, without independent verification
+of every subtree.
+
+Call a two-party test separable when its \emph{acceptance}
+effect is separable across the two parties over the complexes.
+All the effects below have real matrices and their soundness
+will hold against complex product states. This permits the
+same repetition argument in either convention for states.
+Measurements in tensor powers are understood to be compressed
+to the local symmetric subspaces. This preserves separability
+of the acceptance effects.
+
+We use the product test from \cite[Section 4]{constant}. It
+applies to two inputs in the same $\Sym^r$ of a Hilbert space
+of any finite dimension. Its acceptance effect is separable,
+it accepts $z^{\otimes r}\otimes z^{\otimes r}$ perfectly for
+unit $z$, and for rejection probability $R$ on a unit product
+$\phi\otimes\phi'$ we have
+\begin{equation}\label{eq:close}
+ \|\phi\otimes\phi'-\omega z^{\otimes 2r}\|\le C_0\sqrt R
+\end{equation}
+for some phase $\omega$ and unit vector $z$. Thus for any
+additional test the rejection probability differs on these
+two states by at most $2C_0\sqrt R$, and so do the respective
+first-party leaf errors $e$, by contraction under measurement.
+
+\section{A distribution test using two equal indices}\label{sec:distribution}
+\begin{lemma}\label{lem:uniform}
+For each fixed depth, $0<\epsilon,\delta<1$, and sufficiently
+large branching numbers there is a choice of constants $a$ and
+a separable test with honest rejection $b$ independent of the
+assigned labels. There is a constant $g>0$, independent of all
+sizes and $q$, such that on every product input $\phi\otimes\phi'$
+the rejection is
+\[
+    \text{at least } b-\delta g,\qquad
+    \text{and at least } b+g \quad\text{if } e(\phi)>\epsilon .
+\]
+\end{lemma}
+
+The test can be applied inside any parent. A small possible
+improvement over honest rejection, relative to the cost of
+nonuniformity, will be important when the parent looks for a
+bad child.
+
+\begin{proof}
+Induct on depth. A leaf uses the always-accept test with
+$b=0$, $g=1$. For the induction set
+\[
+           \theta=\epsilon/200,\qquad
+            \delta'=\delta\theta^2/1000.
+\]
+Use the child test with parameters $\epsilon/8,\delta'$,
+writing $b_*,g_*$ for its honest rejection and gap. We keep
+$g_*\le1$ throughout.
+
+First consider identical power inputs $z^{\otimes r}$ on both
+sides with
+\[
+                         z=\sum_i\sqrt{p_i}|i\rangle\phi_i
+\]
+for unit $\phi_i$ and child probabilities $p_i$. Measure all the
+child indices on both sides. If no index occurs on both sides,
+accept. Otherwise pick the first pair of equal indices across
+the sides in a fixed ordering of the $r^2$ pairs. With probability
+$1/2$ reject and with probability $1/2$ apply the child test
+to that pair's two inner registers. Its inputs are precisely
+$\phi_i\otimes\phi_i$ conditional on the index record, since
+the outer inputs are identical powers. The acceptance effect
+is separable even on arbitrary inputs. For each measured index
+record the selected acceptance acts on one pair, with identities
+on the unselected registers. The records themselves are local
+projectors.
+
+Let $Q$ be the probability of an equal pair, and $Q_0$ its
+value under uniform child probabilities. Write
+\[
+   \mu=r^2/M,\qquad B=(1+b_*)Q_0/2,\qquad
+                    g_0=\theta^2g_*/16 .
+\]
+Then $B$ is honest rejection in this test before adding the
+product test. For all identical powers we claim rejection at
+least $B-\delta\mu g_0/32$, increasing to at least $B+\mu g_0$
+if $e(z^{\otimes r})>\epsilon/2$.
+
+\paragraph{Collision counts.}
+Let $Z$ be the number of equal pairs across the sides,
+$m_0=\E Z=r^2\sum p_i^2$. Ordered distinct pairs of tests
+sharing an index contribute at most $2r^3\sum p_i^3\le
+2m_0^{3/2}$ to the second moment. Disjoint pairs give at most
+$m_0^2$. Thus
+\begin{equation}\label{eq:collision}
+   \frac{m_0}{1+2\sqrt{m_0}+m_0}\le Q\le m_0 .
+\end{equation}
+The lower estimate is increasing and $m_0\ge\mu$.
+Choose $a>0$ so small that for all $0\le x\le2a^2$
+\begin{equation}\label{eq:small}
+          2\sqrt{x}+x\le\delta g_0/100 .
+\end{equation}
+This choice is independent of the sizes since $g_*$ is.
+Always $Q_0\le\mu$ and $Q\ge (1-\delta g_0/100)\mu$.
+The basic rejection lower bound is
+\[
+                       Q(1+b_*-\delta' g_*)/2 .
+\]
+It proves the first claim using $\delta'g_*=16\delta g_0/1000$.
+If $m_0\ge(1+\theta^2)\mu$, insert this latter value in the
+increasing lower estimate of \eqref{eq:collision}. We get
+$Q\ge(1+\theta^2/2)\mu$, proving also the second claim since
+$g_0\le\theta^2/16$.
+
+
+\paragraph{A bad child is seen.}
+Now $m_0<(1+\theta^2)\mu$, so by Cauchy--Schwarz
+$\sum|p_i-1/M|\le\theta$. If $e(z^{\otimes r})>\epsilon/2$,
+then $\sum p_i e(\phi_i)>\epsilon/2-2\theta$ eventually.
+Indeed, retaining the first occurrence within each child
+register would give the joint subprobability $p_i\pi(\phi_i)$.
+Erasing repeated leaves between registers loses at most the
+expected fraction of occurrences in repeated child indices,
+bounded by $r\sum_i p_i^2=O(M^{-1/2})$. This gives the
+inequality by the triangle inequality.
+Since $e\le2$, the total probability on children with
+$e(\phi_i)>\epsilon/8$ is at least $\epsilon/8$.
+Those with $p_i<1/(2M)$ have total probability at most $\theta$.
+Thus the expected number of matching pairs on bad children
+is at least
+$r^2(\epsilon/8-\theta)/(2M)\ge\epsilon\mu/20$.
+Only one pair is selected, but the loss is at most
+\[
+         \E[Z(Z-1)]\le m_0(2\sqrt{m_0}+m_0)
+                                     \le\delta\mu g_0/50.
+\]
+The probability of selecting a bad child is therefore at least
+$\epsilon\mu/40$. Its improvement to the rejection bound is
+at least $g_*/2$ times this probability. This proves both claims.
+
+\paragraph{Product test.}
+Mix the collision test with weight $\lambda>0$ and the product
+test with weight $1-\lambda$. The honest rejection becomes
+$b=\lambda B$. We detail this passage in a general form for
+reuse. Suppose the test before mixing has baseline $B\le1$
+and some fixed $g_1>0$, $g_1\le1$, and satisfies on identical
+powers the two lower bounds
+\[
+      B-\delta g_1/2,\qquad
+      B+2g_1\quad\text{if } e(z^{\otimes r})>\epsilon/2.
+\]
+Here take $g_1=a^2 g_0/8$. Rounding gives
+$a^2/2\le\mu\le a^2$ eventually, so both inequalities follow
+from the preceding bounds.
+
+Choose $\lambda<1/2$ so small that
+$2C_0\sqrt{4\lambda}\le\min(\epsilon/2,\delta g_1/2)$.
+If the product test rejects with probability $R\ge4\lambda$,
+its contribution is at least $2\lambda$. Otherwise
+\eqref{eq:close} transfers the bounds on identical powers with
+loss at most $\delta g_1/2$ before multiplying by $\lambda$.
+When $e(\phi)>\epsilon$ the second bound applies. We get the
+claimed assertions with $g=\lambda g_1$. This completes the
+induction.
+\end{proof}
+
+
+\section{Testing edges between two lists}\label{sec:edges}
+Write $M=M_1$, $N=T/M$ for the first branching number and
+the number of leaves in one first-level part. We require only
+\begin{equation}\label{eq:size}
+                           N=o(T^{1/4})
+\end{equation}
+at this step. Assign graph vertices to leaves so that any
+pair of first-level parts has at most $C_\Delta$ edges between
+them, including the case of one part.
+
+To see existence, take a random bijection to leaves. A collection
+of more than $4\Delta$ edges contains a matching of size three
+by greedy selection. For prescribed parts and a prescribed
+matching of size three, the probability that all edges join the
+parts is at most $C M^{-6}$ by sampling six distinct locations.
+There are $M^2$ choices of parts and $O(T^3)$ matchings. The
+failure probability is $O(T^3/M^4)=O(N^4/T)=o(1)$.
+
+Measure lists on both sides. The edge test rejects if some vertex
+in the first list is adjacent to a vertex in the second list
+and the column decoding of their first observed labels violates
+that edge. It is a diagonal test before compression.
+
+\begin{lemma}\label{lem:edge}
+Fix $\epsilon>0$ sufficiently small depending only on the graph
+constants. On identical powers $z^{\otimes r}$ at the root,
+if $e(z^{\otimes r})\le\epsilon$, the edge test rejects with
+probability at least some $\zeta>0$ independent of all sizes
+and columns. Here all constants $a$ in the tree are fixed.
+\end{lemma}
+\begin{proof}
+For each leaf $i$ let $p_i$ denote its probability of occurring
+at least once in a list. All but $2\epsilon T$ vertices satisfy
+\[
+                         K/(2T)\le p_i\le 2K/T ;
+\]
+call these good. For each vertex choose the conditional distribution
+of its first decoded label given occurrence, with arbitrary choices
+on null events. Sample a hypothetical assignment independently
+from these laws. It violates at least $\gamma T$ edges. Removing
+all edges incident with a bad vertex leaves at least
+$\gamma T/2$ violations if $\epsilon\le\gamma/(4\Delta)$.
+Orient each remaining edge once arbitrarily. Let $Z$ count the
+violations observed with the first endpoint in the first list
+and the second endpoint in the second list. Since the lists are
+independent,
+\[
+                       \E Z\ge \gamma K^2/(8T)=\Omega(1).
+\]
+
+To control its second moment, fix good vertices $i,j$. In
+different first-level parts they can only come from distinct
+registers among the $r$. Write $s_i$ for the probability that
+one such register returns $i$ at least once, so
+$p_i=1-(1-s_i)^r$. For $p_i\le1/2$ we have $r s_i\le
+-\log(1-p_i)\le2p_i$. Thus
+\[
+ \Pr(i,j\text{ occur in one list})\le
+ \begin{cases}
+      4p_i p_j=O(1/T),&\text{different parts},\\
+      p_i=O(1/\sqrt T),&\text{same part}.
+ \end{cases}
+\]
+The second line also allows $i=j$. In the sum over ordered
+pairs of edges in $\E Z^2$, at most $O(T)$ pairs have their
+first endpoints in a common part and their second endpoints
+in a common part, by our placement. At most $O(TN)$ have
+one of these coincidences by the degree bound. The others
+number $O(T^2)$. Independence across lists gives
+\[
+                   \E Z^2\le O(1+N/\sqrt T)=O(1).
+\]
+Cauchy--Schwarz proves the lemma. It is important that no
+independence within a child register was assumed.
+\end{proof}
+
+
+\section{The gap and the dimension}\label{sec:gap}
+Use the distribution test at the root with tolerance $\epsilon$
+of Lemma~\ref{lem:edge} and $\delta=1/4$. Mix it with weight
+$\lambda>0$ with the edge test of weight $1-\lambda$. Choose
+$\lambda$ small enough that
+$(1-\lambda)\zeta\ge2\lambda g$. On any pair of identical powers
+at the root, rejection is at least $\lambda(b+g)$. This follows
+from Lemma~\ref{lem:uniform} if the error exceeds $\epsilon$,
+and otherwise from the edge lemma and the minimum rejection
+$\lambda(b-g/4)$ contributed by the distribution test.
+
+Add one further product test at the root. Use weight $\alpha$
+for the preceding mixture and $1-\alpha$ for this product test,
+where $\alpha>0$ is sufficiently small. On every product input
+the rejection is at least $\alpha\lambda(b+g/2)$. Indeed,
+if $R\ge4\alpha$ the product test alone suffices. Otherwise
+take $\alpha$ so small that \eqref{eq:close} costs at most
+$\lambda g/2$ before multiplying by $\alpha$, and use the
+identical-power bound. On the honest vector pair the rejection
+is precisely
+\begin{equation}\label{eq:honest}
+             \alpha\lambda b+
+                   \alpha(1-\lambda)\Pr(\text{a detected violation}).
+\end{equation}
+This calculation is pointwise and uses no assumption of
+satisfiability. It is the only use of the column on the honest
+input. The resulting acceptance effect is separable.
+
+\paragraph{Repetition.}
+Repeat a fixed number $l$ of times, accepting when the fraction
+of acceptances exceeds the midpoint between
+$1-\alpha\lambda b$ and $s_0=1-\alpha\lambda(b+g/2)$.
+The soundness maximum over arbitrary product inputs tends to
+zero as $l$ increases. Indeed for any subset $I$ of tests the
+probability all accept is at most $s_0^{|I|}$ even when each
+party's registers are internally entangled. Use the separable
+decomposition of each acceptance effect to condition on acceptance,
+leaving a sum of product states on the other registers. This
+does not require separability of the rejection effect. By
+expanding $\prod_i(1+(e^t-1)X_i)$ for acceptance indicators
+$X_i$ and $t>0$, the moment generating function is bounded by
+that of a binomial variable of parameters $l,s_0$. The usual
+exponential tail bound applies, uniformly in $b$ since the
+gap is constant.
+
+On repeated honest states take independent copies of the honest
+pair. For fixed assigned labels the repeated acceptance is the
+binomial upper tail evaluated at the probability complementary to
+\eqref{eq:honest}. It depends only on the decoded assignment
+$y=m(x)$. As a function of $y$ it is an average over records
+querying at most $2lK$ vertices. Indeed every edge test takes
+two lists with index law independent of the labels, and the
+other honest probabilities are constants. Under the functional
+of \cite[Lemma 2.1]{constant} each such fixed record is evaluated
+on a probability law where all tested edges pass, since
+$2lK=O_l(\sqrt T)$ is below the available degree. Thus the
+functional gives the binomial tail at $1-\alpha\lambda b$.
+Fix $l$ large enough to make soundness at most $s$ and this
+value at least $(1+c)/2$. This works for all sufficiently large
+sizes since all gaps are fixed.
+
+\paragraph{The rank transfer.}
+Use the honest repeated states as rows and the amplified
+effects as columns. The slack table with upper bound $c$ has
+entries in $[0,1]$. Its conditional fiber average at each
+column is $c$ minus the honest acceptance on decoded labels.
+Thus the functional on each such average has value at most
+$-(1-c)/2$. By the hidden-label rank transfer in
+\cite[Section 3]{constant}, its PSD rank is at least $q^{\kappa T}$
+for some fixed $\kappa>0$ and all large alphabet and graph sizes.
+A common affine embedding of order $r$ gives PSD rank at most
+$r+1$ by duality \cite{constant}. The two honest inputs are
+identical. Therefore the same argument works for the equal-input
+problem by compression of the final effect. The soundness bound
+was proved on all complex product vectors.
+
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $M_1=20\cdot2^j$ for integers $j\to\infty$, and for
+$i<h$ take $M_{i+1}$ to be the least power of two at least
+$(\log M_i)^4$. Take $q$ to be the least power of two at least
+$M_h$. Then \eqref{eq:size} holds, $T$ is a multiple of $20$,
+and $\log q=\Theta_h(\log^{(h)} T)$. Use all the preceding
+tests. Writing $r_i=\lfloor a_i\sqrt{M_i}\rfloor$, the local
+dimension $d_0$ including repetition has
+\begin{align*}
+ \log d_0
+ &\le l\left(\sum_{i=1}^h r_1\cdots r_i\log M_i+
+                                  r_1\cdots r_h\log q\right)\\
+ &\le C_h\sqrt T\log^{(h)} T .
+\end{align*}
+Here and in this display the constant may also depend on $s,c$.
+For the first bound use the dimensions of full tensor powers.
+For each $i<h$ the next factor alone gives
+$\sqrt{M_{i+1}}\ge(\log M_i)^2$, absorbing that index cost.
+The rank lower bound gives $\log(r+1)\ge\kappa T\log q$.
+
+For any sufficiently large $d$ choose the largest $j$ for
+which $C_h\sqrt T\log^{(h)} T\le\log d$. Consecutive $T$'s
+have ratio bounded in terms of $h$ alone since each successive
+rounding has bounded ratio. Consequently
+\[
+         \log d=\Theta_h(\sqrt T\log^{(h)} T),\qquad
+         \log^{(h)}T=\Theta_h(\log^{(h+1)}d).
+\]
+Use isometric inclusions and zero extensions of the effects,
+preserving the soundness upper bound by homogeneity.
+Substitution proves the theorem.
+\end{proof}
+
+\paragraph{Finite checks.}
+The accompanying \path{recursive_check.py} checks collision
+selection, loss from repeated leaves, coverage and the two-list
+estimates on finite examples. It does not address the limit in
+the hidden-label argument or uniformity as depth grows.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{constant} \emph{The semidefinite cost of separability at
+constant error}, \path{../separable/constant-error.tex}.
+\end{thebibliography}
+\end{document}

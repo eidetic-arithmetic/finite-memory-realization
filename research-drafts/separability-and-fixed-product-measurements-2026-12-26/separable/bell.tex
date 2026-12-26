@@ -1,0 +1,519 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.97in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,allcolors=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\F}{\mathbb F}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Sep}{\operatorname{Sep}}
+\newcommand{\psdr}{\operatorname{rank}_{\rm psd}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\setlength{\emergencystretch}{1em}
+\newcommand{\cM}{\mathcal M}
+\hypersetup{pdftitle={One local measurement, many hard scoring rules},
+pdfauthor={Jason Gray mathematics programme}}
+\title{One local measurement, many hard scoring rules\\
+\large Semidefinite size and symmetric extensions under independent observations}
+\author{Jason Gray mathematics programme}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Give each of $m$ parties the same fixed real measurement and
+vary only the classical score on their independent observations.
+Even in this setting a common semidefinite formulation at
+constant error can require matrix order
+\[
+              \exp\!\left(\Omega\left(
+                 \frac{m^2\log^2 d}{\log^2(m\log d)}\right)\right)
+\]
+in local dimension $d$. This applies to all fixed threshold
+pairs in the open unit interval, up to $m$ a small fixed power
+of $d$. The same construction gives extensions invariant under
+all partial transposes and supported on the symmetric subspace.
+Their $m$-site marginals remain far from every fully separable
+state in one product measurement even when the extension has
+order $\Omega(m^2\log d/\log(m\log d))$.
+The link is a sampling estimate for many independent lists.
+A small error in one law can spoil many simultaneous checks.
+We charge only those spoiled checks whose other endpoint actually
+occurs on an independent list.
+\end{abstract}
+
+\section{Results}
+
+A finite measurement $\cM$ on dimension $d$ is a list of positive
+semidefinite matrices $M_a$ summing to the identity. A classical
+score $g$ in $[0,1]$ on $m$ outcomes has effect
+\[
+                 Q_g=\sum_{a_1,\ldots,a_m}g(a_1,\ldots,a_m)
+                               M_{a_1}\otimes\cdots\otimes M_{a_m}.
+\]
+This is a Bell measurement in the terminology of \cite{NZ}.
+There is no shared randomness or communication in the choice of
+the local measurements. We allow randomization in the final score.
+
+Write $h(Q)$ for the maximum expectation on pure products of
+$m$ unit vectors, over either the reals or the complexes.
+The same maximum applies to the convex hull of these projectors,
+the fully separable states. In the equal-input variant use only
+the vector powers $u^{\otimes m}$. A common formulation has
+one affine section of the real symmetric or complex Hermitian
+positive semidefinite (PSD) cone of order $r$. Each allowed
+pure input $\xi$ has a feasible point $Y_\xi$, independent of $g$.
+Each $g$ has an affine objective $\Phi_g$ with
+\[
+        \Phi_g(Y_\xi)=\ip{\xi}{Q_g\xi},\qquad
+        h(Q_g)\le s\ \Longrightarrow\ \sup_{\text{section}}\Phi_g\le c .
+\]
+The objectives may depend arbitrarily on $g$.
+All logarithms are natural.
+
+\begin{theorem}\label{t:rank}
+Fix $0<s<c<1$. There is a $\beta>0$ such that, for all
+sufficiently large $d$ and all $2\le m\le d^\beta$, there
+exists a single real measurement $\cM$ with $d^{O(1)}$
+outcomes for which
+\[
+                     \log r=\Omega_{s,c}\left(
+                          \frac{m^2\log^2 d}{\log^2(m\log d)}
+                                             \right).
+\]
+The bound holds for both input conventions, either field
+of states and either type of lift. It suffices to require
+the objectives for a finite collection of permutation-invariant
+scores. The conclusion also holds for fixed additive error
+less than one, with constants depending on that error.
+\end{theorem}
+
+\begin{theorem}\label{t:ext}
+Fix $0<\eta<1$. In the same range of $m,d$, with
+$\beta$ allowed to depend on $\eta$, there is a real state on
+\[
+                       N=\Omega_\eta\left(
+                          \frac{m^2\log d}{\log(m\log d)}\right)
+\]
+copies of dimension $d$ supported on $\Sym^N$ and invariant
+under partial transposition on every subset of its copies.
+One fixed real measurement applied independently at the
+first $m$ sites gives an outcome law at total variation
+distance at least $1-\eta$ from the outcome law of
+\emph{every} fully separable state. This includes complex
+separable states. A single score witnesses all the distances.
+\end{theorem}
+
+For two parties this gives an unconditional lower bound of
+order $(\log d/\log\log d)^2$ on the logarithm of the matrix
+order, even for a single pair of local measurements. The
+quasipolynomial upper bound at fixed accuracy for one-way
+measurements follows from the quantum de Finetti method
+of Brand\~ao, Christandl and Yard \cite{BCY}. For $m$ retained
+sites out of $N$ exchangeable copies, Li and Smith \cite{LS}
+give an upper bound of order $m^2\log d/(N-m)$ in measured
+relative entropy under fully one-way protocols. Jeronimo, Wu
+and Xu \cite{JWX} give an upper bound of order
+$m\sqrt{\log d/N}$ in distinguishability even for measurements
+positive under partial transpose (PPT). For constant separation
+our lower bound on the necessary extension size loses a factor
+$\log(m\log d)$ and includes the two extra state restrictions
+above.
+
+\paragraph{Proof inputs.}
+The test forcing a supply of uniform questions is the one
+of Chen and Drucker, in the form of Natarajan and Zhang
+\cite[Section 3, Lemmas 25--26]{NZ}. The latter give a
+conditional algorithmic lower bound using the exponential
+time hypothesis. We use their sampling lemma with a different
+instance and a PSD rank argument. We include the needed
+projection argument. From \cite{constant} we use a graph,
+a linear functional and the transfer from signs of exact
+slacks to PSD rank. That transfer uses the Fourier smoothing
+theorem of OpenAI \cite{OpenAI}. Here the local alphabet is
+fixed throughout. The common projection on each proof lets
+us test the distribution without any swap measurement between
+proofs. The result for unrestricted joint effects in \cite{depth}
+has a larger exponent for two parties.
+
+\section{The instance and the local measurement}
+
+By \cite[Lemma 2.1]{constant} for all sufficiently large
+multiples $T$ of $20$ there is a simple graph on $[T]$ with
+degree at most $\Delta=16$ and a compatibility test on each
+edge for labels in $Y=\F_2^3$. There are absolute constants
+$\gamma,\tau>0$ with the following properties.
+\begin{enumerate}
+\item Every assignment of labels violates at least $\gamma T$ edges.
+\item A real linear functional $\cD$ on functions on $Y^T$
+satisfies $\cD(1)=1$ and is nonnegative on squares of block
+degree at most $D=\lfloor\tau T\rfloor$. That is, $\cD(f^2)\ge0$
+if $f$ is a sum of functions each depending on at most $D$
+coordinates. On any subset of at most $D$ vertices, $\cD$
+is expectation under a genuine law satisfying all edges inside
+that subset. Also $|\cD(f)|\le8^T\|f\|_\infty$.
+\end{enumerate}
+For clarity, the first condition concerns actual assignments,
+while the laws in the second need not extend to any one law
+on all vertices.
+
+Take a sufficiently large fixed power of two $q$, as in
+\cite[Proposition 3.2]{constant}, and $X=\F_2^{\log_2 q}$.
+A column $b$ specifies an affine surjection $b_i:X\to Y$
+for each vertex $i$. Write $b(x)=(b_i(x_i))_i$. The choice of
+$b$ will enter only the classical scoring rule.
+A row $x\in X^T$ gives the following local unit vector
+on $k$ registers of dimension $Tq$ each:
+\begin{equation}\label{e:row}
+             w_x=\left(T^{-1/2}\sum_{i=1}^T
+                                 \ket i\ket{x_i}\right)^{\otimes k}.
+\end{equation}
+We set
+\[
+          m\ge2,\qquad k\ge k_0,\qquad
+          T=20\left\lceil (mk)^2/20\right\rceil ,
+\]
+where the fixed lower cutoff $k_0$ will be chosen below.
+
+The single-site measurement first chooses one of the following
+two branches by an independent fair coin.
+\begin{enumerate}
+\item Output the list of $k$ pairs of indices and labels obtained
+in the computational basis.
+\item Return the result of the following projection. Use $+$ for
+the normalized all-ones vector in either the index or the label
+space. Resolve each label by the projections onto $+$ and its
+orthogonal complement. On each register with label outcome $+$
+require the index projection onto $+$ to pass. Require at least
+$\ell=\lfloor k/(2q)\rfloor$ such label outcomes.
+\end{enumerate}
+The accepting projector $P$ is the sum over the allowed
+patterns of label projections, tensored with the specified
+index projections and identities on the other indices.
+On $w_x$ the count has law $\operatorname{Bin}(k,1/q)$ and
+the index requirements always pass. Thus the failure probability
+$\eta_k$ in the projection branch is independent of $x$ and
+tends to zero.
+
+\begin{lemma}[Uniform questions, \cite{NZ}]\label{l:mark}
+For a local state passing $P$ with probability at least
+$1-\delta$, $0<\delta<1$, one may couple its measured list
+to a second, marked list. The two lists disagree with
+probability at most $\sqrt\delta$. The marked list has
+$\ell$ distinguished positions whose indices in order are
+independent and uniform on $[T]$. No independence of the
+labels is asserted.
+\end{lemma}
+\begin{proof}
+Project on success and normalize. The trace distance to the
+original state is at most $\sqrt\delta$ by projecting a
+purification, so the two list laws can be coupled with at most
+this disagreement probability. In the projected state measure
+the indices in the computational basis. The label projections
+commute with that measurement. Conditional on their pattern,
+the first $\ell$ positions with label outcome $+$ have index
+state the tensor power of $+$, independent of the rest.
+Thus the required marks can be sampled conditional on the
+index record. To extend this to the projected full list, given
+the index record sample the computational labels from their
+conditional law, independently of the marks. This classical
+coupling requires no joint measurement of incompatible label
+observables.
+\end{proof}
+
+\section{Many lists with a fixed tolerance}\label{sec:many}
+
+Call two decoded pairs conflicting if they give different
+labels for the same vertex, or if their vertices are adjacent
+and their labels violate that edge. For distinct vertices with
+no edge there is no conflict.
+
+For a single round take the following score, interpreted as
+acceptance probability. On a conflict between any two lists
+from distinct parties return zero. Otherwise return
+$1-F/m$, where $F$ is the number of reported projection
+failures. The list branch reports no projection failure.
+Apply the column map $b_i$ to every reported label at $i$
+for the conflict test.
+
+\begin{lemma}\label{l:gap}
+There is an absolute $a>0$ such that for all $m\ge2$ and
+all sufficiently large $k$, the expected score is at most
+$1-a$ on every product of local states. On the repeated
+input $w_x^{\otimes m}$, the expected score depends on $x$
+only through $b(x)$. For fixed index lists the score on these
+inputs, averaged over the other local randomness, is evaluated
+using labels only at the listed vertices.
+\end{lemma}
+\begin{proof}
+Fix a product. Call a party good if its local state passes
+$P$ with probability at least $1-\delta$, with $\delta$ a
+small positive constant. If fewer than $3m/4$ parties are
+good, the expected loss is at least $\EE F/m\ge\delta/8$.
+Otherwise couple the actual and marked lists of the good
+parties independently, using Lemma~\ref{l:mark}. Sample
+these lists even for parties whose coins will select the
+projection branch. The coins are independent of them.
+
+Consider a marked slot on each of two different good parties.
+Let $\alpha_i,\beta_i$ be the laws of their decoded labels
+conditional on index $i$ in the respective slots. Sample
+assignments $u,v$ independently with these one-vertex
+laws, independently also across vertices. For any two
+assignments the number of ordered pairs $(i,j)$ giving
+a conflict between $u_i$ and $v_j$ is at least
+$\gamma T/(\Delta+1)$. In fact let $H$ count disagreements
+at equal indices. Orient each graph edge once. At least
+$\gamma T-\Delta H$ of the violations by $u$ remain violations
+when the label at the head is taken from $v$, and the $H$
+disagreements are themselves conflicts. In particular the
+larger of $H,\gamma T-\Delta H$ is at least the claimed
+bound. Averaging gives a probability of conflict at least
+$\gamma/((\Delta+1)T)$ for the two slots, by independence
+across parties and uniformity of their indices.
+
+The marked labels are useful when the actual lists agree
+with the coupled ones. Even if disagreement on one side
+is concentrated on special indices, it spoils a potential
+conflict only when the opposite slot lies in the closed
+neighborhood of that index. Conditional on all data of
+the first party the opposite marked index is uniform. Hence
+the loss per slot pair from either disagreement is at most
+\[
+                         2\sqrt\delta\,(\Delta+1)/T.
+\]
+Choose $\delta$ small enough that this is at most half the
+preceding lower bound. With probability $1/4$ both parties
+report lists. Consequently if $Z$ counts conflicts on
+unordered good party pairs and their marked slots for which
+both parties report lists and both couplings agree, then
+\[
+                      \EE Z\ \ge\ c_1 m^2\ell^2/T
+\]
+for some absolute $c_1>0$. Here the number of good party
+pairs is at least a constant times $m^2$, also for $m=2$.
+For $k\ge4q$ the right side is bounded below by a positive
+constant depending only on the fixed $q$ and graph constants.
+
+All the marked indices across all good parties are jointly
+independent and uniform. Ignore labels, branch choices and
+coupling success for an upper bound on the second moment.
+One slot pair is in the closed neighborhood relation with
+probability at most $(\Delta+1)/T$. Two distinct pairs are
+both in the relation with probability at most
+$(\Delta+1)^2/T^2$, even if they share a slot, by conditioning
+on that slot. Thus
+\[
+           \EE Z^2\le (m\ell)^2(\Delta+1)/T
+                            +(m\ell)^4(\Delta+1)^2/T^2=O(1).
+\]
+Cauchy--Schwarz bounds $\Pr(Z>0)$ from below by a positive
+constant, and every such conflict forces rejection.
+This proves the asserted loss. The last two assertions follow
+from \eqref{e:row}, since each projection failure has probability
+$\eta_k$ in that branch, and the list outcomes are independent
+uniform indices with their assigned labels.
+\end{proof}
+
+\paragraph{Why the local error can be constant.}
+Requiring all couplings to agree would in general lose up to
+$m\sqrt\delta$. Charging each failed coupling only at the
+potential conflict above lets us hold the local cutoff $k_0$
+fixed as $m$ increases.
+
+\section{One family of classical scores}
+
+Write $p_k=1-\eta_k/2$. Raise $k_0$ so that for all
+$k\ge k_0$ we have $p_k\ge1-a/4$. Take $j$ repetitions of
+the local measurement at each party and score by the event
+that at least a fraction $1-a/2$ of the single rounds accept,
+realizing each fractional score with an independent coin.
+The resulting local measurement is fixed before $b$ is
+specified. The final score is the conditional probability
+of the event given the $m$ records, so it is permutation
+invariant and takes values in $[0,1]$.
+
+For any product of states across parties, including arbitrary
+entanglement within each party's $j$ systems, the probability
+of success on any prescribed $l$ rounds is at most $(1-a)^l$.
+Indeed, conditional on a full record on the previous rounds
+the residual state is a product. Mixing these products upon
+conditioning on just successes preserves separability.
+For the individual indicators $I_t$ of success, expand
+$\prod_t(1+(e^u-1)I_t)$ at $u>0$. All coefficients are
+nonnegative. The moment generating function of the number of
+successes is thus bounded by that for a binomial with parameters
+$j,1-a$. The upper tail is at most $\exp(-j a^2/2)$ by the
+usual exponential-moment bound.
+
+Let $v_x=w_x^{\otimes j}$. On $v_x^{\otimes m}$ the expected
+score has the form $f_b(b(x))$. It is an average over index
+lists and branch choices independent of the assignment.
+Each such record uses at most $jmk$ vertices. Choose $j$
+fixed first, then increase $k_0$ if needed so that $jmk\le D$.
+For each record $\cD$ evaluates its score on assignments
+satisfying all internal edges, with equal labels on repeated
+visits. Thus no conflict occurs under this evaluation.
+Averaging over the records gives the binomial tail with
+parameters $j,p_k$ at the same threshold. In particular
+\begin{equation}\label{e:gap}
+     h(Q_b)\le e^{-j a^2/2},\qquad
+           \cD(f_b)\ge 1-e^{-j a^2/8},
+\end{equation}
+where $Q_b$ denotes this repeated effect. These estimates
+hold for every column. No product of local measurements needs
+to be simulated by an entangling measurement.
+
+\begin{proof}[Proof of Theorem~\ref{t:rank}]
+Take $j$ large enough for the right sides of \eqref{e:gap}
+to be at most $s$ and at least $(1+c)/2$, respectively.
+The matrix of slacks
+\[
+                       S(x,b)=c-f_b(b(x))
+\]
+has entries in $[0,1]$. For each column let $\pi_y^b$
+be uniform on the inverse image $b^{-1}(y)$. Then
+\[
+                 \cD\big(y\mapsto\EE_{x\sim\pi_y^b}S(x,b)\big)
+                           \le -(1-c)/2\le -T^{-2}
+\]
+for sufficiently large $T$. Proposition 3.2 of \cite{constant}
+gives PSD rank at least $q^{\kappa T}$ for an absolute
+$\kappa>0$. This is the step using \cite{OpenAI} through
+the cited proposition. The graph and every row vector are
+common to all columns, as required there.
+
+On the other hand $c-\Phi_b$ is nonnegative on the section.
+Compress to the joint support of its feasible matrices, on
+which a finite convex combination is strictly feasible. By
+strong semidefinite duality each of these affine functions
+on the section is a PSD reading plus a nonnegative constant,
+as in \cite[Section 5]{constant}. Adjoining a scalar one to
+the representative of each $v_x^{\otimes m}$ therefore gives
+a PSD factorization of size at most $r+1$. This proves
+$\log r=\Omega(T)$.
+
+The local dimension used is $(Tq)^{jk}$. For sufficiently
+large $d$ set
+\[
+                  k=\left\lfloor
+                        c_2\frac{\log d}{\log(m\log d)}
+                                      \right\rfloor.
+\]
+Since $k\le\log d$ for $c_2\le1$, $\log(Tq)\le
+3\log(m\log d)$ eventually. Take $c_2$ small enough
+depending on $j$, then $\beta$ small enough so that
+$k\ge k_0$ for all $m\le d^\beta$. We have
+$(Tq)^{jk}\le d$ and $T=\Omega(m^2\log^2 d/\log^2(m\log d))$.
+Include the spaces isometrically in dimension $d$ and use
+one extra outcome for the orthogonal complement. A record
+with any such outcome scores zero. This preserves the bound
+on products, by projecting each local input first. The
+number of outcomes is at most $((Tq)^k+2)^j+1=O_j(d)$.
+All the row vectors are real equal products, proving all
+variants. For additive error $e<1$ take $0<s<c<1$ with
+$c-s\ge e$.
+\end{proof}
+
+\begin{corollary}\label{c:geometry}
+Let $K$ be the body of single-site outcome laws of $\cM$
+on all states. Put
+\[
+     L=\operatorname{conv}\{p_1\otimes\cdots\otimes p_m:
+                                              p_i\in K\}.
+\]
+For every fixed $e<1/2$, with the measurement chosen accordingly,
+the lower bound of Theorem~\ref{t:rank} holds for PSD lifts of
+sets in the probability simplex at two-sided Hausdorff distance
+at most $e$ from $L$ in total variation. For outer approximations
+one may take any fixed $e<1$. The body $K$ itself is a linear
+image of density matrices of order $d$.
+\end{corollary}
+\begin{proof}
+The expectation of any score in $[0,1]$ changes by at most
+the total variation distance. For an outer approximation
+the row outcome laws are represented exactly, so the conclusion
+follows. For two-sided error, add the ball of zero-sum vectors
+of $\ell_1$ norm at most $2e$ and intersect with the simplex.
+This gives an outer approximation at error $2e$. If needed
+one may first enlarge $e$ slightly to avoid unattained distances.
+The additional inequalities for absolute values and nonnegativity
+cost at most $d^{O(m)}$ in lift size by diagonal blocks.
+Here $m\log d=o(m^2\log^2 d/\log^2(m\log d))$ uniformly:
+$\log^2(m\log d)/(m\log d)\to0$. This proves the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:ext}]
+Choose $j$ large enough in \eqref{e:gap} for soundness at
+most $\eta/2$ and functional value at least $1-\eta/2$.
+Take the same construction and dimension choice. Fix just
+one column $b$ and a right inverse to each $b_i$. Write
+$x(y)$ for the resulting coordinatewise lift of $y$.
+With $v=v_{x(y)}$ and $N=\lfloor D/(jk)\rfloor$, set
+\[
+              \rho_N=\cD\big(y\mapsto
+                          (v v^\top)^{\otimes N}\big)
+\]
+entry by entry. Here $N\ge m$ and $N=\Omega_\eta(m^2 k)$,
+increasing $k_0$ as necessary. Every coordinate of $v^{\otimes N}$
+is a function of at most $jkN$ labels by \eqref{e:row}, taking
+the padding to use the first coordinates. Thus each real
+quadratic test for positivity of $\rho_N$ has the form
+$\cD(g^2)$ for $g$ of block degree at most $D$. It is
+nonnegative. The trace is one by normalization. Symmetric
+support and invariance under every partial transpose follow
+by linearity from the same properties of each integrand.
+The first $m$ systems tested by $Q_b$ have score
+$\cD(f_b)$, proving the assertion by the variational
+description of total variation.
+\end{proof}
+
+\paragraph{Scope and checks.}
+Neither bound assumes an efficient deterministic construction
+of the graph. The proof of Theorem~\ref{t:ext} uses only a
+fixed decoding and can use $q=8$ without any PSD rank argument.
+The accompanying \path{bell_check.py} checks the projection
+and marked-list laws, a worst-case coupling charge, the
+second-moment count and a fully symmetric positive moment
+matrix on finite data. The large inconsistent instance and
+the asymptotic lower bounds are proved by the arguments above
+and the indicated inputs.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{BCY} F. Brand\~ao, M. Christandl and J. Yard,
+\emph{Faithful squashed entanglement},
+\href{https://arxiv.org/abs/1010.1750v5}{arXiv:1010.1750v5}.
+\bibitem{JWX} F. G. Jeronimo, P. Wu and H. Xu,
+\emph{A quantum de Finetti theorem for full LOCC},
+\href{https://arxiv.org/abs/2612.22902v1}{arXiv:2612.22902v1}.
+\bibitem{LS} K. Li and G. Smith,
+\emph{Quantum de Finetti theorem under fully-one-way adaptive
+measurements}, \href{https://arxiv.org/abs/1408.6829v4}{arXiv:1408.6829v4}.
+\bibitem{NZ} A. Natarajan and T. Zhang, \emph{Quantum free games},
+\href{https://arxiv.org/abs/2302.04322v1}{arXiv:2302.04322v1}.
+\bibitem{constant} \emph{The semidefinite cost of separability
+at constant error}, companion \path{constant-error.tex}.
+\bibitem{depth} \emph{A squared logarithm for separability},
+companion \path{../clocks/depth.tex}.
+\bibitem{OpenAI}
+OpenAI, \emph{Exponential PSD rank of positively shifted matching
+matrices}, 5 October 2026,
+\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Exponential-PSD-rank-of-positively-shifted-matching-matrices-October-5-2026/build/source/sections/fourier-smoothing.tex#L42-L112}{Theorem 4.1}
+and
+\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Exponential-PSD-rank-of-positively-shifted-matching-matrices-October-5-2026/build/source/sections/matching.tex#L13-L39}{Lemma 6.1}.
+\end{thebibliography}
+\end{document}

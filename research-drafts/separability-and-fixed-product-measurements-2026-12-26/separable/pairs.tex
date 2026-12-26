@@ -1,0 +1,370 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.97in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,allcolors=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\F}{\mathbb F}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Sep}{\operatorname{Sep}}
+\newcommand{\psdr}{\operatorname{rank}_{\rm psd}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\setlength{\emergencystretch}{1em}
+\hypersetup{pdftitle={The cost of observing all pairs},
+pdfauthor={Jason Gray mathematics programme}}
+\title{The cost of observing all pairs\\
+\large Sharp relative entropy examples for quantum de Finetti theorems}
+\author{Jason Gray mathematics programme}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For $m$ sites out of $N$ exchangeable systems of local dimension
+$d\ge N^{1+\epsilon}$ we give examples requiring measured relative
+entropy at least $c_\epsilon m(m-1)\log d/N$ from every fully
+separable state. The lower bound holds for a single product
+measurement, simultaneously for every $2\le m\le N$. It matches
+the fully one-way upper bound up to constants when $m\le N/2$.
+One may require a pure extension supported on the symmetric
+subspace, or a permutation-invariant extension fixed by all
+partial transposes. The proof allocates a local tensor factor to
+each edge of a multigraph. Its cost in relative entropy is paid
+again for every induced edge, even if the comparison entangles
+all the factors at a vertex. A second construction uses weak
+coherences and compression to approach the square-root upper
+bound in total variation.
+\end{abstract}
+
+\section{A relative entropy lower bound}
+
+Write $D(p\|q)=\sum_z p_z\log(p_z/q_z)$, in nats, with
+infinite value if $q$ vanishes on the support of $p$ at any
+point of positive $p$-mass. Write $\Sep_m$ for the convex hull
+of products of $m$ density matrices. On $N$ equal systems we
+call a state exchangeable if it is invariant under all
+permutations of its systems. A product measurement here means
+one fixed finite local measurement at each site, performed
+independently, with the whole classical outcome retained.
+
+\begin{theorem}\label{t:entropy}
+For every $N\ge2$ and $r\ge1$ there is an exchangeable state
+$\rho$ in local dimension $N3^r$ and a single local measurement
+$M$ such that simultaneously for $2\le m\le N$ and all
+$\sigma\in\Sep_m$ over the complexes,
+\begin{equation}\label{e:kl}
+  D\big(M^{\otimes m}(\rho_m)\,\big\|\,M^{\otimes m}(\sigma)\big)
+                     \ \ge\ c\,\frac{m(m-1)r}{N}
+\end{equation}
+for an absolute $c>0$, where $\rho_m$ is the $m$-site marginal.
+There are two choices:
+\begin{enumerate}
+\item a real pure state in $\Sym^N$, or
+\item a real exchangeable state invariant under partial
+transposition on each set of sites.
+\end{enumerate}
+The same $M$ works for both. It can use $N\,10^r$ outcomes.
+\end{theorem}
+
+For any fixed $\epsilon>0$ and $d\ge N^{1+\epsilon}$ take
+$r=\lfloor\log_3(d/N)\rfloor$ for sufficiently large $N$ and
+pad with zeros. Then $r=\Omega_\epsilon(\log d)$. A local
+trace-preserving channel sending unused dimensions to a fixed
+valid input makes the same measurement work on the enlarged
+space, since that channel preserves separability.
+
+Li and Smith \cite[Theorem 1]{LS} give a common mixture of
+identical products with measured relative entropy at most
+$(m-1)^2\log d/(N-m)$ for fully one-way measurements at fixed
+$m<N$. Thus for $d\ge N^{1+\epsilon}$ and $2\le m\le N/2$
+the scale is sharp even for a single product measurement
+and even if the comparison set is enlarged to all fully
+separable states. The lower bound applies also to fully
+interactive protocols in the question of Bakshi and Rozos
+\cite[Section 2.1]{BR}. We use neither interaction nor
+collective tests on different sites in \eqref{e:kl}.
+
+Brand\~ao, Christandl and Yard \cite[example after Corollary 2]{BCY}
+use a list of entangled qubit pairs with a classical label at
+the extended end. We use labels at every vertex. This makes
+each pair of sites a possible source of a contribution, with
+both ends inside the exchangeable list. We also use a test
+with a forbidden outcome to make these contributions additive.
+For a construction imposing both symmetric support and
+partial-transpose invariance, see \cite[Theorem 1.2]{Bell},
+which gives a smaller range of extension sizes at constant error.
+
+\section{A fixed forbidden outcome}
+
+Use the following five pairs of real directions in dimension
+three, the Tiles unextendible product basis \cite{UPB}. Here
+$e_i$ are the coordinate vectors, $s=e_1+e_2+e_3$ and
+$d_{ij}=e_i-e_j$.
+\[
+      (e_1,d_{12}),\quad(d_{12},e_3),\quad
+      (e_3,d_{23}),\quad(d_{23},e_1),\quad(s,s).
+\]
+Let $P_i,Q_i$ be the orthogonal rank-one projectors on their
+respective directions, $1\le i\le5$.
+The five product projectors are mutually orthogonal. Every
+three of the first directions are linearly independent, and
+the second list is a permutation of the first. Indeed all
+ten determinants of the unnormalized vectors have absolute
+value at least one, directly by the displayed coordinates.
+Thus
+\[
+                 \Pi=I-\sum_{i=1}^5 P_i\otimes Q_i
+\]
+has rank four and its range contains no product vector:
+each nonzero local vector is orthogonal to at most two
+directions. It is invariant under either partial transpose.
+
+On one edge, measure at the first end by choosing $i$ uniformly
+and performing $(P_i,I-P_i)$. At the other end independently
+choose a uniform $j$ and perform $(Q_j,I-Q_j)$. Record the
+choices and results. Forbid the event that $i=j$ and both
+tests pass. Its probability on $\Pi/4$ or on any unit vector
+in the range of $\Pi$ is zero. Its probability on a separable
+pair is at least an absolute $\delta>0$ by compactness and
+the preceding argument. For example, for any three directions
+the least eigenvalue of the sum of their projectors is at
+least $1/243$: the determinant is at least $1/27$, and each
+of the other eigenvalues is at most three. Thus for every
+unit vector at most two of its five squared overlaps are less
+than $1/1000$. There is a common index with both overlaps at
+least $1/1000$ for every pair of unit vectors. One may take
+$\delta=1/(25\cdot10^6)$.
+
+\begin{lemma}\label{l:induced}
+Take a loopless multigraph on $N$ labeled vertices with maximum
+degree at most $r$. Given any ordered list $u$ of $m$ distinct
+vertices, write $e(u)$ for the number of edges induced on
+that list, with multiplicity. There are states of both kinds
+in Theorem~\ref{t:entropy} such that
+\begin{equation}\label{e:master}
+      D\big(M^{\otimes m}(\rho_m)\,\big\|\,M^{\otimes m}(\sigma)\big)
+                   \ \ge\ -\log(1-\delta)\,\EE e(U)
+\end{equation}
+for $U$ uniform on such lists and every $\sigma\in\Sep_m$.
+\end{lemma}
+\begin{proof}
+Each site has a name register of dimension $N$ and $r$ qutrits.
+Assign distinct qutrits at a vertex to its incident edges,
+in a fixed order. Orient the edges arbitrarily. The local
+measurement reads the name and performs the indicated first-
+or second-end test on each qutrit according to the name.
+Use the first-end test on any unused qutrit.
+
+For the second choice of state, first use the deterministic
+names in order. Place $\Pi/4$ on the pair of qutrits for
+every edge and a fixed real pure product on unused qutrits.
+Permute all $N$ sites uniformly. Invariance under all partial
+transposes holds separately before and after each permutation.
+For the first choice use a fixed real unit vector in the
+range of $\Pi$ at every edge. If $\xi$ is the resulting
+unit vector including names, form
+\[
+                        (N!)^{-1/2}\sum_{\pi\in S_N}U_\pi\xi .
+\]
+Different terms are orthogonal by their names and the sum
+is symmetric. Measuring all names gives just the classical
+permutation experiment. This also applies on any marginal,
+since measuring and ignoring names at the discarded sites
+does not affect it.
+
+Thus under either state the observed names $U$ are uniform
+and, conditional on them, no induced edge has the forbidden
+outcome. Under a fully separable comparison the state remains
+fully separable across the sites conditional on any observed
+names of positive probability. Given such a list of distinct
+names, expose the results on induced edges in any fixed order.
+After earlier results are fixed the remaining state is again
+fully separable across the sites. Each measurement acts on
+unused factors by local operations. Even conditioning only
+on the absence of previous forbidden events leaves a mixture
+of fully separable states. Hence the probability of avoiding
+all forbidden events is at most $(1-\delta)^{e(u)}$.
+This argument allows entanglement within a single site.
+
+The chain rule for classical relative entropy charges the
+nonnegative divergence on names and the average conditional
+divergence over the actual name law. Each conditional divergence
+is at least $-e(u)\log(1-\delta)$ by considering only whether
+a forbidden event occurs. A missing list in the comparison
+law gives infinite divergence. This proves \eqref{e:master}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:entropy}]
+Use $r$ copies of a fixed matching with $\lfloor N/2\rfloor$
+edges. The expected number of induced edges is
+\[
+             r\lfloor N/2\rfloor\,\frac{m(m-1)}{N(N-1)}
+                     \ \ge\ \frac{r m(m-1)}{2N}.
+\]
+Apply Lemma~\ref{l:induced}.
+\end{proof}
+
+\paragraph{Two independently permuted lists.}
+For a bipartite multigraph with $N_1,N_2$ vertices in the
+two parts and $E$ edges, symmetrize separately within the
+two lists. With maximum degrees $r_1,r_2$ the same proof
+gives local dimensions $N_i3^{r_i}$ and a lower bound
+\[
+                -\log(1-\delta)\,\frac{m_1m_2 E}{N_1N_2}
+\]
+on retaining $m_i$ sites of each kind. This holds even for
+comparisons separable just across the two lists. Conditional
+on the names, the remaining state then stays separable
+across that cut. In particular the dependence on the two
+extension lengths is multiplicative when the total resource
+$E$ is fixed.
+
+\section{Many weak pairs in total variation}\label{sec:weak}
+
+The lower bound on relative entropy alone gives no lower
+bound on total variation. Here we use a different state and
+a different score. Write $\operatorname{TV}(p,q)=\|p-q\|_1/2$.
+
+\begin{theorem}\label{t:tv}
+For sufficiently large $N$ let
+\[
+             30\log N\le s\le(N-1)/8,\qquad p=s/(N-1).
+\]
+There is a real pure symmetric state on $N$ sites of local
+dimension at most
+\[
+            N\sum_{i=0}^{\lceil 2s\rceil}\binom{N-1}{i}
+                        =\exp\big(O(s\log(eN/s))\big).
+\]
+There is one local measurement $M$ such that, simultaneously
+for $2\le m\le N$ and $\sigma\in\Sep_m$,
+\[
+     \operatorname{TV}\big(M^{\otimes m}(\rho_m),M^{\otimes m}(\sigma)\big)
+                         \ \ge\ c\min\{1,m\sqrt{s/N}\}
+\]
+for an absolute $c>0$.
+\end{theorem}
+
+\begin{proof}
+Use the complete graph with one qubit at each end of every
+edge. Initially put the state
+\[
+                  \sqrt{1-p}\,\ket{00}+\sqrt p\,\ket{11}
+\]
+on each edge, independently, and symmetrize the named vector
+as in Lemma~\ref{l:induced}. Locally project to Hamming weight
+at most $\lceil 2s\rceil$ in the $N-1$ qubits. Apply the
+projector at all sites and normalize. In the unprojected
+experiment the weight at any vertex has distribution
+$\operatorname{Bin}(N-1,p)$ in the computational basis.
+The rejected mass is at most $N e^{-s/3}\le N^{-9}$ by
+a union bound and the binomial tail bound. The trace
+distance cost of this projection is at most $N^{-9/2}$.
+The projector is the same at every site, so the vector remains
+symmetric. Encode its local support isometrically in the
+space of the displayed dimension, using the usual binomial
+sum bound. In the measurement first undo the encoding.
+
+Measure names and choose independently for each qubit a
+uniform observable from the two Pauli matrices $X,Z$.
+Report the choice and its signed outcome. Consider a round
+on the $m$ retained sites successful if the names are all
+distinct and sufficiently many of the $J=\binom m2$ induced
+pairs succeed in the following individual test. When both
+ends chose the same observable require equal signs. Otherwise
+use an independent fair coin. The success effect of one
+pair is
+\[
+          \tfrac12 I+\tfrac18(X\otimes X+Z\otimes Z).
+\]
+Its maximum on products is $p_0=5/8$ by Cauchy--Schwarz on
+the two real components of the unit Bloch ball. On the
+unprojected edge vector its probability is
+$p_1=p_0+\sqrt{p(1-p)}/4$.
+
+In the unprojected state, conditional on the names, the
+number of successes has law $\operatorname{Bin}(J,p_1)$.
+For every fully separable comparison, conditional on any
+distinct names, the chance of success on the next pair
+given all previous outcomes is at most $p_0$, by exactly
+the argument of Lemma~\ref{l:induced}. Thus its upper
+tails are at most those of $\operatorname{Bin}(J,p_0)$,
+for example by using a fresh uniform number at each step
+to generate both Bernoulli trials.
+
+Take the threshold $t=\lceil Jp_0\rceil$. For
+$F(x)=\Pr(\operatorname{Bin}(J,x)\ge t)$ one has
+\[
+            F'(x)=J\Pr(\operatorname{Bin}(J-1,x)=t-1).
+\]
+On $[p_0,p_0+1/(20\sqrt J)]$ this derivative is at least
+$c_1\sqrt J$. Indeed the mass is at a distance $O(\sqrt J)$
+from the mean with parameter bounded away from zero and one.
+Stirling's inequalities give a prefactor of order $J^{-1/2}$
+and an exponential bounded below since the binary relative
+entropy between $(t-1)/(J-1)$ and $x$ is $O(1/J)$ there
+for large $J$ by Taylor's formula. Decrease $c_1$ for the
+finite small cases including $J=1$.
+Integrating up to $p_1$, using the derivative bound on the
+initial part, proves
+\[
+                       F(p_1)-F(p_0)\ge c_2\min(1,\sqrt{Jp}).
+\]
+Repeated names cannot help a comparison pass the threshold.
+Subtracting $N^{-9/2}$ for the initial projection and using
+$J\ge m^2/4$ gives the assertion. The fair coins are just
+a score in $[0,1]$ on the product measurement.
+\end{proof}
+
+With $\log d=\Theta(s\log(eN/s))$ the gap in
+Theorem~\ref{t:tv} is within a factor of order
+$\sqrt{\log(eN/s)}$ of the general upper bound from
+\cite[Theorem 1.3]{JWX}, after truncation at one.
+For example fix any $0<\theta<1$ and take $s=N^\theta$.
+For two retained sites no exponent strictly greater than
+$1/2$ on $\log d/N$ can hold uniformly, even under
+symmetric support and product measurements. This statement
+does not require partial-transpose invariance in the
+total variation example.
+
+\paragraph{Checks.}
+The accompanying \path{pairs_check.py} verifies the Tiles
+projectors and partial transposes, the counts for induced
+edges for sample multigraphs, and the binomial tail and
+two-qubit score formulas using exact arithmetic.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{BCY} F. Brand\~ao, M. Christandl and J. Yard,
+\emph{Faithful squashed entanglement},
+\href{https://arxiv.org/abs/1010.1750v5}{arXiv:1010.1750v5}.
+\bibitem{BR} A. Bakshi and M. Rozos, \emph{On the power
+of unentanglement with LOCC measurements},
+\href{https://arxiv.org/abs/2612.27178v1}{arXiv:2612.27178v1}.
+\bibitem{UPB} C. H. Bennett, D. P. DiVincenzo, T. Mor,
+P. W. Shor, J. A. Smolin and B. M. Terhal,
+\emph{Unextendible product bases and bound entanglement},
+Phys. Rev. Lett. 82 (1999), 5385--5388.
+\bibitem{JWX} F. G. Jeronimo, P. Wu and H. Xu,
+\emph{A quantum de Finetti theorem for full LOCC},
+\href{https://arxiv.org/abs/2612.22902v1}{arXiv:2612.22902v1}.
+\bibitem{LS} K. Li and G. Smith,
+\emph{Quantum de Finetti theorem under fully-one-way adaptive
+measurements}, \href{https://arxiv.org/abs/1408.6829v4}{arXiv:1408.6829v4}.
+\bibitem{Bell} \emph{One local measurement, many hard scoring
+rules}, companion \path{bell.tex}.
+\end{thebibliography}
+\end{document}

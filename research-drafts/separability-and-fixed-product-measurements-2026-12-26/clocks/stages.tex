@@ -1,0 +1,355 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ps}{\preccurlyeq}
+\newcommand{\I}{\mathcal I}
+\setlength{\emergencystretch}{1em}
+\title{One party at a time\\[2pt]
+\large Quantitative semidefinite obstruction for separable states}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-2em}
+\begin{abstract}
+The set of separable states on two systems of local dimension
+eight needs semidefinite lifts of size polynomial in the inverse
+Hausdorff error, over the reals or complexes. More generally
+a nonnegative multiquadratic form on blocks of size at most five gives such a lower bound when
+it is not a sum of squares and we give each block five additional
+coordinates. We extract a first-order expansion in one party
+at a time. The coefficients themselves give a larger positive
+semidefinite factor for the next extraction. A renormalization
+between extractions prevents any loss from the previous small
+scale. The exponents depend on the fixed number and size of
+the blocks.
+\end{abstract}
+
+\section{The lower bound}
+For $p,\ell\ge1$, let $\mathcal S_{p}^{(\ell)}$ be the convex
+hull of projectors on unit product vectors in $(\mathbb K^p)^{\otimes\ell}$,
+where $\mathbb K=\R$ or $\mathbb C$. Write $D_\epsilon(S)$ for
+the least size of a semidefinite lift approximating $S$ within
+Hausdorff distance $\epsilon$ in Frobenius norm. A lift of size
+$d$ gives an affine image of an affine section of the real
+symmetric or complex Hermitian PSD cone of order $d$.
+
+\begin{theorem}\label{thm:sep}
+Let $F$ be a nonnegative real polynomial on $\ell$ blocks of
+$r$ variables each, $2\le r\le5$, homogeneous of degree two in each block.
+If $F$ is not a sum of polynomial squares, then
+\[
+              D_\epsilon(\mathcal S_{r+5}^{(\ell)})
+                           \ge \epsilon^{-\alpha}
+\]
+for some $\alpha>0$ and all sufficiently small $\epsilon>0$.
+This holds in both conventions for states and lifts.
+In particular it holds at two parties of local dimension eight.
+\end{theorem}
+
+For the last assertion use the Choi biquadratic form
+\[
+ F(u,z)=\sum_i(u_i z_i)^2-2\sum_{i<j}u_i z_i u_j z_j
+                          +\sum_i(u_{i-1}z_i)^2
+\]
+on two triples with cyclic indices. Its nonnegativity follows
+from the positive Choi map. The finite zeros in \cite[Section 3]{exp}
+force every quadratic vanishing on them to vanish also at
+$(e_1,e_2)$, which rules out polynomial squares. The proof
+below does not need an obstruction witnessed by zeros.
+
+Throughout, constants and polynomial bounds may depend on the
+fixed form, dimensions and finite evaluation sets. We use the
+following convention for a sequence with small scale $h\downarrow0$.
+A positive quantity is \emph{subpolynomial} if bounded above by
+$h^{-o(1)}$. In particular this property persists after a fixed
+positive power change of scale. We prove the theorem by excluding
+a sequence of subpolynomial lifts. If the assertion were false,
+one could take $\epsilon_j<1/j$ with sizes below $\epsilon_j^{-1/j}$.
+
+\section{A local polynomial from five spare coordinates}
+Put $p=r-1$. An input $(x,z)$ ranges over
+$[-1,1]^p\times[-1,1]^5$. For slopes
+$R\in\R^{p\times5}$ and positions $W\in\R^p$ in fixed small
+open boxes about zero, use a smooth probability density $\rho$
+supported in an interior cube in the five variables. For a
+bounded Borel scalar function $Y$, extended by zero, set
+\[
+                   A(W,R)=\int Y(W-Rz,z)\rho(z)\,dz .
+\]
+All inputs are in their cubes for our parameters.
+
+
+\begin{lemma}\label{lem:local}
+For a finite list of $M$ functions $Y$ bounded in absolute
+value by one and small $T>0$, choose the same $R$ and a cube
+of side $T$ in the interior position box. On this cube each
+average admits a polynomial approximation of degree at most
+two with uniform error at most $C\sqrt M\,T^{5/2}$, using
+continuous representatives.
+\end{lemma}
+\begin{proof}
+The Fourier estimate of \cite[Section 3]{exp} gives
+\[
+ \int_{\text{box}}\int_{\R^p}
+       (1+|\xi|)^5|\widehat A(\xi,R)|^2\,d\xi\,dR\le C.
+\]
+Indeed for $|\xi|\ge1$ integrate in a row of $R$ for which the
+corresponding coordinate of $\xi$ has magnitude at least
+$|\xi|/\sqrt p$. Plancherel in $z$ gives a gain of
+$O(|\xi|^{-5})$. Low frequencies use Cauchy--Schwarz. Choose a
+common $R$ with the sum of the resulting squared $H^{5/2}$
+norms at most $CM$. These functions have continuous representatives
+since $p\le4$.
+
+For detail about the local error, if $g$ has frequency support
+in a ball of radius $L\ge1$, then
+\[
+ \left\|\sup_{\|v\|\le C_p T}|g(\cdot+v)|\right\|_2
+                  \le C(1+TL)^{p/2}\|g\|_2.
+\]
+To see this, reproduce $g$ by convolution with a Schwartz kernel
+$L^p\varphi(L\,\cdot)$ with Fourier transform one on that ball.
+Bound $|g|^2$ by convolution of $|g|^2$ with the absolute
+kernel times its $L^1$ norm. Taking the supremum on the kernel
+costs $O((1+TL)^p)$ in integral, by rapid decay.
+
+Apply this to dyadic frequency shells of a position function,
+including low frequencies with $L=1$. On shells $L\le1/T$
+use the second Taylor polynomial centered at $W$.
+The $L^2$ norm in $W$ of the supremum of the remainder on
+the $T$-cube is bounded by $C(TL)^3$ times the shell $L^2$
+norm, by the displayed inequality on third derivatives.
+On higher shells approximate by zero, costing $C(TL)^{p/2}$
+times that norm. Summation by Cauchy--Schwarz uses
+$p/2<5/2<3$ and gives total error at most $CT^{5/2}$ times
+the $H^{5/2}$ norm in this same averaged supremum estimate.
+Summing squares over the list and choosing a common $W$ in
+a smaller fixed box proves the lemma.
+\end{proof}
+
+
+\section{Replacing one block by a formal vector}
+Let $\mathcal U$ be a fixed product grid
+$\{1\}\times\{-1,0,1\}^{p}$ of $r$-vectors, and write
+$V(u)=(u_1\otimes\cdots\otimes u_j)\otimes I_d$ for
+$u\in\mathcal U^j$. Use $I_d$ itself when $j=0$.
+For each remaining block let $a_i=(1,x_i,z_i)$ with cube
+coordinates as in Section 2 and allow all linear maps
+$L_i:\R^{r+5}\to\R^r$ with entries in $[-2,2]$.
+At stage $j$ we have an approximation
+\begin{equation}\label{eq:stage}
+ \left|\tr\big(V(u)^*Y(a)V(u) H(L)\big)
+       -F(u_1,\ldots,u_j,L_{j+1}a_{j+1},\ldots,L_\ell a_\ell)
+ \right|\le h
+\end{equation}
+for all these inputs. The PSD matrices $Y$ of order $r^j d$
+and $H$ of order $d$ are independent of $u$. We take $Y$
+Borel. There is no regularity requirement on $H$.
+
+\paragraph{A normalization.}
+We can always take $\|Y\|\le1$ and $\|H\|\le C d^2$.
+Indeed form the matrices
+$D(a)=\sum_{u\in\mathcal U^j} V(u)^*Y(a)V(u)$.
+Compress to their joint support, simultaneously on the $d$
+index in each block of $Y$ and in $H$. This does not change
+any reading since every positive summand is supported there.
+Choose a basis among the $D(a)$ with volume at least half
+the supremal basis volume, and conjugate their sum to the
+identity on that support. Conjugate $H$ dually.
+Every $D(a)$ is now at most $2I$ by the determinant bound
+on basis coefficients. The spanning grid gives
+$\sum_u V(u)V(u)^*\succeq c I$, with $c>0$ fixed.
+More precisely for any unit $w$ in the first tensor space,
+\[
+       (w^*\otimes I)Y(a)(w\otimes I)\preceq c^{-1}D(a),
+\]
+since $ww^*$ is dominated by $c^{-1}$ times the sum of the
+grid outer products. Positivity and Cauchy--Schwarz across
+the fixed number of blocks give a constant bound on $\|Y\|$.
+Also $\tr H\le C d^2$ by summing \eqref{eq:stage} over
+the selected basis and grid. Rescale by constants as needed.
+This argument is used for bounded $Y$, with no uniform bound
+in the sequence needed in advance. The zero case is immediate.
+
+\begin{lemma}\label{lem:step}
+For $j<\ell$, if \eqref{eq:stage} holds along $h\downarrow0$
+with subpolynomial $d$ and bounded Borel $Y$ at each stage,
+the same is true with $j+1$ in place of $j$, with a new error
+tending to zero and subpolynomial size relative to that error.
+\end{lemma}
+\begin{proof}
+Normalize as above. Put $h=t^8$, $T=t^{9/10}$, and abbreviate
+$d^{O(1)}$ and fixed factors by $t^{-o(1)}$ in upper bounds.
+Use a finite net of mesh $t^\sigma$ of the still later inputs
+$b=(a_{j+2},\ldots,a_\ell)$, where $\sigma>0$ is fixed, less
+than $1/100$, and small enough that the cardinality $N$ of
+the net is at most $t^{-1/100}$. At the last extraction take
+a singleton for the empty tuple. Keep the later maps $L'$
+arbitrary.
+
+For the active block take the map
+\[
+           L_{j+1}(1,x,z)=(t,\ x+Rz-W)
+\]
+with $R,W$ in the boxes of Section 2. Average $Y$ over the
+active input $(1,w-Rz,z)$ using $\rho$, holding $b$ fixed,
+and denote the average by $A_b(w,R)$. The right side target
+of \eqref{eq:stage} now uses $(t,w-W)$ in the active argument.
+The same error holds since this argument does not vary with
+$z$. Apply Lemma~\ref{lem:local} simultaneously to the entries
+for all $N$ choices of $b$, taking $M=O(Nd^2)$ functions.
+Choose $R$ and a common cube of side $T$ as there. All
+inequalities hold on the continuous representatives, since
+for each fixed choice of tests the readings and targets are
+continuous in $w$ and the original bounds hold almost everywhere.
+
+On this cube add $2E I$ to each Hermitian approximating
+polynomial, with $E$ bounding its error in operator norm.
+We may take $E=t^{-o(1)}\sqrt N\, T^{5/2}$, allowing a factor
+of the matrix order when passing from entries. We obtain
+strictly positive polynomial matrices $Q_b(w)$ whose readings
+in \eqref{eq:stage} have error at most
+\[
+                  h+t^{-o(1)}\sqrt N\, T^{5/2}
+                        \le t^{11/5}
+\]
+for small $t$. Use Hermitian parts before the addition if
+needed. For any $W,w$ in this cube the target with active
+vector $(t,w-W)$ is bounded by $C T^2$ by homogeneity.
+Consequently if $Q_b=J_b J_b^*$ is the lower triangular
+Cholesky decomposition,
+\begin{equation}\label{eq:amplitude}
+               H(L)^{1/2} V(u)^* J_b(w)
+\end{equation}
+has Frobenius norm at most $C T$ for every test under
+consideration.
+
+
+\paragraph{One center, including all the later inputs.}
+We give details of the adaptation of \cite[Lemma 2.1]{exp} to
+\eqref{eq:amplitude}. Scale the cube to unit size. For each
+direction $v$ with $(1,v)\in\mathcal U$ slice by parallel
+lines, omitting the zero direction. On each chord mark its ends
+and the real parts of the complex roots of every leading minor
+of every $Q_b$ along it. This uses $O(Nd^2)$ marks since each
+minor is positive on the chord and of degree $O(d)$.
+Removing distances less than $c/(Nd^2)$ from these marks
+leaves a common center $W$ for small fixed $c$, by slicing
+and summing over the fixed list. The sets are measurable by
+real quantifier elimination. Choose this center in the maps
+$L$ and keep them fixed while traveling along each chord.
+
+Along $w=W+\tau T v$ in original units, every entry of
+\eqref{eq:amplitude} has the form $p(\tau)/\sqrt{q(\tau)}$
+with degrees $O(d)$, since a Cholesky column has a common
+denominator given by two leading minors \cite[Lemma 2.1]{exp}.
+For $|\tau|\le c'/(Nd^3)$ with small fixed $c'$, the ratio
+$q(\tau)/q(0)$ lies between fixed positive constants. Indeed
+there are $O(d)$ root factors, each changing by at most a fixed
+small constant times $1/d$ relatively. Logarithmic differentiation
+bounds derivatives of the reciprocal square root of this ratio
+through order two by $d^{O(1)}N^i$ in order $i$. The normalized
+polynomial $p(\tau)/\sqrt{q(0)}$ is bounded by $C T$, so its
+derivatives of order $i\le2$ are bounded by $C T d^{O(1)} N^i$
+by Markov's polynomial inequality on this interval. This argument
+uses the full uniformity in \eqref{eq:amplitude} for arbitrary
+later maps. No bound on individual derivatives of $J_b$ is needed.
+
+Now $t/T=t^{1/10}$ lies in the indicated interval. In
+\eqref{eq:amplitude} at $w=W+t v$, replace $J_b(w)$ by
+\[
+                       J_b(W)+t\, DJ_b(W)v.
+\]
+The error after multiplication is at most
+$t^{-o(1)} T N^2(t/T)^2 \le t^{1+1/20}$ in Frobenius norm
+for small $t$. At these points the true target is $O(t^2)$,
+so the original amplitude is $O(t)$. The squared norm of
+the replaced amplitude thus has error $O(t^{2+1/20})$ from
+the target. Divide by $t^2$. The active argument in the
+resulting target is exactly $(1,v)$.
+
+\paragraph{A new PSD block.}
+Stack the matrices $J_b(W)/t$ and all the first partials
+of $J_b$ at $W$ vertically to give $D_b$. The product
+$D_bD_b^*$ is PSD. On putting its new block index just
+after the previous $j$ indices, it supplies $Y_{\rm new}(b)$
+for \eqref{eq:stage} with the additional vector $(1,v)$.
+Indeed contraction by that vector gives the replaced amplitude
+divided by $t$ before taking the squared norm. The new $H$
+uses the fixed active map and only varies with $L'$.
+Extend $Y_{\rm new}$ by nearest-net selection to all $b$.
+This gives a bounded Borel function, and the uniform Lipschitz
+bound on the target costs $O(t^\sigma)$. The new error can
+be taken to be $t^{\sigma/2}$, so $d$ is still subpolynomial
+at this scale. This proves the lemma.
+\end{proof}
+
+\section{From lifts to polynomials}
+\begin{proof}[Proof of Theorem~\ref{thm:sep}]
+Suppose there are lifts of subpolynomial size along
+$\epsilon\downarrow0$. At stage zero take as inputs the pure
+product states on the vectors $a_i$ above, normalized to trace
+one. Every list of maps $L_i$ gives a bounded witness
+representing $F(L_1a_1,\ldots,L_\ell a_\ell)$ on unnormalized
+projectors. Indeed symmetrize the two indices within each local
+quadratic. The resulting real matrix has nonnegative expectation
+also on complex product vectors, since the imaginary antisymmetric
+parts of the local projectors drop out and the expectation is
+the sum of the real evaluations on all choices of real and
+imaginary parts. The witnesses have uniformly bounded norm.
+
+
+The support compression and duality argument of
+\cite[Theorem 4.1]{exp} gives \eqref{eq:stage} with error
+$O(\epsilon)$ at a cost of at most one additional dimension.
+For clarity, take a finite $\epsilon$-net of the product inputs.
+Choose in the lifted image a point within $2\epsilon$ of each
+normalized input projector and take one PSD preimage for it.
+Shift every witness by the common norm bound times $\epsilon$
+to be nonnegative on the lifted image. On the affine section
+every such functional is a PSD reading plus a nonnegative
+constant by semidefinite strong duality, after compression to
+the joint support so that a finite convex combination of feasible
+points is strictly positive there. Use an additional scalar block
+for the constant and multiply the chosen PSD input factors by
+$\prod_i\|a_i\|^2$ to restore the unnormalized targets. These
+multipliers are uniformly bounded. Extend the factors by
+nearest-net selection. The uniform polynomial Lipschitz bounds
+give the asserted error and the resulting $Y$ is bounded Borel.
+
+Apply Lemma~\ref{lem:step} successively $\ell$ times. Now no
+input blocks or maps remain. The reading is a sum of squared
+moduli of multilinear forms in $u_1,\ldots,u_\ell$, approximating
+$F$ on the fixed product grid to errors tending to zero.
+The grid spans the tensor product. The PSD Gram matrices of
+these squares are therefore bounded, since the sum of their
+readings on the grid controls their traces. Take a convergent
+subsequence. The limiting squared formula agrees exactly on
+the grid. Dehomogenize by setting the first entry of each vector
+equal to one. Degree at most two in each scalar coordinate
+makes this grid unisolvent. Homogenizing gives the identity
+everywhere, and real and imaginary parts give real polynomial
+squares. This contradicts the hypothesis.
+\end{proof}
+
+\paragraph{Scope.}
+The cost of five additional coordinates arises from the strict
+inequality $5/2>2$ in the local approximation. The repeated
+extraction keeps this loss independent of the number of parties.
+It leaves the quantitative question for local dimension three
+open. The accompanying \path{stages_check.py} verifies finite
+examples of the coefficient stacking and the scale inequalities.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{exp} \emph{Exponential quantum width under exponential
+distortion}, companion \path{exponential.tex}.
+\end{thebibliography}
+\end{document}

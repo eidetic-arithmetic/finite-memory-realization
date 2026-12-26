@@ -1,0 +1,567 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.96in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\C}{\mathbb C}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\eps}{\varepsilon}
+\setlength{\emergencystretch}{1em}
+\title{How many qubits for certified random samples?\\[2pt]
+\large Two sharp error thresholds for a single measurement}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-2em}
+\begin{abstract}
+A quantum message encodes a string of length $T$. One fixed
+measurement must read $k$ symbols and report their positions,
+with the additional guarantee that even an arbitrary input
+state must sample outside any prescribed small set. We determine
+the optimal message length as $k\to\infty$, $k=o(T)$, for every
+fixed allowed mean symbol error and sampling guarantee. As the
+error decreases the cost can pass from order $k$ to order
+$k\log(T/k)$ and then to order $T$. We determine the exact leading coefficient
+of the intermediate cost as well as both thresholds. In particular, the logarithmic sampling cost in a
+local test for unentangled proofs cannot be removed by any
+encoding retaining these guarantees. The lower bound uses the
+mutual information between the observed positions and a randomly
+thinned Fourier support. A spectral filter gives a low-degree
+encoding even when the original messages have no regularity.
+\end{abstract}
+
+\section{Sampling with a guarantee on every input}
+Fix a finite alphabet of size $q\ge2$, identified with
+$\mathbb Z/q\mathbb Z$. Take $T$ positions and $1\le k<T$.
+A single measurement on dimension $d$ reports a set $I$ of
+$k$ positions and proposed symbols $y_i$ for $i\in I$.
+Write $E_o$ for its positive semidefinite effects indexed by
+$o=(I,y)$, so $\sum_o E_o=1$ with $1$ the identity.
+For each string $x$ one may choose an arbitrary density matrix
+$\rho_x$ as the message. The error is
+\[
+        \max_x\ \EE_{\rho_x}\frac1k
+                   \big|\{i\in I:y_i\ne x_i\}\big| .
+\]
+The positions may depend on the message. To prevent reading a
+single favored part of the string we impose the following
+condition, with fixed $0<\tau,\delta<1$, $b=\lfloor\tau T\rfloor$:
+\begin{equation}\label{eq:spread}
+       \EE_\rho |I\setminus B|\ \ge\
+                  \delta(1-b/T) k
+       \qquad (|B|=b,\ \text{every density matrix }\rho).
+\end{equation}
+Thus even a state chosen to avoid sampling outside $B$ must
+supply at least a fraction $\delta$ of the uniform expectation
+there. No independence or symmetry of the measured positions
+is required.
+
+Use natural logarithms. Define
+\[
+     p=1-1/q,\qquad
+     e_1=p\delta,\qquad
+     e_2=\left(\sqrt{p\delta}
+                      -\sqrt{(1-p)(1-\delta)}\right)_+^2 ,
+\]
+where $z_+=\max(z,0)$. In particular $e_2=0$ for
+$\delta\le1/q$.
+
+\begin{theorem}\label{thm:main}
+As $k\to\infty$ with $k=o(T)$, the optimal order of $\log d$
+for \eqref{eq:spread} and error at most $\eps+o(1)$ is given
+by the table.
+\[
+\begin{array}{c|c}
+       \text{allowed limiting error} &\text{optimal }\log d\\ \hline
+             p\le\eps &0\\
+             e_1\le\eps<p &\Theta(k)\\
+             e_2\le\eps<e_1 &\Theta(k\log(T/k))\\
+             0\le\eps< e_2 &\Theta(T)
+\end{array}
+\]
+The lower bounds hold along every sequence of protocols
+with $\limsup$ of errors at most $\eps$. The upper bounds
+are achieved by protocols with the exact guarantee
+\eqref{eq:spread} for all sufficiently large sizes.
+In the intermediate range $e_2\le\eps< e_1$ the sharp
+leading coefficient is
+\begin{equation}\label{eq:coefficient}
+      \frac{\log d}{k\log(T/k)}
+          \ \ge\ c(\eps)-o(1),\qquad
+      c(\eps)=\frac{(\sqrt{p\delta}-\sqrt\eps)^2}{1-p},
+\end{equation}
+with equality up to $o(1)$ achievable.
+The result holds for real or complex messages.
+\end{theorem}
+
+For example, for a fixed positive fraction $\delta<1/q$ and
+vanishing error, the middle sampling cost is necessary even
+when every aspect of the encoding and measurement can be
+redesigned. In the local verification problem of \cite{bell},
+the usual marking test produces such a guarantee after
+restricting to its accepting subspace. Section~\ref{sec:bell}
+gives a version permitting an arbitrary separate test for
+whether the state is well spread.
+
+The proof of the second threshold uses only the probability
+that a Fourier coordinate is present. The first threshold
+requires the locations of those coordinates. A message of low
+degree has few such locations. If the measurement both reads
+symbols accurately and spreads the observed positions,
+revealing part of the Fourier support must carry information
+on the order of the logarithm of the number of possible lists.
+
+\section{A sparse Fourier support without a degree assumption}
+For the lower bounds allow arbitrary complex matrices. A real
+protocol also works over the complexes for this purpose since
+real symmetric effects on complex states have the same
+expectations on their real parts.
+
+\begin{lemma}\label{lem:filter}
+If the protocol has error at most $e<1$, then for each fixed
+$\eta>0$ with $e+\eta<1$ there is a matrix-valued polynomial
+$\Psi(x)$ of block degree at most $m\le C_\eta\log(2d)$ such
+that, with expectation uniform over $x$,
+\begin{align}
+       \EE_x\|\Psi(x)\|_F^2&=1,\label{eq:norm}\\
+       \EE_x\sum_o\frac{|\{i\in I:y_i\ne x_i\}|}{k}
+                    \|E_o^{1/2}\Psi(x)\|_F^2
+                                   &\le e+\eta .\label{eq:err}
+\end{align}
+Here block degree at most $m$ means a sum of functions each
+depending on at most $m$ positions.
+\end{lemma}
+\begin{proof}
+Form the effect for correctness at a uniformly selected
+reported position,
+\[
+              Q_x=\sum_o E_o\frac{|\{i\in I:y_i=x_i\}|}{k}.
+\]
+Its largest eigenvalue is at least $1-e$ for every $x$.
+Every entry is of block degree at most one, even though an
+outcome reports $k$ symbols. Take $\Psi(x)=Q_x^m$ times a
+single positive normalizing constant for \eqref{eq:norm}.
+In the weighted spectral average for \eqref{eq:err} the total
+mass of eigenvalues below $1-e-\eta/2$ is at most
+\[
+              d\left(\frac{1-e-\eta/2}{1-e}\right)^{2m}
+                                             \le d\exp(-m\eta).
+\]
+Choose $m$ large enough that this is at most $\eta/2$.
+Every remaining eigenvalue has error at most $e+\eta/2$.
+\end{proof}
+
+It suffices that $\|Q_x\|\ge1-e$ on a fixed positive fraction
+of strings. For a fraction $\theta$ the displayed bound
+acquires only a factor $\theta^{-1}$, so one may use
+$m=O_\eta(\log(2d)+\log(1/\theta))$.
+
+Write $\widehat\Psi(s)$ for the coefficient at the character
+$s$ of the product alphabet. Define a joint probability law
+by
+\begin{equation}\label{eq:law}
+        \Prob(s,o)=\|E_o^{1/2}\widehat\Psi(s)\|_F^2,\qquad
+        S=\supp s=\{i:s_i\ne0\}.
+\end{equation}
+This is normalized by Parseval. We have $|S|\le m$.
+For $0<t\le1$ independently retain each member of $S$ with
+probability $t$, giving $S_t$. Write $I$ for the set in the
+outcome $o$. We need three facts about this distribution.
+
+\begin{enumerate}
+\item Conditional on $S_t=A$ of positive probability, $I$
+is distributed as for an actual state of dimension $d$.
+Indeed take the normalized conditional mixture of
+$\widehat\Psi(s)\widehat\Psi(s)^*$, using its trace as the
+prior mass of $s$ and normalizing each nonzero matrix to a
+state. Consequently \eqref{eq:spread} holds conditionally.
+For $|B|\le b$, averaging \eqref{eq:spread} over all
+$b$-element supersets of $B$ gives
+\begin{equation}\label{eq:conditional}
+      \EE\big[|I\setminus B|\mid S_t=A\big]
+                       \ge\delta(1-|B|/T)k .
+\end{equation}
+\item The mutual information satisfies
+\begin{equation}\label{eq:holevo}
+                      {\cal I}(S_t;I)\le\log d .
+\end{equation}
+This follows by the Holevo bound on the measurement of the
+ensemble just described. One can also see it directly.
+For $E_I=\sum_{o:\,I(o)=I}E_o$, every conditional probability
+of $I$ is at most $\tr E_I$. Its relative entropy against
+the law $\tr E_I/d$ is at most $\log d$. The average of those
+relative entropies bounds the mutual information.
+\item Correct symbol readings impose a relation between
+the two masses
+\[
+     P_i(A)=\Prob(S_t=A,\ i\in I),\qquad
+     P_i(A\cup\{i\})\quad(i\notin A).
+\]
+We prove the needed form next.
+\end{enumerate}
+
+
+\begin{lemma}\label{lem:switch}
+Take any set $\mathcal G$ of pairs $(A,i)$ with $i\notin A$,
+allowing weights $w(A,i)\in[0,1]$ (one by default). Let
+\[
+      L=\sum_{(A,i)\in\mathcal G}w(A,i)P_i(A),\qquad
+      R=\sum_{(A,i)\in\mathcal G}w(A,i)P_i(A\cup\{i\}).
+\]
+Then
+\begin{equation}\label{eq:switch}
+           \left|\sqrt{tp L}-\sqrt{(1-tp)R}\right|
+                                         \le\sqrt{(e+\eta) k}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For each $i$ and outcome $o$ reporting it, replace
+$E_o^{1/2}\Psi(x)$ by its product with the indicator
+of $x_i=y_i$. Compute the masses $P_i^0$ from these new
+functions by the same Fourier transform and thinning, without
+renormalizing. Each such function is supported at a single
+value of its $i$-th coordinate. Its Fourier coefficients,
+with all other frequencies held fixed, have the same norm
+at all $q$ choices of $s_i$. Thus the thinned support includes
+$i$ with probability $tp$ independently of the other support
+positions under these masses, giving
+\[
+                 tp\,P_i^0(A)=(1-tp)P_i^0(A\cup\{i\})
+                              \qquad(i\notin A).
+\]
+By Parseval the sum of squared changes of all the Fourier
+coefficients, summed over $i$ and its outcomes, is at most
+$(e+\eta)k$ by \eqref{eq:err}. Thinning and grouping cannot
+increase the sum of squared differences of the square roots
+of the masses. Indeed split amplitudes by the square roots
+of transition probabilities and apply the reverse triangle
+inequality to the norm on each group. For $L^0,R^0$ computed
+with $P_i^0$, this gives
+\[
+       (\sqrt L-\sqrt{L^0})^2+(\sqrt R-\sqrt{R^0})^2
+                                      \le(e+\eta)k ,
+\]
+since the two groups are disjoint for each $i$ and the weights
+can only decrease the bound. Their ideal
+values satisfy $tp L^0=(1-tp)R^0$. Cauchy--Schwarz proves
+\eqref{eq:switch}.
+\end{proof}
+
+\section{The large-message threshold}
+Suppose along some subsequence $\log d=o(T)$, so $m=o(T)$
+for each fixed $\eta$. Take $t=1$ and all pairs $(A,i)$
+with $i\notin A$ in Lemma~\ref{lem:switch}. Then
+$L=\EE|I\setminus S|$, $R=k-L$. By \eqref{eq:conditional},
+$L/k\ge\delta(1-m/T)$. Thus
+\[
+ \sqrt{e+\eta}\ \ge\
+       \sqrt{p\delta(1-m/T)}-
+       \sqrt{(1-p)(1-\delta(1-m/T))}.
+\]
+Letting the sizes tend to infinity and then $\eta\downarrow0$
+gives limiting error at least $e_2$. More precisely one may
+take any fixed $e$ strictly above the $\limsup$ of errors
+and then let $e$ decrease to it. Consequently when
+$\eps<e_2$ we must have $\log d=\Omega(T)$.
+
+\section{The entropy cost of the positions}\label{sec:entropy}
+Suppose now that $\eps<e_1$. Choose a fixed eventual error bound
+$e>\eps$ and a fixed $\eta>0$ with $e+\eta<p\delta$.
+We prove $\log d=\Omega(k\log(T/k))$. We need consider only
+$d$ with $\log d\le k\log(T/k)$. Thus
+\[
+        m=O\big(k\log(T/k)\big)=o(T).
+\]
+For $0<t<1$, let $\nu_A$ be the conditional law of $I$ given
+$S_t=A$ and $w_A=\Prob(S_t=A)$, omitting zero masses.
+Let $D(\nu\|\nu')$ be relative entropy and
+$J(t)={\cal I}(S_t;I)$.
+
+\begin{lemma}\label{lem:derivative}
+The derivative satisfies
+\begin{equation}\label{eq:derivative}
+             t J'(t)=\sum_A w_A\sum_{i\in A}
+                         D(\nu_A\|\nu_{A\setminus\{i\}}).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $w_{A,I}=\Prob(S_t=A,I)$ for the joint probabilities
+and $p_I$ for the fixed marginal of $I$. Thinning gives
+\[
+       t w'_{A,I}=|A|w_{A,I}-\sum_{i\notin A} w_{A\cup\{i\},I}
+\]
+by differentiating the retention probabilities. All positive
+masses have fixed support for $0<t<1$, and positivity of
+$w_{A,I}$ implies positivity with any element of $A$ removed.
+In the derivative of
+$\sum_{A,I}w_{A,I}\log(w_{A,I}/(w_Ap_I))$, the terms from
+differentiating the logarithm sum to zero. Insert the displayed
+identity and reindex the second term to get
+\eqref{eq:derivative}.
+\end{proof}
+
+Put $a_{A,i}=\nu_A(i\in I)$, with arbitrary values in
+$[0,1]$ for null sets $A$. Write $h$ for binary entropy,
+including $h(0)=h(1)=0$. For $i\in A$ use the single event
+$i\in I$ in the divergence. By the log-sum inequality,
+\begin{equation}\label{eq:binary}
+     D(\nu_A\|\nu_{A\setminus\{i\}})
+        \ \ge\ a_{A,i}\log\frac1{a_{A\setminus\{i\},i}}
+                                 -h(a_{A,i})
+\end{equation}
+with a zero first term when $a_{A,i}=0$. The total entropy
+subtracted for each $A$ is small:
+\begin{equation}\label{eq:loss}
+       \sum_{i\in A}h(a_{A,i})\le k\log\big(e_{\rm nat}(1+m/k)\big)
+                                  =o(k\log(T/k)),
+\end{equation}
+where $e_{\rm nat}=\exp(1)$. Indeed the sum of the $a_{A,i}$
+is at most $k$. Use $h(z)\le z\log(e_{\rm nat}/z)$ and
+concavity, padding to $m+k$ terms by zeros.
+
+To lower bound the first term of \eqref{eq:binary}, take
+\[
+       M=\left\lfloor\frac{T}{\log(T/k)}\right\rfloor,\qquad
+       \mathcal G=\{(A,i):i\notin A,\quad a_{A,i}\le k/M\}.
+\]
+For each $A$ at most $M$ coordinates exceed this cutoff
+because $\sum_i a_{A,i}=k$ on the support.
+Apply Lemma~\ref{lem:switch} at retention probability
+\emph{one}, with weights coming from the partial thinning at
+$t$. This keeps the full leading constant. For $i\notin U$ let
+$w(U,i)$ be the probability that $(A,i)\in\mathcal G$ when
+$A$ is obtained by independently retaining each member of $U$
+with probability $t$. Write $L_*,R_*$ for the weighted sums
+in that lemma over all such $(U,i)$, with $S$ in place of
+$S_t$. Conditional on $S=U$ and on any thinning $A$ of $U$,
+take $B$ to be the union of $U$ and the exceptional indices
+where $a_{A,i}>k/M$. Its size is at most $m+M=o(T)$. By
+\eqref{eq:conditional} applied to the original $S$, and
+independence of the extra thinning given $S$,
+\[
+     L_*\ge(\delta-o(1))k,\qquad
+     R_*\ge\left(\frac{(\sqrt{p\delta}-\sqrt{e+\eta})^2}
+                            {1-p}-o(1)\right) k .
+\]
+The second inequality uses \eqref{eq:switch}. The estimates
+are uniform in $t$. Moreover
+\[
+     tR_*=\sum_A w_A\sum_{\substack{i\in A\\
+                       (A\setminus\{i\},i)\in\mathcal G}} a_{A,i}.
+\]
+Indeed to count such a term start with $S=U\cup\{i\}$
+and $i\in I$, retain $i$ with probability $t$, and thin
+the other positions independently as in $w(U,i)$.
+Each of these terms has logarithm in \eqref{eq:binary} at
+least $\log(M/k)=(1-o(1))\log(T/k)$. Consequently
+\[
+                tJ'(t)\ge tR_*\log(M/k)-o(k\log(T/k))
+\]
+by \eqref{eq:derivative}--\eqref{eq:loss}.
+Integrating after division by $t$ on any fixed
+$[\theta,1-\theta]\subset(0,1)$ with $\theta<1/2$ and using
+$0\le J(t)\le\log d$ gives
+\[
+    \liminf\frac{\log d}{k\log(T/k)}\ge
+               (1-2\theta)\frac{(\sqrt{p\delta}-\sqrt{e+\eta})^2}{1-p}.
+\]
+Let $\theta,\eta\downarrow0$ and $e\downarrow\eps$ to obtain
+\eqref{eq:coefficient}. This is valid in the intermediate
+range also on sizes omitted at the start, since
+$c(\eps)\le1-\delta$ for $\eps\ge e_2$.
+
+\paragraph{A linear baseline.}
+If $\eps<p$, choose $\eps<e<e'<p$ with protocol error
+eventually at most $e$. Each $x$ has probability at least
+$1-e/e'$ of a record with error at most $e'$. For every
+fixed outcome $o$, the fraction of uniform strings giving
+that error is at most $\exp(-c k)$ by a binomial tail bound,
+since the $k$ positions are distinct. Each outcome has
+probability at most $\tr E_o$ on every state. Averaging over
+$x$ gives $1-e/e'\le d\exp(-c k)$ and $\log d=\Omega(k)$.
+This finishes the lower bounds of Theorem~\ref{thm:main}.
+
+
+\section{Matching constructions}
+Uniform positions and uniform independent guesses give error
+$p$ at dimension one. To get error $p\delta$, do this with
+probability $\delta$, and otherwise report the symbols in one
+fixed $k$-element set using $k$ stored symbols in the basis.
+This has dimension $q^k$ and satisfies \eqref{eq:spread}.
+For zero error, one may store all $T$ symbols and report a
+uniform $k$-element set with its values, in dimension $q^T$.
+
+For the remaining bound we use the local marking construction
+recalled in \cite[Section 2]{bell}. We choose the label
+vectors to attain the threshold and restrict the space to
+ensure the sampling condition on all messages.
+
+For $0\le u<p$ and a symbol $a$, put
+\[
+ v_a=\sqrt{1-u}\,\ket a+\sqrt{u/(q-1)}\sum_{b'\ne a}\ket{b'},
+ \qquad
+       r(u)=\left(\sqrt{(1-p)(1-u)}+\sqrt{p u}\right)^2.
+\]
+The probability of projecting $v_a$ onto the uniform unit
+vector $+$ is $r(u)$ and the overlap is independent of $a$.
+This function increases strictly from $1-p$ to $1$ on
+$[0,p]$. Its inverse on this range is
+\[
+             r^{-1}(z)=
+                  \left(\sqrt{p z}-\sqrt{(1-p)(1-z)}\right)^2 .
+\]
+These identities follow by taking the inner product of the
+two unit vectors $(\sqrt{1-u},\sqrt u)$ and
+$(\sqrt{1-p},\sqrt p)$ in the first quadrant.
+
+Set $c=c(\eps)$ and $a=\delta+c$ in the intermediate
+range. Then $0<c\le1-\delta$, $1-p\le\delta/a<1$ and
+\[
+                 a\, r^{-1}(\delta/a)
+              =\left(\sqrt{p\delta}-\sqrt{(1-p)c}\right)^2
+              =\eps .
+\]
+Put $K=\lceil ak\rceil$. Store $k-K$ symbols at fixed
+distinct positions using a separate basis register.
+For the other $K$ reports start in $\Sym^K(\C^T\otimes\C^q)$
+with the vectors
+\[
+           w_x=\left(T^{-1/2}\sum_{i=1}^T\ket i\otimes v_{x_i}
+                                                    \right)^{\otimes K}.
+\]
+Choose $a_k=k^{-1/4}+\sqrt{k/T}$, so $a_k\to0$,
+$a_k\sqrt{k}\to\infty$ and $k/T=o(a_k)$. Take
+$u=r^{-1}((\delta+2a_k)/a)$, possible eventually since
+$a>\delta$. Then $Ku/k=\eps+o(1)$.
+
+Use the following orthogonal projection on the full tensor
+power. Resolve each label register by the projectors onto $+$
+and its orthogonal complement. Require at least
+$\ell=\lceil(\delta+a_k)k\rceil$ labels in the $+$ space,
+and on every such register require the index to be in its
+own $+$ space. This projection commutes with permutations
+of the registers. Take as message space its range inside
+the symmetric power. Use the normalized projection of $w_x$.
+The number of $+$ label outcomes on $w_x$ is binomial with
+parameters $K,r(u)$, and the corresponding index requirements
+always hold since all label overlaps are equal. Thus projection
+has failure probability $o(1)$ uniformly in $x$ by the choice
+of $a_k$.
+
+Measure both registers in their computational bases, in the
+full tensor power for the symmetric one. Combine the lists.
+Keep the first report of each distinct index and fill missing
+places with previously unused indices and arbitrary symbols
+to give exactly $k$ distinct positions. With the fixed symbols and $w_x$ the error
+is at most $Ku/k+O(k/T)$ since the expected number of equal
+pairs of indices is at most $\binom k2/T$. Normalized projection
+changes any expectation in $[0,1]$ by at most the square root
+of its failure probability, by trace distance. This gives
+error at most $\eps+o(1)$.
+
+For an arbitrary state in the message space, the measured
+indices contain $\ell$ marked positions with independent
+uniform indices. Indeed the label projections commute with
+computational measurement of the indices. Conditional on the
+label projection pattern, the first $\ell$ marked index
+registers have joint state the tensor power of $+$. Only
+the index marginal is used here. Counting distinct marked
+indices outside $B$ and subtracting all equal pairs proves
+\[
+            \EE |I\setminus B|
+                \ge (1-b/T)\ell-\binom\ell2/T
+                \ge \delta(1-b/T) k
+\]
+eventually. Removing duplicate reports retains every distinct
+index. All vectors and projections may be taken real. Finally
+the projected symmetric vectors have at least $\ell$ factors
+in the single fixed direction $\ket+\otimes\ket+$.
+Each remaining factor lies in the $T(q-1)$-dimensional space
+where the label is orthogonal to $+$. Counting symmetric
+monomials gives
+\[
+ d\le q^{k-K}\sum_{i=0}^{K-\ell}
+                \binom{T(q-1)+i-1}{i}
+    =q^{k-K}\binom{T(q-1)+K-\ell}{K-\ell}.
+\]
+As $K-\ell=(c+o(1))k$ the logarithm is at most
+$(c+o(1))k\log(T/k)$ for fixed $q$. This proves the upper bounds and
+Theorem~\ref{thm:main}.
+
+\section{Consequences for local proof tests}\label{sec:bell}
+The condition on all messages may instead be enforced by a
+separate test. This formulation permits arbitrary compressions,
+including ones for which the separate test is no longer
+projective.
+
+\begin{corollary}\label{cor:separate}
+Let $k\to\infty$, $k=o(T)$, and let a dimension-$d$ message
+have two possible measurements. One reports a list of at most
+$k$ index-symbol pairs, allowing repetitions. The other
+tests the message with an acceptance effect $P$. Suppose
+\begin{enumerate}
+\item for every string $x$ there is a message that passes
+$P$ with probability $1-o(1)$ and has expected number of
+incorrect reports $o(k)$, uniformly in $x$,
+\item for some fixed $0<\tau<1$, $\delta>0$ and $0<\gamma<1$,
+every state passing $P$ with probability at least $1-\gamma$
+has expected number of \emph{distinct} reported indices outside
+any set of $\lfloor\tau T\rfloor$ positions at least $\delta k$.
+\end{enumerate}
+Then $\log d=\Omega(k\log(T/k))$.
+\end{corollary}
+\begin{proof}
+Restrict to the spectral subspace of $P$ for eigenvalues
+at least $1-\gamma$. Each honest input loses probability
+$o(1)/\gamma$ by this projection. Normalize the projection,
+using a purification for mixed inputs. Its expected number
+of errors is still $o(k)$ by trace distance. On the restricted
+space keep the first report of each distinct index. Use $I$
+for the resulting set of size at most $k$. The second assumption
+gives \eqref{eq:spread} with some fixed positive constant,
+decreasing $\delta$ if needed.
+
+The proof of Section~\ref{sec:entropy} applies to sets of at
+most $k$ indices with the number of errors still divided by
+$k$. In the spectral filter take
+$Q_x=1-k^{-1}\sum_o E_o|\{i\in I:y_i\ne x_i\}|$ so empty
+places contribute no error. All uses of the set size in the
+entropy proof are upper bounds by $k$. This gives the result.
+\end{proof}
+
+For the test of \cite{bell}, the honest lists have no errors,
+and its marking lemma gives the second assumption for a
+sufficiently small constant $\gamma$. Namely a constant fraction
+of the $k$ indices can be coupled to independent uniform ones
+with failure probability at most $\sqrt\gamma$. The expected
+loss from repetitions among the marked indices is $O(k^2/T)$.
+At $k$ of order $\sqrt T$ the corollary forces order
+$\sqrt T\log T$ qubits for any implementation with these two
+properties. In particular one cannot save the logarithm by
+compressing the honest states and modifying both measurements
+while retaining their guarantees. The corollary concerns the
+local extraction of accurate labeled samples. The size of
+general Bell protocols using a different verification mechanism
+is a separate question.
+
+\paragraph{Finite checks.}
+The companion \path{sampling_check.py} checks the thinning
+derivative, Fourier changes of one reported symbol, the
+spectral filter and the threshold formulas. These tests use
+small explicit ensembles and rational identities.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{bell} \emph{One local measurement, many hard scoring rules},
+companion \path{../separable/bell.tex}.
+\end{thebibliography}
+\end{document}

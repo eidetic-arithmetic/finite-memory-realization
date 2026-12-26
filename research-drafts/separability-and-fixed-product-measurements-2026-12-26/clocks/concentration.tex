@@ -1,0 +1,393 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.96in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\C}{\mathbb C}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\eps}{\varepsilon}
+\setlength{\emergencystretch}{1em}
+\title{A sharp matrix exponential bound for jointly measurable sums\\[2pt]
+\large The low-cost rate for certified random sampling}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-2em}
+\begin{abstract}
+We bound the trace moment generating function of a random
+matrix sum whose coefficients come from one measurement.
+If no small group of positions accounts for more than a
+fraction $1-\delta$ of the total weight on any vector, the
+sum obeys an exponential bound with only $(1-\delta)k$
+effective Bernoulli trials, up to subexponential factors.
+The matrices may be noncommuting. The bound is sharp even
+for scalar sums. As a consequence, for a fixed positive
+symbol error in the order-$k$ regime of certified sampling,
+the optimal quantum message length agrees to first order
+with that of a classical covering code. The proof follows
+the matrix exponential in a family of Fourier norms. A
+mutual information estimate controls which coordinates
+can contribute to the change of norm.
+\end{abstract}
+
+\section{An exponential bound}
+Let $q\ge2$ be a fixed integer and $p=1-1/q$. Write
+\[
+                 f_0(v)=\frac{e^{pv}+(q-1)e^{-v/q}}q .
+\]
+This is the moment generating function of a centered
+Bernoulli variable with success probability $1/q$.
+
+Take $k\to\infty$ with $k=o(T)$. Let $E_o$ be positive
+semidefinite matrices of order $d$ summing to the identity
+$\mathbf 1$, indexed by finitely many outcomes $o$.
+Each outcome specifies a set $I_o\subseteq[T]$ of at most
+$k$ positions and a symbol $y_{oi}\in\mathbb Z/q\mathbb Z$
+at each of these positions. Put
+\[
+         P_i=\sum_{o:i\in I_o} E_o,\qquad
+         A_{i,b}=\sum_{o:i\in I_o,\ y_{oi}=b} E_o .
+\]
+The matrices are jointly measurable in that all are obtained
+by summing effects of the single measurement $(E_o)_o$.
+In particular $\sum_i P_i\preceq k\mathbf 1$. For a uniform
+string $x\in(\mathbb Z/q\mathbb Z)^T$ consider
+\[
+      H(x)=\sum_i \left(A_{i,x_i}-\tfrac1q P_i\right)
+          =\sum_o E_o\sum_{i\in I_o}
+                         \left(\mathbf 1_{\{x_i=y_{oi}\}}-\tfrac1q\right).
+\]
+
+\begin{theorem}\label{thm:main}
+Suppose $\log d=O(k)$ and $0<\delta<1$ is fixed. Assume
+there are integers $M$ with $M/k\to\infty$ such that
+\begin{equation}\label{eq:small}
+        \sum_{i\in B}P_i\preceq((1-\delta)+o(1))k\mathbf 1
+                      \qquad (|B|\le M)
+\end{equation}
+uniformly over $B$. Then for each fixed $v>0$,
+\begin{equation}\label{eq:bound}
+     \log\left(\frac1d\EE_x\tr\exp(v H(x))\right)
+                 \le (1-\delta)k\log f_0(v)+o(k).
+\end{equation}
+The coefficient $1-\delta$ is best possible.
+\end{theorem}
+
+For sharpness take $d=1$, always report the same
+$\lfloor(1-\delta)k\rfloor$ positions with fixed symbols
+and no other reports. One may also report exactly $k$
+positions by supplementing the fixed set with a uniform
+subset of the remaining positions and independent uniform
+guesses. This gives the same $H(x)$ and satisfies
+\eqref{eq:small} with $M=\lfloor\sqrt{kT}\rfloor$.
+
+\begin{corollary}\label{cor:rate}
+Use the sampling problem of \cite[Section 1]{sampling}.
+In this problem every outcome reports $k$ distinct positions.
+Every input state must produce on average at least a fraction
+$\delta$ of the uniform number of reports outside any set
+of $\lfloor\tau T\rfloor$ indices, for fixed $0<\tau<1$.
+For $p\delta\le\eps<p$ the optimal asymptotic message length
+with worst-case expected symbol error at most $\eps+o(1)$ is
+\begin{equation}\label{eq:rate}
+        \log d=\left[(1-\delta)D\!\left(
+                        \frac{\eps-p\delta}{1-\delta}\,\middle\|\,p
+                                     \right)+o(1)\right] k ,
+\end{equation}
+using natural logarithms and binary relative entropy. This
+holds for arbitrary quantum encodings and is achieved by
+classical ones.
+\end{corollary}
+
+For the intermediate range immediately below $p\delta$,
+\cite[Theorem 1.1]{sampling} gives order $k\log(T/k)$ with
+a sharp coefficient. Here the entropy of the locations can
+be too small to give a positive rate. Instead we bound the
+exponential cost of deviations from random guessing.
+
+\section{A bound on transitions between Fourier supports}
+For a finite family of complex matrices $D_s$ of order $d$,
+indexed by the characters $s\in(\mathbb Z/q\mathbb Z)^T$,
+normalize $\sum_s\|D_s\|_F^2=1$. Give $(s,o)$ the law
+\[
+          \Prob(s,o)=\|E_o^{1/2}D_s\|_F^2 .
+\]
+Use $S=\supp s$ and $I=I_o$. The following quantities concern
+only this law and are independent of phases.
+For $U\subseteq[T]$ and $i\notin U$ write
+\[
+   L_{U,i}=\Prob(S=U,\ i\in I),\qquad
+   R_{U,i}=\Prob(S=U\cup\{i\},\ i\in I),\qquad
+   B=\sum_{U,i}R_{U,i}=\EE|S\cap I|.
+\]
+Write
+\[
+                  C=\sum_{U,i}\sqrt{L_{U,i}R_{U,i}} .
+\]
+
+\begin{lemma}\label{lem:pair}
+Under the hypotheses of Theorem~\ref{thm:main}, if
+$\EE |S|=O(k)$ then for $n=(1-\delta+o(1))k$ one has
+\[
+                 B\le n,\qquad C\le\sqrt{B(n-B)}+o(k).
+\]
+The errors and $n$ may be chosen uniformly for any fixed
+bound on $\EE|S|/k$.
+\end{lemma}
+\begin{proof}
+Take $m=\lfloor\sqrt{kM}\rfloor$ so $m/k\to\infty$ and
+$m=o(M)$. For $0<t<1$, thin $S$ independently at retention
+probability $t$ to $S_t$. Write
+$w_A=\Prob(S_t=A)$, $\nu_A$ for the conditional law of $I$
+given $S_t=A$, and $a_{A,i}=\nu_A(i\in I)$. Use zero for
+$a_{A,i}$ when $w_A=0$. By \cite[Section 4]{sampling} the
+mutual information $J(t)={\cal I}(S_t;I)$ satisfies
+\begin{align}
+        0\le J(t)&\le\log d,\label{eq:info}\\
+         tJ'(t)&=\sum_A w_A\sum_{i\in A}
+                               D(\nu_A\|\nu_{A\setminus\{i\}}).
+                                  \label{eq:derivative}
+\end{align}
+Here $D$ in the derivative denotes ordinary relative entropy
+of laws. Indeed each conditional law comes from an actual
+state by mixing $D_sD_s^*$ with the corresponding thinning
+weights and normalizing. Its probability of any set $I$
+is at most $\tr(\sum_{o:I_o=I} E_o)$, giving the bound
+by comparison with the law on the maximally mixed state.
+The derivative follows by differentiating each joint mass
+$w_{A,I}$ using
+$t w_{A,I}'=|A|w_{A,I}-\sum_{i\notin A}w_{A\cup\{i\},I}$.
+
+For $i\notin U$ let $z_t(U,i)$ be the probability that
+$a_{A,i}\le k/m$ when $A$ is obtained by thinning $U$ at
+rate $t$. Write
+\[
+                 R_*=\sum_{U,i} z_t(U,i)R_{U,i}.
+\]
+Use the event $i\in I$ in each divergence in
+\eqref{eq:derivative}. With $h$ the binary entropy,
+\[
+             tJ'(t)\ge tR_*\log(m/k)-
+                                \EE\sum_{i\in S_t}h(a_{S_t,i}).
+\]
+Indeed retaining $i$ contributes a factor $t$ and retaining
+the other elements gives the weights $z_t$. The entropy
+term is at most
+$k\EE[1+\log(1+|S_t|/k)]=O(k)$ by concavity and
+$\sum_i a_{A,i}\le k$. Integrating over $1/4\le t\le1/2$
+and using \eqref{eq:info} gives some $t$ for which
+$R_*=O(k/\log(m/k))=o(k)$.
+
+Fix this $t$. For $S=U$ and $A$ its thinning, take the
+union of $U$ and the indices with $a_{A,i}>k/m$.
+This union has size at most $|U|+m$. Except on a set of
+probability $O(k/(M-m))$ it has size at most $M$.
+Conditional on $S=U$, the further thinning is independent
+of $I$. Thus \eqref{eq:small}, applied to the conditional
+state for $U$, gives
+\[
+              B+\sum_{U,i}(1-z_t(U,i))L_{U,i}\le n
+\]
+for some $n$ as stated, using the trivial $k$ bound on the
+exceptional sets. Splitting $C$ by the weights $z_t$ and
+$1-z_t$ and using Cauchy--Schwarz gives
+$C\le\sqrt{kR_*}+\sqrt{B(n-B)}$, as required.
+\end{proof}
+
+
+\section{Matrix exponentials and weighted Fourier norms}
+For $u\ge0$ set $F(x)=\exp(u H(x))$, keeping the dependence
+on $u$ implicit. Write $F_s$ for its coefficient at character
+$s$ with respect to the uniform law on strings. Use the
+logarithm of a weighted sum of squared Frobenius norms
+\[
+      h(u,z)=\log\sum_s z^{|\supp s|}\|F_s\|_F^2
+                                 \qquad (z\ge1).
+\]
+Put $D_s=e^{-h/2} z^{|\supp s|/2}F_s$ and use $B,C$ of
+Lemma~\ref{lem:pair} for these matrices. In particular
+\begin{equation}\label{eq:mean}
+                       B\le\EE |S|=z\,\partial_z h .
+\end{equation}
+For constants
+\[
+                 a=\frac{\sqrt{q-1}}q,\qquad b=\frac{q-2}q
+\]
+define the concave function
+\[
+            G_z(x)=b x+a(\sqrt z+1/\sqrt z)\sqrt{x(1-x)}
+                                         \quad(0\le x\le1).
+\]
+
+\begin{lemma}\label{lem:differential}
+Uniformly on fixed compact ranges $u\ge0$, $z\ge1$,
+for $n=(1-\delta+o(1))k$ common to the range, one has
+\[
+           \partial_u h\le
+              2 b B+2 a(\sqrt z+1/\sqrt z) C
+                          \le 2 n G_z(B/n)+o(k).
+\]
+\end{lemma}
+\begin{proof}
+First,
+\begin{equation}\label{eq:initial}
+                  \log d\le h(u,z)\le\log d+2u k\sqrt z .
+\end{equation}
+The lower bound uses $z\ge1$, Parseval and
+$\EE_x\tr e^{2uH(x)}\ge d$ since $\EE_x H(x)=0$.
+For the upper bound expand the exponential. Each term
+$H(x)^j$ has block degree at most $j$ and Frobenius norm at
+most $\sqrt d\, k^j$ since $\|H(x)\|\le k$.
+The weighted Fourier norm of this term is at most
+$\sqrt d\,(k\sqrt z)^j$ by Parseval. The triangle inequality
+gives the upper bound. Jensen's inequality gives
+$\EE |S|\log 2\le h(u,2z)-h(u,z)=O(k)$ on the specified
+range. Thus the second inequality of the lemma follows
+from Lemma~\ref{lem:pair}.
+
+To prove the first, differentiate $F$ using $\partial_u F=HF$.
+All nonzero Fourier coefficients of $H$ are at frequencies
+$r e_i$, $r\ne0$, with $e_i$ the $i$-th standard basis vector.
+Explicitly
+\[
+              H_{r e_i}=\frac1q\sum_{o:i\in I_o}
+                                  e^{-2\pi\mathrm i r y_{oi}/q} E_o .
+\]
+Consequently the terms in $\partial_u h$ are real parts of
+\[
+     \frac2q z^{(|\supp s|-|\supp s'|)/2}
+            e^{-2\pi\mathrm i r y_{oi}/q}
+            \tr(D_s^* E_o D_{s'}),
+       \qquad s-s'=r e_i,\quad r\ne0,\quad i\in I_o .
+\]
+Bound the absolute trace by
+$\|E_o^{1/2}D_s\|_F\|E_o^{1/2}D_{s'}\|_F$.
+If both $s_i$ and $s'_i$ are nonzero there are $q-2$
+other choices for the second symbol. The weight is one.
+The arithmetic-geometric mean bound over all such pairs
+gives at most $2(q-2)B/q$.
+
+Otherwise one frequency has support $U$ and the other
+$U\cup\{i\}$. The two orders give the factors $\sqrt z$
+and $1/\sqrt z$. For one order and fixed $U,i$,
+Cauchy--Schwarz bounds the sum of the products of norms
+by $\sqrt{(q-1)L_{U,i}R_{U,i}}$. Indeed each frequency
+missing $i$ occurs $q-1$ times and a frequency containing
+$i$ occurs once. Summing proves the first inequality.
+\end{proof}
+
+\section{Comparison with the scalar exponential}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Introduce
+\[
+         f_1(u)=\frac{\sqrt{q-1}}q\left(e^{pu}-e^{-u/q}\right),
+                 \qquad r(u)=f_1(u)/f_0(u).
+\]
+Then $f_0'=a f_1$, $f_1'=a f_0+b f_1$.
+The function $r$ increases strictly from zero, with
+$r'/r=b+a(1/r-r)$ on $u>0$. Write
+\[
+              g(u,z)=\log(f_0(u)^2+z f_1(u)^2),\qquad
+        \xi=z\,\partial_z g=\frac{z r(u)^2}{1+z r(u)^2}.
+\]
+A calculation gives $\partial_u g=2G_z(\xi)$.
+
+Fix $v>0$ in \eqref{eq:bound}. Take the path
+\[
+            z(u)=r(v-u)/r(u),\qquad 0<u\le v/2 .
+\]
+It decreases from infinity to one. Direct substitution using
+the logarithmic derivative of $r$ gives
+\begin{equation}\label{eq:path}
+            \frac{z'}z=-2G_z'(\xi),\qquad G_z'(\xi)>0.
+\end{equation}
+Indeed $2G_z'(\xi)$ equals
+$2b+a[(1+1/z)/r(u)-(1+z)r(u)]$.
+
+On a fixed interval $u_0\le u\le v/2$ with $u_0>0$ use
+Lemma~\ref{lem:differential} and the tangent line to $G_z$
+at $\xi$. Along the path we get
+\begin{align*}
+       \frac{d}{du}(h-n g)
+       &\le 2G_z'(\xi)(B-n\xi)+
+                 \frac{z'}z(z\partial_z h-n\xi)+o(k)\\
+       &=2G_z'(\xi)(B-z\partial_z h)+o(k)\le o(k)
+\end{align*}
+by \eqref{eq:path} and \eqref{eq:mean}. This comparison
+uses the sign of the tangent slope. The actual transition
+count $B$ need not equal the mean Fourier degree.
+
+From \eqref{eq:initial}, $g\ge0$ and $z(u_0)=O_v(1/u_0)$,
+the starting value of $h-n g$ is at most
+$\log d+O_v(k\sqrt{u_0})$ for small $u_0$. At the endpoint
+we have by Parseval
+\[
+        h(v/2,1)=\log\EE_x\tr e^{vH(x)},\qquad
+        g(v/2,1)=\log f_0(v).
+\]
+Integrate the differential inequality, divide by $k$,
+take the limit superior and then let $u_0\downarrow0$.
+This proves \eqref{eq:bound}.
+\end{proof}
+
+\section{The message rate}
+\begin{proof}[Proof of Corollary~\ref{cor:rate}]
+The spread assumption gives \eqref{eq:small} with
+$M=\lfloor\sqrt{kT}\rfloor$. Indeed for each $B$ of size
+at most $M$ average over its supersets of size
+$\lfloor\tau T\rfloor$. This gives an outside expectation
+of at least $\delta(1-|B|/T)k$ on every state.
+It suffices for the lower bound to consider sequences with
+$\log d=O(k)$. The largest eigenvalue of $H(x)$ is at least
+$(p-\eps-o(1))k$ for each $x$ by testing on its message.
+Theorem~\ref{thm:main} implies for every fixed $v>0$
+\[
+           \liminf\frac{\log d}{k}
+                    \ge v(p-\eps)-(1-\delta)\log f_0(v).
+\]
+Taking the supremum gives the rate in \eqref{eq:rate}
+by the Bernoulli rate function. Explicitly with
+$w=(\eps-p\delta)/(1-\delta)$ the maximizing exponential
+is $e^v=p(1-w)/((1-p)w)$ for $0<w<p$, and one takes
+$v\to\infty$ at $w=0$.
+
+For the matching protocol let $l=\lceil\delta k\rceil$.
+Choose $l$ uniform positions without replacement and make
+independent uniform guesses on them. This alone ensures
+the required spread even on arbitrary messages. For the
+remaining $s=k-l$ positions use a fixed set of size $s$.
+Encode its labels using a covering code of radius
+$\lfloor ws\rfloor$ on $q$ symbols. Its size can be
+$\exp(s D(w\|p)+o(s))$. Indeed a uniform random word
+covers a fixed word with probability
+$\exp(-s D(w\|p)+o(s))$ by the binomial mass at
+$\lfloor ws\rfloor$. Taking $2s\log q$ divided by this
+probability as the number of independent codewords,
+rounded up, suffices by the union bound.
+Send a suitable codeword index as an orthogonal basis state.
+Take the union of all reported positions, resolving ties
+arbitrarily and filling missing positions with arbitrary
+symbols at unused indices. The expected overlap of the two
+sets is $ls/T=o(k)$. The error is thus at most
+$(pl+ws)/k+o(1)=\eps+o(1)$, with the asserted message length.
+\end{proof}
+
+\paragraph{Checks.}
+The accompanying \path{concentration_check.py} verifies the
+Fourier transition inequalities on finite noncommuting matrix
+families and the scalar differential identities on a rational
+grid. It does not address the asymptotic entropy estimates.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{sampling} \emph{How many qubits for certified random samples?},
+companion \path{sampling.tex}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,356 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\I}{\mathcal I}
+\setlength{\emergencystretch}{1em}
+\title{Approximate lifts for two qutrits\\[2pt]
+\large A quantitative bound from the algebraic equations of a barrier}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-2em}
+\begin{abstract}
+For separable states of two qutrits, a semidefinite lift of
+matrix order $d$ cannot approximate the set within Hausdorff
+error smaller than $\exp(-O(d^2))$. The same lower bound holds
+for complex two-by-four systems, three two-level systems, and
+a general family of polynomial obstructions to exact lifts.
+Instead of averaging over extra input variables we select
+approximate preimages by a strictly convex barrier. Its equations,
+including those for the required derivatives of a Cholesky
+factor, have bounded degree in $O(d^2)$ variables. This bounds
+the number of bad points on a line, uniformly even when the
+affine section is ill-conditioned.
+\end{abstract}
+
+\section{Statements}
+Write $D_\epsilon(S)$ for the minimum $d$ such that a compact
+set $S$ lies within Hausdorff distance $\epsilon$ of an affine
+image of an affine section of a positive semidefinite cone
+of order $d$, real symmetric or complex Hermitian. Use the
+Euclidean norm, in particular the Frobenius norm on matrices.
+For local dimensions $p_1,\ldots,p_k$, let
+$\mathcal S_{p_1,\ldots,p_k}$ be the convex hull of rank-one
+projectors onto unit product vectors over $\R$ or $\C$.
+
+\begin{theorem}\label{thm:states}
+For each of the following fixed state spaces and either convention
+for the lift, some $c>0$ gives, for all sufficiently small
+$\epsilon>0$,
+\[
+       D_\epsilon(\mathcal S_{p_1,\ldots,p_k})
+                           \ \ge\ c\sqrt{\log(1/\epsilon)} .
+\]
+The cases are
+\begin{enumerate}
+\item two parties of dimensions at least three, real or complex,
+\item complex systems with one dimension at least two and the
+other at least four,
+\item at least three parties of dimensions at least two, real or complex.
+\end{enumerate}
+The same lower bounds hold for Hausdorff error in trace norm.
+\end{theorem}
+
+The question of exact lifts of complex separable states was
+settled by Fawzi \cite{fawzi}. We seek size bounds as a function
+of the error. For two parties of local dimension eight or above,
+the averaging method in \cite{stages} gives the stronger power
+law $\epsilon^{-\alpha}$ for some $\alpha>0$. The smaller
+dimensions here use a different argument.
+
+\begin{theorem}\label{thm:general}
+Let $S$ be a compact convex body in a finite-dimensional affine
+space. Suppose a cube $B\subset\R^n$ of positive side length
+admits a polynomial map $v$ and a polynomial $q>0$ with
+$v(x)/q(x)\in S$ in ambient coordinates. Let $G(t,y)$ be a
+real homogeneous polynomial of degree $2m$ in $1+n$ variables,
+$m\ge1$, with $G(1,\cdot)$ not a sum of polynomial squares.
+Suppose for every $W$ in $B$ and every $0<t<1$ there is an
+affine functional $\lambda_{W,t}$ nonnegative on $S$, uniformly
+bounded in coefficients, with
+\[
+            q(x)\lambda_{W,t}\big(v(x)/q(x)\big)
+                                      =G(t,x-W) \quad(x\in B).
+\]
+Then $D_\epsilon(S)\ge c\sqrt{\log(1/\epsilon)}$ for small
+positive $\epsilon$, with some $c>0$.
+\end{theorem}
+
+For example, if $G$ is a nonnegative non-square-sum form,
+the convex hull of all monomials through degree $2m$ evaluated
+on a cube of dimension $n$ satisfies this theorem. Indeed
+$G(1,\cdot)$ cannot be a sum of squares, by homogenization.
+
+
+\section{A smooth selection with bounded algebraic complexity}
+Assume the hypotheses of Theorem~\ref{thm:general} and a lift of
+order $d$ with error at most $\epsilon<1$. Use real coordinates
+also for Hermitian matrices.
+
+\begin{lemma}\label{lem:selection}
+There is an analytic lower triangular matrix function $J(x)$
+of order $s\le d+1$ with $J(x)J(x)^*\preceq I$ on $B$.
+For every $W,t$ there is an $H_{W,t}\succeq0$ of trace $O(s^2)$
+such that
+\begin{equation}\label{eq:approx}
+   \left|\|H_{W,t}^{1/2} J(x)\|_F^2-G(t,x-W)\right|
+                       \le C\epsilon
+                  \qquad (x\in B).
+\end{equation}
+For a fixed line and any order $i\le m+2$, the $i$-th derivative
+of the real or imaginary part of each entry of $J$ on the line
+either vanishes identically or has at most $\exp(C s^2)$ distinct
+zeros on its segment in the cube. Constants are independent of
+the lift and its coefficients.
+\end{lemma}
+\begin{proof}
+Compress the feasible section to the joint support of its
+matrices. A finite convex combination gives a positive definite
+feasible matrix there. Adjoin a scalar coordinate fixed to one
+with zero off-diagonal entries to that coordinate, giving order
+$s$. This includes the case of a zero-dimensional original
+support. Write the resulting section as $Y\succeq0$ in an
+affine subspace $E$ with affine projection $\pi$.
+
+For $\mu>0$ choose the minimizer on $E$, $Y\succ0$, of
+\[
+        \|\pi(Y)-v(x)/q(x)\|^2+
+                    \mu\big(\tr Y-\log\det Y\big).
+\]
+The barrier tends to infinity both at infinity and at the
+boundary on bounded sets. Its Hessian is strictly positive
+on every nonzero Hermitian direction, giving a unique minimizer
+$Y(x)$. Choose one sufficiently small $\mu$ so that
+$\|\pi(Y(x))-v(x)/q(x)\|\le4\epsilon$ on the entire cube.
+Indeed finitely many strictly positive feasible matrices suffice
+to approach all prescribed points within $3\epsilon$ by compactness,
+Hausdorff approximation and mixing with an interior feasible
+point. The barrier is nonnegative and bounded on that finite list.
+
+Each affine functional $\lambda=\lambda_{W,t}$, shifted by
+$C_0\epsilon$ for a uniform coefficient bound $C_0$, is nonnegative
+on the lifted image. On $E$ its pullback equals a PSD reading
+plus a nonnegative constant by semidefinite duality with strict
+primal feasibility. Concretely, for independent defining equations
+$\mathcal A(Y)=b$, the infimum of an affine reading
+$\tr(CY)+c$ equals $c+\lambda'\cdot b$ for a multiplier
+$\lambda'$ with $C-\mathcal A^*\lambda'\succeq0$. Use the
+fixed scalar coordinate to absorb the nonnegative constant.
+Thus on $q(x)Y(x)$ the PSD reading approximates $G(t,x-W)$
+within $O(\epsilon)$.
+
+Normalize by the sum of a maximum-volume basis among the
+$q(x)Y(x)$ over $B$, using a fixed congruence and its dual on
+the readings. Continuity of $Y$ follows also from the equations
+below. The sum is positive definite. After conjugating it to the
+identity, every normalized matrix is bounded by the identity,
+by the basis coefficient bound of one. Every normalized reading
+has trace at most $s^2$ times the maximum approximated value,
+including the error. Let $J$ be the lower triangular Cholesky
+factor of the normalized matrix. This proves \eqref{eq:approx}.
+
+
+\paragraph{The equations.}
+In affine coordinates on $E$, solve the stationarity equations
+of the objective in all free directions, adjoining an inverse
+$Z=Y^{-1}$. Use the Hermitian equation
+\[
+                            (YZ+ZY)/2=I
+\]
+for the inverse. It is invertible in $Z$ at every positive
+definite $Y$, by diagonalization. The stationarity equations
+use the barrier gradient $I-Z$. Multiply through by $q(x)$.
+Adjoin the equation
+\[
+                   JJ^*=S_0\,q(x)Y S_0^*
+\]
+for the fixed invertible congruence $S_0$, with $J$ lower
+triangular and real diagonal. At the solution $J$ has positive
+diagonal. These are square polynomial equations in $O(s^2)$
+variables of bounded degree, including $x$ in the degree count.
+The Jacobian in the unknowns is invertible. Indeed elimination
+of the inverse variable leaves the positive Hessian on the free
+coordinates times $q(x)$. The linearized Cholesky equation is
+invertible since $J^{-1}\dot J$ would be lower triangular
+with real diagonal and skew-Hermitian in its kernel. This also
+proves analytic dependence locally on $x$, and uniqueness
+on the positive branch gives a common analytic selection.
+
+\paragraph{Zeros on a line.}
+Substitute a line with parameter $w$ in the equations and
+adjoin the equations obtained by differentiating up through
+order $i$ with respect to $w$, using new variables for the
+derivatives of all the unknowns. Their Jacobian in the enlarged
+list of unknowns is block triangular with the same invertible
+diagonal blocks. The degrees remain bounded and the number
+of unknowns is $O(s^2)$ since $i$ is fixed. Add the equation
+that one chosen derivative is zero. Counting also $w$, this is
+a square system. Unless the chosen derivative vanishes
+identically on the line segment, each such zero on our branch
+is an isolated complex solution. Indeed in the complexification
+of the real coordinate equations the implicit function theorem
+still gives a single holomorphic branch locally before the
+last equation. The additional vanishing is isolated on that
+branch by the identity theorem. The affine B\'ezout bound on
+isolated solutions, allowing other components of positive
+dimension, gives at most $\exp(C s^2)$ such solutions.
+\end{proof}
+
+\section{A single expansion for all the tests}
+\begin{proof}[Proof of Theorem~\ref{thm:general}]
+Use the finite list $\mathcal V=\{0,1,\ldots,2m\}^n$ of
+directions. For each nonzero direction slice the cube into
+parallel chords. Mark both ends and the zeros of all nonzero
+derivatives of orders $m+1,m+2$ of all real and imaginary
+parts of $J$ on each chord. By Lemma~\ref{lem:selection}
+there are at most $\exp(C_1s^2)$ marks per chord. Delete
+distances $2\rho$ from them with $\rho=\exp(-C_2s^2)$.
+The sets are measurable by real quantifier elimination using
+the equations and positive branch conditions. Taking $C_2$
+large enough, the sum of the deleted volumes is strictly
+below the volume of the cube, by slicing. Take a common
+retained center $W$.
+
+Between marks each derivative of order $m+1$ has constant weak
+sign and is monotone. At distance $\rho$ from both ends it
+has magnitude at most $C_m\rho^{-m-1}$. Indeed take an
+$(m+1)$-st difference with step $\rho/(m+1)$ towards the
+side on which the magnitude increases. The difference equals
+the integral of the derivative over that many successive
+increments, up to sign. Its absolute value is at most $2^{m+1}$
+since each entry has magnitude at most one. The same derivative
+estimate therefore holds along segments of length $\rho$ to
+either side of $W$.
+
+
+Suppose there is a sequence with $d^2=o(\log(1/\epsilon))$.
+Take $t=\epsilon^{1/(4m)}$. Then all the segments from $W$ to
+$W+t v$, $v\in\mathcal V$, have lengths at most $\rho$ eventually.
+Form one polynomial matrix $P(v)$ by taking the Taylor polynomial
+of $J(W+t v)$ of order $m$ and multiplying it on the left by
+$t^{-m}H_{W,t}^{1/2}$. On our fixed grid the Frobenius norm
+error with respect to $t^{-m}H_{W,t}^{1/2}J(W+t v)$ is at most
+\[
+                t\,\exp(C_3 s^2)=o(1)
+\]
+by the derivative bound and the trace bound. By
+\eqref{eq:approx} the squared norm of the latter matrix is
+$G(1,v)+O(\epsilon/t^{2m})=G(1,v)+o(1)$.
+Thus $\|P(v)\|_F^2$ agrees with $G(1,v)$ to $o(1)$ on the grid.
+
+Write the sum of squares in a fixed monomial basis through
+degree $m$, taking real and imaginary parts. Its PSD Gram
+matrix has bounded trace since the evaluation vectors on the
+grid span and the squared readings there are bounded. A
+subsequential limit gives a sum of squares agreeing exactly on
+the grid. Degree at most $2m$ in each variable gives equality
+as polynomials, a contradiction. Failure of the asserted bound
+would give just such a sequence.
+\end{proof}
+
+\section{The smallest local examples}
+\begin{proof}[Proof of Theorem~\ref{thm:states}]
+Use real affine charts $a_j=(1,x_j)$ of the local vectors, or
+complex affine charts with real and imaginary coordinates of
+$x_j$ listed separately. Take $v(x)$ to be the tensor product
+of the $a_j a_j^*$ and $q(x)$ its trace. We need a Hermitian
+functional $H$ nonnegative on all product projectors with the
+property that
+\[
+         f(x)=\tr\left(H\bigotimes_j a_j a_j^*\right)
+\]
+is not a sum of real polynomial squares. Given such a functional,
+apply to each local vector the linear transformation
+$(a_0,a')\mapsto(t a_0,a'-a_0W_j)$, then evaluate $H$ on
+the resulting product. This operation is a linear functional
+on all states, with bounded coefficients on fixed parameter
+boxes and $0<t<1$. It remains nonnegative on separable states.
+Its unnormalized evaluation is the homogeneous form
+$G(t,x-W)=t^{2k} f((x-W)/t)$, so Theorem~\ref{thm:general}
+applies.
+
+\paragraph{Two triples.}
+Take the real Choi form
+\[
+     F(u,z)=\sum_i(u_i z_i)^2-2\sum_{i<j}u_i z_i u_j z_j
+                      +\sum_i(u_{i-1}z_i)^2
+\]
+with cyclic indices in three coordinates. This is nonnegative
+by the positive Choi map. It is not a sum of polynomial squares
+by the elementary zero test in \cite[Section 3]{exp}. Indeed
+quadratic amplitudes must be bilinear by vanishing on either
+coordinate space. Coordinate zeros leave only the diagonal
+and cyclic pairs. The sign-vector zeros $(s,s)$ annihilate
+the cyclic coefficients by independence of the three nonconstant
+sign characters, contradicting $F(e_1,e_2)=1$. Setting the
+first entry of each triple to one leaves a polynomial which
+is still not a sum of squares. Each amplitude in any such sum
+would have degree at most one per block by comparison of highest
+degrees, so homogenization would give a sum of squares for $F$.
+
+
+\paragraph{Three pairs.}
+For three local real vectors of dimension two take the form
+obtained by homogenizing
+\[
+                    1+x^2 y^2+y^2 z^2+z^2 x^2-4xyz
+\]
+to degree two separately in each pair. It is nonnegative by
+the arithmetic-geometric mean inequality and continuity. In
+any sum of squares the amplitudes would be multilinear. The
+coefficients of $x^2,y^2,z^2,x^2y^2z^2$ force every linear
+and cubic term of those amplitudes to vanish, leaving no way
+to make $-4xyz$.
+
+For these real forms take the representing matrix symmetric
+within each pair of indices of every local projector. It is
+nonnegative also on complex product projectors, since the
+imaginary antisymmetric parts drop out and the value is the
+sum of real evaluations on real or imaginary parts of the
+vectors. Nonexistence of real squares persists by restriction
+to real inputs.
+
+\paragraph{Complex dimensions four and two.}
+Use the specific Hermitian functional in
+\cite[Appendix A, Proposition 3]{fawzi}. It is nonnegative on
+product projectors and its indicated chart with both first
+entries set to one is not a sum of squares in the remaining
+real and imaginary parts. Here the choice of chart matters,
+as the same appendix exhibits another dehomogenization with
+a sum of squares. This supplies precisely the input above.
+
+In all cases larger local dimensions use the same vectors
+extended by zeros and the same tests precomposed with the
+coordinate projections. Additional parties may be held fixed,
+using the identity there in the test. Finally trace norm dominates
+Frobenius norm.
+\end{proof}
+
+\paragraph{Scope and checks.}
+The square root of a logarithm is weaker than a power of inverse
+error. The loss comes from the number of algebraic branches
+permitted in a general affine section. The accompanying
+\path{three_by_three_check.py} checks equations of a small
+barrier selection and finite polynomial identities. It does not
+test the uniform root count.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{fawzi} H. Fawzi, \emph{The set of separable states
+has no finite semidefinite representation except in dimension
+$3\times2$}, \href{https://arxiv.org/abs/1905.02575v1}{arXiv:1905.02575v1},
+Appendix A.
+\bibitem{exp} \emph{Exponential quantum width under exponential
+distortion}, companion \path{exponential.tex}.
+\bibitem{stages} \emph{One party at a time}, companion
+\path{stages.tex}.
+\end{thebibliography}
+\end{document}

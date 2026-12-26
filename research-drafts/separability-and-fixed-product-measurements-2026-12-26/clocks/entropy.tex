@@ -1,0 +1,870 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.95in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,allcolors=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\Sep}{\operatorname{Sep}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\Id}{\mathbf 1}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\dd}{\mathfrak d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\setlength{\emergencystretch}{1em}
+\title{The logarithmic cost of a product measurement gap\\[2pt]
+\large Sharp total variation for exchangeable states and a bound on entanglement cost}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-2em}
+\begin{abstract}
+Fix local measurements on a multipartite state. Suppose their
+outcome distribution is at total variation distance at least
+$t$ from every distribution obtainable from a separable state
+with those measurements. We show that measuring all but one
+site suitably reveals at least $c_m t^2\log(e/t)$ nats of
+information about the remaining site. Here $m$ is the number
+of sites. The logarithm is necessary and a pair of weakly
+entangled qubits gives the sharp order. This yields the
+corresponding additive lower bound on entanglement of
+formation for arbitrarily correlated pairs. It also determines
+the order of the largest possible gap on any fixed number of
+sites in a long exchangeable list in a broad dimension range.
+The proof uses the variance in the second derivative of a
+quantum partition function. We split the observables by ratios
+of eigenvalues of the local states, then use Chebyshev
+polynomials to assign each part of the score to a site
+where its variance is small.
+\end{abstract}
+
+\section{Results}
+
+All systems are finite dimensional. We use natural logarithms.
+For a state $\rho$ on $A_1,\ldots,A_m$, $m\ge2$, write
+$\rho_i$ for its one-site marginals and $\Sep_m$ for the
+convex hull of products of local density matrices. Write
+\begin{equation}\label{e:dist}
+  \dd(\rho)=\sup_{M_1,\ldots,M_m}
+          \min_{\sigma\in\Sep_m}\TV(M(\rho),M(\sigma)),
+  \qquad M=M_1\otimes\cdots\otimes M_m ,
+\end{equation}
+where each $M_i$ is a finite positive operator valued
+measurement and $\TV$ is half the $\ell^1$ distance.
+The full outcome tuple is retained. The comparison state
+may depend on the local measurements. These measurements are
+fixed independently at the sites. Correlated choices using
+shared randomness define a different problem, discussed
+in Section~\ref{s:random}.
+
+For each $i$ consider the quantum mutual information
+$I(A_i:Y)$ where $Y$ is the classical result of performing
+a fixed product measurement on all other sites. Let
+$\cJ(\rho)$ be the supremum of this quantity over $i$ and
+such measurements. Thus at two sites this is the larger
+of the two one-way classical correlation quantities, with
+the unmeasured site kept quantum. Put
+\[
+               f(t)=t^2\log(e/t)\quad(0<t\le1),
+                        \qquad f(0)=0 .
+\]
+
+\begin{theorem}\label{t:main}
+For every fixed $m\ge2$ and all states on $m$ sites,
+\begin{equation}\label{e:info}
+                     f(\dd(\rho))\le C_m\cJ(\rho).
+\end{equation}
+The constant is independent of all dimensions and outcome
+counts.
+\end{theorem}
+
+Here are two consequences. Write $S$ for von Neumann
+entropy and $E_F(A:B)$ for the entanglement of formation,
+the convex roof of the reduced entropy on pure bipartite
+states. Use the regularized entanglement of formation for
+the entanglement cost $E_C$ \cite{HHT}.
+
+\begin{corollary}\label{c:pairs}
+For any bipartite state on $A^n:B^n$ with pair marginals
+$\rho_{A_i B_i}$,
+\[
+           E_F(A^n:B^n)\ge c\sum_{i=1}^n f(\dd(\rho_{A_i B_i})).
+\]
+In particular $E_C(\rho)\ge c f(\dd(\rho))$ on two sites.
+Both this order and \eqref{e:info} are sharp as
+$\dd\downarrow0$.
+\end{corollary}
+
+\begin{corollary}\label{c:exchange}
+Let $\rho_m$ be the marginal on $m$ of $N$ exchangeable
+quantum systems, where exchangeable means invariant under
+permutations. Then
+\[
+                f(\dd(\rho_m))\le C'_m S(\rho_1)/N .
+\]
+In particular if the local dimension is $d$ and
+$0<\delta=(\log d)/N\le1$, then
+\begin{equation}\label{e:exchange}
+        \dd(\rho_m)\le C''_m\sqrt{\frac{\delta}{\log(e/\delta)}} .
+\end{equation}
+For each fixed $m$ this order is attained up to constants
+for all sufficiently large $N$ throughout
+$\log N\le\log d\le N$.
+\end{corollary}
+
+The orientation of the two optimizations in \eqref{e:dist}
+matters here. The usual de Finetti theorems give one state
+for all measurements in a class, often a mixture of identical
+products. Li and Smith \cite{LS} prove relative entropy
+bounds for fully one-way tests and Jeronimo, Wu and Xu
+\cite{JWX} prove total variation bounds for fully interactive
+and even PPT tests. At fixed $m$ their total variation scale,
+using Pinsker for relative entropy, is $O_m(\sqrt\delta)$.
+The improvement in \eqref{e:exchange} concerns the best
+gap that can be certified against separability using one
+fixed product measurement.
+
+\section{Entropy and two quadratic forms}\label{s:variance}
+For a state $\tau$ and a Hermitian observable $X$ write
+\[
+ \cB_\tau(X)=\int_0^1\tr(\tau^s X\tau^{1-s}X)\,ds,
+ \qquad
+ G_\tau(X)=\tr(\tau^{1/2}X\tau^{1/2}X).
+\]
+Throughout the proof of Theorem~\ref{t:main} we can restrict
+each system to the support of its marginal and compress
+each measurement to this support. This leaves the outcome
+law unchanged and can only shrink the comparison set.
+Every local $\tau$ used in these forms is then invertible.
+In the eigenbasis of $\tau$ the weights on $|X_{ab}|^2$ in
+$\tr\tau X^2$, $\cB_\tau(X)$ and $G_\tau(X)$ are respectively
+the arithmetic, logarithmic and geometric means of the
+two eigenvalues, symmetrizing the first weight. In particular
+\begin{equation}\label{e:means}
+ G_\tau(X)\le\cB_\tau(X)\le\tr\tau X^2 .
+\end{equation}
+At log ratio $u=\log(\tau_a/\tau_b)$ the logarithmic
+mean divided by the arithmetic mean is
+$2\tanh(u/2)/u$, with value one at zero. The arithmetic
+mean divided by the geometric mean is $\cosh(u/2)$.
+
+\begin{lemma}\label{l:entropy}
+Let a classical outcome $y$ with probabilities $p_y$
+give conditional states $\sigma_y$ averaging to $\tau$.
+Write $\eta=\sum_y p_y D(\sigma_y\|\tau)$ with $D$ quantum
+relative entropy. Suppose $\|X_y\|\le R$ in operator norm
+and $\sum_y p_y\cB_\tau(X_y)\le v$. For $a>0$ with $aR\le1$,
+\begin{equation}\label{e:entropy}
+ \left|\sum_y p_y\tr X_y(\sigma_y-\tau)\right|
+        \le \frac{\eta}{a}+\frac{a v}2+C a^2 R^3 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Nonnegativity of relative entropy against the normalized
+exponential gives
+\[
+ D(\sigma\|\tau)\ge a\tr\sigma X-\log\tr e^{\log\tau+aX}.
+\]
+Expand the trace on the right in powers of $a$. By iterating
+Duhamel's formula the degree-$r$ coefficient is the integral
+of $\tr(\tau^{s_0} X\tau^{s_1}\cdots X\tau^{s_r})$ over
+$s_i\ge0$, $\sum_i s_i=1$ with simplex mass $1/r!$.
+Schatten H\"older bounds the integrand by $R^r$.
+The first two nonconstant coefficients are $\tr\tau X$
+and $\cB_\tau(X)/2$, by cyclicity and symmetry under
+$s\leftrightarrow1-s$. Use $\log x\le x-1$ and sum the
+remaining series. Average and use both signs of $X_y$.
+\end{proof}
+
+
+\paragraph{Small variance from a supporting inequality.}
+Fix the product measurement and a score $h$ on its outcomes
+with $0\le h\le1$. Denote the effects at site $i$ by $E_{i,x}$,
+and use the notation
+\[
+ E_z=\bigotimes_i E_{i,z_i},\qquad
+ \tau_i=\rho_i,\quad \tau=\bigotimes_i\tau_i,\qquad
+ p_{i,x}=\tr\tau_i E_{i,x},\qquad p_z=\prod_i p_{i,z_i}.
+\]
+Discard zero effects. Center the score by its maximum
+expectation on separable inputs, setting
+\[
+ b=\max_{\sigma\in\Sep_m}\sum_z h_z\tr E_z\sigma,\qquad
+ k_z=h_z-b,\qquad K=\sum_z k_z E_z,\qquad g=-\tr\tau K .
+\]
+Thus $|k_z|\le1$, $g\ge0$, and $K$ has nonpositive
+expectation on every product. We have
+\begin{equation}\label{e:slack}
+ G_\tau(K)=\sum_z k_z\tr(K\sqrt\tau E_z\sqrt\tau)\le g .
+\end{equation}
+Indeed all the traces in the sum are nonpositive since the
+sandwiched effects are positive products, and the traces
+sum to $-g$.
+
+We need only treat scores with $\tr\rho K>0$. Suppose
+$\cJ(\rho)\le\delta$ for small $\delta>0$. Then
+\begin{equation}\label{e:g}
+             0\le g\le \TV(M(\rho),M(\tau))\le C_m\sqrt\delta .
+\end{equation}
+For the last inequality the ordinary relative entropy of
+the two laws is the sum of mutual informations of successive
+outcomes with the earlier ones. Each is bounded by $\delta$
+by data processing. Now use Pinsker. The problem is to
+improve this square-root bound on the \emph{positive} excess
+of a score over $b$.
+
+\section{Local filters and polynomials}\label{s:filters}
+
+Fix one site with data $\tau,E_x,p_x$ in local notation.
+Use the real Hilbert space $L^2(p)$ on its outcomes.
+For a coefficient vector $v$ write $M(v)=\sum_x v_x E_x$
+and define the positive self-adjoint operator $G$ by
+\[
+                         \ip v{Gv}=G_\tau(M(v)).
+\]
+Use the induced weighted inner product. We have $0\le G\le I$
+since $M(v)^2\preceq\sum_x v_x^2 E_x$ by compression of
+a diagonal matrix, and $G$ fixes constants.
+
+For a real even function $w$ let $W$ be the spectral
+multiplier on matrices defined in the eigenbasis of $\tau$ by
+\[
+                       W(X)_{ab}=w(\log(\tau_a/\tau_b))X_{ab}.
+\]
+Choose once and for all a smooth even function $\phi$
+supported on $[-2,2]$, equal to one on $[-1,1]$, valued
+in $[0,1]$ and nonincreasing on $[0,\infty)$. Let $T$
+be a power of two. Split the identity multiplier using
+the following functions:
+\begin{align*}
+ w_1(u)&=\phi(u),\\
+ w_\omega(u)&=\phi(u/\omega)-\phi(2u/\omega)
+                              &&(\omega=2,4,\ldots,T),\\
+ w_{>T}(u)&=1-\phi(u/T).
+\end{align*}
+We call $w_\omega$ the band of size $\omega$.
+Any initial segment of bands sums to one low-pass filter
+$\phi(u/\omega)$. Each of these filters, the identity and
+the high part $w_{>T}$ is a superposition of conjugations
+$X\mapsto\tau^{it}X\tau^{-it}$ with real signed weights
+of total variation $O(1)$, by Fourier inversion and scaling.
+In particular the filtered effects at a measured site can
+be handled by averaging over actual measurements with signs.
+Each conjugation leaves the local outcome probabilities
+$p_x$ on $\tau$ unchanged.
+
+For a band $\omega$ write $W_\omega$ for its multiplier.
+Define $U=U_\omega$ on $L^2(p)$ by
+\[
+                \ip v{Uv}=\tr\tau\, W_\omega(M(v))^2.
+\]
+The following estimates include the norm on bounded
+functions on outcomes, which can have arbitrarily small
+probabilities.
+
+\begin{lemma}\label{l:band}
+We have
+\begin{align}
+ &0\le U\le I,\qquad U\le e^\omega G,\qquad
+                    \|U\|_{\infty\to\infty}\le e^{C\omega},
+                                      \label{e:U}\\
+ &\cB_\tau(W_\omega(M(v)))\le (4/\omega)\ip v{Uv}.
+                                      \label{e:BV}
+\end{align}
+For $w_{>T}$ the last estimate holds with $2/T$ and $I$
+in place of $4/\omega$ and $U$.
+\end{lemma}
+\begin{proof}
+The Hilbert space bounds follow from \eqref{e:means}, the
+mean ratios and the compression inequality. Indeed the band
+has $|u|\le2\omega$ and for $\omega>1$ it also has
+$|u|\ge\omega/2$. The high part has $|u|\ge T$.
+
+For the remaining assertion take $\|v\|_\infty\le1$, so
+$\|M(v)\|\le1$. By polarization,
+\[
+ p_x (Uv)_x
+   =\Re\tr\tau E_x W_\omega^2(M(v))
+   =\Re\tr\big[(\sqrt\tau E_x\sqrt\tau)
+               \tau^{-1/2} W_\omega^2(M(v))\tau^{1/2}\big].
+\]
+Here $W_\omega^2$ denotes composition. The last multiplier
+including both powers of $\tau$ uses the function
+$e^{-u/2}w_\omega(u)^2$. Its Fourier transform has
+$L^1$ norm at most $e^{C\omega}$. For example bound the
+transform on $[-1,1]$ by the integral of the absolute
+function, and elsewhere integrate by parts twice and
+use the same bound on its second derivative. Both integrals
+are $O((1+\omega)e^\omega)$. Fourier inversion bounds the
+operator norm by $e^{C\omega}$, and $\tr\sqrt\tau E_x\sqrt\tau=p_x$.
+\end{proof}
+
+\begin{lemma}\label{l:poly}
+For every positive integer $D$ there is a real polynomial
+$P$ of degree at most $2D$ with $P(0)=1$ such that on
+$[0,1]$
+\[
+                 0\le P(t)\le1,\qquad
+                        t P(t)^2\le(2D+1)^{-2}.
+\]
+Both $P$ and $Q(t)=(1-P(t))/t$ have sum of absolute
+coefficients at most $e^{CD}$.
+\end{lemma}
+\begin{proof}
+For $t=\sin^2\theta$ use the squared ratio
+\[
+        P(t)=\left(\frac{\sin((2D+1)\theta)}
+                             {(2D+1)\sin\theta}\right)^2 .
+\]
+The unsquared ratio is the mean of the exponentials
+$e^{2ij\theta}$ for $-D\le j\le D$. Its absolute value
+is at most one, and multiplication by $|\sin\theta|$
+bounds it by $1/(2D+1)$. The cosines $\cos(2j\theta)$
+are Chebyshev polynomials in $1-2t$. The three-term
+recurrence gives the claimed coefficient bound before
+and after squaring. Subtraction of one and division by
+$t$ preserve this type of bound.
+\end{proof}
+
+
+\section{Assigning a score to one quantum site}\label{s:proof}
+We now restore the site indices. Let $G_i$ denote the
+operators of Section~\ref{s:filters} on the respective
+outcome spaces. On the tensor product $L^2(p)$ of those
+spaces, equation~\eqref{e:slack} reads
+\begin{equation}\label{e:tensor}
+                 \ip k{(\bigotimes_i G_i)k}\le g .
+\end{equation}
+Operators acting on just one factor will be written without
+identity factors.
+
+\paragraph{A rule for testing a component.}
+Consider a component of the form
+\begin{equation}\label{e:piece}
+             \sum_z x_z\bigotimes_{j=1}^m W_j(E_{j,z_j}),
+\end{equation}
+with any of the filters above, allowing the identity.
+Choose one active site $i$ and suppose $x$ averages to
+zero over $p_i$ with the other indices fixed.
+Write $y=z_{-i}$ and set
+\[
+             X_y=W_i\left(\sum_{z_i} x_z E_{i,z_i}\right).
+\]
+Then $\tr\tau_i X_y=0$. Suppose that
+\begin{equation}\label{e:budget}
+      \max_y\|X_y\|\le R,\qquad
+      \sum_y p_{-i}(y)\cB_{\tau_i}(X_y)\le v ,
+\end{equation}
+where $p_{-i}$ is the \emph{product} of the other marginal
+laws. The expectation of \eqref{e:piece} on $\rho$ has
+absolute value bounded for any $a>0$, $aR\le1$, by
+\begin{equation}\label{e:rule}
+       C_m\left(\frac{\delta}{a}+a(v+C_m\sqrt\delta R^2)
+                                       +a^2 R^3\right).
+\end{equation}
+Indeed express the other filters as superpositions of
+conjugations. For each resulting product measurement on
+the other sites, its actual outcome law differs from
+$p_{-i}$ by $O_m(\sqrt\delta)$ in total variation as in
+\eqref{e:g}. Each individual quadratic form is at most
+$R^2$. The information revealed about $i$ is bounded
+by $\cJ(\rho)\le\delta$. Apply Lemma~\ref{l:entropy}
+and integrate with the signed weights. Only the
+variation norms of the other filters enter $C_m$.
+
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+Take $T$ the largest power of two at most
+$\kappa_m\log(1/\delta)$ with $\kappa_m>0$ a sufficiently
+small constant. We work at sufficiently small $\delta$.
+All coefficients constructed below will have bounds
+$e^{C_m T}$ with constants independent of $\kappa_m$.
+Choose $\kappa_m$ so the bounds $R$ in \eqref{e:budget}
+are at most $\delta^{-1/16}$. For
+$T^{-2}\le v\le C_m$ use $a=\sqrt{\delta/v}$ in
+\eqref{e:rule}. This gives
+\begin{equation}\label{e:cost}
+                C_m\sqrt{\delta v}
+\end{equation}
+since the additional terms are of smaller order uniformly
+in this range. In particular a smaller variance may always
+be charged at $v=T^{-2}$.
+
+Use the orthogonal decomposition of $k$ into components
+indexed by subsets of sites. At each site apply either
+averaging over $p_i$ or identity minus this averaging.
+The sites of the latter kind form the subset. The empty
+subset gives the constant $-g$. For a nonempty subset
+write $h'$ for the coefficient array on its sites,
+dropping the other tensor factors. We have
+$\|h'\|_2\le1$, $\|h'\|_\infty\le2^m$, and
+\begin{equation}\label{e:sub}
+                  \ip {h'}{(\bigotimes_i G_i)h'}\le g
+\end{equation}
+with indices now restricted to this subset. Indeed each
+$G_i$ fixes constants and commutes with averaging, so
+\eqref{e:tensor} splits into nonnegative contributions.
+Throughout this subset argument we can use the same
+information bound by ignoring sites outside it.
+
+First separate terms with a high part $w_{>T}$ at some
+site. Group by the first such site in a fixed order, with
+the low-pass filter up to $T$ at earlier sites and identity
+at later ones. Use that first high site as active in
+\eqref{e:rule}. The last assertion of Lemma~\ref{l:band}
+gives $v\le2/T$ with $R=O_m(1)$. All these terms together
+cost $O_m(\sqrt{\delta/T})$.
+
+It remains to handle the low-pass part at every site.
+First imagine expanding it into all assignments of one
+band $\omega_i\le T$ to each site. For each assignment
+take the sites in order of \emph{decreasing} band size,
+breaking ties by the site index. Write $U_i$ for the
+operator of that band and, using Lemma~\ref{l:poly} with
+$D_i=T/\omega_i$, put
+\[
+              P_i=P_{D_i}(U_i),\qquad L_i=I-P_i .
+\]
+Both operators are contractions on $L^2(p_i)$. They
+preserve the mean-zero subspace since $U_i$ sends the
+constant one to $w_{\omega_i}(0)^2$ times itself.
+On bounded functions both norms are at most $e^{CT}$
+by \eqref{e:U} and the coefficient bound.
+Use the identity
+\begin{equation}\label{e:split}
+       h'=\sum_i P_i\Big(\prod_{j\ {\rm earlier}}L_j\Big) h'
+                                      +\Big(\prod_i L_i\Big) h' .
+\end{equation}
+These are coefficient arrays in \eqref{e:piece}, with the
+chosen band filters applied to the effects. All arrays
+remain mean zero in each coordinate. Their uniform bounds
+and the filter variation bounds give $R\le e^{C_m T}$.
+
+For the term indexed by $i$ in the sum, group together
+all assignments with this same $i$, its band $\omega$,
+and the same list of earlier sites and their bands.
+The remaining sites independently range over initial
+segments of the bands by the ordering convention, and
+the coefficients in this term do not depend on these
+remaining bands. Thus their filters sum to low-pass
+filters, or the group is empty. Take $i$ as active.
+For $x=P_i(\prod_{j\ {\rm earlier}} L_j)h'$, the
+weighted variance of \eqref{e:budget} is at most
+\[
+          (4/\omega)\ip x{U_i x}
+              \le \frac{4}{\omega(2D_i+1)^2}
+              \le\frac{\omega}{T^2}
+\]
+by \eqref{e:BV}, the contractions on other sites and
+Lemma~\ref{l:poly}. For each band $\omega$ there are at most
+$C_m(1+\log(T/\omega))^{m-1}$ groups since all earlier
+bands have size at least $\omega$. Thus the entire sum
+costs at most
+\[
+   C_m\sqrt{\frac{\delta}{T}}
+          \sum_{j\ge0} (1+j)^{m-1}2^{-j/2}
+           =O_m(\sqrt{\delta/T})
+\]
+by \eqref{e:cost} and the dyadic choice of bands.
+
+Finally consider the last term in \eqref{e:split}, with
+$x=(\prod_i L_i)h'$. Use any site $i$ as active.
+Since $L_j=U_j Q_{D_j}(U_j)$, the coefficient bound
+and $0\le U_j\le I$ give $L_j^2\le e^{C D_j}U_j$.
+By \eqref{e:U} and \eqref{e:sub},
+\[
+ \ip x{U_i x}\le\|x\|_2^2
+       \le e^{C_m T}\ip {h'}{(\bigotimes_j G_j)h'}
+       \le e^{C_m T}g .
+\]
+By \eqref{e:g}, decreasing $\kappa_m$ if necessary,
+\eqref{e:BV} gives variance at most $T^{-2}$. There are
+$O_m((1+\log T)^m)$ assignments. Even summing separately,
+their cost is $O_m(\sqrt\delta(1+\log T)^m/T)
+=O_m(\sqrt{\delta/T})$.
+
+We have proved $\tr\rho K\le C_m\sqrt{\delta/\log(1/\delta)}$
+for every score. For the fixed measurements,
+minimax over scores in the unit cube and separable
+states gives exactly the minimum total variation in
+\eqref{e:dist} as the maximum of $\tr\rho K$. Take the
+supremum over the measurements and use that $f$ is increasing.
+This proves \eqref{e:info} by taking $\delta=\cJ(\rho)$
+for small positive $\cJ$, using a limit when it vanishes,
+and enlarging the constant otherwise.
+\end{proof}
+
+
+\section{Consequences}
+
+The function $\dd$ is convex by the distance to a convex
+set and the supremum in \eqref{e:dist}. For averaging we
+use
+\[
+              f(t)\le F(t)=t^2\log(e^2/t)\le2 f(t)
+                              \quad(0\le t\le1),
+\]
+using $F(0)=0$. The function $F$ is increasing and convex
+on this interval. Hence $F\circ\dd$ is convex as well.
+
+\begin{proof}[Proof of Corollary~\ref{c:pairs}]
+Start with a pure state on $A^n:B^n$. At step $i$, conditional
+on all previous outcomes, consider the current marginal
+on $A_iB_i$. Choose a measurement of one member of the
+pair approaching the supremum in $\cJ$ for that marginal.
+Apply it locally with one Kraus operator per outcome, keeping
+the residual systems. The conditional global state remains
+pure. If $B_i$ was measured, the expected drop of reduced
+entropy is exactly the information the outcome reveals
+about $A^n$, hence at least its information about $A_i$.
+The other direction is identical.
+
+By Theorem~\ref{t:main} this pays at least a constant
+times $F(\dd)$ of the conditional pair up to arbitrarily
+small errors. On average the current pair is still its
+original marginal, since earlier operations act only
+on earlier pairs. Use convexity and sum the drops, bounded
+by the original entropy. For a mixed state average over
+an arbitrary pure-state decomposition, use convexity again
+and take the infimum. Applying the result to tensor powers
+gives the cost assertion.
+
+For sharpness let
+$\ket\psi=\sqrt{1-p}\ket{00}+\sqrt p\ket{11}$ for small
+$p>0$. Write $X,Z$ for Pauli matrices. The effect
+\[
+                   \tfrac12 I+\tfrac18(X\otimes X+Z\otimes Z)
+\]
+is a score on a fixed product measurement. Choose $X$ or
+$Z$ independently with equal probabilities at each site,
+score equality on equal choices and give $1/2$ otherwise.
+Its maximum on products is $5/8$ by Cauchy--Schwarz on
+the Bloch vectors. The excess on $\ket\psi$ is
+$\sqrt{p(1-p)}/4$. Both $\cJ$ and the entanglement cost
+are bounded above by the binary entropy of $p$. Adding
+pure spectators gives sharpness of \eqref{e:info} for
+any fixed $m$ as well.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{c:exchange}]
+Reserve one site and split the others into
+$L=\lfloor(N-1)/(m-1)\rfloor$ disjoint blocks of $m-1$
+sites, discarding any leftovers. We use the conditioning
+argument of quantum de Finetti theorems
+\cite{LS,BR}. Given the past, measure the next block
+by a product measurement approaching $\cJ$ on the current
+marginal of that block and the reserved site. Conditional
+on the past, the remaining sites are still exchangeable,
+so the reserved site can play the role of any chosen
+quantum site in $\cJ$. The chain rule and the entropy
+bound on the information in a classical transcript about
+the reserved site give
+\[
+          \sum_{\ell=1}^L \EE\,\cJ(\rho_m^{(\ell)})
+                         \le S(\rho_1)+o(1)
+\]
+where $\rho_m^{(\ell)}$ denotes the conditional marginal
+before the next block is measured and the error may be
+arbitrarily small. For each $\ell$ its average is $\rho_m$.
+Apply Theorem~\ref{t:main} and convexity of $F\circ\dd$.
+Since $L\ge c_m N$ the first assertion follows. Inverting
+the bound gives \eqref{e:exchange}.
+
+The matching example is given below.
+\end{proof}
+
+\section{A matching family with grouped names}\label{s:buckets}
+
+We strengthen the weak-pair example of \cite[Theorem~3.1]{pairs}
+by storing only groups of names. We impose the storage
+constraint on the graph amplitudes from the start.
+This allows bounded degree even when the desired signal
+is of order $N^{-1/2}$. The same measurement works for
+all marginal sizes.
+
+\begin{theorem}\label{t:buckets}
+For sufficiently large $N$ and integers $1\le s\le N/8$
+put $K=\lfloor\sqrt{sN}\rfloor$. There is a pure symmetric
+state on $N$ systems of local dimension
+\begin{equation}\label{e:dimb}
+             D=K\sum_{j=0}^s\binom{K-1}{j}
+                          \le \exp(C s\log(eN/s))
+\end{equation}
+and a single local measurement $M$ such that for every
+$2\le m\le N$ and $\sigma\in\Sep_m$,
+\begin{equation}\label{e:buck}
+       \TV(M^{\otimes m}(\rho_m),M^{\otimes m}(\sigma))
+                           \ge c\min\{1,m\sqrt{s/N}\}.
+\end{equation}
+In particular $D=K^2\le N$ at $s=1$.
+\end{theorem}
+
+\begin{proof}
+Give the $N$ sites names from $[K]$, with multiplicities
+differing by at most one. Call sites of the same name a
+group. Its size is at most $L=\lceil N/K\rceil$.
+For now fix a name assignment. Use the family of undirected
+graphs on these sites with the following properties.
+\begin{itemize}
+\item The maximum degree is at most $s$.
+\item Every edge joins different groups, with at most one
+edge for each unordered pair of groups.
+\end{itemize}
+The local basis records the name and the set of neighbors'
+names. In particular it can be embedded isometrically in
+a name register and $K-1$ qubits recording membership
+in that set. The entire graph is recovered uniquely by
+matching the two records for each occupied group pair.
+This gives orthogonal encodings $\ket G$ and the dimension
+in \eqref{e:dimb}. The inequality follows from the usual
+binomial sum bound $(eK/s)^s$ and $K\le N$.
+
+For a small absolute constant $c_0>0$ put
+$\lambda=c_0\sqrt{s/N}$ and use the unit vector
+\[
+              Z_0^{-1/2}\sum_G \lambda^{|G|}\ket G,
+              \qquad Z_0=\sum_G\lambda^{2|G|},
+\]
+where $|G|$ counts edges. Superpose these vectors with
+equal positive amplitudes over all assignments with the
+chosen multiplicities. The vectors are orthogonal by
+their names, and permutation of the sites permutes the
+summands. Thus the normalized vector is symmetric.
+Measuring the names now gives a uniformly random assignment.
+We analyze the conditional experiment given all names,
+which is valid also when unobserved names are discarded.
+
+\paragraph{One edge.}
+Under the law of weights $\lambda^{2|G|}/Z_0$, the
+probability of containing any specified $r$ distinct edges
+is at most $\lambda^{2r}$ by deleting those edges.
+Take sites $u,v$ of distinct names. Use their two qubits
+for the opposite name. The expectation of $X\otimes X$
+on these qubits is at least
+\[
+                 2\lambda(1-2N\lambda^2/s-L^2\lambda^2).
+\]
+Indeed if the degrees at both sites are below $s$ and the
+group pair is unused, one may add this edge by flipping
+the two qubits. These transitions and their reverses
+contribute twice the weight of these graphs times $\lambda$.
+Their omitted mass satisfies the displayed bound by expected
+degree and a union bound over the group pair.
+The probability that the two bits differ is at most
+$2L\lambda^2$ by testing for an incident edge to the
+opposite group. Hence $\langle Z\otimes Z\rangle\ge
+1-4L\lambda^2$. Since $L\lambda\le4c_0$, for sufficiently
+small $c_0$ we obtain
+\begin{equation}\label{e:signal}
+ D_{uv}=\tfrac18(X\otimes X+Z\otimes Z-I),\qquad
+                           \langle D_{uv}\rangle\ge\lambda/8 .
+\end{equation}
+In this proof the letter $Z$ on qubits denotes the Pauli
+observable.
+
+\paragraph{Several edges.}
+Choose sites of pairwise distinct names. The operators
+$D_e$ on their unordered pairs act on disjoint qubits.
+For any set $S$ of these pairs we claim
+\begin{equation}\label{e:mom}
+                    \left|\left\langle\prod_{e\in S}D_e
+                                \right\rangle\right|\le\lambda^{|S|}.
+\end{equation}
+Expand $8D_e$ as the flip minus twice the diagonal
+projector on unequal bits. For a sublist $H$ of flips and
+the complementary sublist $R$ of unequal-bit tests,
+a nonzero transition between valid graph encodings must
+toggle just the specified edge in each group pair in $H$.
+Indeed the pair is either empty or has exactly one record
+on each side. Flipping one bit on each side changes each
+count by one, so the only possible change is addition
+or deletion of that edge. Deleting all these toggled
+edges from both graphs gives one common graph. For each
+such graph there are at most $2^{|H|}$ orientations of
+the toggles and the amplitude product contains the
+additional factor $\lambda^{|H|}$. In the common graph,
+the tests in $R$ each require an edge among at most $2L$
+possibilities, distinct across tests. Their joint mass
+is at most $(2L\lambda^2)^{|R|}$ by deletion.
+Summation gives the upper bound
+$((2\lambda+4L\lambda^2)/8)^{|S|}$, proving \eqref{e:mom}.
+
+\paragraph{A threshold score.}
+Measure the name, apply the embedding into qubits, and at
+each qubit independently choose and measure $X$ or $Z$
+with equal probabilities, reporting both choice and sign.
+On $u$ retained sites of distinct names, use the equality
+test of Corollary~\ref{c:pairs} on every pair, with
+independent fair coins for unequal choices. Its success
+effect is $p_0 I+D_e$, $p_0=5/8$. Let
+$J=\binom u2\ge1$ and score the event of at least
+$\lceil Jp_0\rceil$ successes. Under any separable
+comparison, conditional on the names, the probability
+of this event is at most
+\[
+        F_J(p_0),\qquad
+        F_J(p)=\Pr\{\operatorname{Bin}(J,p)\ge\lceil Jp_0\rceil\}.
+\]
+Indeed after each pair test the remaining state stays
+separable across sites, even conditioning on earlier
+results. Each conditional success probability is thus
+at most $p_0$ and fresh uniform random numbers couple
+the trials below independent Bernoulli trials.
+
+Under the constructed state let $Y_e$ be the success bits.
+Expand the threshold indicator in the orthonormal basis
+under independent Bernoulli$(p_0)$ trials given by products
+of $(Y_e-p_0)/\sqrt{p_0(1-p_0)}$. The squared coefficients
+sum to at most one. The constant contributes $F_J(p_0)$.
+The degree-one contribution to the expectation is at least
+$F_J'(p_0)\lambda/8$ by \eqref{e:signal}, since each
+coordinate has the same nonnegative influence and their
+sum is the derivative. This derivative is at least
+$c_1\sqrt J$ by the formula
+\[
+      F_J'(p_0)=J\Pr\{\operatorname{Bin}(J-1,p_0)
+                            =\lceil Jp_0\rceil-1\}
+\]
+and Stirling's inequalities. Disjointness of the qubits
+gives $\EE\prod_{e\in S}(Y_e-p_0)=\langle\prod_{e\in S}D_e\rangle$.
+Hence by \eqref{e:mom} and Cauchy--Schwarz the total
+higher-degree contribution has absolute value at most
+\[
+      \left(\sum_{r=2}^J\binom Jr
+                   \left(\frac{\lambda^2}{p_0(1-p_0)}\right)^r
+                  \right)^{1/2}
+                  \le C_2 J\lambda^2
+                         \qquad(J\lambda^2\le1).
+\]
+The resulting excess is at least $c_2 u\lambda$
+for $2\le u\le\eta/\lambda$ and sufficiently small
+absolute $\eta>0$. Fix $c_0$ also small enough that
+$\eta/\lambda\ge4$.
+
+\paragraph{Choosing distinct names.}
+On an $m$-site outcome take
+\[
+        t=\min\{m,\lfloor K/8\rfloor,\lfloor\eta/\lambda\rfloor\},
+                       \qquad u=\max\{2,\lceil t/2\rceil\}.
+\]
+For large $N$ we have $t\ge2$. If the first $t$ names
+include at least $u$ distinct ones, take the first $u$
+distinct representatives and use the threshold test.
+Otherwise give the constant score $F_J(p_0)$. In both
+cases the separable upper bound holds given any names.
+Under the true law a pair of names coincides with
+probability at most $2/K$, so the expected number of
+colliding pairs is at most $t(t-1)/K$. By Markov's
+inequality the threshold test is used with probability
+at least $1/2$, including $t=2$. Since
+$K\lambda\ge c_0 s/2$, we have
+$u\lambda\ge c_3\min(1,m\lambda)$, proving \eqref{e:buck}.
+\end{proof}
+
+\begin{proof}[Completion of Corollary~\ref{c:exchange}]
+Put $x=\log d$, $l=\log(eN/x)$ and choose
+$s=\max(1,\lfloor c_4 x/l\rfloor)$ for sufficiently
+small absolute $c_4>0$. When $s=1$ the dimension is at
+most $N\le d$. Otherwise monotonicity of $s\log(eN/s)$
+and $\log(eNl/(c_4 x))=l+\log(l/c_4)$ give
+$C s\log(eN/s)\le x$ by choice of $c_4$. In either case
+$s\ge c_4 x/(2l)$ and the theorem gives the lower bound.
+Pad to dimension $d$ by mapping unused dimensions locally
+to a fixed allowed state before measurement, which
+preserves separability.
+\end{proof}
+
+For $4\le d\le N$ the same construction with $s=1$,
+$K=\lfloor\sqrt d\rfloor$ and $\lambda=c_0 K/N$ still
+gives a gap $\gg\sqrt d/N$ on two sites. Indeed
+$N\lambda^2\le c_0^2$ and $L\lambda\le2c_0$, so
+\eqref{e:signal} applies for distinct names. Their
+probability is at least $1/2$ by the balanced group
+sizes. Give the constant score $p_0$ for equal names.
+
+
+\section{The effect of correlated choices}\label{s:random}
+
+In Theorem~\ref{t:main} the logarithm can fail if one asks
+for a common comparison state across all pairs of local
+measurements. We give a family witnessing this obstruction.
+It also shows why applying the information argument to
+a randomly chosen pair of local measurements requires care.
+
+Take $r=2n$ and $d=2^n$. Use Hermitian anticommuting
+unitaries $\Gamma_1,\ldots,\Gamma_r$ on $n$ qubits, for
+instance the two strings for each position with Pauli $Z$
+at all earlier positions, $X$ or $Y$ at that position and
+identity thereafter. The products $\Gamma_S$ over subsets
+$S$ of $[r]$ in increasing order are orthogonal under the
+normalized trace inner product. Indeed every nonempty
+product anticommutes with a generator, using one outside
+$S$ for odd size and one inside for even size. Set
+$\lambda=2/r$ and
+\[
+        \rho=d^{-2}\prod_{i=1}^r
+                       (I+\lambda\,\Gamma_i\otimes\bar\Gamma_i).
+\]
+The factors commute and are positive. Orthogonality gives
+trace one, both marginals maximally mixed and correlation
+$\lambda$ in each indicated pair of observables. For any
+state $\eta$ the vector $(\tr\eta\Gamma_i)_i$ has Euclidean
+norm at most one since $(\sum_i x_i\Gamma_i)^2=\|x\|^2 I$
+for real $x$. Consequently any separable comparison has
+mean correlation at most $1/r$. Measuring the same
+uniformly chosen index at the two ends and scoring equal
+signs gives a gap of at least $1/(2r)$. In particular for
+any one comparison there is a fixed index with this gap.
+
+On the other hand $\cJ(\rho)=O(1/r^2)$. For any local
+outcome its normalized effect is a state $\eta$ and the
+conditional state $\sigma$ at the opposite end has
+expansion coefficients of magnitude
+$\lambda^{|S|}|\tr\eta\Gamma_S|$ in the conjugate
+orthogonal basis, with the roles of the bases interchanged
+in the other direction. Therefore
+\[
+ D(\sigma\|I/d)\le d\tr\sigma^2-1
+ \le \lambda^2+\sum_{j=2}^r\binom rj\lambda^{2j}=O(1/r^2).
+\]
+Here the first-order contribution uses the Euclidean norm
+bound, and for higher orders we used only unitarity.
+Thus the logarithmic estimate cannot hold with this
+information quantity for the stronger comparison.
+This example concerns Theorem~\ref{t:main} and does not
+establish a lower bound for long exchangeable extensions.
+
+\paragraph{Finite checks.}
+The companion \path{entropy_check.py} checks polynomial
+identities and tensor estimates for finite measurements,
+checks group-pair flips and moments for graphs of bounded
+degree, and verifies the common-comparison example on a short
+list of sizes. The asymptotic estimates use the proofs
+above.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{HHT}
+P. Hayden, M. Horodecki and B. M. Terhal,
+\emph{The asymptotic entanglement cost of preparing
+a quantum state}, J. Phys. A 34 (2001), 6891--6898.
+\bibitem{LS} K. Li and G. Smith,
+\emph{Quantum de Finetti theorem under fully-one-way adaptive
+measurements}, \href{https://arxiv.org/abs/1408.6829}{arXiv:1408.6829}.
+\bibitem{BR} A. Bakshi and M. Rozos, \emph{On the power
+of unentanglement with LOCC measurements},
+\href{https://arxiv.org/abs/2612.27178v1}{arXiv:2612.27178v1}.
+\bibitem{JWX} F. G. Jeronimo, P. Wu and H. Xu,
+\emph{A quantum de Finetti theorem for full LOCC},
+\href{https://arxiv.org/abs/2612.22902v1}{arXiv:2612.22902v1}.
+\bibitem{pairs} \emph{The cost of observing all pairs},
+companion \path{../separable/pairs.tex}.
+\end{thebibliography}
+\end{document}

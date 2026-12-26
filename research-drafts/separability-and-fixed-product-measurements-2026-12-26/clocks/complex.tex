@@ -1,0 +1,363 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\K}{\mathbb K}
+
+\newcommand{\fint}{\mathop{\overline{\int}}}
+\newcommand{\tr}{\operatorname{tr}}
+\setlength{\emergencystretch}{1em}
+\title{Three spare complex coordinates\\[2pt]
+\large A dimension-free local approximation step for semidefinite lifts}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-2em}
+\begin{abstract}
+For separable states of local dimensions $6\times6$ or $5\times7$
+over the complexes, a semidefinite lift with Hausdorff error
+$\epsilon$ requires order at least $\epsilon^{-\alpha}$ for
+some fixed $\alpha>0$. The result applies to an arbitrary number
+of blocks of arbitrary fixed sizes, given a nonnegative witness
+with a chart that is not a sum of squares. Three additional
+complex coordinates per block suffice. The analogous real
+result uses five. We only approximate the local matrix factor
+in mean square. All its relevant readings admit uniform
+estimates by finite-dimensionality. Positivity at one generic
+point then propagates along each required chord.
+\end{abstract}
+
+\section{A general transfer}
+Take $\K=\R$ or $\C$. Write $\mathcal S_{n_1,\ldots,n_k}$
+for the convex hull of projectors on unit product vectors
+in the tensor product of the spaces $\K^{n_i}$. Let
+$D_\epsilon(S)$ denote the least order of a real symmetric
+or complex Hermitian positive semidefinite cone with an
+affine section whose affine image is within Hausdorff distance
+$\epsilon$ of $S$ in Frobenius norm. Put
+\[
+             m(\R)=5,\qquad m(\C)=3 .
+\]
+The dimensions, number of parties and witness in the theorem
+below are fixed independent of $\epsilon$.
+
+\begin{theorem}\label{thm:transfer}
+Suppose a Hermitian matrix $H_0$ gives
+\[
+      F(a_1,\ldots,a_k)=\tr\!\left(H_0\bigotimes_i a_i a_i^*\right)
+             \ge0\qquad (a_i\in\K^{r_i}),\qquad r_i\ge2 .
+\]
+Suppose
+$f(x_1,\ldots,x_k)=F((1,x_1),\ldots,(1,x_k))$
+is not a sum of squares of real polynomials, using real and
+imaginary coordinates in the complex case. If
+$n_i\ge r_i+m(\K)$ for every $i$, then for either convention
+for the cone and some $\alpha>0$,
+\[
+                D_\epsilon(\mathcal S_{n_1,\ldots,n_k})
+                                 \ge\epsilon^{-\alpha}
+\]
+for all sufficiently small $\epsilon>0$.
+\end{theorem}
+
+\begin{corollary}\label{cor:examples}
+The conclusion applies to complex systems of sizes
+$6\times6$, $5\times7$ and $5\times5\times5$,
+and real systems of sizes $8\times8$ and $7\times7\times7$.
+Increasing any of the dimensions and adding parties preserves
+the lower bounds. They also hold in trace norm.
+\end{corollary}
+\begin{proof}
+Use the witnesses and charts of \cite[Section 4]{small}.
+For two triples use Choi's real biquadratic form and for three
+pairs the homogenization of
+$1+x^2y^2+y^2z^2+z^2x^2-4xyz$. Their real representations,
+symmetric in each projector's indices, are also nonnegative on
+complex products by summing over all choices of real and imaginary
+parts. A sum of squares in complex chart coordinates would give
+one on the real slice. For $5\times7$ use the complex $2\times4$
+witness of \cite[Appendix A, Proposition 3]{fawzi} with the
+specific chart there. Larger systems allow zero padding on
+inputs and coordinate projections on tests. For extra parties
+fix their inputs and put identities in the tests. Trace norm
+dominates Frobenius norm.
+\end{proof}
+
+We give a variation of the successive extraction in
+\cite{stages}. It removes the restriction on the number of
+position coordinates in the local estimate. It also permits
+general complex charts, for which extracting a first-order
+expansion uses real derivatives in every real and imaginary
+coordinate.
+
+\section{Mean-square polynomial approximation}
+Write $\kappa=\dim_\R\K$ and $m=m(\K)$. The active input
+has the form $a=(1,x,z)$, where $x\in\K^{r-1}$ and
+$z\in\K^m$ are in fixed unit cubes in real coordinates.
+Use slopes $R\in\K^{(r-1)\times m}$ and positions $w\in\K^{r-1}$
+in small fixed boxes around zero. Take a smooth probability
+density $\rho$ supported in the interior of the $z$-cube.
+For $Y$ bounded Borel on the two cubes, extended by zero, put
+\[
+                  A(w,R)=\int Y(w-Rz,z)\rho(z)\,dz .
+\]
+The boxes ensure $w-Rz$ remains in the input cube on the
+specified support. Denote normalized integration over a
+cube $B$ by $\fint_B$.
+
+\begin{lemma}\label{lem:average}
+For a list of $M$ such functions $Y_i$ bounded by one in
+absolute value, there exist a common $R$ and a cube $B$ of
+side $T$ in the position box, and polynomials $P_i$ in real
+position coordinates of total degree at most two, such that
+\[
+              \fint_B \sum_i |A_i(w,R)-P_i(w)|^2\,dw
+                                          \le C M T^5
+\]
+for each sufficiently small $T>0$. The choices may depend
+on $T$.
+\end{lemma}
+\begin{proof}
+Write $p=\kappa(r-1)$. For an individual average,
+Plancherel gives
+\[
+ \int_{\rm box}\int_{\R^p}
+        (1+\|\xi\|)^5 |\widehat A(\xi,R)|^2\,d\xi\,dR\le C .
+\]
+Indeed $\widehat A(\xi,R)$ is the Fourier transform in $z$ of
+$\rho(z)\widehat Y(\xi,z)$ at $R^*\xi$, using the real inner
+product and transforming $Y$ only in $x$. For $\|\xi\|\ge1$
+integrate in the row of $R$ at an index $j$ with
+$|\xi_j|\ge\|\xi\|/\sqrt{r-1}$. The real Jacobian factor is
+$|\xi_j|^{\kappa m}$, including for complex slopes by conjugation
+and complex scalar multiplication in each coordinate.
+Since $\kappa m\ge5$ this suffices. Low frequencies use
+Cauchy--Schwarz. Fix an $R$ with the sum of the estimates
+over the list at most $CM$.
+
+For each $A_i$ take its part $g_i$ of frequencies at most
+$T^{-1}$ in norm. The discarded parts have total squared
+$L^2$ norm at most $CMT^5$. The sum of squared $L^2$ norms
+of the third derivatives of the $g_i$ is at most $CM/T$
+by the same Fourier bound. Use the second Taylor polynomials
+of $g_i$ at a center $w_0$. For a fixed offset $v$ of norm
+$O(T)$ the integral remainder and translation invariance give
+\[
+ \int_{\R^p}\sum_i
+ |g_i(w_0+v)-P_{i,w_0}(w_0+v)|^2\,dw_0
+                                       \le C T^6 M/T .
+\]
+Add the discarded parts, then average over $v$ in the
+centered $T$-cube and choose $w_0$ in a smaller fixed position
+box. This proves the claim without a Sobolev embedding.
+\end{proof}
+
+
+\section{A simultaneous center}
+\begin{proof}[Proof of Theorem~\ref{thm:transfer}]
+Use the first $r_i+m$ local coordinates only, padding by zeros
+if necessary. If the assertion fails there are lifts of orders
+$d=\epsilon^{-o(1)}$ along some sequence $\epsilon\downarrow0$.
+We use the notation $d=h^{-o(1)}$ to mean order bounded above
+by each fixed positive inverse power of $h$ for sufficiently
+small $h$ along the sequence.
+
+At step $j$ the first $j$ arguments are evaluated at chart
+points $(1,v_i)$ with real-coordinate vectors $v_i$ in
+$\{-1,0,1\}^{\kappa(r_i-1)}$. Write $u_i=(1,v_i)$ as
+a real vector, and $a(u_i)$ for the chart point in $\K^{r_i}$.
+Set
+\[
+           V(u)=(u_1\otimes\cdots\otimes u_j)\otimes I_d,
+\]
+using $I_d$ at step zero. The remaining inputs $a_i$ have
+the form $(1,x_i,z_i)$ of the preceding section and $L_i$
+are arbitrary $\K$-linear maps from $\K^{r_i+m}$ to
+$\K^{r_i}$ with entries of absolute value at most two.
+We maintain PSD factors $Y(a)$ of order
+$d\prod_{i\le j}(1+\kappa(r_i-1))$ and $H(L)$ of order $d$
+such that
+\begin{equation}\label{eq:step}
+ \left|\tr(V(u)^*Y(a)V(u)H(L))
+       -F(a(u_1),\ldots,a(u_j),L_{j+1}a_{j+1},\ldots,L_k a_k)
+ \right|\le h ,
+\end{equation}
+where $a,L$ denote the remaining inputs and maps.
+We require $d=h^{-o(1)}$, with $h\to0$, and $Y$ bounded
+Borel at each fixed size.
+
+The starting factors and normalization are as in
+\cite[Sections 3--4]{stages}. Indeed precomposition by the
+$L_i$ gives uniformly bounded Hermitian witnesses nonnegative
+on the product states, also for complex maps. Use a finite
+$\epsilon$-net of inputs, take PSD preimages whose images
+are within $2\epsilon$ of the normalized projectors, and
+shift the witnesses by $O(\epsilon)$ to be nonnegative
+on the lifted image. On the common support the section has
+a strictly positive feasible matrix by taking a finite convex
+combination. Semidefinite strong duality writes each shifted
+reading as a PSD reading plus a nonnegative constant.
+Absorb it with one extra scalar coordinate and restore the
+unnormalized evaluations by multiplying the input factors
+by $\prod_i\|a_i\|^2$. Nearest-net extension gives
+\eqref{eq:step} at step zero with $h=O(\epsilon)$, allowing
+the one extra dimension in $d$.
+
+At any step, sum $V(u)^*Y(a)V(u)$ over the fixed spanning
+grid. On the joint support normalize the sum of a basis
+of these matrices of at least half the supremal volume to
+identity by congruence, conjugating $H$ dually.
+Each summed matrix is bounded by $2I$ by the basis coefficient
+bound. Since the grid spans, the full $Y$ has bounded norm
+by positivity of the fixed number of blocks, as detailed
+in \cite[Section 3]{stages}. The trace of $H$ is $O(d^2)$
+by summing \eqref{eq:step} on the basis and grid. Constant
+rescaling gives $\|Y\|\le1$ and $\tr H\le C d^2$. Compression
+can always be followed by zero padding.
+
+\paragraph{An approximation valid for all readings.}
+At any $j<k$ set $t=h^{1/8}$, $T=t^{9/10}$. Take a finite
+net of mesh $t^\sigma$ for the inputs after the active one,
+with $\sigma\in(0,1/100)$ small enough that the net has
+$N\le t^{-1/100}$ points. Use a singleton at the last step.
+Write $b$ for each point and keep the later maps arbitrary.
+For the active map use
+\[
+       L_{j+1}(1,x,z)=(t,x+Rz-W)
+\]
+with $W$ an arbitrary center in the position box. Average
+the active argument of $Y$ at $(1,w-Rz,z)$ as in Section 2.
+The target in \eqref{eq:step} then uses $(t,w-W)$ in the
+active block, independently of $z$. Apply Lemma~\ref{lem:average}
+to the $O(Nd^2)$ entries to obtain a common slope and cube
+$B$ and Hermitian polynomial matrices $P_b(w)$ of degree
+at most two with
+\[
+ \fint_B\sum_b\|A_b(w)-P_b(w)\|_F^2\,dw\le E^2,\qquad
+                      E=C\sqrt N\,d\,T^{5/2}.
+\]
+Take Hermitian parts if needed. Here $A_b$ denotes the
+averaged matrix at that slope. Put $Q_b=P_b+4E I$.
+On a set of relative measure at least $3/4$ in $B$, every
+$Q_b$ is strictly positive, since $\|P_b-A_b\|\le2E$
+simultaneously there.
+
+Every reading of $Q_b$ in \eqref{eq:step} differs from its
+target with active argument $(t,w-W)$ by at most
+\begin{equation}\label{eq:uniform}
+                   C(h+d^2 E)\le t^{11/5}
+                         \qquad(w\in B).
+\end{equation}
+Indeed this holds first in normalized $L^2(B)$ by the trace
+bound. The difference is a polynomial in $w$ of degree at
+most two. On this space the supremum norm is bounded by a
+fixed multiple of the normalized $L^2$ norm by scaling to
+the unit cube. This is uniform over every $W$ in $B$ and
+every later map. Positivity of $Q_b$ everywhere in $B$ is
+not required for this estimate.
+
+
+\paragraph{Propagating positivity.}
+Scale $B$ to unit size. For every nonzero grid direction $v$
+of the active chart, on every chord parallel to $v$ mark
+the endpoints and the real parts of all complex roots of
+the leading minors of the $Q_b$ restricted to that chord.
+A chord on which some leading minor vanishes identically
+has no point of simultaneous strict positivity and can be
+ignored. On all other chords there are $O(Nd^2)$ marks by
+degree. Delete distances below $c/(Nd^2)$ from the marks.
+The deleted region has volume less than $1/2$ for a fixed
+small $c$, summing over the fixed directions by slicing.
+The sets here are semialgebraic. Thus we can choose a single
+$W$ where all matrices are positive definite and which is
+away from the marks for every direction. Fix this $W$ in
+all active maps.
+
+Returning to original units, on each line
+$w=W+\tau T v$ the matrices are then strictly positive for
+$|\tau|\le c'/(Nd^2)$ for a smaller fixed $c'>0$, by the
+absence of zeros of leading minors. The lower triangular
+Cholesky factors $J_b$ exist along these intervals and are
+smooth in a neighborhood of $W$. For each reading, abbreviate
+\[
+             U_b(w)=H(L)^{1/2} V(u)^* J_b(w).
+\]
+On the stated interval $\|U_b\|_F\le C T$ by
+\eqref{eq:uniform} and homogeneity in the active argument.
+As in \cite[Section 3]{stages}, on the shorter interval
+$|\tau|\le c''/(Nd^3)$ we have
+\[
+                \|\partial_\tau^2 U_b\|_F
+                              \le C T d^{O(1)}N^2 .
+\]
+Indeed each entry in one column is a polynomial of degree
+$O(d)$ divided by the square root of a product of two
+leading minors, by the Cholesky minor formula. The product
+changes by at most a fixed factor on this interval since
+each of its $O(d)$ root factors changes relatively by
+$O(1/d)$. Divide by its value at zero to normalize. The
+first two derivatives of the reciprocal square root of
+the normalized product cost $d^{O(1)}N$ and $d^{O(1)}N^2$
+by logarithmic differentiation. The corresponding normalized
+numerator is bounded by $CT$, so its derivatives have the
+same respective costs times $CT$ by Markov's inequality.
+
+\paragraph{Extraction.}
+Since $t/T=t^{1/10}$ lies in the shorter interval eventually,
+at $W+tv$ we can replace $J_b(W+tv)$ by
+$J_b(W)+t\,DJ_b(W)v$ at a cost after multiplication in
+$U_b$ of at most
+\[
+               t^{-o(1)} T N^2(t/T)^2\le t^{1+1/20}.
+\]
+The norm before replacement there is $O(t)$ by
+\eqref{eq:uniform}. Thus after squaring and dividing by $t^2$
+the error is $O(t^{1/20})$, and the active argument in the
+target is exactly the chart point for $(1,v)$.
+Stack $J_b(W)/t$ and the first partial derivatives
+of $J_b$ at $W$ in real position coordinates. The matrix
+of this stack times its adjoint, permuting indices to insert
+the new grid block after the previous ones, is a new PSD
+factor. Contracting with $(1,v)$ supplies exactly the
+replacement divided by $t$. The other factor $H$ simply
+uses the fixed active map. Extend to later inputs by
+nearest-net selection. This gives bounded Borel factors with
+additional error $O(t^\sigma)$ by the target's uniform
+Lipschitz bound. We have \eqref{eq:step} at step $j+1$
+with new error $t^{\sigma/2}$ and still subpolynomial size.
+
+After $k$ steps we have squared formulas on a fixed grid,
+with amplitudes affine in each block separately. Their
+positive semidefinite Gram matrices in the fixed monomial
+basis have bounded trace since the evaluation vectors on
+the grid span. A convergent subsequence gives exact agreement
+on the grid. Both the chart polynomial and the squared
+formulas have degree at most two in every real coordinate,
+so agreement holds identically by interpolation. Taking
+real and imaginary parts of the amplitudes gives the forbidden
+sum of real squares. This proves the theorem.
+\end{proof}
+
+\paragraph{Checks.}
+The companion \path{complex_check.py} verifies real Jacobian
+factors for complex slopes and a finite interpolation and
+mean-square estimate in real coordinates.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{stages} \emph{One party at a time}, companion
+\path{stages.tex}.
+\bibitem{small} \emph{Approximate lifts for two qutrits},
+companion \path{three-by-three.tex}.
+\bibitem{fawzi} H. Fawzi, \emph{The set of separable states
+has no finite semidefinite representation except in dimension
+$3\times2$}, \href{https://arxiv.org/abs/1905.02575v1}{arXiv:1905.02575v1},
+Appendix A.
+\end{thebibliography}
+\end{document}

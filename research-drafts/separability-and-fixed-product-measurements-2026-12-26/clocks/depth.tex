@@ -1,0 +1,602 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.98in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\I}{\mathcal I}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\aff}{\mathcal F}
+\newcommand{\ket}[1]{|#1\rangle}
+\setlength{\emergencystretch}{1em}
+\title{A squared logarithm for separability\\[2pt]
+\large Keeping the sampling guarantee through unbounded depth}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-2em}
+\begin{abstract}
+At every fixed pair of soundness and upper thresholds for
+optimization over separable states in local dimension $d$,
+a common semidefinite formulation requires matrix order at least
+$\exp(\Omega(\log^2 d))$. The bound holds also with the two
+inputs equal. We store a random sample of order $\sqrt T$
+from a constraint instance of size $T$ using $O(\sqrt T)$
+qubits per party. A tree with a growing number of levels
+replaces the fixed-depth protocol. At each level, matching
+indices give disjoint pairs of tests one level down. The
+test's rejection probability propagates a function of the
+Hellinger affinity of the leaf distribution. To control the
+loss in passing from identical powers to arbitrary products,
+we bound the first variation of the rejection operator separately
+in the two inputs.
+\end{abstract}
+
+\section{Result and inputs}
+Use the common semidefinite formulation of
+\cite[Section 1]{constant}. There is one affine section of the
+real symmetric or complex Hermitian PSD cone of matrix order
+$r$. Each pure product state has a feasible representative
+independent of the objective. For every measurement effect
+$0\preceq Q\preceq I$ on two systems of local dimension $d$
+there is an affine objective on the section whose value on the
+representatives agrees with the expectation of $Q$ on those
+states. If the maximum on pure products is at most $s$, require
+the supremum of this affine objective to be at most $c$.
+The equal-input version uses only products of a unit vector
+with itself and effects on the symmetric square.
+
+\begin{theorem}\label{thm:main}
+For each fixed $0<s<c<1$ the matrix order satisfies
+\[
+                            \log r=\Omega_{s,c}(\log^2 d).
+\]
+The same holds for fixed uniform additive error strictly below
+one. Both versions of the problem, real or complex states and
+either choice of cone are allowed.
+\end{theorem}
+
+The proof builds on the threshold and rank transfer in
+\cite{constant} and the fixed-depth tests in \cite{tree}.
+We recall the inputs precisely.
+\begin{enumerate}
+\item For every sufficiently large multiple $T$ of $20$ take
+the graph of \cite[Section 2]{constant} with $T$ vertices and
+maximum degree $\Delta=16$. Every assignment of decoded labels
+violates at least $\gamma T$ edges for an absolute $\gamma>0$.
+One normalized linear functional on assignment functions is, on
+each subset of at most $\tau T$ vertices, expectation under a
+probability law satisfying all edges inside the subset.
+\item Use a sufficiently large \emph{fixed} power of two $q$.
+A row gives a label from a $q$-element set at every vertex,
+a column specifies one surjective affine decoding per vertex,
+as in \cite[Section 3]{constant}. If the slack table of the
+row states on our column effects depends only on the decoded
+assignment and its functional value is at most $-T^{-2}$,
+the order is at least $\exp(\Omega(T))$. Here the slack is
+$c$ minus acceptance and we require the soundness bound $s$
+on all products. Indeed the hidden-label proposition of that
+paper gives PSD rank at least $q^{\kappa T}$, and the common
+formulation gives rank at most $r+1$.
+\item For a pair of unit vectors $u,v$ in $\Sym^k\mathcal H$,
+let $R$ be the probability of failing the product test of
+\cite[Section 4]{constant}. Its acceptance effect is separable
+between the two parties over the complexes and has real entries.
+It accepts $z^{\otimes k}\otimes z^{\otimes k}$ perfectly
+for unit $z$. There are phases of $u,v$ and a unit $z$ such that,
+writing $w=z^{\otimes k}$, we have
+\begin{equation}\label{eq:product}
+                       \|u-w\|+\|v-w\|\le C_0\sqrt R .
+\end{equation}
+This follows also from the product-vector distance there by
+taking the absolute overlap with $w$ on each side.
+All tests on tensor powers are compressed locally to the stated
+symmetric spaces.
+\end{enumerate}
+
+
+\section{Sampling and the depth parameters}\label{sec:parameters}
+Use a rooted tree with successive branching numbers
+$M_1,\ldots,M_h$, and one graph vertex at each leaf. They
+will satisfy $T=\prod_i M_i$. A leaf has space $\C^q$ with
+honest vector its assigned basis label. At level $i$, counting
+from the root, every child has the same space $\mathcal H$.
+Write $M=M_i$, $k=k_i$. The parent has space
+$\Sym^k(\C^M\otimes\mathcal H)$ and honest vector
+\begin{equation}\label{eq:honest}
+        \left(\frac{1}{\sqrt M}\sum_{j=1}^M
+                       \ket j\otimes\psi_j\right)^{\otimes k}
+\end{equation}
+for the corresponding honest child vectors $\psi_j$.
+Measuring in the full tensor product basis gives a list of
+leaf indices and labels, of length $K=k_i\cdots k_h$, with
+multiplicities. The honest vector gives a law of indices
+independent of the labels. On every visit the correct assigned
+label is read.
+
+For any unit vector $u$ in the node space with $U$ leaves let
+\[
+ \pi_u(x)=\frac{\Pr(x\text{ occurs at least once})}{K},\qquad
+ \aff(u)=\sum_x\sqrt{\pi_u(x)/U},\qquad
+                    \phi(f)=\frac4{(1+f)^2}.
+\]
+At leaves put $K=1$. The subprobability $\pi_u$ is obtained
+by erasing all visits to each leaf after the first, leaving
+holes, then choosing one of the original positions uniformly.
+Its Hellinger affinity $\aff(u)$ with the uniform law lies
+in $[0,1]$. The two useful bounds are
+\begin{equation}\label{eq:aff}
+ \|\pi_u-\operatorname{Unif}[U]\|_1\le\sqrt{8(1-\aff(u))},
+ \qquad |\aff(u)-\aff(v)|\le\|u-v\|.
+\end{equation}
+The first follows by factoring a difference of two squares
+and using Cauchy--Schwarz. For the second use that the
+Euclidean distance of the vectors of square roots of outcome
+probabilities for any measurement is bounded by the distance
+of the unit inputs. This follows from the reverse triangle
+inequality on each effect's square root. Include the hole
+outcome, then discard it.
+
+Fix a small $\delta>0$, then a much smaller $\mu>0$. Put
+\begin{align}
+ n_i&=\min(i,h+1-i), &
+ \lambda_i&=\delta n_i^{-2}, &
+ \rho_i&=\mu n_i^{-20} \quad(1\le i\le h),
+             \qquad \rho_{h+1}=1 ,\label{eq:scales}\\
+ a_i&=\sqrt{\rho_i/\rho_{i+1}}, &
+                  k_i&=\lfloor a_i\sqrt{M_i}\rfloor .\notag
+\end{align}
+Thus $\sqrt\mu\le a_i\le2^{10}$ when $\mu\le 2^{-20}$.
+In the proof $\lambda_i$ is the weight of a product test.
+The desired rejection scale $\rho_i$ is small through the
+middle of the tree and order $\mu$ at the root. Common
+constants in the estimates below are absolute, including
+dependence on the absolute product test constant. In particular
+they are independent of the depth.
+
+We will require each $M_i$ to exceed a sufficiently large fixed
+polynomial in $n_i$, whose coefficients can depend on
+$\mu,\delta$. Consequently we can require simultaneously
+\begin{equation}\label{eq:round}
+  1-\lambda_i\le\frac{k_i^2\rho_{i+1}}{M_i\rho_i}\le1,\qquad
+  \sqrt{k_i M_i^{-3/4}}\le\lambda_i^2 .
+\end{equation}
+We may also arrange $\sum_i 1/(a_i\sqrt{M_i})\le1/4$. We
+verify all size requirements in Section~\ref{sec:dimension}.
+The root then gives between $\sqrt{\mu T}/2$ and $\sqrt{\mu T}$
+entries per list by telescoping.
+
+
+\section{The rejection inequality}\label{sec:induction}
+At a leaf let the distribution test always reject. At an
+internal node perform the product test with probability
+$\lambda_i$. Otherwise read the $k$ child indices on both
+sides. For each child $j$ pair its occurrences across the two
+sides by a maximum matching in some fixed order. Perform the
+child test on every such pair, accepting if and only if all
+accept. This includes acceptance on the empty matching.
+All acceptance effects are separable, by induction. For each
+fixed pair of index lists the tests act on disjoint pairs and
+acceptance is the tensor product of their acceptance effects.
+The index projectors are local. All matrices are real.
+
+\begin{lemma}\label{lem:distribution}
+For sufficiently small absolute $\delta>0$ and sufficiently
+small $\mu$ depending on $\delta$, the distribution test at
+level $i$ has honest rejection $b_i\le\rho_i$ independent of
+the labels. On any complex product $u\otimes v$ its rejection
+is at least
+\begin{equation}\label{eq:induction}
+              (1-D_i)\rho_i\phi(\aff(u)),\qquad
+          D_i=C_1\sum_{j=i}^h\lambda_j
+\end{equation}
+for an absolute constant $C_1$. In particular $D_i\le4C_1\delta$.
+\end{lemma}
+\begin{proof}
+The honest estimate follows by induction using \eqref{eq:honest}.
+The product test always passes and the expected number of
+matched pairs is at most $k_i^2/M_i$, by counting every pair
+of equal indices. The union bound and \eqref{eq:round} give
+the estimate. The lower bound is exact at a leaf, taking
+$D_{h+1}=0$. We prove it going up one level. Choose $C_1$ large
+enough for the absolute losses below, then $\delta$ small
+enough to have $D_i\le1/2$ and $0<\lambda_i\le1/4$.
+
+Suppress the index $i$ and use $M,k,\rho,\lambda$ at this level.
+Write $\rho'=\rho_{i+1}$, $D'=D_{i+1}$. Use \eqref{eq:product}
+and write
+\[
+                   w=z^{\otimes k},\qquad
+                z=\sum_{j=1}^M\sqrt{p_j}\ket j\otimes z_j
+\]
+with unit vectors $z_j$ and arbitrary choices at zero weights.
+Let $B$ be the rejection effect of the matching part of the test.
+The full rejection on $u\otimes v$ is
+\begin{equation}\label{eq:actual}
+              \lambda R+(1-\lambda)
+                             \langle u\otimes v,B(u\otimes v)\rangle.
+\end{equation}
+Call a child heavy if $p_j>M^{-3/4}$ and light otherwise.
+Write $\mathcal L$ for the light children.
+
+\subsection*{Many heavy indices}
+Suppose the heavy children have total mass greater than
+$\lambda$. Fix a sufficiently large absolute constant $A$,
+and take $L=\lceil A/\lambda\rceil$. Split each side's $k$
+positions into $L$ disjoint groups of size $\lfloor k/L\rfloor$,
+ignoring leftovers. On $w\otimes w$, the expected number of
+equal heavy pairs between corresponding groups is
+\[
+           x=\lfloor k/L\rfloor^2\sum_{j\notin\mathcal L}p_j^2
+                   \ge \frac{\mu\lambda M^{1/4}}{16L^2}
+\]
+for sufficiently large $M$, since $k\ge\sqrt{\mu M}/2$.
+This is as large as desired by a polynomial lower bound on
+$M$ of the stipulated type. The probability of at least one
+such pair is at least $x/(1+2\sqrt x+x)$. Indeed the second
+moment of the count is at most $x+2x^{3/2}+x^2$ by summing
+over pairs sharing one position and using
+$\sum_{\rm heavy}p_j^3\le(\sum_{\rm heavy}p_j^2)^{3/2}$.
+Take $x$ large enough that this probability is at least
+$3/4$. With probability at least $1/2$ at least $L/2$
+groups give a match. The actual maximum matching then has
+at least that many disjoint pairs.
+
+Conditional on any index record for $w\otimes w$, the
+matched child pairs are independent with vectors $z_j\otimes z_j$.
+Each rejects with probability at least $\rho'/2$ by induction.
+Thus
+\[
+          \langle w\otimes w,B(w\otimes w)\rangle
+                         \ge c_0\min(1,L\rho')
+\]
+for an absolute $c_0>0$. Applying $B^{1/2}$ in
+\eqref{eq:product} and using weighted Cauchy--Schwarz shows
+\eqref{eq:actual} is at least
+$c_2\lambda\min(1,L\rho')$ for an absolute $c_2>0$.
+Indeed the square root of the preceding expectation is at
+most the square root of the matching rejection on $u\otimes v$
+plus $C_0\sqrt R$. Take $A$ large enough using
+$\rho/\rho'\le2^{20}$ and take $\mu$ sufficiently small
+using $\rho/\lambda\le\mu/\delta$. This gives at least
+$4\rho$, sufficient for \eqref{eq:induction}.
+
+
+\subsection*{The potential on light indices}
+Suppose now that $P=\sum_{j\in\mathcal L}p_j\ge1-\lambda$.
+Put $f_j=\aff(z_j)$. The quantity
+\[
+                          f_*=\sum_{j\in\mathcal L}\sqrt{p_j/M}\, f_j
+\]
+would be the contribution to the parent's affinity if repeated
+leaves were erased only within each of its $k$ measured
+registers. More precisely, on leaves under $j$ the resulting
+subprobability would be $p_j\pi_{z_j}$. Erasing also repetitions
+between registers loses total mass on the light children at
+most $k\sum_{j\in\mathcal L}p_j^2\le k M^{-3/4}$. Indeed,
+charge the full register length for each later repetition
+of a child index. By Cauchy--Schwarz on the square roots,
+\[
+                        f_*\le\aff(w)+\sqrt{k M^{-3/4}}.
+\]
+The choice of $\phi$ makes the loss in descending a level
+additive. H\"older gives
+\begin{equation}\label{eq:holder}
+ M\sum_{j\in\mathcal L}p_j^2\phi(f_j)
+      \ \ge\ \frac{4 P^3}{(\sum_{j\in\mathcal L}
+                             \sqrt{p_j/M}(1+f_j))^2}
+      \ \ge\ \phi(\aff(w))-O(\lambda).
+\end{equation}
+For the first inequality write each $p_j$ as the product of
+$(p_j^2/(1+f_j)^2)^{1/3}$ with $(\sqrt{p_j}(1+f_j))^{2/3}$.
+For the second, the denominator is at most
+$(1+f_*)^2$, and use \eqref{eq:round} and $P\ge1-\lambda$.
+
+For a lower estimate on $B$ we can reduce child rejection
+effects on a record-by-record basis. Give each heavy child
+the zero effect. By scaling down each light child's actual
+rejection effect, first obtain expectation
+$(1-D')\rho'\phi(f_j)$ on $z_j\otimes z_j$, using the induction
+hypothesis. Then if needed scale all these effects by one
+common factor so that, writing $C_j$ for the resulting effects
+and $q_j$ for their expectations on $z_j\otimes z_j$,
+\begin{equation}\label{eq:m}
+            m=k^2\sum_j p_j^2 q_j\le4\rho
+\end{equation}
+with equality when the common reduction was needed. Since
+$\phi\le4$, \eqref{eq:holder} and \eqref{eq:round} ensure
+\begin{equation}\label{eq:m-lower}
+             m\ge (1-D')\rho\phi(\aff(w))-O(\lambda\rho).
+\end{equation}
+These choices are only in the proof of the lower bound.
+The actual measurement has no knowledge of the state.
+
+On a measured index record let $B'$ reject if any reduced
+test on a matched pair rejects. Then $0\preceq B'\preceq B$
+because distinct matched pairs are disjoint. Denote the sum
+of these reduced rejection effects over the matching by $S$.
+For notation we regard $B',S$ as block diagonal operators on
+the full tensor powers, indexed by the measured records, and
+put $W=w\otimes w$. Write $\beta=k M^{-3/4}$. We have
+\begin{align}
+     \langle W,B'W\rangle &\ge (1-2\beta)m-m^2/2,\label{eq:first}\\
+                        \|(S-B')W\|&\le m .\label{eq:resid}
+\end{align}
+Indeed, counting all potential pairs gives expectation $m$
+for the sum of rejections. A light pair with a given equal
+index need not be selected only if at least one other occurrence
+of this index is present, of conditional probability at most
+$2k M^{-3/4}$. This proves the lower estimate for $\langle W,SW\rangle$.
+Let $Z$ count rejections on the matched pairs. Its second
+factorial moment is at most $m^2$ by counting all ordered
+disjoint pairs of potential matches and using independence
+on $W$. Since $\Pr(Z>0)\ge\E Z-\E[Z(Z-1)]/2$ this proves
+\eqref{eq:first}. For \eqref{eq:resid} use the joint spectral
+basis of the disjoint effects on each record. For fixed eigenvalues
+take independent Bernoulli trials of those probabilities.
+The eigenvalue of $S-B'$ is the expected excess
+$Z-\mathbf 1_{\{Z>0\}}$ in these trials. Its square is bounded
+by the expected $Z(Z-1)$ by Jensen. Integrating over the spectral
+weights of $W$ proves \eqref{eq:resid}.
+
+
+\subsection*{The two first variations}
+The key gain over a direct distance estimate is
+\begin{equation}\label{eq:derivative}
+ \max\big\{\|(I\otimes\langle w|)B'W\|,
+           \|(\langle w|\otimes I)B'W\|\big\}
+                                  \le 2m+\sqrt{\beta m}.
+\end{equation}
+Here the bound on the full vector $B'W$ from its expectation
+alone would be $\sqrt m$. A loss proportional to $\sqrt m$ at
+each step would fail to give a uniform estimate.
+
+First replace $B'$ by $S$ in the first norm. For a first-party
+index record $J=(j_1,\ldots,j_k)$ put $p_J=\prod_a p_{j_a}$.
+Conditional on this record let $\theta_a(J)$ be the probability
+that position $a$ gets matched, averaging over the second list of
+independent indices. Then
+\[
+   \theta_a(J)\le k p_{j_a},\qquad
+   H_j=(I\otimes\langle z_j|) C_j(I\otimes\ket{z_j}),
+   \quad 0\preceq H_j\preceq I,\quad
+   \langle z_j,H_j z_j\rangle=q_j.
+\]
+In the first-party block $J$, the vector
+$(I\otimes\langle w|)SW$ is $\sqrt{p_J}$ times a sum over
+positions $a$. Its $a$-term is $\theta_a(J)$ times the product
+of the $z_{j_b}$ with the $a$-th factor replaced by $H_{j_a}z_{j_a}$.
+This follows by contracting the second party in each measured
+block. The unmatched factors have unit norm.
+
+Now square and sum over $J$. The diagonal contribution is at
+most
+\[
+ \E_J\sum_a \theta_a(J)^2 q_{j_a}
+                 \le\beta\,\E_J\sum_a k p_{j_a}q_{j_a}=\beta m ,
+\]
+using $\|H_j z_j\|^2\le q_j$ and $q_j=0$ on heavy children.
+For distinct positions $a,b$ the inner product contributes
+$\theta_a\theta_b q_{j_a}q_{j_b}$. By independence of the
+indices $j_a,j_b$ the total of these terms is at most
+$k(k-1)(k\sum_j p_j^2 q_j)^2\le m^2$.
+The bound for the other party follows by the same calculation
+with the inputs of $C_j$ interchanged. Using \eqref{eq:resid}
+gives \eqref{eq:derivative}.
+
+\subsection*{Closing the induction}
+Put $U_0=u\otimes v$. By positivity,
+\[
+ \langle U_0,BU_0\rangle
+ \ge\langle W,B'W\rangle+
+               2\operatorname{Re}\langle U_0-W,B'W\rangle .
+\]
+In $U_0-W$ the two terms $(u-w)\otimes w$ and $w\otimes(v-w)$
+cost $O(\sqrt R(m+\sqrt{\beta m}))$ by
+\eqref{eq:product} and \eqref{eq:derivative}. The term
+$(u-w)\otimes(v-w)$ costs $O(R\sqrt m)$ since
+$\|B'W\|^2\le\langle W,SW\rangle\le m$.
+Also replacing $\phi(\aff(w))$ by $\phi(\aff(u))$ costs
+$O(\sqrt R)$ by \eqref{eq:aff} and $|\phi'|\le8$.
+Consequently \eqref{eq:actual}, by \eqref{eq:m}--\eqref{eq:first},
+is at least
+\begin{align*}
+   &(1-D')\rho\phi(\aff(u))+\lambda R\\
+   &\qquad -C\big(\lambda\rho+\rho^2+
+          \sqrt R(\rho+\sqrt{\beta\rho})+R\sqrt\rho\big)
+\end{align*}
+with an absolute $C$. By \eqref{eq:scales},
+$\sqrt\rho/\lambda\le\sqrt\mu/\delta$ so the last term
+costs at most $\lambda R/2$ by our choice of $\mu$.
+Completing the square in $\sqrt R$ costs at most
+$O(\rho(\rho+\beta)/\lambda)=O(\lambda\rho)$ since
+$\rho\le\lambda^2$ and $\beta\le\lambda^4$. This proves
+\eqref{eq:induction} with $D_i=D'+C_1\lambda$, using
+$\phi\ge1$. All required constants are independent of the level.
+\end{proof}
+
+\section{A gap independent of the depth}\label{sec:gap}
+We detail how the estimates from \cite[Sections 4--5]{tree}
+apply along this sequence. Suppose $N=T/M_1=o(T^{1/4})$.
+Place the vertices bijectively on leaves so that every pair
+of root parts (also a part paired with itself) has at most
+$4\Delta$ edges between them. Indeed, more edges would contain
+a matching of size three by greed. Under a random bijection
+any prescribed matching of three edges joins two prescribed
+parts with probability $O(M_1^{-6})$. The union bound gives
+$O(T^3/M_1^4)=o(1)$.
+
+Use an edge test that measures both lists. Reject if any
+edge with its two endpoints in opposite lists is violated by
+the column decodings of their first labels in the respective
+lists. On $w\otimes w$ with $w=z^{\otimes k_1}$ at the root,
+suppose
+\begin{equation}\label{eq:coverage}
+           \|\pi_w-\operatorname{Unif}[T]\|_1\le\epsilon
+                    \quad\text{where }0<\epsilon\le\gamma/(4\Delta).
+\end{equation}
+Then the edge test rejects with probability at least a constant
+$\zeta>0$ depending only on $\mu$ and the graph constants.
+
+Indeed, call a vertex good if its probability $P_x$ of occurring
+in a list lies in $[K/(2T),2K/T]$, using $K=\prod_i k_i$ at
+the root. At most $2\epsilon T$ vertices are not good.
+Independently at each good vertex sample a decoded label from
+the law of its first label conditional on occurrence. Any such
+assignment violates at least $\gamma T/2$ edges among good
+vertices. Orient these good-vertex edges in advance. Let $Z$
+count detected violations with first endpoint in the first list
+and second endpoint in the second list in the chosen orientation.
+By independence across parties,
+$\E Z\ge\gamma K^2/(8T)\ge\gamma\mu/32$.
+
+For good vertices $x,y$ in distinct parts, seeing both in one
+list requires two distinct root registers. If $s_x$ is the
+probability to see $x$ in a single register then
+$P_x=1-(1-s_x)^{k_1}$, so $k_1s_x\le2P_x$ for large $T$.
+Thus joint occurrence has probability at most
+$k_1^2s_xs_y\le4P_xP_y=O(T^{-1})$. For vertices in the same
+part, including equality, use $P_x=O(T^{-1/2})$ instead.
+In the second moment there are $O(T)$ pairs of oriented edges
+with both endpoint parts the same in corresponding positions,
+by our placement. There are $O(TN)$ with one part the same
+by bounded degree and $O(T^2)$ others. Hence
+$\E Z^2=O(1+N/\sqrt T)$, proving the claim by Cauchy--Schwarz.
+
+Choose $\delta$ small enough that $D_1\le\epsilon^2/32$, then
+choose $\mu$ as in Lemma~\ref{lem:distribution}. When
+\eqref{eq:coverage} fails, \eqref{eq:aff} gives
+$\aff(w)<1-\epsilon^2/8$. Since $\phi(f)\ge1+(1-f)$,
+the distribution test rejects with probability at least
+$b_1+g$, where $g=\mu\epsilon^2/16$. Mix this test with
+weight $\theta>0$ and the edge test with weight $1-\theta$.
+Take $\theta$ small enough that
+$(1-\theta)\zeta\ge 2\theta\mu$. In both cases the rejection
+on $w\otimes w$ is at least $\theta(b_1+g)$.
+
+Add one further product test at the root with weight $1-\alpha$
+and give the preceding mixture weight $\alpha$. The rejection
+on any product is at least $\alpha\theta(b_1+g/2)$.
+Indeed for $R\ge 4\alpha$ the product test suffices if
+$\alpha\le1/2$. Otherwise take $\alpha$ small enough that
+\eqref{eq:product} gives a change of at most
+$2C_0\sqrt{4\alpha}\le\theta g/2$ for the preceding mixture.
+The actual rejection on the honest pair is
+\begin{equation}\label{eq:honest-rej}
+     \alpha\theta b_1+
+          \alpha(1-\theta)\Pr(\text{a detected edge violation}).
+\end{equation}
+The resulting acceptance effect is separable since the edge
+test is diagonal before local compression.
+
+\paragraph{Repetition and transfer.}
+Repeat $l$ times and accept if the fraction accepting exceeds
+the midpoint of $p=1-\alpha\theta b_1$ and
+$p'=p-\alpha\theta g/2$. On arbitrary product states, including
+internal entanglement across repetitions, the probability of
+acceptance on every test of a prescribed subset $I$ is at most
+$(p')^{|I|}$. Conditioning on acceptance using a separable
+decomposition leaves a mixture of product states on the other
+registers. For acceptance indicators $X_i$, expanding
+$\prod_i(1+(e^t-1)X_i)$ bounds the moment generating function
+of their sum for $t>0$ by that of a binomial with parameters
+$l,p'$. Thus a fixed sufficiently large $l$ gives soundness
+at most $s$, by the exponential tail bound for a constant gap.
+
+Use independent honest pairs for the rows. Their repeated
+acceptance depends only on the decoded assignment by
+\eqref{eq:honest-rej}. As a function of this assignment the
+acceptance is an average over sampling records, each querying
+at most $2lK$ vertices. The index laws in the edge branch
+are independent of all labels, and the other honest tests
+have constant acceptance. Since $2lK\le\tau T$ eventually,
+the functional evaluates each record on a law satisfying all
+its tested edges. It gives the binomial upper tail at $p$,
+at least $(1+c)/2$ by increasing $l$ if necessary.
+The slack with upper bound $c$ therefore satisfies the rank
+criterion in Section 1. We obtain $\log r=\Omega(T)$, including
+for equal products by compressing the final effects to the
+symmetric square since the repeated honest inputs are identical.
+
+
+\section{The dimension bound}\label{sec:dimension}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Take $M_1=20\cdot2^j$ for integers $j\to\infty$. Continue by
+\[
+                 M_{i+1}=\lceil(\log M_i)^4\rceil
+\]
+as long as this number is at least a fixed large constant
+$C_*$, stopping with last number $M_h$. For $x\ge C_*$
+take $\lceil(\log x)^4\rceil\le\sqrt x$. Thus
+$M_i\ge C_*^{2^{h-i}}$, and $M_h$ is bounded above by a
+constant from the stopping rule. Since $n_i\le h+1-i$, we
+can impose any fixed polynomial lower bound in $n_i$ by
+taking $C_*$ sufficiently large. Also
+$\sum_i1/(a_i\sqrt{M_i})\le1/4$ for that choice. This verifies
+the size requirements of Sections~\ref{sec:parameters}
+and~\ref{sec:induction}. We have
+$N\le M_2^2=O((\log M_1)^8)=o(T^{1/4})$ and $20\mid T$.
+
+Write $d_0$ for the local dimension including repetition.
+Using dimensions of full tensor powers gives
+\[
+ \log d_0
+      \le l\left(\sum_{i=1}^h k_1\cdots k_i\log M_i
+                         +K\log q\right).
+\]
+Since $K\le\sqrt{\mu T}$ and $q$, $l$, $M_h$ are bounded,
+the last summand in the sum and the label term together
+cost $O(\sqrt T)$. For $i<h$,
+\[
+ \frac{k_1\cdots k_i}{\sqrt T}\log M_i
+ \le\sqrt{\frac{\mu}{\rho_{i+1}}}\,
+                          \frac{\log M_i}{\sqrt{M_{i+1}}}
+ \le\frac{(h-i)^{10}}{\log M_i}
+ \le\frac{(h-i)^{10}}{2^{h-i}\log C_*}.
+\]
+Summing proves $\log d_0\le C_4\sqrt T$ with constant
+independent of the depth.
+
+Consecutive $T$'s have bounded ratio. In fact for consecutive
+$j,j+1$ denote the larger sequence by $M'_i$ and put
+$\Delta_i=\log(M'_i/M_i)$ while both sequences are defined.
+Monotonicity gives $\Delta_i\ge0$ and the rounding gives
+\[
+ \Delta_1=\log 2,\qquad
+ \Delta_{i+1}\le\frac4{\log M_i}\Delta_i+\frac2{M_{i+1}}
+                        \le\frac12\Delta_i+\frac2{M_{i+1}}.
+\]
+Thus $\sum_i\Delta_i$ is bounded since $\sum_i 1/M_i$
+is bounded. In particular $M'_h$ is bounded, so the larger
+sequence has at most a bounded number of additional terms,
+each bounded. The ratio claim follows.
+
+Given sufficiently large $d$, take $j$ maximal with
+$C_4\sqrt T\le\log d$. Extend effects by zero using the same
+local isometric inclusion on both sides, preserving soundness
+by homogeneity. The bound $\log r=\Omega(T)$ now yields
+$\log r=\Omega(\log^2 d)$. For fixed additive error $a<1$
+choose $0<s<c<1$ with $c-s\ge a$.
+\end{proof}
+
+\paragraph{Finite checks.}
+The companion \path{depth_check.py} uses rational enumeration
+to check the inequalities for matched rejection operators
+including the first variations, and the scalar potential
+inequality. These checks are independent of the asymptotic
+choice of parameters.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{constant} \emph{The semidefinite cost of separability at
+constant error}, \path{../separable/constant-error.tex}.
+\bibitem{tree} \emph{Testing the distribution inside a collision},
+\path{recursive.tex}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,782 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.97in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,allcolors=blue!50!black]{hyperref}
+\hypersetup{pdftitle={The semidefinite cost of separability at constant error},
+pdfauthor={Jason Gray mathematics programme}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\F}{\mathbb F}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Sep}{\operatorname{Sep}}
+\newcommand{\psdr}{\operatorname{rank}_{\rm psd}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\setlength{\emergencystretch}{1em}
+\title{The semidefinite cost of separability\\at constant error}
+\author{Jason Gray mathematics programme}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For any fixed $0<s<c<1$, a semidefinite extended formulation
+for optimization over separable states in local dimension $d$
+with soundness threshold $s$ and upper threshold $c$ needs size
+\[
+                  \exp\!\left(\Omega_{s,c}
+                  \left(\frac{\log^2 d}{\log\log d}\right)\right).
+\]
+At additive error $O(1/d)$ the lower bound is $\exp(\Omega(d))$.
+The results apply to arbitrary affine objectives on a common
+spectrahedron with an objective-independent embedding of product
+states, and also to the two-particle bosonic problem.
+We start with inconsistent parity equations for which every
+assignment violates a constant fraction. A linear functional
+positive on squares of linear degree sees no violations. Independent
+random affine maps hide the local labels, so that Fourier smoothing
+of positive matrix factors converts this degree obstruction into
+a size lower bound. A quantum measurement checks all pairs of
+samples for either an inconsistency or a repeated index. The
+second event charges any attempt to concentrate the sampling
+distribution on an easy part of the instance. The resulting
+advantage grows quadratically in the number of samples, even
+against arbitrary pairs of unentangled proofs.
+\end{abstract}
+
+\section{What a common semidefinite formulation must pay}
+
+For a measurement effect $0\preceq Q\preceq I$ on
+$\C^d\otimes\C^d$, let
+\[
+      h_d(Q)=\max_{\|u\|=\|v\|=1}\ip{u\otimes v}{Q(u\otimes v)} .
+\]
+This is the support function on effects of the convex hull of
+pure product states, $\Sep(d:d)$. In the bosonic variant use only
+$u=v$ and compress effects to $\Sym^2(\C^d)$. We also consider the
+real versions. We use the following conventions from Harrow,
+Natarajan and Wu \cite{HNW}, as made explicit by Gharibian,
+Hecht and Rudolph \cite[Definition 5.1]{GHR}.
+
+There is a single nonempty feasible set $\cS$, an affine section of
+the cone of real symmetric or complex Hermitian positive semidefinite
+(PSD) matrices of order $r$. Each pure product state $\tau$ has a point
+$Y_\tau\in\cS$. For each effect $Q$ an affine objective $\Phi_Q$
+satisfies
+\begin{equation}\label{e:embed}
+               \Phi_Q(Y_\tau)=\tr(Q\tau)\qquad\text{for all }\tau .
+\end{equation}
+The points are independent of $Q$, and the objectives need not be
+affine in $Q$. For thresholds $0<s<c<1$ the requirement is
+\begin{equation}\label{e:threshold}
+             h_d(Q)\le s\quad\Longrightarrow\quad
+                  \sup_{Y\in\cS}\Phi_Q(Y)\le c .
+\end{equation}
+For uniform additive error $a$ one requires the supremum at most
+$h_d(Q)+a$ for every $Q$. We do not need the usual additional
+boundedness of objectives on the entire feasible set.
+
+\begin{theorem}\label{t:main}
+For both problems, both choices of base field for the states and
+either PSD cone, the following bounds hold as $d\to\infty$.
+\begin{enumerate}
+\item For every fixed $0<s<c<1$, conditions
+\eqref{e:embed}--\eqref{e:threshold} force
+\[
+                \log r\ \ge\ \Omega_{s,c}
+                       \left(\frac{\log^2 d}{\log\log d}\right).
+\]
+Thus the same bound holds at every fixed uniform additive
+error $a<1$, with a constant depending on $a$.
+\item There is an absolute $a_0>0$ such that for $0\le a\le a_0$,
+setting $b=\max(a,1/d)$, uniform additive error $a$ forces
+\begin{equation}\label{e:quant}
+         \log r\ \ge\ \Omega\left(
+          \frac{1}{b}\cdot
+          \frac{\log d\cdot\log(2+bd)}{\log(2+b^{-1}\log d)}\right).
+\end{equation}
+In particular $a\le C/d$ for any fixed $C$ forces
+$r\ge\exp(\Omega_C(d))$. The same quantitative bound holds for
+\eqref{e:threshold} with $a=(c-s)/\min(s,1-s)\le a_0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}\label{c:geometry}
+Suppose a set with a semidefinite lift of size $r$ contains the
+separable body and every point lies within trace distance $a$
+of the body. The same additive-error bounds on $r$ hold.
+For two-sided approximation at Hausdorff trace distance $a$,
+with no containment requirement, the bounds for error $2a$ hold.
+Here trace distance is one half the trace norm. All versions of
+the state space in Theorem~\ref{t:main} are allowed, and the
+approximations lie in the trace-one Hermitian affine space.
+\end{corollary}
+
+\paragraph{Comparison and scope.}
+Gharibian, Hecht and Rudolph \cite{GHR} prove for every
+$0<\theta<2/7$ a lower bound
+$d^{\Omega_\theta(\min\{a^{-1/3},d^\theta\})}$ for sufficiently
+small $a$, including the relative gap convention. Theorem~\ref{t:main}
+raises the exponent at fixed error from a constant to a quantity
+tending to infinity, and gives an exponential lower bound in the
+local dimension at inverse-linear accuracy. It leaves open the
+question in \cite{GHR} of a bound $\exp(d^{\Omega(1)})$ at
+constant error. The quantum oracle argument of Bostanci et al.
+\cite{BGH} does give such a bound for approximate disentanglers.
+A common affine section can constrain the allowed proofs in a way
+that a channel on all input states cannot. Our result for general
+formulations makes no claim of an oracle separation. For fixed
+local dimension and increasing precision, see \cite{Grid} for a
+different obstruction.
+
+\paragraph{Plan.}
+We first make a bounded-degree graph of label tests and a functional
+that is positive on squares of low block degree. It treats the tests
+as perfectly satisfiable although a constant fraction must fail.
+Section~\ref{s:hidden} gives an independent transfer from such a
+functional to PSD rank using the Fourier smoothing theorem of OpenAI
+\cite{OpenAI}. An alphabet of size $q$ will contribute a factor
+$\log q$ to the exponent. Section~\ref{s:measurement} constructs
+the measurement and proves soundness. With $T$ graph vertices and
+$k$ registers per party it has advantage of order $k^2/T$ up to
+$k$ a small multiple of $\sqrt T$. One register already gives
+the inverse-linear result. At $k$ of order $\sqrt T$ the advantage
+is constant, and separability of the acceptance operator lets us
+amplify it for every fixed pair of thresholds.
+
+\section{A constant fraction of errors invisible to low-degree squares}
+
+Use $T=20n$ vertices and alphabet $Y=\F_2^3$ of size $L=8$.
+A character on $Y^T$ has block degree the number of vertices
+at which its character is nontrivial. The block degree of a
+function is the maximum over its Fourier support. In particular
+any function of $j$ labels has degree at most $j$.
+
+\begin{lemma}\label{l:graph}
+There are absolute $\tau,\gamma>0$ such that for every sufficiently
+large $n$ there is a simple graph on $T=20n$ vertices of maximum
+degree $16$ with one compatibility test on the two endpoint labels
+per edge, with the following properties.
+\begin{enumerate}
+\item Every assignment violates at least $\gamma T$ edges.
+\item There is a real linear functional $\cD$ on functions on $Y^T$
+with $\cD(1)=1$, $|\cD(f)|\le L^T\|f\|_\infty$, and
+$\cD(g^2)\ge0$ for all real $g$ of block degree at most
+$D=\lfloor\tau T\rfloor$.
+\item On any set of at most $D$ vertices the restriction of
+$\cD$ is expectation under a probability law supported on
+assignments satisfying all tests inside that set.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Use four classes of $n$ variables each, taking values in
+$\{-1,1\}$. Take $16$ independent uniform perfect four-partite
+matchings. Each hyperedge $e$ gives an equation
+$\prod_{i\in e}z_i=\beta_e$ with independent uniform signs
+$\beta_e$. Index all $16n$ equations separately. For a set of
+equations $F$ write $\partial F$ for the variables occurring
+an odd number of times in it.
+
+For some absolute $\rho>0$ one may arrange simultaneously
+\begin{equation}\label{e:expansion}
+ |\partial F|\ge |F|\quad(1\le |F|\le \rho n),\qquad
+ \text{every assignment violates at least $n$ equations}.
+\end{equation}
+Indeed, label the edges in each layer by $[n]$ and generate
+them by four independent permutations into the four variable
+classes. If $s$ equations have fewer than $s$ odd occurrences,
+they meet at most $\lfloor5s/2\rfloor$ distinct variables, by
+counting $4s$ incidences. For a specified set of $w=\lfloor5s/2\rfloor$
+variables the probability of this containment is at most
+$(w/n)^{4s}$ by sampling without replacement within each
+permutation. The union bound is at most
+\[
+       \binom{16n}s\binom{4n}w(w/n)^{4s}
+                     \ \le\ (C\sqrt{s/n})^s .
+\]
+Choose $\rho$ small enough that the sum is less than $1/2$.
+For the signs, the probability some assignment violates at
+most $n$ equations is bounded by
+$2^{4n-16n}\sum_{j=0}^n\binom{16n}j=o(1)$, for example by
+$\sum_{j=0}^n\binom{16n}j\le(16e)^n$.
+
+For completeness we give the short moment argument, of the
+type used for parity and XOR by Grigoriev and Schoenebeck
+\cite{Grigoriev,Schoenebeck}. Set $J=\lfloor \rho n/10\rfloor$.
+On sign characters $z_S=\prod_{i\in S} z_i$ put
+\[
+ \mathcal E(z_S)=
+ \begin{cases}
+    \prod_{e\in F}\beta_e & \partial F=S,\quad |F|\le4J,\\
+    0 & \text{if no such $F$ exists}.
+ \end{cases}
+\]
+There is at most one such $F$, since the symmetric difference
+of two would have empty odd boundary and size at most $8J$.
+In the moment matrix indexed by $|S|,|S'|\le J$, a nonzero
+entry $\mathcal E(z_{S\triangle S'})$ uses $|F|\le2J$ by
+\eqref{e:expansion}. Two consecutive nonzero entries therefore
+compose by symmetric difference to another nonzero entry,
+with the product sign. Hence nonzero entries define equivalence
+classes and each class gives a rank-one sign Gram matrix.
+This proves positivity on squares through degree $J$.
+Also $\mathcal E(1)=1$ and
+$\mathcal E((1-\beta_e z_e)/2)=0$ for each equation.
+
+Make one vertex per variable and one per equation, joined for
+each incidence. A variable label encodes its sign in its first
+bit, ignoring the other two bits. An equation label encodes
+the signs on the first three classes, with the fourth determined
+by the prescribed product. Each edge checks agreement of the
+indicated signs. An equation violated by the variable labels
+forces a failed edge, so take $\gamma=1/20$.
+
+Pull functions of labels back to functions of the signs by
+using zero for the two unused bits and using the actual first
+three signs for each equation. Apply $\mathcal E$ to define
+$\cD$. A character of block degree $j$ pulls back to one sign
+character of degree at most $3j$. Choose $\tau>0$ with
+$3\lfloor\tau T\rfloor\le J$ for all large $n$. This proves
+positivity and the stated norm bound, since each of the $L^T$
+Fourier coefficients of $f$ is bounded by $\|f\|_\infty$.
+Every edge violation has value zero under $\cD$, being
+identically zero on pullback or the violation of its equation.
+On at most $D$ labels point indicators are squares of themselves,
+so have nonnegative values summing to one. A violated edge
+inside this set has probability zero. This proves the lemma.
+\end{proof}
+
+\section{Hiding labels in affine fibers}\label{s:hidden}
+
+Let $q=2^b\ge L$ and $X=\F_2^b$. A row is $x\in X^T$.
+A column $m=(m_i)_{i=1}^T$ specifies one surjective affine map
+$m_i:X\to Y$ per vertex. Write $m(x)=(m_i(x_i))_{i=1}^T$.
+In the proof the $m_i$ will be independent uniform such maps.
+Write $\pi_y^m$ for the uniform law on $m^{-1}(y)$, using
+the same notation on individual coordinates.
+
+\begin{lemma}\label{l:fiber}
+For an individual coordinate, every $y\in Y$ and every real
+function $g$ on $X$,
+\[
+ \EE_m\pi_y^m(x)=1/q,\qquad
+ \EE_m\left|\EE_{\pi_y^m}g-\EE_X g\right|^2
+       =\frac{L-1}{q-1}\,\EE_X|g-\EE_Xg|^2 .
+\]
+\end{lemma}
+\begin{proof}
+For fixed linear part, the translation makes the fiber a
+uniform coset of the kernel. This gives the marginal. Averaging
+on such cosets retains exactly the characters in the row space
+of the linear part. Each nonconstant character lies there with
+probability $(L-1)/(q-1)$ by symmetry. Apply Parseval.
+\end{proof}
+
+\begin{proposition}\label{p:rank}
+Fix $\tau>0$ and let $\cD$ satisfy the second conclusion of
+Lemma~\ref{l:graph}. Suppose a matrix $S$ on these rows and
+columns has entries in $[0,1]$, and for every column $m$,
+\begin{equation}\label{e:negative}
+  f_m(y)=\EE_{x\sim\pi_y^m} S(x,m),\qquad
+                         \cD(f_m)\le -T^{-2}.
+\end{equation}
+Then, for some $\kappa>0$ and all sufficiently large $T$ and
+$q$, uniformly in both,
+\[
+                            \psdr S\ge q^{\kappa T}.
+\]
+This holds for real and complex PSD rank. The assertion also
+holds if only positivity on squares through $\lfloor\tau T\rfloor$
+and the indicated norm bound are assumed.
+\end{proposition}
+
+\begin{proof}
+We use the Fourier smoothing of matrix squares in \cite{OpenAI}.
+Here is the transfer with the dependence on the growing alphabet.
+Suppose $S(x,m)=\tr(F(x)G(m))$ in real PSD size
+$r\le q^{\tau T/16}$. Apply the normalization lemma of
+\cite{OpenAI} to take $\tr F\le1$ and $\tr G\le r$,
+decreasing $r$ if necessary. Set $\lambda=q^{1/4}$.
+The hypotheses of the Fourier smoothing theorem hold by
+Lemma~\ref{l:fiber} since for $q$ large
+\[
+                L\lambda^2\,2^{L-1}\frac{L-1}{q-1}\le1.
+\]
+The alphabet in that theorem is $Y$, of \emph{fixed} size $L$,
+and the function being smoothed is defined on $X^T$.
+
+Thus for some column $m$ there are real matrix functions
+$H_j$ on $Y^T$, indexed by the block characters $j$, with
+\begin{align*}
+     \EE_{x\sim\pi_y^m} F(x)&=\sum_j H_j(y)^\top H_j(y),\\
+     \sum_{j,p}\lambda^{\dist(j,p)}
+                   \|\widehat H_{j,p}\|_F^2&\le L^T\sqrt r\,2^{T/2}.
+\end{align*}
+Here $\widehat H_{j,p}$ denotes the coefficient of the character
+$\chi_p$ in $H_j$, $\dist$ counts blocks in which $j,p$
+differ and the norm is Frobenius. The row function is independent
+of the choice of column. It is essential that \eqref{e:negative}
+holds also for the column selected by this theorem.
+
+Fix that $m$. The function $f_m$ is the squared norm of the
+stack of all $H_j G(m)^{1/2}$. Truncate each $H_j$ to distances
+at most $D=\lfloor\tau T\rfloor$ from $j$. Let $f_*$ be the
+squared norm of the truncated stack. Multiplying branch $j$
+by $\chi_j$ preserves its squares and makes every entry have
+block degree at most $D$. Hence $\cD(f_*)\ge0$.
+
+By Cauchy--Schwarz over at most $L^T$ frequencies per branch,
+the squared norm of the discarded stack at each $y$ is at most
+\[
+   L^T r \lambda^{-\tau T} L^T\sqrt r\,2^{T/2}
+           \ \le\ \left(L^2\sqrt 2\,q^{-5\tau/32}\right)^T .
+\]
+For $q$ sufficiently large the discarded norm is at most
+$(2L)^{-T}$. The original stack has norm at most one, so
+$|\cD(f_m-f_*)|\le 3\cdot2^{-T}$, contradicting
+\eqref{e:negative}. Finally realification of complex Hermitian
+factors doubles their dimension and doubles the real trace
+pairing, which is compensated by scaling one side by $1/2$.
+This proves the claim, for example with $\kappa=\tau/32$.
+\end{proof}
+
+\section{Paying for the sampling distribution}\label{s:measurement}
+
+For the graph in Lemma~\ref{l:graph}, consider a sample
+$(i,x_i)\in[T]\times X$. Two samples are bad together if their
+vertices coincide, or if the vertices are adjacent and the
+two labels after applying the column maps violate the edge test.
+The first event is charged \emph{even when the labels agree}.
+This gives an unavoidable cost for concentrating probability
+on a few vertices.
+
+\begin{lemma}\label{l:pairs}
+There are absolute constants $\eta,\xi>0$ such that for any
+column, any probability law on $[T]\times X$ and any integer
+$2\le l\le\xi\sqrt T$, the probability that $l$ independent
+samples from this law include a bad pair is at least
+\[
+                (1+\eta)\mu,\qquad \mu=\frac{\binom l2}{T}.
+\]
+\end{lemma}
+\begin{proof}
+Write $p_i$ for the vertex probabilities. Given the vertex,
+let the distribution of its decoded label be the specified
+conditional law, arbitrary when $p_i=0$. For edges $ij$ let
+$h_{ij}$ be the probability of a violation for independent
+labels from these laws. Sampling a whole assignment independently
+shows $\sum_{ij\in E}h_{ij}\ge\gamma T$.
+
+For two samples the probability of a bad pair is
+\[
+                B=\sum_i p_i^2+2\sum_{ij\in E} p_i p_j h_{ij}.
+\]
+We have $B\ge(1+\eta_0)/T$ for an absolute $\eta_0>0$.
+In fact with $u=1/T$, if $\sum_i|p_i-u|\ge\delta$ then
+$\sum_i p_i^2\ge(1+\delta^2)/T$. Otherwise replace $p_i$
+in the second sum by $\min(p_i,u)$. Relative to using $u$
+the loss in the sum without the factor two is at most
+$16u\sum_i|p_i-u|$. Take $\delta=\gamma/32$ and
+$\eta_0=\min(\delta^2,\gamma)$.
+
+Let $Z$ count bad pairs among $l$ samples, and put
+$M=\EE Z=\binom l2 B$. Two tests sharing one index are
+both bad with probability at most
+\[
+ \sum_i p_i\left(\sum_{j\in N[i]}p_j\right)^2
+        \le 17^2\left(\sum_i p_i^2\right)^{3/2}
+        \le 17^2 B^{3/2}
+\]
+where $N[i]$ is the closed neighborhood. Indeed bound one
+inner sum by $17\max_i p_i$ and use $2p_i p_j\le p_i^2+p_j^2$
+for the rest. Disjoint tests are independent. Hence
+\[
+ \EE Z^2\le M+C M^{3/2}+M^2,\qquad
+ \Pr(Z>0)\ge\frac{M}{1+C\sqrt M+M},
+\]
+by counting at most $l^3$ ordered pairs of overlapping distinct
+tests and applying Cauchy--Schwarz. The last fraction increases
+with $M$. Insert $M\ge(1+\eta_0)\mu$, take $\eta=\eta_0/2$
+and choose $\xi$ sufficiently small since $\mu\le\xi^2/2$.
+\end{proof}
+
+\subsection{Arbitrary unentangled inputs}
+
+Let $\cH=\C^{Tq}$ with basis $\ket{i,x}$. Each party has space
+$\mathcal K=\Sym^k\cH$, of dimension $\binom{Tq+k-1}{k}$.
+Write $\Pi$ for the product test on $\cH^{\otimes k}$ against
+another copy, namely the product of the $k$ commuting symmetric
+pair projections $(I+F_j)/2$, with $F_j$ swapping the two
+copies at position $j$. We will compress operators to
+$\mathcal K\otimes\mathcal K$ when used there.
+
+\begin{lemma}\label{l:close}
+If unit vectors $u,v$ in $\mathcal K$ fail the product test with
+probability $r_0$, then for some unit vector $z\in\cH$ and
+phase $\omega$,
+\[
+                 \|u\otimes v-\omega z^{\otimes 2k}\|
+                          \le C_0\sqrt{r_0}
+\]
+for an absolute $C_0$ independent of both dimensions and $k$.
+\end{lemma}
+\begin{proof}
+Write $P(u,v)$ for the acceptance probability. Expanding over
+subsets $S\subseteq[k]$,
+\[
+ P(u,v)=2^{-k}\sum_S\tr(\rho^u_S\rho^v_S)
+                         \le\sqrt{P(u,u)P(v,v)} ,
+\]
+where $\rho_S$ denotes the reduced state on $S$. The equality
+is the swap identity and the bound is Cauchy--Schwarz. Hence
+$P(u,u)\ge (1-r_0)^2$. The product test theorem of Harrow and
+Montanaro \cite[Theorem 1, Eq. (1)]{HM} gives squared overlap
+at least $1-(1024/11)r_0$ of $u$ with a product of $k$ unit
+vectors.
+
+For a symmetric tensor the maximum product overlap is attained
+with all factors equal, by Banach's theorem. Here is a proof.
+Among maximizing tuples choose one maximizing
+$\sum_{i,j}|\ip{z_i}{z_j}|^2$. For a nonparallel pair choose
+phases making its inner product nonnegative real, and write
+the pair as $a f+b g,a f-b g$ with $f,g$ orthonormal and
+$a,b>0$, $a^2+b^2=1$. By symmetry the value of the multilinear
+form at this pair is $a^2$ times its value at $f,f$ minus
+$b^2$ times that at $g,g$. Both substitutions must maximize
+the absolute value. Averaging the new secondary objectives
+with weights $a^2,b^2$ leaves all contributions from the
+other vectors unchanged in total and strictly increases the
+contribution of this pair. This contradicts maximality.
+
+Thus $u$ is within $O(\sqrt{r_0})$ of a phased $z^{\otimes k}$.
+Also $\Pi\preceq(I+\prod_jF_j)/2$, since the range of $\Pi$
+is fixed by the total swap. Therefore
+$|\ip{u}{v}|^2\ge1-2r_0$. Up to phase $v$ is within
+$O(\sqrt{r_0})$ of $u$. The triangle inequality proves the
+lemma, also for $k=1$ when the product overlap is one.
+\end{proof}
+
+\subsection{The effect and the product states}
+
+Fix $2k\le\xi\sqrt T$ and write $\mu=\binom{2k}2/T$.
+For column $m$ let $B_m$ be the diagonal projection testing
+whether the $2k$ basis samples include a bad pair. For a fixed
+small $\alpha\in(0,1)$ take the acceptance effect
+\begin{equation}\label{e:effect}
+                   Q_m=(1-\alpha)\Pi+\alpha(I-B_m),
+\end{equation}
+compressed as above. The effect is separable across the
+two parties, meaning a positive combination of tensor products
+of PSD operators. The diagonal term is separable before
+compression. Each pair projection is proportional to the
+average of $|z\rangle\langle z|^{\otimes2}$ over the complex
+unit sphere, by the unitary second moment identity, and is
+therefore separable. Products on separate pairs preserve this
+property, as does local compression. All effect matrices in
+the natural symmetric bases are real. We use complex separability
+for the repetition bound even when testing only real inputs.
+
+Let $b_0$ be the probability of a bad pair for $u\otimes v$,
+and $r_0$ the product test failure. Apply $B_m$ to the vector
+difference in Lemma~\ref{l:close}. The lower bound for the
+independent samples from $z$ in Lemma~\ref{l:pairs} gives
+\[
+             \sqrt{(1+\eta)\mu}\le\sqrt{b_0}+C_0\sqrt{r_0}.
+\]
+Consequently
+\begin{equation}\label{e:sound}
+  1-\ip{u\otimes v}{Q_m(u\otimes v)}
+     =(1-\alpha)r_0+\alpha b_0
+     \ge \frac{\alpha(1+\eta)\mu}{1+C_0^2\alpha/(1-\alpha)}
+     \ge \alpha(1+\eta/2)\mu
+\end{equation}
+by weighted Cauchy--Schwarz, fixing $\alpha$ sufficiently small.
+Using the norm of the projected vector here preserves the
+gap even for small $\mu$.
+
+For row $x$ use the same pure state at each party, given by
+\begin{equation}\label{e:row}
+        w_x^{\otimes k},\qquad
+        w_x=T^{-1/2}\sum_i\ket{i,x_i}.
+\end{equation}
+The product test accepts surely. The acceptance probability
+of $Q_m$ depends only on $y=m(x)$, say $p(y)$. Write
+\[
+         p_0=1-\alpha\left(1-\frac{(T)_{2k}}{T^{2k}}\right),
+          \qquad (T)_j=T(T-1)\cdots(T-j+1).
+\]
+This is the acceptance probability with only index repetitions
+counted as bad. By the union bound $p_0\ge1-\alpha\mu$.
+Combining with \eqref{e:sound} gives
+\begin{equation}\label{e:slack}
+              h(Q_m)\le p_0-\Delta,\qquad
+                       \Delta=\alpha\eta\mu/2 .
+\end{equation}
+Here and below $h$ uses the local dimension in the construction.
+
+A stronger equality than $\cD(p)=p_0$ holds. Whenever $2kj\le D$,
+\begin{equation}\label{e:moments}
+                            \cD(p^j)=p_0^j.
+\end{equation}
+Indeed fix all the sampled indices in $j$ independent repetitions,
+and the choices between the two branches of \eqref{e:effect}.
+At most $2kj$ labels are used. By Lemma~\ref{l:graph} the local
+law of $\cD$ satisfies every edge test on those indices, so
+acceptance of every repetition depends only on the fixed branch
+choices and repeated indices. Averaging over the independent
+samples and branches proves the equality. This step uses a
+single local law on the union, even when a vertex occurs in
+many repetitions.
+
+\section{From a gap to a size bound}
+
+\subsection{Exact slacks}
+
+An affine function nonnegative on a spectrahedron of size $r$
+can be written there as a PSD reading plus a nonnegative
+constant. Indeed compress to the span of the feasible ranges.
+A finite average gives a strictly feasible point on that
+support. For constraints $\mathcal A(Y)=b$ and objective
+$\tr(CY)+c_0$, semidefinite strong duality gives an attained
+dual optimum $\lambda$ with $C-\mathcal A^*\lambda\succeq0$
+and $c_0+\lambda\cdot b\ge0$. This proves the assertion,
+also valid trivially on zero support. See also
+\cite[Lemma 5.2]{GHR}.
+
+It follows that for any family of effects and upper bounds
+$U_m$ on their objectives over the feasible set, the matrix
+\begin{equation}\label{e:table}
+                 S(x,m)=U_m-\tr(Q_m\tau_x)
+\end{equation}
+on any embedded product states has PSD rank at most $r+1$,
+by adding a scalar one to each feasible representative and the
+nonnegative constant to the corresponding reading. This uses
+\eqref{e:embed} exactly. No regularity of the representative as
+a function of the state is needed.
+
+\begin{proposition}\label{p:quant}
+There are absolute constants $\xi_0,c_1,c_2>0$ with the
+following property for every sufficiently large multiple $T$
+of $20$, every sufficiently large power of two $q$ and
+$1\le k\le \xi_0\sqrt T$. If
+\[
+       d\ \ge\ \binom{Tq+k-1}{k},\qquad
+       a\ \le\ c_1 k^2/T ,
+\]
+then $\log r\ge c_2 T\log q$ in all versions of
+Theorem~\ref{t:main}, for additive error $a$ or relative
+gap $a$.
+\end{proposition}
+\begin{proof}
+Use $\xi_0=\xi/2$, with $\xi$ from Lemma~\ref{l:pairs}, and
+the effects and rows of \eqref{e:effect} and \eqref{e:row}.
+For larger $d$ use a fixed local isometric inclusion and extend
+the effects by zero. They are positive, so the upper bound
+\eqref{e:slack} on product inputs continues to hold. For the
+bosonic version compress to the two-particle symmetric space
+after doing this. The row states are unchanged.
+
+Choose $c_1=\alpha\eta/4$. Then $a\le\Delta/2$.
+For additive error we may take $U_m=p_0-\Delta+a$.
+The matrix in \eqref{e:table} is in $[0,1]$. Its restriction
+to the fibers is $p_0-\Delta+a-p(y)$, of functional value
+$a-\Delta\le-\Delta/2\le-T^{-2}$ for large $T$.
+For the relative version use $\sigma=\min(s,1-s)$ and
+\[
+            Q'_m=s I+\sigma\left(Q_m-(p_0-\Delta)I\right).
+\]
+These are effects with $h_d(Q'_m)\le s$, so their objectives
+are bounded by $c$. The slack matrix divided by $\sigma$
+is exactly the previous matrix with $a=(c-s)/\sigma$.
+Thus Proposition~\ref{p:rank} gives the result in both cases.
+\end{proof}
+
+\subsection{Separability of a successful measurement}
+
+\begin{lemma}\label{l:repeat}
+Let $Q$ be a separable positive effect with $h(Q)\le p$.
+On $m$ corresponding pairs of registers in any state separable
+between the two parties, measure each pair by $(Q,I-Q)$ and
+let $Z$ count successes. Then for every $t>0$,
+\[
+                         \EE e^{tZ}\le(1-p+p e^t)^m .
+\]
+\end{lemma}
+\begin{proof}
+For any $j$ designated pairs, the probability all $j$ succeed
+is at most $p^j$. Indeed a success on one pair leaves a
+subnormalized separable state on the rest. For a product input
+and a summand $A\otimes B$ of $Q$, partial trace against
+$A,B$ gives a tensor product of two PSD matrices on the
+remaining local registers. Sum over both decompositions.
+Induction proves the bound even with arbitrary entanglement
+within each party. For the success indicators $I_j$ expand
+$\prod_j(1+(e^t-1)I_j)$ to get the result.
+There is no conditioning on a failed test.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:main}, fixed thresholds]
+Take $k=\lfloor\xi_0\sqrt T\rfloor$ and a power of two $q$
+between $T$ and $2T$. The gap $\Delta$ in \eqref{e:slack}
+is bounded below by an absolute constant for all large $T$.
+Repeat the test $m$ times and accept when the fraction of
+successes is at least $p_0-\Delta/2$. This gives one effect
+on two registers of dimension $\dim(\mathcal K)^m$ each.
+By Lemma~\ref{l:repeat} with $p=p_0-\Delta$ and the binomial
+Chernoff bound the product maximum is at most
+$\exp(-m\Delta^2/2)$. The effect may now be padded by zero
+to a larger dimension or compressed to the bosonic subspace.
+
+On the product states of $m$ identical repetitions of
+\eqref{e:row}, the acceptance is the ordinary binomial tail
+polynomial in $p(y)$ of degree at most $m$. Its $\cD$-value
+is the same tail at $p_0$ by \eqref{e:moments}, since
+$2km\le D$ for every fixed $m$ and all sufficiently large $T$.
+It is at least $1-\exp(-m\Delta^2/2)$. Choose $m$ depending
+only on $s,c$ so that the product maximum is at most $s$
+and the $\cD$-value is at least $(1+c)/2$.
+
+For \eqref{e:table} take upper bound $c$ and these repeated
+effects and states. This is a matrix with entries in $[0,1]$
+and satisfies \eqref{e:negative} for all large $T$. Hence
+$\log r=\Omega(T\log q)$. For any large $d$ take $T$ a multiple
+of $20$ of order
+\[
+                    \left(\frac{\log d}{\log\log d}\right)^2
+\]
+with sufficiently small constant depending on $s,c$. This
+fits since $\dim(\mathcal K)^m\le(Tq)^{km}$ and
+$km\log(Tq)=O_{s,c}(\sqrt T\log T)$. This proves the first
+assertion. For fixed additive error $a<1$ take
+$s=(1-a)/2$ and $c=(1+a)/2$ when $a>0$, and use the
+bound at $a=1/2$ for zero error.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:main}, varying accuracy]
+Use Proposition~\ref{p:quant} and put
+$B=\log(2+b^{-1}\log d)$.
+First suppose $1/d\le b\le d^{-1/8}$. Take $k=1$ and
+$T$ the largest multiple of $20$ at most $c_3/b$, with
+$c_3>0$ sufficiently small. Take $q$ the largest power of
+two at most $d/T$. It is above the absolute cutoff for small
+enough $c_3$, and $\log q\gg\log(2+bd)$. Thus
+$\log r\gg b^{-1}\log(2+bd)$, as desired since
+$B\gg\log d$.
+
+For $d^{-1/8}<b\le a_0$ take
+\[
+          k=\left\lfloor\frac{\log d}{4B}\right\rfloor,\qquad
+          T=20\left\lfloor\frac{c_3 k^2}{20 b}\right\rfloor,
+          \qquad T\le q<2T
+\]
+with $q$ a power of two. We have $k\asymp\log d/B$ for all
+large $d$, and $T\to\infty$ uniformly. Choose $c_3<c_1$
+and then $a_0$ sufficiently small that $k\le\xi_0\sqrt T$.
+Also $\log T\asymp B$. In detail, writing $u=\log(1/b)$
+and $v=\log\log d$, we have
+$B=u+v+o(1)$ and
+$\log T=u+2v-2\log B+O(1)$.
+
+Consequently $\log(Tq)\le4B$ for all large $d$ and
+$(Tq)^k\le d$. The proposition gives
+$\log r\gg T\log q\gg b^{-1}\log^2 d/B$, which proves
+\eqref{e:quant}.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{c:geometry}]
+For an outer approximation choose lifts of the pure product
+states and take the objectives to be trace against the effects
+after projection. A trace-zero perturbation of trace norm
+at most $2a$ changes the value of every effect by at most $a$.
+This proves the first assertion.
+
+For two-sided approximation enlarge the set by the trace-zero
+ball of trace norm at most $2a'$ for $a'>a$. This contains
+the whole body and is within trace distance $2a'$ of it.
+The ball is the image of pairs of PSD matrices $U,V$ with
+$\tr U=\tr V=a'$ under $U-V$, by positive and negative parts
+and common padding. Thus the enlargement costs an additional
+$O(d^2)$ in lift size, using block diagonals. If the state field
+differs from the field of the lift, use realification or real
+linear equality constraints on imaginary parts. Take $a'$
+arbitrarily close to $a$, or just a small fixed factor larger
+for the varying-accuracy bound, reducing the cutoff $a_0$ if
+needed. For $a=0$ take $a'=1/d$. The lower bounds are
+superpolynomial in $d$ uniformly over the ranges in question,
+so absorbing the extra size proves the corollary.
+\end{proof}
+
+\paragraph{Where exactness enters.}
+The proof needs exact objective values on the chosen points.
+An arbitrary small entrywise perturbation of the matrix can
+cost a factor $L^T$ under $\cD$. Geometric approximations
+avoid that loss by adding a trace ball before taking slacks.
+The constant-error result concerns a whole formulation and
+does not imply the same robustness for approximate PSD rank
+of an arbitrary table. The label-cover existence proof is
+probabilistic. The lower bounds are unconditional and make
+no uniformity assumption on a formulation.
+
+\paragraph{Checks.}
+The companion \path{constant_error_check.py} tests the affine
+averaging identity on all $20{,}160$ surjective affine maps from
+four bits to three. A small parity example on the complete
+five-vertex graph checks positivity on degree-one squares,
+the two-label laws and the first two repetition moments. It
+is a finite illustration of the identities, separate from
+the expanding instances. The script also tests the collision
+estimates and the product test. The asymptotic claims use
+the proofs.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{BGH}
+J. Bostanci, S. Grewal, J. Haferkamp, A. Huang, Y. Hwang,
+A. Natarajan and C. Nirkhe, \emph{A quantum oracle separation
+between QMA(2) and QMA},
+\href{https://arxiv.org/abs/2609.02865}{arXiv:2609.02865}.
+\bibitem{GHR}
+S. Gharibian, C. Hecht and D. Rudolph, \emph{Semidefinite
+extension complexity of the separable set, with applications
+to approximate disentanglers},
+\href{https://arxiv.org/abs/2609.09033v1}{arXiv:2609.09033v1}.
+\bibitem{Grigoriev}
+D. Grigoriev, \emph{Linear lower bound on degrees of
+Positivstellensatz calculus proofs for the parity},
+Theoret. Comput. Sci. \textbf{259} (2001), 613--622.
+\bibitem{HM}
+A. W. Harrow and A. Montanaro, \emph{Testing product states,
+quantum Merlin--Arthur games and tensor optimization},
+J. ACM \textbf{60} (2013), Article 3,
+\href{https://arxiv.org/abs/1001.0017v6}{arXiv:1001.0017v6}.
+\bibitem{HNW}
+A. W. Harrow, A. Natarajan and X. Wu, \emph{Limitations of
+semidefinite programs for separable states and entangled games},
+Comm. Math. Phys. \textbf{366} (2019), 423--468,
+\href{https://arxiv.org/abs/1612.09306}{arXiv:1612.09306}.
+\bibitem{OpenAI}
+OpenAI, \emph{Exponential PSD rank of positively shifted matching
+matrices}, 5 October 2026,
+\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Exponential-PSD-rank-of-positively-shifted-matching-matrices-October-5-2026/build/source/sections/fourier-smoothing.tex#L42-L112}{Theorem 4.1}
+and
+\href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Exponential-PSD-rank-of-positively-shifted-matching-matrices-October-5-2026/build/source/sections/matching.tex#L13-L39}{Lemma 6.1}.
+\bibitem{Schoenebeck}
+G. Schoenebeck, \emph{Linear level Lasserre lower bounds for
+certain $k$-CSPs}, FOCS (2008), 593--602.
+\bibitem{Grid}
+\emph{Exponential quantum width under exponential distortion},
+companion \path{../clocks/exponential.tex}, Sections 1--4.
+\end{thebibliography}
+\end{document}

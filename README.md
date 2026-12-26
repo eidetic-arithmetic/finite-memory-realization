@@ -68,3 +68,5 @@ The [MIT license](LICENSE) covers the code. The manuscript and PDF use [CC BY 4.
 - [One more word: width and precision](research-drafts/word-width-separation-2026-12-26/README.md): dated stationary 14-letter separation at adjacent word counts, and the exponential-precision scale for fixed slot count. Written research drafts and freshly replayed finite checkers.
 
 - [Quantum word experiments: width computability and reader separations](research-drafts/quantum-word-experiments-2026-12-26/README.md): Noncomputable CP-width bounds, multi-reader profiles, alphabet/dependence reductions and approximate PSD-width results. Research drafts.
+
+- [Separability and fixed product measurements](research-drafts/separability-and-fixed-product-measurements-2026-12-26/README.md): sharp exchangeable-state measurement gaps, semidefinite lift lower bounds and certified quantum sampling. Twelve research drafts and freshly replayed finite checkers.
