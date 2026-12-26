@@ -1,0 +1,849 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.03in,headheight=15pt,headsep=18pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,xcolor,fancyhdr}
+\definecolor{sea}{HTML}{00665F}
+\definecolor{ink}{HTML}{153750}
+\usepackage[colorlinks=true,allcolors=sea]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\heading}[1]{\section[#1]{\color{ink}#1}}
+\newcommand{\papertitle}[3]{%
+\hypersetup{pdftitle={#1},pdfauthor={Jason Gray mathematics programme}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea}FINITE INFORMATION}
+\fancyhead[R]{\small\sffamily\color{ink}#2}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\thispagestyle{plain}
+\noindent{\small\sffamily\bfseries\color{sea}FINITE INFORMATION\hfill #3}\par
+\medskip
+\noindent{\LARGE\bfseries\color{ink}#1}\par
+\smallskip\noindent{\large Jason Gray mathematics programme}\par
+\bigskip}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.1em}
+\newcommand{\T}{\mathbb T}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\HS}{\mathcal H}
+\newcommand{\D}{\mathcal D}
+\begin{document}
+\papertitle{The worst quantum prediction error for nearly fair bits}{Nearly fair bits}{REALIZATION}
+
+\noindent\textbf{Abstract.}
+For a binary law of finite linear rank, how much can a finite
+quantum predictor always improve on the fair coin? With fixed
+completely positive letter maps and no normalization constraint
+on their sum, we determine the exact worst error at every bias.
+One Kraus operator per letter suffices for the upper bound.
+For small bias $b$, even rational stationary one-dependent laws
+of rank at most 366 have worst error
+$b-8b^3/(1+4b^2)$. Each positive tolerance on the bias thus allows
+failure of finite quantum realization with a gap nearly as large
+as the full bias. Exact generation also fails with arbitrary
+date-dependent positive maps of bounded size. The proof uses
+a nonnegative quartic on two blocks, a slice of a rotating
+experiment, and an invariant for every binary history.
+
+\heading{Predictions and generators}
+
+Let $P[w]$ be the probabilities of finite words, including the
+empty word with mass one. Require full support. Write
+\[
+ p_i(w)=P[wi]/P[w],\qquad B(P)=\sup_{w,i}|p_i(w)-1/2| .
+\]
+The linear rank is the real rank of $(P[uv])_{u,v}$. Equivalently
+it is the smallest dimension of a real presentation
+$P[w]=\tau M_we$, where $M_{uv}=M_v M_u$. Indeed one can take
+the span of the functions $v\mapsto P[uv]$ and update by shifting
+their arguments. A quantum predictor uses a density matrix,
+two fixed completely positive (CP) maps and trace as mass. Write
+$Q[w]$ for its masses. As in \cite{robust} we impose no
+normalization on the sum of the two maps. Define
+\[
+ \Delta(P,Q)=\sup_{w,i}\left|p_i(w)-\frac{Q[wi]}{Q[w]}\right|,
+ \qquad d(P)=\inf_Q\Delta(P,Q)
+\]
+over finite dimensions. A zero word mass gives infinite error.
+A stationary instrument further requires the sum of the maps to
+preserve trace and fix the initial density.
+
+For $0<b<1/2$ put $L=1/2-b$, $U=1/2+b$ and
+$b_*=(\sqrt2-1)/2$. Set
+\begin{equation}\label{error}
+ E(b)=
+ \begin{cases}
+ b(1-4b^2)/(1+4b^2), & b\le b_*,\\
+ (\sqrt2-1)U/2, & b\ge b_* .
+ \end{cases}
+\end{equation}
+
+\begin{theorem}[Sharp error]\label{main}
+Among binary laws of finite linear rank with $B(P)\le b$,
+\[
+                             \sup_P d(P)=E(b).
+\]
+The upper bound holds as an infimum already in the linear rank
+of the input, using one Kraus operator per letter. The same
+supremum holds on rational stationary laws of rank at most 124.
+For $b\le b_*$ it also holds on rational stationary
+\textbf{one-dependent} laws of rank at most 366.
+The laws approaching the lower bounds can all be chosen with
+unbounded complex PSD ranks of their finite past--future tables,
+even at the middle of even lengths.
+\end{theorem}
+
+\begin{corollary}\label{cor}
+For each $b>0$ there are rational stationary one-dependent bits
+with $B(P)\le b$, rank at most 366, and a positive uniform
+prediction gap against every finite quantum predictor. Even
+allowing the maps to depend on the horizon and the date and to
+be merely positive, exact generation at all horizons needs
+unbounded dimension. For the exact obstruction and a positive
+gap without the sharp constant one may use rank at most 132.
+\end{corollary}
+
+One-dependence means independence across one omitted bit,
+including independence of blocks. In a minimal presentation this
+says $M_0+M_1=e\tau$. By \cite[Section 6]{reversible} when both
+updates act onto the closed cone generated by the histories
+and are invertible, $b\le1/32$ already guarantees one stationary
+quantum instrument. Thus the cone hypothesis distinguishes two
+different behaviors arbitrarily near the fair coin.
+
+We prove the upper bound first. Sections 2 and 3 give the local
+inequality and the stationary lower bound. Sections 4--6 put the
+same obstruction into a one-dependent binary process. Section 7
+treats arbitrary dates for exact tables. The upper bound in
+Theorem~\ref{main} concerns predictors. For stationary instruments
+the same lower bounds and the fair-coin upper bound leave at most
+$8b^3/(1+4b^2)$ between them for $b\le b_*$.
+
+\paragraph{Squaring the signed presentation.}
+Take a minimal presentation of rank $d$. The columns
+$M_we/P[w]$ are bounded. Indeed a basis of rows chosen from
+$\tau M_v$ takes values in $[0,1]$ on all these columns.
+For $t>0$ use the positive definite matrix
+$W_t=\tau^{\mathsf T}\tau+t I$. Start in the pure state along
+$W_t^{1/2} e$ and use the two Kraus operators
+\[
+                 \sqrt c\,W_t^{1/2}M_i W_t^{-1/2}.
+\]
+The resulting masses are
+\[
+ Q_t[w]= c^{|w|}P[w]^2
+           \frac{1+t\|M_we/P[w]\|_2^2}{1+t\|e\|_2^2}.
+\]
+All next-bit ratios therefore converge uniformly to $c p_i(w)^2$
+as $t\downarrow0$. The best constant for
+$\max_{L\le x\le U}|cx^2-x|$ is
+\[
+ c=\begin{cases}
+            1/(L^2+U^2),& U/L\le1+\sqrt2,\\
+            (1+\sqrt2)/(2U),& U/L\ge1+\sqrt2 .
+    \end{cases}
+\]
+In the first case the signed error increases on the interval and
+the endpoint errors cancel. In the second the vertex $1/(2c)$
+lies in the interval and its error cancels that at $U$. Changing
+$c$ increases the magnitude at one of the two active points.
+The common magnitude is \eqref{error}.
+
+\heading{A sharp local obstruction}
+
+Write $\T^s=(\R/2\pi\Z)^s$. We state explicitly the part of the
+local argument from \cite[Section 2]{robust} needed below,
+including its restriction to a slice.
+
+\begin{lemma}[Dilation on a slice]\label{local}
+Let the positive multiples of $\omega$ be dense in $\T^s$.
+Let $h$ be continuous and nonnegative there. On a coordinate
+slice through zero suppose
+$h(0,x)=H(x)+o(\|x\|^d)$ with $H$ homogeneous of degree $d>0$
+and nonzero. The slice can be the whole torus. Let $R>1$ and
+$\lambda>0$. Suppose finite CP maps $T,C,D$ and a density
+$\sigma$ give positive denominators and
+\begin{align}
+ \inf_i\frac{\tr CT^i(\sigma)}{\tr T^i(\sigma)}&>0,\label{filter}\\
+ \left|\frac{\tr D^{j+1}CT^i(\sigma)}{\tr D^j CT^i(\sigma)}
+   -\lambda\frac{1+R^{j+1}h(i\omega)}{1+R^jh(i\omega)}\right|
+      &\le\eta<\lambda\qquad (i,j\ge0).\label{table}
+\end{align}
+Then for $a=R^{1/d}$ there exist $\rho\ge\lambda-\eta$ and a
+nonzero sum $F$ of real polynomial squares satisfying
+\begin{equation}\label{dilate}
+ \left|\rho F(ax)-\lambda\frac{1+R H(x)}{1+H(x)}F(x)\right|
+                        \le\eta F(x)\qquad\text{for all }x .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Apply the peripheral dynamics lemma of
+\cite[Section 2.1, equation (5)]{robust} to $T,\sigma$ with
+the given rotation. After removal of a common exponential and
+polynomial factor, the limiting states are nonzero PSD matrices
+$S(g)$ on a compact torus subgroup mapping onto $\T^s$. For any
+positive functional, the value on these states is a PSD quadratic
+form in a fixed finite list of characters. Its Gram matrix depends
+linearly on the functional. Every point of the subgroup is a
+limit of powers at arbitrarily large indices. Thus \eqref{filter}
+gives strictly positive mass after $C$ there, and
+$\lambda-\eta>0$ propagates this to every fixed $j$.
+Lift a neighborhood of zero analytically to the subgroup by a
+linear right inverse on Lie algebras, then restrict to the slice.
+Indeed the identity component still maps onto the torus since
+the component group is finite.
+
+The resulting readings $f_j(x)=\tr D^j C S(g(0,x))$ satisfy
+the same ratio inequalities on that neighborhood. Take a basis of
+the restricted character germs, filtered by vanishing order, with
+independent leading homogeneous terms $B_k$ of degrees $d_k$.
+Discard zero germs. In this basis the expression for
+$f_j(a^{-j}x)$ is a Gram form with matrix $G_j\succeq0$, its
+arguments converging to $B_k(x)$ after multiplication by
+$a^{j d_k}$. The compensating factors $a^{-j d_k}$ on the
+respective rows and columns leave the entries of $G_j$
+exponential polynomials in $j$ after a finite transient.
+
+For completeness, take the leading modulus $\rho$ and polynomial
+degree $l$ of $\tr G_j$. Evaluation at zero gives
+$\rho\ge\lambda-\eta$ from $f_j(0)\ge(\lambda-\eta)^j f_0(0)$.
+The matrices $G_j/(\rho^j j^l)$ are bounded by their trace and
+have a nonzero PSD Ces\`aro limit $G$. Indeed at the indicated
+order only finitely many unit phases occur. Distinct phases are
+orthogonal in mean square, ruling out any higher order in an
+entry. The nonnegative normalized trace has strictly positive
+mean square in the limit and is bounded, so its mean is positive.
+It follows that $f_j(a^{-j}x)/(\rho^j j^l)$ has mean
+$F(x)=B(x)^* G B(x)$, nonzero by independence. Complex squares
+split into real ones. The next reading at the same point and
+scale has mean $\rho F(ax)$ by shifting $j$. Multiply the two
+ratio inequalities by the normalized denominator and average.
+Since $R^j h(0,a^{-j}x)\to H(x)$, this proves \eqref{dilate}.
+\end{proof}
+
+\paragraph{Two copies of the Horn quartic.}
+On five variables with indices taken cyclically set
+\[
+ H_0(x)=\left(\sum_i x_i^2\right)^2-4\sum_i x_i^2 x_{i+1}^2,
+ \qquad \HS(x,y)=H_0(x)+H_0(y).
+\]
+The quartic is nonnegative. On the simplex of $x_i^2$ choose an
+edge-sum maximizer of least support. Two positive nonadjacent
+coordinates could be merged on one of them without loss since
+the objective along that line is affine. Thus the support is a
+clique and the edge sum is at most $1/4$.
+
+No nonzero quadratic form vanishes on $Z=\{H_0=0\}$. The points
+$e_i\pm e_{i+1}$ kill the edge coefficients and force consecutive
+diagonal entries to sum to zero. The odd cycle kills all diagonals.
+The zeros $e_i+\sqrt2 e_{i+1}+e_{i+2}$ kill all remaining cross
+terms. This also rules out nonzero linear forms and constants
+vanishing on $Z$, and shows that $H_0$ cannot be a sum of squares.
+A square representation of a homogeneous quartic would give one
+by homogeneous quadratics by comparing the highest terms.
+
+\begin{proposition}[Sharp obstruction]\label{sharp}
+For $H$ any positive multiple of $\HS$, \eqref{dilate} and
+$\rho\ge\lambda-\eta$ force
+\[
+               \eta\ge e(\lambda,R)
+                   :=\lambda\frac{R(R-1)}{1+R^2}.
+\]
+For $1<R\le 1+\sqrt2$ equality is possible in the polynomial
+inequality.
+\end{proposition}
+\begin{proof}
+Rescale the variables to remove the positive multiple. Suppose
+$\eta<e(\lambda,R)$. The two closed intervals of radius $\eta$
+about $\lambda$ and $\lambda R$ are disjoint since
+$2R<1+R^2$. Along a generic ray at infinity, the degree $D$ of
+$F$ satisfies $\rho a^D\le\lambda R+\eta$. The strict inequality
+$(\lambda-\eta)R^2>\lambda R+\eta$ gives $D<8$. Thus in
+$F=\sum_i p_i^2$ every amplitude has degree at most three.
+
+Fix $z\in Z$. If $F(tz,y)$ has positive degree $l$ in $t$, its
+leading coefficient $P(y)$ is a nonzero sum of squares of
+polynomials of degree at most two. Indeed the top powers in the
+amplitudes cannot cancel and each uses a positive power of $t$.
+Since $\HS(tz,y)=H_0(y)$, division by $t^l$ and passage to the
+limit give \eqref{dilate} for $P$, with the single form $H_0$
+and prefactor $\rho a^l$. Along a generic ray at infinity the
+number $\rho a^{l+\deg P}$ must be within $\eta$ of $\lambda R$.
+On a ray in $Z$ with the top part of $P$ nonzero it must be within
+$\eta$ of $\lambda$. Such a ray exists by the quadratic property
+above applied to any top amplitude. This is a contradiction.
+
+Thus $F(tz,y)$ is constant in $t$, possibly zero. Each amplitude
+is bounded and hence constant on this line. For fixed $y$ its
+terms of $x$-degrees one and two vanish on $Z$, so vanish
+identically. Interchanging the blocks gives
+\[
+                p_i(x,y)=c_i+P_i(x)+Q_i(y)
+\]
+where the two cubics are homogeneous and vanish on $Z$.
+The constants cannot all be zero, since otherwise $F$ is
+homogeneous and the ratio along a generic ray is constant,
+violating the disjoint intervals at the ends.
+
+Finally take $z=e_1+e_2$ and
+$v=(s t^{-1/2}(z+t e_1),0)$ for fixed $s>0$ and $t\downarrow0$.
+Here $H_0(z+t e_1)=(2t+t^2)^2$, so $\HS(v)\to4s^4$.
+If any $P_i(z+t e_1)$ has a nonzero linear term,
+$F(av)/F(v)\to a^6$ by the leading $t^{-1/2}$ amplitudes.
+Otherwise the ratio tends to one by the nonzero constant part.
+Both limits are independent of $s$. Taking $s$ to zero and to
+infinity contradicts the two disjoint intervals.
+
+Conversely take $F=(1+H)^2$ and $\rho=\lambda(1+R)/(1+R^2)$.
+Writing $p=(1+R H)/(1+H)$ gives signed error $\rho p^2-\lambda p$.
+For $R\le1+\sqrt2$ it is increasing on $[1,R]$ with endpoint
+errors $\pm e(\lambda,R)$, and $\rho=\lambda-e(\lambda,R)$.
+\end{proof}
+
+\heading{All biases with a stationary source}
+
+We use one trigonometric test twice. For $\theta\in\T^{10}$ put
+$D_i=2-2\cos\theta_i$ and
+\begin{equation}\label{trig}
+ J(\theta)=\sum_{I}
+  \left[\left(\sum_{i\in I}D_i\right)^2-4\sum_{i\in I} D_iD_{i+1}\right],
+\end{equation}
+where $I$ runs over the two consecutive blocks of five indices
+with cyclic adjacency inside each. This is nonnegative with leading
+term $\HS$ at zero. There are at most 121 signed frequencies
+including zero. Each of ten coordinates contributes $\pm1,\pm2$,
+and each of twenty pairs contributes four sign choices.
+
+A rational rotation with dense powers on any torus used here
+is available by taking distinct Gaussian primes over distinct
+primes congruent to one modulo four, each divided by its conjugate.
+No nontrivial product of their integer powers is one, by unique
+factorization in the Gaussian integers. Kronecker's theorem gives
+density, also for any nonzero power. Circle coordinates are rational.
+Use a real rotation space with one constant coordinate and one
+plane for each opposite pair of nonzero frequencies. Its phase
+vector has entries $1,\cos(k\cdot\theta),\sin(k\cdot\theta)$.
+Phase translation acts linearly and the test is a linear reading.
+
+Choose rational $\lambda,\mu$ with $L\le\lambda<\mu\le U$ and
+$R=\mu/\lambda\le1+\sqrt2$. Take a small positive rational multiple
+$z$ of $J$ with $0\le z<1/2$. Use three parts of a column space.
+\begin{enumerate}
+\item From a reset state of mass one, $1$ returns to reset and
+$0$ starts the phase at zero, each with mass $1/2$.
+\item From phase $\theta$, $0$ rotates by $\omega$ with mass $1/2$.
+Letter $1$ enters a two-coordinate part with column
+$(1-z(\theta),z(\theta))/2$.
+\item On the last part, $0$ acts by $\diag(\lambda,\mu)$ and
+$1$ sends the complementary mass to reset.
+\end{enumerate}
+Use linear extension, with mass equal to the sum of the reset,
+constant and two final coordinates. These rules preserve the cone
+generated by the indicated unit states and their sum preserves mass.
+The mass-one base is compact. There is a rational stationary
+initial column. Indeed the total operator has bounded powers on
+a spanning set in this base, hence has a Ces\`aro limit equal to
+the projection onto its fixed space along the image of the operator
+minus identity. This projection is rational by linear algebra.
+Apply it to reset. The presentation has dimension at most 124
+and all conditionals are in $[L,U]$ by convexity.
+
+Two consecutive ones always give reset. After
+$11\,0^{i+1}1\,0^j$ the next-zero conditional is exactly
+the target of \eqref{table} with $h=z/(1-z)$. A competitor with
+error below $e(\lambda,R)$ satisfies \eqref{filter} after the
+prefix $110$, using its zero map for $T$ and $D$ and its one map
+for $C$, since the target filter mass is $1/2$. The leading
+term of $h$ is a positive multiple of $\HS$.
+Lemma~\ref{local} and Proposition~\ref{sharp} give
+$d(P)\ge e(\lambda,R)$. Let $(\lambda,\mu)$ approach
+$(\max(L,U/(1+\sqrt2)),U)$ within the indicated restrictions.
+The resulting bound tends to $E(b)$ in both cases of
+\eqref{error}.
+
+\heading{A one-dependent pair of letters}
+
+Fix rational $0<r<1$, later with $R=1/r$ and
+$\lambda=r/(1+r)$. Use an additional control circle, so
+$\theta=(\theta_0,\theta')\in\T^{11}$. Take parameters
+\[
+ \eps>0,\quad \eps\to0,\qquad \omega\to0,\qquad
+ m\in\N,\quad A_*=2\pi/3,\quad
+ \alpha=m\omega\to (A_*,0),\qquad \beta=2\alpha+\omega .
+\]
+Here $\eps$ is rational, and every $\omega$ has rational circle
+coordinates and dense powers. Choose nonzero multiples of the
+rotation above approaching zero and then choose $m$ by density.
+The following estimates are uniform along this sequence
+for fixed $r$.
+
+\paragraph{The control circle.}
+Choose a trigonometric polynomial $p$ of degree at most two with
+\[
+ p(\alpha_0)=p'(\alpha_0)=0,\qquad
+ p(\beta_0)=1,\quad p'(\beta_0)=0,\quad p(0)=5/8.
+\]
+There is a unique solution with rational sine and cosine
+coefficients since a nonzero polynomial of degree two on the
+circle has at most four zeros counted with multiplicity. The
+three points are distinct for all sufficiently late parameters.
+At the limiting angles the solution is, with $w=t-\pi$,
+\[
+ p_*(t)=\frac12+\frac{2}{3\sqrt3}\sin w(1+\cos w)
+                   +\frac1{18}(\cos w-1/2)^2 .
+\]
+For $c_0=\cos w$ and $D$ the middle term one has
+\[
+ \frac14-D^2=
+ \frac{(2c_0-1)^2(4c_0^2+12c_0+11)}{108}
+                          \ge (c_0-1/2)^2/9.
+\]
+Thus $1/2-|D|\ge(c_0-1/2)^2/9$. This proves the strict
+nondegenerate minimum zero and maximum one only at $A_*$
+and $2A_*$ respectively. The conclusion persists at the two
+moving points by continuity in $C^2$ and the prescribed values
+and derivatives. In particular $1-\cos(t-\beta_0)$ is at most
+a fixed multiple of $1-p(t)$.
+
+Set
+\begin{align}
+ W(\theta)&=p(\theta_0)+
+       \eps(1-\cos(\theta_0-\beta_0))J(\theta'-\alpha'),\label{mask}\\
+ q(\theta)&=1+(1+\eps/r)W(\theta),\qquad
+ g_\theta=r+\eps q(\theta).\label{g}
+\end{align}
+The mask bound gives $0\le W\le1$ for small $\eps$,
+$W(\alpha)=0$, $W(\beta_0,\cdot)=1$. In particular
+\[
+     \min g=r+\eps,\qquad r\max g=(r+\eps)^2 .
+\]
+The limit $q_*$ depends only on the control circle and equals
+$1+p_*$. Suppressing the other coordinates, it satisfies
+\begin{equation}\label{inward}
+ 2q_*(3A_*)-q_*(4A_*)-q_*(2A_*)=1/4>0 .
+\end{equation}
+The mask is only quadratic at its zero. Restricting the local
+test to a slice will remove the entire control variation there.
+
+\paragraph{Updates.}
+Represent the signed frequency set in \eqref{mask} as in Section 3.
+It has size at most $5+3(121-1)=365$. Write
+$v=(t,z)$ for a column in this space, $u=(1,z_0)$ for the zero
+phase and $U_\theta(t,z)=(t,R_\theta z)$ for rotation. Use the
+maximum of the Euclidean plane norms for $z$, so $\|z_0\|=1$.
+Use $q(v)$ also for the functional with $q(U_\theta u)=q(\theta)$.
+Its norm is uniformly bounded and its coefficients converge to
+those of the corresponding $q_*$. Put
+\[
+ U'=U_\omega,\qquad h(v)=rt+\eps q(v),\qquad c=1+h(u).
+\]
+On columns $(x,v)$ of dimension at most 366 define
+\begin{equation}\label{letters}
+ \begin{aligned}
+ e&=(1,u),&\qquad \tau(x,v)&=(x+h(v))/c,\\
+ A(x,v)&=(x,r U'v),&
+ B(x,v)&=(h(v),(x+h(v))u-rU'v),\\
+ M_0&=A/c,& M_1&=B/c .
+ \end{aligned}
+\end{equation}
+These are rational. Their sum $M_0+M_1=e\tau$ and $\tau e=1$
+give consistency, stationarity and independence across a missing
+bit once positivity is proved.
+
+\heading{Positivity on every history}
+
+We allow an enlarged set of waits between occurrences of $B$.
+This will make the invariant testable by real quantifier elimination.
+Set
+\[
+ d(\theta)=\max\{\|R_\theta-I\|,\max_j|e^{i\theta_j}-1|\},
+ \quad\zeta=\frac{d(\omega)}{1-r},\quad
+ \D=\{(s,\theta):0\le s\le1,\ s d(\theta)\le\zeta(1-s)\}.
+\]
+The norm here is the induced block norm. This is a compact
+semigroup under multiplication of scalars and addition of angles.
+Indeed $d$ is subadditive and
+$t(1-s)+s(1-t)\le1-st$. It contains $(1,0)$ and $(r,\omega)$.
+Write $A_{s,\theta}(x,v)=(x,sU_\theta v)$, so $A=A_{r,\omega}$.
+
+Use the uniformly bounded linear functionals
+\begin{align}
+ L_{\xi,\theta}(v)
+ &=\frac{g_\xi h(U_\theta v)-r h(U_{\xi+\theta+\omega}v)}{\eps}
+       \label{test}\\
+ &=r[q(\xi)t+q(U_\theta v)-q(U_{\xi+\theta+\omega}v)]
+                       +\eps q(\xi)q(U_\theta v).\notag
+\end{align}
+We have $\eps L_{\xi,\theta}(u)=g_\xi g_\theta-rg_{\xi+\theta+\omega}
+\ge0$ by the extrema of $g$. The limiting functional obeys
+\begin{equation}\label{eqcase}
+ L^*_{\xi,\theta}(U_\phi u)
+    =r[q_*(\xi)+q_*(\theta+\phi)-q_*(\xi+\theta+\phi)]\ge0,
+\end{equation}
+with equality precisely at $\xi_0=\theta_0+\phi_0=A_*$ modulo
+$2\pi$. This uses the two unique control extrema of $p_*$.
+
+Set $\nu=\eps+\zeta$, $\delta=\nu^{1/5}$,
+$\kappa=\nu^{2/5}$ and
+$\mathcal C=\conv\{R_\theta z_0:\theta\in\T^{11}\}$. Then
+$\kappa=o(\delta)$ and $\nu=o(\delta\kappa)$. Write $M=x+t$.
+Call a column of type I if $x,t\ge0$, $M>0$ and
+\begin{align}
+ \dist(z,t\mathcal C)&\le\delta M, \label{I1}\\
+ \|z\|&\le (1+4\delta/\kappa)t, \label{I2}\\
+ g_\xi x+\eps s L_{\xi,\theta}(v)&\ge0
+       \qquad(\xi\in\T^{11},\ (s,\theta)\in\D). \label{I3}
+\end{align}
+The initial state is of type I. Every $A_{s,\theta}$ with
+$(s,\theta)\in\D$ and $s>0$ preserves this type. The first
+two bounds follow by scaling, and the last follows by the
+semigroup law and
+$L_{\xi,\phi}(sU_\theta v)=sL_{\xi,\phi+\theta}(v)$.
+
+\paragraph{A single one.}
+Write $(x_1,v_1)=B(x,v)$ from type I. By \eqref{I2},
+\[
+ x_1=h(v)=(r+o(1))t,\quad t_1=x+\eps q(v),\quad
+ M_1'=x+rt+2\eps q(v).
+\]
+Here $M_1'=x_1+t_1$. We have $t_1\ge0$, since for $x\ge M/2$
+the first term dominates by \eqref{I1}, and otherwise
+$q(v)\ge t-O(\delta M)>0$ by \eqref{I1} and the minimum of $q$.
+Moreover $M_1'\ge(r-o(1))M$ and $\|z_1\|=O(M_1')$.
+
+If $x_1<\kappa M_1'$, then $t=O(\kappa M)$,
+$M_1'=(1+o(1))M$ and
+\[
+ \|z_1-t_1z_0\|=r\|tz_0-R_\omega z\|
+                   \le r(2t+\delta M)<\delta M_1'.
+\]
+This gives \eqref{I1}, and $t_1>(1-\kappa)M_1'$ gives \eqref{I2}.
+For \eqref{I3}, subtract the nonnegative contribution from $t_1u$
+inside $L_{\xi,\theta}(v_1)$. The remaining term after multiplication
+by $\eps s$ is $O(\eps(1+\delta/\kappa)t)=o(t)$ by \eqref{I2}
+on the predecessor. It is absorbed by $g_\xi x_1$, also at $t=0$
+where the remainder vanishes. The output is of type I.
+
+If $x_1\ge\kappa M_1'$, call this output and all its images by
+$A_{s,\theta}$ with $(s,\theta)\in\D$ of type II. They have
+$x,t\ge0$, $M>0$, $x\ge\kappa M$, $\|z\|=O(M)$, and $A$
+preserves type II. We next prove $B$ sends type II to type I.
+
+\paragraph{Returning from type II.}
+Keep the original type I predecessor $(x,v)$ and suppose
+$x_1\ge\kappa M_1'$, so $t\ge c_r\kappa M$ for a constant $c_r>0$.
+For $(s,\theta)\in\D$ put
+$(x_2,v_2)=B A_{s,\theta}B(x,v)$, in matrix order. Direct
+multiplication gives
+\begin{align}
+ x_2&=s[g_\theta x+\eps L_{\theta,0}(v)]\ge0,\label{return1}\\
+ v_2&=(h(v)+x_2)u-rs U_{\theta+\omega}
+                         [(x+h(v))u-rU'v],\label{return2}\\
+ v_2-t_2u&=rs[(x+h(v))(u-U_{\theta+\omega}u)
+                           +r(U_{\theta+2\omega}v-tu)].\label{return3}
+\end{align}
+The first inequality uses \eqref{I3} with wait $(1,0)$.
+At the last $B$ the input is type II. Thus
+$t_2\ge(\kappa-O(\eps))M_{\rm in}$ and
+$M_2'=x_2+t_2\le(1+O(\eps))M_{\rm in}$. In particular
+$t_2\ge\kappa M_2'/2>0$, giving \eqref{I2} once \eqref{I1}
+holds.
+
+We have $x_2=rsx+O(\eps M)$, $t_2=rt+O(\eps M)$ and
+\[
+ z_2=r(1-rs)t z_0+r^2sR_{\theta+2\omega}z+O_r(\nu M).
+\]
+Here $s\|R_{\theta+\omega}-I\|=O(\nu)$ by the condition on
+$\D$. By convexity and rotation invariance the distance to
+$t_2\mathcal C$ is at most $r^2s\delta M+O_r(\nu M)$.
+But $M_2'-r^2sM\ge r(1-r)t-O(\eps M)\gg_r\kappa M$.
+This absorbs the error since $\nu=o(\delta\kappa)$ and proves
+\eqref{I1}.
+
+\paragraph{Two contacts cannot point outward.}
+Suppose \eqref{I3} fails along a subsequence of parameters, with
+$M=1$ and with a possibly varying type I predecessor, wait
+$(s,\theta)$ and test $\xi,(s',\phi)$. Then
+\[
+            g_\xi x_2+\eps s' L_{\xi,\phi}(v_2)<0 .
+\]
+By \eqref{return3} and $L_{\xi,\phi}(u)\ge0$ this forces
+$0\le x_2\le C\eps s s'$ and $s,s'>0$. By \eqref{return1},
+$x=O(\eps)$ and $t\to1$. Pass to limits of all angles and
+scalars and to $v\to\bar v\in\conv\{U_\psi u\}$, by \eqref{I1}.
+Use bars for the limits.
+
+If $\bar s>0$, then $\bar\theta=0$ by the definition of $\D$.
+Thus $L_{\theta,0}(v)\to r q_*(0)>0$, so $x_2/\eps$ stays
+bounded below by a positive constant. Yet
+$v_2\to r[(1-r\bar s)u+r\bar s\bar v]$, on which the limiting
+functional is nonnegative by \eqref{eqcase}. This is impossible.
+
+If $\bar s=0$, then $v_2\to r u$. Failure forces
+$L^*_{\bar\xi,\bar\phi}(u)=0$, so
+$\bar\xi_0=\bar\phi_0=A_*$. In particular $s'\to0$ since $\D$
+controls the chord in the first circle. Hence
+$x_2/(\eps s)\to0$. By \eqref{return1} this gives
+$L^*_{\bar\theta,0}(\bar v)\le0$. Nonnegativity and the equality
+case in \eqref{eqcase} force $\bar\theta_0=A_*$, and $\bar v$ is
+a convex combination of orbit vectors with first angle $A_*$.
+Now \eqref{return3} gives
+\[
+ \frac{v_2-t_2u}{rs}\longrightarrow
+                 r(U_{\bar\theta}\bar v-U_{\bar\theta}u).
+\]
+Applying $L_{\xi,\phi}$ gives in the limit
+$r^2[2q_*(3A_*)-q_*(4A_*)-q_*(2A_*)]>0$ by \eqref{inward}.
+Only the first angle contributes. Therefore
+$L_{\xi,\phi}(v_2)>0$ eventually, the final contradiction.
+This proves the return uniformly for all sufficiently late
+parameters.
+
+Both types have $x,t\ge0$, $M>0$ and $\|z\|=O(M)$. Consequently
+$x+h(v)=x+rt+O(\eps M)>0$. The zero conditional satisfies
+\begin{equation}\label{bias}
+ \frac{x+r h(U'v)}{c(x+h(v))}
+ =\frac{x+r^2t}{(1+r)(x+rt)}+O_r(\eps)
+ \in\left[\frac{r}{1+r},\frac1{1+r}\right]+O_r(\eps).
+\end{equation}
+The invariant and \eqref{letters} now give a full-support
+stationary one-dependent process with
+$B(P)\le B_r+O_r(\eps)$, where $B_r=(1-r)/(2(1+r))$.
+
+\heading{Exposing the quartic with two ones}
+
+Ignore scalar factors in states. After $0^N1$ the column tends
+to $(0,u)$ since $A^N e\to(1,0)$. Starting there, use the words
+\[
+                   0^{m+i}1\,0^m1\,0^j\qquad(i,j\ge0).
+\]
+The first run prepares $(0,U_{\alpha+\theta}u)$ up to scale
+where $\theta=i\omega$. Denote the column after the next
+$1\,0^m1$ by $(X(\theta),V(\theta))$, with first coordinate
+$T(\theta)$ in $V(\theta)$.
+Equations \eqref{return1}--\eqref{return2} give, on the whole torus,
+\begin{align}
+ X(\theta)&=r^m[(r+\eps)g_{\alpha+\theta}-r g_{\beta+\theta}]
+                      \ge0,\label{exposed}\\
+ T(\theta)&=r+O(\eps),\qquad \|V(\theta)\|=O(1).\notag
+\end{align}
+On the slice $\theta=(0,y)$ we have the exact identity
+\[
+ X(0,y)=r^m(r+\eps)\eps^2(1+\eps/r)
+                     (1-\cos(\alpha_0-\beta_0))\,J(y)
+\]
+by \eqref{mask}. This is the reason for keeping one spare
+coordinate. The curvature in the control coordinate does not
+enter the obstruction.
+
+Put $h_*(\theta)=X(\theta)/(rT(\theta))$.
+After the final $0^j$ the target next-zero ratio is
+\begin{equation}\label{amplify}
+ \frac{X+r^{j+1}h((U')^{j+1}V)}{c(X+r^j h((U')^j V))}
+ =\frac{r}{1+r}\frac{1+r^{-(j+1)}h_*(\theta)}
+                    {1+r^{-j}h_*(\theta)}+O_r(\eps).
+\end{equation}
+Indeed $h((U')^j V)=rT+O_r(\eps)$ with $rT$ bounded away from
+zero. Both errors in the fraction carry the corresponding powers
+of $r$, uniformly even at $X=0$.
+
+Take $1<R=1/r\le1+\sqrt2$, $\lambda=1/(1+R)$.
+If a competitor has error below $e(\lambda,R)$, then for all
+sufficiently late parameters both its bit ratios are bounded
+below by a positive constant by \eqref{bias}, since
+$e(\lambda,R)\le\lambda/2$.
+Condition it after $0^N1\,0^m$ and pass to a convergent
+subsequence of its density matrices as $N\to\infty$.
+Every fixed future word retains strictly positive mass by the
+ratio bound. Thus \eqref{filter} holds with the competitor's
+zero map for $T,D$ and the word map for $1\,0^m1$ as $C$, by
+multiplying the floor over this word. Formula \eqref{amplify}
+gives the comparison \eqref{table} up to the competitor error
+plus $O_r(\eps)$. The leading term of $h_*(0,y)$ is a positive
+multiple of $\HS(y)$. Hence Lemma~\ref{local} and
+Proposition~\ref{sharp} imply
+\begin{equation}\label{cost}
+       d(P)\ge e(\lambda,R)-O_r(\eps)
+             =B_r\frac{2r}{1+r^2}-O_r(\eps).
+\end{equation}
+For each $b\le b_*$ take rational $r$ with $B_r$ tending to
+$b$ from below, then take sufficiently late parameters separately
+for each $r$. By \eqref{bias} and \eqref{cost} this gives the
+claimed supremum. In particular the fair predictor gives
+$d(P)\le B(P)$, so the actual biases approach the chosen
+small-bias scale to within $O(B_r^3)$ when the parameter errors
+are smaller than $B_r^3$.
+
+\paragraph{A smaller test for a positive gap.}
+Use three spatial angles instead of ten. In \eqref{trig}
+replace $J$ by
+\[
+             D_1^2D_2+D_1D_2^2+D_3^3-3D_1D_2D_3.
+\]
+This is nonnegative by the arithmetic-geometric mean inequality.
+Its leading form is the Motzkin sextic
+$x^4y^2+x^2y^4+z^6-3x^2y^2z^2$, which is not a sum of squares.
+Indeed in a cubic square representation every exponent belongs
+to half the Newton polygon. Otherwise a separating linear weight
+would give a highest part that cannot cancel in a sum of real
+squares. The only possible monomials are
+$x^2y,xy^2,z^3,xyz$, making the negative coefficient impossible.
+There are 43 signed frequencies counting zero. Besides the
+constant there are 14 single-axis terms, 20 on exactly two axes
+and eight on three. Thus the rank bound is
+$1+5+3(43-1)=132$. The positivity proof is unchanged.
+
+The last step of \cite[Section 2.2, equation (8) onward]{robust}
+gives a positive gap in \eqref{dilate} for this form. To see why
+the gap is uniform, rescale the variables to remove any positive
+multiple of the sextic. At small error the generic ray bounds at
+infinity and $\rho\ge\lambda-\eta$ bound the degree by six.
+Normalize the coefficient norm of $F$ to one. If errors tend to
+zero, extract a nonzero limiting sum of squares by closedness
+at bounded degree. This closedness follows by bounding the Gram
+matrices by integration on a ball. At zero along a generic ray
+the limiting identity forces nonzero constant term and
+$\rho=\lambda$. The identity along successive inverse dilates
+then gives $F(x)=F(0)(1+H(x))$. Its top part would make $H$ a
+sum of squares. Taking the parameter errors small gives the
+rank-132 assertion.
+
+\heading{An obstruction at one finite cut}
+
+For $N\ge1$ form the middle table
+$\mathcal P_N=(P[uv])_{|u|=|v|=N}$. A complex PSD factorization
+of size $d$ writes entries as $\tr(Y_u Z_v)$ for PSD Hermitian
+$d$-by-$d$ matrices. A positive generator of the length-$2N$
+law has such a factorization using the forward states at $N$ and
+the backward effects there, even with date-specific maps.
+A bound on these sizes includes all finite tables with arbitrary
+word lengths. Pad rows on the left and columns on the right by
+summing over all missing letters, using stationarity and consistency.
+
+\begin{lemma}\label{analytic}
+Let $X\ge0$ be a trigonometric polynomial on a torus.
+If all finite submatrices of $X(\theta+\phi)$ have complex
+PSD rank at most $d$, then $X$ is a sum of real analytic squares
+locally at zero. The same holds on restriction to a coordinate
+slice.
+\end{lemma}
+\begin{proof}
+First get simultaneous bounded factors. In each finite
+factorization choose a basis of the real row span from the row
+factors maximizing absolute volume. There are at most $d^2$
+members and each row has coefficients of absolute value at most
+one in that basis, by replacing a basis column in the determinant.
+Compress to the support of the sum of the selected rows, then
+use a congruence to make that sum the identity there, with the
+inverse congruence on the dual side. Each row now lies between
+zero and the identity, and all column traces are bounded by
+$d^2\max X$. Pad by zeros. Compactness and the finite intersection
+property give simultaneous factors $Y(\theta),Z(\phi)$ with these
+bounds. This also shows that a size bound persists under entrywise
+limits of finite matrices of fixed shape.
+
+Select finitely many $\phi_j$ whose $Z(\phi_j)$ span the column
+factors. In real circle coordinates the set of pairs $(\theta,W)$
+satisfying
+\[
+             \tr(WW^* Z(\phi_j))=X(\theta+\phi_j)
+                         \quad\text{for all }j
+\]
+is semialgebraic and projects onto the torus. Take a finite
+real analytic semialgebraic stratification. By Sard's theorem some
+stratum projects submersively at a point over some $\theta_0$.
+The analytic implicit function theorem gives a local analytic
+section $W(\theta)$. The equations then hold for all columns by
+linearity, since a solution for every column exists at each point.
+In particular
+\[
+     X(\theta-\theta_0)=\tr(W(\theta)W(\theta)^*Z(-\theta_0))
+\]
+is a sum of analytic squares after taking real and imaginary
+parts. Translation and restriction give the conclusion.
+\end{proof}
+
+If the middle ranks were bounded in the stationary reset example
+of Section 3, use prefixes $11\,0^{i+1}$ and suffixes $0^j1\,0^n$.
+Divide out the probability of $11$, the powers of $1/2$ for the
+phase steps and switch, and $\mu^n$. These are positive row and
+column scalings. Letting $n\to\infty$ leaves $z((i+j)\omega)$.
+In the one-dependent example use instead
+\[
+                  0^n1\,0^{m+i},\qquad 0^j1\,0^m1\,0^n .
+\]
+Remove $c^{-\mathrm{length}}$ for the letters and divide by
+$r^{m+i+j}$. As $n\to\infty$ the first run in the prefix
+prepares $(1,0)$ and the last run in the suffix leaves only
+the first coordinate. The limiting entry is
+$X((i+j)\omega)/c$ from \eqref{exposed}.
+
+For arbitrary fixed finite lists of $i,j$ these limits preserve
+the size bound. Density and continuity then give the hypothesis
+of Lemma~\ref{analytic} for $z$ or $X$. A nonzero analytic sum
+of squares vanishing at zero has a leading form which is a sum
+of squares, by taking the lowest order of the amplitudes. This
+is impossible for $\HS$ by restriction to one block, and for
+the sextic by the preceding argument. In the one-dependent case
+first restrict to the slice in \eqref{exposed}. This proves the
+finite table assertions and completes the proofs of
+Theorem~\ref{main} and Corollary~\ref{cor}.
+
+\heading{Choosing parameters and interpreting the gap}
+
+The construction yields an algorithm for rational tolerances.
+Fix rational $r$ and a positive rational allowance for each
+asymptotic error. Search a computable sequence of rational
+circle points and $\eps$ satisfying the stated convergences.
+For instance find powers approximating the desired angles within
+successively smaller chord distances. The reference circle
+coordinates are algebraic.
+For each candidate use real quantifier elimination to test the
+range and contact conditions on $W$, membership of $e$ in type I,
+closure of the union of the two types under $A,B$, positivity
+of mass and the requested bounds in \eqref{bias} on this union.
+The sets are semialgebraic. In \eqref{I1} use at most one more
+point than the spatial dimension to express a convex combination.
+All phase operations use ordinary circle coordinates. For
+\eqref{amplify} substitute an independent scalar $s\in[0,1]$
+and phase $\phi$ for $r^j,j\omega$, respectively, and clear
+denominators, writing the model fraction as
+$(X+r^2 s T)/[c'(X+rsT)]$ with $c'=1+r$.
+Test positive denominators at $s>0$ and the cleared inequality
+including $s=0$. The uniform estimate proves even this stronger
+comparison for sufficiently late parameters. The search therefore
+terminates. For the sextic the bounded-degree separation in
+\eqref{dilate} is likewise effective by real quantifier
+elimination. No practical complexity bound is implicit here.
+
+The companion \texttt{fair\_bits\_check.py} verifies exact
+algebraic identities, frequency counts and finite rational
+samples. The all-length guarantee uses Section 5.
+The lower bound at a single cut allows arbitrary dates for
+\emph{exact} generation. The quantitative prediction gap uses a
+fixed rotation map on the competitor side in Lemma~\ref{local}.
+Whether that gap survives arbitrary clocks, what normalized
+instruments can attain, and the least possible rank at small
+bias are separate questions.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{robust} Jason Gray mathematics programme,
+\texttt{robust.tex}, Sections 1 and 2, especially equations (5)--(8).
+\bibitem{reversible} Jason Gray mathematics programme,
+\emph{When finite tables determine a quantum model},
+\texttt{reversible.tex}, Theorems 1.1 and 1.2.
+\end{thebibliography}
+\end{document}

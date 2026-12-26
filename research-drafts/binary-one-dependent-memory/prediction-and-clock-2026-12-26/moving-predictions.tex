@@ -1,0 +1,930 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.03in,headheight=15pt,headsep=18pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,xcolor,fancyhdr}
+\definecolor{sea}{HTML}{00665F}
+\definecolor{ink}{HTML}{153750}
+\usepackage[colorlinks=true,allcolors=sea]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\heading}[1]{\section[#1]{\color{ink}#1}}
+\newcommand{\papertitle}[3]{%
+\hypersetup{pdftitle={#1},pdfauthor={Jason Gray mathematics programme}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea}FINITE INFORMATION}
+\fancyhead[R]{\small\sffamily\color{ink}#2}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\thispagestyle{plain}
+\noindent{\small\sffamily\bfseries\color{sea}FINITE INFORMATION\hfill #3}\par
+\medskip
+\noindent{\LARGE\bfseries\color{ink}#1}\par
+\smallskip\noindent{\large Jason Gray mathematics programme}\par
+\bigskip}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.1em}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\T}{\mathbb T}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\pgen}{\mathcal P}
+\begin{document}
+\papertitle{Predicting nearly fair bits with a changing clock}{Changing clocks}{PREDICTION}
+
+\noindent\textbf{Abstract.}
+A predictor may redesign every operation at each date of each
+finite experiment. It uses positive matrices as memory, and its
+updates need only preserve positivity. We determine the sharp
+worst uniform next-bit error for finite-rank sources. The answer
+is the same as for fixed completely positive maps, all the way
+to bias $1/2$. Below the first transition, rational stationary
+one-dependent sources of bounded rank already give the sharp
+answer. A common cut supplies bounded measurable matrix data.
+Averaging along a curved sheet of zeros makes a cubic approximation
+possible along a finite list of directions at a single point.
+Just two successive readings violate a finite system of polynomial
+inequalities.
+
+\heading{The horizon and the dimension}
+
+A binary law $P$ has full support. Write $P[w]$ for the mass
+of a word, $p_i(w)=P[wi]/P[w]$, and
+$B(P)=\sup_{i,w}|p_i(w)-1/2|$. Linear rank means the real
+rank of $(P[uv])_{u,v}$. A rational law here has a finite
+linear presentation over the rationals. One-dependence means
+independence of any two blocks separated by at least one
+omitted bit.
+
+At horizon $N$, a width-$d$ predictor starts with a density
+matrix and uses a positive linear map for each letter at each
+date. Matrix sizes may vary up to $d$. Word masses $Q[w]$
+are traces of the resulting positive semidefinite (PSD) matrices.
+A zero mass gives infinite error. Otherwise write
+\[
+ \Delta_N(P,Q)=\max_{|w|<N,\ i=0,1}
+              \left|p_i(w)-\frac{Q[wi]}{Q[w]}\right|,
+ \qquad
+ d_{\rm mov}(P)=\inf_{d\ge1}\ \sup_N\ \inf_{Q:\,{\rm width}\le d}
+                    \Delta_N(P,Q).
+\]
+No normalization of the two maps in sum is required. In
+particular the two readings need not add to one. Each competitor
+may use the whole law and the horizon when choosing its maps,
+with the current date free thereafter. All histories at the
+same date use the same subsequent operations.
+
+For $0<b<1/2$ set $L=1/2-b$, $U=1/2+b$ and
+$b_*=(\sqrt2-1)/2$. Put
+\begin{equation}\label{error}
+ E(b)=\begin{cases}
+ b(1-4b^2)/(1+4b^2),&b\le b_*,\\
+ (\sqrt2-1)U/2,&b\ge b_* .
+ \end{cases}
+\end{equation}
+
+\begin{theorem}[Sharp error with arbitrary dates]\label{main}
+Over finite-rank binary laws of bias at most $b$,
+\[
+                       \sup_P d_{\rm mov}(P)=E(b).
+\]
+Rational stationary laws of rank at most $59\,924$ give the same
+supremum. For $b\le b_*$ the same holds for rational stationary
+one-dependent laws of rank at most $179\,766$.
+The conclusions hold throughout if positive maps are required to
+be completely positive (CP), or even if one requires fixed
+one-Kraus maps.
+\end{theorem}
+
+In particular, for any tolerance strictly below the indicated
+supremum there is \emph{one} law for which the minimum size at
+that tolerance tends to infinity with $N$. Indeed take a law
+with larger infimum. For each $d$ some horizon has infimum
+larger than the tolerance, and restriction to a shorter horizon
+is allowed. The same lower bounds apply to instruments, including
+the requirement of trace preservation in sum. For that stronger
+requirement the fair coin gives the upper bound $b$.
+
+\paragraph{What remains from fixed dynamics.}
+The upper bound is the squaring argument of \cite[Section 1]{fair}.
+In a minimal real presentation $P[w]=\tau M_we$, all the columns
+$M_we/P[w]$ are bounded since a basis of future word readings is
+bounded on them. For $W=\tau^{\mathsf T}\tau+tI$, $t>0$, use the
+unit vector along $W^{1/2}e$ and Kraus matrices
+$\sqrt c\, W^{1/2}M_i W^{-1/2}$. The next ratios converge uniformly
+to $c\,p_i(w)^2$ as $t\downarrow0$. Take $c=1/(L^2+U^2)$ below
+the transition and $(1+\sqrt2)/(2U)$ above. The maximum of
+$|cx^2-x|$ on $[L,U]$ is \eqref{error}.
+
+In the other direction fixed dynamics give an analytic orbit
+in \cite[Section 2]{fair}. At one cut a varying clock may choose
+an arbitrary measurable family of states. We force enough
+regularity by choosing the zero set of the source. The sources
+below differ from those for the smaller rank bounds in \cite{fair}.
+
+\heading{An obstruction with two readings}
+
+Fix $0<\lambda<\mu$, $R=\mu/\lambda$ and write
+\begin{equation}\label{sharp}
+  e=e(\lambda,R)=\frac{\lambda R(R-1)}{1+R^2}.
+\end{equation}
+Then $e<\lambda$, $2e<\mu-\lambda$ and
+\begin{equation}\label{ratio}
+  0\le\eta<e\quad\Longrightarrow\quad
+                   \frac{\mu+\eta}{\lambda-\eta}<R^2 .
+\end{equation}
+
+We first give a four-variable form for the obstruction. One
+can instead use two copies of the original five-variable Horn
+form at the cost of a higher rank.
+
+\begin{lemma}\label{horn}
+There is a rational nonnegative nonzero homogeneous quartic $K$
+in four variables with the following properties. No nonzero
+quadratic form vanishes on its zero set $Z$. For some $z\in Z$
+and $w$ one has $K(z+tw)=c t^2+O(t^3)$ with $c>0$.
+\end{lemma}
+\begin{proof}
+Restrict the Horn form
+\[
+        \left(\sum_{i=1}^5 x_i^2\right)^2
+                  -4\sum_{i=1}^5 x_i^2x_{i+1}^2
+\]
+with cyclic indices to $a^\perp$, $a=(5,6,7,8,9)$, eliminating
+$x_5$. For nonnegativity maximize the sum of adjacent products
+of $x_i^2$ with their sum fixed at one. If two nonadjacent
+coordinates are positive one may transfer all the weight of one
+to the other without decreasing the objective, by linearity.
+A clique has at most two vertices, giving at most $1/4$.
+
+On the plane in $a^\perp$ supported by $i,i+1,i+2$ the form is
+the square of $q_i=x_i^2-x_{i+1}^2+x_{i+2}^2$.
+Since $a_{i+1}^2<a_i^2+a_{i+2}^2$, this binary quadratic is
+indefinite and gives two distinct zero lines. A transverse
+direction at a nonzero point of one line gives the asserted
+contact. A quadratic vanishing on $Z$ restricts on this plane
+to a multiple of $q_i$. On the common line of consecutive planes
+the two quadratics are opposites and nonzero off the origin
+since adjacent entries of $a$ are distinct. The multipliers
+alternate in sign and vanish by oddness.
+
+Write $d_i=e_i/a_i-e_{i+1}/a_{i+1}$. They span $a^\perp$ and
+sum to zero. In these vectors the polar matrix of the quadratic
+has zero diagonal and zero adjacent entries, since $d_i,d_{i+1}$
+span the indicated plane. Each row sums to zero. The remaining
+entries are on the complementary five-cycle and vanish by the
+same alternation. This proves the first property, also for
+linear forms by squaring.
+\end{proof}
+
+Set $H(x,y)=K(x)+K(y)$ on $\R^8$. For any $c_0>0$ define
+\[
+                    p(v)=\lambda\frac{1+R c_0 H(v)}
+                                             {1+c_0 H(v)} .
+\]
+
+\begin{lemma}[Finite directions]\label{directions}
+If $0\le\eta<\lambda$ and $2\eta<\mu-\lambda$, there is a finite
+set $V\subset\Q^8$ containing zero such that no two sums $P,Q$
+of squares of real polynomials of degree at most three, with
+$P$ nonzero, satisfy
+\begin{equation}\label{two}
+                   |Q(v)-p(v)P(v)|\le\eta P(v)
+                                 \qquad(v\in V).
+\end{equation}
+\end{lemma}
+\begin{proof}
+First suppose these inequalities hold on all of $\R^8$.
+Then $(\lambda-\eta)P\le Q\le(\mu+\eta)P$.
+For $z\in Z$ consider $P(tz,y)$ as a polynomial in $t$.
+If its degree $l$ is positive, its leading coefficient $P_l(y)$
+is a nonzero sum of squares of degree at most two amplitudes.
+Indeed the largest power of $t$ in any amplitude is at least
+one, and the squares at that power cannot cancel. Comparability
+forces the same degree $l$ for $Q(tz,y)$, with the same conclusion
+for $Q_l(y)$. The target is independent of $t$. Thus these two
+leading coefficients satisfy \eqref{two} on all $y$ with $H$
+replaced by $K$.
+
+Take their top homogeneous parts, of a common degree $D$.
+Along rays where $K>0$ these parts satisfy the inequality with
+target $\mu$, hence everywhere by continuity. At some direction
+of $Z$ the top part of $P_l$ is positive, by
+Lemma~\ref{horn} applied to a nonzero top amplitude, or directly
+for a constant amplitude. That ray gives target $\lambda$,
+contradicting $2\eta<\mu-\lambda$.
+
+Thus $P(tz,y)$ and $Q(tz,y)$ are independent of $t$, including
+the identically zero case. Every amplitude is constant along
+each such line, by boundedness. The terms of degrees one and
+two in $x$ vanish by Lemma~\ref{horn} at every fixed $y$. The
+same argument interchanging the blocks gives for each amplitude
+the form
+\[
+                   a+C_1(x)+C_2(y),
+\]
+with homogeneous cubics vanishing on $Z$. If $P(0)=0$ then
+$Q(0)=0$. The two sums are homogeneous of degree six, and their
+ratio is constant along a ray with $P,H>0$, impossible at the
+two ends of that ray.
+
+Otherwise both constant readings are positive. Use
+$v=(s t^{-1/2}(z+tw),0)$ with $s>0$ and $z,w$ as in
+Lemma~\ref{horn}. As $t\downarrow0$ the target tends to
+$\lambda(1+R c_0 c s^4)/(1+c_0 c s^4)$. A cubic on this
+path either contributes a nonzero multiple of $s^3 t^{-1/2}$
+to leading order or tends to zero. By comparability both sums
+have a diverging term or neither does. The limit of $Q/P$ is
+independent of $s$ in both cases. Sending $s$ to zero and
+infinity gives the contradiction.
+
+For finiteness normalize the integral of $P+Q$ on the unit
+ball to one. The integrated moment matrix for monomials through
+degree three is positive definite. Hence the two PSD Gram
+matrices have bounded trace and the normalized set of pairs is
+compact. The closed constraints at all rational points imply
+the real ones by continuity, and preclude $P=0$ by the upper
+inequality. Some finite subsystem is inconsistent. Adjoin zero.
+\end{proof}
+
+For algebraic parameters a sufficient set can be found by
+enumerating finite sets and testing feasibility by real
+quantifier elimination. Neither polynomial needs to come
+from a common update. This freedom will allow arbitrary clocks.
+
+\heading{How to smooth the rows without losing the target}
+
+Use $\T=\R/(2\pi\Z)$, with normalized Haar measure throughout.
+In one block of angles $x\in\T^4$, $z\in\T^{10}$ put
+$b_j=(1,j,j^2,j^3)^{\mathsf T}$ and
+\begin{equation}\label{F}
+ F(x,z)=\sin x-e_1\sum_{j=1}^{10}\sin z_j+
+              \sum_{j=1}^{10}b_j(1-\cos z_j)+b_{11}(1-\cos x_1).
+\end{equation}
+For two independent blocks use the nonnegative trigonometric
+polynomial
+\begin{equation}\label{J}
+                   J=K(F(x,z))+K(F(x',z')) .
+\end{equation}
+Use either the resulting $28$-torus or one more control circle
+with coordinate $w$. The slice in the latter case is $w=0$,
+and in the former is the whole torus. Spatial translation by
+$v\in\R^8$ acts only on $x,x'$. Write $k_s$ for the corresponding
+eight Fourier indices.
+
+\begin{lemma}[A curved sheet]\label{patch}
+On the slice there are probability measures $\nu$ supported
+on $J=0$ in arbitrarily small neighborhoods of zero, with
+\begin{equation}\label{fourier}
+             |\widehat\nu(k)|\le C_\nu (1+|k_s|)^{-4}
+\end{equation}
+uniformly in all other frequencies. If $h$ on the slice equals
+$c(u)J(u)$ with $c$ positive and continuous, then for any finite
+set $V$ and any positive tolerance, one can choose such a measure
+so that
+\begin{equation}\label{zoom}
+        t^{-4}h(u+tv)\quad\text{is within that tolerance of}\quad
+        c(0)H(v)
+\end{equation}
+for every $v\in V$, $u\in\supp\nu$ and all sufficiently small
+$t>0$.
+\end{lemma}
+
+\begin{proof}
+Near zero the equation $F=0$ is a graph $x=\phi(z)$, since
+$D_x F(0)=I$. We have $D\phi(0)z=e_1\sum z_j$. For a unit
+$\xi\in\R^4$ the Hessian of $\xi\cdot\phi$ at zero is
+\[
+     -\diag(\xi\cdot b_1,\ldots,\xi\cdot b_{10})
+              -(\xi\cdot b_{11})\mathbf 1\mathbf 1^{\mathsf T}.
+\]
+This has rank at least eight. At most three of the eleven
+coefficients vanish by the cubic root bound. With an invertible
+diagonal, the rank is at least nine. With a zero final coefficient,
+at most two diagonal entries vanish. If the correction is nonzero
+and there is a missing diagonal entry, the corresponding kernel
+equation forces the sum of the coordinates to vanish. The kernel
+is supported on at most three positions with sum zero.
+
+Take a smooth probability density compactly supported in a
+sufficiently small ball of $z$ and push it to this graph. For
+each $\xi$ there is an eight-dimensional subspace on which the
+restricted Hessian is invertible at zero. Use finitely many such
+subspaces covering the unit sphere by neighborhoods. In each,
+over the whole ball, the restricted Hessian differs from a fixed
+invertible matrix $M$ by less than half its smallest singular
+value in operator norm.
+
+For $k_x=D\xi$ with $D\ge1$, integrate first on the parallel
+eight-dimensional slices. Square the modulus of one such
+integral and set the difference of the two variables to $a$.
+The free linear frequency contributes only a constant in the
+inner integral at fixed $a$. For $a\ne0$ the derivative of the
+remaining phase along $Ma/|Ma|$ has absolute value at least
+$cD|a|$ by integration of the Hessian along the segment.
+All derivatives of positive order are $O_j(D|a|)$.
+Integration by parts $l$ times along this direction and the
+trivial bound give $O_l((1+D|a|)^{-l})$ for the inner integral,
+uniformly over the slices. Integrating over $a$ with $l>8$
+bounds the squared modulus by $O(D^{-8})$. The two transverse
+variables have bounded range. Take the product of two graph
+measures, keeping $w=0$ if present. The larger spatial
+frequency gives \eqref{fourier}.
+
+On each graph, for any fixed spatial direction $v_1$,
+\[
+        t^{-1} F(x+t v_1,z)=D_xF(x,z)v_1+O_{v_1}(t)
+\]
+uniformly on the patch. The derivative tends to the identity
+as the patch shrinks. Quartic homogeneity in the two blocks
+and continuity now give \eqref{zoom}.
+\end{proof}
+
+\begin{lemma}[Cubic approximation at translated points]\label{jet}
+Let $Y$ be any bounded measurable PSD matrix on the full torus
+and put
+\[
+                         A(y)=\int Y(y+u)\,d\nu(u).
+\]
+For finite spatial $V$, $t_n=R^{-n/4}$ and $0<\delta<1$ there
+is a deterministic subsequence along which, for almost every
+$y$, a single matrix polynomial $T_y$ of degree at most three
+has
+\begin{equation}\label{approx}
+ A(y+t_n v)^{1/2}=T_y(t_n v)+O_y(t_n^{4-\delta})
+                         \quad(v\in V),\qquad
+ T_y(0)=A(y)^{1/2}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By \eqref{fourier} and Plancherel all weak spatial derivatives
+of $A$ through order four are in $L^2$. Its translation by
+$t_n v$ has the cubic Taylor expansion in these derivatives
+with $L^2$ remainder $O_v(t_n^4)$, directly by the scalar Taylor
+bound on each Fourier character. Thus for almost every $y$ the
+remainder is $O_y(t_n^{4-\delta})$ on this finite list, by
+Chebyshev's inequality and summability.
+
+For each possible rank, translations of its indicator converge
+to that indicator in $L^1$. Choose a common subsequence along
+which all these translated indicators converge almost everywhere
+for every $v\in V$. At almost every $y$ the ranks then agree
+eventually. If the rank at $y$ is zero use the zero polynomial.
+Otherwise the positive eigenvalues at $y$ are separated from
+zero, and the nearby matrices along the subsequence have the
+same gap up to a factor of two. Locally replace the square root
+by the analytic matrix function integrating
+$\sqrt z(zI-X)^{-1}/(2\pi i)$ around the positive cluster away
+from zero. It agrees with the square root on these matrices.
+Composition of the cubic expansions gives \eqref{approx}.
+\end{proof}
+
+\heading{A common cut}
+
+Here is a criterion that does not require any maps between cuts.
+Fix a rotation $\omega$ with dense powers on the full torus.
+Take continuous $h\ge0$ on this torus, of the form in
+Lemma~\ref{patch} on the slice. Define
+\[
+       p_n(x)=\lambda\frac{1+R^{n+1}h(x)}{1+R^n h(x)} .
+\]
+These targets lie in $[\lambda,\mu]$.
+
+\begin{proposition}[One cut, two amplification times]\label{cut}
+Let $0\le\eta<e$. There is no bounded measurable family
+$Y(x)\succeq0$ of a fixed finite size with the following readings
+by PSD effects
+\[
+       b_i(x)=\tr(B_iY(x)),\qquad f_{i,n}(x)=\tr(F_{i,n}Y(x))
+                 \qquad (i,n\ge0).
+\]
+Require $b_0=1$, $b_i>0$ almost everywhere. Require constants
+$0<l_j\le u_j<\infty$ for each $j\ge0$, independent of $i$,
+such that almost everywhere
+\begin{align}
+  l_j b_i(x)&\le f_{i+j,0}(x)\le u_j b_i(x),\label{survive}\\
+  |f_{i,n+1}(x)-p_n(x+i\omega) f_{i,n}(x)|
+                               &\le\eta f_{i,n}(x).\label{compare}
+\end{align}
+\end{proposition}
+\begin{proof}
+Choose $\eta<\eta_1<\eta_2<e$. Use Lemma~\ref{directions}
+at $\eta_2$ with $c_0=c(0)$ to fix $V$. Now choose \emph{one}
+measure $\nu$ as in Lemma~\ref{patch} small enough that
+\[
+     |p_n(u+t_n v)-p(v)|<\eta_1-\eta
+\]
+uniformly on its support, for $v\in V$ and all large $n$.
+This follows from $R^n=t_n^{-4}$ and \eqref{zoom}. Constants
+in the smoothing estimate may depend on this patch. Choose
+$0<\delta<1$ so that
+\begin{equation}\label{margin}
+          \frac{\mu+\eta}{\lambda-\eta}<R^{2-\delta/2},
+\end{equation}
+possible by \eqref{ratio}. Take $A$ and the subsequence of
+Lemma~\ref{jet}.
+
+\paragraph{Choose a center at which the filter survives.}
+Compress to the support of $\bar Y=\int Y$.
+Almost every row is supported there. Use a common set of full
+Haar measure for all reading identities and inequalities.
+Choose $y$ for which \eqref{approx} holds at each $y-j\omega$,
+$j\ge0$. Require also that at each such point and at its
+translates by $t_n v$ the $\nu$-integral sees only rows of the
+common set, up to a null set for $\nu$. This is possible by
+Fubini and countability. Finally require that the averages of
+$A(y-j\omega)$ over $0\le j<m$ tend to $\bar Y$ along some
+subsequence of $m$. Indeed they converge in $L^2$ by checking
+characters and approximating in $L^2$, since $\int A=\bar Y$.
+
+Along $i\to\infty$ with $i\omega\to-y$ divide $B_i$ and all
+$F_{i+j,n}$ by $\int b_i$. The divided effect of $b_i$ has
+bounded norm because $\bar Y$ is positive definite on this
+support. By \eqref{survive} and \eqref{compare} each of the
+other divided effects has norm at most
+$C u_j(\mu+\eta)^n$, by integration against $\bar Y$.
+Pass to simultaneous limits $E,E_{j,n}$ along a subsequence.
+Then $\tr(E\bar Y)=1$, so the chosen averages give a fixed
+$j$ with $\tr(EA(y-j\omega))>0$. Set $q=y-j\omega$ and
+$D_n=E_{j,n}$. In the limit \eqref{survive} gives
+\[
+               \tr(D_0A(q))\ge l_j\tr(EA(q))>0 .
+\]
+For every row of the common set, \eqref{compare} with $i+j$
+in place of $i$ holds for the new effects $D_n,D_{n+1}$
+with target $p_n(x-q)$. This uses continuity for each fixed
+$n$ before taking $n$ to infinity.
+
+\paragraph{Replace amplitudes at the same displacement.}
+For $v\in V$ let
+\[
+  M_n(v)=\tr(D_n A(q+t_n v)),\qquad
+  N_n(v)=\tr(D_{n+1} A(q+t_n v)).
+\]
+Integrate the limiting inequalities at $x=q+t_n v+u$. The patch
+choice gives
+\[
+             |N_n(v)-p(v)M_n(v)|\le\eta_1 M_n(v)
+\]
+for large $n$, by positivity of the weights. Moreover
+$M_n(v)\ge(\lambda-\eta)^n\tr(D_0 A(q+t_n v))$ by iteration
+at this same point. By \eqref{approx} this is at least
+$c_q(\lambda-\eta)^n$ along our subsequence for all sufficiently
+large $n$, with $c_q>0$ independent of $v\in V$. The analogous
+bound holds for $N_n(v)$ with exponent $n+1$.
+
+Replace $A(q+t_n v)^{1/2}$ by $T_q(t_n v)$ in both amplitudes,
+forming
+\[
+   P_n(v)=\|D_n^{1/2}T_q(t_n v)\|_{\HS}^2,\qquad
+   Q_n(v)=\|D_{n+1}^{1/2}T_q(t_n v)\|_{\HS}^2 .
+\]
+These are sums of squares of real polynomials of degree at most
+three by taking real and imaginary parts. The errors in the
+square roots of the readings are bounded by
+\[
+       O_q((\mu+\eta)^{n/2}t_n^{4-\delta})
+                              =o((\lambda-\eta)^{n/2})
+\]
+by \eqref{margin}. Thus $P_n/M_n$ and $Q_n/N_n$ tend to one
+uniformly on $V$ along the subsequence. The polynomials now
+satisfy \eqref{two} with $\eta_2$ and $P_n(0)>0$ for all large
+indices, contradicting Lemma~\ref{directions}.
+\end{proof}
+
+\heading{Extracting the forbidden readings from finite tables}
+
+Fix a bit word $C$. At one cut consider histories of the same
+length indexed by $0\le k\le m$ and assign them phases
+$x_k=k\omega$. The suffixes we use are $0^i$ and $0^i C0^n$,
+including all prefixes of these suffixes.
+
+\begin{lemma}\label{empirical}
+Suppose $m$ and the available suffix length tend to infinity.
+There is no common finite PSD size for tables with the following
+properties.
+\begin{enumerate}
+\item Each history has a density matrix and each suffix has a
+PSD effect. The empty reading is one. Every step ratio on the
+indicated paths lies in $[c,C_1]$ with $0<c<C_1$ independent
+of the table.
+\item At $0^i C0^n$ the next-zero ratio differs from
+$p_n(x_k+i\omega)$ by at most $\eta+o(1)$ for each fixed $i,n$,
+uniformly in $k$, with $\eta<e$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Let $d$ bound the sizes. At each cut select from the density
+matrices a basis of their real span maximizing absolute volume.
+Write $S$ for its sum. Each density is at most $S$ in PSD order,
+since its coefficients have absolute values at most one by
+determinant replacement. On the support of $S$ conjugate the
+densities by $S^{-1/2}$, giving matrices $0\le X_k\le I$.
+Conjugate the effects by $S^{1/2}$ to preserve all pairings.
+For each suffix of length $l$, its resulting effect has trace
+at most $d^2 C_1^l$, by summing the readings on the chosen
+basis. Pad everything by zero to size $d$.
+
+Along a common subsequence take limits for every fixed effect
+and a weak limit of the positive matrix-valued measures
+\[
+                      \frac1{m+1}\sum_{k=0}^m X_k\delta_{x_k}.
+\]
+The corresponding unweighted empirical laws tend to Haar
+measure by the geometric series on every nontrivial character.
+Thus the limiting measure lies between zero and Haar measure
+times $I$. It has a bounded PSD density $Y$.
+
+Clear the denominators in every reading inequality, multiply
+by any nonnegative continuous function of $x_k$ and average.
+All coefficients converge uniformly for fixed suffixes. The
+inequalities pass to the limit, hence hold pointwise almost
+everywhere since the test function was arbitrary. Take a common
+set of full measure for this countable list of pointwise
+inequalities. The effects for $0^i$ give $b_i\ge c^i$ with
+$b_0=1$, and those for $0^i C0^n$ give $f_{i,n}$ with
+\eqref{survive} for $l_j=c^{j+|C|}$, $u_j=C_1^{j+|C|}$.
+The second hypothesis gives \eqref{compare}. This contradicts
+Proposition~\ref{cut}.
+\end{proof}
+
+Any finite predictor supplies such rows by dividing its cut
+matrices by their traces. Its future word effects are PSD by
+positivity of the maps, without complete positivity or trace
+preservation. In fact even arbitrary independent effects suffice
+for the lower bound if the ratios of their readings satisfy the
+stated conditions. No relation between choices on opposite
+sides of the cut is assumed besides the pairings.
+
+\heading{Stationary sources at every bias}
+
+We use the constructions of \cite[Sections 3--6]{fair} with
+\eqref{J} as the trigonometric test. We detail the required
+changes, especially the common dates. Distinct Gaussian primes
+above distinct primes $1\bmod4$, divided by their conjugates,
+give rational circle coordinates and dense powers by unique
+factorization and the character criterion. The same holds for
+any nonzero integer power of this rotation. Each opposite pair
+of nonzero signed frequencies uses one real rotation plane.
+The constant uses one scalar. In fourteen variables the integer
+$\ell^1$-ball of radius four has
+\[
+             \sum_{j=0}^4 2^j \binom{14}{j}\binom4j=29\,961
+\]
+elements by counting nonzero coordinates, signs and magnitudes.
+The two blocks in \eqref{J} have separate supports except for
+the constant, giving at most $59\,921$ signed frequencies.
+
+\paragraph{Two ones synchronize.}
+Choose rational $L\le\lambda<\mu\le U$ with $\lambda\le1/2$
+and $R=\mu/\lambda\le1+\sqrt2$. Use the $28$-torus and take
+$z$ a positive rational multiple of $J$ with $z<1/2$ everywhere.
+Use a reset, the phase space above and two tail coordinates.
+Their unit states are respectively the reset, the phase columns
+with constant coordinate one, and the two coordinate vectors.
+Mass adds their constant or scalar coordinates.
+\begin{itemize}
+\item At reset, $1$ resets and $0$ enters phase zero, each with
+mass $1/2$.
+\item At phase $\theta$, $0$ adds $\omega$ with mass $1/2$,
+and $1$ enters the tails with column $(1-z(\theta),z(\theta))/2$.
+\item In the tails, $0$ acts by $\diag(\lambda,\mu)$ and $1$
+sends complementary mass to reset.
+\end{itemize}
+Extend linearly. On the compact convex hull of the unit states
+the total map preserves mass and the hull. Its powers are bounded
+since the states span. Its Ces\`aro projection onto the fixed
+space along the image of the total map minus identity is rational.
+Apply that projection to reset. This gives a rational stationary
+law of rank at most $59\,924$, with all conditionals in $[L,U]$.
+
+At the common cut take histories
+\[
+              1^{m-k+2}0^{k+1}\qquad(0\le k\le m).
+\]
+The first two ones force reset. Each history ends in phase
+$k\omega$. Use $C=1$ and $h=z/(1-z)$. After $0^i C0^n$
+the target is exactly $p_n(x_k+i\omega)$. Every earlier phase
+step and the test have ratio $1/2$. A competitor of error
+$\eta<e$ gives a positive floor on all these ratios since
+$e<\lambda\le1/2$. No floor is needed for a one in the tails.
+By Lemma~\ref{empirical}, taking horizons with $m$ further
+observations, we have $d_{\rm mov}(P)\ge e$.
+
+Let $(\lambda,\mu)$ approach
+$(\max(L,U/(1+\sqrt2)),U)$ within the restrictions. Substitution
+in \eqref{sharp} gives \eqref{error} in both regimes.
+
+\heading{One-dependence at small bias}
+
+We specify the input to the invariant in \cite[Sections 4--6]{fair}.
+Take a rational $r$ with $\sqrt2-1<r<1$ and put
+\[
+       R=1/r,\qquad \lambda=\frac r{1+r},\qquad
+       \mu=\frac1{1+r},\qquad B_r=\frac{1-r}{2(1+r)} .
+\]
+Use the extra control circle. Along the sequence of rational
+parameters there, $\eps\downarrow0$, $\omega\to0$ has dense
+powers and $\alpha=m\omega\to(2\pi/3,0)$ with $m$ integral.
+Write $\beta=2\alpha+\omega$, using subscript zero for the
+control circle and a prime for all other angles.
+Use the degree-two polynomial $p$ there, with value and derivative
+$0,0$ at $\alpha_0$, $1,0$ at $\beta_0$, and value $5/8$ at zero.
+For $\theta=(\theta_0,\theta')$ put
+\begin{align*}
+ W(\theta)&=p(\theta_0)+\eps(1-\cos(\theta_0-\beta_0))
+                                       J(\theta'-\alpha'),\\
+ q(\theta)&=1+(1+\eps/r)W(\theta),\qquad
+                      g_\theta=r+\eps q(\theta).
+\end{align*}
+The signed frequency count is at most $5+3(59\,921-1)$.
+In these coordinates write $u$ for the phase zero column,
+$U_\theta$ for rotation and $q(v)$ for the corresponding linear
+functional, so $q(U_\theta u)=q(\theta)$. For $v$ of constant
+coordinate $t$ put $h_0(v)=rt+\eps q(v)$ and $c=1+h_0(u)$.
+
+Use initial state $(1,u)$ and mass $(x+h_0(v))/c$ on $(x,v)$.
+Divide both following actions by $c$ to obtain the letters
+$0,1$ respectively
+\[
+       A(x,v)=(x,rU_\omega v),\qquad
+       B(x,v)=(h_0(v),(x+h_0(v))u-rU_\omega v).
+\]
+The sum of the letters is the initial column times the mass.
+The rank is at most $179\,766$.
+
+\paragraph{Why the invariant applies.}
+The bounds for the mask in \cite[Section 4]{fair} use only
+$0\le J\le C$, $J(0)=0$ and the fixed finite trigonometric
+expansion with rational coefficients. In particular
+$0\le W\le1$, $W(\alpha)=0$, $W(\beta_0,\cdot)=1$ and
+$r\max g=(\min g)^2=(r+\eps)^2$. All norms of $q$ stay bounded
+and its limiting coefficients are supported on the control
+circle. In the proof in \cite[Section 5]{fair} the phase part
+uses the maximum of the rotation-plane norms and the convex hull
+of the phase orbit. Every rotation is still an isometry there,
+and the enlarged set of waits still controls both the rotations
+of the finitely many planes and the control angle. The limiting
+two-contact test uses only the control polynomial, with the
+same strict margin $1/4$. These are exactly the hypotheses of
+that invariant. It yields full support, one-dependence,
+stationarity and bias at most $B_r+O_r(\eps)$. Here constants
+may depend on the fixed test \eqref{J}.
+
+Start temporarily at $(0,U_{\alpha+\theta}u)$ and apply
+$C=1\,0^m1$, dropping the common scalar. The resulting column
+$(X,V)$, with constant coordinate $T$ in $V$, satisfies
+\[
+ X=r^m[(r+\eps)g_{\alpha+\theta}-r g_{\beta+\theta}]
+        \ge0,\qquad T=r+O_r(\eps),\qquad \|V\|=O_r(1)
+\]
+by the two-letter return calculation in \cite[Section 6]{fair}.
+
+In particular $h(\theta)=X/(rT)$ is continuous and nonnegative.
+On the slice $\theta_0=0$,
+\[
+        X=r^m(r+\eps)\eps^2(1+\eps/r)
+                     (1-\cos(\alpha_0-\beta_0))J(\theta').
+\]
+Thus the coefficient in Lemma~\ref{patch} is strictly positive
+for each fixed sufficiently late source. After another $0^n$ the
+next-zero ratio is
+\[
+       \frac{X+r^{n+1}h_0(U_{(n+1)\omega}V)}
+            {c(X+r^n h_0(U_{n\omega}V))}
+                  =p_n(\theta)+O_r(\eps)
+\]
+uniformly in $n,\theta$, since $h_0(U_{n\omega}V)=rT+O_r(\eps)$
+with $rT$ bounded below.
+
+\paragraph{Synchronizing by unequal runs.}
+Fix the source parameters first. At a single cut take histories
+\[
+              0^{D-k}1\,0^{m+k},\qquad
+                            0\le k\le\lfloor D/3\rfloor .
+\]
+In the unscaled coordinates before the one the column is
+$(1,O(r^{D-k}))$. After the one it is
+$(O(r^{D-k}),u+O(r^{D-k}))$. After the last zeros divide the
+column by $r^{m+k}$. It differs from $(0,U_{\alpha+k\omega}u)$
+by $O(r^{D-m-2k})$, tending uniformly to zero. For each
+fixed $i,n$, after $0^i C0^n$ the next-zero ratio therefore
+differs from $p_n((k+i)\omega)$ by $O_r(\eps)+o_D(1)$.
+Indeed the limiting denominators for these fixed suffixes are
+bounded below on the torus by $T=r+O_r(\eps)$ and the positive
+fixed scales.
+
+Fix any tolerance strictly below $e$. Choose sufficiently late
+parameters so that the tolerance plus the uniform $O_r(\eps)$
+error is still below $e$. Every step of a successful predictor
+has a positive floor since both source probabilities are at
+least $\lambda-O_r(\eps)$, and $e<\lambda$. Let $D$ tend to
+infinity with at least $D$ further observations. The hypotheses
+of Lemma~\ref{empirical} would hold for any such predictors of
+bounded size. Thus the infimum error approaches at least
+\[
+                  e=B_r\,\frac{2r}{1+r^2}
+\]
+in the limit inferior along the parameter sequence.
+For $0<b\le b_*$ take rational $r$ with $B_r$ approaching $b$
+from below and choose the parameters separately for each $r$
+to respect the bias bound. This proves Theorem~\ref{main}.
+
+\heading{A decision gap against arbitrary clocks}
+
+The two promise problems below allow the predictor to change with the horizon and date. In this section
+$t$ denotes the input parameter. Use the uniform next-symbol
+distance on a finite alphabet, defined by the same maximum as
+for bits. The classical convention uses nonnegative vectors
+and matrices with coordinate sum as mass.
+
+\begin{theorem}\label{decision}
+For every rational $\eps>0$ there is an effective rational
+$\delta>0$ for which both following promise decisions are
+recursively enumerable complete. The inputs are rational,
+stationary, full-support binary processes with bias at most
+$\eps$ and a fixed finite dependence range.
+\begin{enumerate}
+\item Given a linear representation of bounded dimension,
+distinguish a finite stationary CP realization from error
+$d_{\rm mov}(P)\ge\delta$ even with merely positive maps.
+\item Given a quantum instrument of bounded dimension,
+distinguish a finite stationary classical realization from
+the analogous error bound with classical clocks.
+\end{enumerate}
+One-parameter polynomial families and dyadic parameters suffice.
+On fixed finite alphabets both reductions work with
+one-dependence and arbitrarily small relative departures
+from uniform. In the second such reduction the quantum input
+has dimension six.
+\end{theorem}
+\begin{proof}
+We use \cite[Sections 3--4]{robust} and describe the changes
+needed for the stronger no-case. Their fraction system has nine
+seeds $v_j$, tile contractions, a compact orbit closure and
+a matching equation $p=L_t(q)$. For $t=B^{-l}$ with a fixed
+power of two $B$, absence of a match is recursively enumerable
+complete. A match supplies a single seed $j$ and tile words $V_b$
+with mismatch tending to zero. The fraction variables below are
+$p,q$, separate from the multiplier functions above.
+
+\paragraph{Quantum question.}
+Take the first family of \cite[Section 3]{robust} with the
+$28$-torus, our rational rotation and the new test
+\[
+          F_t(p,q,\theta)=\kappa\big(J(\theta)+(p-L_t(q))^2\big)
+\]
+in place of its equation (9). Choose rational $\kappa>0$ so
+small that $\kappa(\max J+2)<1/2$, for example by a coefficient
+bound. The active letters with common weight $\lambda=1/m$
+include a seed reset $J_j$, the tiles, a phase rotation $G$,
+a test $C$ sending the column into high and low with proportions
+$F_t,1-F_t$, and $D$ acting as the identity except that it
+multiplies the high weight by $R>1$ close to one. The weights
+of the identical residual letters are chosen as there.
+
+To check the unchanged parts of the construction, the stored
+fraction monomials still have degree at most two and the stored
+phase frequencies have coordinate sizes at most four. Use the
+product over all $28$ coordinates of the rational phase law
+of \cite[Section 3.1]{robust}. It has positive mass at zero
+and kills every required nonconstant frequency. Enlarge $m$
+to meet the residual inequalities with this mass. The same
+cancellations therefore give the reset sum and the relative
+bounds. All matrices are rational polynomials in $t$, and
+$J_j C D$ still identifies $t$ since $J(0)=0$ and the seed
+first coordinates lie below $L_t(q)$.
+
+Off the matching set use the finite Bernstein register there
+with mismatch readings $0<u_s<2$. Each phase response
+$\kappa(J+u_s)$ lies strictly between zero and one. The
+Toeplitz construction there works in every finite number of
+angles. On the frequency cube of side $l$ divide each coefficient
+at $a$ by $\prod_i(1-|a_i|/l)$ and take the Toeplitz matrix.
+The adjusted polynomial remains strictly between zero and one
+for large $l$, so the matrix is an effect, and counting
+differences recovers exactly the original response on unit
+phase columns. The residual construction uses only this effect
+and its complement, the phase shifts and the same fraction
+register. Thus the exact CP realization off the matching set
+persists.
+
+At a match take $0\le k\le b$ with common-date histories
+\[
+                      J_j V_b D^{b-k}G^k .
+\]
+The active part is unchanged during the padding by $D$.
+Use suffixes $G^i C D^n$. For each fixed $i,n$ the next-$D$
+conditionals converge uniformly in $k$ to $p_n((k+i)\omega)$
+with $h=\kappa J/(1-\kappa J)$, $\mu=\lambda R$.
+Lemma~\ref{empirical} uses only the readings of the listed
+suffixes, so applies verbatim with $G,D$ as the two repeated
+letters before and after the test respectively. Any tolerance
+below both $e(\lambda,R)$ and half the uniform lower bound
+on target symbols is impossible with bounded clock size.
+
+\paragraph{Classical question.}
+Use the second family of \cite[Section 4]{robust} unchanged.
+We recall its operations in the notation there. At a match use
+the common-date histories
+\[
+                   D^{2b-k}J_j A^k V_b,\qquad 1\le k\le b,
+\]
+with at least $b$ further observations. The leading run selects
+the pure auxiliary coordinate in the limit for each fixed $k$,
+$J_j$ prepares the pure active seed and $A^k$ sets the first
+clock to $2^{-k}$. For a suffix $B_c^i C D^n$ the second clock
+is $2^{-i}$. At $C$ the new auxiliary weight is proportional
+to the mismatch squared plus $(2^{-k}-2^{-i})^2$. Take $b$
+to infinity at fixed $k,i,n$ first, with a converging fraction
+subsequence. When $k=i$ the new weight vanishes, and otherwise
+it is positive. As $n$ then tends to infinity the next-$D$
+ratio tends to $\lambda$ for equality and $\lambda R$ otherwise,
+using the common weight and amplification factor of this family.
+
+The simultaneous limit of the histories is legitimate because
+the unscaled tiles and halvings have uniformly bounded products.
+They preserve the auxiliary coordinate and are substitutions
+on bounded clocks and fractions with bounded quadratic monomials.
+On the spanning list of seed columns their images are bounded.
+Thus they cannot undo convergence to the pure preparation.
+
+Take error tolerance below both half the uniform symbol floor and
+$\lambda(R-1)/3$. For any bounded-width competing classical
+clocks the volume normalization of Lemma~\ref{empirical} works
+on diagonal matrices. Take limits for each fixed row index
+$k$ and each fixed suffix effect simultaneously, retaining all
+inequalities and empty readings. Two of the infinitely many
+limiting columns have the same support. Each bounds the other
+up to a fixed positive factor coordinatewise, hence also on every
+common future reading. Choose $i$ equal to the first column's
+index. For all large $n$ the second next-$D$ ratio exceeds the
+first by a fixed positive amount, and the first is bounded above.
+Multiplication gives an unbounded quotient of suffix readings,
+a contradiction. This step only needs a common cut, even when
+each future effect is chosen independently.
+
+\paragraph{Transfer to bits and enumeration.}
+Apply the binary coding lemma used in \cite[Section 4]{robust}
+to either family. With alphabet size $m$ and blocks $c_i11$ of
+length $L'$ it gives
+\[
+ P_{\rm bit}[11 c_{i_1}11\cdots c_{i_s}11]
+                 =2^{-2}(m2^{-L'})^s P[i_1\cdots i_s].
+\]
+As there, the relative bounds can ensure the prescribed bias
+and the code preserves finite dependence, polynomial data and
+the required classes of exact finite realizations. Condition
+any binary predictor on $11$ and use the successive block maps
+scaled by $2^{L'}/m$. Dates correspond to fixed block endpoints,
+and the resulting width does not increase. If the binary error
+is $\zeta\le1$, telescoping the $L'$ factors (each at most two)
+bounds the new symbol error by
+$2^{L'}L'2^{L'-1}\zeta/m$.
+
+All constants can be chosen effectively. Pick a positive rational
+$\delta$ small enough for both reductions. This gives hardness
+with the required promises. For membership enumerate the sizes
+of stationary exact realizations. Each size can be checked by
+real quantifier elimination, testing word probabilities up to
+the sum of the given and candidate linear dimensions, since the
+joint reachable span stabilizes by that length. This accepts
+every yes case and rejects all promised negative cases by never accepting them.
+\end{proof}
+
+\heading{Limits and checks}
+
+The proof needs neither an analytic structure on the predictor's
+states nor any regularity in the date. It does use comparisons
+of the masses of suffixes of different lengths, especially
+\eqref{survive}. A single next-bit answer at the final date
+does not supply them. Also, the curved sheet changes the law
+from that of \cite{fair}. Whether those smaller ranks already
+suffice with arbitrary dates remains open. Other questions are
+sharpness above $b_*$ with one-dependence and the effect of
+requiring trace preservation in sum.
+
+The companion \texttt{moving\_predictions\_check.py} checks
+finite algebraic ingredients. It does not replace the limiting
+and almost-everywhere arguments.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{fair} Jason Gray mathematics programme,
+\emph{The worst quantum prediction error for nearly fair bits},
+\texttt{fair-bits.tex}, especially Sections 1 and 3--6.
+\bibitem{robust} Jason Gray mathematics programme,
+\emph{A uniform prediction gap against all finite quantum memories},
+\texttt{robust.tex}, Sections 3--4.
+\end{thebibliography}
+\end{document}

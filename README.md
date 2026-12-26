@@ -58,3 +58,7 @@ The Python calculation runs independently and uses exact fractions. It checks a 
 Nick Etz and Jason Gray. Assisted by OpenAI Astra and Anthropic Claude.
 
 The [MIT license](LICENSE) covers the code. The manuscript and PDF use [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+## Additional dated research continuation(s) — 26 December 2026 UTC
+
+- [Prediction and clock widths](research-drafts/binary-one-dependent-memory/prediction-and-clock-2026-12-26/README.md): sharp nearly-fair minimax prediction, finite-cut and clock separations. Research drafts with six fresh finite checks.

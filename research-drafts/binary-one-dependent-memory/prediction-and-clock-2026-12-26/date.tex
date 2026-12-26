@@ -1,0 +1,895 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.03in,headheight=15pt,headsep=18pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,xcolor,fancyhdr}
+\definecolor{sea}{HTML}{00665F}
+\definecolor{ink}{HTML}{153750}
+\usepackage[colorlinks=true,allcolors=sea]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\heading}[1]{\section[#1]{\color{ink}#1}}
+\newcommand{\papertitle}[3]{%
+\hypersetup{pdftitle={#1},pdfauthor={Jason Gray mathematics programme}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea}FINITE INFORMATION}
+\fancyhead[R]{\small\sffamily\color{ink}#2}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\thispagestyle{plain}
+\noindent{\small\sffamily\bfseries\color{sea}FINITE INFORMATION\hfill #3}\par
+\medskip
+\noindent{\LARGE\bfseries\color{ink}#1}\par
+\smallskip\noindent{\large Jason Gray mathematics programme}\par
+\bigskip}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.1em}
+\newcommand{\T}{\mathbb T}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cp}{\mathrm{cp}}
+\newcommand{\cl}{\mathrm{cl}}
+\newcommand{\pos}{\mathrm{pos}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\Hh}{\mathcal H}
+\begin{document}
+\papertitle{What a quantum clock can hide}{A quantum clock}{REALIZATION}
+
+\noindent\textbf{Abstract.}
+A stationary process admits a fixed finite quantum memory if we
+tell the device the date of each output. With no date, every
+fixed system of positive matrix updates fails, in every finite
+dimension. The process can be rational and binary, of linear
+rank at most 104, with arbitrarily small bias. It can also be
+one-dependent of rank 103 on a fixed alphabet. Each fixed
+number of unrestricted word slots has finite quantum width,
+yet these widths are unbounded. We classify a family realizing
+these separations. Two slots ask for local squares with
+separated variables, stationary dynamics demand global
+trigonometric squares, and a prescribed number of slots asks
+for that many independent variables in the local test.
+The example has three curves of zeros which are disjoint in
+the real experiment. Polynomial continuation forces their
+amplitudes to vanish at a common point outside it.
+
+\heading{The two questions}
+
+Take a stationary law on a finite alphabet. Its linear rank
+is the rank of the matrix of word probabilities $P[uv]$, past
+against future, including the empty word. A stationary device
+has one map per letter and one initial state. The sum of the
+maps preserves mass and fixes the initial state. Applying
+maps in reading order and taking mass gives $P[w]$.
+In the classical convention states are nonnegative columns,
+mass is the sum and size is the number of coordinates.
+For positive maps states are complex positive semidefinite
+(PSD) matrices, mass is trace and size is matrix order.
+In the quantum convention the maps must be completely
+positive (CP). Write $D$ for least stationary size and
+$D_{\rm date}$ for least common size at every finite horizon
+when even the initial state and each date's maps may
+depend on the horizon.
+
+For $k\ge2$, give each of $k$ slots a finite list of words.
+Factor the table
+\[
+             (P[w_1\cdots w_k])_{w_1,\ldots,w_k}
+\]
+by a column depending on $w_1$, one map per intermediate
+choice and a positive functional depending on $w_k$.
+Each slot has its own factors, and the largest size across
+cuts is the width. The factors need no normalization.
+Write $w_k$ for the supremum of the least widths over
+all choices of lists. By \cite[Theorem 1.1]{cuts},
+\[
+        D=\sup_k w_k,\qquad
+        D_{\rm date}=\sup_k u_k ,
+\]
+where $u_k$ restricts each list to one length, separately
+for each slot. This holds in all three conventions, even if
+only terminal masses are required for the dated device.
+It leaves two possibilities for a collapse. Might a bounded
+quantum clock suffice for stationary realization? Might
+finiteness of every $w_k$ suffice?
+
+\begin{theorem}[A clock with no stationary substitute]\label{main}
+For each $\eta>0$ there are full-support rational stationary
+laws with
+\[
+ D_{\rm date}^{\cp}<\infty,\qquad
+ D^{\pos}=\infty,\qquad w_2^{\cl}=\infty,\qquad
+ w_k^{\cp}=O(k).
+\]
+In particular even $w_k^{\pos}$ is unbounded as $k$ varies.
+One sequence of finite CP instruments works at all dates.
+No fixed finite positive maps give all word masses even if
+we drop normalization of their sum.
+All conditional probabilities are within relative $\eta$ of
+uniform. One can require any one of the following.
+\begin{enumerate}
+\item Binary output of linear rank at most 104.
+\item One-dependence and linear rank 103 on a fixed alphabet.
+\item Binary output and finite dependence, with an absolute
+bound on both the rank and dependence range.
+\end{enumerate}
+The CP clock can have rational superoperator entries at every
+date. Its size, like the alphabet, can be fixed independently
+of $\eta$.
+\end{theorem}
+
+Here one-dependence means independence of blocks separated by
+even one skipped letter. Rationality means that the law has
+a finite linear presentation over $\Q$. The third alternative
+uses the single-register code of \cite[Section 7]{static}.
+First we give the classification behind the example.
+
+\heading{A response carried by a moving phase}
+
+Let $f$ be a nonconstant nonnegative trigonometric polynomial
+on $\T^s=\R^s/(2\pi\Z)^s$ and let $\omega$ have dense forward
+orbit. Write $\Lambda$ for the signed Fourier support, including
+zero, and $M=|\Lambda|$. All Haar measures below are normalized.
+For sufficiently small $\kappa>0$ put $z=\kappa f$, with
+$0\le z<1$. Use the following source, with
+$0<\lambda<1/2<\mu<1$.
+\begin{itemize}
+\item In reset state $R$, a one resets and a zero starts
+phase zero, each with probability $1/2$.
+\item At phase $\theta$, a zero adds $\omega$, a one ends
+the phase, again with equal probabilities. On ending it
+enter $U$ with probability $z(\theta)$ and $L$ otherwise.
+\item At $L$ and $U$ a zero stays there with respective
+probabilities $\lambda$ and $\mu$. A one resets.
+\end{itemize}
+Use the stationary law specified below. Call it $P_z$.
+
+For a kernel $f(\theta_1+\cdots+\theta_k)$ let $b_k(f)$ be
+its supremal width on finite product sets, with the same
+three conventions as $w_k$. Say that $f$ passes the
+\emph{local test with $k$ variables} if near every point of
+the product torus there is an identity
+\begin{equation}\label{local}
+ f(\theta_1+\cdots+\theta_k)=
+   \sum_{a}\left|\sum_b\prod_{j=1}^k
+                         u_{abj}(\theta_j)\right|^2 ,
+\end{equation}
+using finite sums and real analytic functions, possibly complex
+valued, on the respective neighborhoods. Write SOS for a sum
+of absolute squares of trigonometric polynomials.
+
+\begin{theorem}[Classification by the response]\label{class}
+For sufficiently small $\kappa>0$, simultaneously for all
+$k\ge2$ and all three conventions,
+\begin{equation}\label{add}
+               b_k(f)\le w_k(P_z)\le b_k(f)+3,\qquad
+               b_2(f)\le D_{\rm date}(P_z)\le b_2(f)+3.
+\end{equation}
+In particular the following are exact finiteness criteria.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Quantity & Necessary and sufficient condition\\
+\midrule
+$D^{\cl}$ & Never finite under nonconstancy\\
+$D^{\cl}_{\rm date}$ & $f$ has no zero\\
+$D^{\cp}_{\rm date}$ or $D^{\pos}_{\rm date}$ &
+                  Local test with two variables\\
+$w_k^{\cp}$ & Local test with $k$ variables\\
+$D^{\cp}$ or $D^{\pos}$ & $f$ is SOS\\
+\bottomrule
+\end{tabular}
+\end{center}
+The law has rank at most $M+3$. These statements persist on
+a one-dependent law on a fixed alphabet, with $+2$ in place
+of $+3$ in \eqref{add}, rank exactly $M+2$ and conditionals
+arbitrarily close to uniform. Both laws are rational for
+rational parameters and rational circle and sine-cosine
+coordinates of the rotation and response.
+\end{theorem}
+
+The threshold on $\kappa$ need not refer to any hidden
+factorization. For an integer $q$ larger than every absolute
+frequency coordinate, put $\mathcal G=(2\pi/q)\{0,\ldots,q-1\}^s$.
+The condition $\kappa q^s\int f<1$ works. Indeed
+\[
+   \sum_{u\in\mathcal G}z(\theta+u)=\kappa q^s\int f.
+\]
+Consequently $1$ and $1-z$ are nonnegative combinations
+of translates of $z$. More generally, in the real span of
+the frequencies $\Lambda$ every sufficiently small perturbation
+of the constant one has such a representation. For this last
+assertion increase the grid for representing one so that its
+side exceeds twice every absolute frequency coordinate.
+Fourier inversion then gives spanning, and the expression
+for one uses strictly positive coefficients.
+
+\heading{Finite tables, common factors and local squares}
+
+\begin{lemma}[Common factors]\label{compact}
+For a bounded nonnegative kernel on a product of $k$ sets,
+width at most $d$ on every finite grid gives one bounded
+factorization on the entire product of width at most $d$.
+The width bound is closed under entrywise limits on fixed
+finite grids. For a trigonometric polynomial of the sum on
+tori one can choose semialgebraic factors in circle coordinates.
+\end{lemma}
+\begin{proof}
+For a finite grid at each cut select a basis of the reached
+columns from those columns, maximizing volume in the real span.
+The determinant replacement formula bounds each coefficient
+of every reached column by one in absolute value. Restrict
+to the support of the sum of this basis and conjugate the
+sum to the identity there. In the classical case do this
+diagonally. The zero table is immediate. Every reached column
+is now between zero and the identity. Transfer the maps by
+undoing the input congruence and applying the next one with
+compression. This preserves the factorizations and the class
+of maps. Each map sends the identity to a sum of at most
+$d^2$ reached columns. Each last functional takes value at
+most $d^2$ times the maximum entry on the identity. Positivity
+thus bounds all norms, since the Hermitian unit ball in
+operator norm lies between $-I$ and $I$.
+Pad with zeros to size $d$. Compactness proves the limit
+assertion and the finite intersection property gives the
+simultaneous factorization, with the same bounds.
+
+For the last assertion replace one slot's factors at a time.
+All required scalar readings of its factor are linear
+functionals, one for each fixing of the other variables.
+Choose a finite basis among these functionals. Prescribe
+their readings at the actual input of the slot and impose
+the compact bounds above and the relevant positivity condition.
+Take the unique point of minimum squared Euclidean norm in
+this nonempty compact convex set. These conditions are
+semialgebraic, including positivity of maps by quantifier
+elimination and CP by the Choi test. The new choice is
+semialgebraic and preserves all readings by linearity and the
+existence of the original witness at that input. Repeat at
+each slot.
+\end{proof}
+
+\begin{proposition}\label{sep}
+For $k\ge2$, $b_k^{\cp}(f)<\infty$ if and only if
+\eqref{local} holds. In fact the functions in \eqref{local}
+can then be taken semialgebraic in circle coordinates.
+\end{proposition}
+\begin{proof}
+Use the lemma and take the positive square roots of the
+Choi matrices, including input and output with one scalar
+end. Unvectorizing their columns gives bounded semialgebraic
+Kraus matrices. The entry is the sum of the squared moduli
+of the scalar products of successive Kraus matrices, summed
+over the Kraus choices. Expanding the products gives separated
+amplitudes as in \eqref{local}. In each variable the finitely
+many semialgebraic entries are analytic on a dense open set
+by semialgebraic stratification.
+
+For any specified tuple choose translations of the variables
+summing to zero that put all the entries in these open sets.
+Indeed on the group of such translations every coordinate
+projection is open and onto, so finitely many dense open
+conditions hold simultaneously. Pull back near the original
+tuple. This proves the local assertion even at prescribed
+zeros of the kernel.
+
+Conversely choose finite partitions of each torus into cells
+so small that the closure of each product cell lies in one
+of the product neighborhoods, using a Lebesgue number.
+For each amplitude on that neighborhood multiply the factors
+by the individual cell indicators and extend by zero.
+One amplitude is read by preparing the column of its first
+factors, multiplying by diagonal matrices of the successive
+factors and contracting with the last row. On outer products
+these are CP operations with one Kraus matrix each.
+Direct sums over amplitudes and cells implement the squared
+norm. Exactly one cell contributes. This gives finite width.
+\end{proof}
+
+\paragraph{The classical test.}
+If $f>0$, then $f(x+y)$ is a finite sum of products of
+nonnegative functions. In fact locally any finite separated
+continuous expression $r(x)\cdot v(y)$ strictly positive at
+a point has this property. Enclose $r(x_0)$ in a small box
+so that every vertex $a$ has $a\cdot v(y_0)>0$. Nearby,
+write $r(x)$ by its nonnegative barycentric weights and
+use $a\cdot v(y)$ on the other side. Use finite partitions
+as above. This proves $b_2^{\cl}(f)<\infty$.
+
+If $f(\theta_*)=0$, take a line through this point on which
+$f$ is nonzero at every sufficiently close distinct point.
+The first nonzero Taylor polynomial gives such a direction.
+The panels $f(\theta_*+x_i-x_j)$ for distinct small $x_i$
+on the parallel line through zero have zero diagonal and
+positive off-diagonal. In a nonnegative factorization every
+two row supports must differ, so width $d$ permits at most
+$2^d$ such points. This proves necessity.
+
+\heading{Starting or ending a phase at any slot}
+
+We give the details of \eqref{add}. First, for $P_z$
+put
+\[
+             a=\sum_{i\ge0}2^{-i-2}z(i\omega).
+\]
+Assign weight one to $R$, weights $2^{-i-1}$ to phases
+$i\omega$, and $(1/2-a)/(1-\lambda),a/(1-\mu)$ to $L,U$.
+These weights satisfy the balance equations. Normalize by
+their sum. A linear presentation of the phase uses $v_\theta$,
+one constant and the cosine and sine of one frequency of each
+nonzero opposite pair in $\Lambda$. Addition of $\omega$ acts
+by a rotation $V$ and $z$ is a linear reading. The other three
+states are scalar coordinates. All entries including the
+stationary phase moment are rational under the indicated
+assumptions, by the geometric series for $V/2$. All next-zero
+probabilities lie in $[\lambda,\mu]$ by convexity.
+
+The word $11$ always resets, so $110$ prepares phase zero.
+Use first word $110\,0^{i_1}$, last word $0^{i_k}1\,0^n$,
+and intervening words $0^{i_j}$. Put $i=\sum i_j$.
+Dividing by $P[110]\,2^{-1-i}\mu^n$ gives
+\begin{equation}\label{read}
+        z(i\omega)+(\lambda/\mu)^n(1-z(i\omega)).
+\end{equation}
+The divisor separates by slot. Send $n$ to infinity and use
+density of the rotation, independently in each slot. By
+Lemma~\ref{compact} this gives $b_k(f)\le w_k(P_z)$ since
+a positive scale does not change width. At one cut even
+varying word lengths are available from prescribed lengths.
+Sum all missing letters on the left of each short past and
+on the right of each short future, using stationarity and
+consistency. Thus $b_2(f)\le D_{\rm date}(P_z)$.
+
+\paragraph{The upper bound with arbitrary slots.}
+Suppose $b_k(f)=d<\infty$. Use common factors for
+$z(x_1+\cdots+x_k)$ by Lemma~\ref{compact}. Write them
+$T_j(x_j)$ including scalar ends. The following convention
+is useful whenever a phase is translated until its first test
+and every allowed test is a nonnegative combination of shifts
+of $z$.
+\begin{itemize}
+\item At cut $j$ a phase $\theta$ may be stored by any prefix
+of this factorization with total angle $\theta$. In particular
+prepare it fresh using $j-1$ zeros followed by $\theta$.
+\item A retained phase crossing slot $j$ with total increment
+$x$ uses $T_j(x)$. To end a phase with reading $z(\theta+x)$,
+use $T_j(x)$ followed by zero increments in all remaining
+slots. This is one positive functional on the incoming column.
+For any required combination add the corresponding functionals.
+This includes the mass reading one.
+\item A test can be followed in the very same slot by fresh
+preparation at its output cut. Positive functional times
+positive column is CP in the matrix cases. All rules include
+nonnegative scalar multiples and sums.
+\end{itemize}
+These conventions require no record of when a phase started.
+They work for any list of input angles at a slot. The zero
+increments used to define a fresh preparation or a functional
+are fixed separately at that slot.
+
+Use one additional scalar coordinate for each of $R,L,U$.
+A path through one whole word either retains the incoming
+phase with a prescribed increment or first uses a reading
+of the above kind. In the latter case the remaining path is
+independent of that phase, with fixed probabilities and a
+fixed output state. From a discrete input the same description
+starts at its scalar mass. Sum these operations over paths,
+discarding off-diagonal blocks. Initial mixtures can be
+taken in the first slot and the last slot uses the mass
+reading on any untested phase. The countable initial mixture
+also causes no problem since the common factors are bounded.
+The empty word can use a zero increment. This constructs
+a factorization of width at most $d+3$.
+
+\paragraph{If the date is given.}
+Use just the two factors $A_x,B_y$ for $z(x+y)$, with $B_y$
+a functional. At cut $t$ store phase $\theta$ by
+$A_{\theta-t\omega}$. To advance on zero, keep the column,
+with its probability factor. At date $t+1$ evaluate a test
+$z(\theta+u)$ using $B_{t\omega+u}$ and use combinations
+for the other readings. A fresh phase is prepared in the
+frame at the destination. The same three scalar coordinates
+suffice. This gives exact terminal masses at every horizon
+and hence the bound on $D_{\rm date}$ by backward normalization
+\cite[Section 2]{cuts}. If needed, compactness of normalized
+instruments padded to fixed size gives a single infinite
+sequence by taking a subsequence at each finite prefix.
+
+\heading{A single orbit of a positive map}
+
+For stationary necessity it is important that the same
+operator advances each time. We first remove complete
+positivity from a one-orbit square argument. Write Hermitian
+matrices as a real vector space with the usual PSD order.
+
+\begin{lemma}[Peripheral squares]\label{orbit}
+Let $T$ be a positive map in a finite matrix space,
+$X\succeq0$, $\tr T^j X=1$ for $j\ge0$. Suppose $E_n\succeq0$
+and
+\[
+  \sup_{n,j}\tr E_n T^jX<\infty,\qquad
+             \lim_{n\to\infty}\tr E_n T^j X=f(j\omega)
+                    \quad(j\ge0)
+\]
+for a continuous $f$ and dense rotation $\omega$.
+Then $f$ is SOS. For a nonnegative matrix orbit on a finite
+orthant with the analogous hypotheses, $f$ is constant.
+\end{lemma}
+\begin{proof}
+In the joint support of the orbit, some finite sum of orbit
+points is positive definite. Any positive matrix in the corner
+is dominated by a multiple of that sum, so the corner is
+invariant and $T$ is power bounded there. The compressed
+effects are bounded by their values on the same sum.
+Pass to a limiting effect $E$. In the classical case the
+unit eigenvalues of the restricted matrix are roots of unity,
+by Perron--Frobenius on its irreducible components. Along
+multiples of a common period its powers converge. The
+corresponding angles remain dense, so $f$ is constant.
+
+For matrices let $K$ be the compact group generated by the
+unit eigenphases of $T$ together with the target phases, with
+generator $g_0$ and projection $\pi$ onto the target torus.
+Every point is approached by arbitrarily late powers.
+The unit eigenvalues are semisimple. Spectral decomposition
+therefore gives a continuous limiting orbit $S(g)$ on $K$,
+by taking $T^j X$ along powers $g_0^j\to g$ as $j\to\infty$.
+Then $S(g)\succeq0$, $TS(g)=S(g_0g)$ and
+$\tr ES(g)=f(\pi g)$. Its Haar mean $B$ is fixed.
+Every $S(g)$ is supported in $\supp B$ by continuity and
+positivity. This corner is invariant by comparison with $B$.
+Conjugate columns by $B^{-1/2}$ there, obtaining a unital
+positive map $U$ and orbit $S'(g)$.
+
+Adjoin the unit eigenphases of $U$ to $K$, pulling back the
+orbit and projection. Powers returning to the identity tend
+to a unital positive projection $F$ onto the peripheral space
+$W$ of $U$. Indeed $U$ is contractive on Hermitian matrices.
+All $S'(g)$ are in $W$, by those same returns. On $W$ the
+inverse action is a limit of powers. Put $Q(y)=F(y^2)$ for
+Hermitian $y\in W$. Then
+\begin{equation}\label{Jordan}
+                    Q(Uy)=UQ(y).
+\end{equation}
+For a unital positive map and a Hermitian argument the
+square of the image lies below the image of the square.
+To see this, apply the map to the spectral projections and
+use the square roots of the resulting positive weights
+summing to the identity to form an isometry. Compressing
+the diagonal matrix of eigenvalues and its square gives the
+inequality. Apply $F$ to the inequality for $U$, using
+commutation, to obtain $Q(Uy)\preceq UQ(y)$. Apply the
+same argument to powers converging to the inverse on $W$
+and use that $Q$ takes values in $W$. This gives equality.
+
+Every positive $s$ in $W$ equals $Q(y)$ for some such $y$.
+For $\delta I\preceq s\preceq I$ with $0<\delta<1$, the map
+\[
+                         v\longmapsto
+                     (I-s+F(v^2))/2
+\]
+preserves the closed Hermitian ball in $W$ of radius
+$a=1-\sqrt\delta$, since $(1-\delta+a^2)/2=a$.
+It has Lipschitz constant at most $a$ there by expanding
+$v^2-w^2=v(v-w)+(v-w)w$. At its fixed point,
+$Q(I-v)=s$. The witnesses have norm at most two, so passage
+to the limit from $(1-\delta)s+\delta I$ handles $0\preceq
+s\preceq I$. Scaling handles the general case.
+
+Choose $Q(y)=S'(1)$. By \eqref{Jordan},
+$S'(g_0^j)=Q(U^j y)$. In real Hermitian coordinates $U^j y$
+extends to a finite combination of characters on $K$.
+Composing $Q$ with the positive reading transported from $E$
+gives a nonnegative quadratic form, hence a sum of real
+squares. By continuity $f(\pi g)$ is thus a sum of absolute
+squares of character polynomials on $K$. Average over $\ker\pi$.
+In each square, characters with different restrictions to
+the kernel lose their cross terms. In each remaining class
+remove a common character of modulus one. The ratios descend
+to characters of the torus and hence are Laurent monomials.
+This proves the lemma.
+\end{proof}
+
+Apply Lemma~\ref{orbit} to the normalized column after $110$
+in any fixed device for $P_z$, with $T$ twice its zero map
+and effects for $1\,0^n$ multiplied by $2\mu^{-n}$.
+Equation~\eqref{read} supplies the hypotheses for $z$.
+Conversely if $f$ is SOS, $b_k^{\cp}(f)$ is bounded
+independently of $k$. Keep the outer product of the character
+column on the finite set of amplitude frequencies, translate
+by diagonal unitaries and read the sum of squares by a PSD
+effect. Thus \eqref{add} and the word criterion give a
+stationary quantum instrument. This proves all the asserted
+criteria for $P_z$.
+
+\heading{A one-dependent source with the same tests}
+
+Keep the $M$ phase coordinates $v_\theta$ and two scalar
+flags $L,U$. Use mass $\tau$ equal to the phase constant
+plus the two flags. Fix $1<r<2$. Define four unscaled letters
+on phases and flags as follows and extend by linearity.
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+\toprule
+ & $v_\theta$ & $L$ & $U$\\
+\midrule
+$G$ & $v_{\theta+\omega}$ & $L$ & $U$\\
+$J$ & $v_0$ & $v_0$ & $v_0$\\
+$C$ & $(1-z(\theta))L+z(\theta)U$ & $L$ & $U$\\
+$D'$ & $v_{\theta+\omega}$ & $L$ & $rU$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Write $T_*=G+J+C+D'$. It matters that $D'$ also advances
+active phases by $\omega$.
+
+Use the basis $W_i$ consisting of $v_{j\omega}$,
+$0\le j<M$, and the two flags. The character matrix is
+Vandermonde with distinct bases by density. Denote the dual
+basis by $\ell_i$, set $N=M+2$ and let $e$ be the average of
+these $N$ columns. Divide each named letter by a fixed large
+integer $m$ and split
+\begin{equation}\label{res}
+     e\tau-T_*/m=
+       \sum_i W_i\left(\tau/N-\ell_i T_*/m\right)
+\end{equation}
+into $m-4$ identical letters. For $m$ sufficiently large,
+uniformly over $1\le r\le2$, each coefficient in brackets is
+positive on every phase and flag. On phases it is a nonnegative
+combination of shifts of $z$ by the observation after
+Theorem~\ref{class}. Thus the cone generated by phases and
+flags is invariant. The initial state is $e$. The sum $e\tau$
+is a mass-preserving reset fixing $e$. This proves consistency,
+stationarity and independence across a skipped letter. Relative
+to $1/m$ the four ordinary masses lie in $[1,r]$ on the
+mass-one base. Each other mass lies in
+$[1-(r-1)/(m-4),1]$ on that scale. This gives full support
+and the desired control by taking $r$ close to one.
+
+After $J$ the normalized column is $v_0$. The mass of
+$G^i C (D')^n$ from there, multiplied by $m^{i+1+n}/r^n$,
+is
+\begin{equation}\label{omeas}
+                      z(i\omega)+r^{-n}(1-z(i\omega)).
+\end{equation}
+The prefixes $JG^i$ span the active space, and applying $C$
+spans the flags by nonconstancy. The row
+$(\tau D'-\tau)/(r-1)$ reads the upper flag. Apply it after
+$G^i C$ and subtract its direct reading to obtain $z(\theta+i
+\omega)$ on phases and zero on flags. These rows span the
+active dual by Vandermonde and the nonvanishing of the
+coefficients on $\Lambda$. Subtracting from $\tau$ recovers
+the remaining coordinate. This proves rank exactly $M+2$.
+
+Split $i$ among $k$ word slots in \eqref{omeas}, with $J$
+first and $C(D')^n$ last. The same limits and the same
+padding give both lower bounds in \eqref{add}. For the upper
+bounds every path from an active input either retains it,
+advancing by $\omega$ at each letter, or first uses a
+nonnegative combination of shifts and then prepares a phase
+or a flag. This includes every term of \eqref{res}. Thus both
+constructions of Section 4 apply with just the two extra
+coordinates. Lemma~\ref{orbit} now applies with $m$ times
+the competing letter for $G$, the column after $J$ and the
+rescaled suffix in \eqref{omeas}. This completes the proof
+of Theorem~\ref{class}.
+
+\heading{Three disjoint curves and a common point}
+
+Use $s=3$ and sine coordinates $s_j=\sin\theta_j$. Put
+\begin{equation}\label{axes}
+  X=s_1,\quad Y=s_2,\quad Z=3/2+X+Y+s_3,\qquad
+  h=X^2Y^2+X^2Z^2+Y^2Z^2+\tfrac18 XYZ.
+\end{equation}
+Since $Z-X-Y\ge1/2$, a coordinate $A$ among $X,Y,Z$
+has $|A|\ge1/6$. Write $B,C$ for the other two. Then
+\[
+                |ABC|\le (A^2B^2+A^2C^2)/(2|A|).
+\]
+Thus $h$ is nonnegative, and vanishes precisely when at
+least two coordinates vanish. Each of the three axes in
+these affine coordinates meets the interior of the sine
+cube in an open interval. For example the $X$ axis contains
+$-1<X<-1/2$, $Y=Z=0$, and the $Z$ axis contains
+$1/2<Z<5/2$, $X=Y=0$.
+
+\begin{proposition}\label{noglobal}
+The polynomial $h$ passes \eqref{local} at every finite $k$
+and is not SOS.
+\end{proposition}
+\begin{proof}
+If there were global trigonometric squares, split into real
+squares and reduce even cosine powers by $\cos^2\theta_j=
+1-s_j^2$. Average independently over the signs of the
+cosines. This gives the polynomial identity
+\[
+            h=\sum_{I\subseteq[3]}\prod_{j\in I}(1-s_j^2)
+                                     \sum_a p_{Ia}(s)^2
+\]
+since it holds on the whole cube. In its interior all
+weights are positive. Each $p_{Ia}$ therefore vanishes on
+each of the three axis intervals, hence on all three axes
+as a polynomial in $X,Y,Z$. Its terms have degree at least
+two in these coordinates. The right side has order at least
+four at their common origin, contradicting the cubic in
+\eqref{axes}. The origin would require $s_3=-3/2$.
+
+Locally at any prescribed tuple of angles choose $A$ as
+above at their sum. In a product neighborhood $|A|>1/8$
+and
+\begin{equation}\label{square}
+ h=(BC)^2+\tfrac12\sum_{\pm}(A^2\pm A/16)(B\pm C)^2 .
+\end{equation}
+Both weights in parentheses are strictly positive there.
+A strictly positive finite separated expression with analytic
+factors is locally a finite sum of products of positive
+analytic functions. Indeed take small boxes around each of
+the $k$ vectors in its multilinear expression, with all
+vertex evaluations positive, and use barycentric coordinates
+in their interiors. This also uses only rational operations
+for rational boxes and rational multilinear expressions.
+Taking local square roots gives \eqref{local}, since every
+trigonometric polynomial of a sum is separated.
+\end{proof}
+
+The rotation with circle entries
+\[
+        (2+i)/(2-i),\quad(3+2i)/(3-2i),\quad(4+i)/(4-i)
+\]
+is rational and dense by unique factorization in $\Z[i]$
+and the character criterion, as in \cite{robust}.
+For \eqref{axes} the signed Fourier support has size 101,
+including the constant $17/4$. For a direct count substitute
+$s_j=(t_j-t_j^{-1})/(2i)$, multiply by
+$(t_1t_2t_3)^4$ and collect terms. The companion
+\texttt{date\_check.py} performs this count exactly.
+With $\kappa$ sufficiently small and rational, all conclusions
+of Theorem~\ref{main} for the first two sources now follow
+except the linear upper bound and the rational normalized
+clock. We give both constructions.
+
+\heading{Only one angle needs rounding}
+
+We prove $b_k^{\cp}(h)=O(k)$. Two formulas suffice, selected
+by the first angle alone. Put $\eps=1/8$. For $|X|\ge1/4$
+use \eqref{square} with $A=X$. For $|X|\le1/4$ use
+$g=1/2+X$, $V=1+\sin\theta_3$, so $Z-Y=g+V$, and
+\begin{equation}\label{alternate}
+ h=(YZ+\eps X/2)^2+
+   X^2\left((Y+Z)^2/2+V^2/2+gV+g^2/2-\eps^2/4\right).
+\end{equation}
+Here $V=((1+\sin\theta_3)^2+\cos^2\theta_3)/2$.
+In either identity all variable scalar weights on squares
+can be taken from $X^2\pm X/16$, $g$ and $g^2/2-1/256$.
+These have degree at most two in the first angle alone and
+are at least $7/256$ in the respective regions. Both
+identities are polynomial and valid on the whole torus.
+
+Keep the outer product of one character column containing
+all required amplitude frequencies, updated exactly by
+unitary rotations. This reads every square. The remaining
+task is to select the formula and provide its weights with
+positive operations.
+
+Round each first-angle increment \emph{separately} to the
+nearest multiple of $2\pi/L$, $L=5000(k+2)$. Store the sum
+$q$ of the rounded angles modulo $2\pi$ as a classical
+label. For the accumulated rounding error $\delta$ keep the
+expectation of
+\[
+      v(\delta)=(\cos\delta,\sin\delta,\cos2\delta,\sin2\delta)
+\]
+on the sixteen vertices of the cube of radius $32j/L$
+about $v(0)$ after $j$ slots. At zero the vector is known.
+One additional rounding error has magnitude at most $\pi/L$.
+The two simultaneous plane rotations for this increment
+differ from the identity by at most $4\pi/L$ in induced
+maximum norm. Since vertex norms are at most two, each
+vertex moves into the next cube. Nonnegative barycentric
+transitions therefore preserve the indicated expectation
+exactly.
+
+Select \eqref{square} if $|\sin q|\ge1/4$ and
+\eqref{alternate} otherwise. Every required weight at
+$q+\delta$ is affine in $v(\delta)$ with Lipschitz constant
+at most two in maximum norm, by the double-angle identities.
+Its value at the center exceeds the largest possible loss
+$64/5000<7/256$. Thus it is positive on every vertex.
+Combine these readings with the appropriate positive effects
+on the character register. For a fixed tuple of increments
+the same character matrix is present up to scalar factors
+in every occupied classical block. Taking expectations
+therefore gives exactly $h$ even if rounding changed which
+formula was selected. Compose the last update and the reading
+at the last slot. There are $16L$ blocks of fixed size,
+proving the assertion.
+
+\heading{Normalized rational clocks}
+
+We give the implementation for \eqref{axes} explicitly so
+that neither a limiting density nor an unspecified normalization
+is needed at any date.
+
+For the two-slot factorization use \eqref{square}, the boxes
+in its proof and a finite partition by rational coordinate
+boxes in the ambient circles. Such a partition exists by
+compactness and taking a sufficiently fine grid with a fixed
+boundary convention. Take rational interpolation boxes as
+well. For a real separated expression $\sum_i a_i(x)b_i(y)$
+its square is the trace pairing of $aa^t$ and $bb^t$.
+Multiply each of these matrices by its nonnegative weight
+on the respective side. Use separate blocks with cell
+indicators. Thus $h(x+y)=\tr(A_xB_y)$ with uniformly bounded
+PSD factors rational at rational circle points.
+
+Take small positive rational $a,b$ with
+$a\tr A_x\le1/2$, $b B_y\preceq I/2$ and $\kappa=ab$ as
+small as required previously. Use
+\[
+        \rho_x=aA_x\oplus(1-a\tr A_x),\qquad
+        E_y=bB_y\oplus0,\qquad
+        \tr(E_y\rho_x)=z(x+y).
+\]
+At cut $t$ store a phase by $\rho_{\theta-t\omega}$.
+For $P_z$, the phase zero letter leaves the matrix unchanged
+up to the factor $1/2$. Its one letter measures $E_{t\omega}$
+and the complement into $U,L$ with the same factor.
+Reset prepares the required phase in the destination frame
+on a zero. The other transitions are classical. Discard
+off-diagonal blocks. These operations are CP and trace
+preserving in sum on all matrices.
+
+The countable stationary phase mixture can be replaced by a
+finite rational one with the same moment vector. Replace a
+tail by its total mass at phase zero. Correct the resulting
+moment error by changing the weights on the first $M$ phases,
+using the rational inverse of their basis matrix. The errors
+and corrections tend to zero since the original mixture has
+bounded moments. These first weights stay positive for a
+sufficiently late truncation. All target moments are rational
+by the geometric series, and the constant coordinate preserves
+total mass. The phase moments determine all future readings.
+
+For the one-dependent law, read the phase vector linearly from
+the active block at cut $t$. The effects $E_{i\omega}$,
+$0\le i<M$, first recover the vector for $\theta-t\omega$
+by the same Vandermonde inversion used for observability.
+Rotate those coordinates by $t\omega$, using trace in place
+of the constant coordinate. With the two flags read directly,
+this gives linear maps $\pi_t$ with uniformly bounded norms,
+rational entries, and $\tau\pi_t=\tr$ on the whole space.
+
+Use the identity on the active block in $G,D'$, with the
+indicated actions on flags. Use a fresh phase for $J$ and
+the two-outcome measurement for $C$. On every input $H$
+their total unscaled trace is $4\tr H+(r-1)H_U=\tau T_*\pi_t H$,
+where $H_U$ is the upper flag entry. In \eqref{res} prepare
+the next-frame encoding of $W_i$ against the functional
+\[
+                    \tr H/N-\ell_i T_*\pi_t H/m .
+\]
+For $m$ large these functionals are positive on the entire
+PSD cone uniformly in $t$ and $1\le r\le2$. Their sum is
+exactly the missing trace after the ordinary letters are
+divided by $m$. This proves complete positivity and joint
+normalization. On intended mixtures all updates intertwine
+the stated source coordinates. Start at the encoding of $e$.
+Only rational superoperator entries are claimed.
+
+\heading{A finitely dependent binary law}
+
+Apply the code of \cite[Section 7]{static} to the one-dependent
+law. For clarity, choose $m$ distinct binary payloads $c_i$
+of common length $L-2$ beginning and ending in zero with no
+consecutive ones. In fair bits find starts of $11c_i11$,
+and in each run of starts at spacing $L$ replace the payloads
+by the indices of a fresh stationary source segment.
+The code proof gives stationarity, $3L$-dependence and
+\begin{equation}\label{code}
+     Y[11c_{i_1}11\cdots c_{i_n}11]
+            =2^{-2}(m2^{-L})^n P[i_1\cdots i_n].
+\end{equation}
+The bias tends to zero with the relative error from uniform
+on the original alphabet. The proof uses the invariance of
+eligibility under replacement, independence across a missing
+source letter and at most two affected starts when a bit
+is appended. The buffer in that argument scans fair bits
+with fixed delay. It has a single source register per
+classical block. Thus our rational linear presentation also
+gives a rational linear presentation for $Y$ of uniformly
+bounded dimension.
+
+For a CP clock use the frames of Section 9, defined also
+at negative integer dates. At a start at bit date $a$ use
+the source step with input frame $\lfloor a/L\rfloor$.
+The next operation in that run has exactly the next frame.
+Between starts carry the register unchanged. At a new run
+start from the encoding of $e$ in its input frame.
+For initialization the finite fair-bit window in the code
+proof needs at most the last retained sampled index and
+its source register. Use the corresponding step on $e$ at
+that frame, or just a fresh encoding with no retained start.
+Indeed summing out earlier indices gives the stationary
+source law on each remaining segment. These mixtures suffice
+because the future operations use only the decoded moments.
+This proves the asserted clock and rationality.
+
+A fixed positive device for $Y$ would give fixed positive
+maps for the source by conditioning on $11$, using the
+words $c_i11$ and rescaling, contrary to Lemma~\ref{orbit}.
+The same separate scalings transfer the two-slot classical
+lower bound. For the $k$-slot upper bound each whole bit
+word sums over finitely many buffer paths. In one path
+the register encounters a prescribed source word, possibly
+with extra resets or unchanged carries. A reset tests constant
+mass and prepares $e$. Hence the construction of Section 4
+still applies block by block, with the fixed buffer size
+multiplying the width. The initial retained-index mixture
+uses fixed source columns and causes no extra slots.
+This completes the proof of Theorem~\ref{main}.
+
+\heading{What disappears in a conditional reading?}
+
+There is a fixed unitary register that gives the phase
+response of this example exactly on acceptance, with a
+uniformly positive acceptance probability. Put
+$D_0=Z-X-Y=3/2+\sin\theta_3$ and $u=(XY,XZ,YZ)$. Then
+\begin{equation}\label{conditional}
+ D_0h=(1+\sin\theta_3)\|u\|^2+\tfrac12\|u\|^2+
+                     \tfrac18(u_2u_3-u_1u_2-u_1u_3).
+\end{equation}
+The last two terms together are positive definite as a
+quadratic form in $u$. The first is SOS as in Section 8.
+So are $D_0$ and $1-z$. For the latter, choose $\kappa$
+small enough that the constant Fourier coefficient dominates
+the sum of absolute values of the rest. Each pair of opposite
+frequencies with coefficients $c,\bar c$ costs $2|c|$ of
+constant to become an absolute square. Thus $D_0z$ and
+$D_0(1-z)$ are both SOS.
+
+Use the normalized character column on the union of amplitude
+frequencies and diagonal rotation. The two SOS readings give
+positive effects. Scale both by a common positive constant
+to have sum at most the identity and add a rejection outcome.
+Acceptance is proportional to $D_0\ge1/2$. The upper flag
+probability on acceptance is exactly $z$. After $n$ more
+zeros the next-zero ratio is therefore
+\[
+ \frac{\lambda^{n+1}(1-z)+\mu^{n+1}z}
+      {\lambda^n(1-z)+\mu^n z}.
+\]
+The acceptance factor cancels. The absolute mass in
+\eqref{read} still detects it. This construction concerns
+the conditional test on this segment only.
+
+\paragraph{Questions.}
+Theorems \ref{main} and \ref{class} leave a quantitative
+question about the growth of $b_k^{\cp}(h)$. Is the linear
+upper bound optimal? Can one separate successive finite
+values of $k$ in \eqref{local}? The local test requires
+separation across variables even for analytic amplitudes.
+The implication from ordinary local analytic squares to these
+separated identities is also open here. Finally, can the
+clock separation be achieved with both binary output and
+one-dependence?
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{cuts} Jason Gray mathematics programme,
+\emph{When finite experiments fit one memory},
+\texttt{many-cuts.tex}, Sections 1--3.
+\bibitem{static} Jason Gray mathematics programme,
+\texttt{static.tex}, Sections 2 and 7, especially equation (12).
+\bibitem{robust} Jason Gray mathematics programme,
+\texttt{robust.tex}, dense rotation on three circles.
+\end{thebibliography}
+\end{document}

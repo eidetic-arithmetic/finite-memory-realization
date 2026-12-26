@@ -1,0 +1,616 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.03in,headheight=15pt,headsep=18pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,xcolor,fancyhdr}
+\definecolor{sea}{HTML}{00665F}
+\definecolor{ink}{HTML}{153750}
+\usepackage[colorlinks=true,allcolors=sea]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\heading}[1]{\section[#1]{\color{ink}#1}}
+\newcommand{\papertitle}[3]{%
+\hypersetup{pdftitle={#1},pdfauthor={Jason Gray mathematics programme}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea}FINITE INFORMATION}
+\fancyhead[R]{\small\sffamily\color{ink}#2}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\thispagestyle{plain}
+\noindent{\small\sffamily\bfseries\color{sea}FINITE INFORMATION\hfill #3}\par
+\medskip
+\noindent{\LARGE\bfseries\color{ink}#1}\par
+\smallskip\noindent{\large Jason Gray mathematics programme}\par
+\bigskip}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.1em}
+\newcommand{\T}{\mathbb T}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cp}{\mathrm{cp}}
+\newcommand{\cl}{\mathrm{cl}}
+\newcommand{\pos}{\mathrm{pos}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\E}{\mathbb E}
+\newcommand{\vol}{\operatorname{vol}}
+\begin{document}
+\papertitle{How many cuts expose a quantum clock?}{Sparse squares}{REALIZATION}
+
+\noindent\textbf{Abstract.}
+A quantum chain of width $d$ reading a function of a sum
+of $k$ angles forces an approximation by trigonometric
+squares on at most $16d^4$ common frequencies. The error
+decreases exponentially in $k/d^2$. No regularity, common
+updates or normalization of the chain is assumed. We apply
+this bound to the separation between stationary and clocked
+quantum realization. The unrestricted $k$-slot widths of
+the three-axis examples grow at least as $k^{1/18}$.
+The obstruction is stable under perturbation of the calibrated
+entries. A proof using jets at roots of unity avoids evaluating
+approximate identities far outside their real domain.
+
+\heading{A cost for losing the date}
+
+For a real function $f$ on $\T^s=\R^s/(2\pi\Z)^s$ write
+\[
+   \sigma_m(f)=
+    \inf_{|A|\le m,\ G\succeq0}
+       \left\| f(\theta)-
+       \sum_{a,b\in A} G_{ab}e^{i(a-b)\cdot\theta}\right\|_1 .
+\]
+The frequency set $A\subset\Z^s$ has no bound on its diameter.
+The norm uses Haar probability. This is approximation by
+sums of absolute squares with one common list of amplitude
+frequencies. For a torus table on $k\ge2$ independent inputs
+use finite grids of arbitrary size in each slot.
+Width $d$ means there is a PSD matrix from the first slot,
+a completely positive (CP) map for each choice at each
+intermediate slot, then a positive functional from the last
+slot. Their composition gives the entry. The largest matrix
+order at any cut is at most $d$. Nothing is required to
+preserve trace. See \cite{cuts,date} for the relation with
+finite experiments.
+
+\begin{theorem}[Concentration on common frequencies]\label{chain}
+Suppose $f$ is continuous and nonnegative. On every finite
+grid suppose $f(x_1+\cdots+x_k)$ can be approximated within
+$\eps$ uniformly by a table of width $d$. Then, with absolute
+constants $c,C>0$,
+\begin{equation}\label{approx}
+    \sigma_{16d^4}(f)
+       \le \eps+C(\|f\|_\infty+\eps)d^2 e^{-ck/d^2}.
+\end{equation}
+\end{theorem}
+
+It suffices to use arbitrarily fine product grids. More
+precisely, if the assertion holds on a single product of
+$\delta$-nets and $f$ is Lipschitz with constant $L$, one
+may replace the first $\eps$ on the right by $\eps+Lk\delta$.
+The proof also works on any compact abelian group for a
+bounded measurable factorization with the same error, with
+characters in place of lattice frequencies.
+
+Use the response of \cite[Section 7]{date},
+\begin{equation}\label{polynomial}
+\begin{split}
+ X&=\sin\theta_1,\qquad Y=\sin\theta_2,\qquad
+ Z=3/2+X+Y+\sin\theta_3,\\
+ h&=X^2Y^2+X^2Z^2+Y^2Z^2+\tfrac18 XYZ .
+\end{split}
+\end{equation}
+The three real zero curves in sine coordinates avoid each
+other. Their polynomial continuations meet at $X=Y=Z=0$.
+
+\begin{theorem}[Three axes]\label{axes}
+There is a constant $C$ such that
+\begin{equation}\label{lower}
+                  \sigma_m(h)\ge\exp(-C m^4)
+                           \quad(m\ge1).
+\end{equation}
+For every $d\ge1$ one can exclude width $d$ on a finite
+grid for $h(x_1+\cdots+x_k)$ with $k=\lceil C' d^{18}\rceil$,
+even at uniform error $\exp(-C' d^{16})$, for $C'$ large enough.
+\end{theorem}
+
+\begin{corollary}\label{width}
+For each of the binary, one-dependent and coded laws
+of \cite[Theorem 1.1]{date}, the quantum width $w_k^{\cp}$
+of unrestricted $k$-word tables satisfies
+\[
+                   c_P k^{1/18}\le w_k^{\cp}\le C_P k .
+\]
+There are finite witnesses against each width $d$, with
+$O_P(d^{18})$ slots and maximum concatenated word length at
+most $\exp(C_P d^{16})$. In particular, insert a visible wait
+at each step independently with probability $1/2$, keeping
+the source still on a wait. For the resulting law the least
+quantum size at horizon $N$, even with changing dates and
+a new machine at each horizon, is
+$\Omega_P((\log N)^{1/16})$.
+\end{corollary}
+
+The last claim concerns an exact visible wait. Without that
+extra letter the sources have bounded size at all dates.
+The perturbed-table conclusion uses absolute error after
+the displayed scalings of the word probabilities in Section 6.
+
+\heading{Fourier mass of a quantum chain}
+
+We first work with a bounded measurable factorization of a
+table $g$ on the full product, $0\le g\le H$. For the finite
+grid hypothesis simply assign every input to a nearest grid
+point in its own slot, breaking ties by a fixed order. This
+gives such a factorization with $H=\|f\|_\infty+\eps$, using
+the factors themselves without bounds uniform over grids.
+The sum changes by distance at most $k\delta$. We will let
+$\delta$ tend to zero at the end.
+
+Regard both end slots as CP maps involving a scalar.
+Their Choi matrices, like those of the other slots, have
+order at most $p=d^2$. Write $J_j(x)$ for a Choi matrix and
+$M_j=\int J_j(x)\,dx$. In the joint support of the matrices
+in this slot choose a determinant maximizer $D_j$ in their
+closed convex hull. This is invertible there since a finite
+average has full support. A zero slot is trivial. On the
+support put
+\[
+      X_j(x)=D_j^{-1/2}J_j(x)D_j^{-1/2},\qquad
+      K_j(x)=D_j^{1/2}X_j(x)^{1/2}.
+\]
+Use the original ambient coordinates for the output of
+$K_j$. Differentiating log determinant toward each $J_j(x)$
+gives $\tr X_j(x)\le p$. Unvectorizing the columns of $K_j$
+gives a Kraus list for this choice. For frequencies $v$ put
+\[
+ B_{j,v}=\widehat K_j(v)\widehat K_j(v)^*,\qquad
+ s_{j,v}=\big\|\widehat{X_j^{1/2}}(v)\big\|_{\rm HS}^2 .
+\]
+With matrices understood as Choi matrices, the PSD order
+allows positive termwise substitution in any chain. We have
+\begin{equation}\label{sums}
+    \sum_v B_{j,v}=M_j,\qquad B_{j,v}\preceq s_{j,v}D_j,
+                    \qquad\sum_v s_{j,v}\le p
+\end{equation}
+by Parseval and the trace bound. There is also a useful
+lower estimate for the constant mode,
+\begin{equation}\label{zero}
+             B_{j,0}\succeq M_j/p-D_j/(4p).
+\end{equation}
+Indeed $A=\int X_j^{1/2}\succeq p^{-1/2}\int X_j$ by
+functional calculus. Now use
+$(A-I/(2\sqrt p))^2\succeq0$ to obtain
+$A^2\succeq p^{-1}\int X_j-I/(4p)$ and conjugate by
+$D_j^{1/2}$. The error term in \eqref{zero} is payable
+because each $D_j$ is a limit of averages of actual maps.
+Every scalar composition using $D_j$ or $M_j$ at each slot
+is at most $H$ by multilinearity.
+
+Let $F(x_1,\ldots,x_k)$ have one complex coordinate per
+choice of a Kraus matrix in every slot. The coordinate is
+the scalar product of those successive matrices in reading
+order. Then $\|F(x)\|^2=g(x)$. Its Fourier coefficient
+$C_{\bf n}$ at $\mathbf n=(n_1,\ldots,n_k)$ is the same
+list of products formed from the Fourier coefficients of
+the Kraus matrices. Thus the finite measure
+\[
+                     \nu(\mathbf n)=\|C_{\bf n}\|^2
+\]
+is precisely the scalar composition of the $B_{j,n_j}$,
+and has total mass $\int g\le H$.
+
+\paragraph{Frequent modes.}
+Let $N_v=\#\{j:n_j=v\}$ and $b=k/(4p)$.
+In the sum $\int e^{-N_0}\,d\nu$ each slot becomes
+$M_j-(1-e^{-1})B_{j,0}$. By \eqref{zero} it is bounded
+above in Choi order by a nonnegative combination of $M_j$
+and $D_j$ with coefficient sum $1-3(1-e^{-1})/(4p)$.
+After composition and multiplication by $e^b$ this yields
+\[
+                        \nu\{N_0<b\}\le H e^{-c k/p}
+\]
+for some $c>0$. Put
+\[
+       a_v=\sum_j s_{j,v},\qquad
+       S=\{v:a_v\ge k/(16p)\},\qquad |S|\le16p^2.
+\]
+To estimate $\int(e^{N_v}-1)\,d\nu$, expand in nonempty
+subsets of the slots. In each selected slot use
+$(e-1)B_{j,v}$ and in the others $M_j$. Dominating each
+selected term by \eqref{sums} gives
+\[
+ \int(e^{N_v}-1)\,d\nu
+  \le H\left(\prod_j(1+(e-1)s_{j,v})-1\right)
+  \le H(e-1)a_v e^{(e-1)a_v}.
+\]
+On $N_v\ge b$ we have $e^{N_v}-1\ge(1-e^{-1})e^b$
+by integrality. Summing over $v\notin S$ and using
+$\sum_v a_v\le kp$ gives
+\[
+       \nu\{\exists v\notin S:N_v\ge b\}\le CH kp e^{-ck/p}.
+\]
+Here and below positive absolute constants may change.
+
+\paragraph{Keep the frequent translates.}
+Call a tuple good if it avoids both exceptional events.
+If two good tuples differ by a common shift $v$ in all
+coordinates, the zero occurrences in the first give
+$N_v\ge b$ in the second, so $v\in S$.
+Keep the good Fourier coefficients of $F$ to obtain $F_g$
+in $L^2$. Average $\|F_g\|^2$ conditional on
+$\sum x_j=\theta$, using Haar measure on the fiber.
+Orthogonality eliminates all cross terms except within
+a common-translation class. With one good representative
+$\mathbf n$ of each occupied class, the result $U$ is the
+sum over these representatives of
+\[
+       \left\|
+        \sum_{\substack{v\in S\\\mathbf n+(v,\ldots,v)
+                                      \ {\rm good}}}
+             C_{\mathbf n+(v,\ldots,v)} e^{iv\cdot\theta}
+       \right\|^2 .
+\]
+This holds first for finitely many classes and then by
+$L^2$ convergence of the vectors and $L^1$ convergence of
+their squared norms. The Gram matrices on $S$ have summable
+trace. Their sum gives one PSD matrix on $S$.
+
+Writing $\overline g$ for the conditional mean of $g$ on
+the same fiber, we get
+\[
+   \|\overline g-U\|_1
+      \le 2\|F\|_2\|F-F_g\|_2
+      \le C H\sqrt{1+kp}\,e^{-ck/p}
+      \le C H p e^{-c' k/p}
+\]
+by Cauchy--Schwarz and conditional contraction. In the last
+step absorb $\sqrt{1+k/p}$ into a smaller exponential.
+The difference between $f$ and $\overline g$ costs at most
+$\eps$ plus the modulus of continuity of $f$ at $k\delta$.
+This proves Theorem~\ref{chain}.
+
+\heading{The price of large frequencies}
+
+We prove \eqref{lower}. Let $0<\delta\le1$ bound the $L^1$
+error of a sum of squares with $m$ amplitude frequencies.
+Each Fourier coefficient has error at most $\delta$.
+First use the following degree reduction from \cite[Section
+5.2]{closure}. Start each frequency in its own cluster.
+Merge two clusters whenever a difference between them has
+sup norm at most four or equals an internal difference in
+some cluster. At each merge the maximum of four and the
+largest diameter increases by a factor at most three.
+
+At termination erase Gram blocks between clusters. This
+preserves positive semidefiniteness and all coefficients
+in the frequency box of radius four. Every other coefficient
+is retained or deleted in full. Translate each cluster by
+the negative of one of its members and combine coincident
+frequencies. We obtain
+\[
+ V(\theta)=\sum_{a,b\in A}G_{ab}e^{i(a-b)\cdot\theta},
+ \qquad G\succeq0,\quad |A|\le m,\quad
+            \|a\|_\infty\le R=4\cdot3^m .
+\]
+The Fourier support of $h$ lies in the original box.
+Thus the coefficient errors are still at most $\delta$,
+$\tr G\le1+\int h$, and
+$\|V-h\|_\infty\le C(m^2+1)\delta$. At each zero of $h$
+PSD Cauchy--Schwarz gives
+\begin{equation}\label{col}
+ \left|\sum_{a\in A}G_{ab}e^{ia\cdot\theta}\right|
+               \le\sqrt{G_{bb}V(\theta)}\le C m\sqrt\delta .
+\end{equation}
+
+Substitution at the intersection of the three axes could
+cost exponentially in $R$ itself. Instead we extract linear
+conditions on columns of $G$ from jets at real algebraic
+points. We will use the exterior intersection only in an
+\emph{exact} inconsistent system.
+
+\heading{Jets on twelve arcs}
+
+Use the following real analytic arcs $\gamma(t)$ of zeros,
+for $t$ in a fixed open interval about zero.
+\begin{itemize}
+\item On the $Z$ axis take $\theta_1,\theta_2$ independently
+in $\{0,\pi\}$ and $\theta_3=t$.
+\item On the $X$ axis take $\theta_2\in\{0,\pi\}$,
+$\theta_3=-\pi/2+t$ and both branches
+$\sin\theta_1=-3/2+\cos t$, with initial angles
+$-\pi/6,7\pi/6$.
+\item On the $Y$ axis interchange the first two angles in
+the previous four arcs.
+\end{itemize}
+For each arc write $f_a(t)=e^{ia\cdot\gamma(t)}$.
+Take the jet rows $(f_a^{(r)}(0))_{a\in A}$ in increasing
+order, keeping a row exactly when it increases the rank.
+Their final number $q$ equals the dimension of the span of
+the restricted functions by analyticity. Stack the retained
+rows for all arcs in a matrix $J$.
+
+\begin{lemma}\label{jets}
+On each arc the retained orders satisfy
+\[
+                          \sum_{i=1}^q r_i\le5m^2 .
+\]
+The entries of each retained row of order $r$ belong to
+$K=\Q(i,\sqrt3)$. A common denominator at most $\exp(C(r+1))$
+makes them algebraic integers whose conjugates have absolute
+values at most $\exp(Cm(r+1))$.
+\end{lemma}
+\begin{proof}
+On straight arcs these claims follow by Vandermonde on the
+distinct frequencies in the third angle. On a curved arc,
+interchanging the first two coordinates if needed, put
+\[
+  z=e^{it},\quad P=-3/2+(z+z^{-1})/2,\quad
+  Q=\cos\theta_1,\quad W=Q^2=1-P^2,\quad D=iz\,d/dz .
+\]
+The logarithmic derivative is $L_a=i(a_1 DP/Q+a_3)$.
+Write $T_{a,r}=Q^{2r}D^r f_a/f_a$. Starting at one,
+\[
+       T_{a,r+1}=Q^2 DT_{a,r}-2r Q(DQ)T_{a,r}
+                                  +Q^2 L_a T_{a,r}.
+\]
+Since $Q DQ=-P DP$, each $T_{a,r}=A_r+B_rQ$ with
+Laurent degrees at most $2r,2r-1$ in absolute value.
+Indeed suppressing the index $a$,
+\begin{align*}
+ A_{r+1}&=W D A_r+(2rPDP+i a_3W)A_r+i a_1(DP) W B_r,\\
+ B_{r+1}&=W D B_r+((2r-1)PDP+i a_3W)B_r+i a_1(DP) A_r .
+\end{align*}
+The coefficients are Gaussian rationals with denominators
+dividing $8^r$. The sum of their absolute values grows per
+step by at most a factor $C(r+1+R)$. At the center $z=1$,
+$Q=\pm\sqrt3/2$ and $f_a(0)$ is a twelfth root of unity.
+Dividing by $Q^{2r}$ gives the height estimates for all
+$r\le5m^2$, for instance with denominator $2\cdot24^r$.
+
+Take the Wronskian of $q$ of the $f_a$ forming a basis.
+Its order of vanishing is
+$\sum_i r_i-q(q-1)/2$. Indeed elimination of the initial
+jets yields a basis with distinct initial orders $r_i$.
+The leading determinant is a nonzero multiple of the
+Vandermonde in these orders, using falling factorials
+in the derivative rows. In particular the Wronskian is
+nonzero.
+
+From the original determinant factor out the $q$ functions
+and $Q^{-q(q-1)}$. The remaining $A(z)+B(z)Q$ has Laurent
+degrees at most $q(q-1),q(q-1)-1$, respectively. This follows
+by giving $Q$ weight one and reducing pairs of $Q$'s by $W$.
+Its norm $A^2-B^2 W$ is a nonzero Laurent polynomial because
+$W$ has simple zeros, the roots of $z^2-5z+1$ and
+$z^2-z+1$, and therefore is not a rational square. Its
+degree in each direction is at most $2q(q-1)$. Multiplying
+by $z^{2q(q-1)}$ bounds its order at one by $4q(q-1)$.
+The conjugate branch is analytic there, all factors removed
+are nonvanishing, and $z-1$ has order one in $t$. Thus the
+Wronskian order is at most $4q(q-1)$, which proves the lemma.
+\end{proof}
+
+\heading{Inconsistent equations with a controlled residual}
+
+In an unknown complex matrix $G'$ on $A$ impose the following
+linear equations.
+\begin{equation}\label{lin}
+       JG'=0,\qquad G'J^*=0,\qquad
+       \sum_{a-b=v}G'_{ab}=\widehat h(v)
+                \quad(v\in(A-A)\cup\supp\widehat h).
+\end{equation}
+
+\begin{lemma}\label{inconsistent}
+Every candidate $G'$ has a row error of absolute value at
+least $\exp(-C m^4)$ in \eqref{lin}.
+\end{lemma}
+\begin{proof}
+First the system is inconsistent even without positivity.
+The two kernel conditions would express $G'$ as a linear
+combination of $uv^*$ with $u,v\in\ker J$, by projecting
+on both sides. The corresponding functions vanish identically
+on all the arcs by the choice of $J$. Thus $h$ would be a
+linear combination of products $f\overline g$ with both
+factors vanishing there.
+
+With $s_j=\sin\theta_j$, expand each factor as
+\[
+              f=\sum_{I\subseteq[3]} f_I(s)
+                                         \prod_{j\in I}\cos\theta_j
+\]
+by reducing even powers of cosines. On each axis an open
+interval inside the sine cube has all eight sign choices for
+the cosines among the zeros of the factors. For the straight
+arcs use analytic continuation along the free angle. On the
+curved ones take both signs of small $t$ and both branches.
+Sign orthogonality forces every polynomial $f_I,g_I$ to
+vanish on each axis interval, hence identically on each axis
+in the affine coordinates $X,Y,Z$. Every term of every such
+polynomial therefore has degree at least two there. Averaging
+a product over the cosine signs yields
+\[
+               \sum_I f_I(s)\overline{g_I}(s)
+                                      \prod_{j\in I}(1-s_j^2)
+\]
+with the bar conjugating coefficients. This has order at
+least four at $X=Y=Z=0$. The identity for $h$ would hold
+on the cube and hence everywhere as a polynomial identity,
+contradicting the cubic in \eqref{polynomial}.
+
+The $O(m^2)$ equations have coefficients and right-hand sides
+in the fixed number field $K$. Fourier rows have bounded
+heights and denominators. Each selected jet row is repeated
+at most $2m$ times up to conjugation. By Lemma~\ref{jets},
+summing $r+1$ over these occurrences gives $O(m^3)$.
+Clear denominators separately in each row. The product of
+all denominators is at most $\exp(Cm^3)$ and the determinant
+expansion bounds every minor of the augmented system and all
+its conjugates by $\exp(Cm^4)$. Since a nonzero algebraic
+integer has nonzero integer norm, any nonzero minor before
+clearing denominators has absolute value at least
+$\exp(-Cm^4)$.
+
+Take a basis of the coefficient column space from the columns
+and append the right-hand side. The rank increases by one,
+so some square minor on these columns is nonzero. Subtract
+the readings of any candidate from the last column. This
+does not change the minor. Expand along that column, now the
+residual. The cofactor upper bounds and the minor lower
+bound prove the assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{axes}]
+Test \eqref{lin} on $G$ from Section 3. Its Fourier errors
+are at most $\delta$. On an arc let
+$g(t)=\sum_a G_{ab} f_a(t)$ for a fixed column $b$.
+On a fixed real interval $|g|\le Cm\sqrt\delta$ by
+\eqref{col}. On the complex disk of radius $\rho=c/R$,
+$|g|\le Cm$ for sufficiently small absolute $c>0$.
+Indeed the analytic angle branches have bounded derivatives
+on a fixed small disk and real values at zero. The exponentials
+of frequencies bounded by $R$ thus have a uniform bound on
+the smaller disk, and the Gram entries are bounded by trace.
+
+For $1\le r\le5m^2$ take
+\[
+                         u=\rho\,\delta^{1/(4r)}/(4r).
+\]
+At $0,u,\ldots,(2r-1)u$ the Taylor polynomial through order
+$2r-1$ differs from $g$ by at most $Cm\sqrt\delta$ by Cauchy's
+estimate. Interpolate that polynomial at these nodes. This
+bounds
+\[
+        |g^{(r)}(0)|\le Cm\sqrt\delta\,u^{-r}\exp(Cr\log(2r))
+                           \le \exp(Cm^3)\delta^{1/4}.
+\]
+For the first inequality rescale to the integer nodes.
+Each Lagrange denominator has absolute value at least one,
+each coefficient in a numerator has magnitude at most
+$(2r)^{2r}$, and differentiation costs $r!$. The second
+inequality uses $\log R=O(m)$. At order zero use \eqref{col}.
+These are bounds for $JG$, and for $GJ^*$ by Hermitian
+symmetry. Lemma~\ref{inconsistent} forces
+$\delta\ge\exp(-Cm^4)$. This holds for every positive upper
+bound on the error, proving \eqref{lower}.
+
+Combining \eqref{lower} at $m=16d^4$ with
+Theorem~\ref{chain} gives the finite-grid assertion. Indeed
+the lower bound is $\exp(-C_1d^{16})$. For
+$k=\lceil C'd^{18}\rceil$ and $\eps=\exp(-C'd^{16})$
+take $C'$ large enough that the upper bound in
+\eqref{approx} is less than half this. It suffices that the
+mesh error $Lk\delta$ also be less than half the bound.
+\end{proof}
+
+\heading{Words of bounded length}
+
+\begin{proof}[Proof of Corollary~\ref{width}]
+For clarity we record a covering estimate for the rotation
+$\omega$ with circle entries $(2+i)/(2-i)$,
+$(3+2i)/(3-2i)$ and $(4+i)/(4-i)$. Its first
+$O(\rho^{-C})$ powers give a $\rho$-net of the three-torus
+for $0<\rho<1/2$. Indeed the fixed-logarithm form of
+Baker--W\"ustholz \cite{BW} gives
+\[
+          |e^{iv\cdot\omega}-1|\ge c(1+\|v\|_\infty)^{-C}
+                                     \quad(0\ne v\in\Z^3).
+\]
+Use the three fixed logarithms and $\log(-1)$, subtracting
+the nearest period. The last integer coefficient is
+$O(1+\|v\|_\infty)$, and unique factorization in $\Z[i]$
+excludes a relation by the distinct prime norms $5,13,17$.
+For $l=\lceil\rho^{-3}\rceil$ use the trigonometric polynomial
+\[
+                 \prod_{j=1}^3 ((1+\cos x_j)/2)^l .
+\]
+It has Fourier coefficient absolute sum one, mean
+$\gg l^{-3/2}$ by integration on a cube of side $1/\sqrt l$,
+and maximum at most $\exp(-cl\rho^2)$ outside the ball of
+radius $\rho$. For any translate, the average on the first
+$N$ orbit points differs from its mean by $O(l^C/N)$ by
+the geometric sum formula. Taking $N$ a sufficiently high
+polynomial in $1/\rho$ proves the covering estimate for
+small $\rho$, and changing constants covers the whole range.
+
+For the binary law take slots
+\[
+       110\,0^{i_1},\quad 0^{i_2},\quad\ldots,\quad
+                           0^{i_k}1\,0^n ,
+\]
+with the obvious two-slot interpretation. Divide the
+probability by $P[110]\,2^{-1-\sum i_j}\mu^n\kappa$.
+For the one-dependent law use $JG^{i_1}$, intermediate
+$G^{i_j}$ and final $G^{i_k}C(D')^n$, conditioning on
+$J$ and removing the factors $1/m_0$ for each subsequent
+letter, where $m_0$ is the source alphabet size. Divide
+further by $r^n\kappa$. In either case \cite[Sections 4
+and 6]{date} give the entry
+\begin{equation}\label{word}
+    h\big((\textstyle\sum i_j)\omega\big)
+       +a^n\big(\kappa^{-1}-h\big((\textstyle\sum i_j)\omega\big)\big)
+\end{equation}
+with $a=\lambda/\mu$ or $a=1/r$, respectively, in $(0,1)$.
+
+For the aligned code apply \cite[Section 10]{date} with
+the initial marker in the first slot and each coded letter
+and its following marker in its original slot. All entry
+scalings separate by slots and so preserve width.
+
+Take the $k,\eps$ of Theorem~\ref{axes} and use a net of
+radius $\rho$ with $\rho k\operatorname{Lip}(h)\le\eps$,
+choosing $\log(1/\rho)=O(d^{16})$. Take $n=O_P(d^{16})$
+so that the second term of \eqref{word} is at most $\eps/2$.
+Even a further error $\eps/2$ on those scaled entries would
+still contradict Theorem~\ref{chain} at width $d$, by the
+choice of $C'$ there, increasing it if necessary. The
+covering estimate gives the stated word length bound.
+Allowing empty slots shows monotonicity in $k$, so the
+result gives $w_k^{\cp}\gg_P k^{1/18}$. The upper bound
+is \cite[Sections 8 and 10]{date}.
+
+Finally allocate to each slot as many opportunities as its
+longest word uses and pad every shorter word with visible
+waits inside its slot. The total length is bounded by the
+same estimate, since choices are independent across slots.
+The resulting word table is the original table times a
+single constant $2^{-N}$ at that total length $N$. Any
+dated device for that horizon factors the table by grouping
+slots. Larger horizons work by adding more waits. Inverting
+the length estimate proves the corollary.
+\end{proof}
+
+\paragraph{Checks and limits.}
+The script \texttt{sparse\_chains.py} checks Choi inequalities,
+fiber averages and calibrated masses at finite phases.
+The script \texttt{sparse\_jets.py} checks the recurrences,
+adapted orders, cluster mergers and the exterior obstruction
+on small sets of frequencies. The polynomial lower bound uses
+Kraus products and makes no quantitative claim for merely
+positive updates. Determining the sharp exponent and the
+shortest detecting words are separate questions.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{cuts} Jason Gray mathematics programme,
+\emph{When finite experiments fit one memory},
+\texttt{many-cuts.tex}, Sections 1--3.
+\bibitem{date} Jason Gray mathematics programme,
+\emph{What a quantum clock can hide},
+\texttt{date.tex}, Sections 2--4 and 6--10.
+\bibitem{closure} Jason Gray mathematics programme,
+\emph{The cost of approaching a missing quantum memory},
+\texttt{closure.tex}, Section 5.2.
+\bibitem{BW} A.~Baker and G.~W\"ustholz,
+\emph{Logarithmic forms and group varieties},
+J. Reine Angew. Math. \textbf{442} (1993), 19--62.
+\end{thebibliography}
+\end{document}

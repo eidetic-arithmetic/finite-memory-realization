@@ -1,0 +1,941 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.03in,headheight=15pt,headsep=18pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,xcolor,fancyhdr}
+\definecolor{sea}{HTML}{00665F}
+\definecolor{ink}{HTML}{153750}
+\usepackage[colorlinks=true,allcolors=sea]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\heading}[1]{\section[#1]{\color{ink}#1}}
+\newcommand{\papertitle}[3]{%
+\hypersetup{pdftitle={#1},pdfauthor={Jason Gray mathematics programme}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea}FINITE INFORMATION}
+\fancyhead[R]{\small\sffamily\color{ink}#2}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\thispagestyle{plain}
+\noindent{\small\sffamily\bfseries\color{sea}FINITE INFORMATION\hfill #3}\par
+\medskip
+\noindent{\LARGE\bfseries\color{ink}#1}\par
+\smallskip\noindent{\large Jason Gray mathematics programme}\par
+\bigskip}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{1.1em}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\spanR}{\operatorname{span}_{\mathbb R}}
+\newcommand{\PSD}{\operatorname{PSD}}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\calW}{\mathcal W}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\calC}{\mathcal C}
+\newcommand{\TW}{\operatorname{tw}}
+\newcommand{\cp}{\mathrm{cp}}
+\newcommand{\cl}{\mathrm{cl}}
+\newcommand{\pos}{\mathrm{pos}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\T}{\mathbb T}
+\newcommand{\supp}{\operatorname{supp}}
+\begin{document}
+\papertitle{When finite experiments fit one memory}{Words, slots and clocks}{REALIZATION}
+
+\noindent\textbf{Abstract.}
+We characterize the least stationary memory of any stationary
+process by finite tables of words split into many pieces.
+Each piece can be as short as the empty word. A common width
+for all such tables gives one stationary instrument of exactly
+that width, with no compatibility assumption between experiments.
+Already two options at a slot, advance the source or wait,
+suffice to extract the instrument. The result holds for classical,
+positive and completely positive updates. With prescribed lengths
+the classical answer can be smaller even on three-dimensional,
+one-dependent laws. Conversely on the size-19 positive family,
+two cuts alone recover the full undecidability of quantum
+realization, with all three lengths prescribed in advance.
+
+\heading{What is measured at a cut?}
+
+Fix a stationary law $P$ on a finite alphabet $\Sigma$.
+Write $P[w]$ for a word probability including $P[\varnothing]=1$.
+For $k\ge2$ choose any finite lists of words $\mathcal L_j$.
+The experiment has table
+\begin{equation}\label{table}
+          P[w_1w_2\cdots w_k],\qquad w_j\in\mathcal L_j .
+\end{equation}
+A factorization of width $d$ assigns positive columns to the first
+list, positive linear functionals to the last list, and a map to
+each word in each intervening list. For the indicated choices the
+column is passed through the maps in order and evaluated by the
+functional. There is a space of size at most $d$ at each cut. We
+consider three conventions throughout.
+\begin{itemize}
+\item Classical columns are nonnegative vectors and the maps are
+nonnegative matrices. Size is the number of entries in the column.
+\item Positive columns are complex Hermitian positive semidefinite
+(PSD) matrices. Size is matrix order. The maps preserve positivity.
+\item Quantum columns have the same cone and the maps are completely
+positive (CP), meaning positive after tensoring with every identity.
+\end{itemize}
+Maps on Hermitian parts extend complex-linearly. No stochastic
+normalization is required of the factors. For two lists these
+are respectively nonnegative rank and complex PSD rank, with the
+last two conventions giving the same test.
+
+In each convention let $w_k$ be the supremum of the least widths
+over all such lists. Let $u_k$ use only lists in which every word
+at position $j$ has a prescribed length $n_j$. The lengths may
+be chosen anew in each experiment. Put $D$ equal to the least
+size of a stationary generator of $P$ with the chosen maps.
+Such a generator uses one initial state of mass one and one map per
+letter. Their sum preserves mass and fixes the initial state.
+Mass is the sum of coordinates or trace. Let $D_{\rm date}$ be
+the least common width for exact generation of finite horizons,
+allowing a new initial state, spaces and maps at each horizon
+and date. Infinite values are allowed. We can require preservation
+of mass in sum at each step, or require agreement on the terminal
+word probabilities alone, as proved below.
+
+\begin{theorem}[Word and date criteria]\label{criterion}
+For each of the three conventions and every stationary law,
+\begin{equation}\label{eq1}
+         D=\sup_{k\ge2} w_k,\qquad
+         D_{\rm date}=\sup_{k\ge2}u_k .
+\end{equation}
+In the first supremum it is enough to use the same list
+$\Sigma\cup\{\varnothing\}$ everywhere. In the second it is
+enough to use $\Sigma$ everywhere. In particular, for the
+stationary law $P^\circ$ obtained by independently replacing
+each opportunity to read a letter by a visible wait with
+probability $1/2$, without advancing the source during a wait,
+\[
+                 D(P)=D_{\rm date}(P^\circ)=D(P^\circ).
+\]
+\end{theorem}
+
+\begin{theorem}[Period]\label{period}
+Use a minimal real presentation $P[w]=\tau M_we$ of finite
+rank, with $M_{uv}=M_vM_u$. Suppose there is a nonempty word
+acting as a positive scalar times the identity. Let $g$ be the
+greatest common divisor of the lengths of all such words.
+Then in each convention
+\[
+             D_{\rm date}(P)\le D(P)\le gD_{\rm date}(P).
+\]
+In particular a single neutral letter gives equality.
+\end{theorem}
+
+No measure-theoretic regularity or lower bound on the word
+probabilities is needed. The quantifier on $k$ matters.
+An independent bound at a single cut only tests a simultaneous
+factorization of the past and future. Each extra cut forces
+some of those states to pass through the same next map.
+Section~\ref{sec:static} shows that just one additional cut
+can already make the existence question recursively enumerable
+complete on a promised family. Section~\ref{sec:classical} shows
+that having some finite width separately at every $k$ is weaker
+than a common bound.
+
+\heading{One system of coordinates for each date}
+
+\paragraph{Terminal data suffice.}
+Take any factorization for a prescribed list of all single-letter
+slots. Start with a scalar space at date zero, using the first
+columns as maps from this space. Use the last functionals as maps
+to a terminal scalar space. These end maps are CP in the quantum
+case. The sole total-mass requirement is that the terminal masses
+sum to one.
+
+Work backwards, setting the terminal effect equal to one and
+$F_t=\sum_i T_{t,i}^*(F_{t+1})$ at date $t$. Here $T_{t,i}$
+is the map to the next date. The initial effect is one.
+Change columns at each date to $F_t^{1/2}X F_t^{1/2}$ on its
+support. To define the new maps, undo this congruence there,
+apply the given map and use the next congruence. This gives
+mass preservation in sum. It also intertwines on the original
+space. Indeed after the next congruence the map kills each
+rank-one PSD input from $\ker F_t$ by positivity and the
+trace identity. It kills the mixed entries as well, by testing
+$(v+s w)(v+s w)^*$ for every complex $s$ and $w$ in that
+kernel, against arbitrary positive effects. Congruences preserve
+complete positivity. For vectors use the diagonal version,
+multiplying coordinates by their corresponding future masses.
+This proves the assertion about terminal data, and gives
+$\sup u_k=D_{\rm date}$ by grouping successive maps in the other
+direction.
+
+\paragraph{Minimal coordinates.}
+If $D_{\rm date}=d<\infty$, the rank of $(P[uv])_{u,v}$ is at
+most $d^2$, or $d$ classically. Indeed one may include arbitrary
+shorter rows and columns at one cut by summing over initial
+padding of rows by stationarity, and final padding of columns
+by consistency. Take a minimal presentation, with the word
+columns $M_we$ spanning the state space and the rows $\tau M_w$
+spanning its dual. One construction takes the span of functions
+$v\mapsto P[wv]$ and shifts the argument by a letter. Then
+\[
+      \tau e=1,\quad M=\sum_i M_i,\qquad
+                      Me=e,\qquad \tau M=\tau .
+\]
+Choose an integer $a$ large enough that columns and rows of
+lengths at most $a$ already span. At every exact length at
+least $a$ each list still spans by the two identities.
+
+Take a finite date-dependent instrument of horizon $N$.
+At $a\le t\le N-a$ let $W_t$ be the real span of all columns
+$X_w$ reached at date $t$. There is an onto map
+\begin{equation}\label{pi}
+                \pi_t:W_t\to\R^r,\qquad X_w\mapsto M_we ,
+\end{equation}
+where $r$ is the linear rank. Every relation among the columns
+holds upon testing by each future word of length at most $a$,
+so observability makes the assignment well defined.
+The mass on $W_t$ is $\tau\pi_t$. For each word $u$ taking
+one such cut to another, its map sends the first span into the
+second and induces $M_u$ on the quotient.
+
+\begin{lemma}[Compact coordinates]\label{compact}
+On each such cut there is a change of coordinates preserving
+the chosen class of maps, in a space of size $p_t\le d$, such that
+\begin{enumerate}
+\item $I\in W_t$ and $\tau\pi_t(X)=\tr X/p_t$ there, with the
+diagonal convention classically,
+\item the maps $\pi_t$ are uniformly bounded, and every limit
+of the pairs $(W_t,\pi_t)$ at fixed size and span dimension
+has an onto quotient and a positive lift of $e$,
+\item any positive multiple of a word map between such cuts has
+operator norm at most $C$ times the norm of its induced map.
+\end{enumerate}
+The constant depends on the law, its coordinates and $d$.
+\end{lemma}
+\begin{proof}
+First restrict to the joint support of the reached columns.
+This contains a positive definite sum of them, so positivity
+ensures each letter map takes the whole supported space into the
+next. On the trace-one PSD section of $W_t$ take a determinant
+maximizer $\sigma_t$. It is positive definite there. The derivative
+of log determinant in every direction in $W_t$ of trace zero
+vanishes, giving
+\[
+            \tr(\sigma_t^{-1} X)=p_t\tr X
+                           \qquad(X\in W_t).
+\]
+Conjugate by $\sigma_t^{-1/2}$ and transport the maps.
+This proves the first part using the same letters $W_t,\pi_t$
+for the new coordinates.
+
+For $X\succeq0$ in the span, each of a fixed spanning list of
+tests $\tau M_v\pi_t(X)$ lies in $[0,\tr X/p_t]$ by the original
+instrument. This bounds the quotient on $I\pm X$ for every
+Hermitian $X\in W_t$ of operator norm at most one. Use an
+orthogonal projection onto $W_t$ to view the quotient as an
+ambient map. These pairs are precompact in fixed dimensions.
+For each member $M_ve$ of a fixed spanning list of columns,
+sum the reached columns whose words end in $v$.
+This gives a positive lift at every cut with normalized trace
+$P[v]$ by stationarity, so the lifts are bounded. The same
+holds for $e$. Thus the properties persist at every limit.
+
+Finally a map $T$ as in the lemma, inducing $h$, has
+\[
+       \|T\|\le\|T(I)\|\le\tr T(I)=p_{t'}\tau h\pi_t(I)
+                                                \le C\|h\|.
+\]
+The first inequality uses $-I\le X\le I$ on the Hermitian unit
+ball. The diagonal arguments give the vector case.
+\end{proof}
+
+\heading{Returning to a cut}
+
+A useful version of the recurrence argument concerns a collection
+of desired quotient maps that need not be letter maps.
+
+\begin{proposition}[Simultaneous lifts]\label{simultaneous}
+Suppose $D_{\rm date}\le d$ and let $\mathcal B$ be a countable
+set of endomorphisms of the minimal real state space.
+Suppose every finite part of $\mathcal B\cup\{I\}$ can be
+approximated to arbitrary accuracy by positive multiples of word
+maps, using the same positive word length for the whole finite
+part. The length may depend on the accuracy.
+Then in some size $p\le d$ there are a real subspace $W$
+containing $I$ and a surjection $\pi:W\to\R^r$ with
+$\tr/p=\tau\pi$, with a positive lift of $e$, and with one
+lift $T_h$ of every $h\in\mathcal B$. Each lift is an ambient
+map of the chosen class preserving $W$ with $\pi T_h=h\pi$ there.
+\end{proposition}
+\begin{proof}
+Fix a finite list and a precision. Cover the compact closure
+of the pairs of Lemma~\ref{compact} by finitely many sets
+of diameter below that precision, each at fixed matrix and span
+dimensions. Let $b$ exceed the number of sets.
+Approximate the list and the identity at a common length $l$
+so well that one chosen approximation followed by up to $b$
+identity approximations still has the requested precision.
+This uses continuity of finitely many products.
+
+Use $b$ interior cuts separated by $l$ in a sufficiently long
+experiment. Two lie in one set. Between these same two cuts
+realize each requested approximation with identity padding as
+above. All resulting maps are bounded by the lemma for each
+fixed target. Increase the finite lists and send the precision
+to zero. By a diagonal subsequence the two endpoint pairs
+converge to one pair and every requested ambient map converges.
+The cones of admissible maps are closed. For an element of the
+limiting span take its orthogonal projections onto the initial
+spans and pass to the limit in the intertwining identities.
+This proves the assertion.
+\end{proof}
+
+\paragraph{From lifts to a stationary instrument.}
+Suppose the conclusion holds for the letter actions $M_i$.
+In the notation of the proposition let $\rho$ be a positive lift
+of $e$, and $T=\sum_i T_i$. Then the original masses are obtained
+using $\tr/p$ since the maps intertwine. Moreover $T$ is power
+bounded. Indeed $T^nI\succeq0$ has constant trace by
+$\tau M^n=\tau$. Hence the Ces\`aro means of $T^n\rho$ and of
+$(T^*)^n(I/p)$ converge to a fixed positive column $\rho_*$ and
+fixed positive effect $F$ respectively, by finite-dimensional
+Jordan form.
+We have $\pi\rho_*=e$ and $F$ agrees with $\tr/p$
+as a functional on $W$. Use the support and change of mass
+from Section 2 with this same $F$ at every date. This gives
+a stationary instrument of size at most $p$.
+
+\begin{proof}[Proof of Theorem~\ref{period}]
+A stationary generator is available at every finite horizon.
+For the other direction suppose $D_{\rm date}=d<\infty$.
+All sufficiently large multiples of $g$ are lengths of neutral
+words. Indeed a finite list of neutral lengths has gcd $g$.
+After division by $g$, their nonnegative combinations cover
+every residue modulo the first length since they generate the
+whole finite cyclic group.
+
+In arbitrarily long experiments consider tuples of the compact
+data of Lemma~\ref{compact} at $g$ consecutive cuts. Choose
+two tuples arbitrarily close, starting at dates $t,t'$ at
+distance a sufficiently large multiple of $g$. This follows by
+taking many tuples with a fixed sufficiently large multiple as
+their spacing. Retain the first $g-1$ one-letter transitions
+of the first tuple. From date $t+g-1$ to $t'$ use each requested
+letter together with a neutral word of length $t'-t-g$,
+dividing out its positive scalar. These maps all have bounded
+norm by the lemma. Passing to a limit gives $g$ spaces and
+quotients with letter maps cycling through them and realizing
+$M_i$ at each step.
+
+Take their direct sum, discarding off-diagonal input blocks in
+the matrix cases. On the direct sum of the spans use the sum of
+the quotient maps and as mass use the sum of the normalized
+traces of the blocks. The same averaging argument applies since
+this mass is strictly positive on the ambient positive cone off
+zero, and the block identity is in the span. Start at a lift
+of $e$ in any block. The resulting size is at most $gd$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{criterion}]
+A stationary generator of size $D$ gives all factorizations by
+composition. Using only the alphabet and the empty word at each
+slot gives exactly the length-$k$ table of $P^\circ$, multiplied
+by $2^k$. A common width thus gives $D_{\rm date}(P^\circ)$ at
+most this width by Section 2. The wait has minimal action $I/2$
+by observability, so Theorem~\ref{period} gives one stationary
+instrument of that size for $P^\circ$.
+
+Use twice its ordinary letter maps to generate the original law,
+with the same initial state. They have the required word masses.
+To see the normalization directly, restrict to the joint support
+of the reached columns. Their span contains a positive definite
+sum, and every power of the sum of the new letter maps preserves
+mass on that span. Power boundedness follows by order comparison
+with that positive definite sum. Apply the preceding averaging
+argument, using stationarity of $P$ to preserve all the word
+probabilities when averaging the initial state.
+In the other direction a stationary generator of $P$ gives one
+for $P^\circ$ by halving each map and adding $I/2$.
+This proves all the equalities.
+\end{proof}
+
+\begin{corollary}[Balanced words]\label{balanced}
+Suppose $D_{\rm date}\le d$ and $g_i$ are positive scalar
+multiples of the invertible $M_i$. If every $g_i^{-1}$ lies in
+the closure of the normalized word semigroup generated by the
+$g_i$, the conclusion of Proposition~\ref{simultaneous} holds
+simultaneously for the subgroup of products with equal numbers
+of generators and inverses.
+\end{corollary}
+\begin{proof}
+Represent each target by such an expression. Append cancelling
+pairs until every expression, including the identity, has the
+same number of inverse occurrences of each generator separately.
+Then the total number of positive occurrences is also the same.
+Use at least one cancelling pair if needed. Replace each inverse
+by a sufficiently close positive word, making the same choice
+at each occurrence. The lengths are equal as required.
+\end{proof}
+
+\paragraph{Finite tests and their quantifiers.}
+For rational data at fixed $d$, each finite factorization question
+is decidable by real quantifier elimination. The stationary question
+at this $d$ is also decidable directly. Impose a fixed instrument
+and equality of word masses through lengths strictly below the
+sum of the given and candidate linear dimensions. The direct
+sum reachable span has stabilized by then. Thus when the test
+fails, searching successive slot counts in Theorem~\ref{criterion}
+finds a finite obstructing experiment. There is no request that
+the same dimension work for every input presentation.
+
+\heading{Two cuts can force the quantum obstruction}\label{sec:static}
+
+We give a two-sided version of the analytic section argument
+of \cite[Section 7]{fair} for a three-piece table. Let $\theta,s$
+vary in one torus and $t,\phi$ in another. Let $f$ be a
+nonnegative real trigonometric polynomial on their product.
+Use finite subarrays with first index $\theta$, middle index
+$(s,t)$ and last index $\phi$ of
+\begin{equation}\label{translate}
+                         f(\theta+s,t+\phi).
+\end{equation}
+
+\begin{lemma}[Two-sided translation]\label{twosided}
+If these arrays have bounded quantum widths, $f$ is locally a
+sum of real analytic squares at every point.
+\end{lemma}
+\begin{proof}
+Write a finite factorization as
+$\tr Z_\phi\, T_{s,t}(Y_\theta)$ with CP middle maps.
+Choose a basis of the real span of the first PSD factors from
+these factors, maximizing absolute volume, and do the same
+independently for the last factors. Each coefficient of a
+represented factor in the chosen basis has absolute value at
+most one by determinant replacement. Thus each factor lies
+between zero and the sum of its basis.
+
+On each side compress to the support of that sum and conjugate
+so it becomes the identity there. Transform the CP maps by
+the inverse input and output congruences and the corresponding
+corner operations to keep all pairings unchanged. Both factor
+families are now bounded by the identity, and
+\[
+            \tr T_{s,t}(I)\le d^4\sup f
+\]
+by summing over at most $d^2$ chosen rows and columns on each
+side at width $d$.
+The left side is the trace of its positive Choi
+matrix. Pad by zeros to the common size. These bounds prove
+both stability of the finite shape under bounded entrywise
+limits and existence of simultaneous factors for the entire
+array by compactness and the finite intersection property.
+Zero arrays are immediate.
+
+For the first factors, choose finitely many of the tests
+$T_{s,t}^*Z_\phi$ spanning all of them. A matrix $Y=VV^*$ realizing
+the required pairings against these tests exists at every $\theta$.
+The equations in circle coordinates and real and imaginary parts
+of $V$ are semialgebraic. Stratify the solution set into finitely
+many analytic semialgebraic manifolds. Some stratum projects
+submersively at a point by Sard's theorem, since the projection
+covers the torus. Thus there is a local analytic choice $V(\theta)$
+near some $\theta_0$. It has all required pairings by linearity.
+Replace the first factors on this neighborhood by these analytic
+Grams. Now perform the same construction on the last factors
+using the modified tests $T_{s,t}(Y_\theta)$. Their pairings are
+still precisely the prescribed values, so the same argument gives
+$Z_\phi=W(\phi)W(\phi)^*$ near some $\phi_0$.
+
+To examine any specified point $(u,v)$ take $s=u-\theta_0$,
+$t=v-\phi_0$. Keeping this middle map fixed, a Kraus list $K_j$
+gives, on the product of the two patches,
+\[
+                f(\theta+s,t+\phi)
+                 =\sum_j\|W(\phi)^*K_j V(\theta)\|_{\rm HS}^2 .
+\]
+This is the required sum of real analytic squares. The order of
+the two substitutions ensures the new factors pair correctly
+also where both have changed.
+\end{proof}
+
+\begin{theorem}[One cut versus two]\label{nineteen}
+On the rational size-19 positive family of \cite[Theorem 1.1]{static},
+the following conditions on the parameter are equivalent.
+\begin{enumerate}
+\item The compact fraction set misses the matching equation.
+\item A finite stationary quantum instrument exists.
+\item The widths of all finite-date CP experiments are uniformly
+bounded, with maps allowed to depend on the date and the horizon.
+\item The three-block quantum widths $u_3$ are finite.
+\end{enumerate}
+Even requiring equal lengths for all three blocks in the last
+condition gives the equivalence. Thus the two new decisions
+on the indicated dyadic parameters are recursively enumerable
+complete. The processes are stationary, one-dependent and
+arbitrarily close to uniform at every history, with a single
+global PSD factorization of size 19. The same decision conclusions
+hold for the binary coding of \cite[Section 7]{static} with its
+fixed enlarged bounds and finite dependence.
+\end{theorem}
+\begin{proof}
+The first implication is the construction in
+\cite[Section 5]{static}. The next two are immediate by grouping.
+For the last implication suppose there is a match. We recall the
+necessary letters and parameters to specify the finite experiment.
+All named letters have their common weight $\lambda$ removed.
+A reset $J_\star$ and tile word $V_b$ prepare fractions
+$(p_b,q_b)$ converging to $(p_*,q_*)$ with $p_*=L_t(q_*)$.
+They start the phase at zero. The rotation $G$ adds $\omega$
+at stage one, and acts by the negative rotation at stage two.
+The switch $P'$ takes the first stage to the second. The test $C$
+moves the second to the two tails. The letter $D'$ multiplies
+the high tail by $r'>1$, leaving both earlier stages and the low
+tail unchanged. We use primes to distinguish letters and parameters
+from the law and dimension.
+
+Take independent nonnegative integers $i,j,k,l$ in finite lists.
+Use three consecutive blocks
+\[
+         J_\star\,V_b\,G^i,\qquad
+                 G^j P' G^k,\qquad G^l C (D')^n ,
+\]
+where $J_\star$ denotes the same fixed seed reset for
+all entries, independent of the exponent $j$.
+Make all three lengths equal by inserting as many copies of
+$D'$ as needed after the reset in the first block and before
+the displayed tests in the second and third. They act as the
+identity at those stages.
+
+Remove the common powers of $\lambda$, divide by the mass of
+the unscaled preparation and by $(r')^n$. The high tail now
+has coefficient one and the low tail coefficient $(r')^{-n}$.
+Thus by \cite[Section 4, equation (6)]{static}, sending $n$
+and then $b$ to infinity gives
+\[
+ \frac{\alpha}{3d_{p_*,q_*}}\,
+     H\big(\sin((i+j)\omega),\sin((k+l)\omega)\big),
+ \qquad H(x,y)=y^{\mathsf T}\mathcal B(xx^{\mathsf T})y .
+\]
+Here $\alpha,d_{p_*,q_*}>0$ and $\mathcal B$ is the three-by-three
+Choi positive map of \cite[Section 3]{static}. Both phases range
+over $\T^3$ by closure, independently in all four indices.
+All rescalings are common or factor by block. The compactness
+argument in Lemma~\ref{twosided} and density give its hypothesis
+for the corresponding trigonometric polynomial.
+Its leading form at zero would make $H$ a sum of real squares.
+
+To recall the contradiction, the quartic has diagonal monomials
+$x_i^2 y_i^2$, the three cyclic $x_i^2 y_{i+1}^2$ and terms
+$-2x_i x_j y_i y_j$ for $i<j$. Every top quadratic amplitude must
+be bilinear by the two coordinate spaces where $H$ vanishes.
+The absent mixed squares force their monomials to be absent in
+each amplitude. Hence the coefficient vectors of the three
+$x_i y_i$ must be unit vectors with every pair having inner
+product $-1$, which is impossible. This proves the equivalence.
+
+The dyadic parameter conclusion follows from
+\cite[Theorem 1.1]{static}. For the fixed-length binary code
+there, the exact cylinder identity is
+\[
+  P_{\rm bin}[11 c_{i_1}11\cdots c_{i_n}11]
+                  =2^{-2}(m2^{-L})^n P[i_1\cdots i_n].
+\]
+Encode each source block by concatenating its $c_i11$ and put
+the initial $11$ on the first. Choose the middle source length
+one larger than the two others using $D'$ as before. The binary
+end blocks can then be padded to the middle length by summing
+over arbitrary bits at the two exterior ends, using stationarity
+and consistency. This preserves the factor width. In the other
+direction the binary coding carries a finite stationary quantum
+instrument to one by the single-register implementation in
+\cite[Section 7]{static}.
+\end{proof}
+
+\heading{A bounded clock with no finite stationary chain}\label{sec:classical}
+
+The equality in Theorem~\ref{criterion} can use arbitrarily
+many cuts in an essential way. We give a sharp three-dimensional
+case. We also quantify how many extra states those cuts require.
+
+\begin{theorem}\label{classical}
+For any $\eta>0$ there are rational full-support stationary
+one-dependent laws on seven symbols with linear rank three and
+all next-letter probabilities in $[(1-\eta)/7,(1+\eta)/7]$,
+such that classically
+\[
+       D_{\rm date}=3,\qquad
+       w_k=\Theta_P(\sqrt k),\qquad D=\infty .
+\]
+A stationary qubit instrument suffices. For the lazy version,
+the minimum classical width at a fixed horizon $N$ is unbounded
+as $N$ grows.
+\end{theorem}
+
+\begin{proof}
+Use coordinates $(a,x)$ with $x\in\R^2$, mass $a$, initial
+$(1,0)$, and a rational planar rotation $R$ of infinite order,
+for instance cosine $3/5$, sine $4/5$. Write $v=(1,0)$ in
+the plane. Take rational $0<\eps<\min(1/4,\eta)$.
+The first three letters, displayed before division by seven, are
+\[
+   G(a,x)=(a,Rx),\quad J(a,x)=(a,av),\quad
+                     C(a,x)=(a+\eps x_1,0).
+\]
+Four identical letters use the residual
+\[
+                   S(a,x)=(4a-\eps x_1,-Rx-av)/4.
+\]
+Their sum with the other three gives the required reset after
+division. For $a=1$, each disk $|x|\le s$, $1\le s\le2$,
+is invariant under the normalized actions. For $S$ the image
+even has radius at most $3/(4-2\eps)<1$. On the unit disk
+all mass bounds follow. The columns after $J$ and its rotations
+span all three coordinates, as do the rows using rotations
+followed by $C$. Thus the rank is three.
+
+At date $t$ use the vertices of an equilateral triangle of
+circumradius two centered at zero and rotated by $R^t$.
+It contains the unit disk. Each of the four types maps this
+triangle into the next after normalization. Decompose the images
+of its vertices by barycentric coordinates and multiply by the
+respective letter masses. This is an exact classical instrument
+with a clock. The one-cut linear rank gives the matching lower
+bound. The stationary obstruction also follows immediately from
+$J G^n C$. Its rescaled probability is $1+\eps\cos(n\theta)$,
+where $\theta$ is the rotation angle. In a fixed nonnegative
+realization restrict the rescaled $G$ to coordinates on contributing
+paths. Its spectral radius is at most one since the readings are
+bounded and every retained coordinate can be reached and tested
+by fixed paths with positive weights. Indeed concatenating these
+paths bounds each entry of each power. Its unit eigenvalues are
+roots of unity by Perron--Frobenius on irreducible components,
+inconsistent with a nonconstant irrational rotation.
+
+For a qubit use the Bloch disk with coordinates on two Pauli
+matrices, and let $\mathcal R$ send each input to the maximally
+mixed state times trace. Use a unitary for $G$, a pure preparation
+for $J$, and the effect $I+\eps X$ followed by maximally mixed
+preparation for $C$, with $X$ the first Pauli direction.
+The Choi matrix of $7\mathcal R-C-J$ dominates
+\[
+                 D_0=I\otimes[(3-\eps/2)I-|v\rangle\langle v|],
+\]
+where $|v\rangle$ is the prepared pure state. The Choi matrix
+of $G$ is $ww^*$ with output marginal $I$. Thus
+$w^*D_0^{-1}w=1/(2-\eps/2)+1/(3-\eps/2)<1$. This proves complete
+positivity of the residual. The normalized sum is the reset.
+
+For the $k$-block upper bound, take regular $d$-gons. Start with
+the unit disk. At each of the first $k-1$ cuts replace the disk
+of the previous radius by a circumscribed polygon, giving a new
+outer radius enlarged by $\sec(\pi/d)$. For $d=O(\sqrt k)$ with
+a sufficiently large absolute constant all radii are at most
+two. The entire input word of a block takes the previous vertices
+into the previous disk after normalization, since every letter
+preserves that disk. Use any convex decompositions in the new
+polygon multiplied by the word mass. Use ordinary word readings
+at the last block. This gives the upper bound without dependence
+on the word lengths.
+
+For the lower bound take the first block $JG^{i_1}$, the last
+$G^{i_k}C$, and the intervening blocks $G^{i_j}$.
+Remove the powers of seven, which separate by block. By density the resulting entries approximate
+the values on any finite product grid of the function
+\[
+                  1+\eps\cos(\theta_1+\cdots+\theta_k).
+\]
+A width $d$ nonnegative factorization gives a sum of at most
+$d^{k-1}$ nonnegative product arrays by summing over the inner
+indices. This remains true at the limit since after normalization
+to a probability table the mixtures of a fixed number of product
+distributions form a compact set.
+
+Take the angles uniform on a grid of $n$th roots with $n\ge3$.
+The displayed density has mean one and
+$\mathbb E\exp(i\sum \theta_j)=\eps/2$ under the resulting law.
+In a product component let $a_j$ be the modulus of the first
+moment of the $j$th unit vector. Then the mixture average of
+$\prod a_j$ is at least $\eps/2$. A fraction at least $\eps/4$
+by weight has $\prod a_j\ge\eps/4$, hence
+\[
+                    \sum_j(1-a_j)\le\log(4/\eps).
+\]
+In each such component center every coordinate at the argument
+of its first moment. The expected sum of squared chord distances
+is $2\sum(1-a_j)$. Arc distance on the circle is at most $\pi/2$
+times chord distance. Markov's inequality therefore puts at
+least half the mass in a ball of fixed radius $C_\eps$ in the
+product Euclidean metric on the torus.
+
+The union of at most $d^{k-1}$ such balls carries probability at
+least $\eps/8$. Its density relative to the uniform grid is at
+most $1+\eps$. The grid measure of each ball is bounded by the
+normalized volume of a Euclidean ball of radius
+$C_\eps+\pi\sqrt k/n$, by adjoining the grid cells and projecting
+from $\R^k$. Take $n\ge k+3$ and use the volume formula and
+Stirling's estimate. This gives
+\[
+          \eps/8\le(1+\eps)d^{k-1}
+                             (C'_\eps/\sqrt k)^k ,
+\]
+proving the lower bound. The lazy assertion is now
+Theorem~\ref{criterion}, since widths are nondecreasing by
+restriction of instruments.
+\end{proof}
+
+\heading{The length cost of a visible wait}
+
+Write $d_N$ for the least classical width at horizon $N$ for
+the lazy version of the law just constructed. Replace the rational
+rotation by any angle $2\pi\lambda$ with $\lambda$ irrational.
+All preceding arguments still apply except the rationality
+assertion. Let $\|z\|_{\Z}$ denote distance to the nearest integer.
+
+\begin{theorem}\label{bad}
+If $\inf_{q\ge1}q\|q\lambda\|_{\Z}>0$, then
+\[
+                         d_N=\Theta_{\lambda,\eps}(N^{1/3}).
+\]
+For every irrational $\lambda$ the same order holds at $N=q^3$
+along the continued fraction denominators $q$ of $\lambda$, with
+constants independent of the angle.
+\end{theorem}
+
+\begin{proof}
+For any such denominator $q$, choose the nearest numerator $p$.
+The basic approximation bound gives
+$|2\pi\lambda-2\pi p/q|\le2\pi/q^2$.
+Use regular polygons with $d$ vertices, $d$ a multiple of $q$,
+in a fixed orientation. To contain the rotated vertices of one
+polygon in the next of circumradius enlarged by $s$ it suffices
+to have
+\[
+            s\ge\frac{\cos(\pi/d-\xi)}{\cos(\pi/d)},\qquad
+      \xi=\frac{2\pi}{d}\|d\lambda\|_{\Z}\le\frac{\pi}{d}.
+\]
+This follows by testing the two supporting lines at either
+side of a vertex. Choose the displayed ratio, so
+$\log s\le C\|d\lambda\|_{\Z}/d^2$ for $d\ge3$.
+Waits preserve the earlier polygon, and all letters except
+$G$ map the disk of radius two into the unit disk.
+Starting with circumradius $\sec(\pi/d)$ therefore suffices as
+long as $s^N\sec(\pi/d)\le2$. For $d=h q$ we have
+$\|d\lambda\|_{\Z}\le h/q$. Thus at $N=q^3$ a large enough
+fixed integer $h$ suffices. More generally this works at
+$N\le C_0q^3$ with $h$ chosen in terms of $C_0$.
+
+For the reverse bound take $k=\lfloor N/(q+1)\rfloor$ and
+use the preceding blocks with each exponent ranging from zero
+to $q-1$, filling each block to length $q+1$ by visible waits.
+Each letter contributes $1/2$, giving $2^{-(q+1)}$ per block,
+and we remove powers of seven separately by block. The one-coordinate angular
+list $2\pi j\lambda$, $0\le j<q$, is within $2\pi/q$ of a
+permutation of the uniform $q$-grid. Hence its first two
+nonconstant Fourier averages have modulus $O(1/q)$.
+On the product list the cosine density has normalizer
+$1+O((C/q)^k)$ and its normalized first moment in the sum of
+the angles is $\eps/2+O((C/q)^k)$ by independence. Thus the
+previous mixture argument still gives a fixed positive weight
+in a union of at most $d_N^{k-1}$ balls of fixed radius.
+Adjoining grid cells now increases each radius by at most
+$3\pi\sqrt k/q$.
+For $N=q^3$ this is bounded while $k\asymp q^2$, so $d_N\gg_\eps q$.
+
+Under the displayed hypothesis consecutive denominators have
+bounded ratio since $\|q\lambda\|_{\Z}<1/q_{\rm next}$.
+Monotonicity between their cubes proves the first assertion.
+\end{proof}
+
+The hypothesis matters for a two-sided estimate at every
+horizon. At $N=\lfloor q^2 q_{\rm next}\rfloor$ the same polygon
+argument with $d=h q$ works using
+$\|d\lambda\|_{\Z}\le h/q_{\rm next}$. Thus for an angle with
+unbounded ratios the lower limit of $d_N/N^{1/3}$ is zero.
+The law without waits has width three at every sufficiently
+large horizon regardless of the approximation properties of
+the angle.
+
+\heading{Any number of angular coordinates}
+
+\begin{theorem}\label{multi}
+For each positive integer $s$ and $\eta>0$ there are rational,
+one-dependent stationary laws with full support, all conditional
+symbol probabilities within relative $\eta$ of uniform, and a
+finite stationary quantum instrument, such that classically
+\[
+             D_{\rm date}<\infty,\qquad w_k=\Theta_P(k^{s/2}).
+\]
+There are also binary examples with these memory conclusions,
+arbitrarily small bias and a fixed finite dependence range for
+each construction.
+\end{theorem}
+
+\begin{proof}
+Use $\T^s$ with a rational dense rotation $\omega$, for example
+from distinct split Gaussian primes divided by their conjugates.
+Let $V_\theta$ be the unit column
+$L^{-s/2}(e^{i j\cdot\theta})_{j\in\{0,\ldots,L-1\}^s}$ and
+write $P_\theta=V_\theta V_\theta^*$. For rational $0<\xi<1$ use
+\[
+ E=(1-\xi)P_0+\xi I/2,\qquad
+ f(\theta)=\tr(E P_\theta).
+\]
+The mean of $f$ is $(1-\xi)/L^s+\xi/2$ and each first
+coordinate Fourier coefficient is
+$(1-\xi)(1-1/L)/L^s$. Thus $L$ large and then $\xi$ small give
+each first moment of the normalized density greater than
+$1-1/(4s)$.
+
+Use a matrix block of order $L^s$ and two classical flags, high
+and low, with cross-block entries discarded. The mass is trace.
+The following four unscaled operations are CP.
+\begin{itemize}
+\item $J$ prepares $P_0$ at the incoming mass.
+\item $G$ adds $\omega$ by diagonal unitary conjugation on the
+matrix block and preserves the flags.
+\item $C$ measures $E,I-E$ into the two flags and preserves
+any input flags.
+\item $D'$ multiplies the high flag by $1+\gamma$ for a positive
+rational $\gamma<\eta$, preserves the low flag and acts on the
+matrix block by the same rotation as $G$.
+\end{itemize}
+Let $e$ have equal mass on the maximally mixed matrix block and
+each of the two flags. Divide each named map by $m>4$, and split
+the residual from $e\tr$ into $m-4$ identical letters. For
+sufficiently large $m$ each is CP, since the reset has positive
+definite Choi matrix. The aggregate fixes $e$ and is a reset,
+giving stationarity and one-dependence. Each unscaled operation
+has mass between one and $1+\gamma$ on states of mass one,
+and the relative deviations of the residual letters are at most
+$\gamma/(m-4)$. Take $m\ge5$. All superoperators and initial
+entries are rational in real and imaginary parts.
+
+\paragraph{The lower bound.}
+Use the same $k$ blocks as in Section~\ref{sec:classical},
+adding $(D')^n$ after $C$ in the last block. After removing
+common letter scalings and dividing by $(1+\gamma)^n$, passage
+to the limit gives $f$ at the sum of the phases.
+Use arbitrarily fine product grids on the torus as before.
+For side length greater than $2L$ the normalized first moments
+are the same as the continuous ones by the finite Fourier
+support. In a product component let $a_{ij}$ be the modulus of
+the first moment in angular coordinate $i$ of block $j$.
+The mixture expectation of
+$\sum_{i=1}^s(1-\prod_{j=1}^k a_{ij})$ is below $1/4$.
+Thus at least half the weight has every product at least $1/2$.
+In each of these components
+$\sum_{i,j}(1-a_{ij})\le s\log 2$.
+Independence within one block is unnecessary. The same ball
+argument in dimension $sk$, with grid side at least $sk+3$,
+gives $d^{k-1}(C_P/\sqrt k)^{sk}\gg_P1$, as asserted.
+
+\paragraph{The two upper bounds.}
+Put $B=\int P_\theta\,d\theta=I/L^s$ using Haar probability.
+In the real span of the deviations take
+$K=\conv\{P_\theta-B\}$. Zero is in its relative interior,
+since any nonnegative linear test with zero Haar mean vanishes
+on the orbit. For $a\ge1$ let $\calC_a$ be the cone whose
+mass-one base is the convex hull of $B+aK$ and the two unit flags.
+For some $\kappa>0$ each of $J,G,C,D'$ preserves every $\calC_a$
+for $1\le a\le1+\kappa$. For the test this follows from the
+strict margins $\xi/2\le f\le1-\xi/2$. The residual letters
+even map the largest cone into $\calC_1$ after increasing $m$,
+since after rescaling they converge uniformly on this compact
+base to the interior reset in its span. The maps preserve the
+span. We choose $m$ to satisfy all these requirements.
+
+There are polytopes $K_h$ with $O(h^s)$ vertices such that
+\begin{equation}\label{polygon}
+                 K\subset K_h\subset (1+C/h^2)K .
+\end{equation}
+Indeed take the convex hull of the deviations at the product
+$h$-grid. Every linear functional of norm one attains its
+orbit maximum with zero first derivative. Its second derivatives
+are uniformly bounded, so the grid loses $O(h^{-2})$ in support
+function. The maximum is bounded below by the relative inradius.
+Rescale the grid hull to get \eqref{polygon}.
+
+Use these vertices at each cut together with the two flags,
+increasing the previous radius by a factor $1+C/h^2$ at each
+new cut. Each whole word preserves the previous cone. Thus
+$h=O_P(\sqrt k)$ suffices for the $k$-block upper bound, with
+the same decomposition argument as for polygons. For
+$D_{\rm date}$ take a single sufficiently fine polytope in
+\eqref{polygon}, rotating it at every date by the unitary of
+$G$. Letters $G,D'$ match the next phase polytope exactly and
+act positively on the flags. Every other letter maps into
+$\calC_1$. This gives an exact classical generator of bounded
+width with arbitrary dates.
+
+\paragraph{Binary coding.}
+Apply the one-register code in \cite[Section 7]{static}.
+Its eligibility rule uses payloads between two delimiters
+$11$, and each run of starts exactly $L'$ sites apart receives
+a fresh stationary source segment. Here $L'$ denotes the fixed
+code spacing. The code has dependence range at most $3L'$
+and conditional bias tending to zero with the relative tolerance
+of the source letters. Fix the source tolerance sufficiently
+small before choosing the alphabet size. The exact cylinder
+identity used in Theorem~\ref{nineteen} transfers every
+$k$-block lower bound by encoding words separately, with $11$
+adjoined to the first block only. The positive scalings depend
+separately on each word.
+
+For the upper bound use the finite classical buffer in that
+proof, with a single source register for each buffer state.
+Each one-bit update on the direct sum of registers consists of
+positive scalar routing, carrying a register unchanged, applying
+one source map or resetting with its mass. In particular it
+preserves the direct sum of the $\calC_a$ for each indicated $a$.
+The stationary initialization uses mixtures of $e$ and one
+letter applied to $e$, and lies in the smallest cone.
+Thus for the $k$-block upper bound apply \eqref{polygon} to each
+register, at constant factor in width. For the date-dependent
+generator, index the rotating polytope by the integer part of
+the date of the last source operation divided by $L'$, adding
+one after that operation. This index is known from the current
+date and time since the last operation as long as a register
+is retained. A continuation of the same run always advances it
+by one. If a new run starts, reset to $e$, which is in every
+polytope, and use the appropriate index for that date. An unused
+register can always be kept at reset. At initialization each
+buffer summand is in the smallest cone, so can be decomposed
+in the indicated polytope. This proves bounded clock width.
+The code applied to the quantum instrument also gives a finite
+stationary quantum instrument by the same single-register rule.
+\end{proof}
+
+\heading{Questions}
+
+For classical models a uniform bound over prescribed lengths can
+coexist with every power $k^{s/2}$ above. The sequel
+\emph{What a quantum clock can hide} (\texttt{date.tex},
+Theorems 1.1 and 2.1) separates clocked and stationary
+quantum existence and rules out every fixed number of
+unrestricted cuts in general. Theorem~\ref{period} gives
+equality in the presence of a neutral letter and
+Theorem~\ref{nineteen} settles its particular family at two cuts.
+For the classical rotating example the exact dependence of $d_N$
+on intermediate continued fraction scales remains to be determined.
+
+The script \texttt{many\_cuts\_check.py} checks the changes of
+mass and balanced products and gives finite controls for the
+rotation arguments. These independent finite computations are
+separate from the compactness and asymptotic estimates.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{static} Jason Gray mathematics programme,
+\texttt{static.tex}, Theorem 1.1, Sections 3--7 and equation (12).
+\bibitem{fair} Jason Gray mathematics programme,
+\emph{The worst quantum prediction error for nearly fair bits},
+\texttt{fair-bits.tex}, Lemma 7.1.
+\end{thebibliography}
+\end{document}

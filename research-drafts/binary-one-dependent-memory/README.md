@@ -29,3 +29,7 @@ The rank-three comparison with earlier results of Fanizza, Lumbreras and Winter 
 ## Reversible classification — December 26 continuation
 
 [When finite tables determine a quantum model](reversible-classification/README.md) gives the complete written reversible one-dependent classification in terms of one Lorentz form, the classical rank criterion, and the small-bias quantum rigidity theorem. The nearly fair nonreversible case remains unresolved. Includes exact finite symbolic checks and the cited earlier positive-dynamics comparison.
+
+## New continuation — 26 December 2026 UTC
+
+[Prediction and quantum clocks](prediction-and-clock-2026-12-26/README.md): sharp nearly-fair bias minimax, finite cut widths, and clock/stationary positive-realization separation. The near-fair nonreversible rank-three example remains open.
