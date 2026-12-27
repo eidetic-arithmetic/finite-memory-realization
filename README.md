@@ -73,7 +73,7 @@ The [MIT license](LICENSE) covers the code. The manuscript and PDF use [CC BY 4.
 
 ## Priority and attribution correction — 26 December 2026 UTC
 
-**[Regularized entanglement: correction and prior work](research-drafts/regularized-entanglement-2026-12-26/PRIORITY-CORRECTION.md).** Sen–Lami–Rubboli's 15 December work precedes the bipartite nonadditivity draft. The updated audit reconstructs the original argument, supplies a finite-length paired bound and obtains an alternate sharp PPT family from their work. The original manuscripts remain unchanged; no first-proof priority is claimed.
+**[Regularized entanglement: correction and prior work](research-drafts/regularized-entanglement-2026-12-26/PRIORITY-CORRECTION.md).** The December 26 audit identifies Sen–Lami–Rubboli's 15 December work as preceding the bipartite nonadditivity draft; direct external verification of the cited record is pending. The updated audit reconstructs the original argument, supplies a finite-length paired bound and obtains an alternate sharp PPT family from their work. The original manuscripts remain unchanged; no first-proof priority is claimed.
 
 ## Additional draft — 26 December 2026 UTC
 

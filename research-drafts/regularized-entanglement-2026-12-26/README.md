@@ -2,7 +2,7 @@
 
 **Research drafts, 26 December 2026 UTC.** Eleven manuscripts, a sign-averaging proof note, and the accompanying source audit are grouped here because their proofs share the same phase, comparison, compression and all-power estimates. These are dated research manuscripts, not refereed publications or new Lean certifications. The original sources and PDFs are preserved byte-for-byte, with the authorship and citations in those sources unchanged.
 
-> **Priority/attribution correction — 26 December 2026 UTC:** [read the correction and prior-work comparison](PRIORITY-CORRECTION.md) before citing these drafts. Sen–Lami–Rubboli, [15 December 2026](https://doi.org/10.5281/zenodo.25251362), already established bipartite nonadditivity. The updated TeX audit reconstructs the original proof, gives a finite-length paired upper estimate and deduces sharp PPT examples also from their operator. No bare nonadditivity priority or large technical separation is claimed.
+> **Priority/attribution correction — 26 December 2026 UTC:** [read the correction and prior-work comparison](PRIORITY-CORRECTION.md) before citing these drafts. The updated audit identifies Sen–Lami–Rubboli, [15 December 2026](https://doi.org/10.5281/zenodo.25251362), as earlier work establishing bipartite nonadditivity; direct external verification of the cited record is pending. The updated TeX audit reconstructs the original proof, gives a finite-length paired upper estimate and deduces sharp PPT examples also from their operator. No bare nonadditivity priority or large technical separation is claimed.
 
 ## Principal results (claims in the manuscripts)
 
