@@ -1,0 +1,742 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.95in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,allcolors=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle #1|}
+\newcommand{\eps}{\varepsilon}
+\setlength{\emergencystretch}{1.5em}
+\title{The rank cost of all Fermi crossings\\
+\large A lower energy bound for quadratic spin chains
+with different orders of vanishing}
+\author{Jason Gray mathematics programme}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove a lower bound on the optimal energy density
+of arbitrary matrix product states for a one-dimensional
+quadratic Hamiltonian. The symbol may be any analytic
+matrix symbol with isolated zeroes. At each momentum
+count the odd orders of its real energy branches with
+multiplicity. Each order $z$ contributes $1/(48(z+1))$
+to a number $A$. When $A>0$ the energy error at bond
+$D$ is at least $D^{-1/(2A+2\sqrt A)-o(1)}$.
+The argument uses a common energy scale for sectors
+whose spatial sizes grow at different powers. Finite
+filters separate even coincident modes to sufficiently
+high order to control energy leakage. No pairing of
+opposite velocities, symmetry of the dispersion under
+reflection, or common order of vanishing is assumed.
+\end{abstract}
+
+\section{The lower bound}
+
+Use a cell containing $m$ spins, with $2m$ Majorana
+operators per cell in the Jordan--Wigner order
+of \cite[Section 2]{Rare}. Let $B_l$, $l\in\Z$, be
+real $2m$ by $2m$ matrices with
+$B_{-l}=-B_l^\top$ and exponential decay. In particular
+the interaction can have finite range. On cells
+$1,\ldots,N$ use
+\[
+     H_N=\frac{\ii}4
+       \sum_{j,k=1}^N\sum_{a,b=1}^{2m}
+                (B_{j-k})_{ab}c_{j,a}c_{k,b}.
+\]
+With real momentum $\theta\in\R/(2\pi\Z)$ write
+\[
+    B(\theta)=\sum_l B_l e^{-\ii l\theta},\qquad
+    H(\theta)=\ii B(\theta),\qquad
+    e_\infty=-\frac14\int\tr |H(\theta)|\,\frac{d\theta}{2\pi}.
+\]
+The Hermitian matrix $H$ satisfies
+$H(-\theta)=-\overline{H(\theta)}$.
+Assume $\det H$ does not vanish identically, so the
+set of nodes $\mathcal Z=\{\det H=0\}$ is finite.
+
+At each $\theta_0\in\mathcal Z$ take the real analytic
+eigenvalues of $H(\theta_0+t)$ locally in $t$, counting
+multiplicity. For each vanishing eigenvalue write
+\[
+                    \lambda(t)=c t^z+O(t^{z+1}),
+                   \qquad c\ne0,\quad z\ge1.
+\]
+Define
+\begin{equation}\label{e:A}
+        A=\frac1{48}\sum_{\theta_0\in\mathcal Z}
+             \ \sum_{\text{odd-order branches at }\theta_0}
+                       \frac1{1+z}.
+\end{equation}
+The sum counts both members of a non-self-conjugate
+pair of momenta and counts $0$ and $\pi$ only once
+each. Opposite changes of sign at the same node
+both contribute. Even orders give no term.
+
+For a state put $e_N=\langle H_N\rangle/N-e_\infty$.
+Let $e(D)$ be the liminf as $N\to\infty$ of the
+infimum of $e_N$ over states with Schmidt number
+at most $D^2$ between every interval of cells and its
+complement. This allows a different pure-state
+decomposition for each interval. It includes arbitrary
+open or periodic matrix product states of bond $D$
+and their mixtures and local limits, by the argument
+in \cite[Section 1]{Rare}.
+
+\begin{theorem}\label{t:main}
+If $A>0$, then for every $\zeta>0$ and all
+sufficiently large $D$,
+\[
+               e(D)\ge D^{-1/(2A+2\sqrt A)-\zeta}.
+\]
+\end{theorem}
+
+For two first-order branches one has $A=1/48$,
+giving $24/(1+\sqrt{48})$ as in the critical Ising
+chain. The coefficient in \eqref{e:A} makes the
+exponent depend also on dispersion. For example
+multiplying a symbol with a simple crossing at
+$\theta_0=0$ by $(2-2\cos\theta)^b$ leaves its
+vacuum unchanged almost everywhere but replaces
+that order by $2b+1$.
+
+The proof uses the nested vacuum estimate,
+finite-dimensional Gaussian comparison and two-cut
+argument of \cite{Rare}. The main new issue is to
+find one collection of columns to which these estimates
+apply when the various length scales and polarizations
+are different.
+
+\section{The vacuum and its energy}
+
+\paragraph{Local analytic splitting.}
+For clarity we recall why the analytic branches used
+in the statement exist. If the analytic Hermitian
+family has more than one eigenvalue at zero parameter,
+split the spectrum into separated groups there.
+Their orthogonal projections vary analytically by
+integrating the resolvent on small circles. Applying
+each projection to a fixed basis of its range at zero
+and orthonormalizing gives analytic orthonormal
+coordinates for real parameter. Continue on each
+smaller block. If the value at zero is scalar, subtract
+the scalar Taylor terms up to the first nonscalar
+coefficient and divide by the corresponding power
+of the parameter. The new family splits at zero
+and has the same eigenvectors. If there is no such
+coefficient a constant basis suffices. Thus the
+iteration gives a local analytic orthonormal eigenbasis,
+with branches unique as a multiset of germs by
+agreement away from crossings. Isolated zeroes
+ensure finite orders of all vanishing branches.
+
+Set
+\[
+       J(\theta)=\ii\operatorname{sgn}H(\theta)
+                       \qquad (\theta\notin\mathcal Z).
+\]
+This is a real operator on real columns by the
+symmetry under conjugate momenta. It is skew and
+$J^2=-I$. On each side of a node the symbol has
+a one-sided analytic extension by the local
+splitting. Hence the real-space matrix blocks of
+$J$ are $O((1+|j-k|)^{-1})$ by integration by parts.
+
+\paragraph{A circle.}
+First take $N$ a multiple of twice a common denominator
+of the rational numbers in
+$\{\theta_0/(2\pi):\theta_0\in\mathcal Z\}$.
+Use the antiperiodic circle of length $N$, whose
+frequencies $(2l+1)\pi/N$ then miss all nodes.
+This changes the Hamiltonian by bounded operator
+norm uniformly in $N$. Indeed replace the entries
+$B_{j-k}$ by $\sum_{v\in\Z}(-1)^v B_{j-k+vN}$.
+For a displacement $l$ at most $\min(N,|l|)$
+entries in its translate wrap around the seam, and
+$\sum_l |l|\|B_l\|_{\op}<\infty$. The circle
+covariance $J_N$ is given by sampling $J$ on this
+grid. On any fixed finite interval away from the
+seam its entries converge to the corresponding
+full-line entries.
+
+Let $\mathcal H_N$ be the $-\ii$ eigenspace of
+$J_N$ on complex columns, and $\Pi_N$ its orthogonal
+projection. Use columns $u_{\theta,k}$ given by
+the normalized scalar Fourier wave on the circle
+times an orthonormal eigenbasis of $H(\theta)$,
+taking only the negative eigenvalues
+$\lambda_{\theta,k}$. They form a basis of
+$\mathcal H_N$. Put $a(u)=c(u)/\sqrt2$ there,
+with $c(u)$ the complex linear Majorana combination.
+The ground state of the circle has covariance $J_N$
+in the convention $\langle\ii c_i c_j\rangle$ at
+distinct indices. With $\psi$ a purification of a
+trial state, put $n_{\theta,k}=\|a(u_{\theta,k})\psi\|^2$.
+Then
+\begin{equation}\label{e:E}
+     \sum_{\theta,k}|\lambda_{\theta,k}| n_{\theta,k}
+                                   \le N e_N+C .
+\end{equation}
+Indeed on a real plane with skew entry $s>0$ the
+Hamiltonian term $\ii s c_1c_2/2$ is minimized by
+$\ii c_1c_2=-1$, its annihilator $(c_1+\ii c_2)/2$
+has column in the negative eigenspace of $\ii B$,
+and each excitation costs $s$. Thus the left side
+is the exact circle energy excess, also in arbitrary
+unitary bases within eigenspaces. The circle ground
+energy is $-\sum_\theta\tr |H(\theta)|/4$,
+which differs from $N e_\infty$ by $O(1)$ by
+piecewise smoothness. This also proves the asserted
+bulk ground energy.
+
+\paragraph{The sampling bound needed.}
+For any finitely supported real column $w$ define
+\[
+      \widehat w(\theta)=\sum_j w(j)e^{-\ii j\theta},
+      \qquad
+      \mathcal C(w)=\sup_{\theta\notin\mathcal Z}
+        \big\||H(\theta)|^{-1/2}\widehat w(\theta)\big\|^2 .
+\]
+Use the same columns on the circle when it contains
+their support without wrapping. For a real column
+space $W$ let $P(W)$ project in spin space onto the
+common kernel of the $a(u)$ with
+$u\in\Pi_N W_\C$. By \cite[Section 2]{Rare} these
+projections are nested in reverse order of inclusion,
+and every unit vector in the range gives exactly
+the vacuum expectations on the algebra of $W$.
+This follows by normal ordering, since for real
+$w\in W$ the operator $c(w)$ is the sum of an
+annihilation term from $\Pi_N W_\C$ and its adjoint.
+
+\begin{lemma}\label{l:cost}
+If $W$ has an orthonormal basis $w_1,\ldots,w_d$
+and the compression of $J_N$ to $W$ has norm at
+most $1-\eta$, then for a uniform cell shift $\tau$
+on the circle,
+\[
+      \EE_\tau\|(I-P(\tau W))\psi\|^2
+          \le C\eta^{-1}(e_N+C/N)\sum_i\mathcal C(w_i).
+\]
+\end{lemma}
+\begin{proof}
+The Gram matrix of the $\Pi_N\tau w_i$ is bounded
+below by $(\eta/2)I$, since $\Pi_N=(I+\ii J_N)/2$.
+The complement of $P$ is at most the sum of number
+projections in an orthonormal basis of the annihilator
+space by their commutation. It therefore suffices
+to sum $(2/\eta)\|a(\Pi_N\tau w_i)\psi\|^2$.
+Averaging over shifts kills cross terms between
+distinct frequencies. Within one frequency the
+squared norm of a linear combination of the vectors
+$a(u_{\theta,k})\psi$ is bounded by the squared
+coefficient norm with weights $|\lambda_{\theta,k}|^{-1}$
+times $\sum_k|\lambda_{\theta,k}|n_{\theta,k}$.
+The former is at most $\mathcal C(w_i)/N$, since
+the eigenvectors at that frequency are orthonormal.
+Use \eqref{e:E}.
+\end{proof}
+
+\section{Separating the crossings}
+
+\paragraph{Real channels.}
+At each node group the vanishing branches of the same
+odd order and the same sign of leading coefficient.
+Use the analytic orthogonal projection $P(t)$ onto
+the group. For $0<|t|$ small the covariance acts on
+this range by
+\[
+          \ii\operatorname{sgn}(c)\operatorname{sgn}(t).
+\]
+The projection is intrinsic to the group since no
+branch in a different group coincides with one in
+this group on the punctured neighborhood, after
+shrinking it. Under reflection of momentum and
+conjugation the branches transform by
+$\lambda(t)\mapsto-\lambda(-t)$, preserving the
+order and leading sign. Thus at a self-conjugate node
+$0$ or $\pi$, $P(-t)=\overline{P(t)}$ and at
+other nodes we may treat both members of the pair
+together.
+
+At a self-conjugate node choose an orthonormal
+\emph{real} basis of $\operatorname{ran} P(0)$.
+At a pair choose an orthonormal complex basis
+at one node, and the conjugate basis at the other.
+Each basis vector $v$ at the chosen node $\theta_0$
+has the analytic continuation $P(t)v$ for our
+purposes. At a self-conjugate node use one scalar
+modulation $e^{\ii j\theta_0}$, real on the cells.
+For a pair of nodes use both real modulations
+\[
+             \sqrt2\cos(j\theta_0),\qquad
+             \sqrt2\sin(j\theta_0).
+\]
+We call one choice of basis vector and modulation
+a channel. Its order is $z$. Their list has exactly
+one channel per summand in \eqref{e:A}.
+
+\paragraph{Finite filters.}
+Fix an integer $q$ strictly greater than half
+the largest order at any node, including even orders.
+For each basis vector choose a vector-valued
+trigonometric polynomial $b(\theta)$ agreeing with
+$P(t)v$ up to $O(|t|^q)$ at the chosen node, with
+the conjugate reflected germ at the paired node
+if distinct, and vanishing to order at least $q$
+at every other node. Such polynomials exist by
+ordinary polynomial interpolation with derivatives
+in $e^{-\ii\theta}$ at finitely many points,
+since the coordinate has nonzero derivative.
+Average with $\overline{b(-\theta)}$ to have
+real convolution coefficients. Thus for the
+designated node or nodes and all sufficiently
+small $t$,
+\begin{equation}\label{e:b}
+       \big\||H(\theta_0+t)|^{-1/2}b(\theta_0+t)\big\|^2
+                                      \le C(1+|t|^{-z}).
+\end{equation}
+At the other nodes it is bounded. Indeed the error
+$O(|t|^q)$ pays for even the most singular inverse
+weight, while the projected vector sees only
+eigenvalues comparable in modulus to $|t|^z$.
+
+Let a real scalar sequence $f$ have $\ell^2$ norm
+at most $C$, with support within distance $r\ge1$
+of a chosen cut. Multiply by the channel's modulation
+to give $f_0$, and convolve with the finite kernel
+of $b$ to give the real vector column $w$.
+Impose the scalar constraints
+\begin{equation}\label{e:zeros}
+       \partial_\theta^l\widehat{f_0}(\theta_0)=0,
+                         \qquad 0\le l<q .
+\end{equation}
+They automatically hold at a conjugate node.
+Centering the support before Taylor expansion gives
+$|\widehat{f_0}(\theta_0+t)|\le
+ C\sqrt r\min(1,(r|t|)^q)$ by Cauchy--Schwarz.
+Hence
+\begin{equation}\label{e:bound}
+                             \mathcal C(w)\le C r^{z+1}.
+\end{equation}
+The constraints cost only a fixed number of real
+linear equations. Merely requiring zero moments
+of the original scalar sequence would not control
+components along other polarizations with much
+higher orders at the same node.
+
+\paragraph{The limiting transform.}
+Take a fixed finite family of real piecewise smooth
+scalar functions $g$ supported in
+$1\le|x|\le e^B$ for some fixed $B$, with finitely
+many jumps and bounded one-sided derivatives.
+Initially omit \eqref{e:zeros}, and form the columns
+above at scale $R$ using $f(j)=R^{-1/2}g(j/R)$.
+As $R\to\infty$ their Gram matrix in one channel
+converges to the usual Gram matrix of the functions.
+Their full-line covariance converges to compression
+of the Fourier multiplier
+$\ii\operatorname{sgn}(c)\operatorname{sgn}(\omega)$
+on the scalar continuum. Products between distinct
+channels in the Gram and covariance matrices are
+$O(R^{-1/2}+S^{-1/2})$ even when the two scales
+$R,S$ are different. Here a cosine channel and its
+sine partner must use the \emph{same} filter $b$.
+
+To verify these facts, the unmodulated scalar
+transform satisfies
+\begin{equation}\label{e:four}
+ |\widehat f(t)|\le C\sqrt R/(1+R|t|),\quad |t|\le\pi,
+   \qquad R^{-1/2}\widehat f(\omega/R)
+                      \longrightarrow\int g(x)e^{-\ii\omega x}dx
+\end{equation}
+by summation by parts and Riemann sums. A single
+modulated term shifts this peak to its node.
+Away from a fixed small neighborhood its $L^2$
+norm is $O(R^{-1/2})$, and on the neighborhood
+multiplication by distance to the center has
+the same bound. Thus terms at distinct centers
+give the claimed small products. At coincident
+centers one may replace $b$ by the basis vector
+and $J b$ by that vector times the indicated signed
+multiplier, up to the same norm error by analyticity
+on each side and the projection formula. Orthogonal
+basis vectors give zero leading products. Between
+a cosine and a sine for the same vector the two
+peak contributions cancel, with opposite imaginary
+coefficients and identical scalar integrals since
+the signed multipliers coincide. For matching
+modulations the squared peak coefficients sum to
+one. Changing variables $\omega=Rt$ and using
+\eqref{e:four} with dominated convergence now proves
+both limits, by Plancherel.
+
+\section{One nested sequence for all orders}
+
+We construct real subspaces $W_i$ through levels
+$i=1,\ldots,n$. Fix a maximum frequency $\Omega>0$,
+a small noise level $\eta>0$ and an error tolerance
+$u>0$ with $u<\eta/20$. A finite partition of
+$(0,\Omega]$ into bins $I$ with centers $\omega_I$
+will be taken sufficiently fine. Time per level is
+$T$, large but fixed before $n\to\infty$.
+The channel of order $z$ uses windows of log width
+and successive inner radii
+\[
+        B_z=\frac{T}{z+1}-G,\qquad
+        R_{z,i}=n^{12}\exp((i-1)T/(z+1)),
+                      \qquad 1\le i\le n .
+\]
+The gap $G$ is large depending on the symbol and $u$.
+Choose $T$ so large that all widths are large.
+The polynomial factor in $n$ will allow us to
+make all cross-channel errors small simultaneously.
+All constants below may depend on fixed choices up
+to and including $T$, unless specified otherwise.
+First take $n$ sufficiently large and then the
+chain length $N$ sufficiently large depending on $n$.
+
+\paragraph{A packet in each channel and level.}
+On the scalar continuum use
+$g_\pm(y)=e^{y/2}g(\pm e^y)$ and $0<y<B_z$.
+By \cite[Section 4]{Rare} the limiting transform
+in these coordinates has Fourier multiplier, up to
+an overall sign,
+\[
+        L(\omega)=\begin{pmatrix}
+          -\ii\tanh(\pi\omega)&\sech(\pi\omega)\\
+           -\sech(\pi\omega)&\ii\tanh(\pi\omega)
+        \end{pmatrix}.
+\]
+Indeed the original transform is up to sign the
+skew Hilbert transform, with kernel $1/(\pi(x-y))$
+in principal value. The two diagonal kernels
+in log coordinates are opposite multiples of
+$1/\sinh(y/2)$ and the other two are opposite
+multiples of $1/\cosh(y/2)$. The displayed
+multiplier follows by the beta integral as there.
+
+Use on each side the orthonormal waves
+$B_z^{-1/2} e^{2\pi\ii k y/B_z}$ for
+$0<2\pi k/B_z\le\Omega$ and their conjugates,
+extended by zero. In a bin $I$ keep a complex
+subspace of the positive-wave coefficient space,
+the same on both sides, and its conjugate on
+the negative waves. Use the real form consisting
+of conjugate coefficient pairs. The ideal transform
+on this space is the signed $L(\omega_I)$ on the
+positive waves and its conjugate on the negatives.
+It preserves each such restriction, and it is a
+real orthogonal complex structure.
+
+Here are the dimension and accuracy estimates,
+including the extra zero constraints. As in
+\cite[Section 4]{Rare}, before sampling, first
+replace the transform on each wave by the value
+of the multiplier at that wave's frequency.
+The squared error per wave is $O(1/B_z)$ since
+the Fourier mass density at offset $v$ is bounded
+by $C\min(B_z,1/(B_z v^2))$ and $L$ is bounded
+and Lipschitz. Thus the error operator has bounded
+Hilbert--Schmidt norm, independently of $T$
+at fixed $\Omega$. Remove the right singular
+directions above $u/4$ by taking the common
+positive-wave space perpendicular to their
+components on each bin and side and the conjugates
+of their negative components. This costs only
+$O_{\Omega,u}(1)$ complex dimensions per bin.
+A fine enough mesh makes the replacement by bin
+centers cost at most $u/4$ as well.
+
+Next sample the functions in the given channel
+as in Section 3, at $R=R_{z,i}$. The supports
+after finite convolution stay on the designated
+side for large $n$. By the convergence at fixed
+$B_z$, within any one packet the Gram matrix
+tends to the identity and the covariance differs
+from the ideal by at most $3u/4$, uniformly over
+all the chosen scales. Orthonormalize within each
+packet on each side by inverse square root of
+the Gram matrix, changing the covariance error to
+at most $u$. There is no mixing of different
+channels yet. On the resulting columns impose
+\eqref{e:zeros}, using as scalar inputs the same
+linear combinations as for the orthonormalization.
+This costs only $O(q)$ further complex dimensions
+per bin, since we restrict by the real and imaginary
+parts of the moment equations on each side,
+complexified to the positive-wave space, and
+keep the conjugate subspace for the negative waves.
+The restrictions do not enlarge the errors and
+every retained unit coefficient vector uses scalar
+inputs of bounded norm. Trim the dimensions so
+that each channel of order $z$ in every level
+retains exactly
+\begin{equation}\label{e:count}
+              d_{z,I}=B_z|I|/(2\pi)+O_{\Omega,u,q}(1)
+\end{equation}
+positive dimensions per bin, common on both sides,
+taking the lower integer choice allowed by these
+bounds. Each dimension gives two real Majoranas
+per side. In the ideal pure Gaussian the left side
+therefore has one occupation with probability
+$p_I=(1+e^{2\pi\omega_I})^{-1}$ after labeling
+the less likely outcome one. All these occupations
+are independent by the two-plane covariance formula.
+
+\paragraph{Interactions between packets.}
+In the same channel, distinct levels have disjoint
+support, including a fixed enlargement for the
+finite filters. Their covariance blocks have norm
+bounded by
+\[
+           C \exp\!\left(\frac{B_z-(j-i)T/(z+1)}{2}\right)
+                            \qquad(i<j)
+\]
+with $C$ depending only on the symbol. Indeed for
+$G\ge2$ the two supports have separation
+$\gg R_{z,j}$, and the squared Hilbert--Schmidt
+norm between the full supports is bounded by
+$C R_{z,i}e^{B_z}\sum_{k\ge R_{z,j}/2} k^{-2}$.
+Compression by orthonormal columns does not increase
+it. Take $G$ large enough to make the contribution
+of these blocks at most $u$ by the block row sums,
+independently of $T$ and $n$.
+
+Between different channels all Gram and covariance
+entries are $O_T(n^{-6})$ by Section 3, since the
+changes of coordinates within a packet are bounded
+at fixed $T$. There are $O_T(n)$ columns. The whole
+Gram matrix differs from the identity by
+$O_T(n^{-5})$ in norm. Orthonormalize on each
+side preserving every initial segment of levels.
+In fact ordinary Gram--Schmidt in level order
+changes each column by at most $O_T(n^{-5})$ in
+Euclidean norm, since the projection onto the
+span of its predecessors uses an inverse Gram
+matrix of bounded norm and a vector of inner
+products of that size. Consequently the covariance
+changes by $o(1)$ in operator norm via the
+Hilbert--Schmidt bound on the change of columns.
+For every column $w$ through level $i$ we have
+\begin{equation}\label{e:costi}
+                   \mathcal C(w)\le C_T n^{C_0} e^{iT}
+\end{equation}
+for a fixed $C_0$. Indeed this holds before the
+last orthonormalization by \eqref{e:bound}, since
+$(R_{z,i}e^{B_z}+O(1))^{z+1}\le C_T n^{12(z+1)}e^{iT}$.
+Each new column is a combination of earlier and
+same-level columns with bounded Euclidean coefficient
+norm, so Cauchy--Schwarz costs at most another
+factor $O_T(n)$. This is the reason for preserving
+the order, even if physical windows from different
+channels overlap.
+
+At this stage take $N$ sufficiently large. The finite
+circle covariance on all these columns is within
+$4u$ of the ideal block diagonal covariance $C_*$,
+by entrywise convergence for fixed $n$.
+
+\paragraph{Noise columns that do not see soft modes.}
+For each current column $w_l$ we will choose an
+auxiliary real unit column $y_l$ on the same side.
+Choose a single nonzero real finite sequence whose
+Fourier transform vanishes to order at least $q$
+at every node, normalized in $\ell^2$. Such a
+sequence is given by a polynomial in $e^{-\ii\theta}$
+since the set of nodes is conjugation invariant.
+Put it in one cell coordinate. Use disjoint translates
+of this column within distance $n^{12}$ on the
+desired side. Their number is $\gg n^{12}$ and
+they are orthonormal. Every unit vector $y$ in
+their span satisfies $\mathcal C(y)\le C n^{12}$,
+since the single sequence has bounded inverse-energy
+norm at every momentum and the multiplier from
+the translation coefficients has modulus at most
+$C n^6$. Successively choose $y_l$ orthogonal to
+all $w$ columns, all earlier $y$ columns and the
+$J_N$-images of both lists. This costs only $O_T(n)$
+linear constraints per step. Replace $w_l$ by
+\[
+                  \sqrt{1-\eta}\,w_l+\sqrt\eta\,y_l .
+\]
+These columns stay orthonormal, satisfy \eqref{e:costi}
+after a change of constants and have covariance
+multiplied by $1-\eta$ exactly. Let $W_i$ be their
+real span through level $i$. The final compression
+on $W_n$ differs from $(1-\eta)C_*$ by at most
+$4u$ and has norm at most $1-\eta/2$.
+In particular for every $i$ Lemma~\ref{l:cost}
+gives
+\begin{equation}\label{e:ev}
+     \EE_\tau\|(I-P(\tau W_i))\psi\|^2
+            \le C_T n^{C_1} e^{iT}(e_N+C/N).
+\end{equation}
+All columns have finite support at fixed $n$
+with a size bound independent of $N$. This
+includes the auxiliary columns, which may depend
+on the finite matrix $J_N$.
+
+\section{Charging one rare event across all channels}
+
+Fix $0<\alpha<1$. At each level group the left
+occupations by bin and channel, and require that
+their count in each group equal the nearest integer
+to the group size times
+$q_I=(1+e^{2\pi\alpha\omega_I})^{-1}$.
+Let $M$ be the number of admitted occupation strings
+per level and $p$ their total probability for the
+ideal state at that level. Let $F_i$ be the left
+count test through level $i$, with $F_0=I$. In the
+ideal pure state postselection by $F_n$ gives a
+maximally entangled vector of rank $M^n$, since all
+admitted strings have equal probability. Let $Q$
+project onto this vector on the selected modes.
+As in \cite[Section 3]{Rare}, these are ordinary
+spin tests. Rotate the real columns separately
+on each side of the cut to adjacent coordinates
+by products of local even Majorana unitaries,
+using spare coordinates on either side for the
+determinants. On this interval the external
+Jordan--Wigner strings cancel in even operators,
+including $F_i$ and $Q$. The latter is even by
+the definite parity of the ideal pure Gaussian
+and the parity preservation of the counts.
+Thus $Q\le F_n$ and both tests are supported in
+a fixed window at fixed $n$.
+
+For any fixed small $b>0$ the parameters may
+be chosen so the vacuum obeys
+\begin{equation}\label{e:vac}
+          \langle F_i\rangle_0\le p^i e^{biT},
+        \qquad \langle Q\rangle_0\ge p^n e^{-bnT}.
+\end{equation}
+Indeed the number of occupations per side and
+level is $d\le C(1+\Omega)T$, with $C$ fixed
+by the symbol. Compare the compressed vacuum to
+the Gaussian of covariance $(1-\eta)C_*$
+by \cite[Lemma 3.1]{Rare}. This costs a multiplicative
+factor of at most $e^{C_\eta u i d}$ on the first
+$i$ levels in either direction. For the left counts
+the noisy probabilities differ by at most $\eta$
+from the old probabilities, both outcomes originally
+having probability at least $(1+e^{2\pi\Omega})^{-1}$.
+For $Q$ the noisy reference dominates the ideal
+state times $(1-\eta/2)^{2nd}$ by its skew blocks.
+Thus at fixed $\Omega,b$ choose $\eta$ small and
+then $u$ small.
+
+As the parameters are chosen, the two quantities
+can be made arbitrarily close to
+\begin{align}
+       T^{-1}\log M &\ \longrightarrow\ 2A/\alpha,\label{e:h}\\
+       a=-T^{-1}\log p &\ \longrightarrow\
+                             A(1/\alpha-1)^2 .\label{e:a}
+\end{align}
+Indeed \eqref{e:count} gives positive-frequency
+density $1/(2\pi(z+1))$ per unit of $T$ per channel.
+By Stirling's formula the contributions to the
+two limits are this density times
+$\int_0^\infty h(q(\omega))\,d\omega$ and
+$\int_0^\infty D(q(\omega)\Vert p(\omega))\,d\omega$
+respectively, for binary entropy and relative entropy,
+$p(\omega)=(1+e^{2\pi\omega})^{-1}$ and
+$q(\omega)=p(\alpha\omega)$. The integrals are
+$\pi/(12\alpha)$ and $\pi(1/\alpha-1)^2/24$
+by \cite[Section 5]{Rare}. First take $\Omega$
+large, then noise, tolerance and gap as above,
+then fine bins and large $T$. The dimension losses
+per bin and the fixed log gaps disappear after
+division by $T$.
+
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+Choose $\alpha$ a little above
+$(1+1/\sqrt A)^{-1}$ so that the target
+in \eqref{e:a} is strictly below one.
+Choose small $0<b<\lambda$ and take the finite
+parameters so $a<1$ and
+\[
+        h_0=T^{-1}\log M-2b>0,\qquad
+        \frac{1+4\lambda}{h_0}
+                          <\frac1{2A+2\sqrt A}+\zeta.
+\]
+Suppose $e_N\le e^{-(1+4\lambda)nT}$ on an
+admissible length $N$, sufficiently large at fixed
+large $n$. By \eqref{e:ev}, Markov's inequality
+and a union bound, at least half the shifts avoid
+wrapping the test windows around the seam and satisfy
+\[
+       \|(I-P(\tau W_i))\psi\|\le
+                 e^{iT/2-(1/2+\lambda)nT}
+                      \quad(1\le i\le n).
+\]
+Indeed the exceptional probability in the norm
+estimates is $O_T(n^{C_1+1} e^{-2\lambda nT})$.
+The vacuum estimates \eqref{e:vac} are invariant
+under the shifts.
+
+For each such cut put $P_i=P(\tau W_i)$ and $P_0=I$.
+The difference vector $(P_{i-1}-P_i)\psi$ is exactly
+in the inner vacuum space. Thus for either shifted
+test $B=Q,F_n$,
+\[
+     \|B(P_{i-1}-P_i)\psi\|
+       \le p^{(i-1)/2} e^{b(i-1)T/2}
+                          e^{iT/2-(1/2+\lambda)nT}
+\]
+by $B\le F_{i-1}$ and the vacuum identity.
+Summing and dividing by $p^{n/2}e^{-bnT/2}$ gives
+at most $n e^{aT/2-(\lambda-b)nT}$ since $a<1$.
+This tends to zero. The vector $P_n\psi$ has norm
+tending to one and gives the vacuum expectations.
+Telescoping therefore gives
+\[
+       \langle Q\rangle\ge p^n e^{-bnT}/4,\qquad
+       \langle F_n\rangle\le4 p^n e^{bnT}.
+\]
+At fixed $n$ select arbitrarily many disjoint such
+windows as $N\to\infty$. The two-cut argument of
+\cite[Lemma 3.3]{Rare} gives
+$D\ge M^n e^{-2bnT}/32$ for sufficiently large $N$.
+Here we use only the ordinary spin formulation of
+these tests. In particular there is no independence
+assumption between different windows.
+
+For other lengths append a bounded number of product
+cells to reach a multiple of the required denominator.
+The interval Schmidt number constraint is preserved
+and $e_N$ changes by $O(1/N)$ by summability.
+Now take $n$ the smallest integer with
+$e^{h_0 nT}>32D$. The preceding argument excludes
+errors below $\tfrac12 e^{-(1+4\lambda)nT}$
+for all sufficiently large lengths. This proves
+the assertion by the strict choice of parameters.
+\end{proof}
+
+\paragraph{Checks.}
+The companion \path{critical_symbols_check.py} tests
+the polarization filters and exponent arithmetic on
+finite examples. The proof above gives the asymptotic
+bounds.
+
+\begin{thebibliography}{9}
+\bibitem{Rare} Companion manuscript \path{critical-lower.tex},
+\emph{Rare Schmidt sectors at every scale of a critical
+Ising chain}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,815 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.95in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,allcolors=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle #1|}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cp}{\mathrm{cp}}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\ppt}{\mathrm{PPT}}
+\newcommand{\ea}{\mathrm{EA}}
+\setlength{\emergencystretch}{1em}
+\newcommand{\Es}{E_{\rm sq}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\Gain}{\mathcal G}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\Ltwo}{\mathrm{L}^2}
+\newcommand{\tv}{\operatorname{TV}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\bb}{\mathbf}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\wh}{\widehat}
+\newcommand{\del}{\partial}
+\newcommand{\Sop}{S}
+\newcommand{\sinc}{\operatorname{sinc}}
+\title{Uniform quadratic response up to the critical point\\[3pt]
+\large The central frequency and a fourth-moment clipping estimate}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-2em}
+\begin{abstract}
+We obtain the cost of a population bias above
+the critical coherence of a dephased Bell pair,
+up to absolute multiplicative constants.
+At lattice spacing $a$, the cost is comparable
+to the sum of $b^{16}$ and $b^2 e^{-7\pi^2/(4a)}$.
+The quadratic estimate holds above the entire
+supporting plane. We transfer the parity determinant
+argument to a sampled frequency space. After
+orthogonalization the missing central mode is
+concentrated near the two ends of the time
+interval. Moving this mode through the earlier
+pairs gives a terminal trace of square-root
+order in the rescaled deficit. A fourth-moment
+bound preserves this order when clipping.
+\end{abstract}
+
+\section{Statement}
+
+On the span of $\ket{00},\ket{11}$ write
+\[
+    \rho_{b,t}=\frac12\begin{pmatrix}1+b&t\\ t&1-b\end{pmatrix},
+    \quad F(b,t)=\Es(\rho_{b,t}),\qquad f(t)=F(0,t),
+\]
+for $b^2+t^2\le1$, with squashed entanglement
+in natural logarithms. Write $t_*=2/\pi$ and
+\[
+   t_a=\frac{\sum_{n\in\mathbb Z}\sech^2(an)}
+                   {\sum_{n\in\mathbb Z}\sech(an)},\quad
+    u=e^{-\pi^2/a}\qquad(a>0),
+       \qquad t_0=t_*,\quad u=0\quad(a=0).
+\]
+By \cite{L}, $t_a$ runs continuously and strictly
+increasingly from $t_*$ to $1$, with
+$t_a-t_*\asymp u\log(1/u)$ near $a=0$.
+In this paper comparison constants are absolute.
+
+\begin{theorem}\label{t:main}
+For all sufficiently small $a\ge0$ and all $b,t$,
+\[
+ F(b,t)-f(t_a)-f'(t_a)(t-t_a)
+                        \ge c\left(b^2 u^{7/4}+b^{16}\right).
+\]
+At $t=t_a$ we have, uniformly for small $a,|b|$,
+\[
+ F(b,t_a)-f(t_a)\asymp b^2 u^{7/4}+b^{16}.
+\]
+\end{theorem}
+Thus the inverse quadratic coefficient at fixed
+coherence $t\downarrow t_*$, using either upper
+or lower limit as $b\to0$, has order
+$(\log(1/(t-t_*))/(t-t_*))^{7/4}$.
+The upper bound in the theorem is
+\cite[Theorem 5.1]{S}. At $a=0$ the lower
+bound is \cite[Theorem 1.1]{H}. We prove
+the remaining assertion for $a>0$.
+The proof uses the even packets, order of
+insertion and determinant estimate of \cite{H}.
+We give details of the modifications, especially
+those affecting uniformity in the two parameters.
+
+\section{Scales and the sampled spaces}
+
+Consider an extension with objective at most
+$f(t_a)+f'(t_a)(t-t_a)+\eps$. By the reduction of
+\cite[Section 2]{S}, we can use a positive definite
+state $R$ and anticommuting reflections $V,P$
+with $[P,R]=0$, $\tau(P)=b$, $\tau(X)=\tr RX$,
+and both defects there bounded by $\eps$. As
+there, positivity is by a limit at fixed dimension,
+allowing a factor two on the defects.
+Use
+\[
+       T=\frac{\pi}{2a},\quad h=\frac\pi T=2a,\qquad
+       U=\min\left(T,\frac{\log(1/\eps)}{4\pi}\right),
+              \quad \xi=e^{2\pi U}\sqrt\eps\le1 .
+\]
+It suffices to work at large $U$ by increasing
+constants in the final estimate. We will prove
+\begin{equation}\label{e:target}
+                       |b|\le C \xi e^{-\pi U/4}.
+\end{equation}
+For $U<T$ this means $|b|\le C\eps^{1/16}$
+and $u<\sqrt\eps$, giving both desired terms.
+For $U=T$ it gives $|b|\le C u^{-7/8}\sqrt\eps$,
+and $\eps\le u^2$ gives $|b|\le C\eps^{1/16}$
+as well.
+
+On $h\mathbb Z$ use the norm
+$\|v\|^2=h\sum_x |v(x)|^2$. The Fourier transform
+of $L^2([-T,T])$ onto this space is given by
+sampling the unitary Fourier integral. Its inverse
+is Fourier series of period $2T$. Put
+\[
+    m_a(x)=\frac{\sech(x/2)}{h\sum_n\sech(an)},\qquad
+    d(x)=\tanh(x/2).
+\]
+Thus $m_a$ is a constant multiple, bounded above
+and below relative to the density $m$ in \cite{H}.
+For a filter $g$ on the whole frequency line,
+its scalar vector here is the sampled
+$v=\sqrt{m_a}g$. As in \cite{H}, write
+$B(g)_{ij}=V_{ij}g(\log(r_i/r_j))$ in an
+eigenbasis of $R$, retaining the full filter
+in this operator definition. Put
+$\Gamma X=R^{-1/2}X\sqrt R$, and use
+$\|X\|_r=\|X\sqrt R\|_2$ and
+$\|X\|_l=\|\sqrt R X\|_2$ with Hilbert--Schmidt
+norm $\|\cdot\|_2$.
+
+Use the filters of \cite[Section 1]{H} with
+$U$ in place of its $T$. Namely at scale $H$
+they are integrals of
+\[
+       p(x-\omega)e^{-(x-\omega)^2+\alpha x+\ii y x},
+ \qquad |\omega|\le4\log H,\qquad |y|\le U-.98 H ,
+\]
+with $p$ of fixed bounded degree, $\alpha$ from
+a fixed finite set, and coefficient mass polynomial
+in $H$. At scale one we also allow $|y|\le U$.
+For two such filters at scales $H,J$,
+\begin{equation}\label{e:car}
+  D=\{B(g),B(k)\}-2h\sum_{x\in h\mathbb Z}
+                        m_a(x)g(x)k(-x)I,\qquad
+  \|D\|_l+\|D\|_r\le C \xi e^{-3(H+J)} .
+\end{equation}
+Indeed this is precisely \cite[Lemma 3.1]{S}
+with the time-sum estimate explained in
+\cite[Section 1]{H}. The exponent comes from
+$\sqrt\eps e^{\pi|y-y'|}$, where $y,y'$ are the two
+modulations, and $.98\pi>3$. The proof there
+uses only uniform boundedness above and away from
+zero of the lattice reference transform in place of
+the constant one, valid by \cite[Section 2]{S}.
+Polynomial losses in $H,J$ can be absorbed as there.
+
+
+\section{Transferring the ordinary packets}
+
+Make the construction of \cite[Sections 3--4]{H}
+at time $U$. We use the notation of those sections.
+Thus the batches have scales
+$H_i=U/(1+\theta)^i$, $\theta=1/20$, down to
+a sufficiently large fixed $H_*$. Their intervals
+end at $U-H_i$. The packet index $j$ has scale
+$H(j)=H_i$ and frequency
+$\omega_j\le3\log H_i$, with $O(H_i\log H_i)$
+indices per batch. The ideal functions $u_j$
+are the transforms of smooth even local cosines
+supported about the two reflected time intervals.
+Sample them on $h\mathbb Z$. The functions $v_j'$
+are the Gaussian and Taylor modifications in
+that proof, also sampled. Orthonormalize the
+$v_j'$ in order in the sampled space to obtain
+$v_j$, and then the $d v_j$ in the same order
+to obtain $w_j$. Write
+\begin{equation}\label{e:tri}
+ d v_j=r_j' w_j+\sum_{k<j}a_{jk}w_k,\qquad
+  w_j=\sum_{l\le j} c_{jl} d v_l .
+\end{equation}
+The corresponding full filters are obtained with
+the same real coefficients from $v_j'/\sqrt{m_a}$
+and $d v_j'/\sqrt{m_a}$. Let $B_j,D_j$ be the
+matrices for $v_j,w_j$, respectively. Tildes
+denote clipping at one as in \cite{H}, and set
+$Q_j=\widetilde D_j\widetilde B_j$.
+
+\begin{lemma}\label{l:sample}
+All packet estimates of \cite[Sections 3--4]{H}
+hold for these sampled vectors. In particular with
+$n$ packets and $A_j=\prod_{k\le j} r_k'$,
+$A_0=1$, we have
+\begin{align}
+ A_n&\le C e^{-\pi U/4},\qquad
+ A_{j-1}\le C e^{-\pi U/4+.9 H(j)},\label{e:prefix}\\
+ |c_{jl}|&\le C H(l),\qquad
+    \sum_{k<j}|a_{jk}|(1+H(k))^4\le C H(j)^7.
+ \label{e:sum}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+We verify the transfer in detail.
+
+\paragraph{Determinants and the inverse estimate.}
+The $u_j$ remain exactly orthonormal by Fourier
+series. The Gram entries for $d u_i,d u_j$
+change by at most $C e^{-c(H(i)+H(j))}$.
+In fact the multiplier $1-d^2$ now uses the
+periodization of the kernel $2t/\sinh(\pi t)$
+on the time circle. Every nonzero translate
+evaluated between the two time supports has
+argument of modulus at least $.98(H(i)+H(j))$,
+and the $L^1$ norms of the packets in time
+are polynomial in their scales. This proves
+the estimate by exponential decay.
+For each coefficient $z_i$ of an ideal combination,
+the continuous bound of \cite[Section 2]{H} gives
+\[
+       |z_i|\le C H(i)\|d\sum_j z_j u_j\|_{L^2(\mathbb R)} .
+\]
+Thus the change of the Gram form relative to the
+original one has trace norm bounded by the sum
+over rank-one forms,
+\[
+           C\sum_{ij}H(i)H(j)e^{-c(H(i)+H(j))}.
+\]
+This is arbitrarily small for
+large $H_*$. It follows that the two $d$-norms
+are equivalent and the change in each prefix log
+determinant is bounded, by diagonalizing that
+relative perturbation. The corresponding inverse
+estimate for a sampled $G$ is
+\begin{equation}\label{e:inv}
+   |\ip{\sum_j z_j u_j}{G}|
+       \le C\|d\sum_j z_j u_j\|\,
+           \|(1+U-|t|)\check G(t)\|_{L^2([-U,U])},
+\end{equation}
+by applying the continuous estimate in
+\cite[Section 2]{H} to the time function
+$\check G$ restricted to $[-U,U]$,
+where $\check G$ denotes inverse Fourier series.
+
+\paragraph{Approximation by filters.}
+The estimate $\|v_j'-u_j\|\le C H(j)^{-300}$
+is unchanged. Indeed each ideal piece has the form
+\[
+     H^{1/2} e^{\ii t_0(x-\sigma\omega_j)}
+                      W(H(x-\sigma\omega_j)),\qquad
+                 H=H(j),\quad \sigma=\pm1 ,
+\]
+with $W$ uniformly Schwartz, and the Taylor
+multiplier agrees with one through order $300$
+at the center. All resulting Schwartz sums after
+rescaling have step $Hh\le\pi$, so the bounds
+on moments and tails remain uniform.
+The inverse Fourier series of $v_j'$ is the
+periodization of the inverse transform, with
+exponential decay off the time supports up to
+polynomial factors in $H$. This follows from
+the same analytic multiplier bound on
+$|\Im x|\le1$. For separated scales with ratio
+at least two, distances of supports on the circle
+are still at least a fixed multiple of the larger
+scale. Thus \cite[Section 3]{H} gives exactly
+the same coefficient estimates on orthogonalization.
+In particular the correction to $v_j'$ uses
+$v_i'$ for $i\le j$ with coefficients of size
+at most $C H(i)^{-200}$. The trace norm comparison
+for the map $d u_j\mapsto d v_j$ there applies
+using the transferred coefficient bound.
+This proves \eqref{e:prefix}. Exponential decay
+of the periodized kernel at separated scales
+also gives \eqref{e:sum} exactly as in
+\cite[Sections 4 and 6]{H}.
+
+\paragraph{Partners.}
+We spell out the remaining analytic input for
+\cite[Lemma 4.1]{H}. The weighted peak estimates
+there use the same Schwartz sums noted above.
+For the estimate against a low-frequency cutoff
+in that proof use \eqref{e:inv}. The inverse Fourier
+series of the cutoff piece, weighted by
+$1+U-|t|$ on $[-U,U]$, still has $L^2$ norm
+$O(H^{-30})$ when $\omega_j\ge H^{-1/4}$.
+Indeed remove the phase $e^{\ii t_0 x}$ in
+the display above. The first two derivatives
+and the function on $|x|\le3\omega_j/4$,
+including the smooth cutoff and multipliers
+there, have rapidly small continuous norms since
+$H|x-\sigma\omega_j|\ge H^{3/4}/4$.
+The weight at time $t$ is at most $C H$ plus
+the circular distance from the corresponding time
+center. For a continuous inverse transform $q$
+centered at zero the periodic sum with this
+distance weight has norm bounded by
+\[
+       C H\|(1+|t|)^2 q(t)\|_{L^2(\mathbb R)}
+\]
+by Cauchy--Schwarz over translates, since
+$\sum_m(1+|t+2mT|)^{-2}$ is bounded uniformly.
+For the earlier corrections at scale $I$ the
+same bound costs at most $C I^5$ before the
+coefficient $O(I^{-200})$. Thus the low cutoff
+estimate holds. All further steps of that lemma
+use only these bounds, orthogonality, the
+coefficient estimates and Hilbert space inequalities,
+so both conclusions apply to the sampled vectors.
+\end{proof}
+
+
+\section{The central frequency}
+
+When $U=T$, let $e$ have value $h^{-1/2}$ at
+zero and vanish elsewhere on the grid. Write
+\[
+  b_i'=\ip{e}{v_i}=\sqrt h\, v_i(0),\qquad
+  s=\|e-\sum b_i' v_i\|,\qquad
+  v_*=(e-\sum b_i' v_i)/s .
+\]
+Use the filter
+\begin{equation}\label{e:zero}
+      g_e(x)=(h m_a(0))^{-1/2} e^{-x^2}\sinc(Tx),
+                   \qquad \sinc(y)=\sin(y)/y
+\end{equation}
+for $e$, and the indicated linear combination
+for $v_*$. Denote its matrix by $B_*$.
+
+\begin{lemma}\label{l:terminal}
+We have $s\ge c/\sqrt T$, $\|e^{|x|}v_*\|\le C$,
+and
+\[
+          d v_*=\sum_k a_{*k}w_k,\qquad
+                      \sum_k|a_{*k}|(1+H(k))^4\le C.
+\]
+The filters for $v_*$ and for its projected part
+$-\sum b_i' v_i/s$ are sums of filters with
+polynomial coefficient bounds at each geometric
+scale down to one. For
+\[
+        D_*=-\sum_i (b_i'/s) B(dg_i)
+              =\sum_k a_{*k}D_k,\qquad B_i=B(g_i),
+\]
+the modular identity is
+\begin{equation}\label{e:term}
+           [R,B_*]=\{R,D_*+E\},\qquad
+                       \|E\|_r+\|E\|_l\le C \xi .
+\end{equation}
+\end{lemma}
+\begin{proof}
+In time $e$ is the constant $(2T)^{-1/2}$.
+For each $i$, $|v_i(0)|\le C\sqrt{H(i)}$ by
+the packet formulas and the corrections. On
+$T-H_*/2\le|t|\le T$ the time norm of $v_i$
+is $O(e^{-c H(i)})$, since all terms in its
+expansion have time supports at distance at
+least $.48H(i)$ before smoothing. Hence
+$\sum b_i' v_i$ has norm at most
+$C T^{-1/2}\sum_i\sqrt{H(i)}e^{-cH(i)}$
+there. This is less than half the constant's
+norm on this set by taking $H_*$ large. It
+proves the lower bound on $s$. In particular
+$|b_i'|/s\le C\sqrt{H(i)}$.
+In \eqref{e:zero}, express $\sinc(Tx)$ by uniform
+integration on $[-T,T]$. After division by $s$
+the coefficient density is bounded by an absolute
+constant. Splitting by remaining time $T-|y|$
+into the same geometric scales, continued down to
+one with a final bounded piece at the ends, gives
+the asserted filter representation. The same
+argument for the projected part uses the coefficient
+bounds just proved and the Gram corrections.
+
+On $|x|>2$ the weighted norm of the projected part
+is bounded by summing over the packets. For
+$\omega_i<1$ the weighted tails are $O(H(i)^{-40})$
+by the Gaussian modifications and corrections.
+For $\omega_i\ge1$ use
+$|v_i(0)|\le C H(i)^{-40}$ by the same formulas
+and the bound $\|e^{|x|}v_i\|\le C e^{\omega_i}$.
+The central point itself has no such tail.
+On $|x|\le2$ use normalization. This proves the
+exponential norm estimate.
+
+
+The scalar expansion of $d v_*$ follows from
+$d e=0$. To bound its coefficients, we show that
+the time norm of $v_*$ on $|t|\le T-B$ is
+$O(B^{-60})$ for $1\le B\le T$. First use the
+ideal basis $u_i$ in $e-\sum b_i'v_i$, projecting
+the constant onto all the retained ideal packets.
+The complement consists of the rotated extra
+space near the ends and the omitted frequencies.
+Here take the extra space all the way to $T$,
+so the rotations in the construction are unchanged.
+Its image stays within a bounded distance of the
+ends. For the omitted packets of scale $H$ and
+frequency $\omega>3\log H$, the projection
+coefficients divided by $s$ are bounded by
+$C_N\sqrt H(1+H\omega)^{-N}$ for every $N$ by
+evaluation at zero. To reach $|t|\le T-B$ requires
+$H\ge cB$. Summation proves the assertion for
+the ideal projection.
+
+For the change to the actual projection we give
+the tail details. At a scale $H=H(i)$ both
+$\|v_i'-u_i\|$ and $|v_i'(0)-u_i(0)|$ are at
+most $C H^{-200}$. For the second bound use
+the Taylor remainder separately at each center,
+bounded by $C\sqrt H\,\omega_i^{301}
+(1+H\omega_i)^{-400}$ when $\omega_i\le1/2$,
+and Schwartz decay otherwise. The same bounds
+with exponent $180$ hold after the Gram corrections.
+Thus terms of scale $H\ge B/4$ in the change
+of the projection divided by $s$ have total
+norm $O(B^{-100})$. At smaller scales the original
+ideal and Gaussian packets have exponentially
+small tails on $|t|\le T-B$ by separation in
+time. Gram corrections from scales below $B/4$
+obey that estimate too. The sum of corrections
+from larger scales in each such packet has norm
+$O(B^{-190})$, more than sufficient after
+multiplying by $O(\sqrt H)$ and summing.
+This proves the asserted time concentration.
+
+Now $\ip{d v_*}{d v_i}$ is $O(H(i)^{-50})$
+by the time concentration, the support estimates
+for $v_i$, and the exponential decay of the
+convolution kernel off zero for $d^2$. Indeed
+split at distance $H(i)/2$ from the time endpoints,
+keeping $v_i$ at distances at least $3H(i)/4$
+up to an exponentially small error. Expanding
+$w_k$ by \eqref{e:tri} and \eqref{e:sum} gives
+the claimed summable bound.
+
+Finally $E=B(dg_e)/s$. For the symmetric actual
+log-ratio law $\nu$ of \cite[Section 3]{S},
+\[
+   \|E\|_r^2=\|E\|_l^2=
+      \int |d(x)g_e(x)/s|^2 d\nu(x)
+       \le C\int\sech(x/2)\sin^2(Tx)d\nu(x)
+       \le C\eps e^{4\pi T}.
+\]
+The first inequality uses $s\ge c/\sqrt T$,
+boundedness of $d(x)/x$ and Gaussian decay.
+The second is the first variation bound of
+\cite[Section 2]{S} at the lattice. This proves
+\eqref{e:term}.
+\end{proof}
+
+
+\section{Clipping with no loss in the power of the defect}
+
+For a Hermitian or skew-Hermitian matrix $X$
+write $X^{[M]}$ for clipping at $M$, multiplying
+by $\ii$ and reversing this operation where necessary.
+A transport formula with bound $m$ and error $e$
+means $X\sqrt R=\sqrt R Y+E$ for some
+$\|Y\|_{\op}\le m$, $\|E\|_2\le e$.
+In this section constants may absorb the choices
+of fixed minimum ordinary scale $H_*$.
+
+\paragraph{Fourth moments.}
+Suppose a real filter is expanded as above on
+geometric scales $\ge H$, with polynomial bounds
+on each scale. Any fixed number of half modular
+conjugations of this filter preserves the type
+of expansion. If its sampled scalar norm is at
+most $M$, split into even and odd parts and
+clip the corresponding operators at $M$.
+For each such part the clipping difference $D$
+satisfies
+\begin{equation}\label{e:clip}
+    \|D\|_r+\|D\|_l\le C \xi e^{-5.8H}/M,\qquad
+    \|D^\dagger D\sqrt R\|_2\le C \xi e^{-5.8H}.
+\end{equation}
+Indeed for the Hermitian version of that part
+its square differs from $s^2 I$, where $s\le M$
+is the scalar norm, by at most $C\xi e^{-5.8H}$
+in both norms by \eqref{e:car}, summing over scales.
+Use $(|x|-M)_+\le |x^2-s^2|/M$ and
+$(|x|-M)_+^2\le|x^2-s^2|$.
+For clipping differences on two different sides
+we will use
+\begin{equation}\label{e:cross}
+      \|D\sqrt R E\|_2^2\le
+        \|D^\dagger D\sqrt R\|_2
+                     \|\sqrt R EE^\dagger\|_2
+\end{equation}
+by cyclicity and Hilbert--Schmidt Cauchy--Schwarz.
+
+Use any of $B_i,D_i$ or $B_*,D_*$,
+with native scale $H(i)$ or one for the star.
+Denote such matrices by $X$. They have scalar
+norm at most one. Their full filters have
+polynomial expansions on scales at least the native
+one, by \eqref{e:tri}, \eqref{e:sum} and
+Lemma~\ref{l:terminal}. For a scale $H$ form
+$X_H$ as follows. Keep the original terms of scales
+below $H$, and clip the entire sum of the remaining
+terms as a single Hermitian or skew-Hermitian matrix
+at a polynomial in $H$ at least one. The threshold
+is chosen above its scalar norm, possible since
+the scalar norms and operator norms of all the
+kept terms together are polynomial in $H$.
+The expansions here preserve real parity on
+each scale by grouping reflected pieces, using
+the symmetric expansion also for \eqref{e:zero}.
+Thus $X_H$ has operator norm at most $C H^C$,
+and $X-X_H$ satisfies \eqref{e:clip} with $M\ge1$.
+At its native scale one may always use the ordinary
+clip at one.
+
+
+\begin{lemma}\label{l:replace}
+For two such matrices $X,Y$ with native scales
+bounded by $K\ge1$,
+\begin{equation}\label{e:replace}
+     \|XY-X_H Y_H\|_r+\|XY-X_H Y_H\|_l
+              \le C(1+K)^2 \xi e^{-2.8H}.
+\end{equation}
+Moreover $X_H$ and its adjoint transport with
+bound $C H^C (1+K)^2$ and error $C \xi e^{-5H}$.
+\end{lemma}
+\begin{proof}
+Both $\Gamma Y$ and $\Gamma Y^\dagger$ have
+scalar norms at most $C(1+K)^{3/2}$ by
+\cite[Lemma 4.1]{H} transferred above and
+Cauchy--Schwarz, since $\omega_i\le3\log H(i)$.
+For the two star matrices use
+$\|e^{|x|}v_*\|\le C$ and the same estimate for
+$d v_*$. For transport, in $\Gamma X$ keep all
+terms of scales below $H$ and clip the remaining
+sum in even and odd parts at a bound on its
+scalar norm of size $C H^C(1+K)^2$. The claimed
+formula follows from \eqref{e:clip} on $X$ and
+its conjugate since $X\sqrt R=\sqrt R\Gamma X$.
+
+For the right norm in \eqref{e:replace},
+$X_H(Y-Y_H)$ costs at most $C H^C\xi e^{-5.8H}$.
+For the other difference write
+\[
+       (X-X_H)Y\sqrt R=(X-X_H)\sqrt R\Gamma Y .
+\]
+Clip $\Gamma Y$ as a whole in its two parts at
+$C(1+K)^2$. The retained terms use the first
+bound in \eqref{e:clip}. The two discarded terms
+each cost at most $C \xi e^{-2.9 H}$ by
+\eqref{e:cross}, using the second bound in
+\eqref{e:clip} at scale $H$ for $X-X_H$ and
+at least scale one for each discarded term.
+Taking adjoints in reverse order proves the
+other estimate. This proves the lemma.
+\end{proof}
+
+\paragraph{Transport of pairs.}
+Lemma~5.1 of \cite{H} now holds with error
+$C\xi e^{-2 H(i)}$ instead of $e^{-2 H(i)}$.
+For clarity, at scale $H=H(i)$, let
+$X=(\widetilde B_i+\widetilde D_i)/2$ and $Y=X^\dagger$.
+For $\omega_i\ge H^{-1/4}$ they transport with
+representatives $e^{-\omega_i/2}(X+E)$ and
+$e^{\omega_i/2}(Y+F)$ where
+$\|E\|_{\op}+\|F\|_{\op}\le C H^{-1/5}$ and
+errors $C\xi e^{-5H}$ by the weighted orientation
+in \cite[Lemma 4.1]{H} and \eqref{e:clip}.
+Hence $XY-YX$ transports with bound
+$1+C H^{-1/5}$ at error $C\xi e^{-4H}$.
+Both $X^2$ and $Y^2$ have weighted norms at most
+$C (1+H)^2 \xi e^{-2.8H}$, by \eqref{e:replace}
+and the original anticommutations. Thus they
+transport by zero, giving the claimed estimate
+for $Q_i=(X-Y)(X+Y)$ and its adjoint.
+At smaller frequencies use the constant transport
+bounds for the factors separately. Consequently
+the logarithms of the bounds above one up to
+scale $H$ still sum to $o(H)$ as the minimum
+ordinary scale increases.
+
+
+\section{Passage through a word and the terminal trace}
+
+Take $j$ an ordinary index or, when $U=T$, the
+star after all ordinary indices. Set $J=H(j)$
+or $J=1$ at the star. Let $Q$ be a product of
+all earlier $Q_i$ formed in index order by
+inserting each on either end.
+
+\begin{lemma}\label{l:move}
+The following trace estimates hold with $k<j$:
+\begin{align}
+ |\tau(P B_j Q W)-\tau(P Q B_j W)|
+                  &\le C\xi e^{-1.2 J},
+                                       \label{e:pass}\\
+ |\tau(P D_k B_j Q)+\tau(P Q D_k B_j)|
+                  &\le C(1+H(k))^4 \xi e^{-1.2J}.
+                                       \label{e:pass2}
+\end{align}
+In \eqref{e:pass}, $W$ is $B_j$, $D_*$ at
+the star, or $B(dg_j)$ at an ordinary index.
+\end{lemma}
+\begin{proof}
+We verify the estimates in the two-ended argument
+of \cite[Lemma 6.1]{H}. Use $Z=B_j$ and $K=J$
+in the first case, and $Z=D_k B_j$, $K=H(k)$
+in the second. Write $Z_H$ for the product
+with each factor replaced at scale $H$.
+For $H\ge J$ this has operator norm at most
+$C H^C$, and its endpoint differences from $Z$
+in both weighted norms are bounded by
+$C(1+K)^2\xi e^{-2.8H}$ by Lemma~\ref{l:replace}.
+In particular the same bound applies when
+increasing the replacement scale to the next one.
+
+For a pair of scale $H=H(i)$ we have
+\[
+ \|Z_H Q_i-\sigma_i Q_i Z_H\|_r+
+ \|Z_H Q_i-\sigma_i Q_i Z_H\|_l
+                 \le C(1+K)^4\xi e^{-2.6H},
+\]
+where all signs are positive except $\sigma_k=-1$
+in the second case. Indeed exchange the individual
+factors in the two products. All exchanges are
+anticommutations except for $D_k$ with itself
+where one uses commutation. The original relations
+hold at cost $C \xi e^{-2.9H}$ by
+\eqref{e:car}, since the star vector is orthogonal
+to all earlier even vectors by construction.
+Use \eqref{e:replace} with native scales bounded
+by $\max(K,H)$ on each such relation. The surrounding
+factors cost only polynomial factors in $H$
+and at most $C(1+K)^2$ additionally for the
+single possible factor from $D_k$. For example
+when multiplying an error on the right in
+$\|\cdot\|_r$, use transport of the multiplier,
+paying the bound on its representative and adding
+the product of the operator norm of the error,
+at most $C H^C$, and the transport error.
+Use adjoints for $\|\cdot\|_l$.
+
+For \eqref{e:pass2} replace $Z$ at the two
+endpoints by $Z_J$, using the weighted norm bounds.
+For \eqref{e:pass} also replace $W$ at scale $J$.
+For adjacent factors $B_j W$ use
+Lemma~\ref{l:replace} directly (the same proof
+applies to $B(dg_j)$ at an ordinary index).
+When separated by $Q$ use the two weighted
+bounds, since the original matrices have bounded
+weighted norms by \eqref{e:car} on their even
+or odd filters. In the propagation starting at
+the right, replace $W_J\sqrt R$ by its transport
+representative on the right of $\sqrt R$,
+with error $C\xi e^{-5J}$ in Hilbert--Schmidt
+norm, paying at most an additional polynomial in
+$J$ for the adjoining $Z_J$ when present.
+The remaining outer coefficients at both ends
+have operator norms polynomial in $J$.
+
+Now use exactly the propagation in the cited
+lemma. From either outside end up to the middle
+the scales are nondecreasing. Insert identities
+for skipped scales. The two rows from the left
+are approximated by $Y\sqrt R$ and
+$\sigma\,Y\sqrt R Z_H$ and the two columns from
+the right by $\sqrt R Y'$ and
+$\sigma' Z_H\sqrt R Y'$. At each step commute
+through the current pair, transport that pair,
+then increase the replacement scale if necessary.
+The three errors are bounded respectively by
+the exchange estimate, the pair transport error
+times $C H^C$, and the endpoint differences.
+Each is multiplied by at most a polynomial in
+$J$ times $e^{o(H)}$ from the preceding transport
+bounds. Past errors are not amplified since the
+actual steps use contractions. The sum over
+$O(H\log H)$ pairs per ordinary scale and at most
+one identity per skipped scale is at most
+$C(1+K)^4\xi e^{-1.4J}$, including endpoint
+changes and allowing constants at $J=1$.
+At the middle the same $Z_H$ occurs in the two
+opposite pairings. Their traces therefore agree
+up to the total sign and the stated errors, using
+as in \cite{H} that the actual rows and columns
+after endpoint replacement are bounded polynomially
+in $J$ and the approximations without $Z_H$
+likewise. This proves both inequalities.
+\end{proof}
+
+
+\begin{proof}[Conclusion of Theorem~\ref{t:main}]
+Put $D=B(dg_j)$ at an ordinary index, $D=D_*$
+at the star. From the modular identity
+$[R,B_j]=\{R,D\}$, including the additional
+error $\{R,E\}$ of \eqref{e:term} at the star,
+we get
+\[
+  \tau(B_j^2 P Q-B_j P Q B_j)
+       =\tau(D B_j P Q+B_j P Q D)+O(\xi e^{-J}).
+\]
+Indeed multiply by $B_j P Q$ on the left and
+take the trace. At the star the extra terms
+cost $O(\xi)$ by Hilbert--Schmidt Cauchy--Schwarz:
+$\tau(B_j P Q E)$ uses the left norm of $B_j$
+and the right norm of $E$, whereas
+$\tau(E B_j P Q)$ requires a little more care.
+
+For this last term $E$ is skew-Hermitian and
+$\Gamma B_*$ has operator norm potentially
+large. We justify the needed bound as follows.
+Write $B_*=B_1'+D_1'$ by clipping at one.
+Then $\|\sqrt R E B_1'\|_2\le C\xi$.
+For the product with $D_1'$ note that
+$E=B(dg_e)/s$ is a filtered matrix whose
+filter has uniformly bounded Fourier $L^1$
+norm. In fact it is a constant of bounded size
+times
+\[
+      e^{-x^2}\frac{\tanh(x/2)}{x}\sin(Tx),
+\]
+by $h=\pi/T$ and $s\ge c/\sqrt T$. The factor
+multiplying $\sin(Tx)$ is Schwartz. More directly,
+$\Gamma E$ has the same operator bound since the
+additional $e^{-x/2}$ preserves that property.
+Therefore $\|\sqrt R E D_1'\|_2\le C\|D_1'\|_l$
+using the adjoint transport, and this is $O(\xi)$
+by \eqref{e:clip}. This proves the trace identity.
+
+Use $B_jP=-P B_j$ and \eqref{e:pass}, then
+$B_j^2=I$ and $\{B_j,D\}=0$ up to the errors
+in \eqref{e:car}, to obtain
+\[
+  2\tau(PQ)=\tau(P D B_j Q)+\tau(P Q D B_j)
+                                   +O(\xi e^{-J}).
+\]
+At the star expand $D_*$ by Lemma~\ref{l:terminal}
+and apply \eqref{e:pass2}. Every term cancels
+to the indicated accuracy after summation.
+Hence $|\tau(PQ)|\le C\xi$ at the star.
+At any ordinary index use \eqref{e:tri} and
+\eqref{e:sum} with \eqref{e:pass2}. Again all
+earlier terms cancel up to $O(\xi e^{-J})$.
+In the remaining two terms replace $D_j B_j$
+by $Q_j$ via Lemma~\ref{l:replace}. This yields
+\[
+  |\tau(PQ)|\le
+     \tfrac12 r_j'(|\tau(P Q_j Q)|+|\tau(P Q Q_j)|)
+                                     +C\xi e^{-H(j)} .
+\]
+Iterate from the empty product. If $U=T$ use
+the terminal estimate just proved. If $U<T$,
+$\xi=1$ and the same bound is immediate by
+contraction. Thus in both cases
+\[
+ |\tau(P)|\le C \xi
+      \left(A_n+\sum_{j=1}^n A_{j-1}e^{-H(j)}\right)
+                   \le C'\xi e^{-\pi U/4}
+\]
+by \eqref{e:prefix} and geometric summation.
+This proves \eqref{e:target} and the theorem.
+\end{proof}
+
+\paragraph{Checks.}
+The companion \path{response_check.py} checks
+the clipping and sandwich inequalities for
+noncommuting rational matrices. In a two-mode
+example it checks the terminal trace cancellation,
+including the residual term when the central
+mode acquires a nonzero modular frequency.
+
+\begin{thebibliography}{9}
+\bibitem{H} Companion \path{sharp.tex},
+The sharp magnetic power at the critical coherence.
+\bibitem{S} Companion \path{susceptibility.tex},
+Susceptibility of a dephased Bell pair.
+\bibitem{L} Companion \path{../separable/sech.tex},
+the exact balanced cost.
+\end{thebibliography}
+\end{document}

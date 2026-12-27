@@ -1,0 +1,1589 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,allcolors=blue!45!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\sech}{sech}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\supp}{supp}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Es}{E_{\rm sq}}
+\newcommand{\D}{\mathcal D}
+\newcommand{\G}{\mathcal G}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ac}[2]{\{#1,#2\}}
+\newcommand{\tc}{t_{\rm c}}
+\newcommand{\calR}{\mathcal R}
+\setlength{\emergencystretch}{2em}
+\title{The memory cost of squashing a Bell pair\\[3pt]
+\large An independent audit of the spectral formula and its equality cases}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-2em}
+\begin{abstract}
+We reconstruct the entropy comparison, the variational solution and
+the normal extension problem for a dephased Bell pair. The cost at
+coherence $2/\pi$ is half a bit. There the unique spectral law is
+continuous, whereas every normal extension has a countably atomic law.
+At other interior coherences the optimal law lies on a lattice.
+We determine a memory spectrum majorizing every exact normal
+optimizer's memory spectrum, and compute its entropy. With
+$L=\log(1/\eps)$, the sharp dimension law
+$\log D\sim\pi\sqrt{L/(6a)}$ holds even for varying lattice spacing
+$a$ when $aL\to\infty$ and $a/L\to0$. We also give general criteria
+for normal attainment and bounds relating dimension, entropy and
+classical flags.
+\end{abstract}
+
+\section{Normalization and scope}
+In the ordered basis $\ket{00},\ket{11}$ put
+\[
+ \rho_{b,t}=\tfrac12\begin{pmatrix}1+b&t\\t&1-b\end{pmatrix},
+ \quad t\ge0,\quad b^2+t^2\le1,\qquad
+ f(t)=\Es(\rho_{0,t}),\quad \tc=2/\pi.
+\]
+Coherence here is twice the magnitude of the off-diagonal entry.
+All logarithms are natural. We minimize $C=\tfrac12 I(A:B\mid E)$
+over finite extensions. A free classical flag means a direct sum,
+with the dimension charged separately in each branch. Branch inputs
+may differ in all their entries. For a normal extension the state is
+a trace-one density operator on a possibly infinite Hilbert space.
+
+\paragraph{Audit boundary.}
+We compared \path{clocks/majorana.tex} (M), \path{separable/sech.tex}
+(S), \path{clocks/normal-squashing.tex} (N) and
+\path{arithmetic/clifford-memory.tex} (C) at
+\texttt{c68e211e71} against \texttt{10f9e3c00f}, relative to
+\path{research/obstructions-and-realization/}. All four blobs agree.
+The intervening conditioning and strong converse notes concern composite
+testing. The chain here is M Theorem 2.1 to M Theorem 1.1 to S
+Theorems 3.1 and 1.1. C uses M and the critical tangent. N uses M
+and S for attainment and C Lemma 4.1 for the converse on bias.
+The earlier \path{clocks/coherence.tex}, Section 5, gives a separate
+finite nonattainment argument. The size recurrence in
+\path{separable/squashing-memory.tex} is a comparison result.
+Neither is needed for the binary value.
+Sections~\ref{majorization}--\ref{moving} distinguish later results
+from the extensions proved here. The further Ising applications at
+\texttt{8f73e90277} impose conditions on many cuts of one state.
+Those conditions do not follow from the existence of a single
+squashing extension.
+
+\section{From two memories to one reflection}
+Purify a branch as $\ket{00}v_0+\ket{11}v_1$, with the amplitudes
+included in $v_i\in E\otimes F$. Positivity forces this support even
+before averaging the flags. Let $A_i^Z$ be the unnormalized reductions
+on $Z=E,F$ and $R_Z=A_0^Z\oplus A_1^Z$. Then
+\[
+ C=\tfrac12(h_E+h_F),\qquad
+ h_Z=S(R_Z)-S(A_0^Z+A_1^Z).
+\]
+Indeed the two label reductions are classical and the individual
+Schmidt spectra agree. Let $V$ exchange the blocks, and $P$ be their
+sign. For a general state $R$ and reflection $V$ write
+\[
+ \D_V R=(R+VRV)/2,\qquad
+ \G(R,V)=S(\D_V R)-S(R)=D(R\Vert\D_V R).
+\]
+The last identity uses invariance of $\log\D_V R$ on its support.
+For $R_Z$ the gain is $\log2-h_Z$. Taking a direct sum over $Z$
+with equal probabilities and over flags with their actual probabilities
+gives one $R,V,P$ with $[R,P]=0$, $PV=-VP$ and
+$\G=\log2-C$ for the full extension.
+
+In an eigenbasis of $R$ put, omitting $r_i+r_j=0$,
+\[
+ \mu=\sum_{ij}\frac{r_i+r_j}{2}|V_{ij}|^2
+       \delta_{2\sqrt{r_ir_j}/(r_i+r_j)},\qquad
+ m_\mu=\int s\,d\mu=\tr\sqrt R V\sqrt R V.
+\]
+Unitarity gives mass one. Sums between eigenspaces are independent
+of basis. Direct sums mix the laws with the original probabilities.
+On one memory the mean is $2\tr\sqrt{A_0^Z}\sqrt{A_1^Z}$.
+In the two Schmidt expansions each contribution to
+$|\langle v_0,v_1\rangle|$ is bounded using
+$2|xy|\le |x|^2+|y|^2$ for the two basis overlaps, with the
+same product of Schmidt coefficients on both sides. Thus
+$m_\mu\ge t$ after averaging, even with cancellation of branch phases.
+
+\begin{proposition}[Reflection comparison]\label{reflection}
+For every finite pair,
+\[
+ \G(R,V)\le\Psi(\mu):=\frac12\int_0^1\log G_\mu(y)\frac{dy}{y^2},
+ \qquad G_\mu(y)=\int\frac{d\mu(s)}{1-y^2+y^2s^2}.
+\]
+Each law on $m$ points is attained with equality in size $2^m$.
+\end{proposition}
+\begin{proof}
+First take $R>0$. A commuting parity $P$ anticommuting with $V$
+can be supplied by adjoining $I_2/2$ and replacing $V$ by $V\otimes X$,
+with $X,Z$ the Pauli flip and sign and $P=I\otimes Z$. This preserves
+gain and law.
+
+On $n$ copies let $V_j=P^{\otimes(j-1)}\otimes V\otimes I^{\otimes(n-j)}$
+and $W_n=n^{-1/2}\sum_j V_j$. Rotating the real span by an orthogonal
+matrix gives anticommuting reflections again. Their dephasings commute
+and are orthogonal projections in Hilbert--Schmidt space. Their product
+projects onto the commutant of the span, hence is independent of the
+rotation. On $R_n=R^{\otimes n}$ the output is $(\D_V R)^{\otimes n}$
+since both one-site states commute with parity. Each successive gain
+is bounded above by its gain on $R_n$ by relative entropy data
+processing through the preceding dephasings. For $n$ a power of two
+use a normalized Hadamard matrix. Local parity conjugations change
+the signs of the summands independently and preserve $R_n$. Therefore
+$n\G(R,V)\le n\G(R_n,W_n)$.
+
+For $\mu=\sum_j w_j\delta_{s_j}$ take $c_j=\sqrt{1-s_j^2}$ and
+\[
+ R_*=\bigotimes_j(I+c_j Z_j)/2,\quad
+ \gamma_{2j-1}=Z_1\cdots Z_{j-1}X_j,\quad
+ \gamma_{2j}=Z_1\cdots Z_{j-1}Y_j,\quad
+ W_*=\sum_j\sqrt{w_j}\gamma_{2j-1}.
+\]
+Distinct flips have disjoint entries and the spectral parameter of
+flip $j$ is $s_j$. The Majoranas satisfy
+$\ac{\gamma_i}{\gamma_j}=2\delta_{ij}I$. Their even moments are
+pairing sums with a minus sign for each crossing. To verify this,
+move the first factor $T$ to the end using scalar anticommutators.
+For $R_*TR_*^{-1}=\lambda T$, cycling gives the negative of the
+original moment times $\lambda^{-1}$. Dividing by $1+\lambda^{-1}$
+makes each contraction its two-point expectation, by the length-two
+case. The combinations $\gamma_{2j-1}\pm\ii\gamma_{2j}$ span and
+are such eigenvectors for faithful $R_*$. Odd moments vanish by
+parity, and continuity covers zero eigenvalues.
+
+Write the two-point matrix as $I+\ii K$, where $K$ has skew blocks
+of upper entry $c_j$. In real orthonormal directions starting at the
+coefficient vector $v$ of $W_*$, dephasing kills just the distinct
+even monomials containing that direction. Alternation of these products
+and of their pairing sums gives the pairing rule for
+$K'=(I-vv^T)K(I-vv^T)$. In skew normal form with entries $d_j$
+the state is $2^{-m}\prod_j(I-\ii d_j\gamma'_{2j-1}\gamma'_{2j})$.
+Indeed distinct monomials form a trace-orthogonal basis by conjugating
+nonempty products to their negatives, and this product has precisely
+the required moments. Expanding the joint sign projections of the
+commuting factors gives trace one each. Thus the entropy is a sum of
+binary entropies
+\[
+ h((1+d)/2)=\log2+\tfrac12\int_0^1\log(1-y^2d^2)\,dy/y^2,
+\]
+by differentiation and the value at zero. The quotient of determinants
+for the two entropies is a principal cofactor ratio,
+\[
+ \frac{\det(I+\ii yK')}{\det(I+\ii yK)}
+ =v^T(I+\ii yK)^{-1}v=\sum_j\frac{w_j}{1-y^2 c_j^2}.
+\]
+This proves equality in the model.
+
+For the original faithful pair write $T(z)=R^zTR^{-z}$, similarly
+on products and in the model. For every fixed real list $(z_i)$,
+moments of the $W_n(z_i)$ under $R_n$ converge to those of $W_*(z_i)$
+under $R_*$. In the site expansion odd multiplicities vanish by
+parity. Higher even multiplicities lose at least one free site
+against the normalization. Each unscaled summand is bounded by
+$\prod_i\norm{V(z_i)}_{\op}$. The surviving pairs give the crossing
+sign by moving different sites through each other. Their expectations
+agree with the model since for ratio $q=\max(r_i,r_j)/\min(r_i,r_j)$
+the symmetrized two-point factor at difference $d$ is
+$(q^{1+d}+q^{-d})/(1+q)$, determined by $s=2\sqrt q/(1+q)$.
+
+For $A=R_n$, $B=\D_{W_n}A$, put probability
+$\alpha_i|\langle a_i,b_j\rangle|^2$ at $Y=\beta_j/\alpha_i$
+using the two eigenbases and eigenvalues. Then
+$\EE Y^k=\tr A^{1-k}B^k$ and $-\EE\log Y=D(A\Vert B)$.
+Writing $B=AQ$ with $Q=(I+W_n(-1)W_n)/2$, the moment is the
+expectation under $A$ of the ordered product of $A^{-j}QA^j$,
+$j=k-1,\ldots,0$. This proves convergence at every nonnegative
+integer $k$. For a direct determinacy check let $p$ vanish simply
+at just the finitely many model values. Then $\EE p(Y)^2\to0$.
+Tightness follows from $\EE Y=1$, and interpolation recovers every
+limiting mass since the next moment bounds the tails of any fixed
+power. Crucially $B\ge A/2$ gives $\EE Y^{-1}=\tr A^2B^{-1}\le2$.
+Hence the logs are uniformly integrable at both ends by
+$|\log y|=o(y+y^{-1})$. This proves convergence of gains along
+the Hadamard subsequence. Finally mix $R$ with the normalized
+identity and pass to the limit in a common eigenbasis. Vanishing
+pairs have vanishing weight, and the integrable majorant
+$-\log(1-y^2)/(2y^2)$ gives weak continuity of $\Psi$.
+\end{proof}
+
+In the balanced case vectorize $\sqrt{R_*}/\sqrt2$ and
+$W_*\sqrt{R_*}W_*/\sqrt2$ as $v_0,v_1$. Their overlap is $m_\mu/2$
+and the reductions on $F$ are transposes of those on $E$.
+Replacing each cell of a fine partition by its barycenter preserves
+the mean. Conversely rescaling $s$ down to achieve the required mean
+increases $\Psi$ strictly if the old mean was larger. Consequently
+\begin{equation}\label{var}
+ f(t)=\log2-\max_{m_\mu=t}\Psi(\mu),\qquad \Es(\rho_{b,t})\ge f(t).
+\end{equation}
+Compactness gives existence. Strict concavity follows because equality
+of the transforms on $(0,1)$ determines all moments of $1-s^2$,
+hence determines the law.
+
+
+\section{The full curve and the two nonnegative defects}\label{curve}
+Write $K(x)=\sech x$, $p_a(x)=\sum_{j\in\Z}K(x-ja)$,
+$\Lambda=a(\Z+\beta)$, $\beta\in\{0,1/2\}$, $a>0$,
+$P_a=p_a(a\beta)$, $d=\pi^2/a$ and $\eta=\cos(2\pi\beta)$.
+Here $P_a$ is a scalar, distinct from the parity operator.
+\begin{theorem}\label{values}
+Set
+\[
+ \mu_t=P_a^{-1}\sum_{z\in\Lambda}K(z)\delta_{K(z)},\qquad
+ t=P_a^{-1}\sum_{z\in\Lambda}K(z)^2 .
+\]
+As $a$ increases, $t$ goes strictly from $\tc$ to $1$ for $\beta=0$
+and from $\tc$ to $0$ for $\beta=1/2$. The displayed law uniquely
+optimizes \eqref{var} and
+\[
+ f(t)=\frac{\log2}{2}+\eta
+ \sum_{\substack{n\ge1\\ n\ {\rm odd}}}
+ \frac{nd\coth(nd)-1}{n\sinh(nd)},\qquad f'(t)=aP_a/4 .
+\]
+At $\tc$ the law has density $2/(\pi\sqrt{1-s^2})$ on $(0,1)$,
+the value is $(\log2)/2$ and the derivative is $\pi/4$.
+The endpoint values are $0$ and $\log2$.
+\end{theorem}
+\begin{proof}
+Write $W_\mu(x)=K(x)G_\mu(\tanh x)$. For $s=K(z)$,
+\[
+ \frac{K(x)}{1-\tanh^2x+s^2\tanh^2x}
+       =\frac{K(x-z)+K(x+z)}{2K(z)}.
+\]
+Thus $W_{\mu_t}(x)=p_a(x-a\beta)/P_a$. At $\tc$, substitution of
+$s=\cos\theta$ followed by $\tan\theta$ gives $G_{\mu_t}=(1-y^2)^{-1/2}$,
+so $W_{\mu_t}=1$ and the entropy integral gives the stated half bit.
+
+Fix either candidate, write $W=W_{\mu_t}$ and put
+\[
+ H(z)=\frac1\pi\int_\R\frac{K(x-z)}{W(x)}\,dx,\qquad
+ \calR=\tfrac12\int_0^1\ell(G_\mu/G_{\mu_t})\,dy/y^2,\quad
+ \ell(q)=q-1-\log q .
+\]
+Subtracting the $s=0$ kernel in the linear part of the logarithm
+is valid by equal masses. With $y=\tanh x$ the resulting coefficient
+of $d(\mu-\mu_t)(s)$ in $\Psi(\mu)-\Psi(\mu_t)$ is
+\[
+ -\frac{s^2}2\int_0^\infty
+ \frac{K(x)\,dx}{W(x)(1-\tanh^2x+s^2\tanh^2x)}
+       =-\tfrac\pi4 sH(z_s),\qquad K(z_s)=s .
+\]
+It is zero at zero. The absolute integral is bounded by
+$\pi s/(4\inf W)$, so even an atom at zero is allowed.
+In the lattice case periodization gives
+\[
+ H(z)=\frac{P_a}{\pi}\int_0^a\frac{p_a(x-z)}{p_a(x-a\beta)}\,dx
+             \ge aP_a/\pi=:m.
+\]
+The log quotient has zero integral and the quotient is one at the
+required lattice shifts. In the continuous case $H=m=1$.
+Consequently the candidate is optimal. More precisely, for the
+combined reflection of Section 2,
+\begin{align}
+ C-f(t)&=\underbrace{\Psi(\mu)-\G(R,V)}_{\Delta_{\rm g}}
+       +\calR+\frac{\pi m}4(m_\mu-t)
+       +\frac\pi4\int s(H(z_s)-m)\,d\mu(s).\label{split}
+\end{align}
+Every summand is nonnegative. This identity avoids assuming that
+individual flag branches are balanced or have the target mean.
+
+Riemann sums give $\tc=\int K^2/\int K$ as $a\downarrow0$.
+At infinity the centered lattice concentrates at one, and the
+largest shifted parameter tends to zero. The means cannot repeat
+because the unique laws determine their parameters by the presence
+of one and the largest point below one. This proves coverage and
+monotonicity. The supporting slopes $\pi m/4$ vary continuously,
+so bounding each secant by its endpoint slopes proves the derivative
+claim. Distinct optimizers give strict convexity by the log remainder.
+The endpoints follow by taking point masses.
+
+For the series, $p_a$ is even, real-periodic and changes sign under
+translation by $\pi\ii$. There is just one simple pole per period
+in $-\pi<\Im z<0$, at $-\pi\ii/2$ modulo $a$. Symmetry supplies a
+zero at $a/2-\pi\ii/2$. Integrating $p_a'/p_a$ over that rectangle
+with vertical sides avoiding the divisor shows this is the only
+zero and is simple. Local normal convergence holds off the poles.
+Weighting the clockwise integral by $e^{-2\pi\ii n z/a}$ gives
+\[
+ (1-e^{-2nd})\widehat{(p_a'/p_a)}(n)
+ = (2\pi\ii/a)(1-(-1)^n)e^{-nd}\quad(n>0).
+\]
+Thus $\log W(x)=2\eta\sum_{n>0,\ n\ {\rm odd}}
+(\cos(2\pi nx/a)-1)/(n\sinh(nd))$. Integrate against
+$-dx/(2\sinh^2x)$ on the positive half-line. Terms have common
+sign, and expansion of $\sinh^{-2}x$ into exponentials gives
+\[
+ \int_0^\infty(1-\cos ux)\frac{dx}{\sinh^2x}
+ =\sum_{j\ge1}\frac{2u^2}{4j^2+u^2}
+ =(\pi u/2)\coth(\pi u/2)-1
+\]
+by Euler's product. The resulting series converges absolutely.
+\end{proof}
+
+\paragraph{Two further checks on S.}
+The Fourier transforms of $K,K^2$ are $\pi K(\pi u/2)$ and
+$\pi u/\sinh(\pi u/2)$, respectively, by shifting down by $\pi\ii$
+and taking the simple and double residues. Periodization gives
+\[
+ t-\tc=\eta(8/\pi)(d-1)e^{-d}+O(de^{-2d}),\quad
+ f'(t)-\pi/4=\eta\pi e^{-d}+O(e^{-2d})
+\]
+with the same remainder orders after a $d$ derivative as $d\to\infty$.
+For $a>0$ the parameter functions are analytic locally by normal
+convergence. The mean derivative cannot vanish. Indeed differentiating
+$W(x+a)=W(x)$ shows $\partial_a W$ cannot vanish identically since
+$W$ is nonconstant. On a compact subinterval of $0<y<1$ the
+log remainder between nearby lattice laws is therefore at least
+$c_a|\Delta a|^2$ after integration. Summing their two supporting
+inequalities bounds it above by $\Delta f'\Delta t$.
+It follows by taking the ratio of the differences and then of the
+derivatives that $f''(\tc)=0$ and
+$f''(t)\sim\pi^2/(8\log(1/|t-\tc|))$ near $\tc$.
+There is no third derivative at the join.
+
+For an $m$-atom competitor at the join let $x=\sqrt{1-y^2}$,
+$q=xG_\mu(y)$ and $Q=(1-q)/(1+q)$. Then $Q(-x)Q(x)=1$,
+and $Q$ has degree at most $2m$. After cancellation, each zero $z$
+has a pole at $-z$ and neither zero nor infinity is a divisor.
+Each factor $(x-z)/(x+z)$ contributes at least $-\pi^2/2$ to the
+log-modulus integral over any positive interval with measure $dx/x$,
+by replacing $z$ by $|z|$ and integrating the real ratio over the
+whole half-line by geometric series. The constant has modulus one.
+Since $\ell(q)\gtrsim Q^2$ and $|dy|/y^2\ge x\,dx$, Jensen on
+$[e^{-u},1]$ gives $\calR\gtrsim u\exp(-u-2\pi^2m/u)$.
+Taking $u=\sqrt m$ proves the order $\log^2(1/\eps)$ lower bound
+on atoms. Counting atoms alone loses the dependence on quantum rank.
+
+\paragraph{Elliptic normalization.}
+We record a check of S, Corollary 4.2, since a factor of two in
+the period changes the dimension constant. Let $M=p_a(0)$,
+$m=p_a(a/2)$, $r=m/M$ and $k=\sqrt{1-r^2}$.
+For the complete elliptic integrals $\mathbf K,\mathbf E$ use
+the modulus convention, with integrands $(1-r^2\sin^2 u)^{\mp1/2}$
+on $[0,\pi/2]$. The logarithmic series makes the extrema strict.
+The elliptic function $p_a^2$ has one double pole per rectangle.
+The zeros of $M^2-p_a^2$ and $p_a^2-m^2$ are exhausted by the
+double zeros at the two extrema by the argument principle. Thus
+$(p_a')^2/[(M^2-p_a^2)(p_a^2-m^2)]$ has no poles and equals one
+by the residue $\pm\ii$ of $p_a$. Separating variables from $M$
+to $m$ on the real axis and from $m$ to zero on the vertical
+through $a/2$ gives $aM/2=\mathbf K(k)$ and
+$\pi M/2=\mathbf K(r)$. On the latter segment $p_a$ is real by
+reflection and decreases, since it starts with negative second
+derivative in the vertical parameter and cannot turn before zero.
+The difference $p_a^2-\sum_j K(\cdot-ja)^2$ is elliptic without
+poles by oddness about the pole, hence equals
+$(2M\mathbf E(k)-2)/a$ by integration over one real period.
+Dividing by $M$ or $m$ at the extrema gives the two means after
+subtracting this correction from the respective extremum.
+Legendre's relation reduces them to $2\mathbf E(r)/\pi$ and
+$2(\mathbf E(r)-k^2\mathbf K(r))/(\pi r)$ respectively.
+Equivalently one may retain the original lattice sums.
+The spacing $\pi^2/a$ interchanges $r,k$. Evaluating the
+logarithmic series there at the two extrema yields
+$\log k=-4\sum_{n>0,\ n\ {\rm odd}}1/(n\sinh(na))$.
+Consequently the parity product below is $(1-r^2)^{1/8}$.
+
+\section{What normality permits}\label{normal}
+For trace distance $\delta$ and finite $A$, conditional entropy has
+modulus of continuity
+\[
+ 2\delta\log\dim A+(1+\delta)\log(1+\delta)-\delta\log\delta .
+\]
+Indeed compare the two decompositions of the common state obtained
+by adding the opposite Jordan parts of the difference and normalizing
+by $1+\delta$. Conditional entropy lies between the mixture average
+and that average plus the binary flag entropy by strong subadditivity
+and the mixing bound. This proves the estimate in finite dimension
+and defines the extension by density. It applies to both terms of
+$I(A:B\mid E)=S(A\mid E)-S(A\mid BE)$. Compressing $E$ by a
+finite projection and replacing the discarded output by one erasure
+flag preserves $AB$ exactly. If the discarded mass is $p$, the trace
+norm change is at most $2\sqrt p+p$ by projection of a purification.
+Every trace-class marginal has separable support, so these channels
+show the infimum is unchanged.
+
+Approximate the purifying vector in norm to obtain the two conditional
+entropy formula without subtracting infinite entropies. For the gain
+inequality, truncate the two eigenvalue lists $\lambda_i,\nu_j$ of
+$A_0^Z,A_1^Z$ separately, then divide by their combined remaining
+mass. In the full bases with overlap matrix $U$, the law has masses
+$(\lambda_i+\nu_j)|U_{ij}|^2$ at the corresponding ratios.
+The finite span of the retained vectors gives exactly the truncated
+law, since positive-positive terms agree and the remaining mass sits
+at zero. Twice the original weights dominate for all large truncations.
+Dominated convergence, conditional continuity and weak continuity of
+$\Psi$ prove $\log2-h_Z\le\Psi(\mu_Z)$ in the limit. The Schmidt
+overlap bound passes by absolute convergence. These laws are countably
+atomic even for infinite entropy. Uniqueness in \eqref{var} therefore
+rules out every normal optimizer at $\tc$. At every interior coherence
+the optimizer has infinite support, which also excludes finite
+attainment directly. In particular finite nonattainment here is
+independent of the older perturbation proof.
+
+For $0<t<1$, $t\ne\tc$, merge opposite lattice points. With
+$z_j=a(j+\beta)$, $j\ge0$, the occupation probabilities
+$q_j=(1-\tanh z_j)/2$ satisfy $\sum_j h(q_j)<\infty$.
+The independent product is concentrated on finite subsets, so the
+diagonal matrix $R_*$ on that countable basis is trace class of
+entropy $\sum_j h(q_j)$ by summing the nonnegative log losses.
+The weighted flip sum converges in norm since every tail has norm
+the square root of its total weight. Truncating the bits with vacuum
+tail and renormalizing the retained flip weights gives trace-norm
+convergence of states, Hilbert--Schmidt convergence of square roots
+and operator-norm convergence of flips. Thus the vectorizations
+converge in norm, giving the correct overlap and cost by continuity.
+The memory entropy is at most $S(R_*)+\log2$. At $0$ store the label,
+and at $1$ use trivial memory. Bounded entropy along a minimizing
+subsequence at $\tc$ would also contradict nonattainment. Order each
+memory spectrum in a common basis. Entropy at most $M$ bounds the
+tail after $k$ by $M/\log(k+1)$, giving trace-norm precompactness
+of the joint states by the projection estimate.
+
+\paragraph{Unequal probabilities.}
+On the lower branch put $b_*=\prod_{j\ge0}\tanh z_j>0$.
+The total parity has this expectation and anticommutes with the flip.
+Adjoin an independent sign of mean $b/b_*$ when $|b|\le b_*$,
+multiplying parity by the sign and leaving the flip unchanged.
+Identify the odd subspace with the even one by the flip. The state
+then reads $A\oplus B$, the flip is exchange, $\tr(A-B)=b$, and
+$2\tr\sqrt A\sqrt B=t$. Vectorize $\sqrt A,\sqrt B$. The finite
+cost $S(A\oplus B)-S(A+B)$ is $\log2$ minus the model gain,
+and passage to the limit uses the even blocks of $\sqrt{R_*}$ and its
+flip conjugate. This gives a finite-entropy normal optimizer throughout
+the interval. Here $b_*\le\tanh z_0<\sqrt{1-t^2}$ since the mean
+is strictly below the largest spectral parameter.
+
+\section{Uniform control of the modular orbit}\label{modular}
+We now extend the argument of C beyond the half-bit law. Set
+$a=0$ at $\tc$, $L=\log(1/\eps)$. All constants in this and the
+next two sections are absolute unless indexed. Write
+$\norm X_R=\norm{X\sqrt R}_2$ using the Hilbert--Schmidt norm.
+Suppose $\Delta_{\rm g},\calR\le 2\eps$ in \eqref{split}.
+For now take $R>0$. In a joint eigenbasis of $R,P$ let
+\[
+ x_{ij}=\log(r_i/r_j),\quad
+ \nu=\sum_{ij}\tfrac{r_i+r_j}2 |V_{ij}|^2\delta_{x_{ij}},
+ \qquad V(u)=R^{\ii u}V R^{-\ii u}.
+\]
+This symmetric law pushes forward to $\mu$ by $x\mapsto K(x/2)$.
+The target $\nu_t$ is $K(x/2)\,dx/(2\pi)$ at the join and has
+mass $K(x/2)/P_a$ at each $x\in2a(\Z+\beta)$ otherwise.
+Use $\widehat\nu(u)=\int e^{\ii ux}d\nu(x)$.
+
+\begin{lemma}\label{orbit}
+There exist $\kappa,\alpha,\gamma>0$ such that for all sufficiently
+large $L$, whenever $a\le\kappa L$ and $|u-v|\le\alpha L$,
+\[
+ \norm{\ac{V(u)}{V(v)}/2-\widehat\nu_t(u-v)I}_R\le e^{-\gamma L}.
+\]
+The assertion is uniform in the number and weights of common blocks.
+\end{lemma}
+\begin{proof}
+\emph{From entropy to frequencies.}
+For $w>0$ put $s_0=1/\sinh(w/2)$ and
+$F_\mu(s_0)=\int(s_0^2+s^2)^{-1}\,d\mu(s)$.
+Write $q=F_\mu/F_{\mu_t}$ at this argument. It is the ratio of $G$'s
+at $y=\tanh(w/2)$. Symmetry gives
+\begin{align*}
+ T(w)&=\int\tanh((w-x)/2)\,d\nu(x)\\
+ &=\int\frac{\sinh w}{\cosh w+\cosh x}\,d\nu(x)
+ =\coth(w/2)(1-s_0^2F_\mu(s_0)),\\
+ T(w)-T_t(w)&=-s_0 W_{\mu_t}(w/2)(q-1),\qquad
+ \calR=\tfrac14\int_0^\infty s_0^2\ell(q)\,dw .
+\end{align*}
+For $0<a\le1$, sums of translates of $K$ are comparable to $1/a$
+uniformly in the shift, by counting the points in a length-two interval
+and summing exponential tails. For $a\ge1$ the nearest point and
+the geometric series give $e^{-a/2}\le p_a\le C$.
+In particular $W_{\mu_t}^{\pm1}\le C e^{a/2}$ and
+$q\le \cosh(w/2)/W_{\mu_t}(w/2)$. Since
+$(q-1)^2\le2(q+1)\ell(q)$, on $0<w<U=L/4$,
+\[
+ \int_0^U |T-T_t|\,dw
+ \le C\sqrt\eps\left(\int_0^U W_{\mu_t}(w/2)^2(1+q)\,dw\right)^{1/2}
+ \le C e^{-7L/16+a/2}.
+\]
+The previous expression for $T_t$ gives
+$1-T_t(w)\le C e^{a/2-w/2}$ for $w\ge1$. Average over $[w-1,w]$
+and use monotonicity of $T$ to obtain, for $0\le w\le U$,
+\begin{equation}\label{tail}
+ \nu\{|x|\ge w\}\le 2(1-T(w))
+ \le C(e^{a/2-w/2}+e^{-7L/16+a/2}).
+\end{equation}
+The bounded interval at the origin is absorbed in $C$.
+Both derivatives are nonnegative, with tails bounded by their
+endpoint deficits by oddness. Integrating by parts on $[-U,U]$
+and using $T'=\tfrac12 K^2(\cdot/2)*\nu$ yields
+\[
+ \left|\frac{2\pi u}{\sinh(\pi u)}
+       (\widehat\nu(u)-\widehat\nu_t(u))\right|
+ \le Ce^{a/2}(e^{-L/8}+|u|e^{-7L/16}).
+\]
+The multiplier is interpreted by continuity at zero. Thus the
+difference is exponentially small for $|u|\le L/100$ if
+$\kappa$ is sufficiently small.
+
+\emph{From two copies to a modular estimate.}
+For $A=R\otimes R$ let
+\[
+ W=(V\otimes I+P\otimes V)/\sqrt2,\quad
+ U'=(V\otimes I-P\otimes V)/\sqrt2,\quad B=\D_W A.
+\]
+Use a subscript $0$ for dephasing by $U'$. The summands of either
+reflection have disjoint matrix entries by first-site parity,
+and the unchanged site sums out. Both laws are the original ones.
+The gains coincide by second-site parity. Their joint dephasing
+is $(\D_V R)^{\otimes2}$ by the projection argument of Section 2.
+Thus $B\ge A/2$ and
+\[
+ D(A\Vert B)-D(A_0\Vert B_0)
+ =2\G(A,W)-2\G(R,V)\le2\Delta_{\rm g}.
+\]
+For clarity we prove the resolvent step of C. On Hilbert--Schmidt
+space set $\mathcal L X=BXA^{-1}$ and similarly $\mathcal L_0$
+on the commutant of $U'$. There $J(X\sqrt{A_0})=X\sqrt A$ is
+isometric and $J^\dagger\mathcal L J=\mathcal L_0$ by comparing
+$\tr AX^\dagger X$ and $\tr BXX^\dagger$ with their dephased forms.
+Set $\xi=\sqrt A$, $\xi_0=\sqrt{A_0}$ and
+$D_x=(\mathcal L+x)^{-1}\xi-J(\mathcal L_0+x)^{-1}\xi_0$.
+Expanding $\norm{(\mathcal L+x)^{1/2}D_x}_2^2$ gives the difference
+of the two scalar resolvent expectations. Integrating gives the
+relative entropy difference by the integral for $-\log$. Hence
+$\int x\norm{D_x}_2^2\,dx\le4\eps$.
+The spectral first and inverse moments on these vectors are $1$
+and at most $2$, as in Section 2. They give
+$\norm{D_x}_2\le Cx^{-1/2}$ at zero and $\le Cx^{-3/2}$ at infinity
+after subtracting the common $\xi/x$. Cauchy--Schwarz on
+$[\eps,\eps^{-1}]$ therefore gives $\int\norm{D_x}_2dx\le C\sqrt{\eps L}$.
+Apply the scalar identity
+\[
+ r^z-1=-\frac{\sin\pi z}{\pi}
+ \int_0^\infty x^z\big((x+r)^{-1}-(x+1)^{-1}\big)\,dx
+\]
+at $z=\ii u$ by the beta integral and continuation from $-1<\Re z<0$.
+With $X=B^{\ii u}A^{-\ii u}$ and $Y=B_0^{\ii u}A_0^{-\ii u}$,
+this proves $\norm{X-Y}_A\le Ce^{\pi|u|}\sqrt{\eps L}$.
+
+\emph{Two right multiplications.}
+Set $M=X^\dagger WX=A^{\ii u}WA^{-\ii u}$ and $N=Y^\dagger WY$.
+Then $\ac N{U'}=0$. Right multiplication by either $Z=M,U'$ needs
+care. If $\norm D_{\op}\le C$ and $\norm D_A\le Ce^{-pL}$, cut
+the entries of $Z$ by $\chi(x/w)$ at the log eigenvalue ratio $x$
+of $A$, where $\chi$ is smooth even, one on $[-1,1]$ and zero
+outside $[-2,2]$. Call the result $Z'$. The discarded squared norm
+is bounded by \eqref{tail} since $Z$ has law $\nu$.
+Fourier inversion of $e^{-x/2}\chi(x/w)$ bounds
+$\norm{A^{-1/2}Z'A^{1/2}}_{\op}\le Ce^{2w}$ for $w\ge1$.
+Indeed its Fourier $L^1$ norm is $O(we^w)$ by two integrations by
+parts, and imaginary powers act isometrically. Thus
+\[
+ \norm{DZ}_A\le C\big(e^{2w-pL}+e^{(a-w)/4}
+                   +e^{-7L/32+a/4}\big).
+\]
+For $|u|\le L/100$ start at $p=1/3$ and use $w=pL/8$.
+If $\kappa\le p/16$ this gives exponent at least $p/64$
+up to a constant. Use $Y(M-N)=(Y-X)M+W(X-Y)$, then repeat
+with $p=1/192$ for $(M-N)U'$. For instance $\kappa=10^{-5}$
+suffices for both steps. Left multiplications have bounded cost.
+It follows that $\norm{\ac M{U'}}_A$ is exponentially small.
+By oddness this anticommutator is
+$(H\otimes I-I\otimes H)/2$ for $H=\ac{V(u)}V$.
+Its squared norm is half the variance of $H$ in $R$, and
+$\tr RH=2\widehat\nu(u)$. Combine with the Fourier estimate and
+translate both times by modular conjugation to finish.
+\end{proof}
+
+A singular $R$ from \eqref{split} can be regularized inside each
+normalized common block by an arbitrarily small mixture with the
+identity state. The two defects persist with $2\eps$ in place of
+$\eps$ by continuity in fixed dimension, using the first variation
+for $\calR$. No regularized state has to realize the input.
+All dimension and eigenvalue conclusions below pass back by taking
+the mixture proportion to zero.
+
+\subsection*{Audit of the bias converse in N}
+For fixed $t$ and cost tending to $f(t)$, the spectral laws converge
+to $\mu_t$ by compactness and \eqref{split}. Since $\mu_t$ has no
+atom at zero, the symmetric lifts converge weakly to $\nu_t$ by
+tightness. The parity expectation tends to $b$. For smooth compactly
+supported $g$ with $g(-x)=\overline{g(x)}$ put
+$(B_g)_{ij}=g(x_{ij})V_{ij}$. Fourier inversion and
+Lemma~\ref{orbit} imply
+\[
+ \ac{B_g}{B_h}/2=\left(\int g\bar h\,d\nu_t\right)I+o_R(1).
+\]
+Here $o_R(1)$ means convergence in $\norm\cdot_R$. Dominated
+convergence applies to the time integral, and both $g$ and
+$e^{-x/2}g$ have integrable Fourier transforms. Errors therefore
+remain negligible inside any fixed word, including parity factors,
+by left and right multiplication. Write $\tau(X)=\tr RX$.
+
+If $0\in\supp\nu_t$, choose an even real unit window supported in
+$[-\delta,\delta]$. Then $B=B_g$ satisfies $\tau(PB^2)\to b$.
+Pairing opposite matrix entries, which have opposite parity, bounds
+$|\tau(PB^2)|\le\tanh(\delta/2)\tau(B^2)$. Send $\delta$ to zero.
+On the shifted lattice choose disjoint even real unit windows $g_j$
+isolating the pairs $\pm\omega_j$, $\omega_j=2a(j+1/2)$, away
+from zero. Set $B_j=B_{g_j}$, $D_j=B_{\ii\operatorname{sgn}(x)g_j}$,
+$H_j=-\ii D_jB_j$, $c_j=\tanh(\omega_j/2)$. These $B_j,D_j$
+form an orthonormal list in the window relation. Moreover
+\[
+ \norm{[R,B_j]+\ii c_j\ac R{D_j}}_1=o(1).
+\]
+Indeed the left-hand matrix is $\ac R{L_j}$ where the multiplier
+of $L_j$ is $(\tanh(x/2)-c_j\operatorname{sgn}(x))g_j(x)$,
+vanishing on the limiting support. Its squared modulus integrates
+to $(\norm{L_j}_R^2+\norm{L_j^\dagger}_R^2)/2=o(1)$ under $\nu$.
+Factor $R=\sqrt R\sqrt R$ and use Schatten Cauchy--Schwarz.
+Multiplying by $B_jP Q$, $Q$ a product of other $H_k$, and tracing
+gives $2\tau(PQ)-2c_j\tau(PQH_j)=o(1)$ by cyclicity and the
+relations. Iteration for fixed $m$ gives $|b|\le\prod_{j<m}c_j$
+since the final word has squared norm tending to one. Only now let
+$m\to\infty$. This proves maximality of the interval in Section~\ref{normal}.
+
+\section{The least mixed normal optimizer}\label{majorization}
+We next address a different extremum. Given \emph{exact} attainment,
+how concentrated can the actual memory be? For probability spectra
+write $x\prec y$ if every decreasing partial sum of $x$ is at most
+the corresponding sum of $y$, padding with zeros. Put
+\[
+ S_a=\sum_{j\ge0} h\left((1+e^{2a(j+\beta)})^{-1}\right),\qquad
+ h(p)=-p\log p-(1-p)\log(1-p).
+\]
+This includes the zero mode on the centered branch.
+\begin{theorem}\label{least}
+Let $0<t<1$, $t\ne\tc$ and $\Es(\rho_{b,t})=f(t)$.
+On the shifted branch use the parity construction of Section~\ref{normal}
+with one sign bit of mean $b/b_*$. On the centered branch split
+parity directly without adjoining a sign bit. Write $\tau_*$ for
+the resulting memory marginal. For either memory $\tau$ of any
+normal optimizer,
+\[
+ \lambda(\tau)\prec\lambda(\tau_*),\qquad
+ \min S(\tau)=S_a-f(t)+
+ \begin{cases}
+ h((1+b/b_*)/2),&\beta=1/2,\\
+ 0,&\beta=0.
+ \end{cases}
+\]
+If a classical flag is free, the minimum average conditional quantum
+entropy is $S_a-f(t)$ on both branches. In particular both entropy
+costs are $\pi^2/(12a)+O(1)$ as $a\downarrow0$.
+\end{theorem}
+\begin{proof}
+For one memory put $R=A_0\oplus A_1$, $V$ the swap and $P$ the
+label sign, as in Section 2. The individual supporting deficit
+\begin{equation}\label{single}
+ d_t(R,V)=\log2-f(t)-f'(t)(m_\mu-t)-\G(R,V)
+\end{equation}
+is nonnegative by the same first variation, without a restriction
+on $m_\mu$. For normal label blocks use $\log2-h_Z$ for the gain.
+The average over the two memories and any flags is at most $C-f(t)$.
+At equality each positive-weight term must vanish. Hence each law
+is $\mu_t$, each gain saturates, and $h_Z=f(t)$.
+Since there is no atom at $s=0$, neither positive eigenspace has
+any component in the other kernel. Both label supports coincide.
+Restrict to their common support on each copy so that $R$ is faithful.
+
+\paragraph{Exact modular relations.}
+Choose increasing finite projections on the common support, identically on
+both copies, and normalize the compressions of $R$. They are
+faithful on their ranges and converge in trace norm. They commute
+with $P$ and the projections commute with $V$. Their deficits tend
+to zero by conditional continuity and continuity of the mean
+(the square roots converge weakly in Hilbert--Schmidt space by
+operator-norm continuity and finite-rank density, hence strongly
+because all have Hilbert--Schmidt norm one). Thus Lemma~\ref{orbit} holds on each compression with
+a parameter $L$ tending to infinity. For fixed $u$, the compressed
+imaginary powers extended by zero converge strongly to $R^{\ii u}$.
+Indeed use a continuous cutoff vanishing near zero. The cut-off
+functional calculus converges in norm, while the discarded part
+on any fixed vector is bounded using a continuous majorant of the
+small spectral interval, then faithfulness as the interval shrinks.
+The same holds at $-u$. Products converge strongly by uniform
+boundedness. The squared weighted errors converge to their limiting
+expectations by trace-norm convergence of the states and finite-rank
+approximation of $R$. Faithfulness now gives
+\[
+             \ac{V(u)}{V(v)}=2\widehat\nu_t(u-v)I
+                       \qquad(u,v\in\R).
+\]
+No commutation between a finite projection and $R$ was required.
+
+\paragraph{Finite factors inside an infinite memory.}
+Let $\omega$ range over the positive sites of $2\Lambda$ and
+$w_\omega=\nu_t(\{\pm\omega\})$. Use the preceding windows $B_\omega,D_\omega$
+with $g_\omega(\pm\omega)=1/\sqrt{w_\omega}$. In the centered case
+take just $B_0$ from the zero site. These are exact pairwise
+anticommuting reflections by Fourier integration. The matrix entries
+of $V$ vanish off the target sites by faithfulness and its spectral
+law. Consequently $V=\sum_\omega\sqrt{w_\omega}B_\omega$ including
+zero when present, with norm convergence by anticommutation.
+For a positive site set $H_\omega=-\ii D_\omega B_\omega$.
+The operator $(B_\omega-\ii D_\omega)/2$ has entries only at
+$x_{ij}=\omega$ and its product with its adjoint is
+$(I+H_\omega)/2$. Thus $[R,H_\omega]=0$, and $B_\omega$ interchanges
+the two sign spaces with the negative-sign density $e^{-\omega}$
+times the transported positive-sign density. This follows entrywise
+from $r_i=e^\omega r_j$ on the indicated support.
+
+Choose the first $m$ positive sites. The $H_\omega$ commute.
+The flips $B_\omega$ change just their own sign. Identify all sign
+spaces with the all-positive one using ordered products of flips.
+In these coordinates $R=R_m\otimes T_m$ with $R_m$ the independent
+occupation density of these modes and $T_m$ a normalized remainder.
+The flips on the first factor are the usual strings of signs followed
+by a bit flip, by moving a generator through the ordered product.
+This proves the factorization even with infinite multiplicity.
+In the centered case include $B_0,P$ as a further Clifford pair
+in this argument. Both commute with $R$, so the last mode has
+density $I_2/2$. The fact that the parity can itself serve as the
+second zero generator is essential to the entropy count.
+
+In the shifted case $P=(\prod_{\omega} H_\omega)\otimes P_m$,
+with the product on the selected modes. Indeed the product times
+$P$ commutes with their full matrix algebra. The remaining sign
+commutes with $T_m$ and has expectation $b/b_m$ where
+$b_m=\prod_{\omega}\tanh(\omega/2)$. The spectrum of $T_m$ is
+majorized by the two masses $(1\pm b/b_m)/2$ since each eigenvalue
+belongs to one of their sign blocks. In the centered case the pure
+spectrum majorizes that of $T_m$.
+
+\paragraph{Returning to the memory.}
+Let $V_m$ be the normalized retained sum of flips, always including
+zero when present. Then
+$\D_{V_m}R=(\D_{V_m}R_m)\otimes T_m$ with the flip on the first
+factor understood. Replacing $T_m$ by the two masses or by a pure
+state as above majorizes this spectrum. Indeed within each retained
+eigenvalue this replacement groups nonnegative weights by sign.
+The new spectrum is precisely that of the dephased finite model
+with this extra sign choice. Finite mode order is immaterial since
+the ordered-flip representation can be constructed in any order.
+These comparison spectra converge in $\ell^1$ to that of the
+dephased model in the theorem by the truncation argument and
+$b_m\to b_*$ on the shifted branch. On the original space
+$\D_{V_m}R\to\D_V R$ in trace norm. All finite leading eigenvalue
+sums pass to the limit by their projection variational principle.
+In exchange coordinates the dephased states are $I_2/2\otimes\tau$
+and $I_2/2\otimes\tau_*$. Taking the even partial sums proves the claim.
+
+Entropy is Schur concave also for summable spectra. For example
+$\sum_i(x_i-u)_+$ increases under majorization, and integrating
+$\sum_i(\min(x_i,u)-ux_i)$ against $du/u$ on $(0,1)$ gives entropy
+by Tonelli. The model has $S(\tau_*)=S(R_{\rm model})-f(t)$ by
+the conditional entropy formula. The centered parity split is valid
+since its zero mode makes parity fair. For free flags each optimal
+branch has the same coherence. The mean bound in each branch,
+equality of its two means to $t$, and equality of the averaged real
+coherence force real coherence $t$ and zero imaginary part.
+On the shifted branch mix the two extremal biases at no quantum
+entropy cost for the flag. Finally the decreasing function
+$h((1+e^{2x})^{-1})=\log(1+e^{-2x})+2x/(1+e^{2x})$ has integral
+$\pi^2/12$ on the positive half-line by expansion and integration
+by parts. The Riemann sum error in $S_a$ is bounded by $\log2$.
+\end{proof}
+
+\section{Rank and entropy at finite accuracy}\label{orders}
+During this audit two further arguments reached the common branch.
+\path{separable/Memory-Law.md} at \texttt{fd948d7c39} (ML) gives
+the uniform dimension order below. \path{arithmetic/thermal-memory.tex}
+at \texttt{9c0fb441ab} (T) gives the sharp constant at fixed spacing.
+We checked their inclusion at \texttt{2b715828e4}. We give an
+independent rank proof using translated Gaussian windows and all even
+words, then extend the sharp result to varying spacings in
+Section~\ref{moving}. The spin-chain application in
+\path{separable/spin-cuts.tex} uses the Bell result in the other
+direction and is not an input.
+
+Let $D$ be the least memory dimension at cost at most $f(t)+\eps$,
+and $D_{\rm fl}$ its analogue with a free finite classical flag and
+maximum conditional dimension. Let $S_{\rm fl}$ be the infimum of
+the average memory entropy conditional on that flag, and $S$ the
+infimum of memory entropy with no free flag. Allow arbitrary finite
+dimensions for the latter two costs. Throughout take the full interval
+of biases with $\Es(\rho_{b,t})=f(t)$. Set $a=\infty$ at $0,1$.
+
+\begin{theorem}\label{uniform}
+Uniformly for large $L=\log(1/\eps)$, with the limiting conventions,
+\begin{align*}
+ \log(2D_{\rm fl})&\asymp\log(2D)\asymp 1+\min(L,\sqrt{L/a}),\\
+ 1+S_{\rm fl}&\asymp 1+S\asymp 1+\min(L,1/a).
+\end{align*}
+In fact for any such extension with conditional marginals $\tau_i$
+and flag probabilities $p_i$,
+\[
+          \sum_i p_i\norm{\tau_i}_{\op}
+                      \le C\exp(-c\min(L,1/a)).
+\]
+The last inequality holds also for normal extensions with countably
+many flags.
+\end{theorem}
+
+\subsection{A dimension test for weighted Clifford relations}
+Here is a useful separation of two consequences of approximate
+anticommutation. Only the second requires bounded change of state
+independent of the number of generators.
+
+\begin{lemma}\label{word}
+Suppose $R>0$ has trace one and $A_1,\dots,A_n$ are Hermitian,
+\[
+ \norm{A_i}_{\op},\ \norm{R^{-1/2}A_i\sqrt R}_{\op}\le B,\quad
+ \norm{\ac{A_i}{A_j}-2\delta_{ij}I}_R\le \xi,\qquad B\ge2.
+\]
+If $\xi\le e^{-40n}B^{-2n}$, the dimension is at least $c\,2^{n/2}$.
+For $B$ bounded by an absolute constant the top eigenvalue is at
+most $C_B e^{-c_B n}$.
+\end{lemma}
+\begin{proof}
+Write $\lambda$ for that eigenvalue, $v$ for a corresponding unit
+vector. If $\lambda<e^{-n}$ both conclusions hold. Otherwise let
+$A_S$ be an increasing word, $a_S=\langle v,A_Sv\rangle$. Each
+exchange or square removal in a word of length $\le2n$ costs at most
+$B^{2n}\xi/\sqrt\lambda$ on $v$, by
+\[
+ \norm{XEYv}\le\norm X_{\op}\norm E_R
+                   \norm{R^{-1/2}Y\sqrt R}_{\op}/\sqrt\lambda.
+\]
+Clipping $A_i$ to a contraction $C_i$ costs the same per letter by
+$(A_i-C_i)^2\le(A_i^2-I)^2$, replacing letters left to right.
+Thus with total error $\eta=e^{-20n}$ (for large $n$),
+\[
+ \langle A_Sv,A_Tv\rangle=\pm a_{S\triangle T}+O(\eta),
+ \qquad \bar a_S=(-1)^{|S|(|S|-1)/2}a_S+O(\eta).
+\]
+In particular $\norm{A_Sv}^2=1+O(\eta)$. Expand on $v\otimes v$
+the ordered product of $I+\ii z C_j\otimes C_j$, $0<z\le1$.
+Its norm is at most $(1+z^2)^{n/2}$ by the individual contraction
+bounds. The expectation differs by $O(2^n\eta)$ from
+$\sum_S(\ii z)^{|S|}a_S^2$. By the reversal sign the real part
+counts even words positively and odd words contribute only error.
+Hence
+\begin{equation}\label{squares}
+        \sum_{|S|\ {\rm even}} z^{|S|}|a_S|^2\le2(1+z^2)^{n/2}.
+\end{equation}
+
+Take all $M=2^{n-1}$ even subsets and sum the rank-one operators
+of $A_Sv$ to get $T$. Each even difference occurs exactly $M$
+times. By \eqref{squares} at one,
+$\tr T^2\le C M2^{n/2}+C M^2\eta^2$, while $\tr T\ge M/2$.
+Thus $\rank T\ge(\tr T)^2/\tr T^2\gtrsim 2^{n/2}$.
+In particular the factor $B^{2n}$ was paid only in the error.
+
+For the stronger eigenvalue claim take instead all $k$-subsets,
+$k=\lfloor\delta n\rfloor$, $M=\binom nk$ and define $T$ likewise.
+Setting $z^2=2l/n$ bounds the square sum on level $2l$ by
+$2(en/(2l))^l$. Each given difference there occurs
+$\binom{2l}l\binom{n-2l}{k-l}\le M(4k/n)^l$ times.
+Thus $\tr T^2\le M e^{Ck}$ by summing $(2ek/l)^l$ for $1\le l\le k$.
+H\"older and Cauchy--Schwarz give
+\[
+ M^2 e^{-C'k}\le\frac{(\tr T)^3}{\tr T^2}\le(\tr\sqrt T)^2
+          \le\tr(R^{-1}T)\le MB^{2k}/\lambda .
+\]
+Since $M\ge(n/k)^k$, a sufficiently small fixed $\delta$ depending
+on $B$ proves the second assertion. This is the step from C,
+Section 6, that cannot be used with growing $B$ to force small
+top eigenvalues at a fixed nonzero spacing.
+\end{proof}
+
+\subsection{Windows translated in frequency and time}
+\begin{lemma}\label{windows}
+Under Lemma~\ref{orbit}, for any positive integer $n$ with
+$n(1+an)\le c_0L$ there are $n$ block-preserving Hermitian matrices
+as in Lemma~\ref{word} with
+$B=\exp(C_0(1+an))$ and $\xi\le e^{-c_2L}$. The constants
+$C_0,c_2$ stay fixed when $c_0$ is decreased.
+\end{lemma}
+\begin{proof}
+For $g(-x)=\overline{g(x)}$ use the multiplier $B_g$ above. We
+construct a list with Gram matrix $\int g_i\bar g_j\,d\nu_t$ having
+diagonal bounded above and away from zero and with absolute row
+sums off the diagonal at most half the least diagonal entry.
+
+For $0\le a\le1$ fix large constants $M,H$. Put
+$J=\min(n,\max(1,\lfloor\pi/(4Ha)\rfloor))$, taking $J=n$ at
+zero. For $1\le r\le\lceil n/J\rceil$ and $0\le j<J$ take the first
+$n$ members in lexicographic order of
+\[
+ g_{rj}(x)=e^{\ii jHx+rM/4}
+          \left(e^{-(x-rM)^2/2}+e^{-(x+rM)^2/2}\right).
+\]
+The largest center is $O(1+an)$. The normalizing factor for the
+lattice measure written as a mesh sum with weight $K(x/2)$ is
+$2aP_a\asymp1$. On $[rM-2,rM+2]$ the unnormalized diagonal
+integrand is bounded below absolutely, and the mesh mass there
+before weighting is bounded below since $2a\le2$. The same holds
+for the continuous integral.
+
+For centers $u=\pm rM$, $v=\pm r'M$, the function
+\[
+ F(x)=K(x/2)e^{(|u|+|v|)/4}
+                 e^{-(x-u)^2/2-(x-v)^2/2}
+\]
+has $\norm F_1+\norm{F''}_1\le C e^{-c(u-v)^2}$.
+Complete the square at $(u+v)/2$, use
+$|u|+|v|-|u+v|\le |u-v|$, and absorb the linear exponential in
+the remaining Gaussian. The first two derivatives of $K(x/2)$
+are bounded by a constant times itself. Poisson summation therefore
+bounds the Gram entries at $\theta=(j-j')H$ by
+\[
+ C e^{-cM^2(r-r')^2}
+       \sum_{k\in\Z}(1+|\theta-k\pi/a|^2)^{-1}
+ \le \frac{C' e^{-cM^2(r-r')^2}}{1+\theta^2}.
+\]
+The shift contributes phases of modulus one. For $J>1$ we have
+$|\theta|\le\pi/(4a)$ and the nonzero translates contribute $O(a^2)$.
+For $J=1$ use $\theta=0$, and at $a=0$ use only $k=0$.
+This proves the row bounds for sufficiently large $M,H$.
+
+For $a>1$ take $n$ centers $u_r=2a(Mr+\beta)$ with $M$ a large
+integer. Use the same pairs of Gaussians with zero modulation and
+factor $\sqrt{P_a}\, e^{u_r/4}$ in place of $e^{rM/4}$.
+The term at the center bounds the diagonal below. The same completed
+square bounds cross terms by $C e^{-c(u_r-u_{r'})^2}$ since a
+Gaussian summed on a mesh of spacing at least two is uniformly
+bounded. Again $u_n=O(1+an)$.
+
+For each window, both $g$ and $e^{-x/2}g$ have Fourier $L^1$ norms
+at most $\exp(C(1+an))$ by translation and completing the square.
+They give the two operator bounds by Fourier inversion. The inverse
+Fourier coefficients of $g$ are bounded by the same factor times
+a Gaussian centered at $jH$, with $jH\le nH$. Integrating
+Lemma~\ref{orbit} twice therefore gives the Gram entry times $I$
+for the half anticommutator, up to weighted error
+$e^{C(1+an)}(e^{-\gamma L}+O(e^{-cL^2}))$. Here $nH\le\alpha L/2$
+after decreasing $c_0$. Normalize the diagonal, then apply the
+inverse square root of the resulting Gram matrix. This real matrix
+has bounded absolute row sums by the binomial series in row sum
+norm. The two operator bounds and error estimates survive, proving
+the lemma.
+\end{proof}
+
+\paragraph{Lower bounds in Theorem~\ref{uniform}.}
+Choose $n$ the integer part of a small multiple of
+$\min(L,\sqrt{L/a})$. For $a>\kappa L$ or bounded target size the
+dimension assertion follows already from $D_{\rm fl}\ge1$. Otherwise
+reduce the multiple so $n(1+an)\le c_0 L$ and
+$40n+2n\log B\le c_2L/2$. Squared errors average over normalized
+blocks. Except on total block weight at most $n^2 e^{-c_2 L}$,
+every relation has error at most $e^{-c_2 L/2}$ in its own block.
+The conjugated norm bound is unchanged by block normalization.
+Each good $E$ block has dimension twice its quantum memory dimension,
+and these blocks together before exclusions have weight $1/2$.
+Lemma~\ref{word} gives the rank claim, even for almost all flag weight.
+
+For the entropy claim choose $n$ a small multiple of $\min(L,1/a)$
+rounded down. Now $B$ is bounded absolutely. Use the same argument
+and $\norm{\tau_i}_{\op}\le2\norm{R_{i,E}}_{\op}$, and absorb bounded
+$n$ into the constant. This proves the top eigenvalue claim, hence
+the entropy bound by convexity of $-\log$. For normal extensions
+compress each of finitely many flags, combining the tail of flags
+into a trivial output with its original averaged input. The objective
+converges by Section~\ref{normal} and bounded branch cost. The weighted
+top eigenvalues converge by trace-norm continuity and the vanishing
+tail probability. Take the limit first at a slightly increased error
+allowance. In particular at $\tc$ this proves the polynomial
+necessity and logarithmic entropy divergence also for normal memories.
+
+\subsection{Upper bounds and the cost of erasure}\label{upper}
+A projection retaining all but mass $p$ on the memory, followed
+by erasure on the complementary outcome, increases $C$ by at most
+\begin{equation}\label{erase}
+                          h(p)+p\log 2.
+\end{equation}
+Pinching increases each joint entropy by between zero and $h(p)$
+by random sign conjugation and a coherent copy of the outcome
+followed by the entropy triangle inequality. In the four-entropy
+formula only two terms have positive sign. Replacing the discarded
+branch changes its half conditional mutual information by at most
+$\log 2$. The same proof works for arbitrary normal inputs by first
+compressing the complement to increasing finite spaces with an
+erasure outcome, then using conditional continuity. For a finite
+entropy input the output memory entropy is at most the original
+entropy plus $h(p)$ since erasure after pinching only decreases it.
+
+For $a>0$ finite, start with the parity model. A coordinate space
+of rank $r$ for its modes capturing mass $1-p$ yields a memory
+space of rank at most $2r$ with at least this mass. Include both
+sign values if needed, then span the retained even component and
+the reflected odd component. For the mode density $R_*$ alone put
+$A=\pi^2/(24a)$. For $0<\theta<1$,
+\[
+ \log M_\theta=\log\tr R_*^\theta
+      =A(1/\theta-\theta)+O(1).
+\]
+Indeed subtract the two sums for $\phi(\theta z_j)-\theta\phi(z_j)$
+with $\phi(x)=\log(1+e^{-2x})$. Each sum differs from its integral
+divided by the step by at most $\log2$, and $\int_0^\infty\phi=\pi^2/24$.
+Retain eigenvalues at least $(p/M_\theta)^{1/(1-\theta)}$.
+The discarded mass is at most $p$ and the rank at most
+$M_\theta^{1/(1-\theta)}p^{-\theta/(1-\theta)}$.
+Set $p=\eps/(20L)$, $L'=\log(1/p)$,
+$\theta/(1-\theta)=\sqrt{A/L'}$. Including erasure gives
+\begin{equation}\label{compress}
+          \log D\le 2A+2\sqrt{AL'}+O(1+\sqrt{A/L'}).
+\end{equation}
+The entropy can simultaneously be bounded by $C(1+1/a)$ by
+Theorem~\ref{least} and the pinching estimate.
+
+For completeness, ML improves on simply discretizing the continuous
+law. We verify its uniform constant. Let $d=\pi^2/a$ and
+$Q=(L+3\log L)/2$. For $d\le Q$, \eqref{compress} gives the
+desired upper orders and
+\begin{equation}\label{upperconstant}
+      \log D\le(1/24+1/(2\sqrt3))L+O(\log L).
+\end{equation}
+For $d>Q$, including the join, use the two endpoint laws at
+$d_0=Q-16$ of opposite offsets. Their means bracket $t$. By
+Section~\ref{curve} their chord exceeds $f$ by at most the width
+times the slope difference, $O(d_0e^{-2d_0})=o(\eps)$.
+For a nonzero allowed bias the lower endpoint has mixing weight
+at least $1/3$ for large $L$. It can carry all the bias since
+\[
+ \log b_*(a)=-\sum_{n>0,\ n\ {\rm odd}}\frac1{n\sinh(na)}
+     =-\pi^2/(8a)+c_*+o(1)\quad(a\downarrow0).
+\]
+The first identity expands $\log\tanh$ and sums over the sites.
+For the second subtract the sum of $1/(an^2)$ and take the odd
+Riemann sum of $(1/x-1/\sinh x)/x$, continuous at zero and
+$O(x^{-2})$ at infinity. Hence the ratio of the available bias
+at $d$ to that at $d_0$ is at most $(1+o(1))e^{-2}<1/3$.
+Use the required bias divided by the lower mixing weight there.
+Compress both with allowance $\eps/2$ and include the mixing flag
+in $D$. This proves \eqref{upperconstant} and the upper orders
+since $1/a\gtrsim L$ here. The two degenerate endpoints cost at
+most two dimensions, completing Theorem~\ref{uniform}.
+
+\paragraph{Cross-checks against the earlier constructions.}
+In M the mean-preserving dyadic quadrature matches $2k$ moments
+on each of $k$ intervals $[u,2u]$ above $2^{-k}$, using at most
+$2k+1$ nodes per interval by convexity. For the Stieltjes kernel
+expand about $5u^2/2$ in the squared variable. The relative
+remainder is bounded by $\delta=(3/5)^k\min(1,2/s_0^2)$.
+A difference bounded by $\delta$ times the sum bounds the ratio
+by $(1+\delta)/(1-\delta)$ and its log by $O(\delta)$.
+The small cell replaced by its mean costs $O(k4^{-k})$ by integrating
+$\log(1+4^{-k}/s_0^2)$ against $s_0\,ds_0/\sqrt{1+s_0^2}$, splitting
+at $2^{-k}$ and one. This matches the atom lower order of Section~\ref{curve}.
+The resulting nodes have $\sum s_j=O(k)$ by geometric summation.
+Thus $(\tr\sqrt{R_*})^2=\prod(1+s_j)\le e^{O(k)}$ and the mass
+past rank $r$ is at most this quantity divided by $r$. With
+$k\asymp L$ and $r=e^{Ck}$ this independently verifies the original
+polynomial upper bound in N.
+
+ML instead samples one modular period when $an$ is bounded below.
+Grouping sites modulo $n$ gives Fourier eigenvalues
+\[
+ \frac{n}{P_a}\sum_{k\in\Z}K(an(k+y))
+       \exp(-4(an)^2(k+y)^2/(1+an)),\quad y=(j+\beta)/n .
+\]
+The nearest summand bounds them below by $e^{-C(1+an)}$ and
+two derivatives have upper bound $e^{C(1+an)}$ by geometric
+summation. The reciprocal square root therefore has absolutely
+summable Fourier coefficients with the same type of bound, so
+the absolute row sums cost no extra factor $n$. For small $an$,
+the unshifted Gaussian time samples have summable off-diagonal
+correlations by the Poisson estimate in Lemma~\ref{windows}.
+ML averages the full word Gram matrix over signed left translations.
+Each generator conjugation costs $e^{O(n(1+an))-cL}$ per entry
+on average in a state eigenbasis by weighted Cauchy--Schwarz.
+The factor $n4^n$ is harmless after decreasing the sampling
+constant. An eigenvalue above $3/4$ of the invariant matrix has
+multiplicity at least $2^{n/2}$ for even $n$, by flipping the
+joint signs of the paired generators. Perturbation below $1/4$
+then forces rank. This verifies the independent route to the first
+line of Theorem~\ref{uniform}.
+
+
+\section{The sharp constant for moving coherences}\label{moving}
+The fixed-spacing proof of T uses a window narrower than the lattice
+spacing. As the lattice becomes dense its exponential time-tail
+estimate need no longer be uniform. The following modification
+separates the energy error from the resolution of adjacent sites.
+
+\begin{theorem}\label{sharp}
+Allow either lattice and the entire interval of unchanged cost,
+varying with $\eps$. If $aL\to\infty$ and $a/L\to0$, then
+\[
+             \log D_{\rm fl}\sim\log D\sim
+                  \pi\sqrt{\frac{L}{6a}} .
+\]
+\end{theorem}
+\begin{proof}
+Set $A=\pi^2/(24a)$ as before. Then $A=o(L)$ and $AL\to\infty$.
+Equation \eqref{compress} gives the upper bound $2\sqrt{AL}(1+o(1))$.
+Use an optimal flagged dimension. By \eqref{single} a single
+branch and memory has $d_t\le\eps$ and label-block dimension
+$m\le4D_{\rm fl}$, since the complement of a $D_{\rm fl}$-dimensional
+extension needs at most $2D_{\rm fl}$ dimensions by the input support.
+Regularize in that block to $d_t\le2\eps$. Now $\log m=o(L)$,
+$|\log f'(t)|=o(L)$ by the bounds on $P_a$, and $a=o(L)$ allows
+Lemma~\ref{orbit}.
+
+\paragraph{Energy projections.}
+We reproduce the leakage step of T with all losses on this scale.
+Increase eigenvalue $r_i$ by $\eps$, then normalize. Both entropies
+in the gain change by $O(\eps L)$ by the mixing bound and
+$\log m=o(L)$. Before normalization the mean increases by at least
+$2(\sqrt{r_i+\eps}-\sqrt{r_i})\sum_j\sqrt{r_j}|V_{ij}|^2$.
+Nonnegativity of \eqref{single} for the perturbed state, the old
+deficit bound and $m_\mu\le1$ give
+\begin{equation}\label{leak}
+            |V_{ij}|^2\le e^{o(L)}\sqrt{(r_i+\eps)/r_j}.
+\end{equation}
+The factor includes $O(1+L/f'(t))$. Let $P_\delta$ and $Q_\delta$
+project onto energies $-\log r$ at most $(1-\delta)L$ for $R$
+and $R\otimes R$, respectively. For each fixed $0<\delta<1$,
+the two-copy operators $M,U'$ of Lemma~\ref{orbit} satisfy
+\[
+ \norm{(I-Q_{\delta/2})ZQ_\delta}_{\op}\le e^{-c_\delta L},
+ \qquad Z=M,U'.
+\]
+A transition changes one index, with $r_i/r_j\le e^{-\delta L/2}$
+and $\eps/r_j\le e^{-\delta L}$. Even summing $m^4$ squared
+entries in \eqref{leak} suffices. The original resolvent estimate
+gives
+\[
+ \norm{(X-Y)Q_{\delta/4}}_{\op}
+       \le C\sqrt L\,e^{-\delta L/8+\pi|u|}.
+\]
+Use first $Y(M-N)=(Y-X)M+W(X-Y)$ on $Q_{\delta/2}$ and then
+$\ac M{U'}=\ac{M-N}{U'}$ on $Q_\delta$. The leakage estimates at
+the two slacks give exponentially small operator errors for
+$|u|\le c_\delta L$. For one copy tensor an input in $P_\delta$
+with a top eigenvector $v_0$, of energy at most $\log m=o(L)$.
+This tensor is in $Q_{\delta/2}$ for large $L$. Use the tensor
+difference identity of Lemma~\ref{orbit} at that slack. On $v_0$
+the one-copy weighted error costs at most a factor $\sqrt m$.
+Translating the times thus yields
+\begin{equation}\label{strong}
+ \norm{(\ac{V(u)}{V(v)}-2\widehat\nu_t(u-v)I)P_\delta}_{\op}
+           \le e^{-c_\delta L}\qquad (|u|,|v|\le c_\delta L),
+\end{equation}
+after reducing $c_\delta$.
+
+\paragraph{A window with exact lattice zeros.}
+Choose $W_L$ with
+$\sqrt{aL}=o(W_L)$ and $W_L=o(\min(aL,L))$, possible by the
+two hypotheses. Retain $\Omega=2\Lambda\cap(1,W_L]$.
+In particular $|\Omega|\le1+W_L/(2a)=o(L)$. For $k=\lceil L\rceil$
+let $K_L$ be the probability density proportional to
+$\operatorname{sinc}(u/(2k))^{2k}$, with $\operatorname{sinc}x=\sin x/x$
+and value one at zero. Convolve in time with the uniform probability
+on $[-\pi/(2a),\pi/(2a)]$ to get $J_L$. Then
+\[
+ \supp\widehat J_L\subset[-1,1],\qquad
+ \widehat J_L(0)=1,\qquad \widehat J_L(2an)=0\quad(0\ne n\in\Z),
+\]
+\[
+ \int_{|u|>dL} J_L(u)\,du\le e^{-c_d L}\quad(d>0\text{ fixed}).
+\]
+The first factor in frequency is supported in $[-1,1]$ by summing
+$2k$ uniform intervals. The second factor is
+$\operatorname{sinc}(\pi x/(2a))$. The time shift is $o(L)$.
+For the tail of $K_L$ leave two sinc powers for integration at
+cost $O(k)$ and use that the others are bounded individually by a
+constant strictly below one outside $[-dL/2,dL/2]$. Its normalizing
+multiplier is bounded by integration on $[-1,1]$.
+Thus windows can overlap on the real line while separating
+every site of the target law exactly.
+
+With $p_\omega=K(\omega/2)/P_a$ form
+\[
+ C_\omega=(2p_\omega)^{-1/2}
+             \int J_L(u)e^{-\ii\omega u}V(u)\,du.
+\]
+The entry support is $|x_{ij}-\omega|\le1$. The adjoint uses
+$-\omega$, and all normalization factors are $e^{o(L)}$ since
+$W_L=o(L)$ and $P_a\le C(1+1/a)$. In the double integral of
+\eqref{strong} with signed frequencies $x,y\in\pm\Omega$ the
+scalar before normalization is
+\[
+  2\int\widehat J_L(z-x)\widehat J_L(z+y)\,d\nu_t(z)
+                    =2p_{|x|}\mathbf1_{x=-y}.
+\]
+The tails cost exponentially little by the uniform bound four
+before normalization. Consequently on $P_\delta$ the annihilators
+and creators obey the canonical anticommutation relations with
+operator errors $e^{-c_\delta L}$. In particular both have norm
+at most $1+e^{-c_\delta L}$ there, by positivity of the two terms
+in the mixed relation with equal indices.
+
+\paragraph{Counting and independence.}
+For $S\subset\Omega$ write $E(S)=\sum_{\omega\in S}\omega$.
+For fixed $u>0$ their counting function satisfies
+\begin{equation}\label{count}
+           \log\#\{S:E(S)\le uL\}\sim 2\sqrt{AuL}.
+\end{equation}
+Indeed take $y=\sqrt{A/(vL)}$ for a fixed $v>0$. Then $y\to0$,
+$ay\to0$, $yW_L\to\infty$. The rescaled mesh $2ay$ therefore gives
+\[
+ \log Z(y)=\sum_{\omega\in\Omega}\log(1+e^{-y\omega})\sim A/y,
+ \qquad \EE_y E\sim A/y^2,\qquad
+ \operatorname{Var}_y E=O(1/(ay^3))
+\]
+under probabilities $e^{-yE(S)}/Z(y)$. The integrands for the
+first two Riemann sums are $\log(1+e^{-x})$ and $x/(1+e^x)$,
+both of integral $\pi^2/12$, and $x^2e^{-x}$ bounds the variance
+integrand. All have uniformly negligible tails by exponential
+decay. Omitting frequencies $\le1$ removes a scaled interval tending
+to zero. The variance divided by $L^2$ is $O(\sqrt{a/L})=o(1)$.
+Use $v=u$ for the exponential upper bound, then $v=u-\eta$
+for $0<2\eta<u$ and Chebyshev on $[(u-2\eta)L,uL]$ for the lower
+bound $ (1-o(1))Z(y)e^{y(u-2\eta)L}$. Send $\eta$ to zero.
+
+Fix $0<\delta<1/4$. Each $C_\omega$ kills $v_0$ since $\omega>1$.
+Take $v_S$ to be the increasing product of the creators on $v_0$
+for $E(S)\le(1-2\delta)L$. Every partial word stays in $P_\delta$,
+as the initial energy and total errors $|\Omega|$ are $o(L)$.
+Commuting $C_\omega$ through a word removes the matching creator
+with the sorting sign, or gives zero if absent, up to vector error
+$e^{-c'_\delta L}$. To check propagation, each exchange error is
+a sum of the two products and possibly the identity on a suffix.
+Each term uses at most the suffix energy increments and the
+exchanged creator's increment. Annihilators only lower energy.
+Hence all remaining prefixes still act in the permitted range
+and multiply the error by at most $(1+e^{-c_\delta L})^{|\Omega|}$.
+There are only $o(L)$ exchanges. Successive removals in the inner
+product of two words give $\delta_{ST}+O(e^{-c''_\delta L})$,
+since a remaining nonempty creation word has strictly higher
+energy than $v_0$. The number of vectors is $e^{o(L)}$ by
+\eqref{count}, so their Gram matrix is invertible by diagonal
+dominance. Thus $\log(4D_{\rm fl})\ge(2-o(1))\sqrt{A(1-2\delta)L}$.
+Send $\delta$ to zero. This verifies the fixed-spacing argument
+and proves the moving-parameter limit.
+\end{proof}
+
+\section{Memory profiles for general inputs}\label{profiles}
+Let $\rho$ be any finite bipartite state, $r=\rank\rho$,
+$d=\min(\dim A,\dim B)$. Write $F_D$ for the minimum of the
+half conditional mutual information at dimension at most $D$,
+$F_D^{\rm fl}$ for its free-flag version, and
+$\Delta_D=F_D-\Es$. The following facts use no reflection model.
+
+\begin{proposition}\label{profile}
+For all such inputs the following hold.
+\begin{enumerate}
+\item $F_D^{\rm fl}$ is the lower convex envelope of $F_D$ on the
+input state space, and
+$F_{r^2D}(\rho)\le F_D^{\rm fl}(\rho)\le F_D(\rho)$.
+\item With $p_D(\tau)$ the tail beyond the largest $D$ eigenvalues
+of a memory marginal,
+\[
+ \Delta_{D+1}(\rho)\le
+ \inf_{\omega}\big[C(\omega)-\Es(\rho)+h(p_D)+p_D\log d\big]
+ \le\Delta_D(\rho),
+\]
+where the infimum allows all normal extensions.
+\item Normal attainment is equivalent to the existence of a
+minimizing sequence of finite extensions with uniformly tight
+ordered memory spectra. The minimum memory entropy among normal
+optimizers, set to infinity if none exists, equals
+\[
+ \lim_{\eps\downarrow0}\inf_{\substack{\omega\ {\rm finite}\\
+                     C(\omega)\le\Es(\rho)+\eps}} S(\omega_E).
+\]
+The analogous equality holds for average conditional entropy with
+free finite flags.
+\item For products,
+\[
+ \Delta_D(\rho\otimes\sigma)\ge
+       \max(\Delta_D(\rho),\Delta_D(\sigma)),\qquad
+ \Delta_{D_1D_2}(\rho\otimes\sigma)
+       \le\Delta_{D_1}(\rho)+\Delta_{D_2}(\sigma).
+\]
+The same holds with free flags.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+The direct sum formula gives convexification. Every ensemble has
+inputs supported in $\supp\rho$. For more than $r^2$ terms a
+real linear dependence of these trace-one matrices preserves the
+barycenter and total mass. Move the weights in the sign that does
+not increase cost until a weight vanishes. The remaining compact
+optimization uses at most $r^2$ flags, which cost at most $r^2D$
+dimensions if charged. This explains why free flags cannot change
+a diverging leading log dimension at a fixed input rank.
+
+The left tail inequality is \eqref{erase} with $d$ in place of
+two, using the smaller physical system in the conditional entropy
+bound. For the right one use a $D$-dimensional minimizer.
+In particular every near minimizer at $\tc$ with excess $\eps$
+has mass at most $C D\eps^c$ on any rank-$D$ subspace by
+Theorem~\ref{uniform}.
+
+For tightness, identify the memory supports with ordered coordinate
+subspaces in $\ell^2$. Finite-dimensional total boundedness and the
+projection estimate give compactness along a subsequence exactly
+as in Section~\ref{normal}. Conversely erasures of a normal optimizer
+have uniformly tight spectra. If the entropy limit is finite, bounded
+entropy gives tightness. The entropy of the limit is at most the
+liminf, by convergence of every ordered eigenvalue and Fatou.
+Conversely erasing the tail in the eigenbasis of a finite-entropy
+optimizer only groups probabilities, so never increases entropy.
+For flagged entropy also preserve the scalar objective when reducing
+the weights and choose the sign decreasing average entropy. At most
+$r^2+1$ terms suffice. Extract convergent weights and, for each
+nonvanishing limiting weight, a convergent subsequence by the same
+entropy argument. Vanishing terms contribute no limiting mass or
+cost and have nonnegative entropy. The converse uses erasure within
+each branch.
+
+Finally the chain rule and nonnegativity give
+\[
+ I(AA':BB'\mid E)\ge I(A:B\mid E)+I(A':B'\mid EAB).
+\]
+The second term is at least $2\Es(\sigma)$ and the first retains
+the same memory bound. Reverse the order for the other inequality.
+Independent extensions give the product upper bound and the same
+arguments without restrictions give additivity. Classical flags
+remain flags on tracing out a factor. This proves all assertions.
+\end{proof}
+
+Thus the exact entropy values of Theorem~\ref{least} are also the
+limits of the finite-accuracy costs. For the binary pure-state
+bottleneck at the average-input entropy budget, Proposition 20
+of Wolff et al.\ gives the same asymptotic dimension laws.
+Indeed relevance is $\log2-C$ plus half the budget excess
+by equality of the two label marginals. Randomizing between the
+output and its complement attains the budget exactly and costs
+at most $3D$ in dimension. The converse with a free flag uses
+$F_D^{\rm fl}$ directly. For the unequal priors on the plateau the
+same proof replaces $\log2$ by $h((1+b)/2)$, with normalized source
+overlap $t/\sqrt{1-b^2}$ for $|b|<1$. A normal optimizer built by
+vectorization has equal marginal entropies and attains the budget.
+At the join any normal bottleneck optimizer would give a normal
+squashing optimizer, impossible by Section~\ref{normal}. The
+mutual-information identity extends by continuity on the finite
+reference systems.
+
+\subsection*{Sharp tails and stability of the minimum entropy}
+For the canonical memory of Theorem~\ref{least} the tail comparison
+can be made sharp. At fixed interior noncritical coherence, uniformly
+over the plateau,
+\begin{equation}\label{exacttail}
+ -\log p_D(\tau_*)\sim(6a/\pi^2)(\log D)^2\qquad(D\to\infty).
+\end{equation}
+Indeed the product density on the positive modes assigns mass
+$e^{-E(S)}/Z(1)$ to a pattern. The count in \eqref{count} holds
+also with all positive sites, by the same integral estimates.
+For $x_D=(\log D)^2/(4A)$ and fixed $\delta>0$ small, the number
+below $(1-\delta)x_D$ is $o(D)$ and the number below
+$(1+\delta)x_D$ exceeds $2D$. An exponential moment at any fixed
+parameter less than one bounds the upper tail beyond the first
+threshold. At least one omitted pattern below the second threshold
+bounds it from below. Let the moment parameter tend to one and
+$\delta$ to zero. Adjoining the one bit for the zero mode or the
+sign changes rank cutoffs by at most a factor two, by grouping
+or retaining both children of each pattern. If $R$ is this model
+density, then
+\[
+ p_{2D}(R)\le p_{2D}(\D_V R)=p_D(\tau_*)\le p_D(R).
+\]
+The first bound is convexity of the leading eigenvalue sum under
+mixing with a unitary conjugate. The last uses the span of the
+leading space and its reflection. This proves \eqref{exacttail}.
+Together with Theorem~\ref{sharp}, it shows that compressing the
+most concentrated exact optimizer loses nothing in the leading
+logarithmic rate even compared to reoptimizing at every dimension.
+
+\paragraph{The later rigidity theorem.}
+Commit \texttt{b0b17d2dae} adds \path{arithmetic/thermal-rigidity.tex}
+(TR). Its Theorem 1.1 identifies the full normal optimizer up to
+memory isometry and gives a trace-norm stability theorem. The
+argument in Section~\ref{majorization} above is independent of TR.
+Its majorization also follows from TR's product with an auxiliary
+parity system by grouping the auxiliary eigenvalues by sign.
+In TR the off-diagonal block is controlled by writing
+$v_i$ as matrices $\sqrt{A_i}U_i$. The overlap slack is exactly
+$\norm{A_0^{1/4}(I-U_0U_1^\dagger)A_1^{1/4}}_2^2$ by expansion.
+At equality all occupation patterns are finite, since removing
+a particle of frequency $j$ multiplies an eigenvalue $r$ by $e^j$,
+so $j\le\log(1/r)$. This supplies the common vacuum space in TR.
+
+For clarity, the quantitative input used only in the following
+corollary is TR, Theorem 1.1(2), at \emph{fixed} $t$. In checking
+that estimate the relevant controls were the following.
+The Fourier value at $\pi/a$ bounds squared distance to the lattice
+because the target phase is constant. Raw frequency truncations to
+$m=\lfloor\gamma L\rfloor$ modes cost $e^{O_t(m)}$ in the modular
+estimates. Clipping singular values separately on unit energy
+blocks changes their weighted squared error by at most a factor
+$e$ relative to the global clipping bound, since weights on each
+input block vary by at most $e$. Taking adjoints costs at most
+$e^{O_t(m)}$. After clipping, for annihilator $X_j$ the conjugated
+norms of $X_j,X_j^\dagger$ cost $O_t(e^{-j/2}),O_t(e^{j/2})$.
+The extraction words use only $X_j$ and $X_jX_j^\dagger$.
+Thus a product of $m$ factors costs $e^{O_t(m)}$, including the
+sum over strings, and choosing $\gamma$ small absorbs this in the
+exponentially small relation errors. The polar isometry preserves
+parity. The transported equation $a_jD\simeq e^{-j}Da_j$ for the
+extracted density $D$ is used in trace norm. Its off-diagonal
+blocks first control commutators with the site signs, permitting
+removal of the preceding signs in its diagonal recurrence.
+Replacing the marginals by the specified occupation states then
+telescopes by contraction. Correcting the residual sign uses
+$b_*(t)>0$ only on the shifted branch. This dependence on $t$
+prevents applying the quoted stability rate uniformly at the join.
+
+\begin{corollary}\label{stable}
+For each fixed interior noncritical $t$, uniformly on the allowed
+plateau, every normal extension of excess at most $\eps$ satisfies
+\[
+ p_D(\tau)\ge p_D(\tau_*)-C_t\eps^{c_t}\quad\text{for all }D,
+ \qquad S(\tau)\ge S(\tau_*)-C'_t\eps^{c'_t}
+\]
+for positive constants depending only on $t$.
+\end{corollary}
+\begin{proof}
+Trace out the input in TR's estimate. By the leading-sum variational
+principle and Theorem~\ref{least}, every leading sum of the memory
+is bounded by that of $y=\lambda(\tau_*)$ plus
+$\delta=C_t\eps^{c_t}$. Transfer mass $\delta$ from the end of $y$
+to its first entry, stopping if the result is pure. Each leading
+sum is now the original one plus $\delta$, capped at one. This
+spectrum majorizes the given memory. If $z_i$ are the removed
+masses, $p=\sum z_i\le\delta$, the entropy loss is bounded by
+\[
+ p+\sum_i z_i\log(1/z_i)
+ \le p+2p\log\bigg(\frac{\sum_i\sqrt{y_i}}p\bigg).
+\]
+Indeed splitting off the removed weights cannot decrease entropy,
+the first entry's entropy term decreases by at most $p$, and
+Jensen with weights $z_i/p$ gives the last inequality. The case
+$p=0$ is immediate. The square-root sum is uniformly bounded
+at fixed $t$ by \eqref{exacttail}. Absorb the log by decreasing
+the exponent. No continuity estimate with the unknown memory
+dimension in its constant is used.
+\end{proof}
+
+The same commit's \path{clocks/magnetic.tex} concerns a different
+optimization, minimizing the excess over the critical tangent at
+fixed imbalance while varying coherence. Its exponent statement
+does not supply the cost at a specified pair $(b,t)$ outside the
+plateau. It is not needed for any conclusion here.
+
+\section{Priority and verification boundaries}\label{priority}
+We found no gap invalidating the four principal results. The
+separation of the two deficits, the order of limits for parity,
+and the cost of right multiplication are necessary qualifications.
+The exact spectral majorization in Section~\ref{majorization},
+the entropy estimates in Section~\ref{orders} away from the join
+and the moving-spacing theorem in Section~\ref{moving} are additional
+results of this audit, as is the tail comparison \eqref{exacttail}.
+The uniform log dimension order is already
+in ML, and its fixed-spacing leading term in T.
+
+\paragraph{Public comparisons.}
+\begin{itemize}
+\item Christandl and Winter \cite{CW} introduced the measure.
+The conditional continuity estimate used here is Winter's
+\cite{Winter}. Shirokov \cite{Shi} treats infinite-dimensional
+definitions. Coincidence of infima does not imply attained minima.
+\item Ahmed and Smith \cite{AS}, Lemma 1 and Theorem 2, supply
+the overlap comparison and the earlier finite nonattainment
+theorem, with $F_{3D+2}<F_D$ on the balanced open interval.
+Their direct sum symmetrization is a precursor to Section 2.
+The strict improvement by itself specifies neither an error
+rate nor the normal attainment locus.
+\item Wolff et al.\ \cite{Wolff}, Appendix G, Proposition 20,
+equations (45)--(46), and Corollary 21 give the binary bottleneck
+identity, dimension comparison and finite nonattainment.
+\item Qiu, Han and Gu \cite{QHG}, Theorem 1 and Supplement IV.A,
+separate conditional entanglement of mutual information and treat
+the classical conditioning problem. Equations (S111)--(S114)
+are the classical input to S, Section 5. Writing
+$\phi(u)=\operatorname{arctanh}(\sqrt u)/\sqrt u$ and
+$y=1-t^2-z_*^2$, these equations give in nats
+$C_{\rm cl}'(t)=t\phi(1-t^2-y)$ and
+$\phi(1-y)=2\phi(1-t^2-y)$. Hence $y\sim t^4/4$ by expanding
+$\phi(1-v)=\tfrac12\log(4/v)+O(v\log(1/v))$.
+Wootters' formula \cite{Woo} gives $F_{\rm form}'=t\phi(1-t^2)$.
+Thus $F_{\rm form}'-C_{\rm cl}'\sim t^3/8$.
+For $q=e^{-a/2}$ on the shifted branch,
+$P_a=4q+O(q^5)$ and $t=2q-4q^3+O(q^5)$.
+Substitution gives $F_{\rm form}'-f'\sim2q^3\sim t^3/4$.
+Both successive savings are therefore $t^4/32+o(t^4)$.
+The classical formula is not used to optimize quantum memories.
+\item The methods have antecedents including Newman's logarithmic
+rational approximation argument \cite{Newman}, fermionic convolution
+and Gaussian limits \cite{LB}, and stability of relative entropy
+under restriction \cite{CV}. The additional ingredients here are
+the fixed spectral-ratio gain extremum, its lattice solution and
+the transfer to a weighted family of modular anticommutators.
+\end{itemize}
+Our search of public preprints and indexed literature through
+26 December 2026 located no independent earlier derivation of
+the full quantum curve, the normal dichotomy, or the matching
+memory laws. Incomplete indexing limits this finding. Repository
+commit chronology is distinct from public dissemination.
+
+\paragraph{Reproducibility.}
+\begingroup\raggedright
+Run the four companion scripts \path{clocks/majorana_check.py},
+\path{separable/sech_check.py}, \path{clocks/normal_squashing_check.py}
+and \path{arithmetic/check_clifford_memory.py}, together with
+\path{separable/memory_law_check.py} and
+\path{arithmetic/check_thermal_memory.py} for ML and T.
+The separate \path{separable/squashing_audit_check.py} exercises
+the signed frequency convention, both parity factorizations,
+majorization, the Gaussian Gram estimates and the moving window.
+The added checks use floating-point arithmetic. They covered 12
+reflection cases, 18 parity cases, 14 Gram systems and eight
+lattice transforms. Finite tests do not certify an asymptotic estimate.
+The spin-chain corollaries and the general higher-alphabet
+recurrence are outside the proof dependency chain reviewed here.\par\endgroup
+
+\paragraph{Open boundaries.}
+The critical polynomial exponent and the leading transition profile
+for bounded $aL$ are unresolved here. The moving-window proof needs
+the shift $\pi/(2a)=o(L)$, and the occupation count needs
+$\sqrt{aL}\to\infty$. The optimal cost outside the parity interval
+is also open in general. At the pure boundary the cost is the
+marginal entropy. No claim concerns singular functionals on
+operator algebras beyond normal Hilbert-space extensions.
+
+\begin{thebibliography}{10}
+\raggedright
+\bibitem{CW} M. Christandl and A. Winter, \emph{Squashed
+entanglement -- an additive entanglement measure},
+\href{https://arxiv.org/abs/quant-ph/0308088}{quant-ph/0308088}.
+\bibitem{Winter} A. Winter, \emph{Tight uniform continuity bounds
+for quantum entropies}, \href{https://arxiv.org/abs/1507.07775}{arXiv:1507.07775}.
+\bibitem{Shi} M. E. Shirokov, \emph{Squashed entanglement in
+infinite dimensions}, \href{https://arxiv.org/abs/1507.08964}{arXiv:1507.08964}.
+\bibitem{AS} R. G. Ahmed and G. Smith, \emph{No cardinality bound
+for squashed entanglement},
+\href{https://arxiv.org/abs/2609.14031v2}{arXiv:2609.14031v2}.
+\bibitem{Wolff} L. H. Wolff, M. Christandl, B. Durhuus, C. Hirche
+and A. Winter, \emph{Incompressible quantum information},
+\href{https://arxiv.org/abs/2611.28361v1}{arXiv:2611.28361v1}.
+\bibitem{QHG} X. Qiu, Y. Han and J. Gu, \emph{Separating squashed
+entanglement from conditional entanglement of mutual information},
+\href{https://arxiv.org/abs/2612.39274v1}{arXiv:2612.39274v1}.
+\bibitem{Woo} W. K. Wootters, \emph{Entanglement of formation of
+an arbitrary state of two qubits},
+\href{https://arxiv.org/abs/quant-ph/9709029}{quant-ph/9709029}.
+\bibitem{Newman} D. J. Newman, \emph{Rational approximation to
+$|x|$}, Michigan Math. J. \textbf{11} (1964), 11--14.
+\bibitem{LB} X. Lyu and K. Bu, \emph{Fermionic Gaussian testing
+and non-Gaussian measures via convolution},
+\href{https://arxiv.org/abs/2409.08180}{arXiv:2409.08180}.
+\bibitem{CV} E. A. Carlen and A. Vershynina, \emph{Recovery and
+the data processing inequality for quasi-entropies},
+\href{https://arxiv.org/abs/1710.08080}{arXiv:1710.08080}.
+\end{thebibliography}
+\end{document}

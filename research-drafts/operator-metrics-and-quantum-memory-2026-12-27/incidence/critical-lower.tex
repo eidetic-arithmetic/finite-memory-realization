@@ -1,0 +1,1274 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.95in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,allcolors=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle #1|}
+\newcommand{\eps}{\varepsilon}
+\setlength{\emergencystretch}{1.5em}
+\title{Rare Schmidt sectors at every scale of a critical Ising chain\\
+\large An obstruction to finite entanglement scaling}
+\author{Jason Gray mathematics programme}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a lower bound on the energy density error of
+critical transverse field Ising chains at bounded matrix
+product bond. Our exponent $24/(1+\sqrt{48})$ rules out
+the prediction $24/(1+\sqrt{24})$ for this error.
+The basic estimate uses a single cut. A rare Schmidt sector
+formed by repeating one type at logarithmically spaced
+radii forces large rank after local postselection. Its
+probability can be nearly inverse square in the largest
+radius. We telescope nested exact vacuum projections,
+using the rarity of the inner tests to suppress the
+effect of the outer errors. For arbitrary pure trial
+states this also bounds the tail of the Schmidt
+spectrum and all R\'enyi entropies at most cuts. A single sequence realizes all of
+the resulting entropy bounds to leading order.
+\end{abstract}
+
+\section{A rate for the energy}
+
+Write $X_i,Y_i,Z_i$ for the Pauli matrices at site $i$.
+For a state on $N$ spins let
+\[
+    e_N=\frac4\pi-\frac1N
+    \left\langle \sum_{i=1}^N X_i+\sum_{i=1}^{N-1}Z_iZ_{i+1}
+    \right\rangle .
+\]
+For a mixed state, Schmidt number at most $r$ across
+a cut means it admits an ensemble of vectors of Schmidt
+rank at most $r$ across this cut. Suppose that for each
+interval of sites the Schmidt number between the interval
+and the rest is at most $D^2$. The ensembles may depend
+on the interval. Write $e(D)$ for the liminf, as
+$N\to\infty$, of the infimum of $e_N$ under this
+constraint.
+
+The constraint holds for open and periodic matrix product
+states of bond at most $D$, uniformly in all site tensors,
+by opening the two virtual bonds at the ends of an
+interval. It also holds for their mixtures, restrictions
+and local limits. Indeed tracing out spins outside the
+interval preserves the bound by taking slices on a basis,
+and at fixed $N$ the allowed set is compact by the finite
+dimensional convex hull theorem. Thus the result applies
+also to infinite-chain energies obtained from long
+intervals.
+
+\begin{theorem}\label{t:main}
+For every $\zeta>0$ and all sufficiently large $D$,
+\[
+           e(D)\ge D^{-24/(1+\sqrt{48})-\zeta}.
+\]
+\end{theorem}
+
+We use natural logarithms. The energy model
+of Pollmann et al.\ \cite[eqs.\ (8)--(10)]{PT} uses
+$\kappa=6/[c(1+\sqrt{12/c})]$ with $c=1/2$ and
+leads to an energy error $D^{-2\kappa+o(1)}$.
+Indeed its two terms are proportional to $\xi^{-2}$
+and $\xi^{-1}$ times a discarded probability, balanced
+at $\xi=D^{\kappa+o(1)}$. Here $2\kappa=
+24/(1+\sqrt{24})>24/(1+\sqrt{48})$. The theorem concerns
+the asymptotic energy exponent. We do not compute the
+exponent of a transfer matrix correlation length.
+
+\section{Majoranas and vacuum projections}
+
+For mixed states let $\psi$ denote any purification.
+All operators in norm estimates act only on the
+spins. We invoke Schmidt number only for expectations
+of tests in the original state.
+
+Use $2N$ Majoranas
+\[
+     c_{2i-1}=X_1\cdots X_{i-1} Z_i,\qquad
+     c_{2i}=X_1\cdots X_{i-1}Y_i .
+\]
+Thus $\ii c_{2i-1}c_{2i}=X_i$ and
+$\ii c_{2i}c_{2i+1}=Z_iZ_{i+1}$. They anticommute at
+distinct indices and square to the identity.
+For a real column $w$ put $c(w)=\sum_j w_j c_j$, extended
+by complex linearity. On the circle of $2N$ indices put
+$c_{2N+1}=-c_1$ in the following quadratic Hamiltonian
+and impose antiperiodic translation of real columns.
+Writing $K$ for the skew matrix
+$(Kw)_j=w_{j+1}-w_{j-1}$, we have
+\[
+      H=\sum_{j=1}^{2N}\ii c_jc_{j+1}
+          =\frac{\ii}2\sum_{ij}K_{ij} c_ic_j .
+\]
+Its last term costs at most one in absolute value.
+For the orthonormal Fourier columns
+$u_k(j)=e^{\ii kj}/\sqrt{2N}$, $k=(2l+1)\pi/(2N)$
+modulo $2\pi$, the eigenvalue is $2\ii\sin k$.
+The vacuum maximizing $H$ has covariance
+$J=K|K|^{-1}$, where $|K|=\sqrt{-K^2}$.
+Our covariance convention is
+$J_{ij}=\langle\ii c_ic_j\rangle$ off the diagonal,
+with zero diagonal. Indeed on a real orthogonal
+two-plane with skew block
+$\left(\begin{smallmatrix}0&s\\-s&0\end{smallmatrix}\right)$,
+$s>0$, the maximizing state has $\ii c_1c_2=1$.
+Its annihilator is $(c_1-\ii c_2)/2$ and the
+corresponding unit column is in the $-\ii$ eigenspace
+of $J$. In these conventions put $a(u)=c(u)/\sqrt2$
+on that eigenspace $\mathcal H$. These operators
+satisfy the canonical anticommutation relations.
+Writing $n_k=\|a(u_k)\psi\|^2$ for $-\pi<k<0$,
+\begin{equation}\label{e:energy}
+     4\sum_{-\pi<k<0}|\sin k|n_k
+     =\sum_{-\pi<k<0}2|\sin k|-\langle H\rangle
+     \le N(e_N+O(1/N)).
+\end{equation}
+The Riemann sum here is $4N/\pi+O(1)$.
+
+For a real subspace $W$ of Majorana columns let
+$J_W$ denote compression and $U(W)$ the projection
+of $W_\C$ onto $\mathcal H$. Let $P(W)$ be the projection
+onto the common kernel of the $a(u)$ for $u\in U(W)$.
+These projections are nested in reverse order under
+inclusion of the $W$. In every vector of their range,
+expectations of operators in the algebra of $W$
+are the vacuum expectations times the vector's norm
+squared. Indeed $c(w)$ splits into annihilation and
+creation terms from $U(W)$. Normal ordering, moving
+annihilators to the right by anticommutation, leaves
+only the scalar term in expectation. In particular
+the marginal on an even number of selected orthonormal
+Majoranas is a fermionic Gaussian state of covariance
+$J_W$, denoted by $\rho(J_W)$. The same normal ordering
+shows that even moments are given by pairings, with
+a sign for each crossing, and odd moments vanish.
+In a real orthogonal basis of skew blocks of $J_W$
+the density matrix is therefore a product, each block
+of entry $s$ contributing $(I+s\ii c_1c_2)/2$.
+These formulas determine the state since all the
+ordered distinct monomials form a matrix basis.
+
+\begin{lemma}\label{l:energy}
+Suppose $W$ has an orthonormal basis of $m$ real columns
+supported within distance $r\ge1$ of a fixed origin,
+with each column summing to zero separately on the even
+and odd indices. Suppose $\|J_W\|_{\op}\le1-\eta$ for
+some $\eta>0$. If we translate by a uniform even shift
+of the circle, indicated by $\tau$, then
+\[
+     \EE_\tau\|(I-P(\tau W))\psi\|^2
+             \le C \eta^{-1}m r^2 (e_N+C/N).
+\]
+Here $r<N/2$ and the initial support does not wrap.
+\end{lemma}
+\begin{proof}
+The Gram matrix of the projections of the columns
+to $\mathcal H$ is $(I+\ii J_W)/2\ge(\eta/2)I$.
+The complement of the vacuum projection is bounded
+by the sum of the number projections in any orthonormal
+basis of the projected space, since they commute.
+Thus its expectation is at most $2/\eta$ times the
+sum of $\|a(\Pi\tau w)\psi\|^2$ over the initial
+columns $w$, for $\Pi$ projection onto $\mathcal H$.
+This uses the Gram bound, unchanged by translations.
+For a single column, averaging over shifts by
+$0,2,\ldots,2N-2$ kills all cross terms between
+distinct negative frequencies, giving
+\[
+    \EE_\tau\|a(\Pi\tau w)\psi\|^2
+            =\sum_{-\pi<k<0}|\langle u_k,w\rangle|^2 n_k .
+\]
+The zero sums and Cauchy--Schwarz give
+\[
+    |\langle u_k,w\rangle|^2
+          \le C(r/N)\min\{1,r^2|\sin k|^2\}
+          \le C(r^2/N)|\sin k| .
+\]
+Indeed subtract the phase at the nearest multiple
+of $\pi$, after centering the support. Use
+\eqref{e:energy} and sum the columns.
+\end{proof}
+
+\section{A tilted test and a telescope}
+
+We first record a dimension-uniform estimate for
+slightly noisy Gaussian states.
+
+\begin{lemma}\label{l:gauss}
+For real skew matrices $C,C'$ on $2m$ dimensions with
+norms at most $1-\eta$, $0<\eta<1$, we have
+\[
+    e^{-A_\eta m\|C-C'\|_{\op}}\rho(C')
+     \ \le\ \rho(C)\ \le\
+       e^{A_\eta m\|C-C'\|_{\op}}\rho(C')
+\]
+in positive semidefinite order, for a finite $A_\eta$.
+\end{lemma}
+\begin{proof}
+Set $K(C)=-\ii\operatorname{arctanh}(\ii C)$, a real
+skew matrix by the power series. In the two-plane
+block form its entries are $\operatorname{arctanh}s$.
+Thus $\rho(C)$ is the normalized exponential of
+$Q(K)=\frac\ii2\sum K_{ij}c_ic_j$. Along the line
+segment between $C$ and $C'$, both $\|K\|_{\op}$ and
+$\|\dot K\|_{\op}/\|C-C'\|_{\op}$ are bounded in terms
+of $\eta$ by that power series, assuming $C\ne C'$.
+For $|v|\le1$, conjugation by $e^{v Q(K)}$ acts on
+the Majoranas by a matrix of norm at most
+$\exp(2\|K\|_{\op})$, by the commutator formula
+$[Q(K),c(w)]=2\ii c(Kw)$. In a real orthonormal
+basis of blocks for $\dot K$, the derivative
+$\dot Q$ is a sum of $m$ products of two Majoranas
+with coefficients of modulus at most $\|\dot K\|_{\op}$.
+Since $\|c(w)\|_{\op}\le\sqrt{2}\|w\|$ for complex
+$w$, conjugating $\dot Q$ therefore costs at most
+$C_\eta m\|C-C'\|_{\op}$ in norm.
+The exponential derivative
+\[
+ e^{-Q/2}\frac{d}{dt}e^Q e^{-Q/2}
+     =\int_{-1/2}^{1/2} e^{vQ}\dot Q e^{-vQ}\,dv
+\]
+has the same bound. Integrate the logarithmic derivative
+of each nonzero vector's quadratic form and also that
+of the trace to obtain the comparison.
+\end{proof}
+
+We describe the tests sought at $n$ ordered radii.
+Their geometry will be constructed in the next section.
+At each radius there are the same $d$ fermionic modes
+on each side of the cut, meaning $2d$ real orthonormal
+Majoranas per side, all orthogonal across radii. Write
+$W_j$ for the span through radius $j$, $W_0=0$. A
+reference pure Gaussian on these modes consists of
+pairs, one left and one right, with left occupation
+probabilities $p_l$, $1\le l\le d$, repeated at every
+radius. The left occupations are independent.
+Within each radius group the modes with equal $p_l$
+and prescribe an exact number of occupied modes per
+group. Let $F_j$ be the projection requiring those
+counts on the left through radius $j$, with $F_0=I$.
+Under the reference law let the probability of these
+counts at one radius be $p>0$, and let $M$ be the
+number of permitted strings per radius. Conditional
+on success the reference state on $W_n$ is a
+maximally entangled unit vector $\Phi$ of Schmidt
+rank $M^n$. This follows by taking the left marginal.
+Let $Q$ be its rank-one projection on the selected
+modes, tensored with identity on the other modes.
+
+Here all tests have their ordinary spin interpretation.
+One can rotate the real columns separately on the
+left and right so that the selected modes are adjacent
+to the cut, with the innermost radii nearest the cut. Such rotations use products of exponentials
+of $c_i c_j$ within either side, which are spin unitaries
+on that side. They may be supported in the smallest
+interval containing the selected columns and the cut,
+provided there are unused columns on both sides there
+to adjust determinants. Our construction has such
+unused columns. In this basis the Jordan--Wigner strings
+preceding the selected interval cancel in all even
+monomials, and within that interval the selected
+Majoranas use the ordinary chain convention. Both
+$F_j$ and $Q$ are even. Indeed the reference pure
+Gaussian commutes with parity by its block formula
+and the count projections also commute with parity.
+Thus $F_j$ acts only on the left, $Q\le F_n$, and
+in the special case of pure Schmidt rank at most
+$D$ across this cut,
+\begin{equation}\label{e:rank}
+   \|Q\psi\|^2=\|Q F_n\psi\|^2
+                \le (D/M^n)\|F_n\psi\|^2 .
+\end{equation}
+To see this, take product bases on the outer unused
+modes. Every resulting slice of $F_n\psi$ has rank at
+most $D$, and its squared overlap with $\Phi$ is at
+most $D/M^n$ times its squared norm by Cauchy--Schwarz
+on the Schmidt coefficients.
+
+Suppose the spacing in log radius is $T$ and the
+actual vacuum expectations obey, for some $b>0$,
+\begin{equation}\label{e:vac}
+       \langle F_j\rangle_0\le p^j e^{bjT},\qquad
+       \langle Q\rangle_0\ge p^n e^{-bnT}.
+\end{equation}
+We use the following amplification.
+\begin{lemma}\label{l:tel}
+Let $p=e^{-a T}$ with $0\le a<2$ and
+$\lambda>b$. Suppose a state satisfies
+\[
+     \|(I-P(W_j))\psi\|\le
+                   \exp(jT-(1+\lambda)nT)
+             \qquad (1\le j\le n).
+\]
+Then for all sufficiently large $n$ at fixed other
+parameters, \eqref{e:vac} forces
+\[
+  \langle Q\rangle\ge \tfrac14 p^n e^{-bnT},
+        \qquad \langle F_n\rangle\le 4p^n e^{bnT}.
+\]
+\end{lemma}
+\begin{proof}
+Write $P_j=P(W_j)$ and decompose
+$\psi=P_n\psi+\sum_{j=1}^n(P_{j-1}-P_j)\psi$.
+For either test $B=Q,F_n$, one has $B\le F_{j-1}$.
+A difference term lies in the vacuum range for
+$W_{j-1}$ and has norm bounded by
+$\|(I-P_j)\psi\|$. Therefore
+\[
+  \|B(P_{j-1}-P_j)\psi\|\le
+       p^{(j-1)/2} e^{b(j-1)T/2} e^{jT-(1+\lambda)nT}.
+\]
+Relative to $p^{n/2}e^{-bnT/2}$ the sum is at most
+$n\exp(aT/2-(\lambda-b)nT)$ since $a<2$.
+This goes to zero. The term $P_n\psi$ has norm
+tending to one and gives the vacuum expectations.
+By the triangle inequalities we obtain
+$\|Q\psi\|\ge\tfrac12 p^{n/2} e^{-bnT/2}$ and
+$\|F_n\psi\|\le2p^{n/2}e^{bnT/2}$.
+Squaring proves the assertion.
+\end{proof}
+
+It is essential here that no estimate is assumed
+for the Schmidt configurations in a general excitation.
+An outer error vector $(P_{j-1}-P_j)\psi$ lies
+\emph{exactly} in the kernel of every annihilator
+of $U(W_{j-1})$. Arbitrary entanglement outside these
+vacuum modes cannot increase the probability of the
+inner test on that vector. Any alignment with the
+inner rare events beyond this bound must already
+occur among the earlier difference terms.
+
+\paragraph{Two cuts on a ring.}
+For open pure matrix product states with rank $D$
+across every prefix, \eqref{e:rank} now gives the
+bound $D\ge M^n e^{-2bnT}/16$. We give a way to
+obtain exactly this cost with a rank bound of $D^2$
+on intervals. It requires no independence of distant
+test outcomes.
+
+\begin{lemma}\label{l:ring}
+Suppose the state has Schmidt number at most $D^2$
+on every interval, and we have $m$ disjoint test
+intervals with tests as above, each satisfying
+$\langle Q_i\rangle\ge q_0$ and
+$\langle F_i\rangle\le f_0$. Here $F_i$ denotes
+the full count test in interval $i$. If $D\le M^n$,
+then with an absolute constant
+\[
+                  q_0\le (D/M^n) f_0+C m^{-1/3}.
+\]
+\end{lemma}
+\begin{proof}
+Jointly measure the commuting triples
+$Q_i,F_i-Q_i,I-F_i$, and use $q_i,f_i$ for the
+indicators of success in $Q_i,F_i$.
+Set $\rho=D/M^n$. For any distinct $i,j$ and any
+nonnegative function $w$ of the remaining outcomes,
+\[
+         \EE[w(q_iq_j-\rho^2 f_i f_j)]\le0 .
+\]
+Indeed take the interval between the two designated
+cuts and decompose the state into vectors of rank
+at most $D^2$ on this bipartition. Every other
+test lies entirely on one side. Condition on those
+outcomes by local projections. Both count tests
+on the designated intervals are local as well,
+and $Q_i Q_j$ projects onto a maximally entangled
+vector of rank $M^{2n}$ on the selected modes.
+Apply the argument of \eqref{e:rank}.
+
+Write $q,f$ for empirical averages of the indicators.
+For each pair use
+$w=(q-\rho f-(q_i+q_j-\rho f_i-\rho f_j)/m)_+$,
+where $x_+=\max(0,x)$. It differs from $(q-\rho f)_+$
+by at most $2/m$. Average the inequalities over
+ordered distinct pairs. The pair averages of the
+two products differ from $q^2,f^2$ by at most
+$2/m$ each. We get
+\[
+     \EE (q-\rho f)_+^3
+      \le \EE[(q-\rho f)_+(q^2-\rho^2 f^2)]\le C/m.
+\]
+Taking cube roots proves the assertion.
+\end{proof}
+
+\section{Selected Majoranas at logarithmic radii}
+
+The details of this construction ensure the vacuum
+projections are exact and the energy bounds uniform
+in the number of radii.
+
+\paragraph{Two continuum transforms.}
+Take the skew Hilbert transform on $L^2(\R,dx)$ with
+kernel $1/(\pi(x-y))$ in the principal value sense.
+In the two coordinates
+$g_\pm(t)=e^{t/2}g(\pm e^t)$ this becomes convolution
+with matrix
+\[
+  \frac1{2\pi}\begin{pmatrix}
+   1/\sinh(t/2)&1/\cosh(t/2)\\
+   -1/\cosh(t/2)&-1/\sinh(t/2)
+  \end{pmatrix}.
+\]
+For the Fourier transform using $e^{-\ii\omega t}$
+the multiplier is
+\begin{equation}\label{e:mult}
+ L(\omega)=\begin{pmatrix}
+     -\ii\tanh(\pi\omega)&\sech(\pi\omega)\\
+     -\sech(\pi\omega)&\ii\tanh(\pi\omega)
+           \end{pmatrix}.
+\end{equation}
+For example $1/\cosh(t/2)$ gives the beta integral
+by $u=e^t$. For $1/\sinh(t/2)$ the same substitution
+gives the principal value integral of
+$u^{z-1}/(u-1)$ divided by $\pi$ with $z=1/2-\ii\omega$.
+This equals $-\cot(\pi z)$ by splitting at one and
+using the partial fractions of the cotangent.
+In particular $L^*=-L$, $L^2=-I$ and $L$ is Lipschitz.
+
+Both $L$ and $-L$ occur in the lattice vacuum.
+On the infinite lattice with origin between indices
+$0$ and $1$, the matrix $J$ is the Fourier multiplier
+$\ii\operatorname{sgn}\sin k$, so its entries are
+$-2/(\pi(i-j))$ for $i-j$ odd and zero otherwise.
+For a fixed finite family of real functions $g$ of
+compact support, piecewise smooth with bounded
+one-sided derivatives and finitely many jumps, sample
+each function twice by
+\[
+       w_{\sigma,g}(j)= R^{-1/2}\sigma^j
+                                  g((j-1/2)/R),\quad
+                    \sigma\in\{1,-1\}.
+\]
+As $R\to\infty$ the Gram and covariance matrices converge
+to those of two orthogonal copies of the functions,
+with transforms $-L$ and $L$ respectively. Indeed
+the Gram assertion is a Riemann sum on each parity.
+For covariance split the sums according to the parity
+of the first index. Equal modulations give opposite
+signs in the two copies since $i-j$ is odd. Mixed
+modulations give opposite contributions for the two
+parities of $i$. To justify these sums near
+the diagonal group the terms at $j=i\pm h$ for each
+$i$, with $h>0$ odd. The modulations at these two
+points agree, so for $h\le \delta R$ the difference
+of the two sampled function values before normalization
+is $O(h/R)$ except within $h$ indices of each jump.
+Those indices have bounded differences.
+Consequently the contribution of this short range
+is $O(\delta)$ after summing $h$, for either choice
+of modulations. The same estimate holds for the
+continuum principal value. Away from the diagonal
+the Riemann sums give the assertion. On any fixed
+finite set of indices the entries of the antiperiodic
+finite matrix converge to the infinite ones by Fourier
+sums as $N\to\infty$.
+
+\paragraph{One packet.}
+Fix a maximum frequency $\Omega>0$ and partition
+$(0,\Omega]$ into finitely many intervals $I$ with
+positive lengths. In each choose a frequency
+$\omega_I$. Fix also a small tolerance $u>0$ and
+take the mesh sufficiently small depending on $u$.
+On $0<t<B$ use the orthonormal waves
+\[
+    B^{-1/2}e^{2\pi\ii k t/B},\qquad
+                 0<2\pi k/B\le\Omega ,
+\]
+extended by zero, and their conjugates, on both sides
+and for both copies. Positive frequencies in $I$
+have multiplicity $b_I=B|I|/(2\pi)+O(1)$ per side
+and copy. We use the real space spanned by real and
+imaginary parts. The ideal operator acts on each
+positive-frequency bin by the appropriate sign of
+$L(\omega_I)$, on negative frequencies by its
+conjugate. Thus it is a real orthogonal complex
+structure giving a pure Gaussian.
+
+We may discard at most a constant number of positive
+frequencies in dimension per bin, independent of $B$,
+to ensure that the compressed covariance differs
+from this ideal by at most $u$ in operator norm.
+Here discarding dimension allows taking linear
+combinations within a bin. To prove the assertion,
+first use the multiplier $L(2\pi k/B)$ at the actual
+frequency, with the corresponding sign. The squared
+error on each wave before compression is $O(1/B)$
+for $B\ge1$. Indeed its Fourier mass density at
+frequency offset $v$ is bounded by
+$C\min(B,1/(Bv^2))$, to be integrated against
+$C\min(1,v^2)$ by Lipschitz continuity.
+The whole error operator therefore
+has bounded Hilbert--Schmidt norm in terms of
+$\Omega$. Remove its right singular directions of
+singular value greater than $u/3$. More precisely,
+in the coefficient space of each positive bin use a
+common complex subspace for the two sides orthogonal
+to all components of those directions, including
+conjugated components from negative frequencies.
+Use its conjugate on the negative bin. This retains
+the ideal operator and loses only $O_{\Omega,u}(1)$
+dimensions per bin and copy. Replacing frequencies
+by $\omega_I$ costs at most $u/3$ by the mesh.
+After sampling at sufficiently large $R$ the remaining
+$u/3$ allows the discrete approximation. In this step
+orthonormalize the initial real columns on each side
+by the inverse square root of their Gram matrix,
+which tends to the identity for fixed $B$.
+
+Impose also the two zero sums in Lemma~\ref{l:energy}
+on each retained real column. Within each positive
+bin this requires at most four more complex linear
+constraints, by extending the two real functionals
+complex linearly on each side, again using a common
+subspace for both sides. Trim the dimensions so that
+each bin in each copy retains exactly
+$d_I=b_I-O_{\Omega,u}(1)$ independent positive modes,
+the same numbers for every packet. Take $B$ large
+enough that these are positive. All columns have
+support $R\le|j-1/2|\le R e^B$ and those on each
+side stay there. Each side has $d=2\sum_I d_I$
+fermionic modes. In the ideal covariance the left
+marginal is a product with probabilities
+\[
+                   p_I=(1+e^{2\pi\omega_I})^{-1}
+\]
+for one of the two occupation values, by the diagonal
+entries in \eqref{e:mult}. We label that outcome one.
+
+\paragraph{Separation and noise.}
+Use radii $R_i=R_0 e^{(i-1)T}$ for $1\le i\le n$,
+where $T=B+G$, with $G$ a gap to be fixed.
+Take $R_0$ sufficiently large for the one packet
+construction throughout and put $N$ sufficiently
+large depending on $n$, so within each packet
+the final finite covariance error is at most $2u$.
+For each packet choose an orthonormal auxiliary
+column $z_l$ for every original column $w_l$, on
+the same side with the same support bound and
+zero sums. Require auxiliary columns orthogonal to
+the original columns and their $J$-images, and
+to the earlier auxiliary columns and their
+$J$-images in that packet. There are only $O(d)$
+constraints at each step, so this is possible
+by increasing $R_0$. Replace the columns by
+\[
+                \sqrt{1-\eta}\,w_l+\sqrt{\eta}\,z_l
+\]
+with $0<\eta<1/2$. The covariance within each
+packet is multiplied by $1-\eta$ exactly.
+
+The covariance block between packets $i<j$ has
+norm at most $C\exp((B-(j-i)T)/2)$.
+Indeed for $G\ge2$ the index separation is
+$\gg R_j$, the full supports have cardinalities
+$O(R_i e^B)$ and $O(R_j e^B)$, and the sum of
+squared entries is bounded by
+\[
+    C R_i e^B\sum_{l\ge R_j/2}l^{-2}
+                   \le C R_i e^B/R_j .
+\]
+Use the infinite matrix bound first, then take $N$
+large enough for the same estimate with a larger
+constant. Compression by orthonormal columns does
+not increase that norm. By block row sums take $G$
+large enough depending only on $u$ to make the joint
+off-diagonal error at most $u$, uniformly in $B,n$.
+Let $C_*$ denote the ideal covariance on all $n$
+packets. The resulting spaces therefore satisfy
+\[
+  \|J_{W_n}\|_{\op}\le1-\eta/2,\qquad
+  \|J_{W_n}-(1-\eta)C_*\|_{\op}\le3u
+\]
+provided $3u\le\eta/2$. The same comparison holds on
+any selection of the columns.
+
+\paragraph{Comparison with the tests.}
+Write $\rho_*$ for the pure reference $\rho(C_*)$.
+By the skew block formula,
+$\rho((1-\eta)C_*)\ge (1-\eta/2)^{2nd}\rho_*$.
+Thus Lemma~\ref{l:gauss} gives
+\[
+   \langle Q\rangle_0
+      \ge \exp(-6 A_{\eta/2}und)(1-\eta/2)^{2nd}p^n .
+\]
+On the left through radius $j$, use the same lemma
+in the other direction. The noisy reference on
+this side still has independent occupations and the
+two probabilities for each differ by at most $\eta$
+from the ideal ones. They therefore give
+\[
+   \langle F_j\rangle_0\le
+       \exp(3 A_{\eta/2}ujd)
+            (1+\eta(1+e^{2\pi\Omega}))^{jd}p^j .
+\]
+Since $d/T\le C(1+\Omega)$, for fixed $\Omega$
+and desired $b>0$, first choosing $\eta$ sufficiently
+small and then $u$ sufficiently small gives
+\eqref{e:vac}. The mesh may be as fine as desired
+and $B$ as large as desired once all bins have
+been fixed.
+
+\section{The exponent}
+
+Fix $0<\alpha<1$. For each bin $I$ take as count
+the nearest integer to $2d_I q_I$, with
+$q_I=(1+e^{2\pi\alpha\omega_I})^{-1}$, combining the
+two copies. Let $h(q)=-q\log q-(1-q)\log(1-q)$ and
+$D(q\Vert p)=q\log(q/p)+(1-q)\log((1-q)/(1-p))$.
+By Stirling's formula on the product of the binomial
+coefficients, the two parameters for our tests can
+be made arbitrarily close to
+\begin{align}
+  T^{-1}\log M &\ \longrightarrow\
+    \frac1\pi\int_0^\infty h(q(\omega))\,d\omega
+                           =\frac1{12\alpha},\label{e:H}\\
+  a=-T^{-1}\log p &\ \longrightarrow\
+    \frac1\pi\int_0^\infty
+          D(q(\omega)\Vert p(\omega))\,d\omega
+                           =\frac1{24}(1/\alpha-1)^2 .
+                           \label{e:I}
+\end{align}
+Here $p(\omega)=(1+e^{2\pi\omega})^{-1}$,
+$q(\omega)=p(\alpha\omega)$. Indeed for fixed bins,
+$d_I/B\to |I|/(2\pi)$ and $B/T\to1$ as $B\to\infty$,
+giving Riemann sums. Choose first $\Omega$ large,
+then the noise, tolerance and gap for the desired
+$b$, then fine bins and large $B$.
+For the integral evaluations, substitute $x=2\pi\omega$
+and use
+\[
+   \int_0^\infty\log(1+e^{-x})\,dx
+      =\int_0^\infty\frac{x}{1+e^x}\,dx
+      =\frac{\pi^2}{12},
+\]
+by series expansion. The entropy integrand is
+$\log(1+e^{-\alpha x})+\alpha x q$, and relative
+entropy is $\log(1+e^{-x})+xq-h(q)$.
+
+Choose $\alpha>1/(1+\sqrt{48})$ sufficiently close
+to that endpoint, so the target rate in \eqref{e:I}
+is strictly below $2$. Choose small constants
+$0<b<\lambda$ and the parameters above with $a<2$
+and
+\[
+    h_0=T^{-1}\log M-2b>0,\qquad
+    \frac{2(1+2\lambda)}{h_0}
+        < \frac{24}{1+\sqrt{48}}+\zeta .
+\]
+We claim that for every sufficiently large $n$ and
+all sufficiently large $N$ depending on $n$, if
+\[
+      e_N\le e^{-2(1+2\lambda)nT},
+\]
+then $D\ge e^{h_0 nT}/32$. Indeed apply
+Lemma~\ref{l:energy} to the nested spaces through
+packet $j$ of dimension $4jd$ and radius at most
+$C R_0 e^{jT}$. Translate all spaces by a common
+uniform even shift, starting with an origin at a
+central cut. The proportion of shifts wrapping the
+support of any space around the seam tends to zero
+as $N\to\infty$ for fixed $n$. By Markov's inequality
+and the union bound the proportion violating any
+norm bound in Lemma~\ref{l:tel} is at most
+$O(n^2 e^{-2\lambda nT})$ for $N$ sufficiently
+large, with constants depending only on the fixed
+parameters. Translation preserves the vacuum covariance.
+Thus at least half the shifts are nonwrapping and
+satisfy the hypotheses of Lemma~\ref{l:tel}, with
+the corresponding tests in intervals around the
+translated cuts. Since the support sizes are fixed
+at fixed $n$, we can greedily select a number $m$
+of disjoint such intervals tending to infinity
+with $N$. Lemma~\ref{l:ring} with
+$q_0=p^n e^{-bnT}/4$, $f_0=4p^n e^{bnT}$ gives
+the claim once $C m^{-1/3}\le q_0/2$, with the case
+$D>M^n$ immediate.
+
+Finally choose $n$ the smallest integer with
+$e^{h_0 nT}>32D$. Taking the liminf over $N$ yields
+$e(D)\ge e^{-2(1+2\lambda)nT}$, proving
+Theorem~\ref{t:main} by the strict choice of parameters.
+
+
+\section{What the energy forces across most cuts}\label{s:renyi}
+
+The same tests give a lower profile for the entanglement
+entropies of \emph{arbitrary} low energy pure states.
+In this section there is no bound on bond dimension.
+Write $\lambda_1\ge\lambda_2\ge\cdots$ for the squared
+Schmidt coefficients across a prefix cut, and $S_s$ for
+their R\'enyi entropy,
+\[
+    S_s=\frac{1}{1-s}\log\sum_i\lambda_i^s ,
+\]
+with the usual limiting values at $s=0,1,\infty$.
+Put $\alpha_*=(1+\sqrt{48})^{-1}$.
+
+\begin{theorem}\label{t:renyi}
+Let $\epsilon\downarrow0$, $L=\frac12\log(1/\epsilon)$,
+and $e_N\le\epsilon$ with $N$ sufficiently large
+depending on $\epsilon$. For each fixed $s\in[0,\infty]$
+at a proportion tending to one of the prefix cuts,
+\begin{equation}\label{e:renyi}
+ \frac{S_s}{L}\ge
+ \begin{cases}
+     (1+1/s)/24-o(1),&s\ge\alpha_*,\\
+     1/(12\alpha_*)-2s/(1-s)-o(1),&0\le s<\alpha_* .
+ \end{cases}
+\end{equation}
+More precisely, for each fixed $\alpha\in(\alpha_*,1)$
+put $h=1/(12\alpha)$ and $a=(1/\alpha-1)^2/24$.
+For every fixed $\delta>0$ at a proportion tending
+to one of the cuts,
+\[
+       \sum_{i>\exp((h-\delta)L)}\lambda_i
+                      \ \ge\ \exp(-(a+\delta)L).
+\]
+\end{theorem}
+
+\begin{proof}
+For fixed test parameters take
+$n=\lfloor L/((1+2\lambda)T)\rfloor$.
+The same averaging as for Theorem~\ref{t:main}
+ensures all but a vanishing fraction of cuts satisfy
+the projection bounds of Lemma~\ref{l:tel}.
+Write $\psi=\psi_1+\psi_2$ by retaining the first
+$K$ Schmidt terms in $\psi_1$. Then \eqref{e:rank}
+gives
+\[
+      \|Q\psi\|\le \sqrt{K/M^n}\left(\|F_n\psi\|
+                                 +\|\psi_2\|\right)
+                                        +\|\psi_2\| .
+\]
+Thus if $K\le M^n e^{-2bnT}/256$,
+Lemma~\ref{l:tel} forces $\|\psi_2\|^2\ge
+p^n e^{-bnT}/64$. Use \eqref{e:H}--\eqref{e:I},
+taking $\lambda>b>0$ sufficiently small and the
+tests sufficiently accurate to prove the tail claim.
+
+For $0<s<1$, a tail of mass at least $r$ beyond
+the first $K$ terms gives
+$\sum\lambda_i^s\ge K^{1-s}r^s$. Indeed if
+$\lambda_K\ge r/K$, use the first $K$ terms. Otherwise
+bound $\lambda_i^s\ge\lambda_i(r/K)^{s-1}$ on
+the tail. Thus $S_s/L$ is asymptotically at least
+$h-sa/(1-s)$, including $s=0$ by rank.
+Take $\alpha=s$ if $s>\alpha_*$, and let
+$\alpha\downarrow\alpha_*$ otherwise.
+
+\paragraph{The large eigenvalues.}
+For fixed $1<s\le\infty$, write $\|v\|_{(s)}$ for
+the Schatten $2s$ norm of the coefficient matrix
+of a vector $v$ across the cut, with operator norm
+for $s=\infty$. This is bounded by $\|v\|$.
+Let $\phi$ be the ideal pure state in one packet,
+and put $\|\phi\|_{(s)}=e^{-\gamma T}$.
+By the product probabilities for its left side,
+the same choices of frequencies give
+\[
+                \gamma\ \longrightarrow\
+                   \frac{1-1/s^2}{48}.
+\]
+Indeed for finite $s$ the integral for $-\log
+\|\phi\|_{(s)}$ per unit log radius is
+\[
+ \frac1{4\pi^2 s}\int_0^\infty
+       \big(s\log(1+e^{-x})-\log(1+e^{-sx})\big)\,dx .
+\]
+For infinity take the largest occupation probability
+in each mode, giving the same limit formula.
+
+We claim, for arbitrarily small fixed $b>0$ by the
+same choices of noise and tolerance, that
+\begin{equation}\label{e:schatten}
+   \|v\|_{(s)}\le e^{-(\gamma-b)jT}\|v\|
+             \qquad(v\in\operatorname{ran} P_j).
+\end{equation}
+Indeed, for a unit vector in this range the parity
+average of the spin marginal on the $j$ packets
+is bounded above by
+$e^{6 A_{\eta/2}ujd}\rho((1-\eta)C_*)$, by
+Lemma~\ref{l:gauss} on these packets.
+Use the eigenbasis of this last state obtained by
+flipping subsets of the $2jd$ normal occupations of
+the ideal pure state. An eigenvector with $l$ flips
+is obtained by a product of $l$ unit real Majoranas
+from the ideal vector. Each such Majorana is a sum
+of two product operators on the selected spin
+interval, with sum of products of operator norms
+at most $\sqrt{2}$. This follows by splitting its
+unit real column into its left and right portions,
+with a left parity factor on the right term.
+Thus this eigenvector has $\|\cdot\|_{(s)}$ at most
+$2^{l/2}e^{-\gamma jT}$, by the ideal left marginal
+and the Schatten norm inequality
+$\|AXB\|_{2s}\le\|A\|_{\op}\|X\|_{2s}\|B\|_{\op}$. The
+coefficient vector on the remaining sites has
+squared norm bounded by
+\[
+            e^{6 A_{\eta/2}ujd}(1-\eta/2)^{2jd-l}
+                                         (\eta/2)^l
+\]
+by taking the corresponding diagonal entry of
+the marginal. The parity average has the same
+diagonal in this parity eigenbasis.
+In the ordered selected interval even monomials
+have the vacuum expectations, so this averaged
+marginal is exactly $\rho(J_{W_j})$.
+Summing norms by the triangle inequality and
+multiplicativity on tensor products now gives
+\[
+        \|v\|_{(s)}\le e^{-\gamma jT+3 A_{\eta/2}ujd}
+                   \big(\sqrt{1-\eta/2}+\sqrt\eta\big)^{2jd}.
+\]
+As $d/T$ is bounded at fixed $\Omega$, taking
+$\eta$ and then $u$ sufficiently small proves
+\eqref{e:schatten}.
+
+Apply \eqref{e:schatten} to the telescope in
+Lemma~\ref{l:tel}, using the norm on vectors from
+this paragraph. The main term is at most
+$e^{-(\gamma-b)nT}$ and the sum of the remaining
+terms is bounded by
+\[
+        \sum_{j=1}^n e^{-(\gamma-b)(j-1)T}
+                           e^{jT-(1+\lambda)nT}
+                 = o(e^{-(\gamma-b)nT})
+\]
+since $\gamma<1$. Therefore
+$S_s=-2s\log\|\psi\|_{(s)}/(s-1)$ gives the first
+line of \eqref{e:renyi} for $s>1$, taking the limit
+of the coefficient for $s=\infty$. Finally use
+monotonicity and $s\downarrow1$ for the entropy.
+All successive choices give arbitrary fixed
+tolerances with an exceptional fraction tending
+to zero. Equivalently one can take a diagonal
+sequence of tolerances decreasing to zero.
+\end{proof}
+
+
+\section{Attaining the full entropy profile}\label{s:sharp}
+
+For completeness we prove that one sequence of pure
+states attains the lower profile simultaneously. We use
+the energy rounding theorem of \cite{Round} and its
+specific ensemble. A local feature of the ensemble is
+important. On a chosen cut, the measurements far away
+act almost isometrically on all appreciable Schmidt
+vectors except with negligible probability. We give
+the argument to cover the orders $s>1$, for which
+concavity of the entropy cannot be assumed.
+
+\begin{theorem}\label{t:sharp}
+There exist pure open matrix product states with
+$e_N\le\epsilon$ and $\log D\le(L/(12\alpha_*))+o(L)$
+as $\epsilon\downarrow0$, with $N$ arbitrarily large
+at each step, such that at a proportion tending to
+one of their prefix cuts, the limits in
+\eqref{e:renyi} are attained. More precisely,
+$S_s/L$ converges to the displayed profile uniformly
+in $s\in[0,\infty]$ on that set of cuts.
+\end{theorem}
+
+\paragraph{Reference chain.}
+Take $g=1+\exp(-L-\sqrt L)$ and the pure open ground
+state $\psi$ of $H_g=-\sum Z_iZ_{i+1}-g\sum X_i$.
+We recall the estimates we need from \cite{Spin}.
+For fixed $g>1$ the energy per site tends to
+$-p(g)=-(2\pi)^{-1}\int_0^{2\pi}|g-e^{\ii u}|\,du$
+and the mean transverse spin tends to $p'(g)$
+by concavity of the ground energy and differentiability
+of the limit. Hence
+\[
+   \lim_{N\to\infty}e_N(\psi)=p(1)-p(g)+(g-1)p'(g)
+                        \le C(g-1)^2\log(2/(g-1)).
+\]
+Indeed $p''(1+v)\le C\log(2/v)$ for $0<v<1$
+by integrating the reciprocal distance to the unit
+circle. The open ground state is unique and the
+spectral gap is at least $2(g-1)$, by the two-plane
+description in \cite[Section 4]{Spin} since the
+smallest singular value of $gI-S$ for a truncated
+shift $S$ is at least $g-1$.
+
+At fixed $g$ the bulk Schmidt probabilities are
+independent occupations of energies $2a(j+1/2)$,
+$j\ge0$, with $a=\pi\mathbf K(\sqrt{1-g^{-2}})/
+\mathbf K(g^{-1})$ by \cite[Section 5]{Spin}.
+Here $\mathbf K$ denotes the complete elliptic integral
+of the first kind with modulus argument. For clarity
+the R\'enyi entropies for every $s>0$ converge to
+those of this product as the cut recedes from both
+boundaries. Indeed the open covariance entries
+decay exponentially uniformly in length at fixed $g$,
+by expanding the inverse square root in the covariance
+formula on the spectral interval between
+$4(g-1)^2$ and $4(g+1)^2$ and using finite bandwidth.
+Together with entrywise bulk convergence this gives
+norm convergence of the crossing blocks, padding by
+zeros. Their singular values decay exponentially
+uniformly by truncation to rows near the cut.
+The smaller occupation probability corresponding
+to a crossing singular value $v$ is
+$(1-\sqrt{1-v^2})/2$, each pair of singular values
+giving one occupation. Thus all positive-order
+entropies pass to the limit by a summable majorant.
+Since $a\sim\pi^2/L$, the Riemann sums give
+\[
+        S_s(\psi)=(c_s+o(1))L,\qquad
+                 c_s=\frac{1+1/s}{24}
+\]
+on bulk cuts, for every fixed $0<s\le\infty$.
+Indeed $\mathbf K(r)\sim\log(1/\sqrt{1-r^2})$
+as $r\uparrow1$ by comparing its integrand near
+$\pi/2$ with $(1-r^2+x^2)^{-1/2}$ at distance $x$
+from that endpoint. The occupation sums use the same
+integrals as in \eqref{e:H} and the proof of
+Theorem~\ref{t:renyi}. Throughout, bulk estimates
+at a fixed $L$ need only hold beyond a fixed distance
+from the ends, allowed to depend on $L$ and all
+fixed orders being tested, so their exceptional
+proportion can be taken arbitrarily small.
+
+\paragraph{Rounding.}
+Apply \cite[Theorem 2.1]{Round}, which measures each
+virtual bond in the partition into the first $D$
+Schmidt indices as one block and the other indices
+as singletons. Take
+$\log D=(1/(12\alpha_* )+o(1))L$ so that on bulk
+cuts the discarded mass is at most $e^{-2L-\sqrt L}$.
+Indeed at order $s=\alpha_*$ one has for every list
+of Schmidt probabilities
+\[
+     \sum_{i>D}\lambda_i\le
+       \Big(\sum_i\lambda_i^s\Big)^{1/s}D^{-(1-s)/s}
+        =\exp\!\left(\frac{1-s}{s}(S_s-\log D)\right)
+\]
+by bounding $\lambda_{D+1}^s$, and
+$(1-s)(1/(12s)-c_s)/s=2$. Choose the sublinear
+term in $\log D$ to absorb both the bulk error and
+the $\sqrt L$ term. There is thus a pure-state
+ensemble of bond at most $D$ with mean energy for
+$H_g$ exceeding its minimum by at most
+$N e^{-2L-\sqrt L/2}$ for $N$ sufficiently large,
+using the logarithmic loss in the rounding theorem
+and choosing the nonbulk fraction sufficiently small.
+All one-site marginals are preserved on average, so
+the same error estimate applies to the difference
+from the reference in critical energy. The critical
+errors $e_N$ are nonnegative by
+\cite[Theorem 2.1]{Spin}. Thus a random outcome has
+$e_N\le\epsilon$ with probability tending to one.
+
+We recall an equivalent description of the pure
+ensemble. At any chosen cut, start from the bipartite
+Schmidt vector $\sum_i\sqrt{\lambda_i}\ket i\ket i$.
+Expand the Schmidt basis independently to either
+side, going outwards by successive isometries, and
+apply the given measurements on all virtual bonds,
+including the central one on one side. This gives
+exactly the same unnormalized physical vectors for
+each outcome string. Indeed, at an adjacent pair of
+cuts the matrix coefficient for expanding a right
+Schmidt vector, multiplied by its Schmidt amplitude,
+is the corresponding coefficient for expanding
+the next left Schmidt vector multiplied by the
+next amplitude. Both equal the coefficient of the
+original vector between the two exterior Schmidt
+bases and the given physical index. The amplitudes
+therefore telescope when reversing an expansion,
+since all projections are diagonal in these bases.
+Only positive Schmidt coefficients are used.
+
+For $0<s\le1$, the mean entropy at the chosen cut
+cannot increase. Each measurement is local and
+leaves the other side's state unchanged on average,
+so use concavity of $S_s$ and purity conditioned on
+the outcomes. Hence for every fixed
+$\alpha_*\le s\le1$ the upper bound on mean
+entropy over cuts and outcomes agrees with
+\eqref{e:renyi}, up to $o(L)$, using also
+$S_s\le\log D$ on nonbulk cuts. Since the matching
+lower bound holds with probability tending to one,
+this yields convergence in probability. For
+$0<s<\alpha_*$ use convexity of
+$\log\sum_i\lambda_i^s$ between $0$ and $\alpha_*$
+with the rank bound to obtain the other upper
+profile, also with probability tending to one.
+
+\paragraph{Distant measurements.}
+We supply the correlation estimate used in the
+large-order argument. For operators $A,B$ of norm
+at most one supported on a prefix and a suffix at
+distance $r\ge2$ in the reference chain,
+\begin{equation}\label{e:corr}
+    |\langle A B\rangle-\langle A\rangle\langle B\rangle|
+            \le C e^{-c r(g-1)}
+\end{equation}
+with absolute constants for $1<g<2$. Here and below
+these expectations are in the reference ground state.
+
+For details, with $O(t)=e^{\ii t H_g}O e^{-\ii t H_g}$
+we have
+$\|[A,B(t)]\|\le C|t|e^{C|t|-c r}$ in operator norm.
+Indeed remove a single bond halfway between the
+supports. Evolution in the decoupled Hamiltonian
+preserves separation, and Duhamel bounds the change
+of $B(t)$ by integrating the norm of the commutator
+of the removed bond with the decoupled evolution of
+$B$. For this last bound, let $C_X(t)$ be the
+supremum of $\|[O(t),B]\|$ over norm-one operators
+on $X$, for the decoupled evolution. With $h_Z$ its
+local terms,
+\[
+ C_X(t)\le C_X(0)+2\sum_{Z\cap X\ne\varnothing}
+                \|h_Z\|\int_0^{|t|} C_Z(\pm s)\,ds ,
+\]
+using the sign of $t$. This follows by differentiating
+the commutator, using only the terms meeting $X$
+for the derivative of $O(t)$ and removing the
+homogeneous commutator evolution by unitaries.
+For $X$ the removed pair, iteration gives
+$C_X(t)\le C e^{C|t|-cr}$, since every path to
+the suffix has length at least $r/2-O(1)$, there
+are boundedly many choices at each step, and
+the time integrals give $|t|^k/k!$. This proves
+the claimed bound after integration.
+
+Put $\sigma^2=r/(g-1)$. The integral
+\[
+      \frac1{2\pi\ii}\int_\R
+             e^{-t^2/(2\sigma^2)}
+                    \langle[A,B(t)]\rangle\,\frac{dt}t
+\]
+differs from the correlation in \eqref{e:corr}
+by at most $C e^{-c r(g-1)}$. Indeed on a nonzero
+energy difference $\omega$ the scalar multiplier
+is $\frac12\operatorname{erf}(\sigma\omega/\sqrt2)$,
+by differentiation of the Gaussian integral.
+It approximates $\frac12\operatorname{sgn}\omega$
+to the stated accuracy by the spectral gap.
+Sum the errors in the spectral expansion using
+Cauchy--Schwarz. The two orders have the same
+expectation at time zero since $A,B$ commute, and
+the ground contributions cancel. Finally integrate
+the commutator bound for $|t|\le c' r$ with $c'>0$
+small, and use the trivial bound two on the rest,
+giving \eqref{e:corr} when $r(g-1)\ge1$. Otherwise
+the assertion is immediate.
+
+Fix a bulk cut and put $r=\lceil e^{5L/4}\rceil$.
+We take the cut so far inside that every bond within
+distance $r$ has the stated bulk tail bound. Temporarily
+omit every measurement at distance at most $r$.
+On the left Schmidt space let $A_w$ be the map to
+physical vectors for each remaining string $w$ of
+left outcomes, and define $B_z$ similarly on the
+right. These are local quantum instruments, in
+particular $\sum_w A_w^\dagger A_w=I$. Write
+$p_w=\sum_i\lambda_i\|A_w\ket i\|^2$ and $q_z$
+for the analogous probabilities. Each left measurement
+can equivalently be made on already expanded physical
+sites by the Schmidt projection on the prefix beyond
+that bond. In fact on the expansion isometry the
+physical projection intertwines the virtual one,
+and for successive measurements one uses the
+projections in order moving away from the central
+cut. Extend any incomplete projective measurement
+arbitrarily on the unused subspace. Thus the left
+effects are compressions to the left Schmidt basis
+of a positive operator valued measurement supported
+on a prefix at distance at least $r$ from the right
+half. The same holds with sides reversed.
+
+Retain the index set $I=\{i:\lambda_i\ge e^{-10L}\}$.
+Its size is at most $e^{10L}$, and the other
+probability is at most $e^{-6L}$, by applying
+$\sum\lambda_i^{\alpha_*}=
+\exp((1-\alpha_*)(c_{\alpha_*}+o(1))L)$.
+For $i,j\in I$ we have
+\[
+    \sum_w |(A_w^\dagger A_w-p_w I_{\rm op})_{ij}|
+       \ \le\ C (\lambda_i\lambda_j)^{-1/2}
+                                e^{-c r(g-1)} .
+\]
+Here $I_{\rm op}$ is the identity. Indeed test the
+remote effects against the matrix unit between the
+corresponding right Schmidt vectors in \eqref{e:corr},
+summing effects with phases to give the absolute
+values. The sum with phases has norm at most one,
+by Cauchy--Schwarz on the positive effects.
+The bound decays faster than every exponential in $L$.
+Summing over both indices shows that except on
+strings of total $p_w$ probability at most $e^{-10L}$,
+\[
+   \|(A_w^\dagger A_w)_{I,I}-p_w I_{\rm op}\|_{\op}
+                                      \le p_w e^{-10L}.
+\]
+The corresponding assertion holds for the right side.
+
+For each good left string of positive probability,
+replace the map restricted to $I$ by $\sqrt{p_w}$
+times its isometric polar factor. The squared change
+summed over these maps on a unit vector is at most
+$C e^{-20L}$ by the Gram bound. Drop the remaining
+strings and do the same on the right. Thus the vector
+of unnormalized outcomes for the distant measurements
+is within $O(e^{-3L})$ in direct-sum Hilbert norm
+of the family
+\[
+          \sqrt{p_w q_z}\,\phi_{wz}
+\]
+on good strings, zero otherwise. Each $\phi_{wz}$
+has the same Schmidt coefficients as the reference.
+Indeed first remove the unretained indices at cost
+$e^{-3L}$ by isometry of each full instrument,
+then remove bad strings at cost $O(e^{-5L})$ by
+their marginal probabilities. Use the polar factors
+on the two sides, and finally restore the missing
+indices at cost $e^{-3L}$ by extending the two
+isometries arbitrarily to the full Schmidt spaces.
+
+\paragraph{Near measurements and high orders.}
+Reinsert the omitted measurements, including the one
+at the central cut. They can be performed first,
+by the expansion from the cut. In the physical
+representation their main outcomes are successive
+Schmidt projections $P_i$ applied to the original
+vector $\psi$, each with
+$\|(I-P_i)\psi\|^2\le e^{-2L-\sqrt L}$.
+The unnormalized main branch after all these projections
+is within $O(e^{-3L/8})$ of $\psi$. Indeed if
+$v_0=\psi$ and $v_i=P_i v_{i-1}$ then
+\[
+ \|\psi-v_k\|^2+1-\|v_k\|^2
+    =2\Re\langle\psi,\psi-v_k\rangle
+    \le2\Big(\sum_i\|(I-P_i)\psi\|^2\Big)^{1/2}
+                                (1-\|v_k\|^2)^{1/2}
+\]
+by telescoping and Cauchy--Schwarz. There are
+$O(e^{5L/4})$ projections. This also bounds the
+total squared norm in all other branches by
+$O(e^{-3L/4})$. Applying the remaining instruments
+isometrically, we obtain the same direct-sum
+approximation by $\sqrt{p_w q_z}\phi_{wz}$ as
+above with error $O(e^{-3L/8})$, now placing
+the comparison vectors only on the main nearby
+outcomes.
+
+Consequently except on actual outcomes of probability
+$o(1)$ the normalized outcome vector differs by at most
+$2e^{-L/8}$ from a unit vector with the reference
+Schmidt coefficients. In fact discard outcomes whose
+unnormalized error exceeds $e^{-L/8}$ times their
+actual vector norm, and use the triangle inequality
+for the normalization. For $s>1$, the reference
+Schatten $2s$ norm is at least the largest Schmidt
+amplitude, $\exp(-(1/48+o(1))L)$ by the bulk
+infinite-order estimate. Thus its relative change
+tends to zero since the Schatten norm is bounded by
+the vector norm of the difference. This proves
+convergence of $S_s/L$ to $c_s$ in probability over
+cuts and outcomes at every fixed $s>1$, including
+infinity.
+
+The claimed simultaneous choice now follows by
+taking successively finer finite grids of orders,
+including zero and infinity. At any fixed grid
+the expected fraction of cuts failing a fixed
+tolerance tends to zero, and the energy bound holds
+with high probability. Select one vector with both
+properties. Monotonicity in the order and continuity
+of the profile on the compactified interval give
+uniform convergence as the grid is refined and the
+tolerance decreases along a diagonal sequence.
+\qed
+
+
+\begin{corollary}\label{c:tails}
+Write $K=\lfloor e^{uL}\rfloor$ and $I(u)=6(u-1/12)^2$.
+On the sequence in Theorem~\ref{t:sharp}, at the cuts
+specified there, we have
+\begin{align*}
+   \sum_{i\le K}\lambda_i&=e^{-(I(u)+o(1))L},
+                               &&0\le u<1/12,\\
+   \sum_{i>K}\lambda_i&=e^{-(I(u)+o(1))L},
+                        &&1/12<u<1/(12\alpha_*).
+\end{align*}
+Among all the states in Theorem~\ref{t:renyi}, the
+first mass cannot be exponentially larger and the
+second cannot be exponentially smaller at more
+than a vanishing fraction of cuts.
+\end{corollary}
+\begin{proof}
+For the first mass use H\"older at $s=1/(12u)>1$,
+giving the bound
+$\exp((1-1/s)(\log K-S_s))$. At $u=0$ use
+$S_\infty$. For the second mass use the tail
+claim of Theorem~\ref{t:renyi}, with $h$ tending to
+$u$ from above. This proves the universal directions.
+For the matching upper bound on the second mass
+use the tail estimate in the rounding argument at
+$s=1/(12u)<1$.
+
+It remains to lower bound the first mass on the
+attaining sequence for $0<u<1/12$. Take $0<v<u$
+and $s=1/(12v)$. Under the probabilities
+$\lambda_i^s/\sum_k\lambda_k^s$ the variable
+$-\log(\lambda_i)/L$ converges in probability to
+$x=(1+1/s^2)/24$. Indeed its exponential moments
+at parameter $wL$, for small fixed signed $w$,
+have log divided by $L$ converging to
+$\Lambda(s-w)-\Lambda(s)$, with
+$\Lambda(t)=(1/t-t)/24$. Since $-\Lambda'(s)=x$,
+Markov's inequality gives both tails. Thus for
+each sufficiently small fixed $\eta>0$, the set
+where this variable differs from $x$ by at most
+$\eta$ has cardinality at most
+$\exp((\Lambda(s)+s(x+\eta)+o(1))L)$ and original
+mass at least $\exp((\Lambda(s)+(s-1)(x-\eta)+o(1))L)$.
+As $\Lambda(s)+sx=v<u$ and $x-v=I(v)$, let
+$\eta\downarrow0$ and then $v\uparrow u$ to finish.
+\end{proof}
+
+\paragraph{Checks.}
+The companion \path{critical_lower_check.py} tests
+finite identities of the argument, including the exact
+inner-test probability on a vacuum difference space,
+the two-cut inequality over empirical histograms
+and the noncommuting projection estimate.
+The asymptotic conclusions use the proofs above.
+
+\begin{thebibliography}{9}
+\bibitem{Spin}
+Companion manuscript \path{../separable/spin-cuts.tex},
+\emph{An entropy identity across the cuts of a spin chain}.
+\bibitem{Round}
+Companion manuscript \path{../separable/bond-energy.tex},
+\emph{Optimal energy density at bounded matrix product bond}.
+\bibitem{PT}
+F.~Pollmann, S.~Mukerjee, A.~M.~Turner and
+J.~E.~Moore, \emph{Theory of finite-entanglement scaling
+at one-dimensional quantum critical points},
+Phys.\ Rev.\ Lett.\ \textbf{102} (2009), 255701.
+Equation numbers refer to
+\href{https://arxiv.org/abs/0812.2903v2}{arXiv:0812.2903v2}.
+\end{thebibliography}
+\end{document}

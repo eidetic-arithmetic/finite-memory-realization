@@ -1,0 +1,1234 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.95in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,allcolors=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle #1|}
+\newcommand{\eps}{\varepsilon}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\Pa}{A_{\rm pair}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\title{Chirality and fluctuations of the Schmidt spectrum\\[2pt]
+\large A sharp capacity law and Gaussian rigidity
+for critical spin chains}
+\author{Jason Gray mathematics programme}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+In a one-dimensional quadratic chain, a low energy
+forces a logarithmic variance of the entanglement
+energies across cuts. We determine the optimal
+coefficient over arbitrary pure spin states, allowing
+analytic matrix symbols with isolated nodes.
+It counts at each scale twice the larger of the
+numbers of active upward and downward crossings.
+Unbalanced chiralities therefore cost more than
+the sum predicted from individual crossings.
+We also prove a derivative inequality and a sharp
+Gaussian upper bound on the mean squared characteristic
+function of the Schmidt distributions. At the optimal variance,
+the centered distributions converge to the same
+Gaussian at almost all cuts. The proof exploits
+the real Gram matrix of a family of vectors formed
+by applying arbitrary real spectral functions
+at nested cuts. Their spatial Fourier power has
+to be symmetric, even when the vacuum fluctuations
+forced by the energy are chiral.
+\end{abstract}
+
+\section{The optimal variance}
+
+Use natural logarithms. Take a normalized pure
+vector $\psi$ of $N$ cells of $m$ spins each, and
+let $\rho_j$ be its density matrix on the first
+$j$ cells, $0\le j<N$. At this cut sample a positive
+eigenvalue $p$ of $\rho_j$ with probability $p$,
+including multiplicities. The mean of $-\log p$ is
+the entropy $S_j$ and its variance $C_j$ is the
+capacity of entanglement. Write $\EE_j$ for the
+uniform average over cuts. We study
+\[
+       \mathcal C_N(\eps)=
+          \inf_{\psi:\ \langle H_N\rangle/N\le e_\infty+\eps}
+                                                       \EE_j C_j .
+\]
+Take the quadratic Hamiltonian and bulk energy
+of \cite{Lower,Fermi},
+\[
+ H_N=\frac{\ii}{4}\sum_{x,y=1}^N \sum_{a,b=1}^{2m}
+             (B_{x-y})_{ab}\,c_{x,a}c_{y,b},\qquad
+ e_\infty=-\frac14\int_{-\pi}^\pi
+                          \tr|H(\theta)|\,\frac{d\theta}{2\pi}.
+\]
+Here $c_{x,a}$ are Majorana operators in Jordan--Wigner
+order, the $B_l$ are real exponentially decaying
+matrices with $B_{-l}=-B_l^\top$ and
+$H(\theta)=\ii\sum_l B_l e^{-\ii l\theta}$ has
+determinant not identically zero. Thus $H$ is
+analytic Hermitian, $H(-\theta)=-\overline{H(\theta)}$
+and there are finitely many nodes.
+
+At each node $\theta_0$ use the analytic eigenvalue
+branches in the variable $t=\theta-\theta_0$, with
+multiplicity. For analytic splitting see
+\cite[Section 2]{Lower}. For each branch of odd
+order
+\[
+    \lambda(t)=c\,t^z+O(t^{z+1}),\quad c\ne0,\qquad
+    \beta=\frac1{1+z},\quad \sigma=\sgn c ,
+\]
+record one channel of length parameter $\beta$
+and sign $\sigma$. Count both conjugate momenta
+when distinct. Let $n_\pm(s)$ count the channels
+of the indicated sign with $\beta>s$. The two
+lists have equal size, since the positive inertia
+returns to its starting value. Sort the two lists
+of $\beta$ separately in decreasing order. Set
+\begin{equation}\label{e:V}
+  V=\frac1{12}\int_0^\infty\max(n_+(s),n_-(s))\,ds
+    =\frac1{12}\sum_k\max(\beta_k^+,\beta_k^-)=2\Pa .
+\end{equation}
+The second equality follows by counting indices
+where at least one entry exceeds $s$. The last
+uses the notation of \cite{Fermi}.
+
+\begin{theorem}\label{t:law}
+With $L=\log(1/\eps)$,
+\[
+ \lim_{\eps\downarrow0} \liminf_{N\to\infty}
+             \frac{\mathcal C_N(\eps)}L
+  =\lim_{\eps\downarrow0} \limsup_{N\to\infty}
+             \frac{\mathcal C_N(\eps)}L=V .
+\]
+The lower bound holds without Gaussianity, symmetry
+or a bond dimension constraint. A family of pure
+Gaussian vectors attains it.
+\end{theorem}
+
+For instance take $m=1$ and
+$H(\theta)=\diag(\sin\theta(1+\cos\theta),\sin\theta)$.
+The order lists are $(1,1)$ and $(1,3)$, giving
+$V=1/12$. Counting all four channels separately
+with coefficient $\beta/24$ would give $7/96$.
+In general the excess is
+$\sum_k|\beta_k^+-\beta_k^-|/24$.
+This difference is forced for the variance.
+Whether the extra modes used in the construction
+of \cite{Fermi} are necessary for the optimal
+matrix product bond exponent when the lists differ
+remains open.
+
+\paragraph{The distribution at almost every cut.}
+In all lower bounds below let $\eps\downarrow0$,
+taking $N$ sufficiently large depending on $\eps$.
+More precisely there is a threshold $N_0(\eps)$
+depending only on the symbol such that the statements
+hold for all $N\ge N_0(\eps)$ along any such sequence.
+We explain the threshold at the end of Section~\ref{s:sum}.
+Use the trial vectors in the infimum above and let
+$\mu_j$ be the law at cut $j$ of
+\[
+                    X_j=\frac{-\log p-S_j}{\sqrt L}.
+\]
+
+\begin{theorem}\label{t:test}
+Let $f_j$ be any real $C^2$ functions, allowed to
+vary with all parameters, with uniformly bounded
+first and second derivatives. Then
+\begin{equation}\label{e:test}
+    \EE_j\Var_{\mu_j} f_j
+             \ \ge\ V\left(\EE_j\int f'_j\,d\mu_j\right)^2-o(1).
+\end{equation}
+If $V>0$ and $\EE_j C_j/L\to V$, then for every
+continuous $g$ on the line of at most quadratic
+growth,
+\begin{equation}\label{e:rigidity}
+     \EE_j\left|\int g\,d\mu_j-\int g\,d\gamma_V\right|\to0 ,
+\end{equation}
+where $\gamma_V$ is the centered Gaussian law of
+variance $V$.
+\end{theorem}
+
+In particular the lower part of Theorem~\ref{t:law}
+uses $f_j(x)=x$. The absolute value in
+\eqref{e:rigidity} is inside the average. Thus one
+gets convergence at a typical cut even if
+the Schmidt bases and entropies vary along the chain.
+
+\section{Two properties of spectral vectors}
+
+For each cut define the vector
+\[
+ k_j=\left[f_j\left(\frac{-\log\rho_j-S_j}{\sqrt L}\right)
+             -\int f_j\,d\mu_j\right]\psi ,
+\]
+using functional calculus on the support and
+suppressing identity factors. The squared norm
+is $\Var_{\mu_j} f_j$. If $i<j$, represent $k_i$
+using the left side and $k_j$ using the right side
+of its cut, which gives exactly the same vector
+by Schmidt decomposition. The two operators are
+commuting Hermitian matrices. Hence
+\[
+                         \langle k_i,k_j\rangle\in\R .
+\]
+This remains true if we set any subset of $k_j$
+to zero. On vector sequences use the Hilbert norm
+$\|w\|^2=\EE_j\|w_j\|^2$ and the cyclic Fourier
+basis $e^{-\ii j\theta}$, $\theta\in(2\pi/N)\Z$
+modulo $2\pi$. The norms of the Fourier components
+of $k$ at opposite frequencies are equal by the
+real Gram matrix. Thus whenever the frequency
+support of $w$ is disjoint from its negative,
+\begin{equation}\label{e:mirror}
+   2|\EE_j\langle k_j,w_j\rangle|^2
+                \le \EE_j\Var_{\mu_j}f_j\cdot\EE_j\|w_j\|^2 .
+\end{equation}
+This exact factor two is the source of the maximum
+in \eqref{e:V}. We next obtain a local way to test
+$k_j$ with bounded operators.
+
+\begin{lemma}\label{l:local}
+For a pure vector $\psi$ in a finite bipartite
+space let $\rho$ be the left state. Take $L\ge1$,
+$a\in\R$, $X=(-\log\rho-a)/\sqrt L$ on the support,
+and $Y=A\otimes B$ skew-Hermitian with both factors
+contractions. For real $f$ with
+$\|f'\|_\infty,\|f''\|_\infty\le1$ the quantities
+\[
+   \sqrt L\,\Re\langle f(X)\psi,Y\psi\rangle,\qquad
+                      \langle\psi,f'(X)\psi\rangle
+\]
+are bounded and uniformly continuous in the unit
+vector $\psi$, with absolute bounds and moduli.
+In particular, $a$ may be fixed at its original
+value when the vector is perturbed.
+\end{lemma}
+
+\begin{proof}
+In Schmidt bases with positive weights $p_i$ put
+$x_i=(-\log p_i-a)/\sqrt L$, $u_{ih}=\log(p_i/p_h)$.
+Twice the first quantity equals
+\[
+  \sum_{i,h}\sqrt{p_i p_h}\sqrt L\,(f(x_i)-f(x_h))
+                                       A_{ih}B_{ih},
+\]
+by skew-Hermiticity. Each row and column of
+$(|A_{ih}B_{ih}|)$ has sum at most one by
+Cauchy--Schwarz. The scalar difference with its
+factor $\sqrt L$ is bounded by $|u_{ih}|$, and
+$\sqrt{p_i p_h}=\max(p_i,p_h)e^{-|u_{ih}|/2}$.
+This proves boundedness and allows a smooth cutoff
+to $|u_{ih}|\le M+1$ equal to one on $[-M,M]$
+at uniform error $O((1+M)e^{-M/2})$.
+
+Before cutting off, write the scalar difference as
+\[
+    -u_{ih}\int_0^1 f'\big(x_i+t u_{ih}/\sqrt L\big)\,dt .
+\]
+One may replace the integrand by $f'(x_i)$
+at total cost $O(L^{-1/2})$, by the same row and
+column bound with $|u_{ih}|^2$. To give uniform
+continuity even for bounded $L$, on the cutoff
+interval instead interpolate the function
+$u\mapsto f'(x_i+t u/\sqrt L)$ on a fixed fine
+mesh, at arbitrarily small uniform cost. Use
+a smooth partition of unity with each term
+supported within one mesh width of a mesh point.
+We obtain a finite sum and a $t$-average of
+expressions with coefficients
+\[
+              h(\log p_i)\,\phi(u_{ih}),
+ \qquad \|h\|_\infty,\operatorname{Lip}(h)\le1 ,
+\]
+where $\phi$ is fixed smooth of compact support.
+Fourier inversion of $\phi$ reduces the claim to
+matrix elements of $Y$ between vectors of the form
+\[
+                        \rho^{\ii v} h(\log\rho)\psi
+\]
+including $h=1$. These are uniformly Lipschitz in
+$\psi$ with constant $C(1+|v|)$. Indeed for the
+rectangular coefficient matrix $T$ of $\psi$ take
+the Hermitian dilation with off-diagonal blocks
+$T,T^\dagger$. The upper right block of the scalar
+function $x|x|^{2\ii v}h(2\log|x|)$ of this dilation,
+with value zero at zero, is the new coefficient
+matrix. The scalar Lipschitz constant is $O(1+|v|)$
+by differentiation away from zero almost everywhere
+and continuity there. The same Lipschitz estimate
+holds in Hilbert--Schmidt norm by expanding the
+difference in the two eigenbases. The Fourier
+transform decays rapidly, proving uniform continuity
+after the cutoff. The second quantity follows
+directly from the same dilation with $v=0$.
+\end{proof}
+
+\paragraph{One pair across a cut.}
+Use four real orthonormal Majorana columns
+$l_1,l_2,r_1,r_2$ on the left and right respectively.
+Write $c(w)$ for the linear combination with column
+$w$, using complex linear extension as needed.
+Fix a bounded frequency $\omega>0$ and put
+\[
+ t=\tanh(\pi\omega),\quad s=\sech(\pi\omega),\quad
+ d_\omega=\pi\omega s,\qquad
+ J_*=\begin{pmatrix}
+ 0&t&s&0\\-t&0&0&s\\-s&0&0&-t\\0&-s&t&0
+ \end{pmatrix}.
+\]
+The real skew matrix $J_*$ squares to $-I$.
+It defines a pure Gaussian pair with covariance
+$\langle\ii[c_i,c_h]\rangle/2$. Separate real
+rotations on each side can place the four columns
+on two spins adjacent to the cut, as in
+\cite[Section 3]{Rare}. Spare coordinates can
+absorb determinant signs. These rotations are local
+spin unitaries since the even Majorana generators
+on each side have no exterior strings. Every even
+test on the pair is then a spin test on the two
+adjacent spins only.
+
+Take
+\[
+                    P=\ii c(l_1)c(l_2),\qquad
+                    Y=c(l_1)c(r_2).
+\]
+Here $Y$ is a skew-Hermitian product across the cut
+in spin coordinates, since the string preceding
+the right side gives a left parity factor.
+For a tensor product of the ideal pair and an
+arbitrary pure spectator the logarithm of the left
+state is a scalar plus $\pi\omega P$ on the pair,
+plus the spectator logarithm. Also
+$\langle[P,Y]\rangle=-2s$ by anticommutation.
+For $X=(-\log\rho-a)/\sqrt L$ as above,
+\begin{equation}\label{e:one}
+    \sqrt L\,\Re\langle f(X)\psi,Y\psi\rangle
+             =d_\omega\langle\psi,f'(X)\psi\rangle
+                         +O_\Omega(L^{-1/2})
+                  \quad(0<\omega\le\Omega).
+\end{equation}
+Indeed condition on a spectator Schmidt value and
+expand the two pair values of $f$ to first order
+at their midpoint in the $X$ coordinate. Their
+difference in that coordinate is $2\pi\omega/\sqrt L$.
+Use the commutator for the linear term, and replace
+the midpoint derivative by its average at the two
+points with error $O_\Omega(L^{-1/2})$.
+If the ideal pair projector has expectation
+$1-\eta$ or more, normalizing the projection of
+$\psi$ changes the vector by $O(\sqrt\eta)$.
+By Lemma~\ref{l:local} equation \eqref{e:one} then
+holds with additional error tending to zero with
+$\eta$, independently of the spectator dimension.
+The argument uses the even ideal projector, so no
+parity assumption on $\psi$ is needed.
+
+\section{Choosing pairs with one sign of Fourier frequency}
+
+We construct a sequence with large pairing against
+$k$. This section specifies the test columns and
+their accuracies. They are localized on opposite
+sides of a cut. The projection of their products
+to the two-creation part will have only one sign
+of spatial frequency at each scale.
+
+\paragraph{Circle vacuum.}
+For now use chain lengths divisible by twice
+a common denominator of the rational node positions
+in turns. Use the antiperiodic Fourier grid
+$\theta=(2l+1)\pi/N$ modulo $2\pi$, which then
+avoids the nodes. Denote real translation by $j$
+on this circle by $\tau_j$, acting by phase
+$e^{-\ii j\theta}$. Put
+\[
+ J_N=\ii\sgn H,\qquad \Pi=(I+\ii J_N)/2
+\]
+on this grid. Thus $\Pi$ is the negative spectral
+projection and the circle vacuum has covariance
+$J_N$. For real $w$ write
+\[
+       a_j(w)=c(\Pi\tau_j w),\qquad
+       b_j(w)=c((I-\Pi)\tau_j w)=a_j(w)^\dagger.
+\]
+They respectively annihilate and create on the
+vacuum. With $u_{\theta,q}$ the normalized Fourier
+modes including an orthonormal basis for the negative
+eigenvalues $\lambda_{\theta,q}$ at $\theta$,
+the energy estimate of \cite[Section 2]{Lower}
+gives for any trial vector
+\begin{equation}\label{e:E}
+       \sum_{\theta,q}|\lambda_{\theta,q}|
+             \|c(u_{\theta,q})\psi\|^2\le 2N\eps+C .
+\end{equation}
+Indeed periodization changes the Hamiltonian by
+bounded norm since $\sum_l |l|\|B_l\|_{\op}<\infty$.
+Each occupied mode costs $|\lambda_{\theta,q}|$,
+with annihilator $c(u_{\theta,q})/\sqrt2$.
+The circle ground energy differs from $Ne_\infty$
+by a bounded amount by piecewise smoothness.
+
+\paragraph{Scales.}
+Split $(0,\max\beta)$ at all distinct values of
+$\beta$, taking the assertion trivial if the list
+is empty. Shorten each resulting interval by a
+small fixed amount $\delta>0$ at each end to give
+closed zones $[l,h]$. In a zone take all active
+channels ($\beta>h$) of a sign for which the count
+is larger, choosing one sign in a tie. Use a fixed
+logarithmic width $B$ and gap $G\ge2$. Take radii
+\[
+             \log R=lL+k(B+G)\le hL,\qquad k=0,1,\ldots
+\]
+independently in each zone. Each packet in a
+selected channel uses columns supported in
+$R\le |x|\le Re^B$ about the cut at $0,1$,
+subsequently translated to $j,j+1$.
+The parameters $\delta,B,G$ remain fixed while
+$L\to\infty$ and $N$ is sufficiently large
+depending on $L$. Throughout, $O(e^{-cL})$
+allows constants and $c>0$ to depend on all fixed
+parameters.
+
+\paragraph{Polarizations.}
+As in \cite[Section 3]{Lower}, at each node take
+the analytic orthogonal projection $P(t)$ onto the
+group of branches with the given odd order and
+leading sign. Reflection of momentum and conjugation
+preserve these labels, by
+$\lambda(t)\mapsto-\lambda(-t)$. Choose unit vectors
+$v$ forming an orthonormal basis of its range at
+zero, real at self-conjugate nodes $0,\pi$, and
+conjugate bases at paired nodes. On real scalar
+envelopes $f(x)=R^{-1/2}g(x/R)$ use at a self-conjugate
+node the real column
+\[
+                          w(x)=e^{\ii x\theta_0}v f(x).
+\]
+For paired nodes use two real channels
+\begin{equation}\label{e:double}
+      w_c(x)=\sqrt2\,\Re(e^{\ii x\theta_0}v) f(x),\qquad
+      w_s(x)=\sqrt2\,\Im(e^{\ii x\theta_0}v) f(x) .
+\end{equation}
+These count the two original nodes. We always use
+identical scalar envelopes on the two channels
+in \eqref{e:double}. All functions $g$ are from
+a fixed finite list of real piecewise smooth functions
+on $1\le |x|\le e^B$, extended by zero, with bounded
+one-sided derivatives and finitely many jumps.
+
+Use the unnormalized transform
+$\widehat f(t)=\sum_x f(x)e^{-\ii xt}$ on the line
+or at grid points, taking the signed positions
+near zero when periodizing antiperiodically.
+By summation by parts and Riemann sums,
+\begin{equation}\label{e:tail}
+ |\widehat f(t)|\le C\sqrt R/(1+R|t|)\quad(|t|\le\pi),
+ \qquad R^{-1/2}\widehat f(u/R)\to\int g(x)e^{-\ii ux}\,dx.
+\end{equation}
+Let $d=\delta/3$ and at each designated center
+keep only the frequencies
+\begin{equation}\label{e:band}
+          e^{-(h+d)L}\ \le\ |t|\ \le\ e^{-(l-d)L}.
+\end{equation}
+For the peak at that center discard everything
+outside this band and replace $v$ by $P(t)v$ inside
+it, and likewise at the conjugate center. The cost
+in column norm is $O(e^{-cL})$. In fact the squared
+tails by \eqref{e:tail} are
+$O(R e^{-(h+d)L}+e^{(l-d)L}/R)$ by integration,
+with the same bounds for sufficiently large $N$
+by Riemann convergence at fixed $L$. The projection
+error is $O(|t|)$.
+
+Two consequences will be used. First,
+\begin{equation}\label{e:ann}
+                      \EE_j\|a_j(w)\psi\|^2=O(e^{-cL}).
+\end{equation}
+For the discarded part use $\|c(u)\|_{\op}\le
+\sqrt2\|u\|$ by the canonical anticommutation
+relations. For the retained part use \eqref{e:E}
+and average over $j$, which removes cross terms
+between distinct frequencies. At one frequency
+the squared coefficient norm in normalized waves
+is $O(R/N)$ and the inverse energy is at most
+$C e^{z(h+d)L}$. Weighted Cauchy--Schwarz
+and summation give the bound
+\[
+          C R e^{z(h+d)L}(\eps+C/N)=O(e^{-cL})
+\]
+since $h+\delta\le\beta=1/(1+z)$.
+Second, in $b_j(w)$ we may keep just the peaks
+in \eqref{e:band} on $\sigma t>0$, with the
+\emph{original constant} polarizations at the
+centers, at operator norm cost $O(e^{-cL})$.
+Indeed on $P(t)$ the positive projection is that
+scalar indicator, and one can undo the change
+of polarization there. Denote the resulting operator
+by $\widetilde b_j(w)$. This argument permits
+arbitrarily different orders at coincident nodes.
+
+\paragraph{Covariance of the columns.}
+We give the accuracy details of the packet construction
+since the joint operator norm and the exact matching of
+the two envelopes in \eqref{e:double} will both matter.
+Write $W$ for the matrix of all columns before
+translation. In a packet their Gram matrix converges
+to the continuum Gram matrix of the scalar envelopes
+$g$. The covariance converges to compression of
+the continuum multiplier $\ii\sigma\sgn(u)$.
+Indeed \eqref{e:tail} gives dominated convergence
+in the variable $u=Rt$ on the line. Alternatively,
+first project onto the bands as above, where the
+scalar action is exact on $P(t)$, and undo the
+projection at exponentially small cost. Grid
+covariances tend to full-line covariances at fixed
+$L$. Between distinct channels all Gram and
+covariance entries are $O(e^{-cL})$ even at
+different radii. Distinct centers are separated,
+and at the same center the constant polarizations
+are orthogonal unless comparing the two channels
+of \eqref{e:double}. In that case the two peak
+integrals have opposite imaginary coefficients
+and cancel, since the same signed multiplier is
+used at both centers. This calculation is on the
+line in momentum space, and the circle errors
+at fixed $L$ can be taken arbitrarily small.
+
+Fix $\Omega>0$ and small $u_0>0$. In the continuum
+pass on both sides to logarithmic coordinates
+$g_\pm(y)=e^{y/2}g(\pm e^y)$, $0<y<B$. The signed
+Hilbert transform above becomes, up to overall
+sign, the Fourier multiplier
+\[
+  \begin{pmatrix}
+       -\ii\tanh(\pi\omega)&\sech(\pi\omega)\\
+       -\sech(\pi\omega)&\ii\tanh(\pi\omega)
+  \end{pmatrix}
+\]
+by the two kernels $1/\sinh(y/2)$ and
+$1/\cosh(y/2)$ and the beta integral, as in
+\cite[Section 4]{Rare}. Use the orthonormal waves
+$B^{-1/2}e^{2\pi\ii k y/B}$ for $0<2\pi k/B\le\Omega$
+on each side, together with their conjugates.
+Partition $(0,\Omega]$ into sufficiently fine bins
+$I$ of centers $\omega_I$. Replace the multiplier
+on each positive wave by its value at $\omega_I$,
+and use the conjugate on the negative waves.
+
+For clarity, first replacing the multiplier by
+its value at the wave's own frequency costs
+$O(1/B)$ in squared norm per wave. Its Fourier
+mass density at offset $v$ is bounded by
+$C\min(B,1/(Bv^2))$ and the multiplier is bounded
+Lipschitz. The total squared Hilbert--Schmidt error
+is therefore $O_\Omega(1)$. Discard the right
+singular directions of error above $u_0/2$, by
+requiring in each bin orthogonality to all their
+components on both sides and the conjugates of
+the negative components. Use this common complex
+space on both sides with the conjugate space
+on negative waves. This costs $O_{\Omega,u_0}(1)$
+positive dimensions per bin. Replacing by the bin
+center costs at most another $u_0/2$ in operator
+norm by orthogonality and a fine enough mesh.
+
+Pass to the real form of conjugate coefficient
+pairs. Each retained positive dimension gives two
+real Majoranas on each side. In appropriate real
+bases on the two sides the ideal covariance on
+these four columns is $J_*$ of Section 2 with
+$\omega=\omega_I$. Indeed the diagonal blocks are
+opposite skew blocks of magnitude $\tanh(\pi\omega_I)$
+and the crossing block is $\pm\sech(\pi\omega_I)I_2$.
+One can reverse both orientations and change both
+right signs as needed. Always make identical choices
+for the two partners in \eqref{e:double}.
+Thus the number of pairs per bin per packet is
+\begin{equation}\label{e:count}
+                 d_I=B|I|/(2\pi)+O_{\Omega,u_0}(1).
+\end{equation}
+
+Sample these real columns as above, retaining
+their raw normalization. Then
+\begin{equation}\label{e:matrix}
+       W^\top W=I+o(1),\qquad
+       \left\| W^\top J_N W-\bigoplus J_*\right\|_{\op}
+                                               \le 3u_0
+\end{equation}
+in operator norm for large enough $L,N$, choosing
+$G$ sufficiently large before $B$. Indeed the
+within-packet errors are as proved, uniformly for
+our radii, and there are only $O(L)$ columns so
+all cross-channel errors combined are $o(1)$.
+In one channel different packets have disjoint
+supports. The full-line kernel of $J$ is
+$O((1+|x-y|)^{-1})$ by piecewise smoothness.
+Between scales $R<R'$ in that channel the
+covariance block has norm at most
+$C(Re^B/R')^{1/2}$ by the Hilbert--Schmidt
+bound between their full supports and the
+within-packet Gram bound. Indeed the sum of
+squared entries is bounded by
+$C Re^B\sum_{k\ge R'/2}k^{-2}$. The block row sums
+are arbitrarily small for large $G$, uniformly
+in $B$. The circle approximation completes
+\eqref{e:matrix}.
+
+\section{Summing the signed tests}\label{s:sum}
+
+Index the pairs by $\alpha$ with frequencies
+$\omega_\alpha$, write $d_\alpha=d_{\omega_\alpha}$
+in the notation of Section 2, and let
+$u_\alpha=l_1$, $v_\alpha=r_2$ be their first left
+and second right columns. Define the vector sequence
+\begin{equation}\label{e:w}
+      w_j=\sum_\alpha d_\alpha\,
+          \widetilde b_j(u_\alpha)\widetilde b_j(v_\alpha)\psi ,
+               \qquad D_*=\sum_\alpha d_\alpha^2 .
+\end{equation}
+Every term has two antiperiodic phases, so is
+periodic in $j$. At a self-conjugate node the total
+frequency is $t+t'$ modulo $2\pi$ since twice the
+node vanishes modulo $2\pi$. For the two partners
+in \eqref{e:double} sum them first. The terms with
+both factors centered at the same node cancel
+exactly, by the two coefficients $1/\sqrt2,\pm
+\ii/\sqrt2$ and matching envelopes. The two other
+terms again have total frequency $t+t'$, with
+$\sigma t,\sigma t'>0$ in \eqref{e:band}.
+Consequently all frequencies in a zone have one
+sign, and their absolute values lie between twice
+the two limits in \eqref{e:band}. The zones
+have disjoint absolute frequency intervals by
+the gaps. Thus \eqref{e:mirror} applies.
+
+\paragraph{Norm.}
+In sequence norm one may replace all
+$\widetilde b_j$ by $b_j$ at exponentially small
+cost, since all factors have bounded norm and the
+number of pairs is $O(L)$. In the mean squared
+norm of the resulting sum one may compute every
+four-point function in the circle vacuum at
+total cost $O(e^{-cL})$. To see this, move
+annihilators to the right by anticommutation,
+retaining all scalar contractions. The uncontracted
+normal ordered terms kill the vacuum on the right
+or left. For the trial vector their average absolute
+expectation is exponentially small by
+\eqref{e:ann}, Cauchy--Schwarz and the bounded
+norms of the other factors. This argument applies
+to any fixed number of factors, including real
+Majoranas by expanding them as $a_j+b_j$.
+
+The vacuum Gram matrix of the one-creation vectors
+equals $M=W^\top(I-\ii J_N)W$. That of two-creation
+vectors with the indicated ordered pairs of distinct
+indices is the corresponding submatrix of
+$\bigwedge^2 M$, by two anticommutations. The
+ideal matrix on these pairs is identity, since
+different pairs have vanishing cross entries
+and each $l_1,r_2$ block of $M$ is ideally identity.
+By \eqref{e:matrix} the two exterior squares differ
+by $O(u_0)+o(1)$ in operator norm, by telescoping
+the two tensor factors. Hence
+\begin{equation}\label{e:norm}
+            \EE_j\|w_j\|^2\le(1+O(u_0)+o(1))D_*+o(1).
+\end{equation}
+
+\paragraph{Pairing.}
+Discard cuts too near the seam for all the packets
+and the rotations to fit, setting $k_j=0$ there.
+Their fraction tends to zero as $N\to\infty$
+at fixed $L$. For each retained cut put
+$Y_{j,\alpha}=c(\tau_j u_\alpha)c(\tau_j v_\alpha)$
+and use the same definition on the other cuts
+for the following norm estimate. By normal ordering,
+\begin{equation}\label{e:y}
+   w_j=\sum_\alpha d_\alpha
+           (Y_{j,\alpha}-\langle Y_{j,\alpha}\rangle_0)\psi
+                                      +O(e^{-cL})
+\end{equation}
+in sequence norm, where the subscript denotes
+the vacuum. Indeed move $a_j(u_\alpha)$ past
+$b_j(v_\alpha)$, extracting that scalar contraction.
+All remaining terms other than two creations
+are small by \eqref{e:ann}. We may assume
+$\EE_j\Var_{\mu_j}f_j=O(1)$, passing to a subsequence
+if necessary, as otherwise the desired lower bound
+already holds on any subsequence diverging to
+infinity. Thus \eqref{e:y} is valid in the pairing
+up to exponentially small error. The scalar terms
+drop out by $k_j\perp\psi$.
+
+For one pair orthonormalize its two columns on
+each side separately. They change by $o(1)$ uniformly
+by \eqref{e:matrix}. This changes $Y_{j,\alpha}$
+by a sum of skew products with factors of norm
+product $o(1)$, so the change in
+$\sqrt L\,\Re\langle k_j,Y_{j,\alpha}\psi\rangle$
+is $o(1)$ by Lemma~\ref{l:local}. For the orthonormal
+pair the even ideal projector has vacuum expectation
+$1-O(u_0)-o(1)$. In fact it is a linear combination
+of the sixteen Majorana monomials with bounded
+coefficients, and the vacuum moments are the
+pairing polynomials in the compressed covariance
+by normal ordering. By the same argument for
+the trial vector as in the norm calculation, its
+mean absolute expectation difference from vacuum
+is exponentially small on the retained cuts.
+The rotations used here only identify the local
+spin test and need not be the same for different
+pairs. Apply \eqref{e:one} and its continuity
+estimate on cuts with projector deficit at most
+$\sqrt{u_0}$, and Lemma~\ref{l:local} on the others,
+whose fraction is $O(\sqrt{u_0})+o(1)$ by Markov.
+After rescaling we can take the derivative bounds
+to be one. We obtain uniformly in pairs, with
+$k_j=0$ on discarded cuts,
+\[
+   \sqrt L\,\Re\EE_j\langle k_j,Y_{j,\alpha}\psi\rangle
+     =d_\alpha\,\EE_j\int f'_j\,d\mu_j
+                          +O(\eta_\Omega(u_0))+o(1),
+\]
+where $\eta_\Omega(u_0)\to0$ with $u_0$.
+The shift $a=S_j$ in the local lemma stays fixed
+during each comparison. In particular no continuity
+of the entropy in unbounded dimension is invoked.
+
+\paragraph{Limits.}
+Choose $\Omega$ large, $u_0$ small, $G$ large,
+the mesh fine and $B$ sufficiently large, in
+that order. The number of pairs divided by $L$
+is bounded by $C(1+\Omega)$ for large enough $B$.
+By \eqref{e:count}, $D_*/L$ can be made arbitrarily
+close to
+\[
+  \left(\sum_{\rm zones}(h-l)\max(n_+(h),n_-(h))\right)
+     \frac1{2\pi}\int_0^\infty
+               (\pi\omega\sech(\pi\omega))^2\,d\omega .
+\]
+Indeed the radius density is $L/(B+G)$ in
+$s=\log R/L$, while the wave density is $B/(2\pi)$.
+The integral with its prefactor is $1/24$ by
+$\int_0^\infty x^2\sech^2 x\,dx=\pi^2/12$,
+obtained by integration by parts and the alternating
+inverse square sum. Sending $\delta$ to zero as
+well gives $V/2$. Meanwhile \eqref{e:y} and the
+pairing estimate give
+\[
+  L^{-1/2}\Re\EE_j\langle k_j,w_j\rangle
+     =\frac{D_*}L\,\EE_j\int f'_j\,d\mu_j
+         +O((1+\Omega)\eta_\Omega(u_0))+o(1).
+\]
+Together with \eqref{e:norm} and \eqref{e:mirror}
+these estimates imply \eqref{e:test} by taking
+all accuracies arbitrarily fine.
+
+All bounds for normalized derivative tests used
+only the fixed symbol and the chosen accuracies,
+with the norm approximation in \eqref{e:y} multiplied
+by at most the square root of the mean variance.
+One can restrict that variance to $V+1$ in proving
+\eqref{e:test} for normalized tests. For a sequence
+of accuracies tending to zero, choose increasing
+thresholds for $L$ and then $N_0(\eps)$ large
+enough for the current accuracy, including seam
+loss and Riemann approximations. This gives the
+asserted single threshold. For general lengths
+append a bounded number of product cells to reach
+the chosen divisibility, changing no old positive
+Schmidt weights and giving only trivial additional
+cuts. The energy per cell changes by $O(1/N)$ by
+summability, so \eqref{e:E} still holds after
+increasing its constant. Use zero functions on
+the added cuts. This completes \eqref{e:test}.
+
+\section{Rigidity and attainment}
+
+\begin{proof}[Proof of \eqref{e:rigidity}]
+Suppose $\EE_j C_j/L\to V>0$. In
+\eqref{e:test} take $f_j(x)=x+t h_j(x)$ with
+uniformly bounded real $h_j,h'_j,h''_j$ and
+fixed $t$ of either sign. Expanding, dividing
+by $|t|$ and then letting $t$ tend to zero gives
+\[
+   \EE_j\int (x h_j(x)-V h'_j(x))\,d\mu_j(x)\to0
+\]
+since the $\mu_j$ are centered and the quadratic
+terms are uniformly bounded. For smooth compactly
+supported $g$ set $g_0=g-\int g\,d\gamma_V$ and
+\[
+        h(x)=\frac1V e^{x^2/(2V)}
+                \int_{-\infty}^x g_0(y)e^{-y^2/(2V)}\,dy .
+\]
+Then $V h'-xh=g_0$. The function and its first
+two derivatives are bounded. For example on the
+right tail rewrite the integral as minus the
+upper tail, and substitute $y=x+s$ so the kernel
+including the prefactor is $e^{-(2xs+s^2)/(2V)}/V$.
+Differentiate there, and use the reflected formula
+on the left. Take $h_j=\pm h$ choosing the sign
+at each cut separately. This gives
+\eqref{e:rigidity} for these $g$, hence for
+all compactly supported continuous functions by
+uniform approximation. Since the mean second
+moment tends to $V$, applying this result to
+compactly cut off $x^2$ proves uniform integrability
+of $x^2$ in the averaged laws along the sequence.
+Truncation gives the stated full conclusion.
+\end{proof}
+
+\begin{proof}[Attainment in Theorem~\ref{t:law}]
+Use the smoothed sign and pure finite Gaussian
+vectors of \cite[Sections 2--5]{Fermi}, before
+Schmidt truncation. To recall their energy guarantee,
+the positive-squares identity there writes
+$H_N-Ne_\infty I$ as one half the sum over translated
+negative-frequency columns of $c(u)^\dagger c(u)$
+with each translated column restricted to the chain.
+At smoothing parameter $\eps'$ the discarded columns
+cost $O(\eps')$ per cell by Parseval and
+$\|c(u)\|_{\op}\le\sqrt2\|u\|$. For each of the
+finitely many remaining columns every translate
+is annihilating for the smoothed vacuum, and bulk
+covariances converge locally to those of that
+vacuum. Truncate a column to a fixed large window,
+pass to the bulk limit, then remove the truncation
+by the same norm bound and Parseval. This gives
+energy excess at most $C\eps'+o_N(1)$, so take
+$\eps'$ a sufficiently small constant times $\eps$.
+
+For a singular value $s$ of the crossing block of
+the pure covariance put
+\[
+  q=\tfrac12(1-\sqrt{1-s^2}),\qquad
+  F(s)=q(1-q)\left(\log\frac{q}{1-q}\right)^2
+\]
+with continuous endpoint values. The reduced
+spectrum is a product of independent binary weights,
+one per two equal singular values, by the skew
+two-plane formula. Thus $C_j=\tfrac12\sum_i F(s_i)$.
+The function $F$ has bounded variation and is
+$O(s)$ at zero. The general moment formula in
+\cite[Section 3]{Fermi} for the infinite smoothed
+crossing block gives, uniformly in the position,
+\[
+ \frac1{2L}\sum_i F(s_i)
+  =\frac1{4\pi}\sum_k 2\max(\beta_k^+,\beta_k^-)
+                  \int_\R F(\sech(\pi v))\,dv+o(1)=V+o(1).
+\]
+Indeed the integrand is $(\pi v\sech(\pi v))^2$,
+with integral $\pi/6$.
+
+The finite comparison from \cite[Section 4]{Fermi}
+applies to $F$ as well. In detail, at fixed smoothing
+and auxiliary cutoff the smooth finite replacement
+there has rapidly decreasing crossing singular
+values uniformly in position and size, and these
+converge to the infinite ones in the bulk, allowing
+the cut position to vary. Hence the sums of $F$
+have the same bulk limit up to $o_N(1)$, and are
+uniformly bounded at fixed parameters, so the end
+strips have vanishing weight in the average. The
+final pure covariance changes the crossing block
+by rank at most $b_N$ as defined there. The
+absolute change in the sum of $F$ is bounded
+by $b_N$ times its total variation, since the
+singular counting functions differ by at most
+$b_N$ by minimax. The cited estimate on the edge
+multiplicities makes the iterated upper limit
+of $b_N/L$ tend to zero as the auxiliary cutoff
+goes to zero. This proves the desired upper bound.
+\end{proof}
+
+
+\section{An exponential bound at every Fourier argument}
+
+The variance estimate probes frequencies near zero
+of the Schmidt distributions. In fact there is a
+Gaussian bound throughout the central limit scale,
+with no assumption of optimal variance or even
+bounded normalized entropies. Write
+$\phi_j(t)=\int e^{\ii t x}\,d\mu_j(x)$.
+
+\begin{theorem}\label{t:four}
+For all the trial vectors of Theorem~\ref{t:test}
+and every fixed real $t$,
+\begin{equation}\label{e:four}
+           \limsup\EE_j|\phi_j(t)|^2\le e^{-Vt^2}.
+\end{equation}
+In particular, for any $r>0$,
+\[
+   \limsup\EE_j\sup_a\int e^{-(x-a)^2/(2r^2)}\,d\mu_j(x)
+                             \le \frac{r}{\sqrt{r^2+V}}.
+\]
+These two estimates are sharp simultaneously.
+\end{theorem}
+
+The second follows by Fourier inversion,
+Cauchy--Schwarz and bounded convergence in the
+upper limit against the integrable Gaussian
+weight. Sharpness follows from \eqref{e:rigidity}
+and attainment, taking $a=0$. To prove
+\eqref{e:four} we use the same pairs as before
+but feed back the lower spatial frequencies of
+the spectral vectors into the next test. The factor
+two from real Gram matrices applies anew at each
+step. We first need a vector version of the
+single-pair computation.
+
+\paragraph{Parity.}
+For this proof we may assume that each prefix
+state commutes with the prefix parity. Indeed
+append one flag on the right and replace $\psi$
+by $(\psi\otimes\ket0+P_{\rm tot}\psi\otimes\ket1)/\sqrt2$,
+where $P_{\rm tot}$ is full spin parity. The
+energy is unchanged. The old prefix state $\rho$
+is replaced by $\rho'=(\rho+P\rho P)/2$ with
+prefix parity $P$. In eigenbases $i,h$ of
+$\rho,\rho'$ use the coupling
+$p_i|\langle i|h\rangle|^2$ of their positive
+weights $p_i,q_h$, choosing the second basis to
+diagonalize $P$ too. Indeed
+$\langle h|\rho|h\rangle=q_h$.
+The mean of $\log(p_i/q_h)$ is
+$S(\rho')-S(\rho)\in[0,\log2]$ by mixing, and
+the mean of $q_h/p_i$ is at most one. Thus the
+mean absolute log difference is at most
+$\log2+2$, so all characteristic functions here
+change by $O_t(L^{-1/2})$. The flag stays on
+the right in all spin splits.
+
+\begin{lemma}\label{l:vec}
+For a bipartition with $[\rho,P]=0$, put
+$W_f=f(X)\psi$, $X=(-\log\rho-a)/\sqrt L$,
+using $f,f',f''$ bounded by one.
+Let $A=A_1\otimes I+P\otimes A_2$ with bounded
+factor norms at most one. Then
+\begin{equation}\label{e:vec}
+                 \|A W_f\|\le\|A\psi\|+C/\sqrt L .
+\end{equation}
+Furthermore, up to an arbitrarily small uniform
+norm error and an error
+$C_M(\sqrt L\|A\psi\|+L^{-1/2})$, the vector
+$\sqrt L\, A W_f$ equals a bounded function of
+$\psi,A_1$ uniformly continuous in their Hilbert
+and operator norms. The bounds and continuity
+modulus can depend on the chosen accuracy, indexed
+by $M$, but are uniform over dimensions and
+$f,a,L$.
+\end{lemma}
+\begin{proof}
+In Schmidt bases with $P$ diagonal write
+$D_{ih}=U_{ih}+T_{ih}$ for the entries of $A\psi$,
+where
+\[
+ U_{ih}=(A_1)_{ih}\sqrt{p_h},\qquad
+ T_{ih}=P_{ii}\sqrt{p_i}(A_2)_{hi}.
+\]
+Include zero weights as needed, extending Schmidt
+bases and padding spaces by zero directions.
+Write $f_i=f(x_i)$ as in Lemma~\ref{l:local},
+using zero on the kernel. The entries of $A W_f$
+are $f_h U_{ih}+f_i T_{ih}$. Subtract $f_iD_{ih}$
+when $p_h\le p_i$ and $f_h D_{ih}$ otherwise.
+The remaining term is $f_h-f_i$ times $U_{ih}$
+in the first case or $-T_{ih}$ in the second.
+It vanishes if either weight is zero. Its squared
+norm is at most $C/L$ by summing
+\[
+     \frac1L |u_{ih}|^2 e^{-|u_{ih}|}\max(p_i,p_h)
+                       (|(A_1)_{ih}|^2+|(A_2)_{hi}|^2)
+\]
+as before. This proves \eqref{e:vec}.
+
+After multiplication by $\sqrt L$ cut this
+remaining term smoothly to $|u_{ih}|\le M+1$
+with arbitrarily small norm error as $M\to\infty$.
+On this region replace $-T_{ih}$ by $U_{ih}$
+where needed, at cost $O_M(\|A\psi\|)$, and
+Taylor expand at $x_h$. The resulting matrix
+has entries
+\[
+      p_i^{1/4} (A_1)_{ih} p_h^{1/4} f'(x_h)
+                                              \chi_M(u_{ih})
+\]
+with $\chi_M$ the smooth cutoff times $u e^{-u/4}$.
+The Taylor error is $O_M(L^{-1/2})$ in norm.
+Fourier inversion of $\chi_M$ gives products of
+two matrices on either side of $A_1$. For Fourier
+argument $v$ the two factors in physical bases
+are $\rho^{1/4+\ii v}$ and
+$\rho^{-1/4-\ii v} f'(X)S$, where $S$ is the
+coefficient matrix of $\psi$ and all functions
+vanish on the kernel.
+
+Both factors have Schatten $4$-norm at most one
+and are uniformly continuous in that norm for
+bounded $v$. Here are details. They are respective
+diagonal and off-diagonal blocks of scalar functions
+$F$ of the Hermitian dilation of $S$, of the form
+$|x|^{1/2+2\ii v}$ and
+$\sgn(x)|x|^{1/2-2\ii v} f'((-2\log|x|-a)/\sqrt L)$.
+Both satisfy
+\[
+   |F(x)-F(y)|\,(|x|^{1/2}+|y|^{1/2})
+                                 \le C(1+|v|)|x-y|
+\]
+by the derivative bound for comparable like-signed
+arguments and the size bound otherwise.
+For Hermitian $U,V'$ and $D=F(U)-F(V')$ expand
+in the two eigenbases to see
+$\|D^\dagger F(U)\|_2+\|D^\dagger F(V')\|_2
+\le C(1+|v|)\|U-V'\|_2$.
+For the first term use the eigenbasis of $U$
+on the right and for the second use that of $V'$.
+Subtract to bound $\|D\|_4^2$. This proves the
+continuity, and Schatten Cauchy--Schwarz and the
+rapid Fourier decay give the claim for the product
+integral.
+\end{proof}
+
+\paragraph{Application to the pairs.}
+Define
+\[
+         A_{j,\alpha}= \widetilde b_j(v_\alpha)^\dagger
+                                  \widetilde b_j(u_\alpha)^\dagger .
+\]
+Each single Majorana combination has the two-term
+form of Lemma~\ref{l:vec} at \emph{every} cut by
+the Jordan--Wigner strings, with uniformly bounded
+factor norms. Thus \eqref{e:vec}, with the constants
+scaled, applies even to a column translated by
+$j$ and a spectral vector formed at a different
+cut. The single annihilators here have exponentially
+small mean squared norms on $\psi$ by \eqref{e:ann}
+and the band replacements.
+
+Let $W_j^f=f_j(X_j)\psi$ in operator notation,
+for uniformly bounded tests with two uniformly
+bounded derivatives. For each pair we claim
+\begin{equation}\label{e:feed}
+  \left(\EE_j\left\|
+      A_{j,\alpha} W_j^f-
+              \frac{d_\alpha}{\sqrt L} W_j^{f'}\right\|^2\right)^{1/2}
+           \le\frac{\eta_\Omega(u_0)+o(1)}{\sqrt L},
+\end{equation}
+allowing the function $\eta_\Omega$ tending to
+zero to change, and dependence on the test bounds.
+To see this, work first away from the seam and
+orthonormalize just this pair. The two single
+annihilators differ in their columns by
+$O(\sqrt{u_0})+o(1)$ from the ideal pair
+annihilators defined using $(I+\ii J_*)/2$.
+Indeed the compression of $J_N$ differs from
+$J_*$ by $O(u_0)+o(1)$ and its squared leakage
+out of the four columns is $O(u_0)+o(1)$ by
+orthogonality of $J_N$.
+
+On cuts with ideal projector deficit at most
+$\sqrt{u_0}$ compare to the vector projected and
+normalized on the ideal pair. Its prefix state
+still commutes with parity because after flagging
+the full vector has fixed total parity including
+the flag and the projection is even. The first
+annihilator in the product, acting on $W_j^f$,
+can be compared after multiplication by $\sqrt L$
+using Lemma~\ref{l:vec}. The trial annihilation
+error multiplied by $\sqrt L$ is negligible in
+mean square, while the ideal annihilation error
+on the projected vector vanishes. For each fixed
+accuracy in the lemma, the continuous approximants
+therefore differ by a quantity tending to zero
+with $u_0$, up to $o(1)$, by the column and
+projector estimates. The other annihilator is
+bounded and changes by $O(\sqrt{u_0})+o(1)$ in norm.
+Also $W_j^{f'}$ changes continuously by the dilation
+argument of Lemma~\ref{l:local}. The shifts in the
+functions stay fixed. On the exceptional cuts use
+\eqref{e:vec} and the vanishing fraction estimate
+from Section~\ref{s:sum}. Taking the accuracy
+arbitrarily fine gives the asserted type of error.
+
+For the ideal product the vector identity follows
+directly by the two-value Taylor expansion of
+\eqref{e:one}. In fact on the pair vector
+$(-P+\tanh(\pi\omega)I)\psi=\sech(\pi\omega)Y\psi$
+by the commutator computation and equality of
+norms. Here $P$ denotes the pair observable in
+Section 2. The ideal product of annihilators maps
+$Y\psi$ to $\psi$ by normal ordering and kills
+$\psi$. The first-order term is therefore
+$d_\omega W^{f'}_j$ after scaling by $\sqrt L$,
+up to $O_\Omega(L^{-1/2})$. This proves \eqref{e:feed}.
+
+\begin{proof}[Proof of Theorem~\ref{t:four}]
+Refine the zones of Section 3 arbitrarily, leaving
+small gaps between successive subzones just as
+before. All bands can be taken as there with
+$\delta$ sufficiently small depending on the
+finite refinement. Order the subzones by increasing
+\emph{spatial frequency} magnitude. Write $D_m$
+for the sum of $d_\alpha^2$ in subzone $m$ and
+$u_m=D_m/L$. The sum of the $u_m$ can be made
+arbitrarily close to $V/2$, while $\max u_m$
+can be made arbitrarily small. Use only subzones
+with positive limiting weight.
+
+We work with two real tests simultaneously,
+\[
+    f_j(x)=b_j\big(\cos(tx-\theta_j),\sin(tx-\theta_j)\big),
+              \qquad 0\le b_j\le1 ,
+\]
+using the Hilbert direct sum of the resulting
+two sequences. Here $b_j$ is a scalar weight
+and $\theta_j$ is arbitrary. Write $W=W^f$,
+$U=W^{f'}$. Then $U$ is $t$ times a fixed
+orthogonal rotation of $W$, so the squared norms
+of all Fourier projections scale by $t^2$.
+For subzone $m$ set
+\[
+      B_j=\sum_{\alpha\text{ in }m} d_\alpha A_{j,\alpha}^\dagger .
+\]
+Its operator-valued Fourier support has one sign,
+by the cancellation in \eqref{e:w}. Let $I_m$
+be its signed band enlarged on each end by a
+quarter of the smallest absolute frequency allowed
+by its band estimate. The $I_m$ and their negatives
+are disjoint for large $L$ by the gaps. Choose
+$Q_m$ a low-pass Fourier multiplier with triangular
+weights $(1-|k|/K_m)_+$ on integer frequencies
+modulo $N$ centered at zero. Choose $K_m$ so
+this support fits in the enlargement margin of
+$I_m$ in angular units but the multiplier is
+$1-o(1)$ on every earlier band and its negative.
+This is possible by the exponential gaps and
+taking $N$ sufficiently large. It fixes frequency
+zero. Its convolution kernel is nonnegative of
+sum one by the Fej\'er formula.
+
+Put $\xi=Q_m U$ and $s_m=\langle U,Q_m U\rangle$,
+using the sequence inner product. Then
+$\|\xi\|^2\le s_m$. The sequence $B_j\xi_j$ is
+supported in $I_m$. By \eqref{e:feed},
+\begin{equation}\label{e:inner}
+     \frac1{\sqrt L}\Re\EE_j\langle W_j,B_j\xi_j\rangle
+                       =u_m s_m+O_t(\eta_\Omega(u_0))+o(1)
+\end{equation}
+at fixed $\Omega$ and refinement, absorbing
+constants in the error function.
+
+We need the norm bound
+\begin{equation}\label{e:cost2}
+ \frac1L\EE_j\|B_j\xi_j\|^2
+                 \le (1+O(u_0)+o(1))u_m s_m+C_t u_m^2+o(1).
+\end{equation}
+Replace each $\widetilde b$ by
+$b$ for this norm bound at negligible total cost.
+For a pure quadratic creator $B$ one has
+$[B^\dagger,B]\le\|B\ket0\|^2 I$ with $\ket0$
+the vacuum. Indeed if
+$B=\tfrac12\sum_{a,b} T_{ab} c_a^\dagger c_b^\dagger$
+in canonical creation operators with $T^\top=-T$,
+normal ordering gives the scalar
+$\tfrac12\tr(TT^\dagger)$ minus
+$\sum_{a,b}(TT^\dagger)_{ab}c_a^\dagger c_b$.
+The scalar here is at most
+$(1+O(u_0)+o(1))D_m$ by the exterior square estimate
+of Section~\ref{s:sum}. For the reverse product
+use \eqref{e:vec} at all cuts and the nonnegative
+convolution of sum one. For each pair,
+\[
+ \|A_{j,\alpha}\xi_j\|\le C_t
+       \left(\|\widetilde b_j(u_\alpha)^\dagger\psi\|
+                                               +L^{-1/2}\right)
+\]
+pointwise since the rightmost annihilator is the
+same throughout the convolution at fixed $j$.
+The first term is negligible in mean square.
+Thus the sequence norm of $B_j^\dagger\xi_j$
+is at most $C_t\sum_{\alpha\text{ in }m}d_\alpha/\sqrt L+o(1)$.
+By \eqref{e:count} the ratio of this sum of
+$d_\alpha$ to $D_m$ stays bounded by an absolute
+constant for fine mesh and large $B$, since both
+$d_\omega$ and $d_\omega^2$ have positive finite
+integrals on the half-line and we take $\Omega\ge1$.
+This proves \eqref{e:cost2}.
+
+Denote by $E_m$ the squared norm of $W$ in frequency
+zero together with the first $m$ bands and their
+negatives. Then $s_m\ge t^2 E_{m-1}-o(1)$.
+The real Gram property gives equal power in
+$I_m$ and $-I_m$. Testing the projection onto
+$I_m$ against $B_j\xi_j/\sqrt L$, using
+$\|v\|^2\ge2\Re\langle v,w\rangle-\|w\|^2$,
+gives by \eqref{e:inner} and \eqref{e:cost2}
+\[
+   E_m\ge (1+2t^2u_m)E_{m-1}-C_t u_m^2
+                                 -O_t(\eta_\Omega(u_0))-o(1).
+\]
+Consequently, for the last index $M$,
+\[
+  \EE_j b_j^2=\|W\|^2\ge E_M
+     \ge E_0\prod_{m=1}^M(1+2t^2 u_m)
+         -C_{t,V}\sum_m u_m^2
+         -O_{t,V,M}(\eta_\Omega(u_0))-o(1).
+\]
+First take $L,N$ large with fixed parameters, then
+use arbitrarily accurate packets at each fixed
+refinement as in Section~\ref{s:sum}. Take the
+refinement finer with total gap loss tending to
+zero. The product tends to $e^{Vt^2}$ and the
+error bound vanishes. The thresholds for length
+can again be chosen by a diagonal sequence, taking
+uniform estimates on $|t|$ in increasing compact
+intervals. For the bounded length extension use
+zero weights on the new cuts.
+
+Finally choose $\theta_j$ to be the argument of
+$\phi_j(t)$ and $b_j=|\phi_j(t)|$, taking any
+argument at zero. By the component of the zero
+frequency vector along $\psi$,
+$E_0\ge(\EE_j|\phi_j(t)|^2)^2$. This gives
+\eqref{e:four}, proving the theorem.
+\end{proof}
+
+\paragraph{Checks.}
+The companion \path{chirality_check.py} verifies
+finite instances of the pair sign, the spectral
+Gram identity, the preservation of frequencies
+after combining conjugate nodes, and the counting
+of channels.
+
+\begin{thebibliography}{9}
+\bibitem{Lower} Companion manuscript
+\path{critical-symbols.tex},
+\emph{The rank cost of all Fermi crossings}.
+\bibitem{Rare} Companion manuscript
+\path{critical-lower.tex},
+\emph{Rare Schmidt sectors at every scale of a
+critical Ising chain}.
+\bibitem{Fermi} Companion manuscript
+\path{../separable/fermi-cuts.tex},
+\emph{Finite entanglement scaling at Fermi crossings}.
+\end{thebibliography}
+\end{document}

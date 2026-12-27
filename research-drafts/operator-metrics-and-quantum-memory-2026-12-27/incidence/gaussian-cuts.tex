@@ -1,0 +1,733 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.95in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,allcolors=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle #1|}
+\newcommand{\eps}{\varepsilon}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\Pa}{A_{\rm pair}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\dens}{\kappa}
+\title{Sharp Schmidt truncation costs for Gaussian trial states\\[3pt]
+\large Opposite Fermi crossings must be counted together}
+\author{Jason Gray mathematics programme}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\vspace{-1em}
+\begin{abstract}
+We determine the minimum mean log rank retaining
+all but $\eps^s$ of the Schmidt probability at
+energy density within $\eps$ of a one-dimensional
+quadratic ground state. The trial vectors can
+be arbitrary pure fermionic Gaussians, with no
+invariance or locality condition on the covariance.
+At every spatial scale one must pay for twice
+the larger number of active upward and downward
+crossings, even at unequal vanishing orders.
+We prove the lower bound for every window of
+single-mode entanglement energies and for all
+positive R\'enyi orders. A convexity argument
+allows different optimal tilts at different
+cuts. At the sharp mean log rank, almost all
+cuts have the same limiting single-mode density.
+\end{abstract}
+
+\section{The law}
+
+Take $N$ cells of $m$ spins with $2m$ Majorana
+operators $c_{j,a}$ per cell in Jordan--Wigner
+order. Use the open Hamiltonian
+\[
+ H_N=\frac{\ii}{4}\sum_{j,k=1}^N\sum_{a,b=1}^{2m}
+                       (B_{j-k})_{ab}c_{j,a}c_{k,b}
+\]
+with real exponentially decaying matrices
+$B_{-l}=-B_l^\top$. Set
+\[
+     H(\theta)=\ii\sum_{l\in\Z}B_l e^{-\ii l\theta},\qquad
+     e_\infty=-\frac14\int_{-\pi}^\pi
+                         \tr|H(\theta)|\,\frac{d\theta}{2\pi}.
+\]
+As in \cite{Lower,Fermi}, assume $\det H\not\equiv0$.
+At each node $\theta_0$ take the analytic eigenvalue
+branches in $t=\theta-\theta_0$. For every odd
+order of vanishing $\lambda(t)=ct^z+O(t^{z+1})$,
+$c\ne0$, record a channel with
+\[
+                      \beta=1/(1+z),\qquad \sigma=\sgn c .
+\]
+Use multiplicities and count both conjugate momenta
+when distinct. For $u>0$ let $n_\pm(u)$ count the
+channels of the indicated sign with $\beta>u$.
+Following \cite{Fermi,Chiral} write
+\[
+          \Pa=\frac1{24}\int_0^\infty
+                          \max(n_+(u),n_-(u))\,du,\qquad
+          \dens=\frac{12\Pa}{\pi^2}.
+\]
+Equivalently sort the positive and negative lists
+in decreasing $\beta$, pair by position and sum
+the pairwise maxima divided by $24$. The lists
+have equal length by periodicity of positive inertia.
+
+Let $\cG_N(\eps)$ consist of all pure fermionic
+Gaussian vectors with $\langle H_N\rangle/N
+\le e_\infty+\eps$. We mean the states with odd
+moments zero and even moments given by the pairing
+rule from a covariance $J$ satisfying
+\[
+ J_{ij}=\ii\langle[c_i,c_j]\rangle/2,\qquad
+                      J^\top=-J,\qquad J^2=-I
+\]
+in single-index notation. The covariance need
+not commute with translations or have decaying
+entries. Write $\rho_j$ for the reduced state on
+the first $j$ cells and $\EE_j$ for the average
+over $0\le j<N$. For $0<\eta<1$ let $D_j(\eta)$
+be the least rank capturing mass at least $1-\eta$
+in $\rho_j$. These are truncation ranks of the
+ordinary spin Schmidt spectrum. Use natural
+logarithms, $L=\log(1/\eps)$ and R\'enyi entropies
+$S_\alpha$, with orders one and infinity by limits.
+
+\begin{theorem}\label{t:main}
+For every fixed $s>0$ and $0<\alpha\le\infty$,
+\begin{align}
+   \lim_{\eps\downarrow0}\liminf_{N\to\infty}
+       \inf_{\psi\in\cG_N(\eps)}
+                \frac1L\EE_j\log D_j(\eps^s)
+     &= 2\Pa+2\sqrt{s\Pa},\label{e:rank}\\
+   \lim_{\eps\downarrow0}\liminf_{N\to\infty}
+       \inf_{\psi\in\cG_N(\eps)}
+                \frac1L\EE_j S_\alpha(\rho_j)
+     &= \Pa(1+1/\alpha).\label{e:renyi}
+\end{align}
+The same holds with the inner upper limit.
+In \eqref{e:rank} one may also optimize over
+discarded probabilities $\eta_j$ with
+$\EE_j\eta_j\le\eps^s$.
+\end{theorem}
+
+In particular the $s=1$ coefficient in the
+construction of \cite{Fermi} is necessary in
+this class. That construction smooths the Fermi
+crossings in pairs and rounds a pure Gaussian
+vector to a matrix product vector. We study the
+cost \emph{before} rounding. The result leaves
+open the optimal energy exponent for unrestricted
+matrix product states when the two lists differ.
+
+To state the local conclusion, put the left
+compression of $J$ at cut $j$ into skew two-planes
+with entries $t_{j,k}\in[0,1]$. Each gives an
+independent occupation in the Schmidt distribution
+of smaller probability $(1-t_{j,k})/2$, by the
+Gaussian two-plane formula \cite[Section 2]{Fermi}.
+Define the single-mode energies and measures
+\[
+       x_{j,k}=2\operatorname{arctanh} t_{j,k},\qquad
+       M_j=\frac1L\sum_{k:\,0<x_{j,k}<\infty}\delta_{x_{j,k}} .
+\]
+We use compactly supported continuous tests
+on $(0,\infty)$, extended by zero at the endpoints.
+Write $M_j(f)=\int f\,dM_j$.
+
+\begin{theorem}\label{t:density}
+For every nonnegative test $f$,
+\[
+      \liminf\EE_j M_j(f)\ge \dens\int_0^\infty f(x)\,dx
+\]
+along arbitrary trial vectors as $\eps\downarrow0$
+with $N$ sufficiently large depending on $\eps$.
+If the vector sequence attains \eqref{e:rank}
+at any one $s>0$ or \eqref{e:renyi} at any one
+order, then for every real test $f$
+\[
+       \EE_j\left|M_j(f)-\dens\int_0^\infty f(x)\,dx\right|\to0 .
+\]
+\end{theorem}
+
+The rank rigidity statement uses the fixed discard
+$\eps^s$ at each cut as displayed in \eqref{e:rank}.
+In particular at equality one gets the density
+at a typical cut, even though the hypothesis
+only controls an average. The proof uses
+a stronger quadratic test with weights allowed
+to vary arbitrarily along the chain.
+
+\section{A real Gram matrix for mode-resolved tests}
+
+Fix a uniformly bounded equicontinuous family
+of real tests with common compact support in
+$(0,\infty)$. The choices $g_j$ from this
+family may depend on the trial vector and cut.
+
+\begin{lemma}\label{l:quadratic}
+For arbitrary trials in $\cG_N(\eps)$ one has
+\begin{equation}\label{e:quadratic}
+    \EE_j M_j(g_j^2)\ \ge\
+         \dens\int_0^\infty \big(\EE_j g_j(x)\big)^2\,dx-o(1)
+\end{equation}
+as $\eps\downarrow0$ with $N$ sufficiently large.
+\end{lemma}
+
+\paragraph{The two sides of a cut.}
+Write the trial covariance as
+\[
+          J=\begin{pmatrix}C&M\\-M^\top&D\end{pmatrix}
+\]
+in left and right blocks at cut $j$. Here $M$
+is a matrix and $M_j$ denotes the measure above.
+Put
+\[
+   h_j(t)=\frac{g_j(2\operatorname{arctanh}t)}
+                    {\sqrt{1-t^2}},\qquad
+   K_j=C\,h_j(|C|)/|C|,\qquad
+   Z_j=-\frac{\ii}2\sum_{a,b}(K_j)_{ab}c_a c_b ,
+\]
+extending the scalar functions by zero at zero
+and one. By our support condition the coefficient
+functions are bounded equicontinuous. The centered
+vectors
+\[
+                       k_j=(Z_j-\langle Z_j\rangle)\psi
+\]
+satisfy
+\begin{equation}\label{e:norm}
+                          \|k_j\|^2=L M_j(g_j^2).
+\end{equation}
+Indeed a plane $C_{12}=t$ contributes
+$-h_j(t)\ii c_1c_2$ with variance $g_j(x)^2$
+and these observables are independent.
+
+The same vector can be obtained on the right
+using the identical construction with $D$.
+In fact $MM^\top=I+C^2$, $CM=-MD$. For a
+left plane with $0<t<1$, transport its basis by
+$M^\top/\sqrt{1-t^2}$ to the right. The right
+skew entry becomes $-t$ and the crossing block
+equals $\sqrt{1-t^2}\,I_2$. This pairs all
+relevant planes by the same identities on the
+right. In such a four-plane the left observable
+$\ii c_1c_2$ and the right observable
+$-\ii c_3c_4$ agree on $\psi$, since the expectation
+of their product is $t^2+(1-t^2)=1$ by the
+pairing rule. These even operators have no
+external strings. Thus for $i<j$ use the left
+representative of $k_i$ and the right one of
+$k_j$. Their product is Hermitian and
+$\langle k_i,k_j\rangle$ is real.
+
+On the cyclic set of cuts with the averaged
+Hilbert norm let $w$ be any vector sequence
+supported in Fourier frequencies disjoint from
+their negatives. As in \cite[Section 2]{Chiral},
+$k$ has equal Fourier power in opposite frequencies
+by reality of its Gram matrix. Thus
+\begin{equation}\label{e:mirror}
+    \EE_j\|k_j\|^2
+       \ge 4\Re\EE_j\langle k_j,w_j\rangle-2\EE_j\|w_j\|^2 .
+\end{equation}
+Indeed project onto the indicated frequencies
+and complete the square. We may also zero the
+$k_j$ on any set of discarded cuts.
+
+\paragraph{The packets we use.}
+We recall the construction and quantitative
+bounds of \cite[Sections 3--4]{Chiral}. This
+specifies which of its conclusions are used
+independently of the spectral tests there.
+Take $N$ divisible by twice the common denominator
+of the rational node positions in turns, and
+use antiperiodic translations. Split the interval
+from zero to the largest $\beta$ at all different
+$\beta$, shorten each piece by small fixed gaps
+to give zones $[l,h]$ and in each keep all active
+channels of a majority sign, choosing one in
+a tie. Put
+\[
+        \log R=lL+a(B+G)\le hL,\qquad a=0,1,\ldots ,
+\]
+with large fixed log width $B$ and fixed gap $G$.
+Each retained channel at each radius has packets
+on the two sides of the cut supported between
+distances $R$ and $Re^B$. For a fine partition
+of $(0,\Omega]$ into bins $I$ with centers
+$\omega_I$, the packet contains
+\[
+                 B|I|/(2\pi)+O_{\Omega,\delta}(1)
+\]
+pairs per bin, with accuracy parameter $\delta>0$.
+The construction starts with the two sets of
+logarithmic Fourier waves on the two sides of
+the cut. Removing a bounded number of poorly
+localized directions per bin gives the operator
+norm estimate below. The waves are sampled and
+modulated at their nodes with the corresponding
+polarizations. Cosine and sine partners at
+conjugate nodes always use the same envelopes.
+
+Write $\nu$ for a pair index, $\omega=\omega_\nu$
+for its bin center and $l_1,l_2,r_1,r_2$ for its
+left and right columns at cut $j$. Use
+\[
+     t=\tanh(\pi\omega),\qquad s_\omega=\sech(\pi\omega),
+     \qquad
+     J_*=\begin{pmatrix}
+          0&t&s_\omega&0\\-t&0&0&s_\omega\\
+          -s_\omega&0&0&-t\\0&-s_\omega&t&0
+          \end{pmatrix}.
+\]
+The joint column matrix has Gram matrix $I+o(1)$
+and circle-vacuum covariance within $3\delta$
+of the direct sum of $J_*$ in operator norm.
+These are \cite[Section 3]{Chiral}, with $\delta$
+in place of its $u_0$. Trial covariances on each
+four-column list differ in mean absolute entries
+from the circle vacuum by $O(e^{-cL})$ for some
+$c>0$. Indeed the annihilation components of each
+translated column applied to $\psi$ have exponentially
+small mean squared norm by the energy estimate
+there. Normal ordering gives this assertion for
+all products of bounded length. Use the estimates
+on all cuts except those near the seam where the
+packets would wrap, a vanishing fraction for
+large $N$.
+
+For bounded real coefficients $b_\nu$ common to
+cosine and sine partners, one can take $w$ with
+the signed support in \eqref{e:mirror} satisfying
+\begin{align}
+ w_j&=\sum_\nu b_\nu
+       (Y_{j,\nu}-\langle Y_{j,\nu}\rangle_0)\psi
+                                 +O(e^{-cL}),\label{e:w}\\
+ \EE_j\|w_j\|^2
+       &\le(1+O(\delta)+o(1))\sum_\nu b_\nu^2+o(1),
+                                  \label{e:cost}\\
+        Y_{j,\nu}&=c(l_1)c(r_2).\notag
+\end{align}
+Here $c(v)$ is the Majorana combination with column
+$v$, the subscript zero denotes circle vacuum
+and the error is in the averaged Hilbert norm.
+To recall why the coefficients are free, in
+\cite[Section 4]{Chiral} each centered product
+is replaced by its two-creation part in the
+signed momentum bands of its zone. The errors
+are exponentially small in sequence norm before
+summing $O(L)$ terms. Within a conjugate pair
+the like-center terms cancel by the equal weights.
+Thus the frequencies are sums of two offsets of
+one sign per zone, with distinct zones separated
+in magnitude. For the norm estimate the Gram
+matrix of the two-creation vectors in vacuum
+is a submatrix of the second exterior power of
+the one-creation Gram matrix, within $O(\delta)+o(1)$
+of identity in operator norm on the chosen pairs.
+The trial comparison uses normal ordering as
+above. These arguments give \eqref{e:w} and
+\eqref{e:cost} for the stated coefficients.
+
+\begin{proof}[Proof of Lemma~\ref{l:quadratic}]
+Assume $\EE_j M_j(g_j^2)$ bounded, since otherwise
+we need only argue on bounded subsequences.
+At a cut not discarded, anticommutation gives
+\[
+    \Re\langle k_j,Y_{j,\nu}\psi\rangle
+       =\tfrac12\langle[Z_j,Y_{j,\nu}]\rangle
+       =-(K_j l_1)^\top M r_2 .
+\]
+In the ideal pair this equals
+$h_j(t)s_\omega=g_j(2\pi\omega)$.
+The error tends to zero in mean uniformly over
+pairs as the accuracies improve. Here are details.
+By the compression estimates and $J^\top J=I$,
+$J$ maps the four columns to their ideal combinations
+up to mean norm error $O(\sqrt\delta)+o(1)$.
+Indeed expand the squared error, using the Gram
+and covariance entries and orthogonality of $J_*$.
+In particular $C$ acts on the two left columns
+approximately by the ideal left block. The same
+applies to every fixed polynomial in $C$ by
+telescoping with $\|C\|_{\op}\le1$.
+The functions $h_j(\sqrt y)/\sqrt y$ on $[0,1]$
+are uniformly approximable to any prescribed
+accuracy by a finite list of polynomials by
+equicontinuity. Apply these to $-C^2$ to get
+the assertion for $K_j$. This is where Gaussian
+purity permits an arbitrary profile $g_j$.
+
+Take $b_\nu=\EE_j g_j(2\pi\omega_\nu)$ and zero
+$k_j$ on the discarded cuts. By \eqref{e:norm}
+and Cauchy--Schwarz the error in \eqref{e:w}
+is negligible in the pairing. The scalar terms
+drop out. Consequently \eqref{e:mirror} gives
+\[
+      \EE_j M_j(g_j^2)\ge
+                  \frac2L\sum_\nu b_\nu^2-o(1)
+\]
+with errors arbitrarily small in the successive
+limits. Choose $\Omega$ above the support in
+the $\omega$ variable, $\delta$ small, $G$ large,
+the bins fine and $B$ sufficiently large, all
+fixed before taking $L,N$ large in that order.
+The Riemann errors are uniform by equicontinuity.
+Now the right side approaches
+\[
+  2\int_0^\infty\max(n_+(u),n_-(u))\,du\,
+                 \frac1{2\pi}\int_0^\infty
+                              \big(\EE_j g_j(2\pi\omega)\big)^2 d\omega
+\]
+as all accuracies improve and the zone gaps vanish.
+This proves \eqref{e:quadratic}. For general lengths
+append a bounded number of pure Gaussian product
+cells, changing the total energy by $O(1)$ and
+using zero tests on added cuts as in \cite{Chiral}.
+The conclusion for empty channel lists is immediate.
+\end{proof}
+
+Taking $g_j=\sqrt f$ proves the lower part of
+Theorem~\ref{t:density}. Limits for sufficiently
+large lengths may throughout be taken with a
+single threshold $N_0(\eps)$ for a fixed symbol.
+For precision, one can use increasing finite lists
+of packet parameters, with accuracies tending to
+zero on expanding frequency ranges, and diagonalize
+the length thresholds as in \cite[Section 4]{Chiral}.
+The estimates on individual packets then apply
+to any fixed compact equicontinuous family by
+taking its desired accuracy from this sequence.
+
+\section{Optimizing a different tilt at each cut}
+
+Write $p(x)=(1+e^x)^{-1}$ and
+$F(x)=\log(1+e^{-x})$ for $x\ge0$. For $r\ge0$
+put
+\[
+  \alpha=\frac{r}{1+r},\qquad
+  H_r(x)=(1+r)F(\alpha x)-r F(x).
+\]
+This is the single-mode R\'enyi entropy at order
+$\alpha$, with $H_0=\log2$ for finite $x$ and
+$H_\infty=F(x)+x p(x)$ the Shannon entropy.
+In particular $H_r$ decreases to $H_\infty$
+as $r\to\infty$.
+
+\begin{lemma}\label{l:convex}
+For each $x>0$ the function $r\mapsto\sqrt{H_r(x)}$
+is strictly convex on $[0,\infty)$.
+\end{lemma}
+\begin{proof}
+Write $y=\alpha x$, $\Delta=x-y$ and $q=p(y)$.
+For binary relative entropy one has
+\[
+ -H'_r(x)=D(q\Vert p(x))=q\Delta-\int_y^x p(v)\,dv,\qquad
+ H''_r(x)=q(1-q)\Delta^2/(1+r).
+\]
+Also
+\[
+ \frac{H_r(x)}{1+r}\ge\int_y^x p(v)\,dv
+            \ge q(1-e^{-\Delta}),\qquad
+ D(q\Vert p(x))\le q\Delta(1-e^{-\Delta}),
+\]
+by $p(y+t)\ge q e^{-t}$. As $2(1-q)\ge1$
+these inequalities give
+$2H_r H''_r>(H'_r)^2$, as desired.
+\end{proof}
+
+Here is a finite-product estimate. It is uniform
+in the number of modes in a fixed energy window.
+
+\begin{lemma}\label{l:tilt}
+Take any product of $m'$ independent bits of
+probabilities $p(x_i)$ with $0<x_i\le b$. Write
+$D$ for the least size of a set of strings of
+probability at least $1-e^{-sL}$. For fixed
+$0<s'<s$ and all sufficiently large $L$,
+\begin{equation}\label{e:tilt}
+   \log D\ \ge\ \min_{r\ge0}
+       \left\{s' Lr+\sum_i H_r(x_i)\right\}
+                                      -C_b\sqrt{m'}-C_b .
+\end{equation}
+Also $m'\le C_b(1+\log D)$.
+\end{lemma}
+\begin{proof}
+For the last assertion use the largest string
+probability, at most $(1-p(b))^{m'}$.
+Choose a minimizing $r$, which is finite, and
+write $q_i=p(\alpha x_i)$. By differentiation
+as above,
+\[
+              d=\sum_i D(q_i\Vert p(x_i))\le s'L ,
+\]
+with equality when $r>0$. If $P,Q$ are the
+original and changed product laws, the minimum
+in \eqref{e:tilt} is the Shannon entropy $S(Q)$,
+since the binary entropy of $q_i$ is
+$H_r(x_i)+r D(q_i\Vert p(x_i))$.
+Under $Q$ the log likelihood $\log(Q/P)$ has
+mean $d$ and variance at most $C_b d$. Indeed
+the variance contribution is
+$q_i(1-q_i)(1-\alpha)^2x_i^2$, while the relative
+entropy is at least $c_b (1-\alpha)^2 x_i^2$
+by integrating $p(v)(1-p(v))$ twice on the
+bounded interval. Hence the log likelihood
+exceeds $(s+s')L/2$ with probability $o(1)$
+uniformly. On its complement the missed $P$-mass
+costs at most $e^{-(s-s')L/2}$ in $Q$-mass.
+Moreover $-\log Q$ has variance at most $C_b m'$,
+so at least half the $Q$-mass of all strings
+lies both in the retained set and at
+$-\log Q\ge S(Q)-C'_b\sqrt{m'}$ for sufficiently
+large $C'_b$. Counting these strings proves the
+claim, with the empty product immediate.
+\end{proof}
+
+\begin{proof}[Lower bound in \eqref{e:rank}]
+Put $\ell_j=L^{-1}\log D_j(\eps^s)$ and assume
+$\EE_j\ell_j$ bounded. Fix $0<s'<s$ and a
+continuous cutoff $0\le\chi\le1$ supported in
+a compact interval $I\subset(0,\infty)$.
+Use Lemma~\ref{l:tilt} on the bits in $I$ at
+each cut, obtaining a minimizer $r_j$.
+The full rank needed is at least that needed
+on this subset, since projecting any retained
+set of strings onto a subset of positions preserves
+at least its mass. If $m_j$ is the number of
+these modes then $\EE_j m_j=O_I(L)$, and hence
+$\EE_j\sqrt{m_j}=O_I(\sqrt L)$. We obtain
+\begin{equation}\label{e:basic}
+       \EE_j\ell_j\ge s'\bar r+
+          \EE_j M_j(g_j^2)-o(1),\qquad
+       \bar r=\EE_j r_j,\qquad
+       g_j=\chi\sqrt{H_{r_j}} .
+\end{equation}
+The tests in this display are uniformly bounded
+and equicontinuous since $H_r$ extends continuously
+to $r=\infty$ uniformly on compact intervals.
+Use \eqref{e:quadratic} and Lemma~\ref{l:convex}
+to conclude
+\begin{equation}\label{e:jensen}
+   \EE_j\ell_j\ge s'\bar r+
+       \dens\int_0^\infty(\EE_j g_j(x))^2\,dx-o(1)
+     \ge s'\bar r+\dens\int_0^\infty\chi^2 H_{\bar r}\,dx-o(1).
+\end{equation}
+This step avoids assuming a common optimal tilt
+at all cuts.
+
+Let cutoffs increase to one and $s'$ increase
+to $s$. The limiting infimum over $r\ge0$ of the
+last expression without its error equals
+\begin{equation}\label{e:opt}
+ \inf_{r>0}\left\{s r+\Pa(2+1/r)\right\}
+                         =2\Pa+2\sqrt{s\Pa}.
+\end{equation}
+Indeed $\int_0^\infty F(x)\,dx=\pi^2/12$ by the
+alternating square sum, giving the integral for
+$r>0$. For $\Pa>0$ the integral diverges at zero.
+For the interchange, the minimizing parameters
+stay bounded by the first term and evaluation
+at $r=1$. Pass to a converging subsequence and
+use each fixed smaller cutoff first. For $\Pa=0$
+the claim is immediate.
+
+If the mean discarded probability is at most
+$\eps^s$, then for $0<s'<s''<s$ all but an
+exponentially small fraction of cuts have
+discarded mass at most $\eps^{s''}$. Use
+Lemma~\ref{l:tilt} at $s'',s'$ on those cuts,
+putting $r_j=0$ and $g_j=0$ on the exceptional
+ones. Their omission changes the Jensen estimate
+by $o(1)$ for fixed cutoff by uniform boundedness.
+This proves the same lower bound.
+\end{proof}
+
+\section{Entropy and attainment}
+
+Let $H^{(\alpha)}(x)$ denote the binary R\'enyi
+entropy at order $\alpha$ for $p(x)$, so
+\[
+      H^{(\alpha)}(x)=\frac{F(\alpha x)-\alpha F(x)}{1-\alpha}
+\]
+with limits $F(x)+xp(x)$ at one and $F(x)$
+at infinity. In particular
+\begin{equation}\label{e:int}
+        \int_0^\infty H^{(\alpha)}(x)\,dx
+                        =\frac{\pi^2}{12}(1+1/\alpha)
+\end{equation}
+by scaling and by integration by parts at one.
+Taking $g_j=\chi\sqrt{H^{(\alpha)}}$ in
+\eqref{e:quadratic} and sending $\chi$ up to
+one proves the lower bound in \eqref{e:renyi}
+since entropy adds on a product law. Possible
+fair bits only increase the left side.
+
+\begin{proof}[Attainment in Theorem~\ref{t:main}]
+Use the pure finite Gaussian vectors constructed
+in \cite[Sections 2--5]{Fermi} with smoothing
+parameter $\eps'=c\eps$ for small fixed $c>0$.
+These have energy density excess at most
+$C\eps'+o_N(1)$ by the positive decomposition
+there, as recalled in \cite[Section 5]{Chiral}.
+No rounding to finite bond is made here.
+
+For a crossing singular value $s_0$ of the
+covariance, let
+$x(s_0)=2\operatorname{arctanh}\sqrt{1-s_0^2}$
+with the endpoint limits. One half the sum of
+$H^{(\alpha)}(x(s_0))$ over crossing singular
+values gives exactly $S_\alpha(\rho_j)$ by the
+two-plane formula. This function of $s_0$ is
+continuous, increasing, and $O(s_0^c)$ near
+zero for some $c>0$ at each fixed positive
+order, including infinity. By the general
+continuous test formula of \cite[Section 3]{Fermi}
+for the infinite smoothed crossing and
+$x(\sech(\pi v))=2\pi|v|$, the half sum divided
+by $L$ tends uniformly in the cut to
+$\dens\int_0^\infty H^{(\alpha)}(x)\,dx$.
+The same conclusion holds in the bulk for the
+pure finite vectors. Indeed \cite[Section 4]{Fermi}
+first makes a smooth finite approximation with
+crossing singular values uniformly rapidly decreasing
+at fixed smoothing and auxiliary cutoff. Its
+crossing block converges to the infinite one in
+the bulk in operator norm, allowing varying cut
+positions. Thus these sums converge there by
+the positive power bound at zero. The final
+correction to purity is of rank with iterated
+upper limit divided by $L$ tending to zero when
+the auxiliary cutoff is sent to zero. Its cost
+in the sum is at most this rank times $\log2$
+by minimax. At fixed parameters the sums stay
+bounded even on the end strips, which therefore
+contribute negligibly to the mean. This proves
+the upper bound in \eqref{e:renyi}.
+
+For $0<\alpha<1$ we have
+\[
+        \log D_j(\eps^s)\le
+              S_\alpha(\rho_j)+sL\frac{\alpha}{1-\alpha}+\log2 .
+\]
+In fact the mass beyond rank $D$ is at most
+$D^{-(1-\alpha)/\alpha}(\tr\rho_j^\alpha)^{1/\alpha}$
+by bounding each $\alpha$th power there by
+$\tr\rho_j^\alpha/D$. Use the entropy estimate
+and optimize as in \eqref{e:opt}. This proves
+the upper bound in \eqref{e:rank}, also for
+the mean discard formulation.
+\end{proof}
+
+\section{Rigidity at optimal cost}
+
+We give the details for rank first. Suppose
+$\EE_j\ell_j\to 2\Pa+2\sqrt{s\Pa}$. If $\Pa=0$,
+the bound on $m_j$ in Lemma~\ref{l:tilt}
+proves the conclusion directly for each fixed
+window. Suppose now $\Pa>0$. Take cutoffs
+$\chi$ increasing to one and equal to one on
+expanding compact intervals. Use $s'\uparrow s$
+as in Section 3. All the following claims about
+limits with these choices hold first in the
+upper limit along the trial sequence at each fixed
+choice, then as the windows expand and $s'\to s$.
+
+First $\bar r$ tends to $r_*=\sqrt{\Pa/s}$,
+by the compactness argument for \eqref{e:opt}
+and uniqueness of that optimizer. The slacks in
+\eqref{e:basic} and \eqref{e:jensen} all tend to
+zero in these limits. In particular $r_j$ converges
+to $r_*$ in probability over cuts. To see this
+take any fixed closed interval of positive length
+inside $(0,\infty)$ where eventually $\chi=1$.
+On it, the squared Jensen gap in
+\eqref{e:jensen}, meaning
+$(\EE_j\sqrt{H_{r_j}})^2-H_{\bar r}$, controls
+the ordinary Jensen gap up to constants by strict
+positivity of $H_\infty$. For each fixed distance
+$\eta>0$ the excess of $\sqrt{H_r(x)}$ over
+its tangent at $\bar r$ is bounded below by a
+positive constant on $|r-\bar r|\ge\eta$, uniformly
+on the interval and $\bar r$ near $r_*$. Indeed
+use strict convexity on compact sets and the
+strictly negative tangent slope for large $r$.
+Integrating proves the convergence.
+
+Fix a real test $f$ and take the windows large
+enough that $\chi=1$ on its support. For arbitrary
+real $|b_j|\le1$ use the perturbed profiles
+\[
+                   g_j+u\, b_j f/\sqrt{H_{r_j}}
+\]
+in Lemma~\ref{l:quadratic}, with fixed real $u$
+of either sign. These are still admissible since
+$H_\infty$ is bounded below on the support.
+The left side at $u=0$ differs from the right
+side by a quantity tending to zero by the vanishing
+slacks. The coefficient of $u^2$ on the left
+stays bounded independently of the expanding
+windows since $\EE_j M_j(|f|^2/H_\infty)$ is
+bounded by Lemma~\ref{l:tilt} on the fixed support.
+On the right that coefficient is nonnegative.
+Expanding, then sending $u\to0$ after the indicated
+limits, proves that
+\[
+   \EE_j b_j M_j(f)-
+       \dens\int_0^\infty f(x)
+          \left(\EE_j \sqrt{H_{r_j}(x)}\right)
+          \left(\EE_j b_j/\sqrt{H_{r_j}(x)}\right)dx
+                                  \longrightarrow0 .
+\]
+By convergence in probability of $r_j$ and
+uniform continuity on the fixed support the
+integral with its prefactor differs by $o(1)$
+from $\dens\,(\EE_j b_j)\int f$.
+Choose $b_j$ the sign of $M_j(f)-\dens\int f$.
+This proves the claim in Theorem~\ref{t:density}.
+
+For equality in \eqref{e:renyi} the same perturbation
+works with $H^{(\alpha)}$ in place of $H_{r_j}$
+throughout, beginning with
+$g_j=\chi\sqrt{H^{(\alpha)}}$. The slack tends
+to zero by \eqref{e:int}, and the fixed-support
+bound follows from the entropy itself. This
+completes the proof.
+\qed
+
+\paragraph{Checks.}
+The companion \path{gaussian_cuts_check.py}
+checks the matching of left and right plane
+observables, the coefficient of the signed test,
+and the convexity and tilt identities.
+
+\begin{thebibliography}{9}
+\bibitem{Lower} Companion manuscript
+\path{critical-symbols.tex}, \emph{The rank cost of
+all Fermi crossings}.
+\bibitem{Fermi} Companion manuscript
+\path{../separable/fermi-cuts.tex}, \emph{Finite
+entanglement scaling at Fermi crossings}.
+\bibitem{Chiral} Companion manuscript
+\path{chirality.tex}, \emph{Chirality and fluctuations
+of the Schmidt spectrum}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,973 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.97in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,allcolors=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\F}{\mathbb F}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Sep}{\operatorname{Sep}}
+\newcommand{\psdr}{\operatorname{rank}_{\rm psd}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\setlength{\emergencystretch}{1em}
+\newcommand{\bra}[1]{\langle #1|}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\Pa}{A_{\rm loc}}
+\newcommand{\spn}{\mathrm{span}}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\eunif}{e_{\rm u}}
+\DeclareMathOperator{\diag}{diag}
+\title{One tensor at every site\\[3pt]
+\large Sharp finite entanglement scaling with translation invariance}
+\author{Jason Gray mathematics programme}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\vspace{-1.6em}
+\begin{abstract}
+The optimal asymptotic energy error of a uniform
+matrix product state for the critical transverse
+Ising chain is $D^{-24/(1+\sqrt{48})+o(1)}$ at
+bond $D$. A single tensor with primitive transfer
+suffices, even with periodic trace boundary conditions.
+We give the exponent for general analytic quadratic
+chains whose upward and downward crossing orders
+match at each momentum. We also recover the sharp
+logarithmic asymptotics at every positive gapped
+Ising field. The main estimate concerns iterations
+of a compressed quantum channel. A trajectory that
+survives many consecutive projections with high
+probability has to undergo nearly the original
+mixing. This controls both Perron eigenvectors and
+allows positive local observables to be estimated
+with a loss linear in the discarded probability.
+For a fermionic vacuum, mixing on even operators
+alone suffices, including when a half-line has an
+unpaired Majorana.
+\end{abstract}
+
+\section{The one-site restriction}
+
+Fix a spin dimension $d\ge2$ and choose $d$ complex
+matrices $A_1,\ldots,A_d$ of size $b\le D$. On $N$
+spins use the vector with coefficients
+\begin{equation}\label{e:trace}
+        \tr(A_{i_N}\cdots A_{i_1}),
+                    \qquad 1\le i_j\le d .
+\end{equation}
+Require the products of some one fixed length to
+span all $b$ by $b$ matrices. We call this the
+injective case. It gives a primitive transfer and
+well-defined limiting local expectations after
+normalization, as recalled in Section~\ref{s:transfer}.
+The matrices are fixed as $N\to\infty$.
+Write $\eunif(D)$ for the infimum over these tensors
+of the limiting energy per site above the bulk minimum.
+We use open Hamiltonians on these periodic vectors.
+Closing the Hamiltonian by the corresponding translated
+spin terms does not change the limit for the
+interactions considered here.
+
+\begin{theorem}\label{t:ising}
+For the transverse Ising Hamiltonian
+$-\sum_{j<N} Z_jZ_{j+1}-g\sum_{j\le N}X_j$, $g>0$,
+at criticality $g=1$ one has
+\[
+             \eunif(D)=D^{-24/(1+\sqrt{48})+o(1)} .
+\]
+At fixed $g\ne1$, put $r=\min(g,1/g)$ and
+$a=\pi\mathbf K(\sqrt{1-r^2})/\mathbf K(r)$,
+with $\mathbf K$ the complete elliptic integral
+of the first kind in the modulus convention. Then
+\[
+           -\log \eunif(D)\sim
+                 \frac{6a}{\pi^2}(\log D)^2 .
+\]
+\end{theorem}
+
+For general tensors varying from site to site the
+two formulas are in \cite{Bond,Rare}. The critical
+exponent here differs from the prediction
+$24/(1+\sqrt{24})$ obtained for energy from
+\cite[(8)--(10)]{Pollmann}. The comparison concerns
+asymptotic variational energy. The theorem does
+not identify a transfer correlation length of the
+optimal tensors or the behavior of any particular
+optimization algorithm.
+
+We use the general Hamiltonian and notation
+of \cite[Section 1]{Crossings}. Each site has $m$
+spins, $d=2^m$, with $2m$ Jordan--Wigner Majoranas.
+Write
+\[
+ H_N=\frac{\ii}4\sum_{j,k=1}^N\sum_{a,b=1}^{2m}
+         (B_{j-k})_{ab}\gamma_{j,a}\gamma_{k,b},
+ \qquad H(\theta)=\ii\sum_{\ell\in\ZZ} B_\ell\ee^{-\ii\ell\theta}.
+\]
+Assume $B_\ell$ real with exponential decay,
+$B_{-\ell}=-B_\ell^\top$ and $\det H\not\equiv0$.
+The bulk minimum is
+$e_\infty=-\tfrac14\int_{\TT}\tr |H(\theta)|\,d\theta/(2\pi)$.
+At each node $\theta_0$ use local real analytic
+energy branches with multiplicities. For each odd
+order $z$ of vanishing write the corresponding
+weight $b=1/(1+z)$ on the upward or downward
+list according as the leading coefficient is
+positive or negative.
+
+\begin{theorem}\label{t:general}
+Assume that at every node the two lists have the
+same length. Pair the two lists \emph{at that node}
+in order of decreasing weight, and write
+\[
+       A=\tfrac1{48}\sum_{\text{all entries}} b,\qquad
+       \Pa=\tfrac1{24}\sum_{\text{pairs}} \max(b^+,b^-),
+        \qquad p(x)=\frac{1}{2x+2\sqrt{x}} .
+\]
+When $A>0$,
+\[
+             D^{-p(A)-o(1)}\le\eunif(D)
+                           \le D^{-p(\Pa)+o(1)} .
+\]
+Thus if the lists agree at each node, the exact
+exponent is $p(A)$. If $A=0$ the error is smaller
+than every inverse power of $D$ as $D\to\infty$.
+\end{theorem}
+
+The lower bound follows from \cite[Theorem 1.1]{Lower}
+because the vectors \eqref{e:trace} have Schmidt rank
+at most $D^2$ on every interval. For the upper bound,
+the rounded signs of \cite[Section 2]{Crossings}
+can now be chosen translation invariant. It remains
+to compress the resulting state with one tensor.
+Selecting outcomes separately at successive bonds
+as in \cite{Bond} would allow the tensor to vary
+with position. Here we insist on the same projection
+everywhere, and estimate its effect even in the
+infinite-length limit.
+
+\section{Conditioning a stationary isometry}\label{s:transfer}
+
+An isometry $V:\cH\to\C^d\otimes\cH$, with
+$\cH$ separable and possibly infinite dimensional,
+defines a unital map
+\[
+   T(X)=V^\dagger(I\otimes X)V=\sum_{i=1}^d A_i^\dagger X A_i,
+            \qquad V=\sum_i\ket i\otimes A_i .
+\]
+Use the adjoint $T_*$ on trace-class matrices.
+Let $\rho$ be a faithful density matrix with
+$T_*(\rho)=\rho$. Denote by $V_k$ the expansion
+by $k$ steps, appending a physical site on the
+right at each step, and by $\omega$ the state
+on intervals given by
+\[
+         \omega(F)=\tr \rho V_k^\dagger(F\otimes I)V_k .
+\]
+The two identities make this state consistent and
+translation invariant.
+
+Optionally take a parity, a self-adjoint unitary
+on $\cH$ commuting with $\rho$, such that $T$
+commutes with conjugation by the parity. Call
+operators commuting with it even. The identity
+parity allows the use of all operators.
+Take a finite-rank projection $P$ commuting with
+both $\rho$ and parity. Put
+\[
+      m(X)=\tr\rho X,\qquad
+      \tau=1-m(P),\qquad
+      h=\min\operatorname{spec}(\rho|_{P\cH})>0 .
+\]
+Suppose the following mixing bound holds for some
+positive integer $n$ and all even contractions
+$X,Y$.
+\begin{equation}\label{e:mix}
+  |\tr\sqrt\rho\,Y\sqrt\rho\,T^n(X)-m(Y)m(X)|\le h\delta .
+\end{equation}
+Here and below a contraction has operator norm at
+most one.
+
+\begin{theorem}\label{t:round}
+For any family of such data with
+\begin{equation}\label{e:small}
+                \delta+n\sqrt\tau\longrightarrow0
+\end{equation}
+there are stationary finite-dimensional isometries
+of size at most $\operatorname{rank}P$ whose states
+$\omega'$ satisfy, for all sufficiently late
+members of the family, for every operator $O$
+on $k$ consecutive sites,
+\begin{equation}\label{e:round}
+      \omega'(O^\dagger O)\le
+          4(1-4\tau)^{-k}
+                \big(\omega(O^\dagger O)+(k-1)\tau\|O\|_{\op}^2\big).
+\end{equation}
+For any one translation-invariant energy density
+given by an absolutely norm summable sum of local
+terms, the infimum using injective tensors of size
+at most $\operatorname{rank}P$ is no larger than
+the energy density of $\omega'$.
+\end{theorem}
+
+Parity is required only for the mixing estimate
+and the choice of $P$. The last assertion needs
+no parity restriction on the energy. The factor
+$1-4\tau$ is positive eventually.
+
+\subsection{Survival forces mixing}
+
+Define on the corner $P\cH$ the subunital map
+$S(X)=P T(P X P)P$. We identify corner matrices
+with their extensions by zero. For $0\le X\le P$,
+\begin{equation}\label{e:loss}
+  m(X)-\tau\le m(SX)\le m(X)
+\end{equation}
+since the trace lost on removing the complement of
+$P$ is at most $\tr\rho(I-P)$. This also shows
+$m(S^n X)\ge m(X)-n\tau$.
+
+Take an even $0\le X\le P$ with
+$\|X\|_{\op}=1$, and put $v=\|S^n X\|_{\op}$.
+We claim that
+\begin{equation}\label{e:survive}
+      v\le m(X)+\delta+2\sqrt{n(1-v)} .
+\end{equation}
+Choose a unit vector $u$ of definite parity in
+$P\cH$ attaining $v$. Evolve $u$ by $V$ for
+$n$ steps, retaining only the $P$ part of the
+output memory after each step. The squared norm
+of the result is at least $v$, since the expectation
+of $X$ there equals $v$. The sum of the squared
+norms lost in the projections is therefore at most
+$1-v$. By telescoping, replacing the last projection
+first, the output differs in norm from $V_n u$ by
+at most $\sqrt{n(1-v)}$. Its expectation of $X$
+differs from that of $V_n u$ by at most twice
+this. In \eqref{e:mix} take
+$Y=h\rho^{-1/2}\ket u\bra u\rho^{-1/2}$, an
+even contraction. Then $\av{u,T^n(X)u}\le m(X)+\delta$,
+proving \eqref{e:survive}.
+
+Here is where an estimate at one time yields
+information uniform over arbitrarily many steps.
+For sufficiently late data, $S^n$ preserves the cone
+\[
+    \{X\ge0\text{ even on }P\cH:
+                           m(X)\ge\tfrac12\|X\|_{\op}\}.
+\]
+Indeed normalize to $\|X\|_{\op}=1$. If
+$v\le 1-2n\tau$ then $m(S^n X)\ge v/2$ by
+\eqref{e:loss}. Otherwise \eqref{e:survive} gives
+$m(X)\ge1-2n\tau-\delta-2\sqrt2 n\sqrt\tau$,
+so that $m(S^n X)>1/2$ eventually. On this cone
+\[
+             m(S^n X)\ge(1-2n\tau)m(X)
+\]
+by homogeneity. Starting with $P$ and iterating
+now bounds the spectral radius $\lambda$ of $S$ by
+\begin{equation}\label{e:perron}
+                1\ge\lambda\ge(1-2n\tau)^{1/n}\ge1-4\tau
+\end{equation}
+eventually. The last inequality follows by taking
+logarithms.
+
+Take a positive eigenmatrix $L$ for $\lambda$.
+For completeness, a positive map on a finite matrix
+algebra has a positive semidefinite eigenmatrix at
+its spectral radius. Add $\eta\tr(X)I$ for $\eta>0$,
+use a fixed point of the normalized map on states,
+and let $\eta$ decrease to zero. The perturbed
+eigenmatrix is positive definite, so the eigenvalue
+is the spectral radius by order comparison of every
+Hermitian matrix to scalar multiples of this matrix.
+Average $L$ with its parity conjugate, then
+normalize it to operator norm one. By
+\eqref{e:survive} at $v=\lambda^n$,
+\begin{equation}\label{e:high}
+              m(L)\ge 1-4n\tau-\delta-4n\sqrt\tau .
+\end{equation}
+
+Apply the same argument to the unital reverse map
+\[
+        \widetilde T(X)=
+          \rho^{-1/2}T_*(\sqrt\rho X\sqrt\rho)\rho^{-1/2}.
+\]
+In infinite dimension the formula first defines
+a form on the range of $\sqrt\rho$. It extends to
+a bounded operator by $T_*(\rho)=\rho$. Explicitly
+its isometry has matrices $\sqrt\rho A_i^\dagger
+\rho^{-1/2}$, bounded on that dense range since
+the sum of the squared norms of their values is
+the squared norm of the argument. The reverse map
+has the same stationary state and parity, and
+satisfies \eqref{e:mix} by interchanging $X,Y$.
+Its compression is similar to $S_*$ since $P$
+commutes with $\rho$. Therefore there is an
+even positive contraction $\widetilde L$ in the
+corner obeying \eqref{e:high} with
+$R=\sqrt\rho\widetilde L\sqrt\rho$ satisfying
+$S_*(R)=\lambda R$. In particular
+\begin{equation}\label{e:both}
+   L\le I,\qquad R\le\rho,\qquad
+   Z=\tr RL\ge m(L)+m(\widetilde L)-1=1-o(1).
+\end{equation}
+For the last inequality use $\tr(\rho-R)(I-L)\ge0$.
+
+\subsection{Energy of the conditioned state}
+
+Let $W=(I\otimes P)VP$ and $W_k$ its iteration.
+The matrices $P A_i P$ preserve $\ker L$ in the
+corner by $SL=\lambda L$. On $\supp L$ the
+matrices
+\[
+                \lambda^{-1/2}\sqrt L\, P A_i P\, L^{-1/2}
+\]
+give an isometry, using inverses on the support.
+The state $\sqrt L R\sqrt L/Z$ is stationary there.
+In particular the local expectations are
+\begin{equation}\label{e:omegap}
+  \omega'(F)=\lambda^{-k} Z^{-1}
+                 \tr R W_k^\dagger(F\otimes L) W_k .
+\end{equation}
+The invariance of the kernel permits insertion
+or removal of the support projections in the
+product. For positive $F=O^\dagger O$ we may drop
+the two outer projections of $W_k$ since $R,L$
+are in the corner. Write $U_k$ for the remaining
+product with only its $k-1$ internal projections.
+Then \eqref{e:both} bounds the trace in
+\eqref{e:omegap} by
+$\|(O\otimes I)U_k\sqrt\rho\|_{\HS}^2$.
+
+We have
+\begin{equation}\label{e:gentle}
+            \|(U_k-V_k)\sqrt\rho\|_{\HS}^2\le(k-1)\tau .
+\end{equation}
+In fact in the final Hilbert space each projection
+at step $j$ can be written as the projection
+$Q_j$ onto the image of the retained space under
+the remaining $k-j$ isometries, tensored with the
+identity on the first $j$ spins. Thus $U_k=
+Q_{k-1}\cdots Q_1 V_k$. With $v_0=V_k\sqrt\rho$,
+$v_j=Q_jv_{j-1}$, stationarity gives
+$\|(I-Q_j)v_0\|_{\HS}^2=\tau$. Put
+$\ell=1-\|v_{k-1}\|_{\HS}^2$. Telescoping the
+inner product with $v_0$ gives
+\begin{align*}
+ \|v_0-v_{k-1}\|_{\HS}^2+\ell
+     &=2\Re\sum_{j<k}\ip{(I-Q_j)v_0}{(I-Q_j)v_{j-1}}_{\HS}\\
+     &\le 2\sqrt{(k-1)\tau\ell}\le(k-1)\tau+\ell .
+\end{align*}
+This proves \eqref{e:gentle}. Separate the two
+summands of $U_k=V_k+(U_k-V_k)$ at a factor two
+in squared norm. By $Z\ge1/2$ and \eqref{e:perron}
+we obtain \eqref{e:round}.
+
+\subsection{Passing to injective tensors}
+
+We give the finite-dimensional details used both
+here and for the lower bounds. An isometry in finite
+dimension with a stationary state can first be
+restricted to that state's support, invariant under
+each matrix by stationarity. With a faithful
+stationary state any common invariant subspace is
+reducing. Indeed its orthogonal projection $Q$
+satisfies $TQ\ge Q$ because $TQ$ is a positive
+contraction equal to the identity in compression
+to that subspace. Taking the stationary expectation
+gives equality, so the orthogonal complement is
+also invariant. Decompose into irreducible blocks.
+Block diagonality makes every local expectation
+a mixture of those in the blocks, with stationary
+states given by normalized diagonal blocks of the
+original state. Some irreducible block has energy
+no larger than the mixture for the given functional.
+
+For an irreducible block the fixed space of $T$
+is scalar. The top eigenspace of a Hermitian fixed
+matrix is common invariant, by applying the
+isometry to vectors in that eigenspace. Thus the
+stationary state is unique by duality. To approximate
+the block by injective tuples, note that the
+spanning condition is dense for $d\ge2$. For size
+$b$ take the first two matrices diagonal with
+distinct positive entries and the all-ones matrix,
+respectively, denoted by $D_0,J_0$. The products
+$D_0^i J_0^{2b-i-j} D_0^j$ for $0\le i,j<b$
+span by the Vandermonde determinant. The corresponding
+determinant in the matrix entries is a nonzero
+polynomial.
+
+For a nearby spanning tuple the maps $T,T_*$
+defined by that tuple send every nonzero positive
+matrix to a positive definite one after a common
+power, by the spanning property. Their positive
+Perron eigenmatrices are therefore positive
+definite. Normalize the tuple by the Perron
+eigenvalue and left eigenmatrix as in the
+construction of \eqref{e:omegap}, retaining
+the spanning property. The normalized map is
+unital. Some power of its adjoint maps every state
+to one bounded below by $cI$ with $c>0$, by
+compactness. This implies strict trace norm
+contraction on traceless Hermitian matrices, by
+applying the map to the normalized positive and
+negative parts and subtracting $cI$ from both.
+Consequently powers of the normalized unital map
+converge to $X\mapsto m(X)I$. For \eqref{e:trace}
+the squared norm is the ordinary trace of the
+$N$th power of the transfer on matrix space,
+by expansion in matrix units. In the numerator
+for a local observable $F$ replace $k$ factors
+by the map $X\mapsto V_k^\dagger(F\otimes X)V_k$.
+Thus the limiting local expectation is precisely
+the stationary one. The normalization of the
+tuple affects only an overall factor in the vector.
+
+As the approximating tuples approach the irreducible
+isometric block their spectral radii converge to one.
+The positive left and right eigenmatrices, normalized
+by operator norm and trace respectively, converge to
+the identity and the unique stationary state by
+compactness and the fixed-space assertion.
+The local expectations therefore converge to those
+of the block. Absolute norm summability passes this
+to the energy density. This proves
+Theorem~\ref{t:round}.
+\qed
+
+
+\section{A half-line construction for pure fermionic vacua}
+
+Let $J$ be any translation-invariant real orthogonal
+complex structure, $J^\top=-J$, $J^2=-I$, on the
+Majorana coordinates of the line, with rapidly
+decreasing entries in the displacement. Let
+$D_0=J_{RR}$ be its compression to the right half
+$R=\{1,2,\ldots\}$, and $B=J_{LR}$ with
+$L=\{\ldots,-1,0\}$. Here $R,L$ denote regions,
+unrelated to the eigenmatrices used in Section 2.
+Use covariance convention
+$J_{ij}=\ii\av{[\gamma_i,\gamma_j]}/2$.
+On finite real subspaces the even Gaussian state
+with skew contraction $D$ as covariance has moments
+given by pairings with the permutation sign,
+all odd moments being zero. For orthonormal distinct
+coordinates the pair moment is $-\ii D_{ij}$.
+This follows by reducing the real skew matrix to
+two-planes and taking the product state, as in
+\cite[Section 4]{Spin}. An odd number of coordinates
+can be extended by one with zero correlations.
+
+\begin{theorem}\label{t:half}
+There is a stationary isometry as in
+Section~\ref{s:transfer} with the following properties.
+\begin{enumerate}
+\item Its physical state on finite intervals is the
+even Gaussian state of the compressed covariance.
+\item Its memory probabilities are independent
+occupations with smaller probabilities
+\[
+          q(s)=\tfrac12(1-\sqrt{1-s^2}),
+\]
+one per pair of singular values $0<s<1$ of $B$
+and $\lceil k/2\rceil$ fair bits if $k$ is the
+multiplicity at $s=1$.
+\item With the parity specified in the proof, the
+left side of \eqref{e:mix} for all even contractions
+is at most
+\begin{equation}\label{e:disjoint}
+           \|J_{L,\{n+1,n+2,\ldots\}}\|_1 ,
+\end{equation}
+where $\|\cdot\|_1$ is the trace norm.
+\end{enumerate}
+\end{theorem}
+
+\subsection{The stationary representation}
+
+We include details of the half-line representation
+and of the mixing estimate. In particular we do not
+assume purity of the spin state on the whole line.
+The identity
+\[
+           I+D_0^2=B^\top B
+\]
+makes $I+D_0^2$ positive trace class. The kernel
+of $D_0$ has dimension $k<\infty$. If $k$ is odd
+adjoin one real coordinate $*$ with covariance zero
+against everything, including itself. Write $D$
+for this augmented compression, or $D_0$ when $k$
+is even. We hold $*$ fixed when shifting the real
+coordinates of $R$ one site to the right.
+
+Split $D$ into two-planes on the eigenspaces of
+$I+D^2$, including the kernel of this latter operator
+where $D$ is an orthogonal complex structure. This
+gives an orthonormal basis of pairs, with skew-block
+magnitudes $\sqrt{1-s^2}$. Represent the Majoranas
+in this ordered basis on the Hilbert space $\cF$
+with basis the finite subsets of the pairs. Use
+the two Pauli flips on each bit preceded by the
+parity string on earlier bits and orient the pairs
+so that the vacuum has the larger probability.
+Real linear combinations extend to every real
+square-summable column $v$ since $\gamma(v)^2=
+\|v\|^2 I$ for self-adjoint Majoranas.
+The bounded operators generated by these Majoranas
+act irreducibly. Indeed the vacuum projection is
+the strong limit of the projections onto no
+occupation in an initial segment. Multiplying by
+finite flips gives all matrix units as strong
+limits with bounded norms.
+
+On $\cF$ take the diagonal density matrix $\rho$
+of independent occupations as in the theorem,
+using probability zero also on the pure modes.
+It is supported on finite subsets since
+$\sum q(s)<\infty$, by $q(s)\le s^2/2$ and the
+trace-class identity. The state has covariance $D$
+and Gaussian moments by the finite product rule
+and continuity. Its parity is implemented by
+$(-1)^{\#\text{occupied}}$. The nonzero spectrum of
+$\rho$ is exactly the one stated, since below one
+all positive singular values occur in pairs.
+For the latter fact divide $D_0$ on the relevant
+eigenspace by $\sqrt{1-s^2}$ to obtain a complex
+structure.
+
+Factor off the first physical site. Its $2m$
+Majoranas generate a full matrix algebra of size
+$d$, yielding a decomposition
+$\cF\simeq\C^d\otimes\cF'$. Indeed one may take
+$\cF'$ to be the range of a minimal diagonal matrix
+unit and use the other matrix units to identify
+the copies. Let $p$ be the site parity.
+Each subsequent Majorana, including $*$ when
+present, can be written $p\otimes\gamma'(v)$,
+since multiplying it by the first parity makes
+it commute with the first matrix algebra. Label
+$\gamma'(v)$ by the column before translation.
+These operators give another irreducible
+representation of the same Majorana relations,
+since any operator commuting with them would
+extend to one commuting with all original Majoranas.
+Their state in the partial trace of $\rho$ has the
+same moments as the original one. This is immediate
+for even products by stationarity of $D$, and odd
+products have zero expectation by parity.
+
+These two representations are unitarily equivalent,
+with the unitary carrying one density matrix to
+the other. Here is an elementary argument. Purify
+each density matrix on a copy of its support. The
+purification is cyclic under the corresponding
+Majorana algebra acting on the original factor.
+Indeed the projection onto its cyclic space commutes
+with that algebra, so by irreducibility it has form
+$I\otimes Q$, necessarily $I$ by full support on
+the second factor. Equality of all moments gives a
+unitary intertwining the two cyclic representations
+by matching vectors obtained by each polynomial.
+Taking a nonzero matrix element in the ancillary
+spaces gives an intertwiner of the original
+irreducible representations. It is a scalar times
+a unitary by irreducibility. After this identification
+the density matrices agree by testing against the
+matrix units obtained above as bounded strong limits.
+
+We thus have a unitary $\cF\to\C^d\otimes\cF$
+implementing the one-site factorization with
+$\tr_{\rm site} V\rho V^\dagger=\rho$. It intertwines
+parity with the product of site and tail parities
+up to sign, since both implement the sign change of
+every Majorana. Restrict to $\cH=\supp\rho$, so that
+$V$ maps $\cH$ isometrically into $\C^d\otimes\cH$
+by stationarity and $\rho$ becomes faithful. This is
+the required isometry. Iterating gives the claimed
+physical Gaussian moments on the initial interval,
+and hence on every interval. Even polynomials in
+the Majoranas of the tail, with $*$ allowed, are
+represented after $n$ steps by the identity on
+the first $n$ sites tensored with those polynomials
+in the original coordinates of the last factor.
+For the restricted isometry use compressions to
+the support.
+
+
+\subsection{Even operators across a long interval}
+
+First record a finite-dimensional bound. For real
+skew contractions $D_1,D_2$ on the same even number
+of Majoranas, let $\sigma_j$ be their even Gaussian
+density matrices. Then
+\begin{equation}\label{e:lipschitz}
+        \|\sigma_1-\sigma_2\|_1\le\tfrac12\|D_1-D_2\|_1 .
+\end{equation}
+To see this, interpolate linearly between the
+covariances and use real orthogonal coordinates
+putting the difference into two-planes. Differentiate
+the pairing formula for the expectation of any
+contraction. The derivative in one independent
+entry $D_{12}$ has absolute value at most one.
+Indeed after ordering these two coordinates first,
+a monomial contributes only if it contains both
+coordinates, in which case the derivative pairs
+them together and uses exactly the reduced state
+on the remaining coordinates. As an operator on
+the first bit tensored with the rest, this derivative
+functional is the normalized trace against
+$\ii\gamma_1\gamma_2$ on that bit times the even
+marginal on the rest. This follows also for odd
+monomials since that marginal is even. Its norm
+is one. An orthogonal reordering is isometric on
+the algebra by the Majorana relations. Sum the
+absolute values of the skew-block parameters of
+$D_1-D_2$ and integrate to get \eqref{e:lipschitz}.
+
+Put $C=(I+D^2)^{1/2}$. On two copies of any finite
+initial segment of the paired basis use the skew
+matrix
+\[
+          \begin{pmatrix}-D&C\\-C&D\end{pmatrix}
+\]
+with entries restricted to the segment. Its square
+is $-I$, so it gives a pure Gaussian purification
+of the product density on the second copy. For
+even contractions $Y$ on the segment, expectations
+$\tr\sqrt\rho Y\sqrt\rho\,Z$ on this finite space
+can be computed as the expectation of a left
+even contraction and the right operator $Z$ in
+that purification, when $Z$ is even. Indeed
+use the transpose of $Y$ in the Schmidt basis
+on the left, compressed to the supported indices
+and extended by zero. The right Schmidt basis is
+the occupation basis. Because the pure vector has
+definite joint parity, left Schmidt partners of
+right vectors of definite parity have the corresponding
+parity up to a common sign. Hence this left operator
+is even. Products of even operators on the two
+copies use no connecting parity strings.
+
+Restrict the second copy to any real subspace
+$E$ of that segment, allowing an additional zero
+coordinate if needed for even dimension. Take $E$
+as a direct sum of a subspace $E_0$ perpendicular
+to $*$ and, when desired, the line of $*$ itself.
+Use segments including the pair of $*$ if present.
+Set to zero only the cross covariances between
+the first copy and $E_0$. The resulting covariance
+is a contraction. In fact the possible pair of
+$*$ coordinates has no couplings to any other
+coordinate, and the rest has become block diagonal
+with skew contractions on the diagonal. In the
+new Gaussian state even operators on the two sides
+factorize. In the pairing formula the number of
+cross pairs must be even, but the remaining cross
+block permits at most one in this basis.
+The two marginal states have not changed. The
+trace norm of the covariance difference is
+$2\|C|_{E_0}\|_1$. Thus by \eqref{e:lipschitz},
+for every even contraction $Z$ on $E$,
+\begin{equation}\label{e:finiteeven}
+     |\tr\sqrt\rho Y\sqrt\rho\, Z-m(Y)m(Z)|
+                    \le\|C|_{E_0}\|_1 .
+\end{equation}
+
+The same formula holds on $\cF$ for a finite real
+$E_0$ in the infinite basis. Approximate its
+orthonormal coordinates by projection to the
+segments followed by orthonormalization, keeping
+them perpendicular to $*$, and include $*$ itself
+as before. The corresponding $Z$ converge in norm
+by continuity of real Majoranas and the finite
+polynomial description. The trace norm on the
+right converges by fixed finite column dimension.
+For $Y$ in an initial finite segment the expectations
+reduce to the finite ones by the product law.
+Even contractions on $\cF$ are bounded strong
+limits of even contractions supported on initial
+segments, by compressing to configurations empty
+after the segment and extending the resulting
+initial matrix by the identity on later bits.
+Here extension means tensoring with the identity.
+These operators converge on the dense span of
+finite configurations, hence strongly. This proves
+\eqref{e:finiteeven} for arbitrary even $Y$.
+
+Take $E_0$ in the actual tail of real coordinates
+after the first $n$ cells. The trace norm on the
+right of \eqref{e:finiteeven} is bounded by
+\eqref{e:disjoint} since $C|_{E_0}$ has the same
+Gram matrix as $B|_{E_0}$. Finally extend the even
+$X,Y$ of \eqref{e:mix} by zero from the support
+to $\cF$. Approximate $X$ by the even contractions
+on finite initial segments just described and
+represent these on the shifted tail. The resulting
+$Z$ have compressions converging strongly to
+$T^n(X)$ by the factorization, and $m(Z)\to m(X)$.
+All relevant expectations pass to the limit by
+trace class. This proves Theorem~\ref{t:half}.
+\qed
+
+
+\section{The energy estimate}
+
+Write $\omega$ for any stationary spin state
+and $\cE(\omega)=\lim_{N\to\infty}\omega(H_N)/N-e_\infty$.
+This limit is given by absolutely summable local
+terms by exponential decay and cancellation of the
+two Jordan--Wigner strings outside their interval.
+We use the positive decomposition of
+\cite[Section 5]{Crossings}. For a finitely supported
+complex column $v$ on the line write
+$F_\omega(v)=\omega(\gamma(v)^\dagger\gamma(v))$,
+using the Jordan--Wigner convention in any interval
+containing its support. The square is independent of
+the choice of interval. The square root of $F_\omega$
+is a seminorm bounded by $\sqrt2\|v\|$, by the
+anticommutation relations. This extends the form
+continuously to all square-summable columns.
+
+For any decomposition
+\[
+      H_-=(|H|-H)/2=\sum_l\widehat u_l\widehat u_l^*
+\]
+in Fourier coordinates, with $\sum_l\|u_l\|^2<\infty$,
+we have
+\begin{equation}\label{e:energy}
+               \cE(\omega)=\frac12\sum_l F_\omega(u_l).
+\end{equation}
+Indeed the finite identity of \cite[Section 5]{Crossings}
+gives the average over translates with the columns
+compressed to $[1,N]$. For a finitely supported
+column the limit of this average is its full
+$F_\omega$ by stationarity. The square root of
+the average is again a seminorm bounded by
+$\sqrt2\|u_l\|$, since the sum over all translates
+of the squared compressed norms is $N\|u_l\|^2$.
+Use approximation and dominated convergence for
+\eqref{e:energy}. For a Gaussian reference state
+of covariance $J$, $F_\omega(u)=u^*(I-\ii J)u$.
+
+\subsection{Analytic symbols with crossings}
+
+Put $L=\log(1/\eps)$, $\eps\downarrow0$.
+Use the smooth sign $S_\eps$ from
+\cite[Section 2]{Crossings}, now joining the
+sorted pairs within each node at width
+$w=\eps^{\max(b^+,b^-)}$. At a self-conjugate
+node take conjugate-real frames there. At a
+non-self-conjugate pair of nodes choose frames
+at one and the reflected conjugates at its partner,
+matching the pairing. The interpolation in each
+two-plane is a Hermitian involution with diagonal
+entries $h(t/w),-h(t/w)$ and off-diagonals
+$\ii k(t/w),-\ii k(t/w)$, where $h,k$ are real
+smooth odd and even functions with $h^2+k^2=1$
+and $h(t)=\operatorname{sgn}t$ for $|t|\ge1$.
+Here $t$ denotes local momentum displacement.
+This ensures the required sign reversal under
+conjugate reflection and introduces no coupling
+between different momenta. The covariance
+$J=\ii S_\eps$ is therefore a convolution.
+By the derivative bounds at these widths,
+all at least $\sqrt\eps$, its cell entries satisfy
+\begin{equation}\label{e:rapid}
+             \|J_{ij}\|_{\op}
+                \le C_M(1+\sqrt\eps\,|i-j|)^{-M}
+                           \qquad(M\ge1).
+\end{equation}
+Use integration by parts on the circle. The sign
+on a branch of order $z$ is unchanged outside
+$|t|\le\eps^{1/(z+1)}$, and nonvanishing and
+even-order branches are unchanged throughout.
+
+Use the stationary isometry of Theorem~\ref{t:half}.
+For any fixed $0<\alpha<1$ the memory obeys
+\begin{equation}\label{e:mom}
+       \log\tr\rho^\alpha
+               =\Pa(1/\alpha-\alpha)L+o(L).
+\end{equation}
+In fact \cite[Theorem 3.1]{Crossings} evaluates
+half the sum of
+$\log(q(s)^\alpha+(1-q(s))^\alpha)$ over the
+crossing singular values, with each pair of
+width $w$ contributing
+$(1/\alpha-\alpha)\log(1/w)/24$. Its proof uses
+only the individual widths and orthonormal frames,
+so it applies unchanged to the local pairing.
+The possible odd multiplicity at one changes the
+answer by at most $\tfrac12(1-\alpha)\log2$.
+
+Fix $s>2\Pa+2\sqrt{\Pa}$ and
+$D=\lceil \eps^{-s}\rceil$. Retain up to $D$ of the
+largest eigenvalues of $\rho$, using eigenvectors
+of definite parity, and omit also any below
+$\eps^{s+3}$. For the resulting $P$,
+\[
+      h\ge\eps^{s+3},\qquad
+      \tau\le D\eps^{s+3}
+                     +D^{-(q-1)}(\tr\rho^{1/q})^q
+                                     \qquad (q>1).
+\]
+The tail bound follows by writing each omitted
+probability as its $1/q$ power times the remaining
+power and bounding the latter by the power sum
+and the rank. With $q=s/(2\Pa)$ if $\Pa>0$ or
+$q$ large otherwise, we have
+$-(q-1)s+(q^2-1)\Pa<-1$.
+Hence $\tau\le\eps^{1+4\xi}$ for some fixed
+$0<\xi<1/4$ and small enough $\eps$. Take
+$n=\lceil\eps^{-1/2-\xi}\rceil$. By \eqref{e:rapid},
+\eqref{e:disjoint} is at most
+\[
+ C_M\sum_{r>n} (r-n)(1+\sqrt\eps\,r)^{-M}
+            \le C'_M\eps^{-1+\xi(M-2)}\qquad(M>2)
+\]
+using the trace norm of each cell block. Choose
+$M$ large. We obtain \eqref{e:mix} with $\delta=o(1)$
+and $n\sqrt\tau=o(1)$. Apply Theorem~\ref{t:round}.
+
+
+Use the columns of \cite[Lemma 5.1]{Crossings}
+in \eqref{e:energy}. We recall the properties and
+the scales. The columns are smooth pieces of the
+negative spectral square root, taken in analytic
+frames near a zero on dyadic frequency intervals
+$|t|\asymp R_l^{-1}$. On an order-$z$ branch take
+$a_l^2=R_l^{-1-z}$, using unit scale and size for
+the fixed smooth pieces. Thus
+\[
+ \sum_l R_l a_l^2<\infty,\qquad \|u_l\|\le C a_l,\qquad
+ \|\mathbf1_{|j|>U R_l}u_l\|\le C_M a_l U^{-M}
+                                  \quad(U\ge1).
+\]
+Discard columns meeting the sign adjustment
+intervals $|t|\le\eps^{1/(1+z)}$ on their
+respective vanishing branches. Their total
+$a_l^2$ is $O(\eps)$ by dyadic summation. Each
+surviving column has $R_l\le C\eps^{-1/2}$ and
+$F_\omega(u_l)=0$. Truncate it to $v_l$ on
+$|j|\le\eps^{-\xi}R_l$, of length $k\le C n$.
+By \eqref{e:round} and $(1-4\tau)^{-k}\le2$
+eventually, using the seminorm estimate twice,
+\[
+        F_{\omega'}(u_l)\le
+           C_M a_l^2(\eps^{2M\xi}+\eps^{-\xi}R_l\tau).
+\]
+For a discarded column use $F_{\omega'}(u_l)\le
+2\|u_l\|^2$. Summing with $2M\xi\ge1$ proves
+$\cE(\omega')\le C_s\eps$. By the last part of
+Theorem~\ref{t:round},
+$\eunif(\lceil\eps^{-s}\rceil)\le C_s\eps$.
+Use monotonicity and let $s$ decrease to
+$2\Pa+2\sqrt{\Pa}$, proving Theorem~\ref{t:general}.
+For the critical Ising symbol the only node is at
+zero with two opposite first-order branches,
+since its odd-even entry is $-2\ii(1-\ee^{-\ii\theta})$
+up to choice of shift convention. This gives
+$A=\Pa=1/48$ and the first assertion of
+Theorem~\ref{t:ising}.
+\qed
+
+\subsection{A fixed noncritical Ising field}
+
+Use $J=\ii\operatorname{sgn} H$ without modification.
+It is analytic and its entries are exponentially
+decreasing in displacement, at constants depending
+on the field. Indeed the spectrum is separated
+from zero and the spectral projections extend
+analytically to a strip by the contour formula.
+The same holds for the matrix square root of
+$H_-$ on the negative subspace, extended by zero
+on the positive one. Its columns give a fixed
+finite list in \eqref{e:energy}, with exponential
+tails and $F_\omega(u_l)=0$ for the stationary
+reference of Theorem~\ref{t:half}.
+
+For the memory eigenvalues the tail after $D$
+largest entries satisfies, by
+\cite[Section 4]{Bond},
+\[
+      \tau_{\rm tail}(D)=\exp(-(c+o(1))(\log D)^2),
+                     \qquad c=6a/\pi^2.
+\]
+Indeed the memory in Theorem~\ref{t:half} has
+the same occupation law used there with at most
+a fixed number of additional fair bits, which
+only multiply ranks by a constant. Retain as
+before at most $D$ leading entries, omitting any
+below $\exp(-2c(\log D)^2)$. The tail still has
+the displayed asymptotic. Take
+$n=\lceil(\log D)^3\rceil$. The trace norm in
+\eqref{e:disjoint} is $O(\exp(-c_g n))$ by
+exponential entry decay for some $c_g>0$. Thus
+\eqref{e:small} holds, and truncating the energy
+columns at radius $n$ as above gives
+\[
+        \eunif(D)\le C_g(n\tau+\exp(-c'_g n)).
+\]
+
+For the reverse inequality note that every
+stationary isometry of size at most $D$ gives
+on $N$ sites a mixture of pure open matrix
+product states of bond at most $D$. Diagonalize
+the input density matrix and resolve the output
+memory in any orthonormal basis. In particular
+the limiting energy from an injective tensor,
+by Section~\ref{s:transfer}, is at least the
+optimal thermodynamic energy at open bond $D$.
+Use \cite[Theorem 1.1]{Bond} to conclude
+Theorem~\ref{t:ising}.
+\qed
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Crossings} Jason Gray mathematics programme,
+\emph{Finite entanglement scaling at Fermi crossings},
+companion manuscript, \path{fermi-cuts.tex}.
+\bibitem{Lower} Same programme,
+\emph{The rank cost of all Fermi crossings},
+\path{../incidence/critical-symbols.tex}.
+\bibitem{Bond} Same programme,
+\emph{Optimal energy density at bounded matrix product bond},
+\path{bond-energy.tex}.
+\bibitem{Rare} Same programme,
+\emph{Rare Schmidt sectors at every scale of a critical Ising chain},
+\path{../incidence/critical-lower.tex}.
+\bibitem{Spin} Same programme,
+\emph{An entropy identity across the cuts of a spin chain},
+\path{spin-cuts.tex}.
+\bibitem{Pollmann} F.~Pollmann, S.~Mukerjee,
+A.~M.~Turner and J.~E.~Moore,
+\emph{Theory of finite-entanglement scaling at
+one-dimensional quantum critical points},
+Phys.\ Rev.\ Lett.\ \textbf{102}, 255701 (2009),
+\href{https://arxiv.org/abs/0812.2903v2}{arXiv:0812.2903v2}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,656 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.95in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\setlength{\emergencystretch}{1.5em}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\E}{\mathbb E}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\gain}{\mathcal G}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle #1|}
+\title{Clifford relations from the defect in entropy gain\\
+\large Polynomial memory lower bounds for squashing at half a bit}
+\author{Jason Gray mathematics programme}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+At coherence $2/\pi$ a dephased Bell pair has squashed
+entanglement half a bit. We prove that additive error
+$\eps$ requires quantum memory of dimension at least
+$\eps^{-c}$ for an absolute $c>0$, even with unlimited
+classical flags. In fact the top eigenvalue of the
+memory state, averaged over flags, is $O(\eps^c)$.
+Near equality in a two-site entropy comparison forces
+approximate anticommutation along a modular orbit.
+A change of variables turns the scalar extremal law
+into a convolution identity, resolving order
+$\log(1/\eps)$ distinct generators. We control errors
+in the norm weighted by the given state and use
+short products of the generators to bound its top
+eigenvalue.
+\end{abstract}
+
+\section{The statement}
+
+Use natural logarithms. Put $t_*=2/\pi$ and
+\[
+     \rho_*=\tfrac12\big(\ket{00}\bra{00}+\ket{11}\bra{11}
+                +t_*\ket{00}\bra{11}+t_*\ket{11}\bra{00}\big).
+\]
+For every finite extension $\omega_{ABE}$ of this state
+one has $\tfrac12 I(A:B\mid E)\ge(\log 2)/2$, with the
+lower bound an infimum by \cite[Theorems 1.1--1.2]{M}.
+Here $I(A:B\mid E)=S(AE)+S(BE)-S(E)-S(ABE)$ in terms
+of von Neumann entropy. We shall bound the quantum
+memory needed to approach the infimum.
+
+\begin{theorem}\label{t:main}
+Suppose the memory includes a classical flag $a$
+with probabilities $p_a$ and conditional quantum memory
+states $\tau_a$. If
+\[
+              \tfrac12 I(A:B\mid E)_\omega
+                              \le \tfrac12\log2+\eps ,
+\]
+then, for absolute $c,C>0$,
+\[
+                  \sum_a p_a\|\tau_a\|_{\op}\le C\eps^c .
+\]
+\end{theorem}
+
+A single flag value allows an arbitrary quantum
+extension. The result also holds with arbitrarily
+many flags in a finite extension. In particular the
+average conditional entropy of the memory satisfies
+\[
+   \sum_a p_a S(\tau_a)\ \ge\ -\log\sum_a p_a\|\tau_a\|_{\op}
+                           \ \ge\ c\log(1/\eps)-\log C .
+\]
+If each flag uses dimension at most $D$, this forces
+$D\ge C^{-1}\eps^{-c}$. For comparison, nonattainment
+in finite dimension for all strictly intermediate
+coherences was proved in \cite{AS}, and the general
+dimension lower bound of \cite{SM} is polynomial
+in $\log(1/\eps)$ at fixed local dimension.
+
+\paragraph{Conventions.}
+All unspecified constants are absolute. Lowercase
+$c$ denotes a sufficiently small positive constant,
+and $C$ a sufficiently large one. Their values can
+change between estimates. It suffices to work with
+$0<\eps$ sufficiently small. Set $L=\log(1/\eps)$.
+For a state $R$ use the norm
+\[
+          \|X\|_R=(\tr R X^\dagger X)^{1/2}
+                           =\|X\sqrt R\|_{\HS}.
+\]
+For a reflection $V=V^\dagger$, $V^2=I$, use
+\[
+         \cD_V(R)=(R+VRV)/2,\qquad
+         \gain(R,V)=S(\cD_V(R))-S(R)=D(R\Vert\cD_V(R)),
+\]
+where $D$ is quantum relative entropy.
+
+\section{Reduction and two defects}
+
+Given the eigenvalues $r_i$ of $R$, use an orthonormal
+eigenbasis and form the probability measure
+\begin{equation}\label{e:mu}
+   \mu=\sum_{i,j:r_i+r_j>0}
+           \tfrac{r_i+r_j}2 |V_{ij}|^2
+             \delta_{2\sqrt{r_i r_j}/(r_i+r_j)}.
+\end{equation}
+Its mean is $\tr(\sqrt R V\sqrt R V)$. We use
+\cite[Theorem 2.1 and Section 6]{M}, which give
+\begin{align}
+   \gain(R,V)&\le \Psi(\mu)
+       =\tfrac12\int_0^\infty
+           \frac{u}{\sqrt{1+u^2}}\log\big((1+u^2)F_\mu(u)\big)\,du,
+             \label{e:gain}\\
+   F_\mu(u)&=\int_{[0,1]}\frac{d\mu(s)}{u^2+s^2}.\notag
+\end{align}
+For $\mu_*$ the law of the cosine of a uniform angle
+on $[0,\pi/2]$,
+\[
+    F_*(u)=F_{\mu_*}(u)=\frac{1}{u\sqrt{1+u^2}},\qquad
+    \Psi(\mu_*)=\tfrac12\log2 .
+\]
+The tangent inequality used there has an exact
+remainder. With $q(u)=F_\mu(u)/F_*(u)$ it gives
+\begin{align}
+   \tfrac12\log2-\tfrac\pi4\Big(\int s\,d\mu-t_*\Big)
+                 -\Psi(\mu)
+     &=\tfrac12\int_0^\infty\frac{u}{\sqrt{1+u^2}}\,
+                (q(u)-1-\log q(u))\,du .\label{e:def}
+\end{align}
+Indeed the linear term integrates using
+$\int_0^\infty s^2/(u^2+s^2)\,du=\pi s/2$.
+
+\paragraph{The state with flags.}
+We give the reduction explicitly to allow arbitrary
+input states across the branches. Purify the normalized
+branch at each positive-mass $a$ in the form
+\[
+                 \ket{00}v_{0,a}+\ket{11}v_{1,a},
+              \qquad v_{i,a}\in E_a\otimes F_a .
+\]
+This is possible by support of $\rho_*$. The vectors
+include the amplitudes, so their squared norms sum to
+one. Write $\sigma_{i,a}^Z$ for the possibly
+unnormalized partial state of $v_{i,a}$ on $Z=E_a,F_a$.
+Form
+\[
+   R_{a,Z}=\sigma_{0,a}^Z\oplus\sigma_{1,a}^Z,\qquad
+   R=\bigoplus_{a,Z}\tfrac12 p_a R_{a,Z}.
+\]
+On each block let $V$ swap the two summands, and
+let $P$ be $+I$ on the first and $-I$ on the second.
+Then $PR=RP$ and $PV=-VP$.
+
+In each branch, $S(AE_a)=S(BE_a)=S(R_{a,E_a})
+=S(R_{a,F_a})$, by the classical label and the
+Schmidt decomposition. Also
+$S(\cD_V(R_{a,Z}))=\log2+S(\sigma_{0,a}^Z+\sigma_{1,a}^Z)$.
+Consequently
+\[
+        \gain(R,V)=\log2-\tfrac12 I(A:B\mid E)
+                                \ge\tfrac12\log2-\eps .
+\]
+For each branch the sum over the two memories of
+$\tr(\sqrt{\sigma_{0,a}^Z}\sqrt{\sigma_{1,a}^Z})$
+is at least $2|\langle v_{0,a},v_{1,a}\rangle|$.
+Indeed expand in the Schmidt bases of the two vectors
+and bound the product of two overlap moduli by half
+the sum of their squares, as in \cite[Lemma 1]{AS}.
+Averaging over branches, the mean of \eqref{e:mu}
+is therefore at least $t_*$. Thus
+\begin{equation}\label{e:two}
+  0\le\Psi(\mu)-\gain(R,V)\le \eps,\qquad
+  \int_0^\infty\frac{u}{\sqrt{1+u^2}}(q-1-\log q)\,du\le 2\eps .
+\end{equation}
+We prove that for any such $R,V,P$ decomposed into
+common blocks $b$ with normalized states $R_b$ and
+probabilities $p_b$,
+\begin{equation}\label{e:goal}
+                      \sum_b p_b\|R_b\|_{\op}\le C\eps^c .
+\end{equation}
+This suffices by $\|\tau_a\|_{\op}\le2\|R_{a,E_a}\|_{\op}$
+and $p_{(a,E_a)}=p_a/2$. We may assume $R>0$ by replacing
+each normalized block by its mixture with an arbitrarily
+small proportion of its normalized identity. The defect
+bounds persist with $2\eps$ in place of $\eps$ by
+continuity, using \eqref{e:def} and continuity of
+$\Psi$ for weak convergence \cite[Section 4]{M}. This
+does not affect $V,P$, and the asserted estimate follows
+by a limit.
+
+\section{Resolving the modular frequencies}
+
+For positive definite $R$ put $V(t)=R^{\ii t}V R^{-\ii t}$.
+We need control on a whole interval of times.
+Let $\nu$ be the symmetric probability law
+\[
+     \nu=\sum_{i,j}\tfrac{r_i+r_j}2 |V_{ij}|^2
+                       \delta_{\log(r_i/r_j)} .
+\]
+Then $\mu$ is the image of $\nu$ under $s=\sech(x/2)$.
+The symmetric law giving $\mu_*$ is
+$d\nu_*(x)=(2\pi)^{-1}\sech(x/2)\,dx$, by substitution.
+Use the Fourier convention
+$\widehat\nu(t)=\int e^{\ii tx}d\nu(x)$.
+In particular
+\begin{equation}\label{e:scalar}
+          \tfrac12\tr R\{V(t),V(s)\}
+                              =\widehat\nu(t-s)
+\end{equation}
+with $\{X,Y\}=XY+YX$.
+
+\begin{lemma}\label{l:freq}
+Assume \eqref{e:two}. For $0\le w\le L/4$ and
+$|t|\le c L$ one has
+\[
+       \nu\{|x|\ge w\}\le C(e^{-w/2}+\eps^c),\qquad
+       |\widehat\nu(t)-\widehat\nu_*(t)|\le C\eps^c .
+\]
+\end{lemma}
+\begin{proof}
+Put $H(w)=\int \tanh((w-x)/2)\,d\nu(x)$, and
+define $H_*$ likewise. For $w>0$ set $u=1/\sinh(w/2)$.
+Symmetry gives
+\[
+   H(w)=\int\frac{\sinh w}{\cosh w+\cosh x}\,d\nu(x)
+        =\coth(w/2)(1-u^2 F_\mu(u))
+        =\coth(w/2)-u q(u).
+\]
+Here $u^2/(u^2+\sech^2(x/2))=(1+\cosh x)/
+(\cosh w+\cosh x)$. In particular
+$H_*(w)=\coth(w/2)-1/\sinh(w/2)=\tanh(w/4)$.
+Since $(u/\sqrt{1+u^2})|du|=\tfrac12u^2\,dw$,
+\eqref{e:two} controls the difference. Put $W=L/4$.
+By Cauchy--Schwarz, using
+$(q-1)^2\le2(q+1)(q-1-\log q)$ for $q>0$ and
+$q\le\sqrt{1+u^2}/u=\cosh(w/2)$,
+\[
+   \int_0^W|H-H_*|\,dw
+     \le C\sqrt{\eps}\left(\int_0^W (1+q)\,dw\right)^{1/2}
+     \le C\eps^{1/3}.
+\]
+By monotonicity, averaging over $[w-1,w]$ for
+$1\le w\le W$ gives $1-H(w)\le C(e^{-w/2}+\eps^{1/3})$.
+The first assertion follows from
+$\nu\{x\ge w\}\le1-H(w)$ and symmetry.
+
+Now $H'=K*\nu$ with $K(x)=\tfrac12\sech^2(x/2)$.
+Both $H'$ and $H_*'$ are nonnegative with integrals
+outside $[-W,W]$ of order $O(\eps^{1/8})$ by the
+last bound and oddness. Integrate the Fourier transform
+of $H'-H_*'$ by parts on $[-W,W]$. Including the
+boundary terms gives
+\[
+  |\widehat K(t)(\widehat\nu(t)-\widehat\nu_*(t))|
+                     \le C(\eps^{1/8}+|t|\eps^{1/3}).
+\]
+By the beta integral with $z=e^x$ and the gamma
+reflection formula, $\widehat K(t)=2\pi t/\sinh(\pi t)$,
+with the continuous value at zero. This proves the
+claim after decreasing $c$.
+\end{proof}
+
+\section{The defect in two-site mixing}
+
+We first quantify the modular consequence of nearly
+preserving relative entropy. This form follows
+directly from compression of resolvents.
+
+\begin{lemma}\label{l:dpi}
+Let $A,B>0$ be states with $B\ge A/2$, and
+$A_0=\cD_U(A), B_0=\cD_U(B)$ for a reflection $U$.
+If
+\[
+        D(A\Vert B)-D(A_0\Vert B_0)\le C\eps ,
+\]
+then uniformly for $|t|\le c L$,
+\[
+     \|B^{\ii t} A^{-\ii t}-B_0^{\ii t}A_0^{-\ii t}\|_A
+                                          \le C'\eps^c .
+\]
+\end{lemma}
+\begin{proof}
+On the Hilbert--Schmidt space let
+$\Delta X=BXA^{-1}$. On the subspace commuting
+with $U$ set $\Delta_0 X=B_0 X A_0^{-1}$.
+These operators are positive definite. The map
+\[
+             J(X\sqrt{A_0})=X\sqrt A,\qquad XU=UX,
+\]
+is an isometry from the latter space to the former
+and $J^\dagger\Delta J=\Delta_0$. Indeed the
+norm squares use $\tr A X^\dagger X=\tr A_0 X^\dagger X$,
+and the quadratic forms use $\tr B XX^\dagger=
+\tr B_0 XX^\dagger$.
+Write $\xi=\sqrt A,\xi_0=\sqrt{A_0}$, so $J\xi_0=\xi$.
+Then
+\[
+  \langle\xi,-\log\Delta\,\xi\rangle=D(A\Vert B),\qquad
+  \langle\xi,\Delta\xi\rangle=1,\qquad
+  \langle\xi,\Delta^{-1}\xi\rangle=\tr A^2 B^{-1}\le2 .
+\]
+The same holds with subscript zero.
+Set $D_x=(\Delta+x)^{-1}\xi-J(\Delta_0+x)^{-1}\xi_0$.
+Expanding its weighted square gives
+\[
+ \|(\Delta+x)^{1/2}D_x\|_{\HS}^2
+  =\langle\xi,(\Delta+x)^{-1}\xi\rangle-
+              \langle\xi_0,(\Delta_0+x)^{-1}\xi_0\rangle .
+\]
+Integrate over $x>0$ using the integral for the
+logarithm to obtain
+$\int_0^\infty x\|D_x\|_{\HS}^2\,dx\le C\eps$.
+
+For $x\le1$, the inverse moment bounds give
+$\|D_x\|_{\HS}\le C x^{-1/2}$ by
+$(a+x)^{-2}\le1/(a x)$. For $x\ge1$, subtract the
+common term $\xi/x$, then use the first moments
+and $(1/(a+x)-1/x)^2\le a/x^3$ to get $C x^{-3/2}$.
+Integrating these bounds on the tails, and using
+Cauchy--Schwarz with weight $x$ on
+$[\eps,1/\eps]$, yields
+$\int_0^\infty \|D_x\|_{\HS}\,dx\le C\sqrt{\eps L}$.
+
+For $a,b>0$ and $z=\ii t$ one has
+\[
+       a^z-b^z=-\frac{\sin(\pi z)}{\pi}
+           \int_0^\infty x^z
+                 \Big(\frac1{a+x}-\frac1{b+x}\Big)\,dx .
+\]
+This follows from the beta integral for $-1<\Re z<0$
+and continuation to $\Re z=0$. Apply the identity by
+spectral decomposition, subtracting $b=1$ on both
+spaces. It bounds
+$\|\Delta^{\ii t}\xi-J\Delta_0^{\ii t}\xi_0\|_{\HS}$
+by $Ce^{\pi|t|}\sqrt{\eps L}$. This is the stated
+estimate by the definitions.
+\end{proof}
+
+\begin{lemma}\label{l:car}
+Under \eqref{e:two}, for all $t,s$ with $|t-s|\le cL$,
+\[
+       \|\{V(t),V(s)\}-2\widehat\nu(t-s)I\|_R\le C\eps^c .
+\]
+\end{lemma}
+\begin{proof}
+On two copies put
+\[
+    A=R\otimes R,\qquad W_\pm=(V\otimes I\pm P\otimes V)/\sqrt2,
+      \qquad B=\cD_{W_+}(A).
+\]
+These are anticommuting reflections. The two gains
+from $A$ are equal by conjugation by $I\otimes P$.
+The two dephasings commute, and their product projects
+onto the common commutant of $V\otimes I,P\otimes V$.
+Thus on $A$ the result is $\cD_V(R)^{\otimes2}$,
+as in \cite[Lemma 2.2]{M}. Moreover the law
+\eqref{e:mu} for either $W_\pm$ on $A$ is the
+original $\mu$. To see this take an eigenbasis for
+$R$ diagonalizing $P$ as well. The two summands
+have disjoint supports in matrix entries by the
+first site's parity, and the unchanged site's
+eigenvalues sum to one in the formula.
+The log-ratio law is likewise $\nu$.
+
+Writing $U=W_-$, use the notation of Lemma~\ref{l:dpi}.
+Then $B_0=\cD_{W_+}(A_0)$ and
+\[
+    D(A\Vert B)-D(A_0\Vert B_0)
+         =2\gain(A,W_+)-2\gain(R,V)
+         \le 2\Psi(\mu)-2\gain(R,V)\le2\eps .
+\]
+Put $X=B^{\ii t}A^{-\ii t}$ and $Y=B_0^{\ii t}A_0^{-\ii t}$
+for $|t|\le cL$. Both are unitaries and
+$\|X-Y\|_A\le C\eps^c$ by Lemma~\ref{l:dpi}.
+
+We detail how to multiply errors on the right.
+For $Z=U$ or $Z=A^{\ii t}W_+A^{-\ii t}$ the law
+$\nu$ is the same. If $\|D\|_{\op}\le C$ and
+$\|D\|_A\le C\eps^\beta$ for any fixed $\beta>0$,
+then $\|DZ\|_A\le C'\eps^{\beta'}$ for some
+$\beta'>0$. Indeed choose a smooth cutoff $\chi$
+equal to one on $[-1,1]$ and zero off $[-2,2]$.
+In an eigenbasis with eigenvalues $a_i$ of $A$ put
+\[
+          Z'_{ij}=Z_{ij}\chi(\log(a_i/a_j)/w)
+\]
+with $w=c_\beta L$, $c_\beta>0$ sufficiently small.
+By Lemma~\ref{l:freq} and symmetry of the squared
+entries, $\|Z-Z'\|_A^2\le C(e^{-w/2}+\eps^c)$.
+Also $\|A^{-1/2} Z' A^{1/2}\|_{\op}\le C e^{2w}$.
+Indeed $e^{-x/2}\chi(x/w)$ has Fourier transform
+of $L^1$ norm at most $Cwe^w$ for $w\ge1$, by
+integrating by parts twice for frequencies above
+one in modulus. Fourier inversion expresses the
+matrix as an integral of $A^{\ii y}ZA^{-\ii y}$
+with those coefficients up to normalization.
+Thus $\|DZ'\|_A\le Ce^{2w}\|D\|_A$, proving the claim.
+
+Now $M=X^\dagger W_+X=A^{\ii t}W_+A^{-\ii t}$
+since $B$ commutes with $W_+$. The reflection
+$N=Y^\dagger W_+Y$ anticommutes with $U$ since
+$Y$ commutes with $U$. From
+\[
+               Y(M-N)=(Y-X)M+W_+(X-Y)
+\]
+and the right multiplication estimate we obtain
+$\|M-N\|_A\le C\eps^c$. Apply the estimate again
+to obtain $\|\{M,U\}\|_A\le C\eps^c$. But
+\[
+          \{M,U\}=\tfrac12(H\otimes I-I\otimes H),
+                         \qquad H=\{V(t),V\} ,
+\]
+by oddness under $P$. Its squared norm is half
+the variance of $H$ under $R$. This proves the
+claim with $s=0$ by \eqref{e:scalar}. Conjugation
+by $R^{\ii s}$ gives the general case.
+\end{proof}
+
+\section{A family with bounded change of state}
+
+We construct many generators whose products can be
+tested in $\|\cdot\|_R$. The spectral shape supplies
+a uniform spacing in time. Smoothing in time keeps
+the cost per multiplication bounded independently
+of $L$.
+
+\begin{lemma}\label{l:gen}
+Under \eqref{e:two} and the conditions above there
+are $N=\lfloor c_1 L\rfloor$ Hermitian matrices $A_j$
+respecting all the given blocks, with
+\begin{align}
+      \|A_j\|_{\op}+\|R^{-1/2} A_j R^{1/2}\|_{\op}&\le C,
+                                                  \label{e:norm}\\
+      \|\{A_i,A_j\}-2\delta_{ij}I\|_R&\le C\eps^{c_2}.
+                                                  \label{e:ac}
+\end{align}
+Here $c_1,c_2>0$ are absolute and we may decrease
+$c_1$ without changing the other constants.
+\end{lemma}
+\begin{proof}
+Write $\varphi(t)=(2\pi)^{-1/2}e^{-t^2/2}$ and choose
+a large absolute $h$. For $1\le j\le N$ set
+\[
+           B_j=\int_\R \varphi(t-jh)V(t)\,dt .
+\]
+These Hermitian matrices have norm at most one.
+For the second norm in \eqref{e:norm}, the entries
+of $R^{-1/2}B_j R^{1/2}$ in the eigenbasis of $R$
+are those of $V(jh)$ multiplied by
+$e^{-x^2/2-x/2}$ at $x=\log(r_i/r_l)$ for entry
+$(i,l)$. As this multiplier has integrable Fourier
+transform its action on operator norm is bounded
+by Fourier inversion as in Lemma~\ref{l:car}.
+
+For each pair $i,j$ the matrix $\{B_i,B_j\}/2$
+differs in $\|\cdot\|_R$ by at most $C\eps^{c_2}$
+from $G_{ij} I$, where
+\[
+        G_{ij}=\int_\R e^{\ii(i-j)hx}e^{-x^2}\,d\nu_*(x).
+\]
+Indeed integrate Lemma~\ref{l:car} and then use
+Lemma~\ref{l:freq}, choosing $c_1$ so small that
+the time differences outside the allowed range
+have Gaussian probability $O(e^{-cL^2})$.
+The product of the two Fourier transforms of the
+Gaussian windows gives the stated integrand.
+
+The real symmetric matrix $G$ has a constant
+diagonal $g_0>0$ and off-diagonal entries bounded
+by $C/(h^2(i-j)^2)$ by two integrations by parts
+against the smooth density. Fix $h$ such that the
+sum of absolute off-diagonal entries in each row
+is at most $g_0/2$. Thus $G^{-1/2}$ exists and
+has bounded absolute row sums, by applying the
+binomial power series in the maximum absolute
+row sum norm to $G/g_0-I$. Set
+$A_i=\sum_j (G^{-1/2})_{ij}B_j$. The two bounds
+follow from these row sums and $G^{-1/2}GG^{-1/2}=I$.
+\end{proof}
+
+\section{Short products force small eigenvalues}
+
+We give the final argument as a separate estimate on
+matrices. Its conclusion concerns concentration of a
+state, even when that state is far from the normalized
+identity.
+
+\begin{lemma}\label{l:short}
+For every $B\ge2$ there exist $c>0$ and $K>0$ such
+that for all sufficiently large $N$ the following holds.
+Let $R>0$ be a state and let $A_1,\ldots,A_N$ be
+Hermitian matrices with
+\[
+   \|A_i\|_{\op},\,\|R^{-1/2}A_i R^{1/2}\|_{\op}\le B,
+     \qquad \|\{A_i,A_j\}-2\delta_{ij}I\|_R\le e^{-KN}.
+\]
+Then $\|R\|_{\op}\le e^{-cN}$.
+\end{lemma}
+\begin{proof}
+Write $\lambda=\|R\|_{\op}$ and let $v$ be a unit
+eigenvector at $\lambda$. We may assume $\lambda\ge e^{-N}$.
+For $S\subseteq[N]$ use $A_S$ for the word in
+increasing order, $A_\varnothing=I$, and
+$a_S=\langle v,A_Sv\rangle$.
+
+\paragraph{Word errors.}
+Every word of length at most $2N$ on $v$ can be
+reduced to its signed increasing word by at most
+$O(N^2)$ adjacent exchanges and removals of squares.
+Each step introduces norm error at most
+\[
+                 B^{2N}e^{-KN}/\sqrt\lambda .
+\]
+Indeed for a relation error $E$ between words
+$X,Y$ bound
+\[
+ \|XEYv\|\le\|X\|_{\op}\,\|E\sqrt R\|_{\HS}
+               \|R^{-1/2}Y\sqrt R\|_{\op}/\sqrt\lambda .
+\]
+Also let $C_i$ be obtained by clipping the spectrum
+of $A_i$ to $[-1,1]$. Since
+$(C_i-A_i)^2\le(A_i^2-I)^2$ by scalar comparison,
+the same single-step estimate applies when replacing
+all letters by $C_i$ from left to right. On the
+left all clipped factors have norm at most one,
+and on the right the original factors remain.
+Choose $K$ sufficiently large depending on $B$,
+so that the total error in either use is at most
+$\eta=e^{-20N}$. In particular
+\begin{equation}\label{e:gram}
+   \big|\langle A_Sv,A_T v\rangle-\sigma_{ST}
+                    a_{S\triangle T}\big|\le\eta,
+          \qquad \sigma_{ST}\in\{1,-1\}.
+\end{equation}
+Here and below the signs are those of sorting
+the words in exact Clifford relations. We have
+$\|A_Sv\|^2\le1+\eta$ and
+$|\bar a_S-(-1)^{|S|(|S|-1)/2}a_S|\le\eta$
+by reversing the word.
+
+\paragraph{A square sum with a sign.}
+For $0<z\le1$ consider the ordered product
+\[
+   \left\langle v\otimes v,\,
+        \prod_{j=1}^N(I+\ii z C_j\otimes C_j)\,v\otimes v\right\rangle .
+\]
+Its modulus is at most $(1+z^2)^{N/2}$ since each
+$C_j$ is a Hermitian contraction. Expanding the
+product, its value differs from
+$\sum_S(\ii z)^{|S|}a_S^2$ by at most $3\cdot2^N\eta$
+by the clipping estimate. For even $|S|=2l$,
+$\ii^{2l}a_S^2$ differs from $|a_S|^2$ by at most
+$2\eta$ by reversal. For odd $|S|$ the corresponding
+term $\ii^{|S|}a_S^2$ has real part of magnitude at
+most $2\eta$, by the same reversal. Taking real
+parts thus gives
+\[
+    \sum_{S:\,|S|\ \rm even}z^{|S|}|a_S|^2
+                             \le 2(1+z^2)^{N/2}.
+\]
+In particular, for $1\le l\le N/2$, take
+$z^2=2l/N$ to obtain
+\begin{equation}\label{e:sum}
+                  \sum_{|S|=2l}|a_S|^2
+                           \le2\Big(\frac{eN}{2l}\Big)^l .
+\end{equation}
+
+\paragraph{Many nearly independent vectors.}
+Take $k=\lfloor\delta N\rfloor$ for a small constant
+$0<\delta<1/2$ to be chosen. Put $M=\binom Nk$ and
+\[
+             T=\sum_{|S|=k}\ket{A_Sv}\bra{A_Sv}.
+\]
+By \eqref{e:gram}, $\tr T\ge M(1-\eta)$.
+The sum $\tr T^2$ consists of squares of the Gram
+entries. For each fixed difference $S\triangle T'$
+of size $2l$ the number of ordered pairs $S,T'$
+of size $k$ is
+\[
+     \binom{2l}{l}\binom{N-2l}{k-l}
+        \le 4^l \binom{N-l}{k-l}\le M(4k/N)^l .
+\]
+Use \eqref{e:gram} and \eqref{e:sum} to get
+\[
+ \tr T^2\le 2M^2\eta^2+2M+
+             4M\sum_{l=1}^k (2e k/l)^l\le M e^{C k}.
+\]
+For the last estimate use $l!\le l^l$.
+H\"older's inequality on the eigenvalues now gives
+\[
+        (\tr \sqrt T)^2
+              \ge\frac{(\tr T)^3}{\tr T^2}\ge M^2 e^{-C k}.
+\]
+On the other hand Cauchy--Schwarz and the bound on
+changes of state give
+\[
+       (\tr\sqrt T)^2\le\tr R\cdot\tr(R^{-1}T)
+               =\sum_{|S|=k}\|R^{-1/2}A_S v\|^2
+               \le M B^{2k}/\lambda .
+\]
+Hence $\lambda\le B^{2k}e^{Ck}/M$. Since
+$M\ge(N/k)^k$, choosing $\delta$ sufficiently small
+in terms of $B$ proves the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+Use Lemma~\ref{l:gen}, fixing $B$ to dominate its
+norm bounds and $K$ from Lemma~\ref{l:short}.
+The squared errors in \eqref{e:ac} are averages
+with probabilities $p_b$ of the squared errors on
+the blocks under their normalized states $R_b$.
+Thus except on blocks of total weight at most
+$C N^2\eps^{c_2}$, all errors on a block are
+at most $\eps^{c_2/2}$ in $\|\cdot\|_{R_b}$.
+The two operator bounds hold unchanged on every
+block. Take $c_1$ small enough that
+$\eps^{c_2/2}\le e^{-KN}$. On every good block
+Lemma~\ref{l:short} gives
+$\|R_b\|_{\op}\le e^{-cN}\le C\eps^{c'}$.
+On the remaining blocks use the bound one.
+This is \eqref{e:goal}, which proves the theorem.
+\end{proof}
+
+\paragraph{Checks.}
+The companion \path{check_clifford_memory.py}
+tests finite identities underlying the scalar
+law, the resolvent comparison, the two-site
+anticommutator and the signed square sum. The
+bounds as $\eps$ decreases use the proofs above.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{AS}
+R.~G. Ahmed and G. Smith,
+\emph{No cardinality bound for squashed entanglement},
+\href{https://arxiv.org/abs/2609.14031v2}{arXiv:2609.14031v2}.
+\bibitem{M}
+Companion manuscript \path{../clocks/majorana.tex},
+\emph{Squashing a dephased Bell pair. An exact
+formula from anticommuting reflections}.
+\bibitem{SM}
+Companion manuscript \path{../separable/squashing-memory.tex},
+\emph{How much quantum memory does squashing need?}
+\end{thebibliography}
+\end{document}

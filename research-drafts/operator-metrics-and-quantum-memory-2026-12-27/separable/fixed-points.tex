@@ -1,0 +1,1037 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.97in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,allcolors=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\F}{\mathbb F}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Sep}{\operatorname{Sep}}
+\newcommand{\psdr}{\operatorname{rank}_{\rm psd}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\setlength{\emergencystretch}{1em}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\err}{\operatorname{err}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\K}{\mathsf K}
+\newcommand{\N}{\mathbb N}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\vol}{\operatorname{vol}}
+\title{A fixed number of points defeats every computable matrix size\\
+\large Distances, moments and effective extraction of a small corner}
+\author{Jason Gray mathematics programme}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For every finite Schatten exponent other than two, the matrix size
+required to embed a fixed number of points with distortion
+$1+2^{-k}$ eventually exceeds every computable function of $k$.
+The sources may be finite, real and positive, and in the nuclear
+norm one can take multiples of projections. This answers a question
+of Regev and Vidick. The associated compact bodies of distance
+data have exactly the degree of the halting problem for computable
+exponents. We prove a dimension-preserving transfer of information
+from a metric to a tracial model, keeping all pair distances.
+We combine Duman's finite instruction reader with the entangled
+colouring gap of Culf and Mastel. Compactness over \emph{all} traces
+gives an effective accuracy for reading the instructions in matrices,
+even though there is no effective bound on the size of the matrices.
+\end{abstract}
+
+\section{Accuracy as the only growing input}
+
+Write $S_p^d$ for the complex $d$ by $d$ matrices with
+$\|X\|_p=(\Tr |X|^p)^{1/p}$ and ordinary trace, $S_p$ for the
+Schatten ideal on separable Hilbert space. For $D>1$ let $d_p(n,D)$
+be the least $d$ such that every $n$ points of $S_p$ embed
+in $S_p^d$ with distortion at most $D$. After a common scaling
+each target distance must lie between the source distance and
+$D$ times that distance. This number is finite by compactness
+and induction on clusters of coalescing points
+\cite[Section 1]{Size}.
+
+\begin{theorem}\label{t:size}
+There is an absolute integer $n_0$ such that, for every
+$1\le p<\infty$, $p\ne2$, and every total computable
+$f:\N\to\N$, for all sufficiently large $k$,
+\[
+                      d_p(n_0,1+2^{-k})> f(k).
+\]
+One may require real positive semidefinite source matrices of
+finite size, and, for $p=1$, projections times a common scalar.
+Any pointwise bound on the size function computes the halting
+set $\K$.
+\end{theorem}
+
+The question in \cite[p.~4]{RV} asks for a constant number
+of points in $S_1$ giving the lower bound $2^{1/\delta^c}$ for
+distortion $1+\delta$. The theorem implies this for every
+fixed $c>0$, including between dyadic scales by monotonicity.
+Here the configuration can depend on the accuracy. A single
+configuration in some fixed matrix size could of course never
+work. In the complementary direction, \cite{Products} holds
+the distortion fixed and lets the number of points grow.
+At $p=2$ the real span of the differences has dimension at
+most $n-1$. At $p=\infty$ a diagonal matrix of distances
+to the $n$ points suffices.
+
+For a compact set, computation means producing, for each
+requested positive rational accuracy, a finite rational set
+within that Hausdorff distance. Equivalently, on a known
+bounded box one can compute the distance to the set at rational
+points, by testing a sufficiently fine net. For a compact convex
+set one can equally compute the support function on rational
+directions, by approximating the unit sphere by finite nets
+and using separation. We give more details below.
+
+\begin{theorem}\label{t:body}
+Fix a computable $1\le p<\infty$, $p\ne2$, and $n\ge n_0$.
+The compact convex body
+\[
+ \cB_{p,n}=\overline{\left\{
+   (\|X_i-X_j\|_p^p)_{i<j}:\ X_i\in S_p^d,\ d<\infty,\
+                             \max_{i,j}\|X_i-X_j\|_p\le1
+                                    \right\}}
+\]
+has Turing degree exactly $\mathbf 0'$. Its volume has
+the same degree. The least degree of any bound in
+Theorem~\ref{t:size} is $\mathbf 0'$.
+\end{theorem}
+
+The same extraction yields eventual domination for approximation
+of binary quantum correlations in a fixed scenario, including
+arbitrary, possibly nonsynchronous, approximating strategies
+(Section~\ref{s:binary}). The degree of the distance function for
+fixed binary tables and uniform uncomputability of the values of
+a fixed game with varying question weights were already obtained
+by Duman \cite[Corollary 12 and Theorem 17]{Table}.
+The fixed-parameter encoding below uses his work essentially.
+Our use of it requires a computable gap for extracting
+\emph{bounded-size} colourings. The constructive compactness step
+is important for that conclusion.
+
+\section{An effective test with a noneffective matrix size}
+
+A finite tracial model is a finite direct sum of matrix algebras
+with normalized traces weighted by positive numbers summing to one.
+Its size here is the \emph{largest} matrix size. Write
+$\|X\|_{2,\tau}^2=\tau(X^*X)$.
+For named projections $P_i$ put
+\begin{equation}\label{e:loss}
+ \cL=\sum_{(i,j)\in E}\tau(P_iP_j)
+                 +\sum_{C\in\cP}\big\|\sum_{i\in C} P_i-I\big\|_{2,\tau}^2 .
+\end{equation}
+The lists of conflicts $E$ and partitions $\cP$ are finite.
+One may include all the distinct pairs in each partition in
+$E$. Nonnegativity follows from
+$\tau(P_iP_j)=\|P_iP_j\|_{2,\tau}^2$. At loss zero the indicated
+conflicts have product zero and the partitions are orthogonal
+resolutions of the identity, by faithfulness and compression
+to each summand.
+
+For a finite nonempty edge list $\mathcal E$ with multiplicities,
+a $k$-colouring in a projection $Q$ consists here of projections
+$F_{va}$, $1\le a\le k$, partitioning $Q$ at each vertex $v$.
+Its error for $\tau(Q)>0$ is
+\begin{equation}\label{e:err}
+   \err(F)=\frac{1}{|\mathcal E|\,\tau(Q)}
+          \sum_{vw\in\mathcal E}\sum_a\tau(F_{va} F_{wa}).
+\end{equation}
+Use $Q=I$ if no corner is indicated.
+
+\begin{lemma}[Effective extraction]\label{l:extract}
+In addition to $\cL$ allow inequalities $B_j\le0$ given by
+real rational polynomials in real and imaginary parts of
+traces of words in the projections. Suppose in every faithful
+tracial von Neumann model satisfying $\cL=0$ and $B_j\le0$,
+specified self-adjoint rational word polynomials $Q,F_{va}$
+give a $k$-colouring in a projection $Q$, with $\tau(Q)\ge q$
+and error at most $\gamma/4$, for given positive rationals
+$q,\gamma\le1$.
+One can compute $\eta>0$ rational such that a finite tracial model
+of size $d$ with $\cL\le\eta$ and $B_j\le\eta$ yields a colouring
+in a single matrix algebra of size at most $d$ with error
+at most $\gamma/2$.
+\end{lemma}
+
+\begin{proof}
+Let $C\ge1$ be an integer bounding all the operator norms of
+the word polynomials by summing absolute coefficients.
+For a small positive rational $\lambda$ ask for
+\[
+ \tau(Q)>3q/4,\qquad
+ \frac{1}{|\mathcal E|}\sum_{vw,a}\Re\tau(F_{va}F_{wa})
+                               <(\gamma/3)\tau(Q).
+\]
+Ask also that the following defects be less than $\lambda$
+in $\|\cdot\|_{2,\tau}$:
+\[
+ Q^2-Q,\quad F_{va}^2-F_{va},\quad QF_{va}-F_{va},\quad
+ F_{va}F_{vb}\ (a\ne b),\quad \sum_a F_{va}-Q .
+\]
+All hold strictly under the exact hypotheses. We specify
+how small $\lambda$ must be before the moment search.
+
+Round $Q$ at $1/2$ to $P$. The change is at most
+$2\lambda$ by $|x-\mathbf1_{x\ge1/2}|\le2|x^2-x|$
+on the entire real line. Round the first $k-1$ colours in
+order, compressing each $F=F_{va}$ into
+$R=P-\sum_{b<a}P_{vb}$ and rounding $RFR$ there.
+If the previous changes are bounded by $c_b\lambda$,
+then
+\[
+ \|RFR-F\|_{2,\tau}\le h_a\lambda,\qquad
+ h_a=2\left(1+2C+\sum_{b<a}(1+C c_b)\right).
+\]
+Indeed bound $(I-P)F$ and each $P_{vb}F$ separately.
+Thus $c_a=h_a+2(1+(2C+1)h_a)$ suffices, by comparing
+squares before rounding. For the last colour take the whole
+remaining projection and $c_k=3+\sum_{b<k}c_b$.
+The numerator in \eqref{e:err}, averaged over the edges,
+changes by at most $(1+C)\sum_a c_a\lambda$. Take
+$2\lambda\le q/4$ and
+$((1+C)\sum_a c_a+\gamma)\lambda<\gamma q/12$.
+Then $\tau(P)\ge q/2$ and the resulting error is below
+$\gamma/2$. In the renormalized trace on $P$ at least one
+nonzero matrix summand has at most that error.
+
+Now test levels $r$ in increasing order starting large enough
+to include all displayed traces. Use complex moments of words
+of length at most $2r$, bounded in modulus by one, with identity
+moment one, adjoint symmetry, cyclicity and projection relations
+inside all words of admitted length. Require the moment matrix
+on words through length $r$ positive semidefinite, and
+$\cL,B_j\le 1/r$. By real quantifier elimination decide whether
+every feasible moment list satisfies the desired strict inequalities,
+squaring the norm tests. Stop on success and take $\eta=1/r$.
+
+If this never succeeds, a diagonal subsequence of counterexamples
+gives all moments and has some fixed closed failure. The resulting
+positive trace yields bounded left multiplication by each projection,
+since $\|P_i X\|_2^2+\|(1-P_i)X\|_2^2=\|X\|_2^2$ in its
+GNS space. The vector trace extends to the von Neumann closure
+by separate weak continuity. It is faithful there since right
+multiplications commute with the closure and the identity vector
+is cyclic for them. This contradicts the hypothesis.
+Every finite model provides feasible moments at the stopping
+level, proving the lemma.
+\end{proof}
+
+The outer search used all traces. Restricting its hypothesis
+to matrix limits could destroy the argument. The conclusion
+uses finite matrices only \emph{after} the extraction.
+
+\section{One system and a rational address}\label{s:reader}
+
+We use the following three tracial classes. The finite class
+consists of the direct sums above. The matrix limit class uses
+tracial ultraproducts of finite models. The unrestricted class
+uses arbitrary tracial von Neumann algebras with faithful
+normal trace. One may always take the tracial weak closure
+in the last case. Matrix amplifications and positive-trace
+corners with renormalized trace preserve each class. For
+ultraproducts, lift a projection by rounding a self-adjoint
+representative at $1/2$, and compress to the lifts. The two
+trace square null ideals agree in the corner because the
+traces of the lifts are bounded below on an ultrafilter set.
+Conversely, convergence to zero of finitely many defects along
+an ultrafilter gives ordinary finite approximations of any
+requested accuracy. See also \cite[Lemma 2]{Table}.
+
+Here is the particular information needed from the construction
+of Duman \cite[Lemmas 3--5, Section 7 and Corollary 12]{Forced},
+including the word and marginal bookkeeping. We describe it
+to specify exactly what is extracted. The off-diagonal
+multiplication device is from Douglas and Mghirbi \cite{DM}.
+A projection game means a finite list of projection partitions
+and forbidden pairs.
+
+\begin{proposition}\label{p:reader}
+There is a fixed system \eqref{e:loss} with two distinguished
+projections of traces $s,t$. Given any projection game one can
+compute a positive rational $\theta<1$ and self-adjoint rational
+word polynomials for its answer projections and a common unit
+$Q$ such that in each of the three classes the following hold.
+\begin{enumerate}
+\item Every exact solution of the fixed system with
+\[
+                3t-6\theta s+\theta^2\le0
+\]
+gives a solution of the game in $Q$, $\tau(Q)\ge\theta^2/3$,
+by those polynomials.
+\item Every solution of the game gives a solution of the fixed
+system with $3s=\theta$, $3t=\theta^2$. In the finite case
+one matrix suffices if one matrix suffices for the game.
+\end{enumerate}
+The code can be padded to be arbitrarily small.
+\end{proposition}
+
+\begin{proof}
+\textbf{Reading.}
+Index the answers by addresses $0,\ldots,L-1$. Use digits
+$0,1,2,3,4,5,6$ for idle, move right, move left, add, test
+identity and clear, clear, and restart. To add answer $i$
+write $1^i3\,2^i$. Write each partition this way followed by
+$4$, and each forbidden pair followed by $5$. Append $6$.
+Pad on the left with zeros so the length $M$ and code satisfy
+\[
+   0<\theta=\sum_{j=0}^{M-1}d_j16^{-j-1}<1/\max(M,L).
+\]
+Unused addresses can be removed. We recall
+\cite[Section 4.1]{Forced}. Use commuting unitaries $U,V$,
+projections $R,E,S,P_0,\ldots,P_6$ and positive contractions
+$D,B,H,K,C,Z,A$. Impose
+\begin{gather*}
+ [U,E]=[V,R]=[R,E]=[S,R]=[S,E]=0,\\
+ U^*DU=D+\theta I-H,\quad H=RHR,\qquad
+ V^*BV=B+\theta I-K,\quad K=EKE,\\
+ \sum_d P_d=I,\quad [C,P_d]=0,\quad CR=\theta R,\qquad
+ 16C-\sum_d dP_d=Z/2,\quad U^*CU=Z/2+\theta P_6 ,\\
+ U^*SU P_d=V^{h_d}SV^{-h_d}P_d,\qquad
+ h_1=1,\ h_2=-1,\ h_d=0\ \text{otherwise},\\
+ AR=0,\quad AP_4=EP_4,\quad
+ U^*AU P_d=
+ \begin{cases}
+ (A+ES)P_d&d=3,\\
+ 0&d=4,5,6,\\
+ AP_d&\text{otherwise}.
+ \end{cases}
+\end{gather*}
+Taking traces of the $B$ equation and of the $D$ equation
+compressed to $E$ gives
+$\tau(E)\ge\theta$, $\tau(ER)\ge\theta\tau(E)$.
+Write $X_j=U^{-j}XU^j$ for time translation, using
+$(P_d)_j$ for the translated digit projections.
+On $R$, $C_j$ reads the suffix starting at $j$.
+Indeed on a digit subspace its spectrum lies in
+$[d/16,(d+1/2)/16]$ and all tail fractions are at most
+$6/15$. Thus $(P_{d_j})_j R=R$ and the cursor equation
+proves the induction. The update gives
+$S_jR=V^{i_j}SV^{-i_j}R$ with $i_j$ the current address.
+This has range in $R$. Hence $S_j$ commutes with $R$,
+and it commutes with $E$ as well. In $Q=ER$ every visit
+reads the same projection $QS_jQ$ at a given address.
+The compressed $QA_jQ$ are positive contractions. Their
+updates give the required sums, and an add-add-clear test
+gives $F_i+F_l\le Q$, equivalent to orthogonality.
+
+In reverse, use cyclic forward shifts on time and address,
+$R,E$ their respective zero-index projections, and take
+\[
+ D[j]=((j-1)\bmod M)\theta,\quad H=M\theta R,\qquad
+ B[l]=((l-1)\bmod L)\theta,\quad K=L\theta E .
+\]
+Take $C$ diagonal with the suffixes, $P_d$ the digit indicators
+and $Z$ as prescribed. The initial address diagonal of $S$
+has entries $F_{(-l)\bmod L}$. Conjugate it by $V^{i_j}$ at
+time $j$. Set $A$ equal to the actual partial sum only at
+address-register entry zero, and zero elsewhere. The factor
+$E$ in the update ensures these are all the required tests.
+The last step restarts with empty sum and address zero.
+
+\paragraph{Two scalar readings.}
+Replace $\theta I$ in the equations by a positive contraction
+$\Theta$, with products taken in the displayed order.
+Use two additional triples of unitary, positive contraction
+and projection to impose
+\[
+ W_i^*G_i W_i-G_i=\Theta^i-T_i,\quad i=1,2.
+\]
+Thus $\tau_1(T_i)=\tau_1(\Theta^i)$ for the trace $\tau_1$ of this
+system. For a rational scalar $\Theta=\theta I$ this costs
+only matrix amplification. For $x=\theta^i$ use a cyclic
+forward shift on a denominator of $x$, with diagonal entries
+$\{jx\}$ for $G_i$ and $\lfloor(j+1)x\rfloor-\lfloor jx\rfloor$
+for $T_i$.
+
+\paragraph{From words to affine equations.}
+Represent a projection as $(I+u)/2$ with $u^2=I$ unitary and
+a positive contraction as $(2I+u+u^*)/4$ with $u$ unitary
+(use $u=X+\mathrm i\sqrt{I-X^2}$, $X$ twice the contraction
+minus $I$). Introduce unitary symbols for words, with
+multiplication constraints, including inverse pairs.
+For a partition $e_1,e_2,e_3$, for each symbol $u$ and $i<j$
+put $E'=e_i+e_j$, $D'=e_i-e_j$ and impose
+\[
+ T_{ij}(u)=2P_{ij}(u)-E',\qquad
+ (3T_{ij}(u)+4D')/5=2W_{ij}(u)-E'
+\]
+using two projections. On the complement of $E'$,
+$W_{ij}(u)x=(3/5)P_{ij}(u)x$. Comparing inner products
+against $x$ with squared norms shows both vanish there.
+Squaring on $E'$ now gives anticommutation of $T_{ij}$ with
+$D'$. The off-diagonal block $X_{ij}=e_iT_{ij}e_j$ thus
+identifies the corners unitarily. Requiring
+\[
+       (I+T_{12}(u)+T_{23}(v)+T_{13}(w))/3
+                   \quad\text{to be a projection}
+\]
+says exactly $X_{12}(u)X_{23}(v)=X_{13}(w)$ by squaring.
+Use the identity triple to identify all three corners, and
+the triples $(u,1,u),(1,u,u)$ to identify the placements
+of each symbol. In the first corner its unitary is
+$X_{12}(u)X_{12}(1)^*$. All expanded real linear equations
+in words are imposed on the corresponding $T_{12}$, using
+$T_{12}(1)$ for the constant. Conversely use these blocks in
+the three-by-three amplification. Each corner has trace $1/3$.
+
+For the sign $u=2T_i-I$, the two graph projections
+$P_{12}(1),P_{12}(u)$ commute. Name their product by a
+four-cell joint partition, with the two projections its
+respective yes sums. The product has first two by two block
+$\frac12\left(\begin{smallmatrix}T_i&T_i\\T_i&T_i\end{smallmatrix}\right)$
+in the identified corners. The two product traces $s,t$
+are therefore $\tau_1(\Theta)/3,\tau_1(\Theta^2)/3$.
+In particular
+\[
+               3t-6\theta s+\theta^2
+                    =\tau_1((\Theta-\theta e_1)^2).
+\]
+The inequality forces the scalar exactly.
+
+\paragraph{From affine equations to partitions and conflicts.}
+We give the details also used for the marginal bookkeeping
+in a companion. Complements, containments, disjoint sums
+and products of commuting projections are imposed by partitions
+and conflicts, the last by naming the four joint cells.
+Use $l$ pairs of signs $X_j,Z_j$ with $X_j Z_j=-Z_j X_j$,
+commuting between pairs and commuting with the original
+projections. Anticommutation uses the magic square of
+\cite[Lemma 5]{Forced}. With top left square
+$\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)$,
+impose commuting entries within rows and columns, row products
+one and column products $1,1,-1$. The last column forces
+$abcd=-acbd$, so $bc=-cb$. In reverse take $b,c$ Pauli
+$X,Z$ on one bit and $a,d$ another copy on a separate bit.
+All these operations use only commuting products of signs.
+
+In the basis of joint $Z$-cells $E_w$, $w\in\{0,1\}^l$,
+the $X$'s identify the cells by bit flips, giving matrix units
+$X^v E_0 X^w$. All original projections act on the other
+factor. Clear denominators in each affine row. Assign its
+positive and negative terms, including repeated projections
+and constants, to $w_1=0,1$ respectively. Use enough bits
+to pad both sides with a common identity and with zeros.
+For the unsigned terms $B_w$, the projection
+$D_0=\sum_w E_w B_w$ is a disjoint sum. Let $P_\pm$ be the
+two joint $X$-cells with signs all plus or minus only on the
+first bit. The matrix entry $P_+ D_0 P_-$ is precisely
+$2^{-l}$ times the signed sum on the other factor between
+these unit vectors. Impose its vanishing by a projection
+\[
+                     G\ge P_-,\qquad GP_+=0,\qquad [G,D_0]=0.
+\]
+In reverse take the support of
+$D_0 P_- D_0+(I-D_0)P_-(I-D_0)$. Both ranges are
+orthogonal to $P_+$ and together contain the range of $P_-$.
+The support exists in the indicated class. Indeed the
+compression of $D_0$ to $P_-$ lies between $2^{-l}$ and
+$1-2^{-l}$ there by the padding, so the support is even
+continuous functional calculus across a fixed spectral gap.
+This step leaves all previously named traces unchanged.
+
+Thus the fixed list has only partitions and conflicts. In
+reverse each operation just used amplifies a finite matrix
+by finite registers. In extraction all the required game
+operators are word polynomials, since the unitary blocks,
+translations and compressions are. One can take the real
+self-adjoint part of each final polynomial without changing
+its value in an exact model. Accounting for the first corner
+gives $\tau(Q)\ge\theta^2/3$.
+\end{proof}
+
+\paragraph{A computably separated family.}
+Use Culf and Mastel
+\cite[Definition 4.11, Corollaries 4.16 and 4.18, Theorem 8.7]{CM}
+as checked in \cite[Section 2]{Size}. There are a fixed
+rational $0<\gamma\le1$ and a computable map from programs $e$
+to nonempty edge lists such that on halting the infimum of
+\eqref{e:err} for three colours in matrices is zero, and on
+nonhalting every matrix colouring has error $>\gamma$.
+The three projections at a vertex are the spectral projections
+of its order-three generator. Each forbidden word contributes
+$\tau(F_{va}F_{wa})$ by cyclicity. We use the uniform list with
+multiplicities.
+
+\begin{corollary}\label{c:machine}
+For a fixed list \eqref{e:loss} with named traces $s,t$ one can
+compute from $e$ rational $\theta,\eta\in(0,1)$ such that
+\begin{enumerate}
+\item if $e$ halts, one matrix model has $\cL=0$,
+$3s=\theta$, $3t=\theta^2$,
+\item if a finite tracial model of size $d$ has
+$\cL\le\eta$, $3t-6\theta s+\theta^2\le\eta$,
+then the edge list admits a three-colouring of error
+at most $\gamma/2$ in a matrix of size at most $d$.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+To make the first assertion exact even when the starting
+infimum is unattained, impose the vertex partitions and
+the extra equation
+\[
+ A+H=(\gamma/16)I+U^*D U-D,\qquad
+ A=\frac1{3|\mathcal E|}\sum_{vw,a}F_{va}F_{wa}F_{va},
+\]
+where $U$ is unitary and $H,D$ are positive contractions.
+In every tracial model the error is at most $3\gamma/16$.
+Conversely in a matrix with $\mu=\tau(A)<\gamma/16$
+take $H=(\gamma/16-\mu)I$. Since $0\le A\le I$,
+the eigenvalues of $A-\mu I$ lie in $[-\mu,1-\mu]$
+and sum to zero. Order them so that each partial sum stays
+in this interval, choosing a term of opposite weak sign to
+the current sum. Use their successive partial sums before
+each addition, shifted up by $\mu$, as the diagonal of $D$
+in this ordered basis, and the forward cyclic shift as $U$.
+
+Convert these equations to a projection game using the last
+two steps of Proposition~\ref{p:reader}. This first conversion
+depends on $e$. Feed that game to the \emph{fixed} reader.
+The composition recovers the original colouring inside
+one further first corner of the recovered game unit, of
+trace at least $\theta^2/9$. More explicitly, evaluate the
+inner decoder's polynomials with its constant replaced by
+the outer game unit, and take self-adjoint parts. The
+hypothesis of Lemma~\ref{l:extract} holds with
+$q=\theta^2/9$ and the single scalar inequality
+of Proposition~\ref{p:reader}. Apply it and decrease $\eta$
+if necessary.
+\end{proof}
+
+\section{Keeping the whole metric in the rounding}\label{s:round}
+
+For projections $P_1,\dots,P_m$ in a tracial model use names
+\[
+ O=0,\quad T=I,\quad X_i=P_i,\quad Y_i=I-P_i .
+\]
+For $p>1$ add $M=I/2$ and the negatives of $X_i,Y_i$.
+Call the resulting list $\mathcal N_p(P)$ with distances
+$\tau(|A-B|^p)^{1/p}$. In a single matrix of size $d$
+this means scaling each point by $d^{-1/p}$ for ordinary
+Schatten norm. In a direct sum with weights $w_l$ scale
+block $l$ by $(w_l/d_l)^{1/p}$. Repeated names may coincide.
+
+\begin{lemma}[Tracial recovery]\label{l:recover}
+Fix $1\le p<\infty$, $p\ne2$, and the number of names.
+If arbitrary points in $S_p^d$ approximate the distances
+of $\mathcal N_p(P)$ within additive $\delta\in(0,1/4)$,
+there is a finite tracial model of size at most $d$ with
+projections $\widehat P_i$ for which every distance of
+$\mathcal N_p(\widehat P)$ agrees with the given one within
+$C\delta^c$ for constants $C,c>0$. The assertion also holds
+for limits of the named distance lists.
+
+Only the following distances need have been supplied to get
+the same conclusion on \emph{all supplied distances}.
+Require the distances within each single-index list, including
+the common names, and supply any desired further pairs.
+In particular the marginal errors are at most $C'\delta^{c'}$.
+If in addition the original loss \eqref{e:loss} is at most
+$\delta$, supply the distances $X_i,X_j$ for all conflicts
+including all pairs in partitions. The new loss is then
+at most $C'\delta^{c'}$ as well.
+\end{lemma}
+
+\begin{proof}
+Throughout, \emph{small} means at most $C_p\delta^{c_p}$ with
+some positive constants, also depending on the fixed lists.
+It is preserved under finite sums and fixed positive powers.
+This gives an effective threshold even for a noncomputable
+fixed $p$, by fixing one integer upper constant and a positive
+rational lower exponent.
+
+Translate the target $O$ to zero and multiply on the left
+by a unitary so that the target $T$ is positive. Use target
+names in the proof. Set $\sigma=T^p/\Tr T^p$.
+We first find projections $Q_i$ with
+\begin{equation}\label{e:central}
+ \|[Q_i,\sqrt\sigma]\|_2,\qquad
+ \|X_i-TQ_i\|_p,\qquad \|Y_i-T(I-Q_i)\|_p
+                       \quad\text{small}.
+\end{equation}
+We include the estimates since no nonzero lower bound on
+a marginal is assumed.
+
+\paragraph{Power separation for $p>1$.}
+Uniform convexity of Schatten $r$, $1<r<\infty$, has
+power $\max(2,r)$ by the Clarkson inequalities and
+Ball--Carlen--Lieb \cite{BCL}. Consequently for bounded
+$A,B$ in that norm, if the distances from a third point
+to $A,B$ differ from $\|A-B\|_r/2$ by small quantities,
+it differs from their midpoint by a small quantity.
+Indeed divide the two oriented differences by
+$\|A-B\|_r/2$ plus the error bound, and apply the modulus
+on the unit ball. Multiplication back gives a power bound
+uniformly down to zero. In particular $M$ is close to
+$T/2$, $X_i+Y_i$ to $T$, and named negatives to true negatives.
+
+Also $X\mapsto |X|^p$ on bounded Schatten $p$ balls is
+H\"older into trace norm independently of size. For unit
+$X=U|X|$ use its dual norming matrix $J_X=U|X|^{p-1}$.
+The norm of $(J_X+J_Y)/2$ is at least
+$1-\|X-Y\|_p/2$ by testing on $X$. Apply uniform convexity
+in the dual and use $|X|^p=J_X^*X$. For unequal norms
+scale the smaller radially to the larger first, costing at
+most $\|X-Y\|_p$ in the original norm and a bounded multiple
+thereof for the powers. Scaling the unit estimate back costs
+a bounded power of the larger norm. Zero is immediate.
+
+Write $X=X_i,Y=Y_i$, $A_i=|X|^p$, $B_i=|Y|^p$.
+The distances give, with small error,
+\[
+ \tfrac12(\|X+Y\|_p^p+\|X-Y\|_p^p)
+                  =\|X\|_p^p+\|Y\|_p^p=1.
+\]
+Here are the rates in the disjointness argument
+\cite[Lemma 3.1]{Size}. For $A=X^*X,B=Y^*Y,r=p/2$,
+the absolute gap
+$|\Tr(A+B)^r-\Tr A^r-\Tr B^r|$ is bounded by the
+first equality error by convexity or concavity and the
+ordered inequalities below. Write $a_i,b_j$ for eigenvalues
+and $w_{ij}$ for squared basis overlaps. For $r\ge2$,
+Jensen on eigenvectors in $\Tr(A+B)(A+B)^{r-1}$
+and the tangent line at each eigenvalue give a lower bound
+on the signed gap of
+\[
+ (r-1)\sum_{ij}w_{ij}
+           (a_i^{r-1}b_j+b_j^{r-1}a_i)
+      \ \ge\ 2(r-1)\Tr A^{r/2}B^{r/2}.
+\]
+For $0<r<2$, $r\ne1$, the gap with sign chosen positive
+is a positive constant times
+\[
+ \int_0^\infty t^{r-1}\Tr\big(F_t(A)+F_t(B)-F_t(A+B)\big)\,dt,
+                  \qquad F_t(x)=x/(t+x).
+\]
+Use the integral of $F_t(x)$ for $r<1$ and of
+$x/t-F_t(x)$ for $r>1$. The term with numerator $A$
+is bounded below by
+$\sum w_{ij}\frac{ta_i}{(t+a_i)^2}\frac{b_j}{t+b_j}$,
+by factoring the resolvent difference and using
+$(I+\sqrt B(t+A)^{-1}\sqrt B)^{-1}\ge(I+B/t)^{-1}$.
+Use the other numerator as well. Integrating from the
+smaller positive eigenvalue to its double gives a lower
+bound $c_r\sum w_{ij}\min(a_i^r,b_j^r)$. The corresponding
+sum of maxima is bounded, so Cauchy--Schwarz gives a small
+$\Tr A^{r/2}B^{r/2}$ in this case too.
+
+Thus $\Tr\sqrt{A_i}\sqrt{B_i}$ is small. The inequality
+$\|\sqrt F-\sqrt G\|_2^2\le\|F-G\|_1$ for positives
+follows by testing against the sign of $\sqrt F-\sqrt G$
+in its eigenbasis. We get a separating projection $Q_i$,
+the positive spectral projection of $A_i-B_i$, with
+\[
+                \Tr(I-Q_i)A_i+\Tr Q_i B_i
+                      \quad\text{small}.
+\]
+For $p\ge2$, $\|X(I-Q_i)\|_p^p\le\Tr(I-Q_i)A_i$
+by Jensen in the compression. For $p<2$, factor $|X|$
+into $|X|^{1-p/2}|X|^{p/2}$ and use H\"older with
+indices $2p/(2-p),2$. The same estimates apply on the
+left using a separator for the adjoints. Compressing
+$X,Y$ on both sides now changes them by small amounts
+and gives disjoint left and right supports. On these
+compressions powers of absolute values add exactly. The
+H\"older estimate and $T$ close to $X+Y$ imply
+$\|\sigma-A_i-B_i\|_1$ is small. Right compression alone
+and $T$ close to $X+Y$ give the last two assertions of
+\eqref{e:central}.
+
+\paragraph{The nuclear norm.}
+For $W=X_i,Y_i$ the triangle defect
+$\|W\|_1+\|T-W\|_1-\Tr T$ is small. It dominates
+$\|W\|_1-\Re\Tr W$, so from the polar decomposition
+$W=U|W|$, $\|(U-I)|W|^{1/2}\|_2^2$ is small.
+Thus $W$ is close in trace norm to $|W|$ and likewise
+for $T-W$. Set $A_i=|X_i|$, $B_i=|Y_i|$.
+The distance between $X_i,Y_i$ supplies a separator
+$Q_i$ as above. Both
+$D=A_i+|T-X_i|$ and $E'=B_i+|T-Y_i|$ are close to
+$\sigma$. The sum
+\[
+       \Tr Q_i(D-A_i)+\Tr(I-Q_i)(E'-B_i)
+\]
+is small by separation and $\Tr(A_i+B_i)$ close to one.
+A positive matrix $F$ of bounded trace differs from its
+compression to $Q$ in trace norm by at most
+$2\sqrt{\Tr F\,\Tr(I-Q)F}$, by factoring through $\sqrt F$.
+Consequently $Q_i\sigma Q_i$ is close to $A_i$ and the
+opposite compression to $B_i$. Moreover $\sigma$ is
+close to the sum of these two compressed matrices, using
+$D$ and the same estimate on both its summands. This proves
+the two right approximation assertions of \eqref{e:central}.
+
+In both cases $\sigma$ is close to
+$Q_i A_i Q_i+(I-Q_i)B_i(I-Q_i)$ in trace norm.
+Taking square roots proves the remaining commutator estimate.
+
+
+\paragraph{One partition of the spectrum for all labels.}
+Put $D_0=\sqrt\sigma$ and let $\xi>0$ be a small common
+upper bound for the commutators in \eqref{e:central}.
+Split its positive spectrum into intervals with logarithms
+$[u+jh,u+(j+1)h)$ for $h=\sqrt{\xi}\le1$ and uniform
+$u\in[0,h)$. Give zero its own cell. Write $\mathbb E_u$
+for averaging and $C_i$ for $Q_i$ with the off-cell
+blocks deleted. Two eigenvalues $x,y$ are separated
+with probability at most
+\[
+                    (4/h)|x-y|/(x+y),
+\]
+interpreting $0/0=0$. This follows by comparing their
+logarithms when the ratio is between $1/2$ and $2$ and
+using one otherwise. In an eigenbasis,
+\begin{align*}
+ \mathbb E_u\|(Q_i-C_i)D_0\|_2^2
+ &\le(4/h)\sum_{x,y}y|x-y|| (Q_i)_{xy}|^2\\
+ &\le (4/h)\|[Q_i,D_0]\|_2\|Q_i D_0\|_2 .
+\end{align*}
+Choose a shift with small sum of these errors. In each cell
+round $C_i$ at $1/2$ to $\widehat P_i$. Since
+$(C_i-\widehat P_i)^2\le C_i-C_i^2$ and the latter is
+the cell diagonal of $(Q_i-C_i)^2$, this costs at most
+the same squared error. In particular
+$\|(Q_i-\widehat P_i)\sqrt\sigma\|_2$ is small.
+
+For a self-adjoint contraction $B$ with $\|\sqrt\sigma B\|_2$
+small, $\|\sigma^{1/p} B\|_p$ is small. For $p\le2$ use
+H\"older on $\sigma^{1/p-1/2}\sqrt\sigma B$.
+For $p>2$, use Jensen on the columns of $B$ in a basis
+diagonalizing $B^*\sigma^{2/p}B$, putting any missing
+weight at zero. This gives the $p$-th power bound
+$\Tr B^*\sigma B$. Apply this to $B=Q_i-\widehat P_i$.
+Replace $\sigma$ by a matrix $\widehat\sigma$ constant on
+each cell using the lower endpoints squared, then normalize.
+The positive ratios are between $e^{-2h}$ and $e^{2h}$,
+so $\|T-\widehat\sigma^{1/p}\|_p$ is small.
+Now every target point is close in Schatten norm to the
+corresponding name times $\widehat\sigma^{1/p}$.
+On the nonzero cells these are exactly the normalized
+tracial distances with weights the cell masses of
+$\widehat\sigma$. The sizes even sum to at most $d$.
+
+\paragraph{Conflicts.}
+For any two projections $P,R$ in a tracial model put
+$m=\tau(P)+\tau(R)$, $x=|P-R|$. Its support has trace at
+most $m$, by the trace inequality for the join of the
+two projections. Since $0\le x\le1$,
+\begin{equation}\label{e:gap}
+ \tau(PR)\le m-\tau(x^p)\le 2\max(1,p/2)\tau(PR).
+\end{equation}
+Indeed $m-\tau(x^2)=2\tau(PR)$, and on the support
+$\frac12(1-x^2)\le1-x^p\le\max(1,p/2)(1-x^2)$.
+This proves the conflict estimates. For each partition
+the marginal sum is close to one by the original squared
+defect and Cauchy--Schwarz. Expanding the new squared
+defect completes the proof.
+\end{proof}
+
+The proof through the spectral partition only uses one-index
+data with $p$-th powers given by the two scalar configurations
+$P_i=0,1$ in proportions $1-s_i,s_i$ with $0\le s_i\le1$.
+Those scalar requirements suffice regardless of whether a
+global tracial source exists. Small additive errors in them
+are allowed by the same estimates. Keeping \emph{every} cell
+matters. Picking one cell on which a sum of nonnegative
+errors is small need not preserve even one specified trace.
+
+\section{Eventual growth and the compact body}
+
+\begin{proof}[Proof of Theorem~\ref{t:size}]
+Use Corollary~\ref{c:machine} and fix $n_0$ at least the
+larger number of names, independent of $p$. On halting use
+the exact finite model and realify it, doubling size without
+changing normalized tracial distances. The canonical
+configuration has diameter at most two. For $p>1$ translate
+by $I$ before scaling to make it positive. Repeated labels
+are represented by a single point. Pad to $n_0$ with
+distinct positive matrices, using only projections for
+$p=1$ before scaling. Amplifying first by copies ensures
+enough room.
+
+An embedding at distortion $1+2^{-k}$ gives errors at most
+$2^{1-k}$ on the original list after scaling. By
+Lemma~\ref{l:recover}, for a computable threshold $k(e)$
+and all $k\ge k(e)$ the embedding implies a tracial model
+satisfying the two tolerances of Corollary~\ref{c:machine}
+in at most the target size. Only fixed integer bounds on
+the constants and a fixed positive rational lower bound
+on the exponents are needed to compute $k(e)$ from $\eta$.
+The result is pointwise in $p$. No assertion about computing
+these constants from an arbitrary real oracle is needed.
+Any bound on $d_p(n_0,1+2^{-k})$ therefore decides halting.
+Test for error at most $\gamma/2$ in a matrix up to the
+bound at $k(e)$ by real quantifier elimination. Acceptance
+implies halting by the gap.
+
+For the stronger quantifier, majorize $f$ by its running
+maximum. Take a computable strictly increasing $g(j)$
+majorizing $k(e)$ for every program of binary length at
+most $j$. At stage $j$ test all these programs' colourings
+up to size $f(g(j+1))$. All accepted programs halt, so
+the maximum running time $t(j)$ of the accepted programs
+(zero if none) is computable. There is a halting program
+of length $O(\log(j+2))$ computing $t(j)$ from a hardwired
+$j$ and then running longer than $t(j)$. Use an ordinary
+programming model admitting such literals. For all large
+$j$ it is among the tested programs and must fail the
+test. Its configuration defeats $f(k)$ for every
+$g(j)\le k<g(j+1)$ by the preceding extraction.
+\end{proof}
+
+
+\begin{proof}[Proof of Theorem~\ref{t:body}]
+The body is convex by scaled block sums. The zero vector and
+the cut vectors of subsets are realized in size one, and their
+affine span is full. Indeed the two singleton cuts minus their
+union cut give twice a coordinate vector. They supply a rational
+inner polytope with a computable inscribed ball. For computable
+$p$, rational matrices of strict diameter below one give a
+computably enumerable dense list of computable points in the
+body. A halting oracle suffices for Hausdorff approximation.
+For example, on a finite net in the box ask which open balls
+of a prescribed small radius meet this list. Use a finer net
+than the radius and keep the corresponding centres.
+Equivalently, knowing support values, approximate the distance
+of $x$ to the body by maximizing
+$\langle u,x\rangle-h_{\cB_{p,n}}(u)$ on the closed unit
+ball of directions. The identity follows by using the direction
+from a nearest point, or zero inside. The known Lipschitz
+constant permits finite nets. Hausdorff information gives
+support values directly.
+
+Conversely, from Hausdorff information one can bound
+$d_p(n,1+\eps)$ for any rational $0<\eps<1$.
+Take roots of the entries to get ordinary distances, using
+uniform continuity with computable modulus. For a given
+$\alpha>0$ find a finite list of realizations approximating
+all these distance tables within additive $\alpha$ by
+enumeration and strict cover tests, using a Hausdorff net
+of mesh $\alpha/8$ and requiring error $<\alpha/2$ on
+the net. The largest size on this list gives an additive
+bound. The same procedure applies to fewer labels by
+repetition or projection.
+
+To get a relative bound use induction on $n$, normalized
+diameter one, with two points immediate. Choose
+$\rho_i=(\eps/(100n))^i$, $0\le i\le\binom n2+1$.
+Some $[\rho_{i+1},\rho_i)$ contains no distance.
+Group points connected by steps below $\rho_{i+1}$.
+Each cluster has diameter at most $n\rho_{i+1}$, and
+different clusters are at least $\rho_i$ apart. There
+are at least two clusters. Approximate the representatives
+within $\eps\rho_i/100$ using the additive bound, and use
+the induction bound inside each nonsingleton cluster at
+distortion $1+\eps/4$, centering it at its representative.
+Append each cluster on a separate diagonal block, using
+zero outside it. Within clusters the distance factors are
+in $[1,1+\eps/4]$. Across clusters the absolute error is
+at most
+\[
+    \eps\rho_i/100 + (4+\eps/2)n\rho_{i+1}
+                                      <\eps\rho_i/10.
+\]
+The total distortion is below $1+\eps$. Sum the size
+bounds, maximizing over finitely many choices. This proves
+the claimed relative bound. Theorem~\ref{t:size} now gives
+both degree assertions about computation of the body and
+bounds on the size.
+
+Finally the volume is computable from the body. For example,
+approximate by convex hulls of rational Hausdorff nets.
+Support functions show these hulls are sandwiched between
+homothetic copies of the body about the known interior
+centre, with relative changes at most mesh divided by inner
+radius. In the reverse direction enumerate increasing rational
+inner polytopes starting with the cut polytope and converging
+to the body. To see that this can be done with rational
+vertices even for irrational $p$, contract each enumerated
+computable point towards the inner centre by small positive
+rational factors tending to zero. Round with error less
+than the corresponding shrinkage times the inner radius,
+dovetailing over points and factors. If the remaining
+Hausdorff error is at least $a>0$ (smaller than the box
+diameter), contract the known ball towards a missing point
+at distance at least $a$ from the inner polytope. A copy
+of the ball of relative radius $a/(2\sqrt{\binom n2})$
+lies in the body outside the polytope. The resulting positive
+volume gap is effective. Thus the volume computes a stopping
+rule for the polytopes. This last argument has the same
+basis as \cite[Section 10]{Forced} for planar images.
+\end{proof}
+
+\section{A fixed binary scenario}\label{s:binary}
+
+For $m$ binary questions on each side, use finite tensor
+strategies with arbitrary states and two-outcome measurements.
+Write $C_{qa}$ for the closure of their tables, and use maximum
+entry error. Let $D_m(k)$ be the least common bound on both
+local dimensions needed to approximate every table in this
+closure within $2^{-k}$, with arbitrary finite strategies.
+One can also take as targets just the synchronous finite
+tables, which have zero disagreement at equal questions.
+
+\begin{theorem}\label{t:bell}
+For some fixed $m$, $D_m(k)$ eventually exceeds every total
+computable function of $k$, even with the stated restriction
+on targets. Any bound computes $\K$. For the full target
+set the least degree of a bound is $\mathbf 0'$.
+There is a fixed list of binary questions and fixed rational
+linear statistics $L,D,s,t$ on the full scenario such that
+from a program $e$ one can compute positive rational
+$\theta,\lambda,b,h$ for which
+\[
+ \inf_{r\in C_{qa}}\left[
+ L(r)+bD(r)+\lambda(3t(r)-6\theta s(r)+\theta^2)
+                    \right]
+ \begin{cases}
+ \le0 & e\text{ halts},\\
+ \ge h & e\text{ does not halt}.
+ \end{cases}
+\]
+In the first case a synchronous finite table gives zero.
+\end{theorem}
+
+This is a computably separated reduction with varying
+coefficients. It does not exhibit a single rational Bell
+functional with a noncomputable value.
+
+\begin{proof}
+Give each projection of Corollary~\ref{c:machine} a binary
+question. On a tracial table the probability of yes-yes
+is $\tau(P_iP_j)$. Use the linear expansion of \eqref{e:loss}
+as $L$, and read $s,t$ as Alice marginals. Use Alice marginals
+for all single traces. Let $D$ be the sum of equal-question
+disagreement probabilities. Constants can be written as
+multiples of table normalization. Finite tracial tables are
+realized by mixtures of maximally entangled strategies,
+measuring transposed projections on Bob's side.
+
+
+We recall a dimension estimate in the rounding argument of
+\cite[Appendix C]{Table}. A finite strategy of local dimensions
+at most $d$ gives a finite tracial table of size at most $2d$
+whose entries differ by at most $4\sqrt D$. Decompose the
+state into pure components, using Cauchy--Schwarz at the end
+to average their errors. Dilate each side to twice the dimension
+for all binary effects simultaneously, using the top-left
+corner of a projection for each yes effect and the same
+inclusion for all. Pad and use Schmidt bases so that the
+state matrix is diagonal $S\ge0$, $\Tr S^2=1$.
+For Alice projections $A_i$ and transposed Bob projections
+$B_i$, the squared Hilbert--Schmidt norm of $A_iS-SB_i$
+is the disagreement at question $i$. Hence
+$\|[A_i,S]\|_2\le\sqrt{2D}$ by the scalar inequality
+\[
+ |yu-xv|^2+|xu-yv|^2\ge(x-y)^2|u|^2
+\]
+for $x,y\ge0$, applied to entries and their adjoints.
+These estimates apply to either outcome.
+
+Use $R_z=\mathbf1_{S^2\ge z}$ with probability weight
+$\Tr R_z\,dz$, $0<z\le1$. In its range round each compressed
+yes effect $R_zA_i R_z$ at an independent uniform threshold
+and take the complementary no projection. This yields a
+finite mixture since there are finitely many spectral values.
+It preserves Alice's marginals exactly. For distinct questions,
+independence gives the pairing
+$\int\Tr(R_z A_i R_z A_j)\,dz$. Its difference from
+$\Tr(S^2 A_i A_j)$ is bounded by
+$\sqrt{\Delta_i\Delta_j}$, where, in the eigenbasis of $S$,
+\[
+ \Delta_i=\int\|(I-R_z)A_i R_z\|_2^2\,dz
+  =\tfrac12\sum_{x,y}|x^2-y^2|| (A_i)_{xy}|^2
+  \le\|[A_i,S]\|_2.
+\]
+The last step is Cauchy--Schwarz, using
+$\sum (x+y)^2 |(A_i)_{xy}|^2\le4$.
+Replacing $A_j S$ by $S B_j$ costs at most $\sqrt D$
+and gives the actual joint probability. Equal questions
+cost at most $D$. For $D\ge1$ the result is immediate.
+
+Consequently approximation of the synchronous halting
+table to a computable tolerance implies a colouring of
+error at most $\gamma/2$ in size at most $2d$.
+Indeed $D$ is at most $2m$ times the entry error, and
+the rounded statistics must then satisfy the two
+tolerances of Corollary~\ref{c:machine}. The proof of
+Theorem~\ref{t:size} applies verbatim with size test
+$2f(g(j+1))$. The upper degree bound for the full set
+uses a halting oracle and the finite-net argument of
+Theorem~\ref{t:body}, enumerating finite tensor strategies
+and keeping a dimension bound for a witness in each
+occupied open ball. These balls are tested by real
+feasibility in increasing dimensions.
+
+Finally put $B=3t-6\theta s+\theta^2$, so $|B|\le10$.
+Let $C\ge1$ be a rational bound on the absolute coefficient
+sum including constants of $L$ and of $B$, uniform in
+$\theta$. Put $\lambda=\eta/40$, $h=\lambda\eta/4$.
+Choose $d_0\in(0,1)$ rational with
+$4C(1+\lambda)\sqrt{d_0}\le h$, and $b$ large enough
+that $bd_0>C+10\lambda+h$. A finite table with value
+below $h$ must have $D<d_0$, and its rounding has
+$L+\lambda B<2h$. As $L\ge0$ there, $B<\eta$
+and $L<2h+10\lambda<\eta$. This forces halting.
+The bound passes to the closure, and on halting use
+the exact table of Corollary~\ref{c:machine}.
+\end{proof}
+
+\paragraph{Checks.}
+The companion \path{fixed_points_check.py} checks the finite
+clock, the cyclic trace adjustment, the corner identities,
+the two scalar inequalities for the spectrum and the
+dimension-preserving rounding estimates on exact examples.
+It does not decide any infinite search.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{BCL} K. Ball, E. Carlen and E. Lieb,
+\emph{Sharp uniform convexity and smoothness inequalities
+for trace norms}, Invent. Math. \textbf{115} (1994), 463--482.
+\bibitem{CM} E. Culf and K. Mastel,
+\emph{RE-completeness of entangled constraint satisfaction
+problems}, \href{https://arxiv.org/abs/2410.21223v2}{arXiv:2410.21223v2}.
+\bibitem{DM} S. Douglas and N. Mghirbi,
+\emph{A trace costs one quantifier: the exact complexity of
+perfect play in nonlocal games},
+\href{https://arxiv.org/abs/2611.10481v1}{arXiv:2611.10481v1},
+Section 4.2.1.
+\bibitem{Forced} A. Duman,
+\emph{Forced probabilities and computability on faces of
+synchronous quantum correlations},
+\href{https://hexagonmath.org/pdf/2612.04832v2}{Hexagon 2612.04832v2},
+20 December 2026.
+\bibitem{Table} A. Duman,
+\emph{Exact complexity of quantum correlation membership on
+one rational quadratic curve},
+\href{https://hexagonmath.org/pdf/2612.04833v1}{Hexagon 2612.04833v1},
+20 December 2026.
+\bibitem{RV} O. Regev and T. Vidick,
+\emph{Bounds on dimension reduction in the nuclear norm},
+\href{https://arxiv.org/abs/1901.09480}{arXiv:1901.09480}.
+\bibitem{Size} Companion \path{../arithmetic/schatten-size.tex},
+Sections 1--5.
+\bibitem{Products} Companion \path{../arithmetic/schatten-products.tex},
+Theorems 1.1--1.2.
+\end{thebibliography}
+\end{document}

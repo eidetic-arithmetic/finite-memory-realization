@@ -1,0 +1,920 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.97in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,allcolors=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\F}{\mathbb F}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Sep}{\operatorname{Sep}}
+\newcommand{\psdr}{\operatorname{rank}_{\rm psd}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\setlength{\emergencystretch}{1em}
+\newcommand{\bra}[1]{\langle #1|}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\Pa}{A_{\rm pair}}
+\newcommand{\spn}{\mathrm{span}}
+\DeclareMathOperator{\sech}{sech}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\diag}{diag}
+\title{Finite entanglement scaling at Fermi crossings\\[3pt]
+\large Resolving different length scales in the same matrix product state}
+\author{Jason Gray mathematics programme}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\vspace{-1.6em}
+\begin{abstract}
+For a translation-invariant quadratic chain in one
+dimension with analytic matrix symbol we bound the
+optimal energy error at matrix product bond $D$.
+Together with the companion lower bound this gives
+the exact exponent for all simple crossings, and
+for all multiplicities and vanishing orders when the
+upward and downward lists of odd orders coincide.
+The nodes can be incommensurate. The construction
+mixes modes from different momenta while keeping
+the trial covariance real. We compute its Schmidt
+moments by retaining separate truncated Hilbert
+matrices at different lengths. Positive energy terms
+localized jointly in space and frequency then let us
+round the state at every bond without paying the
+largest length scale in the energy estimate.
+\end{abstract}
+
+\section{The exponent}
+
+On a chain of $N$ cells of $m$ spins each take
+$2m$ Majorana coordinates per cell in Jordan--Wigner
+order and the Hamiltonian
+\begin{equation}\label{e:ham}
+    H_N=\frac{\ii}4\sum_{j,k=1}^N
+         \sum_{a,b=1}^{2m}(B_{j-k})_{ab}\gamma_{j,a}\gamma_{k,b}.
+\end{equation}
+As in \cite{Lower} assume real coefficients with
+$B_{-l}=-B_l^\top$ and exponential decay. Write
+\[
+   H(\theta)=\ii\sum_{l\in\ZZ} B_l\ee^{-\ii l\theta},
+ \qquad e_\infty=-\frac14\int_\TT\tr|H(\theta)|
+                                             \,\frac{d\theta}{2\pi}.
+\]
+Here $\TT=\R/(2\pi\ZZ)$. The matrix is Hermitian
+and $H(-\theta)=-\overline{H(\theta)}$. Assume
+$\det H\not\equiv0$. There are finitely many nodes
+where $H$ has a kernel. At each use analytic
+eigenvalues, with multiplicity, in the real variable
+$t$ measuring displacement from that node. For each
+vanishing eigenvalue write
+\[
+                 \lambda(t)=c t^z+O(t^{z+1}),\qquad
+                                c\ne0,\quad z\ge1.
+\]
+For analytic splitting including coincident branches,
+see \cite[Section 2]{Lower}.
+
+Record every \emph{odd} $z$, once per branch and
+node, on the upward list for $c>0$ and on the
+downward list for $c<0$. These lists have equal
+length $d$, since the number of positive eigenvalues
+returns to its starting value. Sort each increasingly
+as $z_j^+$ and $z_j^-$, respectively, and write
+\begin{equation}\label{e:parameters}
+ \begin{split}
+   b_j^\pm &=\frac1{1+z_j^\pm},\qquad
+   b_j=\max(b_j^+,b_j^-),\\
+   A&=\frac1{48}\sum_{j=1}^d (b_j^++b_j^-),\qquad
+          \Pa=\frac1{24}\sum_{j=1}^d b_j .
+ \end{split}
+\end{equation}
+This pairing minimizes the sum of maxima among all
+bijections, by exchanging inverted pairs. We count
+both conjugate momenta when distinct. At $0,\pi$
+each branch appears only once.
+
+Let $e(D)$ be the limit of the smallest
+$\av{H_N}/N-e_\infty$ over normalized pure states
+of Schmidt rank at most $D$ on every prefix of
+cells, as $N\to\infty$. These are the open matrix
+product states of bond at most $D$. The limit exists
+by concatenation with bounded join cost, using
+$\sum_l |l|\,\|B_l\|_{\op}<\infty$. The unrestricted
+ground energy per cell is $e_\infty$ by Fourier
+diagonalization \cite[Section 2]{Lower}.
+
+
+\begin{theorem}\label{t:main}
+For $A>0$, put $p(u)=1/(2u+2\sqrt u)$. Then
+\begin{equation}\label{e:law}
+     D^{-p(A)-o(1)}\le e(D)\le D^{-p(\Pa)+o(1)} .
+\end{equation}
+In particular if the upward and downward lists
+coincide,
+\[
+                       e(D)=D^{-p(A)+o(1)}.
+\]
+Both conclusions hold also for the liminf over
+mixed states with Schmidt number at most $D^2$
+between each interval and its complement,
+including periodic matrix product states.
+If $A=0$, $e(D)$ decays faster than any inverse
+power of $D$.
+\end{theorem}
+
+The lower bound in \eqref{e:law} is proved in
+\cite[Theorem 1.1]{Lower} for the larger class
+of mixed states. The pure upper bound suffices for
+both classes. Blocking and unblocking a fixed number
+of spins changes the required bond by at most a
+fixed multiplier. The upper bound also applies
+when the period may be chosen arbitrarily large,
+by repeating the finite trial states in independent
+blocks. We leave
+open the sharp exponent for unequal lists.
+No arithmetic condition on the locations of the
+nodes occurs.
+
+\paragraph{Examples.}
+For $2d$ first-order crossings the coefficient
+is $A=d/48$ and the exponent is $24/(d+\sqrt{48d})$.
+These include the critical Ising case $d=1$
+from \cite{Bond,Rare}, as well as a single interval of
+occupied momenta in a number-conserving band with
+two simple endpoints, which has $d=2$ in the
+Majorana description. Multiplying the critical
+Ising symbol with both crossings at zero by
+$(2-2\cos\theta)^l$ preserves its infinite-volume
+vacuum, but replaces the two orders by $2l+1$.
+The energy exponent changes. For direct sums with
+different orders the contributions in \eqref{e:parameters}
+are pooled before applying the nonlinear function $p$.
+
+\paragraph{Proof plan.}
+Let $0<\eps<1$ and $L=\log(1/\eps)$.
+At the $j$th pair of crossings we will round
+the discontinuity in the sign of $H$ over width
+$\eps^{b_j}$. Each pair contributes $b_j L/24$
+to the coefficient of $1/\alpha-\alpha$ in the
+logarithm of the order-$\alpha$ Schmidt moment.
+The resulting pure state is easy to round with
+discarded mass at most $\eps$. To convert this
+to energy error, we resolve the energy into squares
+of operators supported approximately on many
+different lengths. The sum of their squared norms
+times their lengths stays bounded. This works even
+for an infinite-range interaction and does not
+require a finite-range Hamiltonian having the
+rounded sign as its vacuum.
+
+\section{Joining modes at different momenta}
+
+We work on the infinite one-particle space
+$\ell^2(\ZZ,\C^{2m})$ and its unitary Fourier
+representation in $L^2(\TT,d\theta/(2\pi))$ with
+phase $\ee^{-\ii j\theta}$. Real columns correspond
+to conjugate reflection in momentum. Write
+$J=\ii\sgn H$, a real orthogonal complex structure,
+meaning that $J^\top=-J$ and $J^2=-I$ on real
+columns. It is the covariance of the infinite
+vacuum. We use the convention
+$\Gamma_{rs}=\ii\av{[\gamma_r,\gamma_s]}/2$,
+so the two-point matrix is $I-\ii\Gamma$.
+For a finite real orthogonal complex structure the
+pure Gaussian vector and its restrictions are given
+by the two-plane calculation of \cite[Section 4]{Cuts}.
+Specifically on a set of complete modes, diagonalize
+the compressed covariance into real skew blocks with
+entries $c_j\in[0,1]$. The reduced state has spectrum
+the product of binary probabilities $(1\pm c_j)/2$.
+
+Take disjoint intervals $|\theta-\theta_\ell|<r$
+about all nodes $\theta_\ell$, with one common
+small $r>0$. On their union use the single variable
+$t\in(-r,r)$ and a direct sum of the fibers at the
+nodes. The real structure takes a section $u(t)$
+to $\mathcal C u(-t)$, where $\mathcal C$ conjugates
+entries and interchanges the summands at opposite
+nodes. For each sign and odd order the corresponding
+group of branches has an analytic spectral projection
+$P(t)$, continued to $0$ by its local splitting.
+The order and sign are unchanged under
+$\lambda(t)\mapsto-\lambda(-t)$, so
+$P(-t)=\mathcal C P(t)\mathcal C$.
+Choose a $\mathcal C$-real orthonormal basis of
+its range at zero, project it by $P(t)$ and correct
+the Gram matrix by its inverse square root. The
+resulting analytic orthonormal columns $v_j^\pm(t)$
+have $\mathcal C v_j^\pm(t)=v_j^\pm(-t)$.
+They span the positive-sign and negative-sign
+groups of each odd order. They need not diagonalize
+$H$ inside a group. On that group the sign is
+scalar $\pm\sgn t$.
+
+
+Let $\chi$ be smooth real odd, equal to $\pi/2$
+on $[1,\infty)$ and valued in $[-\pi/2,\pi/2]$.
+Put $h=\sin\chi$ and $k=\cos\chi$. In the basis
+$v_j^+(t),v_j^-(t)$ replace the sign by
+\begin{equation}\label{e:join}
+   \begin{pmatrix}
+      h(t/w_j)&\ii k(t/w_j)\\
+      -\ii k(t/w_j)&-h(t/w_j)
+   \end{pmatrix},
+    \qquad w_j=\eps^{b_j}.
+\end{equation}
+Use the old sign everywhere else, extending it
+smoothly on the noncrossing groups. For small $\eps$
+all $w_j<r/4$. The resulting matrix $S_\eps$ is
+a Hermitian involution and changes sign under the
+real structure. Hence $J_\eps=\ii S_\eps$ is again
+a real orthogonal complex structure. It can mix
+different momenta. In position space it is a finite
+sum of convolutions with phase factors on the two
+sides. Indeed a smooth compactly supported matrix
+entry $f_{\ell l}(t)$ between the indicated
+momentum intervals gives a kernel
+\[
+     \ee^{\ii i\theta_\ell}
+       \left(\int f_{\ell l}(t)\ee^{\ii(i-j)t}
+                                         \frac{dt}{2\pi}\right)
+                   \ee^{-\ii j\theta_l}
+\]
+at cells $i,j$. A smooth cutoff in $t$ equal to one
+near zero separates these entries from the remaining
+smooth periodic symbol. For fixed $\eps$ this
+description gives, for every $M$,
+\begin{equation}\label{e:decay}
+        \|(J_\eps)_{ij}\|_{\op}
+              \le C_{M,\eps}(1+|i-j|)^{-M}.
+\end{equation}
+The translates of $J_\eps$ are precompact in
+operator norm, since translation changes only
+finitely many constant phases.
+
+A property crucial later is that on a branch of
+order $z$ the old sign is preserved exactly when
+$|t|\ge\eps^{1/(z+1)}$. Indeed $b_j\ge b_j^\pm$,
+so $w_j$ is at most this width for all columns in
+the group. On even orders and nonvanishing branches
+there is no change anywhere.
+
+\section{The spectrum seen by a cut}
+
+For a cut between cells let $B$ be the crossing
+block of $J_\eps$ from the right half-line to
+the left. Let $(s_i)$ be its singular values,
+with multiplicity. For $0<\alpha<1$ define
+\[
+  q(s)=\tfrac12(1-\sqrt{1-s^2}),\qquad
+  f_\alpha(s)=\log(q(s)^\alpha+(1-q(s))^\alpha).
+\]
+We need a uniform asymptotic even for orders close
+to zero. In the following, uniformity is in the cut,
+with $\alpha$ or other stated exponents fixed.
+
+\begin{theorem}\label{t:moments}
+As $\eps\downarrow0$,
+\begin{equation}\label{e:target}
+  \frac12\sum_i f_\alpha(s_i)
+                  =\Pa(1/\alpha-\alpha)L+o(L)
+                         \qquad(0<\alpha<1).
+\end{equation}
+For every $p>0$ one has $\sum_i s_i^p=O_p(1+L)$.
+Moreover
+\begin{equation}\label{e:nearone}
+   \lim_{\eta\downarrow0}\limsup_{\eps\downarrow0}
+          \sup_{\rm cuts}\frac1L\#\{i:s_i>1-\eta\}=0 .
+\end{equation}
+\end{theorem}
+The factor $1/2$ in \eqref{e:target} counts each
+two-plane once. We prove the statement directly,
+including the moment comparison at the different
+truncation lengths.
+
+\subsection{Small singular values}
+
+We use the following elementary bound on a Hankel
+block. If a smooth scalar or fixed-size matrix
+function $a(t)$ is supported in an interval of length
+$O(w)$, $0<w\le1$, with derivatives of every order
+$r$ bounded by $C_r w^{-r}$, its Fourier kernel
+between the two half-lines has
+\begin{equation}\label{e:sp}
+                       \sum_i s_i^p\le C_p
+                                  \qquad(p>0).
+\end{equation}
+Indeed remove its central frequency by phases.
+In indices measured from the cut its entries are
+$w F(w(i+j+1))$, $i,j\ge0$, where $F$ and all its
+derivatives have uniform rapid decay, by rescaling
+and integration by parts. For any $M$ truncate at
+$i,j\le U/w$ for $U\ge2$, at Hilbert--Schmidt cost
+$O_M(U^{-M})$. On $[0,2U+2]$ approximate $F$ by a
+polynomial in its argument of degree $O(U^2)$ with
+uniform error $O_M(U^{-M-2})$. For example apply
+the cosine substitution onto that interval. The
+$r$th derivative of the resulting periodic function
+is $O_r(U^r)$, so the Fourier tail beyond degree
+$\lceil U^2\rceil$ is $O_r(U^{2-r})$ by repeated
+integration by parts. The matrix of this polynomial
+in $i+j+1$ has rank $O(U^2)$ by expanding in powers
+of $i$. Thus the singular values decay faster than
+any fixed power of their index, uniformly in $w$.
+This proves \eqref{e:sp}.
+
+
+For $0<p<1$ the sum of $p$th powers is subadditive.
+One quick verification uses
+\[
+      \sum_i\min(s_i(X),b)
+            =\inf_{X=Y+Z}\big(b\,\operatorname{rank}Y+\|Z\|_1\big)
+\]
+by singular truncation and the minimax principle.
+The right side is subadditive. Integrate against
+$p(1-p)b^{p-2}\,db$ on $(0,\infty)$. Here and
+below $\|\cdot\|_1$ is the trace norm.
+
+Each term in \eqref{e:join} with its frame factors
+is a sum of $O(1+L)$ pieces satisfying \eqref{e:sp},
+by cutting into smooth dyadic annuli in $|t|$ down
+to $w_j$, and one innermost interval. Such a
+partition is obtained by subtracting consecutive
+dilates of a fixed smooth cutoff. The remaining
+smooth functions require a fixed finite cover, and
+the exterior phases act unitarily. Subadditivity
+gives the claimed $p$th power bound for $0<p<1$,
+hence also for larger $p$ since $\|B\|_{\op}\le1$.
+
+\subsection{The leading part consists of Hilbert matrices}
+
+Use a common label $\sigma$ for each signed column
+$v_j^\pm$, with associated sign $\sigma_0=\pm1$
+and width $w_\sigma=w_j$. Set
+\[
+        V_\sigma(x)=\sum_\ell \ee^{\ii \theta_\ell x}
+                              v_{\sigma,\ell}(0)
+                          \qquad(x\in\ZZ),
+\]
+where the subscript $\ell$ denotes the node component.
+For a cut at $c,c+1$ let $U_\sigma^-,U_\sigma^+$
+multiply scalar sequences by $V_\sigma(c-i)$ and
+$V_\sigma(c+1+i)$, respectively, at $i\ge0$.
+These maps have bounded norm. Let $M_R$ denote
+the infinite matrix supported on $0\le i,j<R$
+and equal there to $1/(\pi(i+j+1))$. We claim that
+\begin{equation}\label{e:approx}
+ \left\|B-\sum_\sigma \sigma_0
+                U_\sigma^- M_{\lfloor 1/w_\sigma\rfloor}
+                                 (U_\sigma^+)^\dagger\right\|_{\HS}
+                              =O(1) .
+\end{equation}
+
+To verify this, use a fixed smooth cutoff near the
+nodes. The off-diagonal entries of \eqref{e:join}
+have bounded Hilbert--Schmidt cost by \eqref{e:sp}.
+In each diagonal term replacing $v_\sigma(t)$ by
+$v_\sigma(0)$ gives a bounded cost too. On annuli
+of width $u$ in the preceding partition the
+difference gains a factor $O(u)$ in all the rescaled
+derivative bounds, by the mean value theorem and
+smoothness. These factors sum geometrically.
+Smooth residual terms have bounded cost.
+
+It remains to take a scalar Fourier coefficient
+of $\ii h(t/w)$ times the cutoff. At displacement
+$-n$, $n\ge1$, its value for $n\le1/w$ is
+\[
+                   \frac1{\pi n}+O(n^{-2}+w).
+\]
+Indeed replacing $h$ by $\sgn$ costs $O(w)$ in
+the integral, and integration by parts gives the
+jump term. For $n>1/w$ integrating twice gives
+$O(1/(w n^2))$ by the $L^1$ norm of the second
+derivative. There are $n$ entries at displacement
+$-n$. Summing the squared errors with this factor
+gives $O(1)$, and replacing the triangular cutoff
+on $i+j+1$ by the square defining $M_R$ costs
+$O(1)$ in the same sum. This proves
+\eqref{e:approx} with the stated sign.
+
+All $M_R$ have bounded norm. For example use Schur's
+test with weights $(i+1)^{-1/2}$, splitting the sum
+at $j=i$. Their squared Hilbert--Schmidt norm is
+$O(\log(2R))$. In particular for each integer $l\ge1$
+the error in $\tr(B^\dagger B)^l$ made by
+\eqref{e:approx} is $O_l(\sqrt{1+L})$, by telescoping,
+using two factors in Hilbert--Schmidt norm and the
+others in operator norm.
+
+
+\paragraph{Separating frequencies.}
+Each diagonal multiplier
+$(U_\sigma^\pm)^\dagger U_\tau^\pm$ is the sum
+of $\mathbf1_{\sigma=\tau}I$ and a finite combination
+of oscillations $\ee^{\ii\omega i}$, $\omega\ne0$
+modulo $2\pi$, with bounded coefficients. This follows
+by orthonormality in the whole direct sum at $t=0$.
+Between any two $M_R,M_{R'}$, insertion of such an
+oscillation gives a matrix whose $(i,j)$ entry is
+bounded by $C_\omega/((i+1)(j+1))$, uniformly in
+$R,R'$. Use bounded partial sums of the oscillation
+against a decreasing product. Thus this matrix
+has bounded Hilbert--Schmidt norm, and even the sum
+of moduli of its diagonal entries is bounded.
+
+Expand the trace of the $2l$ factors cyclically.
+When an oscillation occurs, the term is $o(L)$.
+For $l\ge2$ use the preceding bound and one more
+Hilbert--Schmidt factor. For $l=1$ use the diagonal
+bound, since the remaining multiplier is diagonal.
+Terms with no oscillation must have all labels
+equal. Consequently
+\begin{equation}\label{e:mom}
+         \tr (B^\dagger B)^l
+            = \sum_\sigma \tr M_{\lfloor1/w_\sigma\rfloor}^{2l}
+                                                        +o(L).
+\end{equation}
+
+\paragraph{The scalar coefficient.}
+For every integer $l\ge1$,
+\[
+ \lim_{R\to\infty}\frac{\tr M_R^{2l}}{\log R}
+            =\frac1{2\pi}\int_\R\sech^{2l}(\pi v)\,dv .
+\]
+Here is a direct derivation. Identify the matrix
+with a step kernel on $[1,R+1]^2$ using unit
+intervals. It differs from $1/(\pi(x+y))$ by
+$O((x+y)^{-2})$ there, a bounded Hilbert--Schmidt
+error. The same trace comparison as before applies.
+The unitary substitution $x=\ee^t$ turns the
+integral operator into convolution by
+$K(t)=1/(2\pi\cosh(t/2))$ restricted to the interval
+of length $\log(R+1)$. In the integral for the
+trace of its $2l$th power use the first position
+and the successive differences. For each fixed
+list of differences the available length of the
+first position divided by $\log(R+1)$ tends to one.
+The product of kernels is integrable in the
+differences, since $K$ is bounded and integrable.
+Dominated convergence gives $K^{*2l}(0)$. Fourier
+inversion and $\widehat K(v)=\sech(\pi v)$ by the
+beta integral give the formula.
+
+\subsection{Passing to entropy}
+
+Together these statements give, uniformly in the cut,
+\begin{equation}\label{e:general}
+   \frac1L\sum_i f(s_i)
+    =\sum_\sigma\frac{\log(1/w_\sigma)}{2\pi L}
+                    \int_\R f(\sech(\pi v))\,dv+o(1)
+\end{equation}
+for every continuous $f$ on $[0,1]$ which is
+$O(s^p)$ at zero for some $p>0$. First use the
+moments for polynomials in $s^2$ without constant
+term. Cut $f$ off near zero and approximate the
+quotient by $s^2$ of the resulting function uniformly
+by polynomials in $s^2$. The cost of removing the
+cutoff tends to zero by the $p/2$ power bound
+on the left and exponential decay on the right.
+Also the moments themselves give \eqref{e:nearone},
+by bounding the indicator by
+$s^{2l}/(1-\eta)^{2l}$, taking $\eta\downarrow0$
+first and then $l\to\infty$.
+
+For $f=f_\alpha$ we have $p=2\alpha$, and
+\[
+ f_\alpha(\sech(\pi v))
+     =\log(1+\ee^{-2\pi\alpha|v|})
+                           -\alpha\log(1+\ee^{-2\pi|v|}).
+\]
+Its integral on the line is
+$\pi(1/\alpha-\alpha)/12$, using
+$\int_0^\infty\log(1+\ee^{-x})\,dx=\pi^2/12$.
+Count the two signs in each pair and divide by two.
+This proves Theorem~\ref{t:moments}.
+\qed
+
+
+\section{Returning to pure finite states}
+
+We give details because a finite interval taken as
+a subsystem would bring in a second entanglement
+cut and change the coefficient. Let $P_N$ denote
+restriction to $[1,N]$ as a coordinate projection.
+At fixed $\eps$ put
+\[
+       T_N=P_N J_\eps P_N,\qquad
+       \Gamma_N=T_N |T_N|^{-1}\quad\text{on }\supp T_N .
+\]
+Complete $\Gamma_N$ arbitrarily by an orthogonal
+complex structure on the even-dimensional kernel.
+Let $\psi_N$ be the pure Gaussian spin vector with
+covariance $\Gamma_N$. We call a cut bulk if its
+distances to both ends tend to infinity at fixed
+$\eps$. A limsup over bulk cuts means the limit
+of the supremum over cuts at distance at least $k$
+from each end, as $k\to\infty$. Statements for bulk
+windows have the same convention with their size
+fixed before this limit.
+
+\begin{lemma}\label{l:finite}
+The entries of $\Gamma_N$ in any fixed bulk window
+differ from those of $J_\eps$ there by $o(1)$ at
+fixed $\eps$. For the squared Schmidt coefficients
+$(p_a)$ of $\psi_N$ at a cut, and fixed
+$0<\alpha<1$,
+\begin{equation}\label{e:finite}
+   \limsup_{\eps\downarrow0}\ \frac1L
+      \limsup_{\rm bulk}\log\sum_a p_a^\alpha
+                                  \le\Pa(1/\alpha-\alpha).
+\end{equation}
+\end{lemma}
+\begin{proof}
+For a bulk coordinate $e$, $\|(I-P_N)J_\eps e\|\to0$
+by \eqref{e:decay}. The scalar bound
+$(1-s)^2\le 1-s^2$ for $0\le s\le1$ gives
+\[
+       \|(\Gamma_N-T_N)e\|^2
+                    \le\av{e,(I-|T_N|^2)e}
+                    =\|(I-P_N)J_\eps e\|^2
+\]
+on the interval. This proves the first assertion.
+
+Fix $0<\delta<1/4$. Replace $\Gamma_N$ temporarily by
+$F_N=g_\delta(T_N)$ where $g_\delta$ is a polynomial
+limit smooth on the imaginary interval $\ii[-1,1]$,
+equal to $\ii\sgn v$ at $\ii v$ when $|v|\ge\delta$.
+Take an odd smooth interpolation bounded by one and
+purely imaginary, vanishing at zero. The difference
+has rank at most
+\[
+            b_N=\#\{s_i(|T_N|)<\delta\}.
+\]
+In particular the change of a crossing block has
+rank at most $b_N$. By $I-|T_N|^2=
+P_N J_\eps(I-P_N)J_\eps^\top P_N$, $b_N$ counts
+singular values greater than $\sqrt{1-\delta^2}$ in
+the crossing from the exterior of the interval.
+For $N\to\infty$ at fixed $\eps$ this crossing is
+within $o(1)$ in Hilbert--Schmidt norm of the direct
+sum of the two half-line crossings at the ends,
+padding by zeros. Split the inner rows halfway
+between the ends and use \eqref{e:decay} to bound
+each omitted corner. Opposite orientations give
+the same singular values by skew symmetry.
+Consequently by \eqref{e:nearone},
+\begin{equation}\label{e:edges}
+  \lim_{\delta\downarrow0}\limsup_{\eps\downarrow0}
+           L^{-1}\limsup_{N\to\infty} b_N=0 ,
+\end{equation}
+since for fixed $\delta$ we may count the two
+half-line spectra above $\sqrt{1-2\delta^2}$.
+
+At fixed $\eps,\delta$ the matrices $F_N$ have
+rapid off-diagonal decay with constants uniform in
+$N$. Here is a proof. Extend the scalar function
+$v\mapsto g_\delta(\ii v)$ smoothly to compact
+support on the real axis and use Fourier inversion
+on the Hermitian matrix $-\ii T_N$. For the diagonal
+operator $X$ of cell positions, all iterated
+commutators of $T_N$ with $X$ are uniformly bounded
+by \eqref{e:decay} and row and column sums. Each
+fixed iterated commutator of $\exp(t T_N)$ with
+$X$ is bounded by a polynomial in $|t|$, uniformly
+in $N$. Indeed conjugate by $\exp(\ii s X)$ and
+differentiate in $s$ at zero, using Duhamel's
+formula. The order-$k$ derivative is a finite sum of
+integrals of products of unitaries with at most
+$k$ derivatives of $t\exp(\ii sX)T_N\exp(-\ii sX)$.
+The Fourier integral thus gives the commutator
+bounds for $F_N$ too, which imply the asserted decay.
+
+
+Entries of $F_N$ in bulk windows differ by $o(1)$
+from the corresponding entries of $J_\eps$, since
+$g_\delta(J_\eps)=J_\eps$. This follows first for
+polynomials by compression and \eqref{e:decay},
+then by uniform approximation. Together with the
+rapid decay, it implies that the crossing block of
+$F_N$ at a bulk cut differs by $o(1)$ in operator
+norm from the corresponding half-line block.
+Moreover the singular values of both blocks are
+uniformly rapidly decreasing at fixed $\eps,\delta$,
+by truncating the first $k$ rows nearest the cut
+and bounding the Hilbert--Schmidt norm of the rest.
+Hence the sums of $f_\alpha$ over their spectra
+differ by $o(1)$, by continuity and the bound at
+zero. All these estimates allow the cut phase to
+vary.
+
+The function $f_\alpha$ is increasing on $[0,1]$
+with maximum $(1-\alpha)\log 2$. Thus replacing
+$F_N$ by $\Gamma_N$ adds at most
+$b_N(1-\alpha)\log2$ to the singular value sum,
+by the minimax principle. At a cut the squared
+Schmidt coefficients of $\psi_N$ give precisely
+half this final sum for $\log\sum p_a^\alpha$.
+Indeed for the prefix compression $\Gamma_{LL}$
+the identity $I+\Gamma_{LL}^2=\Gamma_{LR}\Gamma_{LR}^\top$
+gives a pair of equal singular values per two-plane.
+Use the reduced spectrum from Section 2. Apply
+\eqref{e:target} and \eqref{e:edges}, with $\delta$
+sent to zero last. This proves the lemma.
+\end{proof}
+
+\section{Energy in positive terms at many lengths}
+
+For a complex one-particle column $u$ supported on
+the chain let $\gamma(u)=\sum_i u_i\gamma_i$, using
+a single index for cell and Majorana coordinate.
+Then $\|\gamma(u)\|_{\op}\le\sqrt2\|u\|$, by its
+anticommutator with its adjoint. In particular
+\begin{equation}\label{e:ann}
+          \|\gamma(u)\psi_N\|^2
+                         =u^*(I-\ii\Gamma_N)u .
+\end{equation}
+The same right side with $J_\eps$ in place of
+$\Gamma_N$ on the line vanishes whenever
+$S_\eps u=-u$ in Fourier coordinates.
+
+Let $H_-(\theta)=(|H(\theta)|-H(\theta))/2$ and
+choose a decomposition
+\begin{equation}\label{e:frame}
+             H_-(\theta)=\sum_l
+                        \widehat u_l(\theta)\widehat u_l(\theta)^*
+\end{equation}
+with columns to be specified. Write $\tau_x$ for
+translation by $x$ cells. By Fourier inversion the
+sum of the outer products of all $\tau_x u_l$ is
+the full-line operator with symbol $H_-$. On the
+finite spin system there is an exact identity
+\begin{equation}\label{e:positive}
+      H_N-N e_\infty I
+       =\frac12\sum_l\sum_{x\in\ZZ}
+           \gamma(P_N\tau_x u_l)^\dagger
+           \gamma(P_N\tau_x u_l).
+\end{equation}
+Indeed the coefficient before $\gamma_i\gamma_j$
+on the right is half the $(j,i)$ entry of the
+compression of $H_-$. The real symmetric part from
+$|H|$ contributes $-N e_\infty I$ by the canonical
+anticommutation relations. The other part contributes
+exactly \eqref{e:ham}. Convergence follows from
+$\sum_{l,x}\|P_N\tau_x u_l\|^2=N\sum_l\|u_l\|^2<\infty$
+by Parseval. The formula requires no condition on the
+state on which it is tested.
+
+\begin{lemma}\label{l:frame}
+One can choose \eqref{e:frame} with a scale $R_l\ge1$
+and size $a_l>0$ for each column, satisfying
+\begin{align}
+    \|u_l\|&\le C a_l,\qquad
+    \|\mathbf1_{|j|>uR_l}\,u_l\|\le C_M a_l u^{-M}
+                    &&(u\ge1,\ M\ge1),\label{e:loc}\\
+    \sum_l a_l^2 R_l&<\infty .\label{e:length}
+\end{align}
+The columns are independent of $\eps$. They can be
+split for any sufficiently small $\eps$ into a
+finite list for which $S_\eps\tau_x u_l=-\tau_x u_l$
+for every $x$, and a discarded list with
+$\sum_{\rm discarded}a_l^2=O(\eps)$.
+\end{lemma}
+
+\begin{proof}
+Use a smooth finite partition of unity in squares,
+subordinate to the node neighborhoods and their
+exterior, with each node cutoff one near its node.
+On the exterior use the columns of $H_-^{1/2}$
+times the cutoff. Near each node split by the
+local analytic eigenbasis. The nonvanishing
+negative branches give smooth columns
+$v(t)\sqrt{-\lambda(t)}$ times the cutoff through
+the node. For these and the exterior terms take
+$R_l=a_l=1$. All of them are in the negative sign
+space, also after translation, for sufficiently
+small $\eps$.
+
+For each vanishing branch on each side where
+$\lambda(t)<0$, further partition in squares on
+dyadic intervals $|t|\asymp1/R_l$, $R_l=2^k$.
+For instance take dilates of a smooth bump positive
+on $(1/2,2)$, zero outside, and divide by the
+square root of the sum of the squares of the
+dilates. The derivatives of these cutoffs in the
+rescaled coordinate are uniformly bounded at every
+fixed order. We may take all node neighborhoods
+small enough that only $k\ge0$ are needed. Multiply
+the original cutoff times $v(t)\sqrt{-\lambda(t)}$
+by each such factor to obtain $\widehat u_l$.
+The sum of the outer products is exactly
+\eqref{e:frame} almost everywhere. On rescaling
+$t$ by $R_l$, the derivatives of all fixed orders
+of the resulting column are $O(R_l^{-z/2})$.
+Thus
+\[
+   \|u_l(j)\|\le C_s R_l^{-1-z/2}
+                       (1+|j|/R_l)^{-s}
+\]
+by Fourier inversion. Taking $a_l=R_l^{-(1+z)/2}$
+gives \eqref{e:loc} and \eqref{e:length}, since
+$\sum_{k\ge0}2^{-kz}<\infty$.
+
+Discard on each branch the dyadic columns whose
+support meets $|t|\le\eps^{1/(1+z)}$. Their scales
+satisfy $R_l\ge c\eps^{-1/(1+z)}$, so the sum of
+their $a_l^2$ is $O(\eps)$ by geometric summation.
+On each remaining support the sign is unchanged
+on the whole relevant branch, by Section 2.
+Translation acts by multiplication by a scalar
+phase at each frequency and preserves membership
+in that branch, which proves the last assertion.
+\end{proof}
+
+\section{Rounding the squares}
+
+\begin{lemma}\label{l:round}
+Let $\psi$ be a normalized vector on a finite spin
+chain, and $\tau_i(D)$ the sum of the squared
+Schmidt coefficients after the first $D$ in
+decreasing order at bond $i$. There is an ensemble
+of normalized matrix product vectors $\phi$ of bond
+at most $D$, the same ensemble for every interval
+$W$, such that whenever $O^\dagger O$ is supported
+on $W$,
+\begin{equation}\label{e:round}
+       \EE\|O\phi\|^2
+       \le 2\|O\psi\|^2+12\|O\|_{\op}^2
+                               \sum_{i\text{ inside }W}\tau_i(D).
+\end{equation}
+Here the internal bonds have both endpoints in $W$.
+\end{lemma}
+\begin{proof}
+Generate $\psi$ by successive isometries from left
+to right, with each virtual space identified with
+the support of the reduced density matrix of the
+remaining suffix. These isometries are the
+inclusions of each such space into the next spin
+tensored with the next space. Measure the virtual
+space at each bond in the decomposition into the
+first $D$ Schmidt vectors as one subspace, followed
+by singletons as the remaining outcomes. The result
+conditional on the entire sequence of outcomes is
+a pure matrix product vector with the claimed ranks.
+This is the measurement from \cite[Section 2]{Bond}.
+
+For the average on $W$ we may omit all measurements
+outside the internal bonds. Indeed the incoming
+virtual density matrix is unchanged by a measurement
+in its eigenbasis with outcomes forgotten, and
+operations after $W$ are trace preserving. For the
+internal measurements the event of always obtaining
+the first subspace gives the unnormalized vector
+\[
+          v_k=Q_k\cdots Q_1\psi,\qquad
+          v_0=\psi,\quad v_i=Q_i v_{i-1},
+\]
+where the $Q_i$ are the corresponding orthogonal
+projections on the suffixes in physical space,
+indexed from left to right. The inclusion
+description of the isometries proves this identity
+even after earlier projections. Extend by zero
+outside each suffix support. Put
+$T=\sum_i\|(I-Q_i)\psi\|^2=\sum_{i\text{ inside }W}\tau_i(D)$.
+Orthogonality and Cauchy--Schwarz give
+\begin{align*}
+ \|\psi-v_k\|^2+1-\|v_k\|^2
+   &=2\Re\sum_i\ip{(I-Q_i)\psi}{(I-Q_i)v_{i-1}}\\
+   &\le2\sqrt T\,\sqrt{1-\|v_k\|^2}.
+\end{align*}
+In particular both terms on the left are at most
+$4T$. Use $\|Ov_k\|^2\le2\|O\psi\|^2+
+2\|O\|_{\op}^2\|\psi-v_k\|^2$ and bound the
+other outcomes by $\|O\|_{\op}^2(1-\|v_k\|^2)$.
+\end{proof}
+
+
+\begin{proof}[Proof of the upper bound in Theorem~\ref{t:main}]
+Fix $s>2\Pa+2\sqrt{\Pa}$ and
+$D=\lceil\exp(sL)\rceil$. At a cut, writing
+$p_a$ in decreasing order, we have
+\[
+          \tau(D)\le D^{-(1-\alpha)/\alpha}
+                               \left(\sum_a p_a^\alpha\right)^{1/\alpha}
+\]
+by bounding $p_a^{1-\alpha}$ in the tail using
+$p_a^\alpha\le D^{-1}\sum_i p_i^\alpha$. For the
+states of Lemma~\ref{l:finite}, with $q=1/\alpha>1$,
+\[
+   \limsup_{\eps\downarrow0}\frac1L
+             \limsup_{\rm bulk}\log\tau(D)
+           \le -(q-1)s+(q^2-1)\Pa .
+\]
+Take $q=s/(2\Pa)$ when $\Pa>0$, or $q$ large
+when $\Pa=0$. This upper bound is strictly below
+$-1$. Therefore there is $\xi>0$ such that for
+all sufficiently small $\eps$, at every cut a
+sufficient distance from both ends (depending on
+$\eps$), $\tau(D)\le\eps^{1+2\xi}$.
+
+Apply Lemma~\ref{l:round} to the whole chain.
+Use \eqref{e:positive} for the energy in that
+ensemble. By the operator norm bound and
+$\sum_x\|P_N\tau_x u_l\|^2=N\|u_l\|^2$, the
+discarded columns contribute at most $C\eps$
+per cell. For each remaining column $u_l$ let
+$v_l$ be its truncation to $|j|\le R_l\eps^{-\xi}$.
+The total squared error from $u_l-v_l$, summed
+over translates and divided by $N$, is at most
+$C_M a_l^2\eps^{2M\xi}$ on any normalized vector.
+This follows from the same norm bound and
+\eqref{e:loc}. Use $\|x+y\|^2\le2\|x\|^2+2\|y\|^2$
+to separate this error.
+
+Take a translate of $v_l$ supported in a bulk
+window. By \eqref{e:ann}, Lemma~\ref{l:finite}
+and the infinite-volume annihilation of $\tau_xu_l$
+in Lemma~\ref{l:frame},
+\[
+       \|\gamma(\tau_x v_l)\psi_N\|^2
+                 \le C_M a_l^2\eps^{2M\xi}+o(1)
+                      \qquad\text{in the bulk at fixed }\eps.
+\]
+Indeed $I-\ii J_\eps$ is positive of norm two
+and kills the untruncated column. Although a
+Majorana carries a string preceding the window,
+these strings cancel in the square
+$\gamma(\tau_x v_l)^\dagger\gamma(\tau_x v_l)$.
+Thus \eqref{e:round} bounds the same expression
+averaged over $\phi$ by
+\[
+      C_M a_l^2\eps^{2M\xi}
+           +C a_l^2 R_l\eps^{1+\xi}+o(1).
+\]
+At fixed $\eps$ only finitely many $l$ remain.
+When averaging over $x$ and dividing by $N$, all
+nonzero truncated terms near or across an end
+are negligible. More precisely one may exclude
+a strip of any fixed width at each end at cost
+$o(1)$ as $N\to\infty$, then increase this width
+to apply the bulk estimates.
+
+Sum over $l$, using \eqref{e:length}, and take
+$2M\xi\ge1$. The limsup of the mean excess
+energy per cell is at most $C_s\eps$. Some
+ensemble member does at least as well as the
+mean. Hence $e(\lceil\eps^{-s}\rceil)\le C_s\eps$.
+By monotonicity and letting $s$ decrease to
+$2\Pa+2\sqrt{\Pa}$ this proves the claimed upper
+bound, including the assertion for $\Pa=0$.
+\end{proof}
+
+\paragraph{Where the two constants differ.}
+If the lists differ, the contribution paid in the
+construction above the lower bound, in units of
+the Schmidt moment coefficient, is
+\[
+             \Pa-A=\frac1{48}
+                             \sum_{j=1}^d |b_j^+-b_j^-|.
+\]
+At a given width an unequal number of upward and
+downward modes may still have to retain their
+sign jumps for energy reasons. Our construction
+retains enough of the opposite jumps to pair them
+all. The proof gives no necessity of paying for
+these extra jumps in a general spin state.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Lower} Jason Gray mathematics programme,
+\emph{The rank cost of all Fermi crossings},
+companion manuscript, \texttt{../incidence/critical-symbols.tex}.
+\bibitem{Rare} Same programme,
+\emph{Rare Schmidt sectors at every scale of a critical Ising chain},
+\texttt{../incidence/critical-lower.tex}.
+\bibitem{Cuts} Same programme,
+\emph{An entropy identity across the cuts of a spin chain},
+\texttt{spin-cuts.tex}.
+\bibitem{Bond} Same programme,
+\emph{Optimal energy density at bounded matrix product bond},
+\texttt{bond-energy.tex}.
+\end{thebibliography}
+\end{document}

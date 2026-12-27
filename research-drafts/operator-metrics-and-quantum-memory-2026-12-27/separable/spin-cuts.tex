@@ -1,0 +1,763 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.97in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,allcolors=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\F}{\mathbb F}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Sep}{\operatorname{Sep}}
+\newcommand{\psdr}{\operatorname{rank}_{\rm psd}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\setlength{\emergencystretch}{1em}
+\newcommand{\bra}[1]{\langle #1|}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Es}{E_{\rm sq}}
+\newcommand{\sq}{\mathcal Q}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\half}{\tfrac12}
+\newcommand{\K}{\mathbf K}
+\newcommand{\El}{\mathbf E}
+\newcommand{\TT}{\mathbb T}
+\DeclareMathOperator{\sech}{sech}
+\DeclareMathOperator{\diag}{diag}
+\title{An entropy identity across the cuts of a spin chain\\[3pt]
+\large From squashed entanglement to the Ising spectrum}
+\author{Jason Gray mathematics programme}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\vspace{-1.7em}
+\begin{abstract}
+Copy one spin in a fixed basis, or coherently apply a
+phase and its inverse to the ends of a bond. The costs
+of these operations in conditional mutual information
+telescope. This gives a nonlinear inequality for all
+states on a tree. On a chain of qubits it is sharp along
+the entire ground-state curve of the transverse Ising
+model. The loss in energy exactly accounts for the
+defects in a list of squashed entanglement inequalities.
+At criticality this forces a power lower bound on the
+energy error in inverse bond dimension, with no translation
+invariance or Gaussian assumption on the trial states.
+In the other direction we recover the half-chain
+single-particle spectrum and boundary weights from
+equality in the entropy bound. A moment argument
+excludes invisible modes. The same method identifies
+the spontaneous magnetization with the endpoint of
+an interval of constant squashed entanglement.
+\end{abstract}
+
+\section{What telescopes}
+
+For a density matrix $M$ on an alphabet of size $d$ put
+\[
+  \sq(M)=\Es\left(\sum_{a,b} M_{ab}\ket{aa}\bra{bb}\right).
+\]
+Here $\Es$ is the infimum over finite extensions of
+$\half I(A:B\mid E)$ \cite{CW}, with natural logarithms.
+The cost in a particular purification
+$\sum_a\ket{aa}v_a$ with $v_a\in E\otimes F$ is
+\begin{equation}\label{e:copy}
+ \tfrac12 \big(H(a\mid E)+H(a\mid F)\big).
+\end{equation}
+Indeed the classical label has probabilities
+$\|v_a\|^2$ and conditional states the reductions of
+$v_a/\|v_a\|$, and purity gives the identity directly.
+Thus \eqref{e:copy} upper bounds $\sq(M)$ for the
+Gram matrix $M_{ab}=\ip{v_b}{v_a}$.
+The function $\sq$ is convex by putting a classical
+mixture flag into the extension. It is continuous by
+purifying two nearby matrices with nearby unit vectors
+and using the dimension-independent continuity of
+conditional entropy with fixed label size, as in
+\cite[Section 2]{Normal}.
+
+Take a finite tree with at least two vertices, a
+$d$-level spin at each vertex and any joint state.
+Write $M_v$ for the one-site state in the chosen basis
+$0,\ldots,d-1$. The same basis defines the clock
+$Z\ket j=\exp(2\pi\ii j/d)\ket j$. For an edge $e=uv$
+put $W_e=Z_u Z_v^\dagger$ and use the density matrix
+\[
+       (B_e)_{ab}=d^{-1}\av{W_e^{a-b}},
+            \qquad 0\le a,b<d .
+\]
+It depends only on the distribution of the spin
+difference on that edge. Either orientation gives
+the same cost by permuting the labels.
+
+\begin{theorem}\label{t:tree}
+For degrees $d_v$ and measurement entropies
+$H_v=H(\diag M_v)$,
+\begin{equation}\label{e:tree}
+ \sum_v \frac{\max(d_v,2)}2\sq(M_v)
+        +\sum_e\sq(B_e)
+    \le \#\{\text{edges}\}\log d
+                       +\frac12\sum_{v:\, d_v=1}H_v .
+\end{equation}
+On a path of $n$ vertices the left side is the sum
+of the $n$ site costs and $n-1$ bond costs. Its upper
+bound is at most $n\log d$. For pure states on the path
+the first inequality is an identity with the specific
+extensions defined below.
+\end{theorem}
+
+\begin{proof}
+It suffices to take a pure state $\psi$, by convexity
+on the left and concavity on the right. For each
+neighbor $u$ of $v$ let $C_{v,u}$ be the component
+containing $u$ when $v$ is removed. Put
+\[
+      h_{v,u}=H(\text{outcome at }v\mid C_{v,u}),
+\]
+with the component kept quantum. For a leaf adjoin
+one empty component, contributing $H_v$.
+For any two distinct components at $v$,
+\[
+          \tfrac12(h_{v,u}+h_{v,w})\ \ge\ \sq(M_v).
+\]
+Indeed copy the spin at $v$ and distribute the other
+components between these two, using \eqref{e:copy}
+and strong subadditivity. At a vertex with just two
+components, including the added one for a leaf,
+the left side is exactly the cost of this extension.
+Averaging over pairs gives the vertex coefficients
+in \eqref{e:tree} upon summing all $h$ with weight $1/2$.
+
+For an edge $uv$ write $L,R$ for the two components
+on cutting that edge, containing $u,v$ respectively.
+Take the purification
+\[
+               d^{-1/2}\sum_a\ket{aa}\,W_e^a\psi
+\]
+and use $L,R$ as the two memories. Its cost is
+\begin{equation}\label{e:bond}
+         \log d-\tfrac12(h_{u,v}+h_{v,u}) .
+\end{equation}
+In fact the unconditioned marginal on $L$ is its
+original state dephased at $u$, while each conditional
+marginal has the original entropy $S(L)$. The increase
+of entropy on dephasing is precisely $h_{u,v}$.
+To see this, the entropy after dephasing is $H_u$ plus
+the average of the conditional entropies of $R$, by
+purity after fixing the value at $u$, and $S(L)=S(R)$.
+The same argument works on $R$. Equation \eqref{e:copy}
+proves \eqref{e:bond}. On addition each actual component
+has appeared once with either sign, leaving just the
+extra leaf terms. This proves the result.
+\end{proof}
+
+\section{Sharpness at every transverse field}
+
+Use Pauli matrices $X,Y,Z$ with $XY=\ii Z$.
+Let $g>0$ and consider the open chain
+\[
+       H_n(g)=-g\sum_{j=1}^n X_j-\sum_{j=1}^{n-1} Z_j Z_{j+1}.
+\]
+Put
+\begin{equation}\label{e:p}
+ p(g)=\frac1{2\pi}\int_0^{2\pi}|g-\ee^{\ii u}|\,du,\qquad
+ x=p'(g),\quad z=p(g)-g p'(g).
+\end{equation}
+Below we derive the familiar ground energy density
+$-p(g)$ directly. The Ising solution and the
+magnetization formula are classical \cite{Pfeuty}.
+Our question is what the energy of an arbitrary trial
+state forces separately at its cuts.
+
+\paragraph{The two slopes.}
+Write $f(t)=\sq((I+tX)/2)$ for $-1\le t\le1$, an
+even function by a phase change. If the Bloch vector
+of $M$ is $(t,y,b)$, then
+\begin{equation}\label{e:site}
+       \sq(M)=\sq((I+\sqrt{t^2+y^2}\,X+bZ)/2)
+                      \ge f(\sqrt{t^2+y^2})\ge f(t).
+\end{equation}
+The first inequality averages with the bit flip.
+The second uses convexity and evenness. For the bond,
+$B_{j,j+1}=(I+\av{Z_jZ_{j+1}}X)/2$.
+
+By \cite[Theorems 1.1, 4.1 and Corollary 4.2]{Sech},
+$f$ is strictly convex, twice continuously differentiable
+in the interior, and
+\begin{equation}\label{e:duality}
+        f(x)+f(z)=\log2,\qquad f'(x)=g f'(z).
+\end{equation}
+To match parameters explicitly, for $0<g<1$ one has
+\[
+ x=\frac2{\pi g}\big(\El(g)-(1-g^2)\K(g)\big),\qquad
+ z=\frac2\pi\El(g).
+\]
+Here $\K,\El$ are the complete elliptic integrals of
+first and second kinds with modulus $g$. Indeed
+$p(g)=\sum_{\ell\ge0}\binom{1/2}{\ell}^2g^{2\ell}$
+by multiplying two binomial series. The coefficient
+of $g^{2\ell}$ in $2\El(g)/\pi$ is
+$(1-2\ell)\binom{1/2}{\ell}^2$ by the elementary
+sine moments. This gives $z$, and the formula for $x$
+follows by differentiation of the elliptic integrals
+or expansion. For $g>1$ replace $g$ by $1/g$ and
+interchange $x,z$, since $p(g)=g p(1/g)$. At $g=1$
+both are $2/\pi$ by dominated convergence in the
+integral for $p'$. These are the two arguments in
+the cited corollary. Set $\lambda=f'(z)>0$.
+
+\begin{theorem}\label{t:identity}
+For any pure state put $x_j=\av{X_j}$,
+$z_j=\av{Z_j Z_{j+1}}$. Use the two costs $A_j,C_j$
+from the vertex and edge constructions in the proof of
+Theorem~\ref{t:tree}. Then
+\begin{align}
+  \lambda(\av{H_n(g)}+np(g))
+   ={}&\sum_{j=1}^n [A_j-f(x)-g\lambda(x_j-x)]
+      +\sum_{j=1}^{n-1}[C_j-f(z)-\lambda(z_j-z)]
+                                                 \notag\\
+     &+\log2-\half(H_1+H_n)+\lambda z-f(z).
+                                      \label{e:account}
+\end{align}
+Every bracket and both boundary terms are nonnegative.
+In particular this gives the sharp thermodynamic
+bound $\av{H_n(g)}\ge-np(g)$, also for mixed states.
+\end{theorem}
+\begin{proof}
+Each cost dominates its supporting line by
+\eqref{e:site} and \eqref{e:duality}. The last term
+is nonnegative by the line supporting $f$ at $z$
+evaluated at zero in the form $0=f(0)\ge f(z)-\lambda z$.
+Substitute the identity of Theorem~\ref{t:tree} and
+use $gx+z=p(g)$. Attainability in the limit follows
+in Section~\ref{s:free}.
+\end{proof}
+
+Here is a consequence for arbitrary sequences of trial
+states, including nonuniform and mixed states.
+Define
+\begin{equation}\label{e:m}
+  m(g)=
+  \begin{cases}
+   (1-g^2)^{1/8},&g<1,\\
+   0,&g\ge1 .
+  \end{cases}
+\end{equation}
+\begin{corollary}\label{c:mag}
+If $\av{H_n(g)}/n\to-p(g)$, then
+\[
+  \frac1n\sum_{j=1}^n\Big(
+   |x_j-x|+|\av{Y_j}|+(|\av{Z_j}|-m(g))_+\Big)
+       +\frac1n\sum_{j<n}|z_j-z|\ \longrightarrow\ 0 .
+\]
+Every limiting average longitudinal magnetization in
+$[-m(g),m(g)]$ is possible.
+\end{corollary}
+\begin{proof}
+One can substitute the individual $\sq$ values for
+$A_j,C_j$ in \eqref{e:account} with inequality $\ge$,
+by Theorem~\ref{t:tree} also for mixed states. The
+resulting nonnegative brackets have averages tending
+to zero. Strict convexity fixes $x_j,z_j$ at a zero
+of the corresponding bracket, and \eqref{e:site}
+forces $\av{Y_j}=0$. The exact bias criterion
+\cite[Theorem 1.2]{Normal} and the product evaluation
+\cite[Corollary 4.2]{Sech} give exactly
+$|\av{Z_j}|\le m(g)$ at such a zero. Continuity and
+compactness now imply the asserted convergence.
+Attainability is proved in Section~\ref{s:order}.
+\end{proof}
+
+
+\section{A critical bound on the largest Schmidt weights}
+
+For a pure state write $R_j$ for its reduction to the
+first $j$ sites, including $R_0=1$. Across cut $j$
+the largest squared Schmidt coefficient is
+$\|R_j\|_{\op}$. A pure matrix product state of bond
+dimension $D$ with open boundary conditions is
+equivalently a pure state whose Schmidt ranks at all
+these cuts are at most $D$, by successive Schmidt
+decompositions.
+
+\begin{theorem}\label{t:critical}
+There are absolute $c,C>0$ such that every pure trial
+state at $g=1$ satisfies
+\[
+       \frac1n\sum_{j=0}^{n-1}\|R_j\|_{\op}
+                   \le C\left(\frac{\av{H_n(1)}}n+
+                                         \frac4\pi\right)^c .
+\]
+In particular the energy error per site is at least
+$c' D^{-C'}$ for bond dimension $D$, with the same
+conclusion for mixtures of such states.
+\end{theorem}
+\begin{proof}
+Let $\delta=\av{H_n(1)}/n+4/\pi$,
+$s=2/\pi$ and $\bar x=n^{-1}\sum_j x_j$.
+Equation \eqref{e:account} bounds the average of
+the site brackets by $\lambda\delta$, with
+$\lambda=\pi/4$. The critical curvature
+\cite[Theorem 4.1]{Sech} implies
+\[
+          f(u)-f(s)-\lambda(u-s)\ge c_0|u-s|^3
+                                           \quad(-1\le u\le1).
+\]
+Indeed near $s$ the second derivative is asymptotic
+to $\pi^2/(8\log(1/|u-s|))$, hence dominates
+a multiple of $|u-s|$. Away from $s$ use strict
+convexity. Jensen's inequality gives
+$|\bar x-s|\le C\delta^{1/3}$.
+
+Take a uniform classical flag for the site $j$ and
+use the vertex extension with the left component as
+memory. Include in the flag a fair bit deciding
+whether to flip both copied labels. Averaging thus
+gives the dephased Bell pair of coherence $\bar x$.
+The cost is $\sum_j A_j/n$ and the flagged memory
+states have average largest eigenvalue
+$\sum_j\|R_{j-1}\|_{\op}/n$, with $j=1,\ldots,n$.
+If needed, mix in an additional flag at coherence
+$1$ or $-1$ to make the mean exactly $s$. The
+additional weight is $O(\delta^{1/3})$ and this
+branch costs only $\log 2$. The new cost is at most
+$f(s)+O(\delta^{1/3})$ by \eqref{e:account}. The
+flagged memory theorem \cite[Theorem 1.1]{CAR} now
+bounds the average largest eigenvalue by a positive
+power of $\delta$ times a constant, first for small
+$\delta$ and then trivially for every $\delta$.
+Finally $\|R_j\|_{\op}\ge1/D$ for rank at most $D$.
+\end{proof}
+
+\section{Saturation by free fermions}\label{s:free}
+
+We give details linking the finite spin problem to an
+operator on the infinite line. This also fixes the
+normalization in the spectral argument.
+
+Write the Majorana operators in order as
+\[
+    \gamma_{j,o}=X_1\cdots X_{j-1} Z_j,\qquad
+    \gamma_{j,e}=X_1\cdots X_{j-1} Y_j .
+\]
+Their anticommutators are twice the identity matrix
+of their indices, in scalar multiples of $I$. Thus
+$\ii\gamma_{j,o}\gamma_{j,e}=X_j$ and
+$\ii\gamma_{j,e}\gamma_{j+1,o}=Z_j Z_{j+1}$.
+For the real skew matrix $A_n$ in
+\[
+  H_n(g)=\frac{\ii}4\sum_{r,s}(A_n)_{rs}\gamma_r\gamma_s ,
+       \qquad (A_n)_{o,e}=-2(gI-S_n),
+\]
+$S_n$ is the forward shift on $n$ sites with the
+last column zero. The two diagonal blocks of $A_n$
+vanish. Our covariance convention is
+$\Gamma_{rs}=\frac{\ii}2\av{[\gamma_r,\gamma_s]}$.
+In particular a real two-plane with entry $A_{12}=h$
+contributes $h\Gamma_{12}/2$ to the energy.
+
+
+A real orthogonal change of Majoranas is implemented
+unitarily. Conjugation by a real unit vector in their
+span acts by reflection in its line, and these
+transformations generate the orthogonal group in even
+dimension. Put $A_n$ in two-plane form. Since it is
+invertible for $g>0$, minimizing each independent
+two-level energy gives a pure ground state with
+\begin{equation}\label{e:cov}
+     \Gamma_n=-A_n|A_n|^{-1},\qquad
+          \min H_n(g)=-\tfrac14\tr |A_n|,
+    \qquad |A_n|=(A_n^\top A_n)^{1/2}.
+\end{equation}
+In the two-plane coordinates this is a product of
+one-mode states. Its expectations of products are
+given by the fermionic pairing rule, with odd
+products zero, as in \cite[Section 3]{Maj}.
+Indeed the rule for diagonal product states follows
+there first for positive probabilities, then by
+continuity. It persists under real orthogonal changes
+and restriction to any list of modes. On putting a
+restricted covariance in two-plane form with entries
+$c_\ell\in[0,1]$, the restricted state is consequently a
+product with probabilities $(1\pm c_\ell)/2$ in each
+mode. The products of Majoranas span the matrix
+algebra, so the moments determine the state. In
+particular this applies to every prefix of spins.
+
+Replace $S_n$ by the cyclic shift to evaluate the
+limit of the trace in \eqref{e:cov}. The trace norm
+changes by at most a constant by the triangle inequality.
+Fourier transformation and Riemann summation give
+$\min H_n(g)/n\to-p(g)$ as claimed.
+
+For the rest of this section suppose $g\ne1$.
+On the full line let $S$ be the bilateral forward
+shift, and $A$ be given by the same expression with
+$S$ in place of $S_n$. The infinite covariance
+$J=-A|A|^{-1}$ has blocks
+\begin{equation}\label{e:symbol}
+      J_{o,e}=u(S),\qquad
+      u(w)=\frac{g-w}{|g-w|}\quad(|w|=1),\qquad
+      J_{e,o}=-u(S)^\top .
+\end{equation}
+Its coefficients decay exponentially by analyticity
+in an annulus. Equivalently $u(w)$ is given there by
+\[
+ \begin{cases}
+ (1-w/g)^{1/2}(1-1/(gw))^{-1/2},&g>1,\\
+ -w(1-g/w)^{1/2}(1-gw)^{-1/2},&g<1 .
+ \end{cases}
+\]
+Consider any sequence of cuts with distances to both
+ends tending to infinity, translated to the cut
+between $0$ and $1$. Extended as zero outside the
+chain, $\Gamma_n$ converges strongly to $J$. To see
+this, $\ii A_n$ converges strongly to $\ii A$, hence
+so do continuous functions on a common bounded
+spectral interval by polynomial approximation.
+For the sign function, smooth it inside a small
+interval about zero contained in the spectral gap
+of $\ii A$. The error on a fixed vector is bounded
+by twice the norm of a continuous cutoff applied to
+that vector, with the cutoff equal to one on the
+small interval and supported in the gap. This tends
+to zero. This argument permits exponentially small
+edge eigenvalues of the finite matrices. Strong
+convergence of these bounded operators persists under
+fixed half-line compressions and products.
+
+\section{Reading the half-line spectrum from equality}
+
+Let $L$ be the left half-line through site zero and
+$R$ the complementary half-line. Write $J_{LL}$ for
+the compression of $J$ and $J_{LR}$ for its crossing
+block. The symbol $L$ in a finite chain will likewise
+denote the prefix ending at the cut. The relevant
+positive operator is
+\[
+     D=(I+J_{LL}^2)^{1/2}=(J_{LR}J_{LR}^\top)^{1/2}.
+\]
+It is compact by exponential decay.
+By $\mu_z$ we mean the optimizing probability measure
+at coherence $z$ in \cite[Theorem 3.1]{Sech}. Explicitly,
+put
+\begin{equation}\label{e:spacing}
+   r=\min(g,g^{-1}),\qquad
+   a=\frac{\pi\K(\sqrt{1-r^2})}{\K(r)},\qquad
+   \beta=
+       \begin{cases}0,&g<1,\\1/2,&g>1.\end{cases}
+\end{equation}
+Then $\mu_z$ puts mass proportional to $\sech y$
+at $\sech y$ for $y\in a(\mathbb Z+\beta)$,
+combining equal values.
+
+
+\begin{theorem}\label{t:spectrum}
+The spectral measure of $D$ at the unit vector $e_{0,e}$
+is exactly $\mu_z$. In the subspace of even indices
+every positive eigenvalue is simple and seen by this
+vector. The eigenvalues of $D$ strictly between zero
+and one, on both subspaces together, are
+\[
+      \sech(a(j+\beta)),\qquad j\ge0,\quad j+\beta>0,
+\]
+each twice. For $g>1$ there is no eigenvalue one.
+For $g<1$ there is a single eigenvalue one.
+\end{theorem}
+
+The associated single-particle entanglement energies
+$2a(j+\beta)$ are the classical Ising half-chain
+spectrum from corner transfer matrices
+\cite[Section 3]{Eisler}. Compare also the large-block
+spectrum in \cite{FIKT}. We derive the levels and
+their boundary weights from a variational inequality,
+using only the elementary Fourier symbol of the ground
+state.
+
+\begin{proof}
+First take an open ground state and a cut $j$. The
+left reduced state $R_j$ commutes with the parity
+$\prod_{i\le j}X_i$ since the global state has
+definite parity. The spectral measure of the pair
+$(R_j,Z_j)$ in \cite[Section 2]{Maj} gives weight
+\[
+        \frac{r_k+r_l}{2}|(Z_j)_{kl}|^2
+        \quad\text{at}\quad
+        \frac{2\sqrt{r_k r_l}}{r_k+r_l}
+\]
+in an eigenbasis of $R_j$ with eigenvalues $r_k$,
+skipping zero denominators. We can use
+$\gamma_{j,e}$ in place of $Z_j$, since they differ
+by parity and a phase and we can diagonalize parity
+as well. Call the resulting law $\nu_L$.
+
+In the two-plane basis for the compressed covariance
+$\Gamma_{n,LL}$ the operator $\gamma_{j,e}$ is a
+real unit linear combination of Majoranas. Each plane
+flips a different mode. A pair of real coefficients
+in one plane contributes its squared Euclidean length
+to the squared matrix element for that flip, since
+the two single-mode matrices have relative phase
+$\pm\ii$ there. The spectral parameter for this flip
+is $\sqrt{1-c_\ell^2}$ whenever the denominator is
+positive. Summing the weights for the flip gives
+precisely the squared length of the two coefficients.
+Hence $\nu_L$ is the spectral measure at the last
+even coordinate of
+\begin{equation}\label{e:finiteD}
+             (I+\Gamma_{n,LL}^2)^{1/2}.
+\end{equation}
+It converges weakly to the asserted spectral measure
+of $D$ for any cuts tending away from both ends,
+by the strong convergence proved above.
+
+To identify the law, take a cut with small bond
+bracket in \eqref{e:account}. Such cuts tending away
+from both ends exist, since the average of the brackets
+tends to zero. Then $z_j\to z$ by strict convexity,
+and $C_j\to f(z)$. Define $\nu_R$ using the right
+reduced state and $Z_{j+1}$ in the same way. The
+two terms of \eqref{e:bond} subtracted from $\log 2$
+are the entropy gains of dephasing the two reductions.
+By \cite[Theorem 2.1]{Maj},
+\begin{equation}\label{e:gains}
+  C_j\ \ge\ \log2-\frac{\Psi(\nu_L)+\Psi(\nu_R)}2
+       \ \ge\ \log2-\Psi((\nu_L+\nu_R)/2),
+\quad
+  \Psi(\nu)=\frac12\int_0^1\log\!\left(
+          \int\frac{d\nu(s)}{1-y^2+y^2s^2}\right)\frac{dy}{y^2}.
+\end{equation}
+The average of the two means is at least $z_j$.
+Indeed the means are
+$\tr(\sqrt{R_j} Z_j\sqrt{R_j} Z_j)$ and the
+corresponding right expression. In the Schmidt basis
+bound the product of the two matrix elements in
+$\av{Z_j Z_{j+1}}$ by half the sum of their squared
+moduli.
+
+The functional $\Psi$ is continuous and strictly
+concave on the probability laws on $[0,1]$, and
+$\log 2-f(z)$ is its maximum for mean $z$, uniquely
+at $\mu_z$ \cite[Sections 2 and 3]{Sech}. A larger
+mean gives strictly less, by strict increase of $f$
+on $[0,1]$. Thus along any subsequence where both
+laws have weak limits there must be equality throughout
+\eqref{e:gains} in the limit. Strict concavity forces
+both limits to be $\mu_z$. This identifies the
+spectral measure of $D$ at $e_{0,e}$.
+
+
+\paragraph{No invisible positive modes.}
+Write $u(w)=\sum_n u_n w^n$. In coordinates measured
+from the cut, the crossing block from right odd to
+left even is the symmetric Hankel matrix
+\[
+       B_{ij}=-u_{1+i+j},\qquad i,j\ge0 .
+\]
+It is a positive moment matrix. In fact put
+$R_0=\max(g,g^{-1})>1$. For $n\ge1$,
+\begin{equation}\label{e:jump}
+     -u_n=\frac1\pi\int_{R_0}^\infty
+                t^{-n-1}\sqrt{\left|\frac{g-t}{g-1/t}\right|}\,dt .
+\end{equation}
+To see this, expand the coefficient contour
+outwards using the analytic expressions following
+\eqref{e:symbol}. The cut is $[R_0,\infty)$ and
+the upper boundary value is negative imaginary of
+the stated magnitude in both cases. The singularity
+at $R_0$ is at worst an inverse square root and
+$u(w)=O(|w|^{1/2})$ at infinity, so the small and
+large circular errors vanish. Putting $x=1/t$ gives
+$B_{ij}=\int_0^r x^{i+j}\,d\omega(x)$ with a finite
+positive measure having strictly positive density on
+the interior. On this subspace $D=(BB^\top)^{1/2}=B$.
+
+Take a nonzero real eigenvector $v$ of $B$ at $s>0$.
+Write $v(z)=\sum_{i\ge0} v_i z^i$, analytic for
+$|z|<1$. Then
+\[
+              s v(z)=\int_0^r\frac{v(x)}{1-xz}\,d\omega(x).
+\]
+If $v(0)=0$, take the finitely many interior zeros
+$z_1,\ldots,z_m$ at which it changes sign. Evaluating
+the equation at these points and at zero shows that
+$v$ is orthogonal to every function
+\[
+             \frac{P(x)}{\prod_{a=1}^m(1-xz_a)},\qquad
+                            \deg P\le m ,
+\]
+by partial fractions. Taking $P(x)=\prod_a(x-z_a)$
+is impossible by sign. Hence every such eigenvector
+has nonzero first coordinate. This also forces
+simplicity, since otherwise a nonzero linear combination
+could have first coordinate zero. The positive
+eigenvalues are now exactly the atoms of $\mu_z$,
+by compactness.
+
+Finally set $T=u(S)_{LL}$, with domain the even
+coordinates. The diagonal blocks of $D^2$ are
+$I-TT^\top$ and $I-T^\top T$. Their eigenvalues
+strictly between zero and one match with multiplicity
+by $T$. For $g>1$ both factors in the analytic
+expression for $u(S)$ compress to invertible factors
+of $T$. For $g<1$ one has
+\[
+       T=-S_L(I-g S_L)^{-1/2}(I-g S_L^\top)^{1/2},
+                    \qquad S_L=S_{LL}.
+\]
+In both cases order the nonnegative powers of $S$
+on the left, and use that the negative powers
+preserve the left half-line. The power series of
+each one-sided factor therefore compress term by term.
+The shift $S_L$ is onto with one-dimensional kernel.
+This accounts for the eigenvalue one and finishes
+the proof.
+\end{proof}
+
+
+\section{Longitudinal order}\label{s:order}
+
+For clarity we verify that the longitudinal bound in
+Corollary~\ref{c:mag} is sharp without importing
+a separate correlation asymptotic. The states
+obtained as fixed-window limits of the finite ground
+states in the bulk have covariance \eqref{e:symbol}
+and the pairing rule for even Majorana products.
+They are spin-flip invariant. These statements follow
+by Section~\ref{s:free}, since an even product cancels
+the strings outside its interval, and spin-flip odd
+expectations vanish. Finite matrices of local
+expectations therefore define consistent states.
+The energy on $n$ consecutive spins is $-np(g)+O(1)$
+by \eqref{e:symbol}, or by averaging the limiting
+bulk one-site and bond expectations. For $g=1$ it
+suffices to use the finite open ground states, since
+$m(g)=0$ there.
+
+Suppose $0<g<1$. For the bulk state the product
+$Z_1 Z_{\ell+1}$ equals the product of
+$\ii\gamma_{j,e}\gamma_{j+1,o}$, $1\le j\le\ell$.
+The pairing rule gives its expectation as the
+determinant of the matrix with entries
+$-u_{k+1-j}$, $1\le j,k\le\ell$. Indeed only pairings
+between even and odd indices contribute, with
+the permutation signs. The matrix is a finite
+Toeplitz section of the symbol
+\[
+        v(w)=-w^{-1}u(w)
+                 =\sqrt{\frac{1-g/w}{1-gw}} .
+\]
+Here we may transpose the section. This is the
+inverse of the symbol at the dual field $1/g$.
+Since $\Re v>0$ on the circle, the finite real
+sections have positive determinant.
+
+Write $V=v(S)$ and let $P_\ell$ project onto an
+interval of $\ell$ sites. Its section has squared
+determinant
+\[
+      \det(I-B_\ell B_\ell^\top),\qquad
+      B_\ell=P_\ell V (I-P_\ell).
+\]
+In the limit the two ends give the two opposite
+half-line crossing blocks of $V$, in direct sum.
+To justify the limit in the determinant, split the
+rows at the middle and index them from their nearer
+ends, padding by zeros. Index the two exterior sets
+of columns by distance to their respective ends.
+The off-diagonal blocks tend to zero in
+Hilbert--Schmidt norm by exponential decay. The other
+two blocks converge in the same norm, by summability
+of the squared entries of the two half-line blocks.
+Thus the squared singular values converge in
+$\ell^1$ by the Hilbert--Schmidt perturbation inequality
+for singular values and Cauchy--Schwarz. Equivalently
+use finite truncations and continuity of each singular
+value together with convergence of the sums of their
+squares. Products of $1-s^2$ converge, by telescoping
+and $0\le s\le1$.
+
+The two limiting blocks have precisely the joint
+singular values of the crossing block in
+Theorem~\ref{t:spectrum} at $1/g$, since inversion
+of $u$ on the unit circle transposes the full operator
+and interchanges the directions. We get
+\[
+   \lim_{\ell\to\infty}\av{Z_1 Z_{\ell+1}}
+      =\prod_{j=0}^\infty(1-\sech^2(a(j+1/2)))
+      =m(g)^2 .
+\]
+The last equality uses \cite[Corollary 4.2]{Sech}.
+
+Put $M=n^{-1}\sum_{j=1}^n Z_j$ on such an interval
+and let $\omega$ denote the bulk state there.
+Then $\omega(M^2)\to m(g)^2$ by Ces\`aro averaging.
+For any fixed $0<\delta<m(g)$ take
+$F=(M-m(g)+\delta)_+$. The quantity $\omega(F^2)$
+is bounded below by a positive constant for large
+$n$, by spin-flip symmetry and the lower bound on
+the probability of $|M|\ge m(g)-\delta/2$ following
+from the second moment and $|M|\le1$.
+Set $G=H_n(g)+np(g)I\ge0$. Then $\omega(G)=O(1)$,
+$\|G\|_{\op}=O(n)$ and $\|[G,F]\|_{\op}=O(1)$,
+since a single spin flip changes $M$ by $2/n$ and
+the cutoff is Lipschitz on this diagonal algebra.
+Thus
+\[
+        \omega(FGF)\le
+         |\omega(F^2G)|+O(1)
+               \le \sqrt{\omega(F^4)\omega(G^2)}+O(1)
+               =O(\sqrt n).
+\]
+The filtered state has the required limiting
+energy per site and magnetization at least
+$m(g)-\delta$. Use a diagonal sequence as
+$\delta\downarrow0$, then flip and mix for the
+whole interval. This finishes Corollary~\ref{c:mag}.
+
+\paragraph{Checks.}
+The accompanying \path{spin_cuts_check.py} verifies
+the cut identity through characteristic polynomials,
+the finite Majorana signs and determinant reduction,
+and the elliptic power series using exact arithmetic.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{CW} M.~Christandl and A.~Winter,
+\emph{Squashed entanglement. An additive entanglement
+measure}, J. Math. Phys. \textbf{45} (2004), 829--840.
+\bibitem{Pfeuty} P.~Pfeuty,
+\emph{The one-dimensional Ising model with a transverse
+field}, Ann. Phys. \textbf{57} (1970), 79--90.
+\bibitem{Eisler} V.~Eisler, G.~Di Giulio, E.~Tonni and
+I.~Peschel, \emph{Entanglement Hamiltonians for
+non-critical quantum chains},
+\href{https://arxiv.org/abs/2007.01804v3}{arXiv:2007.01804v3}.
+\bibitem{FIKT} F.~Franchini, A.~R.~Its, V.~E.~Korepin
+and L.~A.~Takhtajan, \emph{Entanglement spectrum
+for the XY model in one dimension},
+\href{https://arxiv.org/abs/1002.2931v1}{arXiv:1002.2931v1}.
+\bibitem{Maj} Companion \path{../clocks/majorana.tex},
+\emph{Squashing a dephased Bell pair}.
+\bibitem{Sech} Companion \path{sech.tex},
+\emph{The exact squashed entanglement of a dephased Bell pair}.
+\bibitem{Normal} Companion \path{../clocks/normal-squashing.tex},
+\emph{When even an infinite memory cannot attain
+squashed entanglement}.
+\bibitem{CAR} Companion \path{../arithmetic/clifford-memory.tex},
+\emph{Clifford relations from the defect in entropy gain}.
+\end{thebibliography}
+\end{document}

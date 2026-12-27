@@ -1,0 +1,692 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.95in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\setlength{\emergencystretch}{1.5em}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\E}{\mathbb E}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\gain}{\mathcal G}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle #1|}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\supp}{\operatorname{supp}}
+
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\e}{\mathrm e}
+\newcommand{\Err}{\mathcal E}
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\ct}{\mathcal T}
+\title{No computable dimension reduction in Schatten metrics\\
+\large A fixed distortion and an eventually dominating
+matrix size}
+\author{Jason Gray mathematics programme}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every finite Schatten exponent $p\ne2$, $p\ge1$,
+there is a constant $D>1$ such that the matrix size
+needed to embed all $n$-point subsets of $S_p$
+back in $S_p$ with distortion at most $D$ eventually
+exceeds every computable function of $n$.
+The source points can be real positive matrices
+with bounded aspect ratio. In the nuclear norm they
+can be scaled projections. This answers a question of
+Regev and Vidick on extending their dimension obstruction
+to larger distortions. We transfer the constant-gap
+undecidability of entangled three-colouring to pairwise
+distances. The transfer uses almost disjoint supports,
+a common density recovered from the metric, and
+compression at a spectral threshold. We also obtain
+undecidability for approximate embedding of explicit
+rational metrics with a fixed finite distance alphabet.
+\end{abstract}
+
+\section{A dimension dichotomy}
+
+Write $S_p^d$ for complex $d$ by $d$ matrices with
+$\|X\|_p=(\Tr |X|^p)^{1/p}$, using unnormalized
+trace, and use operator norm for $p=\infty$.
+Let $S_p$ denote the corresponding Schatten space
+on a separable infinite-dimensional Hilbert space.
+For $D>1$ let $d_p(n,D)$ be the least $d$ such
+that any $n$ points of $S_p$ admit a metric embedding
+into $S_p^d$ of distortion at most $D$. This means
+that after a common scaling, each distance is
+between its original value and $D$ times that value.
+
+\begin{theorem}\label{t:size}
+For each $1\le p<\infty$ other than $2$, there
+exist $D>1$ and $C<\infty$ with the following property.
+For every total computable $f:\mathbb N\to\mathbb N$
+and every sufficiently large $n$, there are $n$
+real positive semidefinite matrices of a common
+finite size, of diameter divided by minimum distance
+at most $C$, which admit no embedding of distortion
+at most $D$ into $S_p^{f(n)}$. For $p=1$ they can
+all be projections times the same scalar.
+\end{theorem}
+
+The result applies also with real target matrices.
+For $p=2$ one can always use a Euclidean space of
+real dimension $n-1$, and at $p=\infty$ the distances
+to the $n$ points give an isometry to diagonal
+$n$ by $n$ matrices. In both cases this works
+at distortion one. For every fixed $n$ and $D>1$,
+$d_p(n,D)$ is finite, including for general sets
+without aspect ratio restrictions. We give the
+short argument next to clarify the quantifiers.
+
+Suppose a sequence of $n$-tuples of diameter one
+defies successively increasing matrix sizes. Pass
+to a limit of the distance lists, and identify
+points at limiting distance zero. A representative
+tuple of this quotient can be approximated to any
+prescribed absolute accuracy in a fixed matrix
+size, by choosing one late tuple and truncating
+its representatives, since $p<\infty$. If no
+points merge, this suffices. Otherwise apply induction
+on $n$ to each cluster of merged points with a
+fixed smaller distortion $1<D'<D$, scaling so that
+intracluster distances lie between the original
+values and $D'$ times these values. Center each
+cluster on zero at its representative and add
+these embeddings on separate diagonal blocks
+to the common representative of that cluster.
+The added norms tend to zero. By choosing the
+representative error sufficiently small compared
+with the positive minimum distance of the quotient,
+the total distortion is strictly below $D$ for
+all sufficiently late tuples in a common size.
+The base case of two points is immediate.
+
+\paragraph{Context.}
+Naor, Pisier and Schechtman \cite{NPS} proved
+polynomial obstructions in $S_1$ for fixed
+distortion. Regev and Vidick \cite{RV} obtained
+exponential size from a configuration of projections
+under inverse polynomial distortion excess, and
+asked about larger distortions. Their construction
+enforces many anticommutations. We use a different
+family of projection configurations, enforcing
+orthogonality and completeness. Only a small set
+of distances needs to be controlled. This allows
+the reduction to use the metric of an unknown
+strategy without computing any of its unspecified
+distances.
+
+
+\section{The undecidable gap}
+
+A tracial three-colouring in dimension $d$ assigns
+to each vertex $v$ three orthogonal projections
+$P_{v,1},P_{v,2},P_{v,3}$ summing to the identity.
+For a finite nonempty list of edges, allowing
+multiplicities, its error is
+\begin{equation}\label{e:error}
+       \E_{vw}\sum_{a=1}^3
+              d^{-1}\Tr(P_{v,a}P_{w,a}),
+\end{equation}
+where the edge is uniform on the list.
+The terms are nonnegative, since
+$\Tr(PQ)=\|PQ\|_2^2$ for projections.
+
+We use the following consequence of Culf and Mastel
+\cite[Definition 4.11 and Corollaries 4.16, 4.18]{CM}.
+There are a fixed rational $\gamma>0$ and a computable
+map from Turing machines to finite edge lists for which
+\begin{enumerate}
+\item if the machine halts, the infimum of
+\eqref{e:error} over finite dimensions is zero,
+\item otherwise every finite-dimensional
+three-colouring has error greater than $\gamma$.
+\end{enumerate}
+We spell out the form of this external result.
+Take $\Gamma=\{\ne_{\Z_3}\}$ in the assignment
+algebra version of their constraint problem, and
+use the reduction from the halting problem. The
+unweighted problem uses the uniform constraint list.
+The algebra is freely generated by the order-three
+unitaries of the variables. Their spectral
+projections are exactly the three measurements
+above, and a forbidden equal-colour word has
+squared tracial norm $\tau(P_{v,a}P_{w,a})$
+by cyclicity. This is the assignment defect of
+\cite[Definition 3.3]{CM}. Infimizing over
+finite-dimensional traces gives the same answer
+as using a single normalized matrix trace,
+by the decomposition into matrix summands.
+Take $\gamma$ smaller than the fixed soundness
+gap. Here we use the two-variable graph constraints
+of the reduction in \cite[Section 8.1, Theorem 8.7]{CM},
+expanded to an explicit list with multiplicities
+as in their Corollary 4.18. A loop is immediately
+unsatisfiable, so if encountered on promised inputs
+it can be replaced by any fixed no instance after
+decreasing $\gamma$ as needed. For example $K_4$
+has error bounded away from zero, by applying
+the trace square inequality to the sum of the
+four projections of each colour and summing
+over colours.
+
+For a label $i=(v,a)$ call two distinct labels
+$i,j$ conflicting if they have the same vertex,
+or have adjacent vertices and the same colour.
+In a yes instance we can take the normalized traces
+of all the $P_i$ to be exactly $1/3$ by direct
+sum over permutations of colours. We can also
+take the projections real by realification, which
+doubles both dimension and trace. The overlaps
+of every conflicting pair can be made arbitrarily
+small simultaneously, since the edge list is finite.
+
+\paragraph{The prescribed distances.}
+Rescale the identity and the projections by
+$d^{-1/p}$ in such a colouring. Denote the
+points by
+\[
+      0,\quad T=d^{-1/p}I,\quad
+      X_i=d^{-1/p}P_i,\quad Y_i=T-X_i.
+\]
+For $p>1$ include also the negatives of the points
+and $T/2$. Consider the following finite list
+of partial prescriptions, writing norms of
+differences as distances.
+\begin{align}
+   &\|T\|_p=1,\quad \|X_i\|_p^p=1/3,\quad
+          \|Y_i\|_p^p=2/3,\notag\\
+   &\|T-X_i\|_p^p=2/3,\quad \|T-Y_i\|_p^p=1/3,
+                     \quad\|X_i-Y_i\|_p^p=1,\label{e:d}\\
+   &\|X_i-X_j\|_p^p=2/3 \qquad(i,j\text{ conflicting}).\notag
+\end{align}
+When $p>1$ prescribe the distances from each
+negative to zero and its positive, as given by
+negation. Prescribe the distances from $T/2$
+to $0,T,X_i,Y_i$ to be $1/2$. Finally prescribe
+$\|X_i-(-Y_i)\|_p^p=1$ and
+$\|X_i-(-X_j)\|_p^p=2/3$ for conflicts.
+Here $T/2$ and negatives are names for extra
+points in the target, with the algebraic meaning
+to be deduced.
+
+All prescriptions hold up to arbitrarily small
+absolute error in a yes instance. For conflicts
+note that for projections $P,Q$ of normalized
+overlap tending to zero, both
+$(P\pm Q)^2$ and $P+Q$ differ by a quantity
+tending to zero in normalized Hilbert--Schmidt
+norm. Also $P+Q$ is approximately idempotent in
+that norm. Hence the normalized trace of
+$|P\pm Q|^p$ differs by $o(1)$ from that of
+$P+Q$, by polynomial approximation on $[0,4]$.
+All other prescriptions are exact.
+
+\begin{theorem}\label{t:transfer}
+For fixed $1\le p<\infty$ with $p\ne2$ and every
+$\eta>0$ there is $\delta>0$ independent of the
+graph and dimension such that realization of the
+prescriptions in $S_p^d$ within absolute error
+$\delta$ on each distance implies existence of a
+tracial three-colouring of dimension at most $d$
+and error at most $\eta$.
+\end{theorem}
+
+We prove this by estimates uniform along arbitrary
+sequences with distance errors tending to zero.
+The notation $o(1)$ below is uniform over all labels
+and conflicts, as the individual local estimates
+depend only on $p$ and these errors.
+
+
+\section{Disjoint supports from near equality}
+
+For positive matrices $A,B$ of bounded trace
+call them separated along a sequence if there
+are projections $Q$ with
+\[
+                \Tr((I-Q)A)+\Tr(QB)=o(1).
+\]
+This is equivalent to
+$\|A-B\|_1=\Tr(A+B)+o(1)$ by taking the positive
+spectral projection of $A-B$. One useful sufficient
+condition is $\Tr\sqrt A\sqrt B=o(1)$, by
+\[
+           \|\sqrt A-\sqrt B\|_2^2\le\|A-B\|_1 .
+\]
+For the last inequality test $A-B$ against the
+sign of $X=\sqrt A-\sqrt B$. The result is
+$\Tr |X|(\sqrt A+\sqrt B)\ge\Tr |X|^2$ by the
+diagonal entries in an eigenbasis of $X$.
+
+\begin{lemma}\label{l:disjoint}
+Fix $1<p<\infty$, $p\ne2$. Suppose $X,Y$ have
+bounded Schatten $p$ norms and
+\[
+     \tfrac12(\|X+Y\|_p^p+\|X-Y\|_p^p)
+                    =\|X\|_p^p+\|Y\|_p^p+o(1).
+\]
+Then $|X|^p,|Y|^p$ are separated, and likewise
+for the adjoints. Also
+\[
+    \big\||X+Y|^p-|X|^p-|Y|^p\big\|_1=o(1).
+\]
+\end{lemma}
+
+\begin{proof}
+Put $A=X^\dagger X$, $B=Y^\dagger Y$, $r=p/2$.
+By concavity of $\Tr Z^r$ on positive matrices
+when $r<1$, and convexity for $r>1$, the left
+side of the hypothesis is at most $\Tr(A+B)^r$
+in the first case and at least this trace in
+the second. We detail the matching ordered
+inequality comparing $\Tr(A+B)^r$ with
+$\Tr A^r+\Tr B^r$ and what it gives near equality.
+Let $a_i,b_j$ be the eigenvalues of $A,B$
+in orthonormal eigenbases $u_i,v_j$ and put
+$w_{ij}=|\langle u_i,v_j\rangle|^2$.
+
+For $r\ge2$ expand $\Tr(A+B)(A+B)^{r-1}$
+in the two bases respectively. By scalar Jensen
+on each vector and the tangent line inequality
+for $t^{r-1}$,
+\begin{align*}
+ \Tr(A+B)^r-\Tr A^r-\Tr B^r
+  &\ge(r-1)\sum_{ij}w_{ij}
+                       (a_i^{r-1}b_j+a_i b_j^{r-1})\\
+  &\ge2(r-1)\Tr A^{r/2}B^{r/2}.
+\end{align*}
+Thus the trace of the product in the last line
+is $o(1)$, as required.
+
+For $0<r<2$, $r\ne1$, put $F_t(x)=x/(t+x)$.
+The absolute trace gap equals a positive constant
+depending on $r$ times
+\begin{equation}\label{e:resolvent}
+ \int_0^\infty t^{r-1}
+       \Tr(F_t(A)+F_t(B)-F_t(A+B))\,dt .
+\end{equation}
+Indeed use the scalar integral with weight
+$t^{r-1}$ of $F_t(x)$ for $r<1$, or of
+$x/t-F_t(x)$ for $r>1$. Both represent a
+positive multiple of $x^r$ by scaling, and
+the linear terms cancel. The integrand without
+weight is nonnegative, giving
+$\Tr(A+B)^r\le\Tr A^r+\Tr B^r$ in the first case
+and the reverse in the second. In detail,
+the contribution with numerator $A$ is
+\[
+ \Tr A((t+A)^{-1}-(t+A+B)^{-1})
+      \ \ge\ \sum_{ij} w_{ij}
+              \frac{t a_i}{(t+a_i)^2}\frac{b_j}{t+b_j}
+\]
+and likewise with $A,B$ interchanged.
+The resolvent difference factors as
+\[
+ (t+A)^{-1}B^{1/2}(I+B^{1/2}(t+A)^{-1}B^{1/2})^{-1}
+                       B^{1/2}(t+A)^{-1},
+\]
+so one can replace the middle inverse by its
+lower bound $(I+B/t)^{-1}$. For each pair with
+$a_i,b_j>0$ use the smaller eigenvalue for
+the first factor on the right of the inequality
+and integrate between that eigenvalue and its
+double. This bounds \eqref{e:resolvent} below
+by a positive constant times
+$\sum_{ij} w_{ij}\min(a_i^r,b_j^r)$.
+The hypothesis forces this sum to tend to zero.
+The corresponding sum of maxima is bounded, so
+Cauchy--Schwarz gives $\Tr A^{r/2}B^{r/2}=o(1)$.
+This proves separation, and applying it to the
+adjoints gives both sides.
+
+
+To finish, the map $X\mapsto |X|^p$ is uniformly
+continuous from bounded Schatten $p$ balls into
+trace norm, independently of matrix size. Here
+is a verification using just uniform convexity
+of Schatten $q$ for $1<q<\infty$ \cite{BCL}.
+For unit $X=U|X|$ take its norming matrix
+$J_X=U|X|^{p-1}$, of unit norm in the dual
+Schatten $p/(p-1)$. When $X,Y$ on the unit
+sphere are close, the mean of $J_X,J_Y$ has
+norm near one by testing on $X$, so these
+matrices are close in the dual norm. Now use
+$|X|^p=J_X^\dagger X$ and H\"older. Scaling
+gives the bounded-ball statement.
+
+Let the separating projections on the left and
+right be $Q_L,Q_R$ with the ranges assigned
+to $X$. Then $\widetilde X=Q_L XQ_R$ and
+$\widetilde Y=(I-Q_L)Y(I-Q_R)$ approximate
+$X,Y$ respectively in Schatten $p$. Indeed for
+the discarded right projection $Q=I-Q_R$,
+$\Tr Q|X|^p=o(1)$. For $p\ge2$,
+$\|XQ\|_p^p\le\Tr Q|X|^p$ by Jensen in an
+eigenbasis of the compression of $X^\dagger X$.
+For $p<2$ use
+\[
+    \|XQ\|_p\le
+       \big\||X|^{1-p/2}\big\|_{2p/(2-p)}
+       \big\||X|^{p/2}Q\big\|_2=o(1).
+\]
+The other sides work the same way.
+The tilde matrices have disjoint supports
+on both sides, so the desired power identity
+holds exactly for them. Uniform continuity
+gives the last assertion.
+\end{proof}
+
+\section{One state shared by all vertices}
+
+Translate the target point for zero to zero and
+multiply all target matrices by a single unitary
+on the left to make $T$ positive. Set
+$\sigma=T^p/\Tr T^p$. We claim there exist
+positive matrices $A_i,B_i$ satisfying
+\begin{equation}\label{e:positive}
+ \Tr A_i=1/3+o(1),\qquad
+ \|A_i+B_i-\sigma\|_1=o(1),
+\end{equation}
+where $A_i,B_i$ are separated, and $A_i,A_j$
+are separated for every conflict.
+
+For $p>1$, uniform convexity of Schatten $p$
+forces the named negatives to differ from the
+actual negatives by $o(1)$ in norm. Indeed the
+two vectors from the endpoints to the midpoint,
+with the direction of one reversed, have norms
+tending to the same positive constant and their
+sum has norm tending to twice this constant.
+Use the same argument on the named midpoint
+of $0,T$ and of $X_i,Y_i$, obtaining
+$\|X_i+Y_i-T\|_p=o(1)$. Apply Lemma~\ref{l:disjoint}
+to $X_i,Y_i$ and to all conflicting $X_i,X_j$.
+Its power identity and uniform continuity
+prove the claim with $A_i=|X_i|^p,B_i=|Y_i|^p$.
+
+For $p=1$ we use only \eqref{e:d}.
+For $W=X_i$ or $Y_i$,
+\[
+       0\le\|W\|_1-\Rea\Tr W
+            \le\|W\|_1+\|T-W\|_1-\Tr T=o(1).
+\]
+Writing $W=U|W|$ with $U$ unitary gives
+$\|(U-I)|W|^{1/2}\|_2^2=o(1)$.
+Thus $\|W-|W|\|_1=o(1)$, and the same holds
+for $T-W$. Take $A_i=|X_i|, B_i=|Y_i|$.
+Separation follows from the distance lower
+bounds. Each of $A_i,B_i$ differs by $o(1)$
+in trace norm from a positive summand of
+an approximation to $\sigma$, since
+$|W|+|T-W|=\sigma+o(1)$ in trace norm.
+To check their sum, take $Q$ separating $A_i$
+from $B_i$ and put
+\[
+            D=|X_i|+|T-X_i|,\qquad
+            E=|Y_i|+|T-Y_i|.
+\]
+Then
+$\Tr Q(D-A_i)+\Tr(I-Q)(E-B_i)=o(1)$
+by the traces and separation. Hence
+$\|D-A_i-B_i\|_1=o(1)$.
+In detail, the positive matrices $D-A_i$ and
+$B_i$ are both concentrated on $I-Q$ and their
+compressions there differ by $o(1)$ since
+$D-E=o(1)$ and $E-B_i,A_i$ are concentrated
+on $Q$. For a positive matrix $F$ of bounded
+trace, discarding a block of trace $o(1)$ costs
+$o(1)$ in trace norm by Cauchy--Schwarz on
+$\sqrt F$. This proves \eqref{e:positive}.
+
+
+Choose projections $Q_i$ separating $A_i$ from
+$B_i$. Then
+\begin{align}
+ \|[Q_i,\sqrt\sigma]\|_2&=o(1),\quad
+ \|Q_i\sqrt\sigma-\sqrt{A_i}\|_2=o(1),\notag\\
+ \|Q_i Q_j\sqrt\sigma\|_2&=o(1)
+                        \quad(i,j\text{ conflicting}).\label{e:conflict}
+\end{align}
+For the first line, $\sigma$ differs in trace
+norm by $o(1)$ from the direct sum
+$Q_i A_i Q_i+(I-Q_i)B_i(I-Q_i)$.
+Use the square-root inequality of Section 3 on
+these matrices and on $Q_i A_i Q_i,A_i$.
+For the second line, separation gives
+$\Tr\sqrt{A_i}\sqrt{A_j}=o(1)$ by inserting
+the two complementary separating projections
+and using Cauchy--Schwarz. By the first line
+this yields $\Tr\sigma Q_i Q_j=o(1)$.
+Now $\|Q_i Q_j\sqrt\sigma\|_2^2$ equals
+$\Tr\sigma Q_j Q_i Q_j$ and commuting $Q_j$
+through $\sigma$ costs $o(1)$ since
+$\|[Q_j,\sigma]\|_1\le2\|[Q_j,\sqrt\sigma]\|_2$.
+Finally, at each vertex,
+\begin{equation}\label{e:complete}
+     \big\|(\sum_{i\text{ at }v} Q_i-I)\sqrt\sigma\big\|_2=o(1)
+\end{equation}
+by expanding the square and using the three
+traces and the three conflicts.
+
+\section{A tracial model in no larger dimension}
+
+\begin{proof}[Conclusion of Theorem~\ref{t:transfer}]
+For $t>0$ take $F_t=\mathbf1_{\sigma\ge t}$
+and the probability measure $\Tr F_t\,dt$.
+Use $|\cdot|_t$ for Hilbert--Schmidt norm
+divided by $\sqrt{\Tr F_t}$ at nonzero ranks.
+For each label,
+\[
+  \int\|[Q_i,F_t]\|_2^2dt
+    =\sum_{h,j}|\sigma_h-\sigma_j|| (Q_i)_{hj}|^2
+       \le2\|[Q_i,\sqrt\sigma]\|_2=o(1)
+\]
+in an eigenbasis, by Cauchy--Schwarz.
+Also $\int\|U F_t\|_2^2dt=\|U\sqrt\sigma\|_2^2$
+for any $U$. Thus the compressions
+$C_i=F_t Q_i F_t$ on the range obey
+\begin{align}
+ \E_t |C_i^2-C_i|_t^2&=o(1),\notag\\
+ \E_t |C_i C_j|_t^2&=o(1)
+                         \quad(i,j\text{ conflicting}),\notag\\
+ \E_t \left|\sum_{i\text{ at }v}C_i-F_t\right|_t^2&=o(1).
+                                                       \label{e:cut}
+\end{align}
+In a product replace $C_i C_j$ by $F_t Q_i Q_j F_t$
+at cost at most $|[Q_j,F_t]|_t$, then use
+\eqref{e:conflict}, \eqref{e:complete}.
+
+Round at each vertex in colour order. Round $C_1$
+to a projection $P_1$ at $1/2$ and round
+$(F_t-P_1)C_2(F_t-P_1)$ in that complement to
+$P_2$ at the same threshold, then take
+$P_3=F_t-P_1-P_2$. Each $P_i$ differs from the
+corresponding $C_i$ by $o(1)$ in root mean
+square of $|\cdot|_t$. Indeed the rounding cost
+for a positive contraction is at most twice its
+idempotence defect in that norm. For the second
+rounding, compression changes the matrix by at
+most $2|P_1 C_2|_t$, small in root mean square by
+the first rounding and \eqref{e:cut}, so its
+idempotence defect stays small by the triangle
+inequality. The last step uses completeness.
+
+The expectation of \eqref{e:error} is now $o(1)$
+by the remaining conflicts and the triangle
+inequality, since all estimates were uniform over
+the finite edge list. Some threshold has error
+$o(1)$ and positive rank at most $d$. This proves
+the asserted implication.
+\end{proof}
+
+
+\section{Growth at fixed distortion}\label{s:large}
+
+\begin{proof}[Proof of Theorem~\ref{t:size}]
+Apply Theorem~\ref{t:transfer} with $\eta=\gamma/2$
+and fix the resulting tolerance $\delta>0$.
+In every halting instance, realize the distance
+prescriptions of Section 2 with absolute errors
+less than $\delta/8$ in finite matrices. Translate
+all points by $T$ if $p>1$ to make them positive.
+For $p=1$ they are already scaled projections.
+
+For any $n$ at least the number of named points,
+pad the list to length $n$ by copies of one point.
+To separate all names, append a small block in
+direct sum to each point. In a space of dimension
+$2^n$ take for point $j$ the diagonal projection
+on bit strings with $j$th bit one. Each pair
+differs on half the strings. For $p>1$ scale
+this block so that the added distances alone are
+a fixed $\tau>0$ smaller than $\delta/8$. For
+$p=1$, first repeat the original colouring by
+direct sums to enlarge its dimension $d$ arbitrarily,
+always using scale $1/d$ in its construction.
+Repeat the bit projections in enough copies
+that their distances at this same scale lie
+between $\tau/2$ and $\tau$. This is possible
+since $d$ can be made arbitrarily large at fixed
+$n$. Now every point is still a common scalar
+times a projection. All distances in either case
+are between $\tau/2$ and $2+\tau$, and the
+prescribed ones are within $\delta/4$.
+Thus there is an absolute aspect bound depending
+only on the fixed choices. Choose $D>1$ so close
+to one that after any embedding with this distortion
+and the common scaling in Section 1 the target would
+still be within $\delta$ on the prescribed distances.
+Theorem~\ref{t:transfer} would give a colouring of
+error at most $\gamma/2$ in no larger matrix size.
+
+Here is why we obtain eventual domination. For
+a machine $e$ and integer $b$ we can decide whether
+its graph admits a colouring in some dimension at
+most $b$ with error at most $\gamma/2$, by the
+decision procedure for real closed fields applied
+to the finite projection equations and trace
+inequality. Acceptance implies halting. Let
+$g(k)$ be a strictly increasing computable upper
+bound on the number of named points for any machine
+of binary description length at most $k$, obtained
+by running the total graph reduction on this
+finite list. Replace $f$ by its running maximum
+and assume $f\ge1$.
+
+For each $k$ apply the decision test to that list
+with $b=f(g(k+1))$. Simulate the accepted machines
+to termination and let $t(k)$ be the largest
+running time, or zero for the empty list.
+This is a total computable function. For all
+sufficiently large $k$ there is a machine of
+description length at most $k$ which computes
+$t(k)$ and then runs for more than $t(k)$ steps
+before halting. Indeed the algorithm is fixed
+and $k$ can be hardwired in $O(\log k)$ bits
+in a standard universal machine description.
+Thus some halting machine on the list fails
+the dimension test. For every $g(k)\le n<g(k+1)$
+the construction above for this machine gives
+$n$ points that cannot embed at the stated
+distortion in size $f(n)\le b$. This proves
+the theorem.
+\end{proof}
+
+\begin{corollary}\label{c:metric}
+For every $p$ as in Theorem~\ref{t:size} there
+exist fixed rationals $1<D_1<D_2$ and a fixed
+finite set of positive rational distances for
+which the following promise problem is undecidable.
+Given an explicit finite metric using those distances,
+distinguish whether it embeds in a finite $S_p^d$
+at distortion at most $D_1$, or has no such
+embedding even at distortion $D_2$.
+\end{corollary}
+\begin{proof}
+Use the same prescriptions and tolerance.
+Choose rational approximations to the finitely
+many prescribed distance values within $\delta/16$.
+For each graph enumerate all metrics on the named
+points with nonzero distances in a fixed sufficiently
+fine rational grid in $(0,4]$, differing from those
+approximations by less than $\delta/2$ on prescribed
+pairs. Choose $D_2>1$ so close to one that any
+embedding of one of these metrics of distortion
+at most $D_2$ gives a realization within $\delta$
+after scaling. For a nonhalting input every listed
+metric therefore satisfies the no promise.
+Choose $1<D_1<D_2$. For a halting input at least
+one metric satisfies the yes promise. Indeed round
+the separated construction of Section~\ref{s:large}
+up to multiples of a fixed mesh dividing four.
+This preserves triangle inequalities by subadditivity
+of rounding up, and the distortion can be made
+less than $D_1$ since all distances are bounded
+below by $\tau/2$.
+
+Consequently a decision algorithm would decide
+halting by testing the list and accepting if any
+test returns yes. Even if guaranteed to terminate
+only on promised inputs, run all tests in parallel,
+accepting on any yes answer and rejecting when
+all return no. The constants and finite lists of
+rational approximations can be fixed once for
+each $p$. Computation of a general real $p$ is
+not required.
+\end{proof}
+
+
+\paragraph{Checks.}
+The companion \path{check_schatten_size.py} checks
+scalar estimates used in the resolvent comparison,
+the two projection normalizations and the spectral
+cut identity on exact examples. The undecidability
+input and the uniform bounds are theoretical.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{BCL} K. Ball, E. Carlen and E. Lieb,
+\emph{Sharp uniform convexity and smoothness inequalities
+for trace norms}, Invent. Math. \textbf{115}
+(1994), 463--482.
+\bibitem{CM} E. Culf and K. Mastel,
+\emph{RE-completeness of entangled constraint satisfaction
+problems}, \href{https://arxiv.org/abs/2410.21223v2}
+{arXiv:2410.21223v2}.
+\bibitem{NPS} A. Naor, G. Pisier and G. Schechtman,
+\emph{Impossibility of dimension reduction in the
+nuclear norm}, \href{https://arxiv.org/abs/1710.08896}
+{arXiv:1710.08896}.
+\bibitem{RV} O. Regev and T. Vidick,
+\emph{Bounds on dimension reduction in the nuclear norm},
+\href{https://arxiv.org/abs/1901.09480}{arXiv:1901.09480}.
+\end{thebibliography}
+\end{document}

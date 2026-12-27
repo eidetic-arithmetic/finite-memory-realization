@@ -1,0 +1,736 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.95in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\setlength{\emergencystretch}{1.5em}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\E}{\mathbb E}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\gain}{\mathcal G}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle #1|}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cF}{\mathcal F}
+\title{How many thermal states are necessary?\\
+\large The sharp dimension exponent for squashing on two lattice branches}
+\author{Jason Gray mathematics programme}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a dephased Bell pair at fixed coherence
+$0<t<1$, $t\ne2/\pi$, let $a$ denote the spacing of
+the optimizing lattice of spectral parameters. We prove
+that the least memory dimension $D$ needed for error
+$\eps$ satisfies
+$\log D\sim\pi\sqrt{\log(1/\eps)/(6a)}$.
+This holds even with arbitrary classical flags, and
+for all biases on the plateau at the same coherence.
+To prove necessity, we extract approximate fermionic
+creation operators on every spectral subspace of
+energy at most $(1-o(1))\log(1/\eps)$. A variation
+of one eigenvalue bounds leakage from these subspaces.
+Starting in a top eigenvector, distinct occupation
+patterns then force linearly independent vectors up
+to the required energy. Counting them gives exactly
+the same leading term as truncating the normal
+optimizer.
+\end{abstract}
+
+\section{The dimension law}
+
+Use natural logarithms. On the span of
+$\ket{00},\ket{11}$ put
+\[
+      \rho_{b,t}=\tfrac12
+                 \begin{pmatrix}1+b&t\\ t&1-b\end{pmatrix},
+              \qquad t\ge0,\quad b^2+t^2\le1 .
+\]
+The objective of an extension $\omega_{ABE}$ of this
+state is
+\[
+      \mathcal I(\omega)=\tfrac12 I(A:B\mid E)
+        =\tfrac12\big(S(AE)+S(BE)-S(ABE)-S(E)\big).
+\]
+Its infimum over finite memories is squashed
+entanglement. Write $f(t)$ for this infimum at $b=0$.
+We use the exact solution from \cite{M,L} and the
+plateau and normal model of \cite{N}. Fix
+\[
+    t\in(0,1)\setminus\{2/\pi\},\qquad
+    \beta=\begin{cases}1/2&t<2/\pi,\\0&t>2/\pi.\end{cases}
+\]
+There is a unique $a>0$ with
+\begin{equation}\label{e:lattice}
+    \Lambda=a(\mathbb Z+\beta),\qquad
+    Z=\sum_{z\in\Lambda}\sech z,\qquad
+                     t=Z^{-1}\sum_{z\in\Lambda}\sech^2 z .
+\end{equation}
+Put
+\[
+           b_*(t)=\prod_{j\ge0}\tanh(a(j+\beta)).
+\]
+It is positive below $2/\pi$ and zero above.
+For $|b|\le b_*(t)$ the infimum is $f(t)$
+\cite[Theorem 1.2]{N}.
+
+Let $D(\eps)$ be the least dimension of a memory
+giving $\mathcal I(\omega)\le f(t)+\eps$ at these
+fixed $b,t$. Define $D_{\rm flag}(\eps)$ likewise
+when a finite classical flag of arbitrary size
+is free, and the dimension is the maximum quantum
+memory dimension conditional on the flag. The input
+states of the branches may be different.
+
+\begin{theorem}\label{t:main}
+For every $t$ as above and $|b|\le b_*(t)$,
+\[
+      \lim_{\eps\downarrow0}
+        \frac{\log D_{\rm flag}(\eps)}{\sqrt{\log(1/\eps)}}
+       =\lim_{\eps\downarrow0}
+        \frac{\log D(\eps)}{\sqrt{\log(1/\eps)}}
+       =\frac{\pi}{\sqrt{6a}}.
+\]
+\end{theorem}
+
+In particular if $\Delta_D$ is the excess over the
+infimum at dimension $D$, under either convention,
+\[
+                 \log(1/\Delta_D)\sim\frac{6a}{\pi^2}(\log D)^2 .
+\]
+This follows by monotone inversion. At $t=2/\pi$ the
+scale changes. There one has
+$\log D(\eps)\asymp\log(1/\eps)$ by \cite{N,C}.
+Ahmed and Smith \cite{AS} proved nonattainment in
+finite dimension in the balanced case for all
+$0<t<1$. See \cite{SM} for dimension lower bounds
+at arbitrary local dimension.
+
+\begin{corollary}\label{c:bottle}
+For equiprobable binary pure states of overlap $t$
+as in the theorem, the same dimension limits hold for
+attaining relevance within $\eps$ of the best possible
+at cost at most the entropy of the average input, in
+the information bottleneck convention of \cite{W}.
+\end{corollary}
+\begin{proof}
+Use the purification
+$(\ket{00}z_0+\ket{11}z_1)/\sqrt2$ with
+$\langle z_0,z_1\rangle=t$ on the source $Z'$.
+For the output $E$ of any channel on $Z'$ the cost
+is $I(AB:E)$ and relevance is $I(A:E)$. As in
+\cite[Proposition 20]{W}, at the indicated budget
+\[
+ I(A:E)=\log2-\mathcal I(\omega)+
+                   \tfrac12(I(AB:E)-S(Z'))
+                 \le\log2-\mathcal I(\omega).
+\]
+This follows by equality of the two label marginals.
+Every extension arises from such a channel by purification.
+For an extension of dimension $D$ one may take a
+purification with complementary output $F$ of
+dimension at most $2D$ by the support on $AB$.
+The two objectives are identical and the two costs
+sum to $2S(Z')$ by purity. Output either $E$ or $F$
+with equal probability, recording the choice. This
+attains the budget with the same objective in dimension
+at most $3D$. Thus the optimum relevance is $\log2-f(t)$.
+The required dimension is between $D_{\rm flag}(\eps)$
+and $3D(\eps)$, using the balanced values in these bounds.
+\end{proof}
+
+\paragraph{Conventions.}
+Set $L=\log(1/\eps)$. We work for sufficiently large
+$L$. Constants $C,c>0$ may change between estimates
+and may depend on the fixed $t$. Dependence on
+further fixed parameters will be indicated.
+
+\section{Counting occupations and the upper bound}
+
+Let $\Omega$ consist of the positive numbers in
+$2\Lambda$, so the spacing is $2a$. For a finite
+subset $S$ put $E(S)=\sum_{\omega\in S}\omega$.
+
+\begin{lemma}\label{l:count}
+For any fixed $u>0$, let $M_L(u)$ count subsets
+with $E(S)\le uL$. Then
+\[
+            \log M_L(u)\sim 2\sqrt{A u L},\qquad
+                              A=\frac{\pi^2}{24a}.
+\]
+The same limit holds with the additional restriction
+$\max S\le L^{2/3}$, allowing the empty set.
+\end{lemma}
+\begin{proof}
+For $y=d/\sqrt L$ with fixed $d>0$ use
+$Q(y)=\prod_{\omega\in\Omega}(1+e^{-y\omega})$,
+either with or without this truncation. The Riemann
+sum gives
+\[
+        \log Q(y)\sim\frac{1}{2ay}
+                       \int_0^\infty\log(1+e^{-x})\,dx
+                   =\frac{A}{y}.
+\]
+The integral is the alternating sum of inverse squares
+by the power series and absolute summability of the
+integrals. The tails in these Riemann sums are uniformly
+small by exponential decay. Take $d=\sqrt{A/u}$ in
+the upper bound $e^{yuL}Q(y)$.
+For the lower bound use independent occupations
+of probabilities $(1+e^{y\omega})^{-1}$, giving
+probability $e^{-yE(S)}/Q(y)$ on each subset.
+The mean energy is asymptotic to $A/y^2$ by the
+Riemann sum for $x/(1+e^x)$ and integration by parts.
+The variance is $O(y^{-3})$ by summing
+$\omega^2 e^{-y\omega}$. For fixed $0<v<u/2$ take
+$d=\sqrt{A/(u-v)}$. With probability tending to one
+the energy lies in $[(u-2v)L,uL]$ by Chebyshev.
+There must be at least
+$(1-o(1))Q(y)e^{y(u-2v)L}$ such subsets.
+Letting $v\downarrow0$ proves the lemma.
+\end{proof}
+
+Use the normal optimizer of \cite[Section 3]{N}.
+Its auxiliary state $R$ has independent occupations
+of probabilities $(1+e^\omega)^{-1}$ at $\omega\in\Omega$,
+and an auxiliary factor of dimension at most two.
+The latter includes the zero frequency when $\beta=0$,
+or a sign bit realizing the desired bias when $\beta=1/2$.
+There is a parity reflection commuting with $R$ and
+a reflection $V$ interchanging the parity spaces.
+For a nonzero bias the memory may be taken on the
+positive parity space with marginal $R_+ + V R_- V$
+using the two restrictions of $R$, extended by zero.
+In the balanced case one may use $(R+VRV)/2$.
+The normal construction attains $f(t)$.
+
+Fix $u>1$. The basis vectors with $E(S)\le uL$
+carry all but probability $\eta\le e^{-(1+c_u)L}$
+for large $L$. Indeed the exponential moment at every
+fixed parameter less than one is finite by the same
+product formula, so take a parameter between $1/u$
+and one. The span of the retained subspace and its
+image under $V$, projected onto positive parity
+if needed, has dimension at most $4M_L(u)$ and
+captures at least $1-\eta$ of the memory marginal.
+
+Pinch the memory between the chosen subspace and
+its complement, and then replace the complement by
+one erasure flag. For pinching with discarded probability
+$p\le\eta$, the change of each conditional entropy
+$S(A\mid E), S(A\mid BE)$ lies in $[0,H(p,1-p)]$.
+Indeed it is nonnegative by data processing. Each
+joint entropy increases by at most the flag entropy
+by copying the projective outcome coherently and
+using the entropy triangle inequality, and its
+conditioning system's entropy does not decrease
+since pinching is an average of two unitaries.
+These entropies are finite since the original memory
+has finite entropy \cite{N}. Erasure then changes
+either conditional entropy by at most $2p\log2$,
+by averaging over the two orthogonal blocks.
+Thus the change of objective is $O(\eta\log(1/\eta))$,
+which is at most $\eps$ for large $L$. The $AB$
+marginal is unchanged. Apply Lemma~\ref{l:count}
+and take $u\downarrow1$ to get the required upper
+limit.
+
+\section{A single state near the supporting line}
+
+Write $\{X,Y\}=XY+YX$. For a state $R$ and
+a reflection $V$, put
+\[
+    \cD_V(R)=(R+VRV)/2,\qquad
+    \gain(R,V)=S(\cD_V(R))-S(R).
+\]
+In an orthonormal eigenbasis of $R$ with eigenvalues
+$r_i$, set
+\[
+   \mu=\sum_{i,j:r_i+r_j>0}\frac{r_i+r_j}{2}|V_{ij}|^2
+                             \delta_{2\sqrt{r_i r_j}/(r_i+r_j)} .
+\]
+Its mean is $m(R,V)=\tr(\sqrt R V\sqrt R V)$.
+The target law is
+$\mu_t=Z^{-1}\sum_{z\in\Lambda}\sech z\,\delta_{\sech z}$.
+Put
+\begin{align*}
+    F_\mu(u)&=\int\frac{d\mu(s)}{u^2+s^2},\\
+    \Psi(\mu)&=\tfrac12\int_0^\infty
+        \frac{u}{\sqrt{1+u^2}}\log((1+u^2)F_\mu(u))\,du.
+\end{align*}
+In this notation \cite[Theorem 2.1]{M} gives
+$\gain(R,V)\le\Psi(\mu)$. By
+\cite[Sections 2--3]{L}, with
+\[
+        \lambda=aZ/4>0,\qquad
+        g=\log2-f(t)+\lambda t,\qquad
+        d(R,V)=g-\lambda m(R,V)-\gain(R,V),
+\]
+we have
+\begin{align}
+ d(R,V)&\ge\Psi(\mu)-\gain(R,V)+\mathcal R(\mu),\label{e:def}\\
+ \mathcal R(\mu)&=\tfrac12\int_0^\infty
+        \frac{u}{\sqrt{1+u^2}}\big(q-1-\log q\big)\,du,\qquad
+                   q=\frac{F_\mu(u)}{F_{\mu_t}(u)} .\notag
+\end{align}
+This is the supporting line with its integral remainder,
+using $y=(1+u^2)^{-1/2}$ in \cite{L}. In particular
+$d\ge0$ for every finite state and reflection.
+
+An extension using quantum dimension at most $D$
+per flag value and having objective at most $f(t)+\eps$
+gives a state and reflections $R,V,P$ of dimension
+at most $4D$ with
+\begin{equation}\label{e:chosen}
+         PR=RP,\qquad PV=-VP,\qquad d(R,V)\le\eps .
+\end{equation}
+Indeed purify each branch on $E,F$ in the form
+$\ket{00}v_0+\ket{11}v_1$ with $\dim F\le 2D$ by
+the support on $AB$. Use the amplitudes inside $v_i$.
+For $X=E,F$ and $\sigma_i^X$ the reduction of
+$v_i$, take $R_X=\sigma_0^X\oplus\sigma_1^X$,
+with $V$ swapping the summands and $P$ giving
+their signs. In a branch,
+\[
+ \tfrac12\sum_{X=E,F}\gain(R_X,V)
+                    =\log2-\mathcal I(\text{branch}),\qquad
+ \tfrac12\sum_{X=E,F}m(R_X,V)
+                    \ge 2|\langle v_0,v_1\rangle|.
+\]
+For the first identity use purity and
+$S(\cD_V(R_X))=\log2+S(\sigma_0^X+\sigma_1^X)$.
+For the second use $m(R_X,V)=
+2\tr(\sqrt{\sigma_0^X}\sqrt{\sigma_1^X})$ and
+the Schmidt expansions, bounding the product of
+the two overlap moduli by the mean of their squares
+as in \cite{AS}. The average of the right hand side
+over flags is at least $t$. The branch objectives
+average to the given objective. Hence some one
+branch and memory have defect at most $\eps$.
+This proves \eqref{e:chosen}. By adding arbitrarily
+little normalized identity, we may assume $R>0$
+with defect at most $2\eps$.
+
+\paragraph{The log-ratio law.}
+Use $\widehat\nu(u)=\int e^{\ii ux}d\nu(x)$ and set
+\[
+ \nu=\sum_{i,j}\tfrac{r_i+r_j}2 |V_{ij}|^2
+                         \delta_{\log(r_i/r_j)},\qquad
+ \nu_t=Z^{-1}\sum_{z\in\Lambda}\sech z\,\delta_{2z}.
+\]
+Both are symmetric, with respective images $\mu,\mu_t$
+under $x\mapsto\sech(x/2)$.
+
+\begin{lemma}\label{l:law}
+For $R>0$ with $d(R,V)\le2\eps$ one has
+\[
+ \sup_{|u|\le cL}|\widehat\nu(u)-\widehat\nu_t(u)|
+                    \le e^{-cL},\qquad
+ \nu\{|x|\ge w\}\le C(e^{-w/2}+e^{-cL})\quad(0\le w\le L/4).
+\]
+\end{lemma}
+\begin{proof}
+We give the modification of \cite[Lemma 3.1]{C}
+for the lattice law. For $w>0$ set $u=1/\sinh(w/2)$,
+$F_*(u)=1/(u\sqrt{1+u^2})$, and
+\[
+  H(w)=\int\tanh((w-x)/2)\,d\nu(x)
+      =\coth(w/2)-u F_\mu(u)/F_*(u).
+\]
+The identity follows by pairing opposite $x$.
+Use $H_t$ for the analogous function of $\nu_t$.
+Then $F_{\mu_t}(u)/F_*(u)$ lies between positive
+constants, being the continuous positive periodic sum
+$Z^{-1}\sum_{z\in\Lambda}\sech(w/2-z)$ by the
+addition formula \cite[Section 2]{L}.
+We have $|H-H_t|\le C u|q-1|$,
+$q\le C\cosh(w/2)$ and
+$u|du|/\sqrt{1+u^2}=\tfrac12 u^2\,dw$.
+Thus \eqref{e:def}, $(q-1)^2\le2(1+q)(q-1-\log q)$
+and Cauchy--Schwarz give, for $W=L/4$,
+\[
+             \int_0^W |H-H_t|\,dw\le C\eps^{1/3}.
+\]
+Since $1-H_t(w)\le C e^{-w/2}$, monotonicity
+and averaging over $[w-1,w]$ for $1\le w\le W$
+give $1-H(w)\le C(e^{-w/2}+\eps^{1/3})$. This
+implies the stated tail bound by symmetry.
+Finally $H'=\tfrac12\sech^2(\cdot/2)*\nu$.
+Integrate the transform of $H'-H_t'$ by parts on
+$[-W,W]$, using oddness, and control the integral
+of each positive derivative outside this interval by
+twice its deficit from one at $W$ for the original
+function. Since the transform of the kernel is
+$2\pi u/\sinh(\pi u)$ by the beta integral, this gives
+\[
+ \frac{2\pi u}{\sinh(\pi u)}
+         |\widehat\nu(u)-\widehat\nu_t(u)|
+                 \le C(\eps^{1/8}+|u|\eps^{1/3}).
+\]
+Use the continuous value at zero. This proves the claim.
+\end{proof}
+
+\section{Anticommutation up to the full energy threshold}
+
+Use the notation
+\[
+        V(u)=R^{\ii u}V R^{-\ii u},\qquad
+        \|X\|_R=(\tr R X^\dagger X)^{1/2}.
+\]
+Call $-\log r_i$ the energy of an eigenvector of $R$.
+For $0<\delta<1$ let $P_\delta$ be the projection
+onto energies at most $(1-\delta)L$.
+The next theorem is the reason the occupation count
+will have the same leading term as the truncation.
+
+\begin{theorem}\label{t:car}
+Suppose $R>0$, $d(R,V)\le2\eps$ and
+$P$ is a reflection commuting with $R$ and
+anticommuting with $V$. For some $c>0$, uniformly
+for $|u|,|v|\le cL$, put
+\[
+            H(u,v)=\{V(u),V(v)\}
+                            -2\widehat\nu_t(u-v) I .
+\]
+Then $\|H(u,v)\|_R\le e^{-cL}$.
+In addition, along any such family with dimension
+$M$ satisfying $\log M=o(L)$ one has, for every
+fixed $0<\delta<1$,
+\begin{equation}\label{e:strong}
+      \sup_{|u|,|v|\le c_\delta L}
+              \|H(u,v)P_\delta\|_{\op}\le e^{-c_\delta L}
+\end{equation}
+for large $L$, with $c_\delta>0$.
+\end{theorem}
+
+\begin{proof}
+We recall the two-site comparison of \cite[Section 4]{C}.
+On two copies put
+\[
+  A=R\otimes R,\quad
+  W=(V\otimes I+P\otimes V)/\sqrt2,\quad
+  U=(V\otimes I-P\otimes V)/\sqrt2,
+\]
+\[
+         B=\cD_W(A),\qquad A_0=\cD_U(A),\qquad B_0=\cD_U(B).
+\]
+The reflections $W,U$ anticommute and have log-ratio
+law $\nu$ on $A$. Indeed their two summands have
+disjoint matrix entry supports by parity in a joint
+eigenbasis of $R,P$. The gains from dephasing by
+either reflection are equal, and the two dephasings
+commute and give $\cD_V(R)^{\otimes2}$ when applied
+together. This uses independence of the common
+commutant from the chosen orthogonal mixing
+\cite[Lemma 2.2]{M}. Hence
+\begin{align*}
+    D(A\Vert B)-D(A_0\Vert B_0)
+       &=2\gain(A,W)-2\gain(R,V)\\
+       &\le2(\Psi(\mu)-\gain(R,V))\le4\eps .
+\end{align*}
+For $X=B^{\ii u}A^{-\ii u}$ and
+$Y=B_0^{\ii u}A_0^{-\ii u}$ the resolvent argument
+in the proof of \cite[Lemma 4.1]{C} gives
+\begin{equation}\label{e:mod}
+               \|X-Y\|_A\le C e^{\pi |u|}\sqrt{\eps L}.
+\end{equation}
+Here $B\ge A/2$ as required there.
+
+Write $J=A^{\ii u}W A^{-\ii u}=X^\dagger W X$
+and $J'=Y^\dagger W Y$. The latter anticommutes
+with $U$ since $Y$ commutes with $U$. We have
+\begin{equation}\label{e:prod}
+        Y(J-J')=(Y-X)J+W(X-Y),\qquad
+        \{J,U\}=U(J-J')+(J-J')U .
+\end{equation}
+By Lemma~\ref{l:law} the right multiplication
+estimate in \cite[Lemma 4.2]{C} applies to $J,U$.
+Indeed, each has law $\nu$. If a uniformly bounded
+matrix $D$ has $\|D\|_A\le e^{-bL}$ for fixed $b>0$,
+cut off entries of the right multiplier smoothly at
+log-ratios larger than $\eta L$ in modulus. The
+discarded part has exponentially small $A$-norm by
+the tail estimate. The retained multiplier $T$ has
+$\|A^{-1/2}T A^{1/2}\|_{\op}\le C e^{2\eta L}$
+by Fourier inversion of the cutoff times $e^{-x/2}$,
+with the cutoff supported on $[-2\eta L,2\eta L]$.
+Thus $\|DT\|_A\le C e^{-(b-2\eta)L}$. Take
+$\eta<\min(b/4,1/8)$. Applying this estimate twice
+in \eqref{e:prod} gives $\|\{J,U\}\|_A\le e^{-cL}$
+for $|u|\le cL$. But
+\begin{equation}\label{e:var}
+           \{J,U\}=\tfrac12\big(H(u,0)\otimes I-I\otimes H(u,0)\big)
+\end{equation}
+since $V(u)$ is odd under $P$. The squared norm
+is half the variance of $H(u,0)$ under $R$,
+and the scalar mean is exponentially small since
+$\tr R\{V(u),V\}=2\widehat\nu(u)$.
+This proves the weighted estimate at $v=0$.
+Conjugation by $R^{\ii v}$ gives the general case
+after decreasing $c$.
+
+\paragraph{Controlling leakage from individual eigenvectors.}
+Now suppose $\log M=o(L)$. Vary a single eigenvalue
+of $R$, replacing $r_i$ by $r_i+\eps$ and then
+normalizing. Both relevant entropies change by at
+most $C\eps L$. In fact the new states in the
+entropy difference are mixtures of the old states
+with probability $\eps/(1+\eps)$ of another state.
+Use concavity and the entropy of mixing, and the
+entropy bound $\log M$. On the unnormalized matrix,
+the increase of $m$ is at least
+\[
+      2(\sqrt{r_i+\eps}-\sqrt{r_i})
+                          \sum_j\sqrt{r_j}|V_{ij}|^2 .
+\]
+This follows by expanding the mean, including
+the nonnegative quadratic correction on the diagonal.
+After division by $1+\eps$ the new state still
+has nonnegative defect, and $0\le m\le1$. Since
+$\lambda>0$ and the old defect was at most $2\eps$,
+the displayed increase is $O(\eps L)$. Consequently
+\begin{equation}\label{e:entry}
+                |V_{ij}|^2\le C L
+                           \sqrt{\frac{r_i+\eps}{r_j}} .
+\end{equation}
+This is the extra estimate that allows us to use
+\eqref{e:mod} with its original square-root exponent.
+
+\paragraph{Using the energy slack.}
+Write $Q_\alpha$ for the projection onto energies
+at most $(1-\alpha)L$ of $A$, using the sum of
+the two energies. For any fixed $0<\alpha<1$
+and $T=U,J$, we have
+\begin{equation}\label{e:leak}
+          \|(I-Q_{\alpha/2})TQ_\alpha\|_{\op}
+                                          \le e^{-c_\alpha L}.
+\end{equation}
+Every contributing entry changes only one of the
+two indices in the joint eigenbasis, say $j$ to $i$.
+Its modulus is at most $|V_{ij}|$. We have
+$r_j\ge e^{-(1-\alpha)L}$ and
+$r_i/r_j\le e^{-\alpha L/2}$, so \eqref{e:entry}
+bounds the squared entry by $C L e^{-\alpha L/4}$.
+Even counting all $M^4=e^{o(L)}$ possible entries
+in a Hilbert--Schmidt estimate proves \eqref{e:leak}.
+
+By \eqref{e:mod},
+\[
+   \|(X-Y)Q_{\alpha/4}\|_{\op}
+       \le e^{(1-\alpha/4)L/2}\|X-Y\|_A
+       \le C\sqrt L e^{-\alpha L/8+\pi|u|}.
+\]
+This is exponentially small for $|u|\le c_\alpha L$.
+The first identity in \eqref{e:prod} and
+\eqref{e:leak} with slack $\alpha/2$ give
+$\|(J-J')Q_{\alpha/2}\|_{\op}\le e^{-c_\alpha L}$.
+The second identity and \eqref{e:leak} with
+slack $\alpha$ now give
+$\|\{J,U\}Q_\alpha\|_{\op}\le e^{-c_\alpha L}$.
+
+Take $\alpha=\delta/2$ and a unit top eigenvector
+$v_0$ of $R$. It has energy at most $\log M=o(L)$.
+Thus $\psi\otimes v_0$ lies in the range of
+$Q_\alpha$ for every $\psi$ in the range of
+$P_\delta$. Apply \eqref{e:var} to that tensor.
+Since $\|H(u,0)v_0\|\le\sqrt M\|H(u,0)\|_R$
+is exponentially small by the weighted estimate,
+we get the desired bound for $H(u,0)P_\delta$.
+As before, conjugation gives \eqref{e:strong}.
+\end{proof}
+
+\section{Creating the occupation patterns}
+
+Fix $0<\delta<1/4$ and assume $\log M=o(L)$.
+Write $h=a/4$ and
+$\Omega_L=\Omega\cap(0,L^{2/3}]$. We construct
+operators $C_\omega$ for $\omega\in\Omega_L$
+with these properties.
+\begin{enumerate}
+\item An entry in row $i$ and column $j$ can be
+nonzero only if
+$|\log(r_i/r_j)-\omega|\le h$. Thus $C_\omega$
+lowers energy by $\omega$ up to error $h$ and
+$C_\omega^\dagger$ raises it by that amount.
+\item Each of
+\begin{equation}\label{e:car}
+    \{C_\omega,C_\theta\},\quad
+    \{C_\omega^\dagger,C_\theta^\dagger\},\quad
+    \{C_\omega,C_\theta^\dagger\}-\mathbf 1_{\omega=\theta} I
+\end{equation}
+has operator norm at most $e^{-c_\delta L}$ on
+inputs in the range of $P_\delta$.
+\end{enumerate}
+
+\paragraph{The frequency window.}
+Write $\operatorname{sinc}(x)=\sin x/x$ with the
+continuous value at zero. For $m=\lceil L\rceil$
+let
+\[
+     k_m(u)=b_m\operatorname{sinc}(h u/(2m))^{2m},
+                 \qquad \int_\R k_m=1.
+\]
+Then $\widehat k_m$ is even and supported on $[-h,h]$,
+since the sinc is the characteristic function of a
+uniform interval and $2m$ such intervals sum to
+$[-h,h]$. For every fixed $d>0$,
+\[
+                  \int_{|u|\ge dL} k_m(u)\,du
+                                       \le e^{-c_d L}.
+\]
+Indeed $b_m$ is bounded above by integrating over
+$[-1,1]$ before normalizing. Outside the indicated
+interval the sinc is bounded in modulus by a
+constant strictly below one. Leave two powers for
+integration at a cost $O(m)$ and use this bound on
+the rest. With $p_\omega=\nu_t(\{\omega\})$, put
+\[
+        C_\omega=\frac{1}{\sqrt{2p_\omega}}
+                          \int_\R k_m(u)e^{-\ii\omega u}V(u)\,du .
+\]
+Its entries have the claimed support by Fourier
+transformation. Its adjoint is given by using
+$-\omega$, since $V(u)$ is Hermitian.
+
+To see \eqref{e:car}, integrate Theorem~\ref{t:car}
+against the two windows with signed frequencies
+$x,y$ from $\pm\Omega_L$. The unnormalized scalar
+is
+\[
+         2\int \widehat k_m(z-x)\widehat k_m(z+y)\,d\nu_t(z)
+                        =2p_{|x|}\mathbf 1_{x=-y}
+\]
+by the lattice spacing and $\widehat k_m(0)=1$.
+The integrated error on $P_\delta$ is exponentially
+small by \eqref{e:strong} and the window tail
+bound, using norm at most four for the difference
+outside the time range. Normalizing costs at most
+$\exp(O(L^{2/3}))$ since $p_\omega=Z^{-1}\sech(\omega/2)$.
+This proves both properties.
+
+\paragraph{Independence up to the energy limit.}
+By the third relation of \eqref{e:car} at equal
+frequencies, on the range of $P_\delta$,
+\[
+       \|C_\omega\psi\|^2+\|C_\omega^\dagger\psi\|^2
+                  \le (1+e^{-c_\delta L})\|\psi\|^2 .
+\]
+Choose $v_0$ as in the proof of Theorem~\ref{t:car}.
+Each $C_\omega$ kills $v_0$ since $\omega>h$.
+For every $S\subseteq\Omega_L$ with
+$E(S)\le(1-2\delta)L$ take
+\[
+                v_S=\prod_{\omega\in S}^{\nearrow}
+                                       C_\omega^\dagger v_0,
+\]
+in increasing order from left to right. The initial
+energy is $o(L)$ and the sum of window errors is
+bounded by $h|\Omega_L|=o(L)$.
+Hence all partial products on $v_0$ belong to
+the range of $P_\delta$. This also holds after
+any subsequent annihilations since all lower the
+energy. In particular $\|v_S\|\le2$ for large $L$.
+
+Commuting $C_\omega$ from the left through the
+product and using \eqref{e:car} gives
+\begin{equation}\label{e:remove}
+ C_\omega v_S=
+       \mathbf 1_{\omega\in S}(-1)^{|\{\theta\in S:\theta<\omega\}|}
+                    v_{S\setminus\{\omega\}}+O(e^{-c_\delta L})
+\end{equation}
+in vector norm. Indeed there are at most $|\Omega_L|$
+errors. At an error from swapping with the creation
+at $\theta$, the input is a suffix applied to $v_0$.
+The output error lies at energies bounded by the
+initial energy plus the suffix's upper increments
+and $\theta+h$, by inspecting both products and
+the possible identity term in the anticommutator.
+Applying the remaining prefix therefore stays in
+the same allowed energy range, so it multiplies
+the error norm by at most
+$(1+e^{-c_\delta L})^{|\Omega_L|}\le2$.
+The final term with the annihilator on the right
+vanishes.
+
+Compute $\langle v_T,v_S\rangle$ by removing
+the leftmost creator on $v_T$ and applying
+\eqref{e:remove} on $v_S$ at each step. A missing
+frequency gives zero up to the errors. If $T$ is
+exhausted with others left in $S$, the remaining
+nonempty product has energy strictly larger than
+the initial energy and is orthogonal to $v_0$.
+For equal sets every removal has positive sign.
+This proves
+\[
+                 \langle v_T,v_S\rangle
+                       =\mathbf 1_{S=T}+O(e^{-c_\delta L}) .
+\]
+The number of vectors is $\exp(O(\sqrt L))$ by
+Lemma~\ref{l:count}, so the Gram matrix is invertible
+by strict diagonal dominance for large $L$.
+
+\begin{proof}[Conclusion of Theorem~\ref{t:main}]
+Use the minimizing quantum dimension per flag,
+$D=D_{\rm flag}(\eps)$. The upper bound gives
+$\log(4D)=O(\sqrt L)$ and thus the single state
+of Section 3 has dimension $M\le4D$ with
+$\log M=o(L)$. It must accommodate all the independent
+vectors just constructed. Lemma~\ref{l:count} with
+the frequency truncation gives
+\[
+               \log(4D)\ge
+                       \big(2\sqrt{A(1-2\delta)}-o(1)\big)\sqrt L .
+\]
+Let $\delta\downarrow0$. The two limits follow.
+\end{proof}
+
+\paragraph{Checks.}
+The companion \path{check_thermal_memory.py} tests
+the eigenvalue variation by exact algebra, the two-site
+spectral projections and leakage, and the creator
+and annihilator relations on truncated sets of
+occupation patterns for both lattice shifts. The
+proofs above supply the limiting estimates.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{AS}
+R.~G. Ahmed and G. Smith, \emph{No cardinality
+bound for squashed entanglement},
+\href{https://arxiv.org/abs/2609.14031v2}{arXiv:2609.14031v2}.
+\bibitem{C}
+Companion \path{clifford-memory.tex},
+\emph{Clifford relations from the defect in entropy gain}.
+\bibitem{L}
+Companion \path{../separable/sech.tex}, the
+lattice optimization and exact series.
+\bibitem{M}
+Companion \path{../clocks/majorana.tex},
+\emph{Squashing a dephased Bell pair}.
+\bibitem{N}
+Companion \path{../clocks/normal-squashing.tex},
+normal optimizers and unequal priors.
+\bibitem{SM}
+Companion \path{../separable/squashing-memory.tex},
+\emph{How much quantum memory does squashing need?}
+\bibitem{W}
+L.~H. Wolff, M.~Christandl, B.~Durhuus,
+C.~Hirche and A.~Winter, \emph{Incompressible
+quantum information},
+\href{https://arxiv.org/abs/2611.28361v1}{arXiv:2611.28361v1}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,672 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.95in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,allcolors=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle #1|}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cp}{\mathrm{cp}}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\ppt}{\mathrm{PPT}}
+\newcommand{\ea}{\mathrm{EA}}
+\setlength{\emergencystretch}{1em}
+\newcommand{\Es}{E_{\rm sq}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\Gain}{\mathcal G}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\sech}{\operatorname{sech}}
+\title{When even an infinite memory cannot attain\\
+squashed entanglement\\[3pt]
+\large Normal extensions, unequal priors and finite approximation}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-2em}
+\begin{abstract}
+For a partially dephased Bell pair there is a single
+coherence, $2/\pi$, at which no trace-class extension
+on any Hilbert space attains squashed entanglement.
+At every other coherence there is an optimal normal
+extension with finite entropy. We also compute the
+same exact cost for an interval of unequal priors
+at every coherence strictly between zero and $2/\pi$,
+and prove that this interval is maximal.
+The extension uses the even and odd subspaces of a
+single fermionic system. Approximating the balanced
+cost within $\eps$ requires at most polynomial memory
+dimension in $1/\eps$ uniformly, with an upper bound
+$\exp(O_t(\sqrt{\log(1/\eps)}))$ for fixed noncritical
+coherence.
+\end{abstract}
+
+\section{Results and inputs}
+
+Use natural logarithms. On the span of $\ket{00},\ket{11}$
+write
+\[
+     \rho_{b,t}=\frac12
+       \begin{pmatrix}1+b&t\\ t&1-b\end{pmatrix},
+     \qquad 0\le t\le1,\qquad b^2+t^2\le1 .
+\]
+Put $f(t)=\Es(\rho_{0,t})$, where squashed entanglement
+\cite{CW} is the infimum of $\tfrac12 I(A:B\mid E)$
+over finite extensions of the given state. A normal
+extension here is a density operator of trace one,
+allowing an arbitrary Hilbert space for $E$. Its
+support on $E$ is contained in a separable Hilbert
+space since its marginal there is trace class.
+We use the continuous extension of the objective
+with finite $A,B$, spelled out below.
+
+\begin{theorem}\label{t:main}
+For a balanced pair $\rho_{0,t}$ the following hold.
+\begin{enumerate}
+\item At $t=2/\pi$ no normal extension attains the
+infimum, even allowing infinite entropy. For any
+sequence of extensions whose objectives tend to the
+infimum, the entropy of $E$ tends to infinity.
+\item At every other $t$ there is an optimal normal
+extension with finite memory entropy. For $0<t<1$
+no finite memory attains the infimum \cite{AS}.
+\item For every $0<\eps<1/2$ an extension with
+objective at most $f(t)+\eps$ exists with
+$\dim E\le (1/\eps)^{O(1)}$ uniformly in $t$.
+For fixed $t\ne 2/\pi$ we can take
+$\dim E\le\exp(O_t(\sqrt{\log(1/\eps)}))$.
+\end{enumerate}
+\end{theorem}
+
+Here are the inputs from the companion papers.
+For a probability measure $\mu$ on $[0,1]$ put
+\[
+       \Psi(\mu)=\frac12\int_0^1
+          \log\left(\int_{[0,1]}
+               \frac{d\mu(s)}{1-y^2+y^2s^2}\right)\frac{dy}{y^2}.
+\]
+By \cite[Theorems 1.1 and 1.2]{M},
+\begin{equation}\label{e:cost}
+    f(t)=\log2-\max_{\int s\,d\mu(s)=t}\Psi(\mu).
+\end{equation}
+The optimizer is unique. At $t=2/\pi$ it is the
+nonatomic law of the cosine of a uniform angle in
+$[0,\pi/2]$. By \cite{L}, for $0<t<1$ and
+$t\ne2/\pi$ it is the discrete law
+\begin{equation}\label{e:lattice}
+    \mu=\frac{\sum_{z\in\Lambda}\sech z\,\delta_{\sech z}}
+                 {\sum_{z\in\Lambda}\sech z},
+       \qquad \Lambda=a(\mathbb Z+\beta),\quad a>0 ,
+\end{equation}
+where $\beta=1/2$ below $2/\pi$ and $\beta=0$
+above $2/\pi$, and $a$ is chosen for mean $t$.
+
+\begin{theorem}\label{t:bias}
+For all the indicated states $\Es(\rho_{b,t})\ge f(t)$.
+If $0<t<2/\pi$, define
+\begin{equation}\label{e:bias}
+           b_*(t)=\prod_{j=0}^\infty
+                           \tanh\big(a(j+1/2)\big)>0
+\end{equation}
+using the spacing $a$ in \eqref{e:lattice}.
+Then for every $|b|\le b_*(t)$,
+\[
+                        \Es(\rho_{b,t})=f(t).
+\]
+There is an optimal normal extension of finite entropy
+throughout this interval. The interval lies strictly
+inside $|b|<\sqrt{1-t^2}$. For $0<t<2/\pi$ equality
+holds only on that interval. For $2/\pi\le t<1$
+equality holds only at $b=0$.
+\end{theorem}
+
+Together
+with the argument in \cite[Section 5]{C}, the equality
+gives a family of unequal priors with an explicit value
+attained by a normal extension and by no finite one.
+
+\section{Normal extensions and the critical coherence}
+
+For fixed finite $A$ the conditional entropy $S(A\mid E)$
+has a unique trace-norm continuous extension to normal
+states on $A\otimes E$, by density and the uniform
+continuity bound
+\begin{equation}\label{e:cont}
+       |\Delta S(A\mid E)|\le
+             2\delta\log\dim A+
+          (1+\delta)\log(1+\delta)-\delta\log\delta
+\end{equation}
+at trace distance $\delta$ (half the trace norm).
+For completeness, in finite dimensions the conditional
+entropy of a mixture lies between the average conditional
+entropy and this average plus the flag entropy, by
+strong subadditivity and the entropy of mixing bound.
+For two states $\eta,\eta'$ write
+$\eta-\eta'=\delta(\tau_+-\tau_-)$ using positive
+and negative parts normalized as states. Compare the
+two mixtures defining $(\eta+\delta\tau_-)/(1+\delta)$.
+The bound follows from $|S(A\mid E)|\le\log\dim A$.
+Finite truncations of a normal state are dense, so
+the bound passes to the extension. In particular
+$I(A:B\mid E)=S(A\mid E)-S(A\mid BE)$ is continuous.
+Allowing normal extensions cannot lower the infimum,
+since projecting $E$ to increasing finite ranks and
+replacing the discarded output by a single erasure
+flag gives trace-norm convergence and preserves the
+$AB$ state exactly.
+
+Purify any normal extension as
+\[
+       \ket{00}v_0+\ket{11}v_1,\qquad v_i\in E\otimes F,
+        \quad \|v_i\|^2=\frac{1+(-1)^i b}{2},\quad
+                      2\langle v_0,v_1\rangle=t .
+\]
+For $Z=E,F$ let $A_i^Z$ be the unnormalized reduction of
+$v_i$. Denote by $h_Z$ the conditional entropy of the
+binary label given $Z$, in the block diagonal state
+$A_0^Z\oplus A_1^Z$. The objective of the extension
+is $(h_E+h_F)/2$, by purity and the classical form
+of $AE$ and $AF$. This follows first on finite pure
+systems, then by approximating the purifying vector
+in norm and using \eqref{e:cont}.
+
+Fix either memory, omit $Z$ in the next display,
+and take complete eigenbases indexed by $i,j$ with
+eigenvalues $\lambda_i,\nu_j$ of $A_0,A_1$ respectively.
+Write $U_{ij}$ for the change of basis. Define
+\begin{equation}\label{e:mu}
+   \mu_Z=\sum_{i,j:\lambda_i+\nu_j>0}
+       (\lambda_i+\nu_j)|U_{ij}|^2\,
+             \delta_{\,2\sqrt{\lambda_i\nu_j}/(\lambda_i+\nu_j)} .
+\end{equation}
+It is a purely atomic probability measure of mean
+$2\tr(\sqrt{A_0}\sqrt{A_1})$. In finite dimensions,
+apply \cite[Theorem 2.1]{M} to
+$A_0\oplus A_1$ and the reflection exchanging the
+two blocks. Its entropy gain is $\log2-h_Z$, and
+its spectral law is \eqref{e:mu}, giving
+\begin{equation}\label{e:gain}
+                     \log2-h_Z\le\Psi(\mu_Z).
+\end{equation}
+For normal states, truncate the two eigenvalue lists
+separately, setting all but finitely many entries to
+zero, and divide both by their combined remaining mass.
+These states are supported in the common finite space
+spanned by both sets of kept vectors. The spectral
+law in the full space agrees with that in the finite
+space. In fact terms between two positive eigenvalues
+do not change, and the remaining mass at zero is
+determined by normalization. The laws converge weakly
+to \eqref{e:mu}, by dominated convergence in the fixed
+infinite bases, using the summable majorant
+$2(\lambda_i+\nu_j)|U_{ij}|^2$ for the weights after
+sufficiently large truncation. This proves
+\eqref{e:gain} using \eqref{e:cont} and weak continuity
+of $\Psi$ from \cite{M}.
+
+In Schmidt decompositions of $v_0,v_1$, bound the
+absolute product of two basis overlaps by half the
+sum of their squares in modulus. As in
+\cite[Lemma 1]{AS}, this gives
+\[
+          t\le\int s\,d\mu(s),\qquad
+          \mu=\tfrac12(\mu_E+\mu_F).
+\]
+The sums converge by Cauchy--Schwarz. By concavity of
+$\Psi$, the objective is at least $\log2-\Psi(\mu)$.
+If the mean exceeds $t$, multiply the variable by
+$t$ divided by its mean, which can only increase
+$\Psi$. Thus the cost is at least $f(t)$ as asserted
+in Theorem~\ref{t:bias}. Furthermore the rescaled
+law remains purely atomic. When $t=2/\pi$ it cannot
+be the unique optimizer of \eqref{e:cost}. This proves
+strict inequality for each normal extension in the
+balanced critical case.
+
+If along a minimizing subsequence the entropy of
+$E$ were bounded by $C$, identify the marginal
+eigenbases with a common basis ordered by decreasing
+eigenvalue, appending zeros as needed. The mass past
+the first $k$ indices is at most $C/\log(k+1)$ since
+each such eigenvalue is at most $1/(k+1)$. The same
+tail bound applies to the joint states under projection
+on these indices of $E$. Hence they are uniformly
+approximable in trace norm by finite compressions:
+a projection discarding probability $p$ changes a
+state by at most $2\sqrt p$ in trace norm, as seen
+on a purification. Finite-dimensional compactness
+now gives a trace-norm convergent subsequence by
+total boundedness and completeness. Its limit is a
+normal minimizer by \eqref{e:cont}, a contradiction.
+This proves part 1 of Theorem~\ref{t:main}.
+
+\section{A normal optimizer away from the critical point}
+
+The cases $t=0,1$ use a classical record of the
+diagonal label and a trivial memory respectively.
+Otherwise suppose $t\ne2/\pi$. Merge opposite points
+of the lattice \eqref{e:lattice} and index the distinct
+atoms by $j=0,1,\ldots$ in the form
+\[
+     s_j=\sech(a(j+\beta)),\qquad
+     c_j=\sqrt{1-s_j^2}=\tanh(a(j+\beta)),\qquad
+     q_j=\frac{1-c_j}{2}.
+\]
+Let $w_j$ be their combined probabilities. Both
+$q_j=O_t(e^{-2aj})$ and $s_j=O_t(e^{-aj})$.
+
+Use the Hilbert space with orthonormal basis the
+finite subsets of $\mathbb N_0$, viewed as strings
+of bits that are eventually zero. Put $R$ diagonal
+in this basis with independent occupation probabilities
+$q_j$. Their sum is finite, so the law is concentrated
+on finite subsets and gives a trace-one density
+operator. Its entropy is the sum of the binary
+entropies, finite by the exponential tail. This
+identity also follows by averaging the sum of
+nonnegative log losses over the independent bits.
+Let $P$ be multiplication by $(-1)$ to the number
+of occupied sites and put
+\[
+            W=\sum_{j\ge0}\sqrt{w_j}\,
+                            Z_0\cdots Z_{j-1}X_j .
+\]
+Here $Z_i$ changes sign on occupied site $i$ and
+$X_j$ flips bit $j$. The summands without coefficients
+are pairwise anticommuting reflections, so the norm
+of a tail is the square root of its total weight.
+Thus $W$ exists in operator norm, $W=W^\dagger$,
+$W^2=I$, $WP=-PW$ and $RP=PR$.
+
+Let $R_n$ use the first $n$ occupation probabilities,
+with all later bits fixed to zero, and let $W_n$
+use the first $n$ weights normalized to sum to one.
+We have $R_n\to R$ in trace norm by the tail bound
+on occupations, and $W_n\to W$ in operator norm.
+Moreover $\sqrt{R_n}\to\sqrt R$ in Hilbert--Schmidt
+norm by the scalar square-root inequality in this
+basis. It follows that
+\begin{equation}\label{e:aff}
+        \tr(\sqrt R W\sqrt R W)=t,
+\end{equation}
+since the finite expressions are the means of the
+truncated spectral laws \cite[Section 3]{M}.
+
+For the balanced optimizer use
+$v_0,v_1$ equal to the vectorizations of
+$\sqrt R/\sqrt2$ and $W\sqrt R W/\sqrt2$.
+Here vectorization in the fixed basis is the
+isometry from Hilbert--Schmidt operators to two
+copies of the Hilbert space that sends matrix units
+to the corresponding tensor basis vectors.
+The analogous vectors from the $n$-site models
+converge in norm. Their costs by \cite{M} equal
+$\log2-\Psi$ of the corresponding finite laws.
+By continuity and \eqref{e:aff} the limiting vectors
+give the prescribed pair and cost $f(t)$. The
+memory entropy is at most $S(R)+\log2$ by the
+mixture bound. This proves part 2 of
+Theorem~\ref{t:main}.
+
+\paragraph{An interval of imbalances.}
+For $t<2/\pi$ the lattice has $\beta=1/2$ and
+\[
+                 \tr(P R)=\prod_j c_j=b_*(t)>0
+\]
+by independence, positivity of all factors and
+summability of $1-c_j$. Since $t$ is a strict
+average below $s_0$, $b_*(t)\le c_0<\sqrt{1-t^2}$.
+Adjoin one bit independent of the rest with sign
+expectation $b/b_*(t)$, tensor $P$ with its sign
+operator and extend $W$ by the identity. Keep the
+same notation $R,P,W$. Then
+$\tr(P R)=b$, while \eqref{e:aff} is unchanged.
+This extra bit has no effect on the entropy gain
+of the finite models.
+
+Write $R=R_+\oplus R_-$ in the two eigenspaces
+of $P$ and let $U$ be the restriction of $W$ from
+the odd to the even space. This restriction is
+unitary between the spaces. On the even space put
+\[
+                    A=R_+,\qquad B=U R_- U^\dagger .
+\]
+Identifying the odd space via $U$ makes $R$ the
+block matrix $A\oplus B$ and $W$ the block exchange.
+Thus $\tr A=(1+b)/2$, $\tr B=(1-b)/2$ and
+$2\tr\sqrt A\sqrt B=t$. Now take
+$v_0,v_1$ to be the vectorizations of $\sqrt A,\sqrt B$.
+The two memory states for each label are transposes
+of one another. In finite models the cost is
+\[
+        S(A\oplus B)-S(A+B)
+            =\log2-\big(S((R+WRW)/2)-S(R)\big).
+\]
+This applies to the truncations above including the
+extra bit, with the bias there allowed to tend to
+$b$. The vectors converge in the same ambient space,
+since $\sqrt A$ and $\sqrt B$ are the even blocks
+of $\sqrt R$ and $W\sqrt R W$ respectively. Hence
+the limiting cost is $f(t)$ by the same continuity
+argument. The entropy of $A+B$ is at most
+$S(A\oplus B)=S(R)<\infty$ by the entropy of mixing
+bound. This proves equality on the stated interval.
+
+
+\section{Why the interval cannot be enlarged}
+
+We adapt the two-site argument in \cite[Section 4]{CAR}.
+The new step is a trace recurrence with the parity
+operator inserted. All limits below concern finite matrices
+of possibly increasing size.
+
+Suppose $0<t<1$ and $\Es(\rho_{b,t})=f(t)$. Take a
+minimizing sequence and for each extension form
+\[
+ R=\tfrac12(A_0^E\oplus A_1^E)\oplus
+      \tfrac12(A_0^F\oplus A_1^F).
+\]
+Let $P$ be the sign of the label, with $+1$ on label
+zero. Let $V$ exchange the two labels within each
+memory. Then $PR=RP$, $PV=-VP$ and $\tr PR=b$.
+Write $\Gain(R,V)=S(\cD_V(R))-S(R)$ where
+$\cD_V(R)=(R+VRV)/2$. The spectral measure of
+\cite[Section 2]{M} is $\mu=(\mu_E+\mu_F)/2$ from
+\eqref{e:mu}, of mean at least $t$. We have
+\[
+       \Gain(R,V)=\log2-(h_E+h_F)/2
+                  \le\Psi(\mu)\le\log2-f(t).
+\]
+Both inequalities have vanishing defects. Consequently
+$\mu$ tends weakly to the unique maximizing law
+$\mu_t$ in \eqref{e:cost}. Indeed every subsequential
+limit has mean at least $t$ and optimal value.
+If its mean exceeded $t$, the rescaling used in
+Section 2 would strictly increase $\Psi$ since
+the mass on positive parameters is nonzero.
+By arbitrarily small admixtures of the normalized
+identity along this sequence we may suppose $R>0$.
+The same weak limit, $\tr PR\to b$ and vanishing
+gain defect persist, by continuity in each fixed
+dimension.
+
+Put $\|D\|_R=\|D\sqrt R\|_2$ with the Hilbert--Schmidt
+norm on the right and $\tau(D)=\tr RD$.
+Use a common eigenbasis for $R,P$, with eigenvalues
+$r_i$ of $R$, and put $x_{ij}=\log(r_i/r_j)$,
+\[
+     \nu=\sum_{i,j}\tfrac{r_i+r_j}2 |V_{ij}|^2\delta_{x_{ij}} .
+\]
+Its image under $x\mapsto\sech(x/2)$ is $\mu$.
+Since $\mu_t$ has no atom at zero, the symmetric
+laws $\nu$ are tight and converge to the unique
+symmetric lift $\nu_t$ of $\mu_t$.
+
+\paragraph{Limiting anticommutation.}
+For $V(u)=R^{\mathrm i u}VR^{-\mathrm i u}$,
+we claim for each fixed $u,v$ that
+\begin{equation}\label{e:car}
+  \left\|\{V(u),V(v)\}
+       -2\int e^{\mathrm i(u-v)x}d\nu_t(x)\,I\right\|_R=o(1).
+\end{equation}
+Here $\{C,D\}=CD+DC$. We detail the use of
+\cite{CAR}, since its quantitative frequency bounds
+were stated at the critical law.
+
+On two copies put $A=R\otimes R$,
+$W=(V\otimes I+P\otimes V)/\sqrt2$ and
+$U=(V\otimes I-P\otimes V)/\sqrt2$.
+Let $B=\cD_W(A)$, $A_0=\cD_U(A)$, $B_0=\cD_U(B)$.
+The two reflections have the original spectral
+law $\mu$, since the two summands have disjoint
+entry supports by parity and the extra eigenvalues
+on the unchanged site sum to one. Their gains
+are equal and their joint dephasing gives
+$\cD_V(R)^{\otimes2}$ by \cite[Lemma 2.2]{M}.
+Thus
+\[
+ D(A\Vert B)-D(A_0\Vert B_0)
+      =2\Gain(A,W)-2\Gain(R,V)
+      \le2(\Psi(\mu)-\Gain(R,V))=o(1).
+\]
+Since $B\ge A/2$, the resolvent estimate
+\cite[Lemma 4.1]{CAR} gives
+$\|X-Y\|_A=o(1)$ for each fixed real $u$, where
+$X=B^{\mathrm i u}A^{-\mathrm i u}$ and
+$Y=B_0^{\mathrm i u}A_0^{-\mathrm i u}$.
+
+We can multiply any uniformly bounded error $D$
+of vanishing $\|\cdot\|_A$ norm on the right by
+$U$ or by $M=A^{\mathrm i u}WA^{-\mathrm i u}$
+and still have vanishing norm. In fact either
+reflection $Z$ has log-ratio law $\nu$. In the
+eigenbasis of $A$ with eigenvalues $\alpha_i$
+multiply its entries by a smooth even cutoff
+$\chi(\log(\alpha_i/\alpha_j))$ of compact support,
+taking values in $[0,1]$ and equal to one on a
+sufficiently large interval. For the resulting $Z'$
+we have
+\[
+       \|Z-Z'\|_A^2=\int(1-\chi)^2\,d\nu ,
+\]
+arbitrarily small uniformly by tightness. For each
+fixed cutoff, $\|A^{-1/2}Z'A^{1/2}\|_{\op}$ is
+bounded independently of dimension. Indeed Fourier
+inversion of $e^{-x/2}\chi(x)$ expresses this matrix
+as an integral of unitary conjugates of $Z$ with
+absolutely integrable coefficients. Hence
+$\|DZ'\|_A\le C_\chi\|D\|_A$, proving the assertion.
+
+Now $M=X^\dagger W X$ since $B$ commutes with $W$.
+Also $N=Y^\dagger W Y$ anticommutes with $U$ since
+$Y$ commutes with $U$. Use
+$Y(M-N)=(Y-X)M+W(X-Y)$ and the preceding right
+multiplication estimate to get $\|M-N\|_A=o(1)$.
+Applying it again yields $\|\{M,U\}\|_A=o(1)$.
+By parity this anticommutator is
+$(H\otimes I-I\otimes H)/2$ with $H=\{V(u),V\}$.
+Its squared norm is half the variance of $H$ under
+$R$. Since $\tau(H)=2\int e^{\mathrm i u x}d\nu(x)$,
+we obtain \eqref{e:car} for $v=0$ by weak convergence.
+Conjugation by $R^{\mathrm i v}$ proves the general case.
+
+\paragraph{Frequency windows.}
+For a complex smooth compactly supported function
+$g$ with $g(-x)=\overline{g(x)}$, put
+\[
+                  (B_g)_{ij}=g(x_{ij}) V_{ij}.
+\]
+These Hermitian matrices anticommute with $P$ and
+have both $\|B_g\|_{\op}$ and
+$\|R^{-1/2}B_g R^{1/2}\|_{\op}$ bounded for fixed $g$,
+by Fourier inversion as above. Integrating
+\eqref{e:car} with the Fourier coefficients of
+$g,h$ gives
+\begin{equation}\label{e:window}
+     \left\|\{B_g,B_h\}-2
+               \int g(x)\overline{h(x)}\,d\nu_t(x)\,I\right\|_R=o(1)
+\end{equation}
+by dominated convergence, since the integrands are
+uniformly bounded in operator norm. Thus any fixed
+orthonormal list for $\nu_t$ gives the Clifford
+relations up to errors vanishing in $\|\cdot\|_R$.
+In finite words of fixed length in those matrices
+and $P$, these errors remain negligible under left
+or right multiplication by other such words by the
+two norm bounds. They are also negligible inside
+$\tau$, by Cauchy--Schwarz.
+
+If $t\ge2/\pi$, the support of $\nu_t$ contains
+zero, from the continuous law or the centered lattice.
+For any $\delta>0$ choose a smooth real even $g$
+supported on $[-\delta,\delta]$ with unit norm in
+$L^2(\nu_t)$. Set $B=B_g$. Then $\tau(PB^2)\to b$
+and $\tau(B^2)\to1$. Writing $p_i$ for the signs
+of $P$ in the common eigenbasis, we have
+\[
+    |\tau(PB^2)|=
+        \left|\tfrac12\sum_{ij} p_i(r_i-r_j)|B_{ij}|^2\right|
+              \le\tanh(\delta/2)\tau(B^2).
+\]
+Indeed a nonzero entry requires opposite signs and
+$|r_i-r_j|/(r_i+r_j)=|\tanh(x_{ij}/2)|$. Letting
+$\delta\downarrow0$ gives $b=0$.
+
+\paragraph{The parity recurrence.}
+For $0<t<2/\pi$, $\nu_t$ instead has isolated atoms
+at $\pm\omega_j$, $\omega_j=2a(j+1/2)$, $j\ge0$.
+For each of any finite number of these positive
+frequencies choose a smooth real even $g_j$ supported
+in disjoint small neighborhoods of $\pm\omega_j$,
+away from zero and all other atoms. Normalize
+$\int g_j^2\,d\nu_t=1$. Use the matrices
+\[
+   B_j=B_{g_j},\qquad D_j=B_{\mathrm i\sgn(x)g_j(x)},\qquad
+   H_j=-\mathrm i D_jB_j,\qquad c_j=\tanh(\omega_j/2).
+\]
+The windows are orthonormal by symmetry, so
+\eqref{e:window} applies to the whole list.
+Also
+\begin{equation}\label{e:kms}
+        \|[R,B_j]+\mathrm i c_j\{R,D_j\}\|_1=o(1).
+\end{equation}
+Indeed this matrix is $\{R,L\}$ where
+\[
+      L_{ik}=(\tanh(x_{ik}/2)-c_j\sgn(x_{ik}))
+                            g_j(x_{ik})V_{ik}.
+\]
+The multiplier is continuous, compactly supported and
+zero on the support of $\nu_t$. Its squared modulus
+integrated against $\nu$ is
+$(\|L\|_R^2+\|L^\dagger\|_R^2)/2$, hence tends to
+zero. Factoring $R=\sqrt R\sqrt R$ and using
+Hilbert--Schmidt Cauchy--Schwarz proves \eqref{e:kms}.
+
+For a fixed product $Q$ of $H_k$ with $k\ne j$,
+including the empty product, multiply the matrix in
+\eqref{e:kms} on the left by $B_j P Q$ and take
+the trace. By cyclicity we obtain
+\begin{align*}
+ o(1)&=\tau(B_j^2 P Q-B_j P Q B_j)
+       +\mathrm i c_j\tau(D_j B_j P Q+B_j P Q D_j)\\
+     &=2\tau(PQ)-2c_j\tau(PQ H_j)+o(1).
+\end{align*}
+In the second line $Q$ commutes up to negligible
+errors with both $B_j$ and $D_j$, and $P$ anticommutes
+with both. Iterating over $j=0,\ldots,m-1$ gives
+\[
+          \tau(P)=\Big(\prod_{j<m} c_j\Big)
+                               \tau(PH_0\cdots H_{m-1})+o(1).
+\]
+The absolute value of the last expectation is at
+most $1+o(1)$ by Cauchy--Schwarz, since the product
+is unitary up to vanishing errors in the stated word
+estimates. First let the sequence tend to its limit,
+then let $m\to\infty$. This proves
+$|b|\le\prod_{j\ge0}c_j=b_*(t)$, completing
+Theorem~\ref{t:bias}.
+\section{Compressing the normal and finite constructions}
+
+For each balanced construction above, the memory
+marginal on $E$ is $(R+WRW)/2$. This is also true
+for the finite spectral models used in \cite{M}.
+Suppose a projection of rank $r$ captures all but
+probability $\eta$ of $R$. The span of its range and
+the image of that range under $W$ then has dimension
+at most $2r$ and captures all but $\eta$ of the
+memory marginal. Apply the projection on this span
+as a channel on $E$, replacing the discarded part
+by a single orthogonal erasure flag. This preserves
+the input pair exactly, uses dimension at most $2r+1$,
+and changes the state by at most
+$2\sqrt\eta+\eta$ in trace norm. Consequently
+\eqref{e:cont} bounds the change of objective by
+$O(\sqrt{\eta}\log(1/\eta))$ for small $\eta$.
+
+For a uniform estimate, use the dyadic discretization
+in \cite[Section 6]{M}. For any integer $k\ge1$ it
+produces a finite law of the required mean and cost
+within $O((3/5)^k)$ of $f(t)$. Its atoms $s_j$
+include at most $2k+1$ on each of the $k$ successive
+dyadic intervals from $2^{-k}$ to $1$, counting each
+endpoint in its interval of origin, and at most
+one more below $2^{-k}$. Thus $\sum_j s_j=O(k)$.
+In the associated finite model,
+\[
+      \tr\sqrt R=\prod_j
+                \left(\sqrt{1-q_j}+\sqrt{q_j}\right)
+             =\prod_j\sqrt{1+s_j}\le\exp(O(k)).
+\]
+The mass after the largest $r$ eigenvalues of $R$
+is at most $(\tr\sqrt R)^2/r$, by bounding each
+square root in the tail by $(\tr\sqrt R)/r$.
+Take $r=\lceil e^{Ck}\rceil$ with a sufficiently
+large absolute $C$ to make $\eta\le e^{-2k}$,
+retaining all eigenvalues if fewer are present.
+Now $k$ a sufficiently large multiple of
+$\log(1/\eps)$ gives the uniform bound in part 3.
+
+At a fixed noncritical $t\in(0,1)$ the normal model
+gives a sharper compression. Under its diagonal
+probabilities let $N$ be the sum of $j+1$ over the
+occupied sites $j$. By independence,
+\[
+         \EE e^{aN}=\prod_{j\ge0}
+           (1+q_j(e^{a(j+1)}-1))<\infty .
+\]
+Thus the tail past $N>L$ has mass $O_t(e^{-aL})$.
+For any $h>0$ the number of basis states with $N\le L$
+is at most
+\[
+          e^{hL}\prod_{j=1}^\infty(1+e^{-hj})
+                   \le\exp(hL+1/h).
+\]
+Take $h=1/\sqrt L$ and $L$ a sufficiently large
+$t$-dependent multiple of $\log(1/\eps)$. Applying
+the same erasure construction proves the claimed
+bound and completes Theorem~\ref{t:main}.
+
+\paragraph{Checks.}
+The script \path{normal_squashing_check.py} checks
+finite parity splitting with rational entries, the two
+reduced blocks and their affinity, the modular commutator
+and parity recurrence, and exact occupation
+counts on finite mode sets.
+
+\begin{thebibliography}{9}
+\bibitem{CW} M.~Christandl and A.~Winter,
+“Squashed entanglement”: An additive entanglement measure,
+\emph{J. Math. Phys.} \textbf{45} (2004), 829--840.
+\bibitem{AS} R.~G.~Ahmed and G.~Smith,
+No cardinality bound for squashed entanglement,
+\href{https://arxiv.org/abs/2609.14031v2}{arXiv:2609.14031v2}.
+\bibitem{M} Companion \path{majorana.tex},
+Squashing a dephased Bell pair.
+\bibitem{L} Companion \path{../separable/sech.tex},
+the lattice optimizer.
+\bibitem{CAR} Companion \path{../arithmetic/clifford-memory.tex},
+Clifford relations from the defect in entropy gain.
+\bibitem{C} Companion \path{coherence.tex},
+The entropy of weak coherence.
+\end{thebibliography}
+\end{document}

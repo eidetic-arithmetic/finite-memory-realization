@@ -1,0 +1,623 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.97in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,allcolors=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\F}{\mathbb F}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Sep}{\operatorname{Sep}}
+\newcommand{\psdr}{\operatorname{rank}_{\rm psd}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\setlength{\emergencystretch}{1em}
+\newcommand{\Er}{E_{\rm R}}
+\newcommand{\E}{E_{\rm R}^\infty}
+\newcommand{\Pair}{\mathcal P}
+\newcommand{\I}{\mathcal I}
+\newcommand{\EI}{E_{\rm I}}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\vecop}{\operatorname{vec}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\bra}[1]{\langle #1|}
+\title{Subtracting the correlations of the auxiliary systems\\[3pt]
+\large A state, its conjugate and conditional entanglement\\
+of mutual information}
+\author{Jason Gray mathematics programme}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The regularized relative entropy of entanglement of a
+bipartite state together with its complex conjugate is at
+most twice its conditional entanglement of mutual information.
+Consequently on any state locally equivalent to its conjugate,
+regularized relative entropy is bounded above by conditional
+entanglement of mutual information itself. We prove the
+multipartite inequality for arbitrary finite extensions.
+The proof connects a succession of pairs by local maximally
+entangled effects on their auxiliary systems. A single
+Schur sector controls both the probability of each connection
+and the effect of conditioning on it. The separable comparison
+is normalized using only its incoming marginals, which avoids
+charging the correlations of auxiliary systems repeatedly.
+\end{abstract}
+
+\section{The bound}
+
+Fix $a\ge2$ laboratories. Write $X=X_1\cdots X_a$ for
+the systems of interest, $K=K_1\cdots K_a$ for auxiliary
+systems and $L=XK$, with $X_j,K_j$ in laboratory $j$.
+All spaces are finite dimensional with no common bound
+on the auxiliary dimensions. Copies in the same laboratory
+are grouped together. Use natural logarithms, the von Neumann
+entropy $S$, the separable states $\Sep$ across the laboratories
+and
+\[
+  \Er(\rho)=\min_{\sigma\in\Sep}D(\rho\Vert\sigma),\quad
+  \E(\rho)=\lim_{n\to\infty}\frac1n\Er(\rho^{\otimes n}),
+       \qquad \Pair(\rho)=\E(\rho\otimes\bar\rho).
+\]
+The bar denotes conjugation in local bases. Write
+$\I(Z_1:\cdots:Z_a)=\sum_j S(Z_j)-S(Z_1\cdots Z_a)$.
+
+\begin{theorem}\label{t:main}
+For every extension $\omega_{XK}$ of $\rho_X$,
+\begin{align}
+  \Pair(\rho)
+   &\le \I(X_1 K_1:\cdots:X_a K_a)_\omega
+                         -\I(K_1:\cdots:K_a)_\omega \label{e:main}\\
+   &=\sum_j S(X_j\mid K_j)_\omega-S(X\mid K)_\omega .\notag
+\end{align}
+In particular for two laboratories
+\begin{equation}\label{e:bip}
+      \E(\rho)\le\Pair(\rho)\le 2\EI(\rho),
+       \qquad
+      \rho\simeq_{\rm LU}\bar\rho\ \Longrightarrow\
+                              \E(\rho)\le\EI(\rho),
+\end{equation}
+where $\EI$ \cite{CEMI} is one half the infimum of the right side of
+\eqref{e:main} over finite extensions.
+\end{theorem}
+
+The first inequality of \eqref{e:bip} uses discarding.
+For the last implication $\Pair=2\E$ by homogeneity on
+integer powers. It includes every state with real entries
+in some product basis. In contrast, the examples of Sen,
+Lami and Rubboli \cite{SLR} have $\E>\I(X_1:X_2)/2\ge\EI$.
+The coefficient two in the general upper bound for $\E$
+is optimal, since the PPT examples in \cite[Theorem~1.1]{Bi}
+have $\E/\I(X_1:X_2)\to1$ and the trivial extension gives
+$2\EI\le\I(X_1:X_2)$. For pure bipartite states
+$\Pair=2\EI$ by the entropy formula, and the coefficient
+one on self-conjugate states is optimal as well.
+
+For a positive definite $Y$ put
+$g(Y)=\sqrt{\max_{\sigma\in\Sep}
+             \tr(\sigma(Y\otimes\bar Y))}$.
+The list inequality of Nilsson \cite{Nil} and logarithmic
+testing give
+\[
+     \sup_{n,Y>0}\frac1n
+       \left(\tr\rho^{\otimes n}\log Y-\log g(Y)\right)
+                 \le \Pair(\rho)/2
+\]
+as in \cite{Paired}. Yang \cite[Theorem~4.1]{Yang} bounds
+this expression by $\EI$ for two laboratories, using the
+power rule for $\EI$. Our proof controls the middle quantity
+itself. It does not require equality in the product-test
+bound. The subtraction in \eqref{e:main} can be arbitrarily
+large even with $X$ fixed, as seen by appending an independent
+auxiliary pair in a large maximally entangled state.
+
+\paragraph{Proof strategy.}
+We first work with a flat state $\tau$ on a subspace of
+a fixed tensor product $\cL$. We make long lists and their
+conjugates and compare them to separable states by a
+rectangular representation as in \cite{Paired}. For the new
+step we need a bound on one marginal of the comparison
+\emph{before} normalizing it. We then take several copies
+of this construction, connecting the outgoing auxiliary
+registers of each to the incoming ones of the next. Each
+connection reduces the log cost by the difference between
+a reference min-entropy and the entropy of $\tau_K$.
+We do not assume that postselection of small probability
+preserves trace-norm approximations. We prove that property
+for the particular comparison we need. Finally local and
+global typical subspaces give the theorem for general spectra.
+
+\section{A comparison with one controlled marginal}\label{s:incoming}
+
+Let $\cL_j\subset X_j\otimes K_j$ be a nonzero subspace
+with projection $Q_j$. Write
+\[
+       \cL=\bigotimes_j\cL_j,\quad
+       Q=\bigotimes_j Q_j,\quad l=\tr Q,\quad
+       \zeta=\tr_X(Q/l),\quad z=\|\zeta\|_{\op}.
+\]
+Let $P$ be a rank-$r$ orthogonal projection whose range
+$U$ lies in $\cL$, and set $\tau=P/r$. There is no
+product assumption on $U$.
+
+Use Schur--Weyl decomposition
+$B^{\otimes k}=\bigoplus_\lambda \mathbb S_\lambda(B)
+\otimes V_\lambda$ for each fixed space $B$. The partitions
+$\lambda$ have at most $\dim B$ parts, the multiplicities
+$\dim\mathbb S_\lambda(B)$ are polynomially bounded in $k$,
+and $f_\lambda=\dim V_\lambda$ satisfies
+\[
+                \log f_\lambda=k H(\lambda/k)+O_B(\log(k+1))
+\]
+by the dimension formulas \cite{FH}. Here $H$ is Shannon
+entropy. Labels are compatible under subspace inclusion
+by the action of permutations. Let $k$ be a multiple of
+$r$, $\nu=(k/r,\ldots,k/r)$ with $r$ entries. In the
+$\nu$-sector for $U$, the first factor is the line of
+the determinant to power $k/r$. Let $\alpha_k$ be the
+normalized identity on this sector. Then
+\begin{equation}\label{e:alpha}
+                   \alpha_k\le \frac{r^k}{f_\nu}\tau^{\otimes k}
+                                \le\operatorname{poly}(k)\tau^{\otimes k}.
+\end{equation}
+Constants and polynomial degrees in this and the next two
+sections may depend on the fixed spaces. Write
+$\beta_k=\alpha_k\otimes\bar\alpha_k$ on two lists of
+$k$ slots each, the unbarred list called incoming and
+the barred list outgoing.
+
+\begin{lemma}\label{l:dom}
+There are a state $\beta'_k$ and a subnormalized
+separable positive operator $B_k$ on the two lists,
+with
+\begin{align}
+        \|\beta_k-\beta'_k\|_1&=o(k^{-A})
+                            &&\text{for every fixed }A, \label{e:fast}\\
+        \beta'_k&\le \exp(k\log(l/r)+o(k)) B_k,\label{e:order}\\
+        (B_k)_{\rm incoming}&\le (Q/l)^{\otimes k}.\label{e:incoming}
+\end{align}
+\end{lemma}
+\begin{proof}
+Begin with the normalized identity vector
+$l^{-k/2}\vecop(I_{\cL^{\otimes k}})$ between the lists,
+where $\vecop(I_B)=\sum_i e_i\otimes\bar e_i$ in an
+orthonormal basis. It factors over the laboratories.
+Permute the incoming list uniformly, by the same permutation
+at every laboratory. Call the resulting separable state
+$B^0_k$. Its incoming marginal is $(Q/l)^{\otimes k}$.
+By Schur orthogonality it dominates the operator
+\begin{equation}\label{e:rect}
+      \frac{f_\nu}{l^k}
+       |\vecop(I_E)\rangle\langle\vecop(I_E)|
+        \otimes\frac{I_{V_\nu}}{f_\nu}
+        \otimes\frac{I_{\bar V_\nu}}{f_\nu},
+           \qquad E=\mathbb S_\nu(\cL).
+\end{equation}
+Indeed the average removes cross terms between distinct
+partitions and replaces the identity vector projector
+on $V_\nu\otimes\bar V_\nu$ by $I\otimes I/f_\nu$.
+
+Here the choice of the filtered side matters. On the
+\emph{outgoing} list put
+\[
+            D_k=\frac1k\sum_{i=1}^k (I-\bar P)_i
+\]
+with identities on the other positions in $\bar\cL$.
+Its spectrum is in $\{0,1/k,\ldots,1\}$ and its kernel
+on the $\nu$-sector is $\C\bar u\otimes\bar V_\nu$,
+where $u$ spans the determinant line in $E$ and is unit.
+It commutes with permutations, hence acts through the
+first factor there. With $s=\lceil\sqrt k\log^2(k+1)\rceil$
+and Chebyshev polynomial $T_s$, use for $k>1$
+\[
+     p(x)=
+       \frac{T_s((1+1/k-2x)/(1-1/k))}
+            {T_s((1+1/k)/(1-1/k))}.
+\]
+It is one at zero and bounded by $2e^{-c s/\sqrt k}$
+on $[1/k,1]$ by the hyperbolic cosine formula. Applying
+$p(D_k)$ to the second factor of $\vecop(I_E)$ therefore
+gives $u\otimes\bar u$ up to vector error smaller than
+any inverse polynomial in $k$, since $\dim E$ is polynomial.
+The norm is at least one. Use the normalized vector
+projector and the two normalized multiplicity identities
+in \eqref{e:rect} to form $\beta'_k$. This gives
+\eqref{e:fast}.
+
+Expanding in local matrix units, $D_k$ is a sum of products
+of contractions of the laboratories with absolute coefficient
+sum bounded independently of $k$ by the averaging factor.
+The polynomial $p$ has coefficient sum at most $\exp(O(s))$
+by the three-term recurrence. Thus $p(D_k)=\sum_i c_i L_i$
+with $L_i$ products of local contractions on the outgoing
+list and $C=\sum_i |c_i|\le\exp(o(k))$.
+Extend by the identity on the incoming list. By Cauchy--Schwarz
+\[
+     p(D_k) B^0_k p(D_k)^\dagger
+       \le C^2 B_k,\qquad
+     B_k=\sum_i (|c_i|/C)L_i B^0_k L_i^\dagger .
+\]
+This operator is separable, subnormalized, and satisfies
+\eqref{e:incoming} since each contraction acts only on
+the outgoing list. Now \eqref{e:rect} gives
+$\beta'_k\le C^2 l^k B_k/f_\nu$, proving \eqref{e:order}.
+\end{proof}
+
+\section{Connecting the lists}\label{s:connect}
+
+Between an outgoing $\bar K^{\otimes k}$ and the next
+incoming $K^{\otimes k}$ use the positive operator $F$
+obtained by averaging the \emph{unnormalized} identity
+vector projector over permutations on one side. Here the
+identity vector is ordered with the conjugate side first.
+This is a separable positive operator across laboratories.
+The normalization may be left out since it multiplies
+both sides of an order comparison by the same scalar.
+
+Two properties of $F$ serve different purposes. For
+any positive $A$ on the outgoing auxiliaries and
+$0\le D\le z^k I$ on the incoming auxiliaries,
+\begin{equation}\label{e:ref}
+            \tr F(A\otimes D)\le z^k\tr A .
+\end{equation}
+Indeed every summand has partial trace identity on
+either side. For the target we use a single summand
+of the Schur decomposition
+\[
+      F=\sum_\lambda F_\lambda,\qquad
+      F_\lambda=\frac1{f_\lambda}
+       |\vecop(I_{\mathbb S_\lambda(K)})\rangle
+       \langle\vecop(I_{\mathbb S_\lambda(K)})|
+                    \otimes I_{\bar V_\lambda}\otimes I_{V_\lambda}.
+\]
+The same orthogonality calculation as in \eqref{e:rect}
+gives this formula with the two sides ordered as above.
+In particular $0\le F_\lambda\le F$ and
+$\|F_\lambda\|_{\op}=\dim\mathbb S_\lambda(K)/f_\lambda$.
+Individual sectors need not be separable.
+
+\begin{lemma}\label{l:sector}
+Let $\eta=\tau_K$ and $\eta_k=\tr_{X^{\otimes k}}\alpha_k$.
+For every sufficiently large $k$ as above there is a
+partition $\lambda$ for which
+\[
+     a_k=\tr F_\lambda(\bar\eta_k\otimes\eta_k)
+                \ge \exp(-kS(\eta)-o(k)),\qquad
+              \|F_\lambda\|_{\op}/a_k\le\operatorname{poly}(k).
+\]
+\end{lemma}
+\begin{proof}
+The single-slot marginals of $\alpha_k$ equal $\tau$
+by permutation symmetry and invariance under $\mathrm U(U)$
+on its support. Thus $S(\eta_k)\le kS(\eta)$. As
+$\eta_k$ commutes with permutations, its blocks have
+the form $D_\lambda\otimes I_{V_\lambda}/f_\lambda$
+with $p_\lambda=\tr D_\lambda$ adding to one. In particular
+$\sum_\lambda p_\lambda\log f_\lambda\le kS(\eta)$.
+The number of labels is at most $N=(k+1)^{\dim K}$.
+The labels with $p_\lambda\ge1/(kN)$ carry mass at
+least $1-1/k$, so some such label has
+$\log f_\lambda\le kS(\eta)/(1-1/k)$.
+For it,
+\[
+         a_k=\frac{\tr D_\lambda^2}{f_\lambda}
+             \ge\frac{p_\lambda^2}
+                     {f_\lambda\dim\mathbb S_\lambda(K)} .
+\]
+The two assertions follow.
+\end{proof}
+
+\begin{proposition}[A bound for subspaces]\label{p:fixed}
+With the notation of Section~\ref{s:incoming},
+\begin{equation}\label{e:fixed}
+     \Pair(\tau_X)
+        \le \log(l/r)+S(\tau_K)+\log z
+        =\sum_j\log\|\tr_{X_j} Q_j\|_{\op}
+                             -\log r+S(\tau_K).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Fix a positive integer $m$. Take $m$ pairs of lists of
+length $k$. Connect the outgoing auxiliary list of pair
+$i$ to the incoming auxiliary list of pair $i+1$ for
+$i=1,\ldots,m-1$. For a positive effect $T$ on one link
+let $\mathcal C_T$ apply it on all the links and trace
+all auxiliaries, including the two unconnected ends.
+In formulas this is the partial trace against
+$T^{\otimes(m-1)}$ and identities on unused auxiliaries,
+equivalently a sandwich by the square root before tracing.
+Thus $\mathcal C_T$ is completely positive, is increasing
+in $T$ on positive inputs, and on Hermitian differences
+has trace-norm bound $\|T\|_{\op}^{m-1}$ by positive and
+negative parts. The map $\mathcal C_F$ sends separable
+operators to separable operators by the product expansion
+of the maximally entangled effects over laboratories.
+
+On $B_k^{\otimes m}$ the full connections give
+\begin{equation}\label{e:refchain}
+        \tr\mathcal C_F(B_k^{\otimes m})\le z^{k(m-1)} .
+\end{equation}
+Indeed before each new pair is attached it is independent
+of all previous pairs, with incoming auxiliary marginal
+at most $\zeta^{\otimes k}$ by \eqref{e:incoming}.
+Apply \eqref{e:ref} at each step in order. The outgoing
+state of the last used pair is allowed to change arbitrarily
+in this argument.
+
+On $\beta_k^{\otimes m}$ the selected connections have
+trace exactly $a_k^{m-1}$ since all $2m$ lists are independent.
+Let $\theta_k$ be the resulting normalized state on the
+$mk$ retained $X$ registers and $mk$ conjugate registers.
+By Lemma~\ref{l:sector} and \eqref{e:fast},
+\begin{equation}\label{e:smooth}
+ \left\|\theta_k-
+    \frac{\mathcal C_{F_\lambda}((\beta'_k)^{\otimes m})}
+                           {a_k^{m-1}}\right\|_1
+ \le m\left(\frac{\|F_\lambda\|_{\op}}{a_k}\right)^{m-1}
+                      \|\beta_k-\beta'_k\|_1=o(1).
+\end{equation}
+This is why $m$ is held fixed as $k$ grows. On the
+other hand \eqref{e:order} and $F_\lambda\le F$ show
+that the second operator inside this norm is at most
+\[
+    \frac{\exp(mk\log(l/r)+o(k))}{a_k^{m-1}}\,
+                                      \mathcal C_F(B_k^{\otimes m}).
+\]
+Normalize the operator on the left of this order comparison,
+whose trace is $1+o(1)$. Normalize the separable comparison
+using \eqref{e:refchain}. If a state is dominated by $c$
+times another, its relative entropy to that state is at
+most $\log c$ by operator monotonicity of the logarithm.
+The continuity bound for $\Er$ in \cite[Lemma~2.1]{Paired}
+costs $o(k)$ for \eqref{e:smooth} at fixed $m$ and fixed
+local spaces. We obtain
+\begin{equation}\label{e:chain}
+      \Er(\theta_k)
+       \le mk\log(l/r)+(m-1)k(S(\eta)+\log z)+o(k).
+\end{equation}
+
+It remains to establish the marginal constraint after
+conditioning. Replacing $F_\lambda$ by its operator norm
+times the identity and using \eqref{e:alpha} gives
+\[
+             \theta_k\le\operatorname{poly}_m(k)
+               (\tau_X^{\otimes k}\otimes
+                     \bar\tau_X^{\otimes k})^{\otimes m}.
+\]
+Thus relative entropy to the product on the right is
+$O_m(\log(k+1))$. By subadditivity of entropy this
+bounds the sum of all one-register relative entropies.
+For the average incoming and outgoing marginals
+$\rho_k,\rho'_k$ we get $\rho_k\to\tau_X$ and
+$\rho'_k\to\bar\tau_X$ in trace norm by convexity
+and Pinsker's inequality.
+
+Permute the $mk$ incoming and $mk$ outgoing slots
+independently. This local randomization makes all their
+marginals equal to the respective averages. By product
+minimality at prescribed marginals \cite{Remove} and
+homogeneity on integer powers,
+\[
+                \Er(\theta_k)\ge mk\,\E(\rho_k\otimes\rho'_k).
+\]
+For clarity we give the marginal argument below.
+Divide \eqref{e:chain} by $mk$, pass to the limit using
+continuity of $\E$, and then let $m\to\infty$. This
+proves \eqref{e:fixed}, with the second expression following
+from $\zeta=\bigotimes_j(\tr_{X_j} Q_j/\tr Q_j)$.
+\end{proof}
+
+\section{General spectra}\label{s:general}
+
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+Write $L_j=X_jK_j$. We use large blocks of $n$ copies
+of the extension. We need local subspaces with small
+\emph{partial traces} of their projections, and a common
+subspace of large dimension whose mean marginal approximates
+the extension. We give the construction because the local
+and global spectral projections need not commute.
+
+For a system $Z$ among $L_j,K_j,L$ let $\Pi_Z$ denote
+the spectral projection of $\omega_Z^{\otimes n}$ for
+the positive eigenvalues $t$ satisfying
+$|-\log t-nS(\omega_Z)|\le n\eps_n$, with
+$\eps_n=n^{-1/4}$. It has probability $1-o(1)$ by the
+law of large numbers with the variance bound on the
+support. Extend projections by identity when needed.
+
+On $L_j^{\otimes n}$ let $A_j=\Pi_{K_j}\Pi_{L_j}\Pi_{K_j}$
+and let $Q_j$ be its spectral projection for $[1/2,1]$.
+Then $\tr A_j\omega_{L_j}^{\otimes n}=1-o(1)$.
+Indeed each of $\Pi_{K_j},\Pi_{L_j}$ changes a purifying
+unit vector by $o(1)$ in norm, and so does their product.
+Since $I-Q_j\le 2(I-A_j)$ the $Q_j$ have the same
+high-probability property. Also $Q_j\le 2A_j$, whence
+\begin{align}
+ \tr_{X_j^{\otimes n}} Q_j
+ &\le 2e^{n(S(\omega_{L_j})+\eps_n)}
+           \Pi_{K_j}\omega_{K_j}^{\otimes n}\Pi_{K_j}
+      \notag\\
+ &\le 2e^{n(S(X_j\mid K_j)_\omega+2\eps_n)} I .
+                                               \label{e:loc}
+\end{align}
+The first line follows by bounding $\Pi_{L_j}$ by the
+indicated multiple of $\omega_{L_j}^{\otimes n}$ before
+taking the partial trace. This bound also holds for
+negative conditional entropy.
+
+The product $Q=\bigotimes_j Q_j$ has probability $1-o(1)$
+by a union bound on separate laboratories. Set
+\[
+       A= Q\Pi_L\omega^{\otimes n}\Pi_L Q .
+\]
+Again by applying the projections to a purification,
+$\|A-\omega^{\otimes n}\|_1=o(1)$. We have
+$\|A\|_{\op}\le e^{-n(S(\omega)-\eps_n)}$.
+Choose a fixed real basis $\mathcal B$ of the Hermitian
+operators on $L$. For $G\in\mathcal B$ let $G_i$ act
+on slot $i$ and put
+\[
+   V_n=\sum_{G\in\mathcal B}
+       \left(\frac1n\sum_{i=1}^n G_i-(\tr G\omega)I\right)^2.
+\]
+This positive operator has norm bounded independently of
+$n$, and $\tr V_n\omega^{\otimes n}=O(1/n)$ by independence.
+Thus $b_n=\tr V_n A=o(1)$. On the range of $Q$ take the
+spectral projection $P$ of the compression of $V_n$ for
+eigenvalues at most $\sqrt{b_n}+n^{-1/2}$. Since $A$
+is supported on that range, $\tr PA\ge\tr A-\sqrt{b_n}$
+by the spectral bound. In particular, for $r=\tr P$ we have
+\begin{equation}\label{e:rank}
+             \log r\ge n S(\omega)-o(n).
+\end{equation}
+For $\tau=P/r$, let $\mu_n$ be the average of its $n$
+one-slot states on $L$. For each $G\in\mathcal B$,
+\[
+       |\tr G(\mu_n-\omega)|^2\le\tr V_n\tau
+                                     \le\sqrt{b_n}+n^{-1/2}.
+\]
+Thus $\mu_n\to\omega$ in trace norm. By subadditivity,
+concavity and continuity of entropy,
+\begin{equation}\label{e:aux}
+      S(\tau_{K^{\otimes n}})\le n S((\mu_n)_K)
+                                   =n S(\omega_K)+o(n).
+\end{equation}
+
+Apply Proposition~\ref{p:fixed} for each fixed block
+length $n$ to these subspaces, then use
+\eqref{e:loc}, \eqref{e:rank} and \eqref{e:aux} to get
+\[
+ \Pair(\tau_{X^{\otimes n}})
+  \le n\left(\sum_j S(X_j\mid K_j)_\omega
+                      -S(\omega)+S(\omega_K)\right)+o(n).
+\]
+Product minimality after independent permutations on the
+two lists gives the lower bound $n\Pair((\mu_n)_X)$ on
+the left. Now let $n$ tend to infinity and use continuity.
+All inner limits in $k$ and then $m$ were at fixed $n$.
+In particular no polynomial degree from the representation
+estimates has to be uniform in the dimension of a block.
+\end{proof}
+
+\section{The marginal argument}\label{s:remove}
+
+For completeness here is the input from \cite{Remove}.
+
+\begin{lemma}
+Let $\gamma$ be a state on a finite list of registers,
+each split in any way across the laboratories, and $\pi$
+the tensor product of its register marginals. Then
+$\E(\gamma)\ge\E(\pi)$.
+\end{lemma}
+\begin{proof}
+On each register take a real basis $A_0,\ldots,A_b$ of
+Hermitian matrices consisting of product states. Such
+bases exist since single-space pure states span, and one
+can take tensor products of bases. Change to the basis
+$A_0,D_1,\ldots,D_b$ with $D_i=A_i-A_0$. In the resulting
+tensor expansion of $\gamma-\pi$ each nonzero term has
+at least two $D$ factors by the trace and one-register
+constraints. Write $C$ for the sum of absolute coefficients.
+
+For $t$ copies append, separately at each register and
+for each $D_i$ there, a batch of $s=\lceil t^{2/3}\rceil$
+additional slots in the separable state
+\[
+   B_i=\frac1{s+1}\sum_{h=0}^s
+                    A_i^{\otimes h}\otimes A_0^{\otimes(s-h)}.
+\]
+Permute the slots of each register independently and
+uniformly, using shared randomness across laboratories.
+Call the whole operation $\mathcal T$. Symmetrizing
+$D_i\otimes B_i$ gives
+$(A_i^{\otimes(s+1)}-A_0^{\otimes(s+1)})/(s+1)$ by
+telescoping. Replace one copy at a time in passing
+from $\gamma^{\otimes t}$ to $\pi^{\otimes t}$. At
+the changed position expand the difference as above.
+Before full symmetrization average each difference
+factor with its own batch. These disjoint averages
+leave the final operation unchanged. Each difference
+factor contributes trace norm at most $2/(s+1)$, so
+\[
+   \|\mathcal T(\gamma^{\otimes t})-
+       \mathcal T(\pi^{\otimes t})\|_1
+                        \le 4Ct/(s+1)^2=o(1).
+\]
+The corresponding $\Er$ values differ by $o(t)$ by
+continuity since the output log dimension is $O(t)$.
+
+The operation cannot increase $\Er$. On the product
+input, conditioned just on the sets of original positions,
+discarding the other slots recovers $\pi^{\otimes t}$
+exactly. Forgetting these sets costs at most their
+Shannon entropy in $\Er$, by the mixture bound obtained
+by comparing every term to the same separable state
+\cite[Lemma~2.1]{Paired}. That entropy is bounded by
+the sum over registers of $\log\binom{t+bs}{t}=o(t)$.
+Consequently $\Er(\gamma^{\otimes t})\ge
+\Er(\pi^{\otimes t})-o(t)$. Divide by $t$ and take limits.
+\end{proof}
+
+\paragraph{Finite checks.}
+The script \path{conditional_pair_check.py} checks the
+sector decompositions and contractions in Section~\ref{s:connect}
+by finite integer calculations, including sectors with
+nontrivial multiplicities. The asymptotic argument uses
+the estimates proved above.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Bi}
+Companion manuscript \path{bipartite.tex}, Theorem~1.1.
+See also the second construction in \path{bipartite-audit.tex}.
+\bibitem{Paired}
+Companion manuscript \path{paired-entropy.tex},
+Sections 2--4.
+\bibitem{Remove}
+Companion note \path{Removing-Correlations.md},
+\emph{Product of the marginals} and the finite comparison.
+\bibitem{CEMI}
+D. Yang, M. Horodecki and Z. D. Wang,
+\emph{An additive and operational entanglement measure:
+conditional entanglement of mutual information},
+Phys. Rev. Lett. \textbf{101}, 140501 (2008),
+\href{https://arxiv.org/abs/0804.3683}{arXiv:0804.3683}.
+\bibitem{FH}
+W. Fulton and J. Harris, \emph{Representation Theory:
+A First Course}, Graduate Texts in Mathematics 129,
+Springer (1991), especially Lectures 4, 6 and 15.
+\bibitem{Nil}
+W. Nilsson, \emph{Two tests at a time. Sharp repetition
+bounds for separable quantum inputs}, second edition,
+December 2026.
+\href{https://certxiv.org/abs/certxiv:2612.00141v2}{certXiv:2612.00141v2}.
+\bibitem{Yang}
+D. Yang, \emph{Conditional entanglement of mutual information
+is dimension-independent faithful},
+\href{https://arxiv.org/abs/2612.41308v1}{arXiv:2612.41308v1}.
+\bibitem{SLR}
+S. Sen, L. Lami and R. Rubboli,
+\emph{The regularised relative entropy of entanglement is not additive},
+15 December 2026,
+\href{https://doi.org/10.5281/zenodo.25251362}{doi:10.5281/zenodo.25251362}.
+\end{thebibliography}
+\end{document}

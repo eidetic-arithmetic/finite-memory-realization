@@ -1,0 +1,701 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.95in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,allcolors=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle #1|}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cp}{\mathrm{cp}}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\ppt}{\mathrm{PPT}}
+\newcommand{\ea}{\mathrm{EA}}
+\setlength{\emergencystretch}{1em}
+\newcommand{\Es}{E_{\rm sq}}
+\newcommand{\Ei}{E_{\rm I}}
+\newcommand{\Er}{E_{\rm R}^{\infty}}
+\newcommand{\Ef}{E_{\rm F}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Span}{\operatorname{span}}
+\title{The entropy of weak coherence\\[3pt]
+\large Squashed entanglement near the diagonal\\
+of the maximally correlated states}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-2em}
+\begin{abstract}
+We compute the leading term of squashed entanglement
+along every nondiagonal direction out of a strictly
+positive diagonal matrix on a maximally correlated
+subspace. It agrees with the cost of a pure ensemble,
+including the coefficient of the logarithm. For two
+labels we determine also the next term. Thus the ratio
+of squashed entanglement to regularized relative entropy
+of entanglement is unbounded even on two qubits.
+We use an integral of logarithmic determinants to track
+the contributions of widely separated eigenvalues of
+the two complementary memories. All estimates allow
+arbitrary finite memory dimensions. We also give a
+direct perturbation proof of nonattainment for every
+positive definite nondiagonal matrix on such a subspace.
+\end{abstract}
+
+\section{The asymptotics}
+
+For a positive semidefinite $d$ by $d$ matrix $R$ of
+trace one put
+\[
+        \rho(R)=\sum_{i,j=1}^d R_{ij}\ket{ii}\bra{jj}.
+\]
+We use natural logarithms, Shannon entropy $H$ and
+von Neumann entropy $S$. Squashed entanglement \cite{CW}
+is the infimum over all finite extensions $\omega_{ABE}$
+of $\rho_{AB}$ of
+\[
+       \frac12 I(A:B\mid E)=\frac12
+              (S(AE)+S(BE)-S(E)-S(ABE)).
+\]
+Conditional entanglement of mutual information \cite{CEMI}
+is the infimum of $\tfrac12(I(AK:BL)-I(K:L))$ over all
+finite extensions $\omega_{ABKL}$. These measures and
+the entanglement of formation satisfy
+\begin{equation}\label{e:chain}
+                     \Es\le\Ei\le\Ef .
+\end{equation}
+Indeed conditioning on $KL$ in the first definition
+can only decrease the objective compared to the second,
+by strong subadditivity. A classical label of a pure
+ensemble copied to $K,L$ gives its average entanglement.
+
+\begin{theorem}\label{t:main}
+Let $P=\diag(p_1,\ldots,p_d)$ have positive entries
+summing to one. Fix a Hermitian matrix $B\ne0$ with
+zero diagonal. As $\eps\downarrow0$, each of
+$\mathcal E=\Es,\Ei,\Ef$ satisfies
+\begin{equation}\label{e:many}
+     \mathcal E(\rho(P+\eps B))
+     \sim 2\eps^2\log(1/\eps)
+            \sum_{i<j}\frac{|B_{ij}|^2}{p_i+p_j}.
+\end{equation}
+For $d=2$, writing $u=2\eps|B_{12}|$,
+\begin{equation}\label{e:two}
+   \mathcal E(\rho(P+\eps B))=
+      \frac{u^2}4\left(\log\frac4{u^2}+1\right)+o(u^2).
+\end{equation}
+\end{theorem}
+
+In particular, take the dephased Bell pair $\rho_u$
+given on the span of $\ket{00},\ket{11}$ by
+$\tfrac12\left(\begin{smallmatrix}1&u\\u&1\end{smallmatrix}\right)$.
+Its regularized relative entropy of entanglement is
+\begin{equation}\label{e:rel}
+   \Er(\rho_u)=\log2-H((1+u)/2,(1-u)/2)
+                                  =u^2/2+O(u^4).
+\end{equation}
+Indeed for any maximally correlated state and all
+its powers the diagonal separable comparison gives
+$S(A)-S(AB)$, which is also a lower bound. Every
+separable state $\sigma$ satisfies
+$\sigma\le\sigma_A\otimes I$, so by operator monotonicity
+of the logarithm and nonnegativity of relative entropy,
+$D(\rho\Vert\sigma)\ge S(\rho_A)-S(\rho)$. One may
+regularize $\sigma$ by mixing with the normalized
+identity before taking the logarithm. Thus
+\[
+   \frac{\Es(\rho_u)}{\Er(\rho_u)}
+       =\log(2/u)+1/2+o(1),
+\]
+and likewise for $\Ei$. In particular the upper bound
+on $\Er$ by $\Ei$ on real states in \cite{Pair} has
+no converse with any fixed multiplicative constant,
+even using $\Es$ on the other side.
+
+The optimization here permits unrestricted quantum
+memories. Ahmed and Smith \cite{AS} showed finite
+memory cannot attain the infimum on partially dephased
+Bell pairs. Section~\ref{s:finite} gives a direct
+argument for arbitrary $d$ and full rank on the
+correlated subspace. Qiu, Han and Gu \cite{QHG}
+determine the classical squashed entanglement of
+maximally correlated qubits and show that quantum
+memories give a strict improvement on an interval.
+Our lower estimates will not replace the quantum
+optimization by a classical one.
+
+\section{An upper bound and the two memories}
+
+\paragraph{Pure ensemble.}
+Write $R=P+\eps B$. Factor $R=M M^\dagger$ with
+\begin{equation}\label{e:factor}
+      M=P^{1/2}+\eps N+O(\eps^2),\qquad
+      N_{ij}=\frac{B_{ij}\sqrt{p_j}}{p_i+p_j}.
+\end{equation}
+In fact $L=P^{1/2}+\eps N$ has $LL^\dagger=R+O(\eps^2)$,
+so $M=R^{1/2}(LL^\dagger)^{-1/2}L$ works by smoothness
+on the positive definite cone. The columns of $M$ are
+unnormalized pure states in a decomposition of $\rho(R)$
+in the correlated basis. The weight of column $j$
+is $p_j+O(\eps^2)$, and in its normalized distribution
+the mass at $i\ne j$ is
+\[
+             \frac{\eps^2|B_{ij}|^2}{(p_i+p_j)^2}
+                 +O(\eps^3).
+\]
+Taking the weighted sum of the Shannon entropies gives
+an upper bound on $\Ef$ equal to the right side of
+\eqref{e:many} up to $O(\eps^2)$. For two labels each
+distribution has smaller mass $u^2/4+O(u^3)$, giving
+the upper bound in \eqref{e:two} as well.
+
+\paragraph{Purification.}
+Purify any extension with memory $E$ by another memory
+$F$. The support condition on $AB$ forces the form
+\begin{equation}\label{e:pur}
+     \ket\psi_{ABEF}=\sum_i\sqrt{p_i}\ket{ii}v_i,\qquad
+     v_i\in E\otimes F,\quad \|v_i\|=1,\qquad
+     \sqrt{p_i p_j}\langle v_j,v_i\rangle=R_{ij}.
+\end{equation}
+The inner product is linear in the second argument.
+For $Z=E,F$ let $\sigma_i^Z$ be the reduced state of
+$v_i$ and let $\sigma^Z=\sum_i p_i\sigma_i^Z$.
+Write
+\[
+       h_Z=H(p)+\sum_i p_i S(\sigma_i^Z)-S(\sigma^Z).
+\]
+The objective of the extension is
+\begin{equation}\label{e:cost}
+                c(v)=\frac12(h_E+h_F).
+\end{equation}
+Indeed $AE$ and $BE$ are classical on their respective
+first systems, $S(ABE)=S(F)$, and
+$S(\sigma_i^E)=S(\sigma_i^F)$ by purity.
+
+Choose Schmidt representations with positive weights
+\[
+           \sqrt{p_i}v_i=\sum_{a\in I_i}\sqrt a\,
+                                           e_a\otimes f_a .
+\]
+Here $I_i$ indexes the nonzero eigenvalues of
+$p_i\sigma_i^E$ with multiplicity. We use $a$ for
+both the index and its value, taking all lists
+disjoint. For $a\in I_i,b\in I_j$ with $i<j$, let
+\[
+  U_{ab}=\langle e_a,e_b\rangle,\qquad
+  V_{ab}=\langle f_a,f_b\rangle .
+\]
+Both rectangular matrices for each pair of labels
+are contractions by orthonormality within each list.
+By \eqref{e:pur},
+\begin{equation}\label{e:overlap}
+     \sum_{a\in I_i,b\in I_j}
+                  \sqrt{ab}|U_{ab}V_{ab}|\ge|R_{ij}|.
+\end{equation}
+
+\section{Logarithmic determinants}
+
+For the $E$ memory let $M$ have columns $\sqrt a\,e_a$
+in list order and set $G=M^\dagger M$, with diagonal
+$D=\diag(a)$. Thus $G$ has diagonal blocks equal to
+the corresponding blocks of $D$. Since $MM^\dagger=\sigma^E$,
+\[
+       h_E=S(D)-S(G)=D(G\Vert D)\ge0 .
+\]
+Here $D(G\Vert D)$ denotes relative entropy. For $t>0$
+let
+\[
+       X_t=(D+tI)^{-1/2}(G-D)(D+tI)^{-1/2}.
+\]
+We have
+\begin{equation}\label{e:logdet}
+        h_E=\int_0^\infty -\log\det(I+X_t)\,dt .
+\end{equation}
+Indeed the integrand is $\log\det(D+tI)-\log\det(G+tI)$.
+Integrating each scalar logarithm to a common cutoff,
+the terms from the upper endpoint cancel in the limit
+by equality of traces and dimensions. The lower endpoint
+gives $S(D)-S(G)$, with $0\log0=0$. The integrand is
+nonnegative since $\tr X_t=0$ and $I+X_t>0$. The same
+description applies to $F$ using $f_a,V_{ab}$.
+
+The basic weight for an entry between two lists is
+\begin{align}
+ w(a,b)&=\int_0^\infty\frac{ab}{(a+t)(b+t)}\,dt
+          =\frac{ab\log(a/b)}{a-b}
+          =\frac{a+b}{2}\phi(x), \label{e:w}\\
+ x&=\frac{2\sqrt{ab}}{a+b},\qquad
+ \phi(x)=\frac{x^2\operatorname{arctanh}\sqrt{1-x^2}}
+                            {\sqrt{1-x^2}} .\notag
+\end{align}
+Use continuous values at $a=b$ and at the endpoints.
+The function $\phi$ is positive on $(0,1]$ and
+$\phi(x)\sim x^2\log(1/x)$ at zero.
+
+For $d=2$, the upper right block of $X_t$ is
+\begin{equation}\label{e:C}
+            (C_t)_{ab}=
+           \sqrt{\frac a{a+t}}\, U_{ab}\sqrt{\frac b{b+t}} .
+\end{equation}
+Consequently
+\begin{equation}\label{e:binary}
+  -\log\det(I+X_t)=-\log\det(I-C_t^\dagger C_t)
+         =\sum_{k\ge1}\frac{\tr(C_t^\dagger C_t)^k}{k}.
+\end{equation}
+The first term integrates to $\sum_{ab} w(a,b)|U_{ab}|^2$.
+We first recover its leading effect for general $d$,
+where cycles through three or more labels can have
+either sign.
+
+\begin{lemma}\label{l:low}
+Fix $d$ and $0<\gamma<1$. There is a continuous function
+$\phi_\gamma$ on $[0,1]$, positive except at zero, with
+\[
+     \liminf_{x\downarrow0}
+             \frac{\phi_\gamma(x)}{x^2\log(1/x)}
+                       \ge1-\gamma
+\]
+such that
+\begin{equation}\label{e:low}
+      h_E\ge\sum_{i<j}\sum_{a\in I_i,b\in I_j}
+          \frac{a+b}{2}\phi_\gamma(x)|U_{ab}|^2
+\end{equation}
+and likewise for $F$ with $V$.
+\end{lemma}
+\begin{proof}
+All constants in this proof are independent of the
+memory dimensions. We have $G\le dD$ by Cauchy--Schwarz
+on the $d$ lists, so $\|X_t\|_{\op}\le d$. For
+$-1<s\le d$ one has $s-\log(1+s)\ge c_d s^2$ with
+$c_d>0$. Consequently
+\begin{equation}\label{e:full}
+     -\log\det(I+X_t)\ge c_d\tr X_t^2
+\end{equation}
+and the same holds on any principal submatrix since
+the diagonal vanishes.
+
+Fix a small $\delta>0$. Separate the indices at scale
+$t$ into $a>\delta t$ and $a\le\delta t$, in that order,
+and write
+\[
+                  X_t=\begin{pmatrix}
+                         A&C\\ C^\dagger&B'
+                      \end{pmatrix}.
+\]
+Since $\|D^{-1/2}(G-D)D^{-1/2}\|_{\op}\le d$,
+we have $\|B'\|_{\op}\le d\delta$ and
+$\|C\|_{\op}\le d\sqrt\delta$. The Schur determinant
+formula, \eqref{e:full} on the first block and
+$-\log(1-s)\ge s$ for $0\le s<1$ give
+\begin{align*}
+ -\log\det(I+X_t)
+   &\ge c_d\|A\|_2^2+
+       \tr\big((I+B')^{-1}C^\dagger(I+A)^{-1}C\big)\\
+   &\ge c_d\|A\|_2^2+
+       \frac{\|C\|_2^2-\tr(A C C^\dagger)}{1+d\delta}.
+\end{align*}
+Here $\|\cdot\|_2$ denotes the Hilbert--Schmidt norm.
+For the first line, factor $I+B'$ out of the Schur
+complement by congruence. The subtracted positive
+matrix has spectrum below one, and the omitted
+$-\log\det(I+B')$ is nonnegative. For the second
+line use $(I+A)^{-1}\ge I-A$ after lower bounding
+$(I+B')^{-1}$ by a scalar. Since
+$|\tr(A C C^\dagger)|\le d\sqrt{\delta}\|A\|_2\|C\|_2$,
+completing the square yields
+\[
+            -\log\det(I+X_t)\ge
+                  (1-O_d(\delta))\|C\|_2^2.
+\]
+This includes empty blocks.
+
+Integrate the last bound. For each pair of entries it
+retains the integral in \eqref{e:w} restricted to
+\[
+           \min(a,b)/\delta\le t<\max(a,b)/\delta.
+\]
+Call the resulting weight $w_\delta(a,b)$. It is
+continuous, symmetric and homogeneous of degree one,
+and $w_\delta(a,b)/w(a,b)\to1$ as $a/b\to\infty$.
+Indeed for $a\ge b$ the two tails omitted are at most
+$b/\delta$ and $\delta b$, while $w(a,b)\sim b\log(a/b)$.
+Thus $2w_\delta/(a+b)$ is a continuous function of
+$x$ with the required leading coefficient one.
+Take a convex combination of the integrated bound
+and \eqref{e:full} integrated with any sufficiently
+small positive weight on the latter, which gives
+strict positivity away from zero. Choosing $\delta$
+and this weight sufficiently small proves the lemma.
+\end{proof}
+
+\paragraph{Completing the leading term.}
+For each $i<j$ let $s=p_i+p_j$ and
+$u_{ij}=2|R_{ij}|/s$. Give each pair $(a,b)$ the mass
+\[
+              \mu_{ab}=\frac{a+b}{s}|U_{ab}V_{ab}|
+\]
+at $x=2\sqrt{ab}/(a+b)$. The sum of the masses is
+at most one by Cauchy--Schwarz on each row and each
+column of the contractions. Add any missing mass
+at zero to form a probability measure $\mu_{ij}$.
+By \eqref{e:overlap}, $\int x\,d\mu_{ij}\ge u_{ij}$.
+By Lemma~\ref{l:low} and the arithmetic-geometric
+mean inequality,
+\begin{equation}\label{e:measure}
+       c(v)\ge\frac12\sum_{i<j}(p_i+p_j)
+                          \int\phi_\gamma\,d\mu_{ij}.
+\end{equation}
+
+For $0<\gamma<1/2$ the function
+$f(x)=(1-2\gamma)x^2\log(1/x)$ is convex, increasing
+and bounded above by $\phi_\gamma$ on some interval
+$[0,x_0]$, by continuity at zero and the lemma.
+Its tangent at sufficiently small $u>0$ is also
+below $\phi_\gamma$ on $[x_0,1]$ since the tangent
+tends uniformly to zero there. Thus $\int\phi_\gamma
+\,d\mu_{ij}\ge f(u_{ij})$ whenever $u_{ij}$ is small,
+including zero. As $R=P+\eps B$, \eqref{e:measure}
+and then $\gamma\downarrow0$ give the lower bound
+in \eqref{e:many}. This applies uniformly to all
+extensions, so taking the infimum is justified.
+
+\section{The next term for two labels}
+
+Let $d=2$ and write $\mu=\mu_{12}$, $u=u_{12}$.
+The first term of \eqref{e:binary} in the two memories
+contributes at least $\tfrac12\int\phi\,d\mu$ to $c(v)$.
+As $x\downarrow0$ one has
+\begin{equation}\label{e:asym}
+             \phi(x)=x^2\log(2/x)+O(x^4\log(1/x)).
+\end{equation}
+This expansion can be differentiated twice with each
+derivative costing a factor $O(1/x)$ on the remainder,
+by writing the inverse hyperbolic tangent as
+$\log((1+\sqrt{1-x^2})/x)$. In particular $\phi$ is
+strictly convex and increasing near zero. As above
+its tangent $\ell_u$ at small $u$ lies below $\phi$
+everywhere. We have proved
+\begin{equation}\label{e:tangent}
+         c(v)\ge\frac12\int\phi\,d\mu\ge\frac12\phi(u).
+\end{equation}
+
+Choose along any sequence $u\downarrow0$ extensions
+within $o(u^2)$ of the infimum. By the upper bound and
+\eqref{e:tangent} we have $\int(\phi-\ell_u)\,d\mu=O(u^2)$.
+Fix $0<\delta<1/2$ and call a pair $(a,b)$ good if
+\[
+                    (1-\delta)u\le x\le(1+\delta)u.
+\]
+The good pairs carry $\mu$-mass tending to one.
+Indeed outside this interval the tangent gap is
+at least $c_\delta u^2\log(1/u)$ for sufficiently
+small $u$. On the convex interval this follows by
+evaluating at its two indicated interior boundaries
+$(1\pm\delta)u$ using \eqref{e:asym}, and outside
+the convex interval it follows by strict positivity.
+This argument also controls any mass added at zero.
+
+On a good pair write $h=\max(a,b)$, $l=\min(a,b)$.
+Since $l/h=x^2/(1+\sqrt{1-x^2})^2$, we have
+\begin{equation}\label{e:small}
+       r:=\frac{(1-\delta)^2u^2}4
+                    \le l/h\le 3u^2
+\end{equation}
+for sufficiently small $u$. For each eigenvalue index
+$h$ from either list put
+\[
+   s_h=\sum_{\substack{(a,b)\ {\rm good}\\\max(a,b)=h}}
+                                 |U_{ab}|^2
+\]
+where the maximum identifies the larger index,
+retaining multiplicity. Put $s'_h$ equal to the same
+sum for $V$. Both are in $[0,1]$. By Cauchy--Schwarz
+and \eqref{e:small},
+\[
+  1-o(1)=\sum_{\rm good}(a+b)|U_{ab}V_{ab}|
+      \le(1+3u^2)\Big(\sum_h h s_h\sum_h h s'_h\Big)^{1/2}.
+\]
+Since $\sum_h h=1$, each sum tends to one. Hence
+for each fixed integer $k\ge1$,
+\begin{equation}\label{e:mass}
+               \sum_h h s_h^k\longrightarrow1,\qquad
+               \sum_h h (s'_h)^k\longrightarrow1 .
+\end{equation}
+
+We claim that the $k\ge2$ terms of \eqref{e:binary}
+contribute, in each memory, at least $u^2/4+o(u^2)$.
+It suffices to prove a lower limit for the ratio to $u^2$.
+Fix $T>1$. At scale $t$, divide rows and columns of
+$C_t$ at eigenvalue $t/u$, with the larger ones called
+high. Keeping only its two blocks between high and low
+indices decreases the Schatten $2k$ norm weakly.
+Indeed this operation averages $C_t$ with $-J_1 C_t J_2$
+where $J_1,J_2$ are diagonal sign matrices for the
+respective divisions. After this operation the $2k$-th
+power of the norm is the sum for the two blocks,
+since they have disjoint rows and columns.
+
+For the high-row block retain the diagonal bound on
+the trace of the $k$-th power of its product with its
+adjoint. This contributes the sum over high rows of
+their squared row norms raised to $k$, by scalar
+convexity in the spectral resolution. For the high-column
+block use the corresponding column bound. Thus the two
+orientations can be counted simultaneously.
+
+For any index $h$ restrict its contribution to
+$t=r h y$ with $1/T\le y\le T$. The index $h$ is then
+high, and all its good smaller partners are low, by
+\eqref{e:small} for small $u$. Its squared row or column
+norm in the retained block is at least
+\[
+               \frac{s_h}{(1+r y)(1+y)}
+\]
+by \eqref{e:C}, using $l\ge r h$. We may integrate
+each index over its own interval since all the
+contributions are nonnegative. Consequently
+\[
+   \int_0^\infty\tr(C_t^\dagger C_t)^k\,dt
+       \ge r\sum_h h s_h^k
+                 \int_{1/T}^T\frac{dy}{(1+r y)^k(1+y)^k}.
+\]
+Divide by $u^2$ and use \eqref{e:mass}. Let $T\to\infty$
+and $\delta\downarrow0$ to obtain the lower limit
+$1/(4(k-1))$ for every $k\ge2$. The same proof applies
+to the other memory. Summing finite partial sums with
+weights $1/k$, then using
+$\sum_{k\ge2}1/(k(k-1))=1$, proves the claim.
+Adding this to the first-term estimate \eqref{e:tangent}
+gives \eqref{e:two}, proving Theorem~\ref{t:main}.
+
+\section{Nonattainment in arbitrary dimension}\label{s:finite}
+
+For fixed memory dimension the infimum defining squashed
+entanglement is attained by continuity and compactness.
+As noted above, Ahmed and Smith \cite{AS} prove that
+partially dephased Bell pairs require unbounded memory.
+Here we allow arbitrarily many labels and use the two
+complementary memories directly.
+
+\begin{theorem}\label{t:finite}
+If $R$ is positive definite and nondiagonal, then
+every extension of $\rho(R)$ with memory dimension $D$
+admits a strictly better extension with memory dimension
+at most $D+d+1$. In particular every sequence approaching
+$\Es(\rho(R))$ has memory dimension tending to infinity.
+\end{theorem}
+
+\begin{proof}
+Use \eqref{e:pur} and \eqref{e:cost}. We have $c(v)>0$.
+Indeed $h_E=D(G\Vert D_{\rm diag})$, where $D_{\rm diag}$
+is the diagonal of the Gram matrix. Equality to zero would
+require the supports $E_i=\supp\sigma_i^E$ to be pairwise
+orthogonal, forcing all $v_i$ pairwise orthogonal and
+contradicting the assumption on $R$. Define $F_i$ in
+the same way.
+
+Two simple operations will be useful. Choosing between
+extensions by a classical flag on $E$ gives the weighted
+average of their objectives, directly by the entropy formula.
+The memory dimensions add. Also if the input matrix
+changes to $R'$ with $\|R'-R\|_{\op}=O(t^2)$, a further
+choice with probability $O(t^2)$ restores $R$ exactly.
+Indeed for $s=Ct^2$ with sufficiently large constant
+$C$ one has
+\[
+     R=(1-s)R'+sR'',\qquad
+     R''=R+\frac{1-s}{s}(R-R')\ge0
+\]
+by positive definiteness of $R$. Use the trivial
+one-dimensional extension of $\rho(R'')$. All costs
+involved are at most $\log d$ by \eqref{e:cost}.
+
+\paragraph{A dependence in one memory.}
+If the $E_i$ fail to form a direct sum, some $E_i$
+contains a unit vector $e$ in $\sum_{j\ne i}E_j$.
+Add one fresh dimension spanned by $f\perp E$.
+For label $i$ only, rotate $e$ to $e\cos t+f\sin t$
+while fixing the orthogonal complement of $\Span\{e,f\}$.
+This changes all overlaps by $O(1-\cos t)=O(t^2)$.
+The individual entropies are unchanged and the other
+memory is unchanged.
+
+Writing $M=[M_1\ \cdots\ M_d]$ in the notation of
+Section 3, this replaces $M_i$ by its rotation, giving
+$M(t)$ and $G(t)$. Every entry of $G(t)$ changes by
+$O(t^2)$ since the diagonal blocks do not change and
+the cross terms see only the cosine. Take a fixed
+vector $w$ of column coefficients with
+$M_i w_i=e$ and $\sum_{j\ne i}M_j w_j=-e$.
+Then $G w=0$ and
+\[
+           \langle w,G(t)w\rangle=\|M(t)w\|^2
+                                  =2(1-\cos t).
+\]
+The eigenvalues that were positive at $t=0$ stay
+bounded away from zero and move by $O(t^2)$ by the
+Hermitian eigenvalue perturbation bound. Their total
+contribution to this quadratic form is $O(t^4)$
+since $\|G(t)w\|=O(t^2)$. The eigenvalues tending to
+zero are $O(t^2)$ and have sum at least a positive
+constant times $t^2$, by the displayed formula.
+They therefore contribute at least a positive constant
+times $t^2\log(1/t)$ to $S(G(t))$, while the others
+contribute their old entropy up to $O(t^2)$.
+The increase in $S(G(t))=S(\sigma^E(t))$ improves
+the cost by more than the $O(t^2)$ needed to restore
+$R$. A dependence among the $F_i$ works identically
+and its extra dimension is on the purifying system.
+
+\paragraph{Both families form direct sums.}
+For each $i$ let $Q_i$ be the orthogonal projection
+onto $E_i^\perp\otimes F_i^\perp$. The vectors
+$Q_i v_j$ for $j\ne i$ are linearly independent.
+Indeed the two projections in this tensor product
+are injective on $\sum_{j\ne i}E_j$ and
+$\sum_{j\ne i}F_j$ respectively. Thus their product
+is injective on the tensor product of these sums,
+and the $v_j$ are linearly independent by positive
+definiteness of $R$. We can choose
+$w_i\in E_i^\perp\otimes F_i^\perp$ satisfying
+\[
+            \langle v_j,w_i\rangle=\langle v_j,v_i\rangle
+                                     \qquad(j\ne i).
+\]
+Replace each $v_i$ by the normalization of $v_i+t w_i$.
+The cross terms vanish on tracing out either memory,
+so every individual reduced state and average changes
+by $O(t^2)$ in trace norm. The cost changes by at most
+$O(t^2\log(1/t))$, by the finite-dimensional entropy
+continuity bound. Here the starting extension is fixed.
+
+The resulting matrix is
+$P+(1+2t)(R-P)+O(t^2)$ with $P=\diag(p)$.
+Choose this extension with probability $1/(1+2t)$,
+and otherwise the zero cost extension of $\rho(P)$
+that records the label in a $d$-dimensional flag.
+This brings the matrix within $O(t^2)$ of $R$, so
+restore it as above. The total cost is
+\[
+             \frac{c(v)}{1+2t}+O(t^2\log(1/t))<c(v)
+\]
+for sufficiently small $t>0$, as claimed. In both
+cases the asserted dimension bound holds. Compactness
+for each fixed dimension now proves the last statement.
+\end{proof}
+
+\begin{corollary}\label{c:strict}
+For every positive definite nondiagonal $R$,
+\[
+                            \Es(\rho(R))<\Ei(\rho(R)).
+\]
+For two labels this includes every mixed entangled
+state supported on $\Span\{\ket{00},\ket{11}\}$.
+Along the families in Theorem~\ref{t:main} the strict
+gap is $o(\eps^2\log(1/\eps))$, and $o(\eps^2)$
+for two labels.
+\end{corollary}
+\begin{proof}
+By the classicality criterion of Qiu, Han and Gu
+\cite[Theorem 1]{QHG}, equality would imply a finite
+classical extension attaining $\Es$, contrary to
+Theorem~\ref{t:finite}. The asymptotic claims follow
+by subtraction in Theorem~\ref{t:main}.
+\end{proof}
+
+\section{A pure-state information bottleneck}
+
+Consider a source
+$\theta_{AZ}=\sum_i p_i\ket i\bra i\otimes\ket{z_i}\bra{z_i}$
+with unit vectors $z_i$ and purification
+$\sum_i\sqrt{p_i}\ket{ii}_{AB}z_i$. Its $AB$ state
+is $\rho(R)$ for the weighted Gram matrix
+$R_{ij}=\sqrt{p_i p_j}\langle z_j,z_i\rangle$.
+Use the bottleneck convention of Wolff et al.\
+\cite[Appendix G]{Wolff}. Maximize $I(A:C)$ over
+channels from $Z$ to a finite $C$, subject to
+$I(AB:C)\le S(Z)$. For a binary equiprobable source
+the following identity and nonattainment were established
+in \cite[Proposition 20 and Corollary 21]{Wolff}.
+
+\begin{corollary}
+For any such source the supremum at this budget is
+\[
+                         H(p)-\Es(\rho(R)).
+\]
+For positive weights and linearly independent vectors
+that are not pairwise orthogonal, no finite output
+attains it. For the Gram matrices of
+Theorem~\ref{t:main}, the loss from $H(p)$ has exactly
+the asymptotics given there.
+\end{corollary}
+\begin{proof}
+The proof of the identity is the same as for the binary
+source. All extensions of $\rho(R)$ arise by channels
+on $Z$, by purification. For any isometric dilation
+$Z\to C\otimes F$ the relevance is $H(p)-h_C$ in
+the notation of Section 2. The cost is
+\[
+        I(AB:C)=S(Z)+S(C)-S(F)=S(Z)+h_F-h_C.
+\]
+Thus $h_C\ge(h_C+h_F)/2$ at the given budget.
+Conversely use the two complementary outputs $C,F$
+with equal probability, including the choice as a
+flag. The cost is exactly $S(Z)$ and the relevance
+is $H(p)-(h_C+h_F)/2$. This proves the identity.
+The two conclusions follow from
+Theorems~\ref{t:finite} and \ref{t:main}.
+\end{proof}
+
+\paragraph{Checks.}
+The rational calculations in \path{coherence_exact.py}
+verify the ensemble derivative and coefficient, the Gram
+and Schur determinant identities, and simultaneous
+pinching on both orientations in small examples.
+The numerical script \path{coherence_check.py} checks finite
+instances of the Gram formula, the logarithmic determinant
+integral, the two orientations in the Schatten estimate
+and the perturbations of both types of memory. It does
+not estimate the infimum by restricting the memory size.
+
+\begin{thebibliography}{9}
+\bibitem{CW} M.~Christandl and A.~Winter,
+“Squashed entanglement”: An additive entanglement measure,
+\emph{J. Math. Phys.} \textbf{45} (2004), 829--840.
+\bibitem{CEMI} D.~Yang, M.~Horodecki and Z.~D.~Wang,
+An additive and operational entanglement measure:
+conditional entanglement of mutual information,
+\emph{Phys. Rev. Lett.} \textbf{101} (2008), 140501.
+\bibitem{AS} R.~G.~Ahmed and G.~Smith,
+No cardinality bound for squashed entanglement,
+\href{https://arxiv.org/abs/2609.14031v2}{arXiv:2609.14031v2}.
+\bibitem{QHG} X.~Qiu, Y.~Han and J.~Gu,
+Separating squashed entanglement from conditional
+entanglement of mutual information,
+\href{https://arxiv.org/abs/2612.39274}{arXiv:2612.39274}.
+\bibitem{Wolff} L.~H.~Wolff, M.~Christandl, B.~Durhuus,
+C.~Hirche and A.~Winter,
+Incompressible quantum information,
+\href{https://arxiv.org/abs/2611.28361v1}{arXiv:2611.28361v1}.
+\bibitem{Pair} Companion manuscript
+\path{../separable/conditional-pair.tex},
+Subtracting the correlations of the auxiliary systems.
+\end{thebibliography}
+\end{document}

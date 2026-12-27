@@ -1,0 +1,862 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.95in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\setlength{\emergencystretch}{1.5em}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\E}{\mathbb E}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\gain}{\mathcal G}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle #1|}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\supp}{\operatorname{supp}}
+
+\newcommand{\dist}{\operatorname{dist}}
+\title{Rigidity of the thermal optimizer\\
+\large Recovering a squashing memory from its entropy defect}
+\author{Jason Gray mathematics programme}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We classify every normal extension attaining the squashed
+entanglement of a dephased Bell pair on either discrete
+branch, including the full interval of biases at the
+same value. After a change of memory coordinates the
+optimizer has a fixed thermal sector, with freedom in
+an auxiliary state and its parity. Every extension with
+error $\eps$ is within $O_t(\eps^{c_t})$ in trace norm
+of such an exact optimizer after an isometry on its
+memory alone. The bounds are independent of the memory
+dimension. We recover order $\log(1/\eps)$ fermionic
+modes by extracting one occupation at a time. Annihilation
+and projection onto the vacuum have bounded cost for
+right multiplication in the norm of the state. This
+keeps the total error small even at frequencies where
+creating a particle is expensive.
+\end{abstract}
+
+\section{Which extensions are optimal?}
+
+On the span of $\ket{00},\ket{11}$ put
+\[
+       \rho_{b,t}=\tfrac12
+            \begin{pmatrix}1+b&t\\t&1-b\end{pmatrix}.
+\]
+Use the objective $\mathcal I=\tfrac12 I(A:B\mid E)$
+with natural logarithms. A normal extension means a
+trace-class state of trace one with this marginal.
+The conditioning system $E$ is called the memory.
+The objective for arbitrary memory is the
+trace-norm continuous extension from finite dimensions,
+using \cite[Section 2]{N}. Its infimum is unchanged.
+The value for $b=0$ is denoted by $f(t)$.
+
+Fix $0<t<1$, $t\ne2/\pi$. As in \cite{L}, take
+$\beta=1/2$ below $2/\pi$ and $\beta=0$ above.
+The lattice $2a(\mathbb Z+\beta)$ has the unique
+positive spacing parameter $a$ satisfying
+\[
+      p_x=\frac{\sech(x/2)}
+                   {\sum_{y\in 2a(\mathbb Z+\beta)}\sech(y/2)},
+      \qquad \sum_{x\in 2a(\mathbb Z+\beta)}p_x\sech(x/2)=t.
+\]
+Write $\Omega$ for its positive elements and set
+$b_*(t)=\prod_{j\ge0}\tanh(a(j+\beta))$.
+We treat all $|b|\le b_*(t)$, exactly the biases
+giving the same value $f(t)$ by \cite[Theorem 1.2]{N}.
+
+\paragraph{The model.}
+On $\cF$ with orthonormal basis indexed by finite
+subsets $S\subset\Omega$, let $a_j$ for $j\in\Omega$
+remove $j$ if present, with sign
+$(-1)^{|\{i\in S:i<j\}|}$, giving zero if absent.
+Its adjoint adds $j$ with the same sign if absent
+and gives zero otherwise. Write $\Pi$ for parity
+$(-1)^{|S|}$. Let $\Gamma$ be the diagonal state
+of independent occupations of probabilities
+$e^{-j}/(1+e^{-j})$. This gives total mass one on
+finite subsets since the probabilities are summable.
+
+Choose an auxiliary Hilbert space $\cK$ with state
+$T$ and reflection $P_0$ commuting with $T$.
+Reflections here are self-adjoint unitaries.
+\begin{itemize}
+\item For $\beta=1/2$ require
+                     $\tr(TP_0)=b/b_*(t)$.
+\item For $\beta=0$ require a reflection $F$ on
+$\cK$ commuting with $T$ and anticommuting with $P_0$.
+In this case $b=0$.
+\end{itemize}
+On $\cF\otimes\cK$ put
+\begin{align}
+ R_*&=\Gamma\otimes T,\qquad P_*=\Pi\otimes P_0,\notag\\
+ V_*&=\sum_{j\in\Omega}\sqrt{2p_j}
+                      (a_j+a_j^\dagger)\otimes I
+                    +\sqrt{p_0}\,\Pi\otimes F .\label{e:model}
+\end{align}
+Omit the last term for $\beta=1/2$. The summands
+before scaling are pairwise anticommuting reflections
+by the signs in the definitions. Thus the series
+converges in operator norm and $V_*$ is a reflection
+anticommuting with $P_*$. Write $(R_*)_\pm$ for
+the restrictions by parity, extended by zero.
+Use the positive parity space as the memory and
+define two operators on it,
+\[
+              S_0=(R_*)_+,\qquad S_1=V_*(R_*)_- V_* .
+\]
+Our model extension is the block state on
+$\ket{00},\ket{11}$ with blocks
+\begin{equation}\label{e:extension}
+                         \omega^*_{ik}=\sqrt{S_i}\sqrt{S_k},
+                                         \qquad i,k\in\{0,1\}.
+\end{equation}
+
+\begin{theorem}\label{t:main}
+For every $t,b$ above, the following hold.
+\begin{enumerate}
+\item The normal optimizers are exactly
+\eqref{e:extension} up to unitary identification
+of the supports of the memory marginals.
+\item Suppose a normal extension $\omega$ has
+$\mathcal I(\omega)\le f(t)+\eps$ with $0<\eps<1/2$.
+For some model extension $\omega^*$ there is an
+isometry $J$ of the support of its input memory
+$\supp\omega_E$ into the model memory such that
+\[
+     \big\|(I\otimes J)\,\omega\,(I\otimes J)^\dagger
+                          -\omega^*\big\|_1\le C_t\eps^{c_t}
+\]
+with $c_t>0$. The model memory may include
+unused dimensions.
+\end{enumerate}
+\end{theorem}
+
+The auxiliary system can have unbounded entropy.
+The result does not assert that the memory itself
+is a product. The passage to a single parity in
+\eqref{e:extension} matters, including for a nonzero
+bias. All constants below may depend on the fixed
+$t$ and are independent of the bias within its interval.
+
+\paragraph{Why the models attain the value.}
+The trace of $P_*R_*$ is $b$ by the occupation
+probabilities and the rule for the auxiliary system.
+For $\beta=0$ the eigenspaces of $P_0$ are identified
+by $F$, and $T$ then has the form $(I_2/2)\otimes T'$
+with $F$ acting as a bit flip. Thus the last term
+in \eqref{e:model} gives a zero-frequency mode.
+For $\beta=1/2$ the auxiliary parity gives a
+mixture of the two signs with the prescribed mean.
+Both cases reduce to the normal construction in
+\cite[Section 3]{N}. More explicitly, diagonalize
+the auxiliary state respecting parity, keeping
+the bit in the second case of the definition
+when $\beta=0$. Each remaining auxiliary eigenvalue
+is a classical mixture weight. In the case
+$\beta=1/2$, each branch is one of the endpoints
+$b=\pm b_*(t)$, and for $\beta=0$ all have bias zero.
+The vectors for the two labels are vectorizations
+of $\sqrt{S_i}$, giving precisely \eqref{e:extension}.
+The coherence is $t$ and cost $f(t)$ in every
+branch by the parity construction of \cite{N}
+(or by its finite-mode proof with the zero
+frequency placed last). Conditional information
+averages over the flag, by continuity for countably
+many labels. Thus the model has the claimed input
+and cost.
+
+\section{From the extension to an operator pair}
+
+Purify the extension by a complementary memory, in
+the form $\ket{00}v_0+\ket{11}v_1$. Write
+$M_i$ for the matrix of $v_i$, viewed as a
+Hilbert--Schmidt map into the given memory.
+The label reductions on the two memories are
+$S_i=M_i M_i^\dagger$ and the transpose of
+$M_i^\dagger M_i$. For each memory $Z=E,F'$,
+form $R_Z$ by taking the direct sum of its two
+reductions. On the doubled space let $V$ swap
+the two summands and $P$ give their signs.
+For any one pair $(R,V)$ put
+\[
+   m(R,V)=\tr(\sqrt R V\sqrt R V),\qquad
+   \gain(R,V)=S((R+VRV)/2)-S(R).
+\]
+For normal states the second quantity is the
+Holevo information of the equiprobable binary
+ensemble $R,VRV$, defined by conditional entropy
+when necessary. It is continuous in trace norm.
+
+We use the supporting inequality \cite[Section 3]{T}
+\[
+ d(R,V)=g-\lambda m(R,V)-\gain(R,V)\ge0,\qquad
+      g=\log2-f(t)+\lambda t,\quad\lambda>0,
+\]
+valid for every finite pair and hence by
+approximation for normal pairs on the doubled
+space. The constant $\lambda$ depends only on $t$.
+By \cite[Section 3]{T}, or the same argument by
+approximation, we have
+\begin{equation}\label{e:def}
+ \mathcal I-f(t)
+       =\tfrac12\sum_Z d(R_Z,V)
+                 +\lambda\left(\tfrac12\sum_Z m(R_Z,V)-t\right)
+\end{equation}
+and both terms on the right are nonnegative.
+
+\begin{lemma}\label{l:polar}
+If $\mathcal I\le f(t)+\eps$, the extension is
+within $O(\sqrt\eps)$ in trace norm of the block
+matrix with entries $\sqrt{S_i}\sqrt{S_k}$.
+\end{lemma}
+\begin{proof}
+Write $M_i=\sqrt{S_i}U_i$ with $U_i$ the partial
+isometry of its polar decomposition. With the
+Hilbert--Schmidt norm one has
+\[
+   \|S_0^{1/4}(I-U_0 U_1^\dagger)S_1^{1/4}\|_{\HS}^2
+                 =\tfrac12\sum_Z m(R_Z,V)-t.
+\]
+Indeed the two square terms are the affinities
+on the two memories, using
+$U_i^\dagger\sqrt{S_i}U_i=(M_i^\dagger M_i)^{1/2}$.
+The cross term is twice the real part of the
+overlap of $v_0,v_1$. Since
+$\|S_i^{1/4}\|_4=(\tr S_i)^{1/4}\le1$ in Schatten
+norm, H\"older gives
+$\|\sqrt{S_0}\sqrt{S_1}-M_0 M_1^\dagger\|_1\le
+\sqrt{\eps/\lambda}$ by \eqref{e:def}.
+These and their adjoints are the only blocks
+which differ.
+\end{proof}
+
+From now on put $R=R_E=S_0\oplus S_1$.
+We work with $R,V,P$. For positive definite
+finite $R$ take an orthonormal eigenbasis of
+eigenvalues $r_k$ and set
+\[
+     x_{kl}=\log(r_k/r_l),\qquad
+     \nu=\sum_{k,l}\tfrac{r_k+r_l}{2}|V_{kl}|^2\delta_{x_{kl}},
+       \qquad \nu_t=\sum_{x\in 2a(\mathbb Z+\beta)}p_x\delta_x.
+\]
+Write $V(u)=R^{\ii u} V R^{-\ii u}$ and
+$\|D\|_R=\|D\sqrt R\|_{\HS}$. For $d(R,V)\le 2\eps$
+and $L=\log(1/\eps)$ large, we have
+\begin{align}
+ \nu\{|x|\ge w\}&\le C(e^{-w/2}+e^{-cL})
+                      \quad(0\le w\le L/4), \label{e:tail}\\
+ |\widehat\nu(u)-\widehat\nu_t(u)|
+     &\le e^{-cL}\quad(|u|\le cL), \label{e:fourier}\\
+ \|\{V(u),V(v)\}-2\widehat\nu_t(u-v)I\|_R
+     &\le e^{-cL}\quad(|u|,|v|\le cL).\label{e:car}
+\end{align}
+These are Lemma 3.1 and Theorem 4.1 of \cite{T}.
+Here $\widehat\nu(u)=\int e^{\ii ux}d\nu(x)$,
+and $\{X,Y\}=XY+YX$. We use only their
+dimension-independent bounds.
+
+\section{Exact recovery}
+
+First suppose $\mathcal I=f(t)$ for a normal
+extension. By Lemma~\ref{l:polar} it has blocks
+$\sqrt{S_i}\sqrt{S_k}$. The spectral law of
+$R,V$ on $[0,1]$,
+\[
+ \mu=\sum_{k,l:r_k+r_l>0}\frac{r_k+r_l}{2}|V_{kl}|^2
+                        \delta_{2\sqrt{r_k r_l}/(r_k+r_l)},
+\]
+is the image of $\nu_t$ under $x\mapsto\sech(x/2)$.
+Indeed $d(R,V)=0$, so the integral remainder in
+\cite[Section 3]{T} vanishes. This argument holds
+on the support of the memory marginal by approximating
+$R$ in finite dimensions. For details, truncate both
+label reductions in their respective eigenbases
+and normalize the combined mass. Use as the common
+finite space the span of all retained eigenvectors,
+with a copy for each label. The laws converge weakly
+by summing over pairs of positive eigenvalues in the
+original bases, with summable majorant proportional
+to $(r_k+r_l)|V_{kl}|^2$ and missing mass placed at
+zero. The remainder is lower semicontinuous by Fatou
+on the nonnegative integrand. Vanishing gives equality
+of the Stieltjes transforms, hence equality of the
+laws by expansion at infinity and compact moment
+determinacy.
+
+In particular there is no mass at zero. Thus
+$V$ preserves the support of $R$, and both
+$S_i$ have support equal to the support of
+the memory marginal. Work there so $R$ has
+no kernel. Its symmetric log-ratio law is $\nu_t$.
+The relations
+\begin{equation}\label{e:exact}
+           \{V(u),V(v)\}=2\widehat\nu_t(u-v) I
+\end{equation}
+hold for all real $u,v$. Indeed take the finite
+approximants above, adding vanishingly little
+normalized identity to ensure positivity. Their
+defects tend to zero. For fixed $u$ the imaginary
+powers on the finite spaces extended by zero
+converge strongly to $R^{\ii u}$. To see this,
+approximate $x^{\ii u}$ by continuous functions
+agreeing on $[\delta,1]$ and bounded by one,
+cut off at zero. The small spectral parts on any
+fixed vector are uniformly small in the limit as
+$\delta\downarrow0$ by continuous functional
+calculus and the absence of kernel. The swap
+reflections converge strongly too. Thus the
+left side of \eqref{e:exact} converges strongly
+and its error vanishes in the weighted norm by
+\eqref{e:car} and trace norm convergence of the
+states. Faithfulness gives the identity.
+
+\paragraph{Occupation basis.}
+The only nonzero entries of $V$ have $x_{kl}$
+in the lattice. For each $j\in\Omega$ divide
+the frequency-$j$ part of $V$ by $\sqrt{2p_j}$
+and denote the result by $A_j$. If $\beta=0$
+divide the frequency-zero part by $\sqrt{p_0}$
+and call it $A_0$. These are bounded operators
+by integration of $V(u)$ over a period $2\pi/a$.
+Taking Fourier coefficients of \eqref{e:exact} gives
+\[
+     \{A_i,A_j\}=0,\qquad
+     \{A_i,A_j^\dagger\}=\mathbf 1_{i=j} I
+                                     \quad(i,j\in\Omega).
+\]
+When present, $A_0$ is a reflection anticommuting
+with all the $A_j,A_j^\dagger$. Every generator
+is odd under $P$. Also
+$R A_j=e^j A_j R$ by construction.
+
+The occupation projections $N_j=A_j^\dagger A_j$
+commute with each other and with $R$, so choose a
+joint eigenbasis by simultaneous diagonalization
+inside the finite-dimensional positive eigenspaces
+of $R$. Each basis vector of eigenvalue $r$ can be
+occupied only at $j\le\log(1/r)$, since $A_j$
+is isometric on the occupied space and sends the
+eigenvalue to $e^j r$. Thus all patterns are finite.
+Let $\cK$ be the subspace with no occupations.
+The maps
+\[
+           \ket S\otimes v\ \longmapsto\
+                   \prod_{j\in S}^{\nearrow} A_j^\dagger v,
+                      \qquad v\in\cK,
+\]
+give a unitary from $\cF\otimes\cK$ onto the whole
+space. Indeed creation at an unoccupied site is an
+isometry with inverse the annihilator on the
+occupied site, and commutes with all other occupation
+projections. The displayed ordering gives exactly
+the stated signs on this basis.
+
+In these coordinates $R=\Gamma\otimes T$ by the
+eigenvalue ratios and trace normalization. The
+anticommutations give $P=\Pi\otimes P_0$ and,
+when present, $A_0=\Pi\otimes F$ by restricting
+to $\cK$ and moving through the creators. These
+auxiliary operators have all the required properties
+by restriction and $\tr(PR)=b$.
+Finally $V=V_*$ by equality of every frequency
+component. Identifying the positive parity space
+now gives \eqref{e:extension}, proving the first
+part of Theorem~\ref{t:main}.
+
+\section{Resolving and bounding the individual modes}
+
+We now prove the second part in finite dimensions.
+All estimates in the remainder use the rules
+$\|XY\|_R\le\|X\|_{\op}\|Y\|_R$ and, for $R>0$,
+\begin{equation}\label{e:right}
+             \|XY\|_R\le\|X\|_R\,\|R^{-1/2}Y\sqrt R\|_{\op}.
+\end{equation}
+Assume initially $R>0$, $d(R,V)\le2\eps$.
+Regularization will remove the first assumption.
+Take $m=\lfloor\gamma L\rfloor$ with a small
+constant $\gamma>0$ to be fixed. Let $\Omega_m$
+be the first $m$ positive lattice frequencies in
+increasing order. In this section exponentially
+small means at most $C e^{-cL}$ with $c>0$
+independent of $\gamma$ once $\gamma$ is small.
+We state separately the errors from discarding
+the frequencies above $\Omega_m$.
+
+\paragraph{Raw frequencies.}
+By \eqref{e:fourier} at $u=\pi/a$ we have
+\begin{equation}\label{e:mass}
+ \int\dist(x,2a(\mathbb Z+\beta))^2\,d\nu(x)\le C e^{-cL},
+\end{equation}
+where $\dist$ denotes ordinary distance.
+Indeed $e^{\ii\pi x/a}$ is constant of modulus
+one on the target lattice, and its squared distance
+from that constant bounds the integrand up to a
+fixed factor.
+
+Use the frequency window from \cite[Section 5]{T}.
+For $h=a/4$ and $k=\lceil L\rceil$ take the probability
+density
+\[
+       w(u)=c_k\operatorname{sinc}(hu/(2k))^{2k},
+                         \qquad \operatorname{sinc}(v)=\sin(v)/v .
+\]
+Then $g=\widehat w$ is real even, $g(0)=1$,
+$\supp g\subseteq[-h,h]$, and
+$\int_{|u|>d L} w(u)\,du\le C e^{-c_d L}$
+for every fixed $d>0$. These follow by the Fourier
+transform of a uniform interval and the strict
+sinc bound away from zero, leaving two powers
+for integration. Also $g$ has Lipschitz constant
+$O(L)$ by the first absolute moment, using four
+powers instead for the tail integral.
+
+For $j\in\Omega_m$ put
+\[
+  B_j=(2p_j)^{-1/2}\int_\R w(u)e^{-\ii j u}V(u)\,du .
+\]
+For $\beta=0$ use $B_0=p_0^{-1/2}\int w(u)V(u)\,du$.
+These operators are odd under $P$ and $B_0$ is
+Hermitian. In the eigenbasis of $R$ they multiply
+$V_{kl}$ by $g(x_{kl}-j)$ and the indicated
+normalization. For adjoints use $-j$.
+The relations
+\begin{equation}\label{e:basic}
+ \{B_i,B_j\}=0,\qquad
+ \{B_i,B_j^\dagger\}=\mathbf 1_{i=j}I
+                 \quad(i,j\in\Omega_m)
+\end{equation}
+and their adjoints hold up to exponentially small
+errors in $\|\cdot\|_R$. So do $B_0^2=I$ and
+the anticommutations of $B_0$ with the other
+generators. In fact integrate \eqref{e:car}
+against the windows for any two signed frequencies
+$x,y$. The unnormalized scalar becomes
+\[
+        2\int g(z-x)g(z+y)\,d\nu_t(z)
+                                =2p_x\mathbf 1_{x=-y}.
+\]
+The integrated error is exponentially small by
+the time tail estimate. All normalization factors
+are at most $C e^{C m}$, absorbed by choosing
+$\gamma$ sufficiently small.
+
+For the same sufficiently small $\gamma$ we have
+\begin{align}
+   \|B_j R-e^{-j}R B_j\|_1&\le C e^{-cL},
+                               \label{e:kms}\\
+   \bigg\|V-\sum_{j\in\Omega_m}\sqrt{2p_j}
+                      (B_j+B_j^\dagger)-\sqrt{p_0}B_0\bigg\|_R
+                        &\le C(e^{-cL}+e^{-c m}).\label{e:sum}
+\end{align}
+The zero-frequency conventions continue throughout,
+including \eqref{e:kms} at zero when present.
+For \eqref{e:kms}, the difference is $D R$ with
+$D_{kl}=(1-e^{x_{kl}-j})(B_j)_{kl}$.
+On the support the absolute prefactor is at most
+$C|x_{kl}-j|$. Thus $\|D\|_R$ is exponentially small
+by \eqref{e:mass}, absorbing normalization as before.
+Here a square sum with weights $r_l |V_{kl}|^2$
+is bounded by twice the corresponding integral against
+$\nu$. Use $\|DR\|_1\le\|D\|_R$.
+For \eqref{e:sum}, points nearest an included
+frequency have multiplier error bounded by
+$C L$ times their distance to the lattice by the
+Lipschitz estimate. At remaining points use
+\eqref{e:tail}, since they have $|x|\ge c m$.
+
+\paragraph{Bounded representatives.}
+The $B_j$ need not have bounded operator norm uniformly
+as $m$ grows. We replace them by operators $X_j$
+retaining \eqref{e:basic}--\eqref{e:sum} with possibly
+decreased $c$, and satisfying
+\begin{align}
+  \|X_j\|_{\op} &\le C,\qquad
+  \|R^{-1/2} X_j\sqrt R\|_{\op}\le C e^{-j/2},\notag\\
+  \|R^{-1/2} X_j^\dagger\sqrt R\|_{\op}&\le C e^{j/2}.
+                                                 \label{e:bound}
+\end{align}
+They are odd under $P$. At zero we take
+$X_0$ Hermitian.
+
+To see this, divide the energies $-\log r_k$ into
+unit intervals with spectral projections $D_l$.
+An operator supported on $|x_{kl}-j|\le h$ has
+at most $C$ nonzero blocks in each block row and
+column. If each block has norm at most one then
+its full norm is at most $C$ by Cauchy--Schwarz,
+and the conjugation $R^{-1/2}(\cdot)\sqrt R$
+costs at most $C e^{-j/2}$ by bounding the
+two factors in each nonzero block. The analogous
+estimate for adjoints uses $-j$. These conclusions
+hold also for arbitrary matrices supported on the
+same nonzero blocks. In particular the norms and
+both conjugated norms of the raw operators are
+at most $C e^{C m}$ by their integral definition.
+
+For $j>0$ the quantity
+$\|B_j B_j^\dagger B_j-B_j\|_R$ is exponentially
+small, since
+\[
+      B_j B_j^\dagger B_j-B_j
+        =(\{B_j,B_j^\dagger\}-I)B_j-B_j^\dagger B_j^2.
+\]
+Use \eqref{e:basic}, \eqref{e:right} and the raw
+bounds, decreasing the upper bound on $\gamma$
+if necessary. Clipping the singular values of $B_j$
+to at most one therefore changes it by exponentially
+little in $\|\cdot\|_R$. Indeed
+$(s-1)_+^2\le(s^3-s)^2$ transfers by singular
+vector expansion, even in this weighted norm.
+
+Now clip separately on each block $D_l B_j D_k$
+instead, giving $X_j$. This still costs exponentially
+little. Indeed the block of the globally clipped
+operator is a contraction. Clipping singular values
+is the nearest contraction for the Hilbert--Schmidt
+norm, as one sees from the diagonal entries in the
+singular bases. Thus the squared cost on each block
+is at most the corresponding global clipping cost
+restricted to those rows and columns. The weights
+from $R$ on the input block differ by at most a
+factor $e$, so summing proves the assertion.
+The adjoint difference is exponentially small in
+$\|\cdot\|_R$ too, since swapping the two indices
+on those blocks costs at most $C e^j$ in the
+squared norm. At frequency zero the same argument
+uses $\|B_0^2-I\|_R$ and clips symmetrically on
+opposite blocks. Oddness under $P$ is preserved
+since the block projections commute with $P$ and
+clipping respects unitary changes of bases and
+negation. This proves \eqref{e:bound}.
+All asserted estimates for the new operators
+follow by replacing factors one at a time, using
+\eqref{e:right} for right factors. Only a fixed
+number of factors is involved in each relation,
+so the losses $C e^{Cm}$ can be absorbed. For
+\eqref{e:kms} use both the operator difference
+and its adjoint in $\|\cdot\|_R$.
+
+\section{An isometry extracting all the selected modes}
+
+For $j\in\Omega_m$ introduce the two matrices
+\[
+               U_{j,0}=X_j X_j^\dagger,\qquad U_{j,1}=X_j .
+\]
+The two costs needed below are bounded independently
+of $m$ and $j$ by \eqref{e:bound}:
+\begin{equation}\label{e:cost}
+  \|U_{j,s}\|_{\op}+\|R^{-1/2} U_{j,s}\sqrt R\|_{\op}
+                                               \le C .
+\end{equation}
+The opposite exponential factors cancel in $U_{j,0}$.
+Let $\cF_m$ be the occupation space on $\Omega_m$,
+with parity $\Pi_m$ and annihilators $a_j$.
+For a bit string $s$ on these sites define $U_s$
+as the product of the $U_{j,s_j}$ with the smallest
+frequency on the right. On the original doubled
+space $\cH$ form the map
+\[
+              W'\psi=\sum_s\ket s\otimes U_s\psi
+                                       \in\cF_m\otimes\cH.
+\]
+Then $(\Pi_m\otimes P)W'=W'P$ by oddness of $X_j$.
+
+\begin{lemma}\label{l:extract}
+For sufficiently small fixed $\gamma>0$ there is
+an isometry $W:\cH\to\cF_m\otimes\cH$ with
+$(\Pi_m\otimes P)W=WP$ and
+\begin{equation}\label{e:inter}
+ \|(a_j\otimes I)W-WX_j\|_R+
+ \|(a_j^\dagger\otimes I)W-WX_j^\dagger\|_R
+                                               \le C e^{-cL}
+\end{equation}
+for all $j\in\Omega_m$. For $\beta=0$ there is
+a reflection $F$ anticommuting with $P$ on the
+second factor such that
+\begin{equation}\label{e:zero}
+             \|(\Pi_m\otimes F)W-W X_0\|_R\le C e^{-cL}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For the next computations write $\simeq$ for
+equality up to error of size $C e^{-cL+Cm}$ in
+$\|\cdot\|_R$, with constants independent of
+$\gamma$ once small. The approximate anticommutations
+give
+\[
+ U_{j,0}^\dagger U_{j,0}+U_{j,1}^\dagger U_{j,1}
+               \simeq I.
+\]
+Indeed the square of $X_j X_j^\dagger$ reduces to
+$X_j X_j^\dagger$ using
+$X_j^\dagger X_j\simeq I-X_j X_j^\dagger$ and
+$X_j^2\simeq0$. All remainders in this fixed-degree
+calculation have the stated bounds by
+\eqref{e:right} and \eqref{e:bound}.
+Consequently
+\[
+                         W'^\dagger W'\simeq I .
+\]
+To see the error explicitly, sum over sites starting
+with the largest $j$. The error from that site and
+any given string of lower sites has the form
+$U_{\rm low}^\dagger D U_{\rm low}$ with $D$ the
+single-site error. It costs at most $C^{2m}\|D\|_R$
+by \eqref{e:cost}, and there are fewer than
+$m 2^m$ such terms in all.
+
+The same approximate relations give
+\[
+\begin{array}{ll}
+       U_{j,0}X_j\simeq U_{j,1}, & U_{j,1}X_j\simeq0,\\
+       U_{j,0}X_j^\dagger\simeq0, &
+                       U_{j,1}X_j^\dagger=U_{j,0}.
+\end{array}
+\]
+For $i\ne j$, moving $X_j$ or $X_j^\dagger$ past
+$U_{i,s_i}$ costs the sign $(-1)^{s_i}$ up to
+the same type of error, by at most two exchanges.
+Starting with $W'X_j$, commute $X_j$ through
+the lower sites and apply the displayed rule.
+This gives precisely $(a_j\otimes I)W'$ up to
+errors. For the adjoint rule use the second row.
+In each exchange the surrounding factors are
+products of $U_{i,s_i}$ and a bounded number
+of single generators. Thus each error costs at
+most an extra $C e^{Cm}$ by \eqref{e:cost},
+\eqref{e:bound} and \eqref{e:right}. Summing
+at most $C m2^m$ terms still gives the stated
+error form.
+
+At zero frequency move $X_0$ through all the sites
+to obtain $W'X_0\simeq(\Pi_m\otimes X_0)W'$.
+Choose an odd reflection $F$ by replacing the
+off-diagonal block of the odd Hermitian $X_0$
+by a unitary polar factor and the opposite block
+by its adjoint. The two spaces have equal dimension
+as $V$ interchanges them. The unitary can be extended
+on kernels, with $FX_0=|X_0|$. Hence
+$(F-X_0)^2\le(X_0^2-I)^2$, so
+$\|F-X_0\|_R$ is exponentially small. This
+replacement on the left factor of each $U_s$
+costs at most $C^m\|F-X_0\|_R$ by \eqref{e:cost}.
+
+Finally replace $W'$ by its isometric polar factor
+$W$, extending on kernels separately by parity.
+The target has at least the input dimension on
+each parity, and $W'^\dagger W'$ commutes with $P$.
+The singular value inequality $|s-1|\le |s^2-1|$
+for $s\ge0$ gives
+$\|W-W'\|_R\le\|W'^\dagger W'-I\|_R$.
+Replacing $W'$ in the preceding relations now costs
+at most a further factor $C e^{C m}$, by
+\eqref{e:bound} and \eqref{e:right}. Taking
+$\gamma$ small enough once for all proves the lemma.
+\end{proof}
+
+\section{Recovering the state and the reflection}
+
+Set $D=WRW^\dagger$. We use the same fixed
+$\gamma>0$ from now on. In particular $e^{-cm}$
+can be bounded by $C e^{-c'L}$ for some $c'>0$.
+First we show
+\begin{equation}\label{e:state}
+             \|D-\Gamma_m\otimes T\|_1\le C e^{-cL},
+\end{equation}
+where $\Gamma_m$ is the product state on the
+chosen frequencies and $T$ a state on $\cH$
+commuting with $P$ and also with $F$ if present.
+For the proof we suppress identity tensor factors.
+
+For $j\in\Omega_m$ we have
+\[
+                \|a_j D-e^{-j}D a_j\|_1\le C e^{-cL}
+\]
+by \eqref{e:kms} for $X_j$ and \eqref{e:inter}.
+Indeed $\|(a_j W-WX_j)R W^\dagger\|_1
+\le\|a_j W-WX_j\|_R$, and for the other order
+use the adjoint relation. At zero frequency we get
+$\|[\Pi_m\otimes F,D]\|_1\le C e^{-cL}$ likewise.
+
+At a given site $j$ write the matrix $D$ in its
+two occupation blocks $D_{ik}$ on the remaining
+space. The matrix $a_j$ in this splitting has
+only its $(0,1)$ block nonzero, equal to the product
+$Z_{<j}$ of the lower-site parity signs. Reading
+the $(0,0)$ and $(0,1)$ blocks gives
+\[
+        \|D_{10}\|_1\le C e^{-cL},\qquad
+        \|D_{11}-e^{-j} Z_{<j}D_{00}Z_{<j}\|_1
+                                           \le C e^{-cL}.
+\]
+By Hermiticity the off-diagonal estimate holds
+in both orders. Thus $D$ commutes with each site's
+parity up to exponentially small trace norm, and
+hence with any product of these parities by
+telescoping at most $m$ factors. Compressing to
+the $(0,0)$ block allows removal of the two
+$Z_{<j}$ in the second estimate. Consequently
+discarding site $j$ and replacing it by the diagonal
+state with occupation $e^{-j}/(1+e^{-j})$ changes
+$D$ by exponentially little in trace norm. Applying
+all these commuting channels in turn and using
+trace norm contractivity gives \eqref{e:state}
+with $T$ the marginal on $\cH$.
+
+This marginal commutes with $P$ because $D$ commutes
+with $\Pi_m\otimes P$. When $\beta=0$, the commutator
+bounds for $\Pi_m\otimes F$ and $\Pi_m\otimes I$
+give $\|[T,F]\|_1\le C e^{-cL}$. Replace $T$ by
+$(T+F T F)/2$ to ensure exact commutation with both
+$P,F$ without changing the estimate.
+
+\paragraph{The auxiliary bias.}
+Suppose $\beta=1/2$. In applying the construction
+we allow $|\tr(PR)-b|\le C e^{-cL}$ for small input
+regularizations. Since $W$ preserves parity, taking
+the parity expectation in \eqref{e:state} yields
+\[
+          b=\left(\prod_{j\in\Omega_m}\tanh(j/2)\right)
+                         \tr(PT)+O(e^{-cL}).
+\]
+The product differs from $b_*(t)>0$ by $O(e^{-cm})$
+by the site spacing. Therefore
+$\tr(PT)=b/b_*(t)+O(e^{-cL})$. Adjust the probabilities
+of the two parity blocks of $T$ to give the desired
+expectation exactly, keeping their conditional states
+when defined and using any state of the required
+parity otherwise. The cost in trace norm is
+$O(e^{-cL})$. Both parity spaces are nonzero since
+$V$ interchanges them.
+
+\paragraph{Adding the remaining sites.}
+Let $\widetilde W$ embed $W$ into $\cF\otimes\cH$
+by appending vacuum occupations on the sites outside
+$\Omega_m$. Use \eqref{e:model} with $\cK=\cH$,
+$P_0=P$ and the corrected $T$ and, when present,
+$F$. Then
+\begin{align}
+       P_*\widetilde W&=\widetilde W P,\notag\\
+       \|\widetilde W R\widetilde W^\dagger-R_*\|_1
+              +\|\widetilde W V-V_*\widetilde W\|_R
+                                            &\le C e^{-cL}.
+                                             \label{e:both}
+\end{align}
+For the state estimate, the thermal probability of
+any nonempty occupation on the appended sites is
+at most $\sum_{j\notin\Omega_m} e^{-j}\le C e^{-cm}$,
+summing over the remaining positive frequencies.
+For the reflection use \eqref{e:sum} with $X_j$,
+then Lemma~\ref{l:extract}. On the appended vacuum,
+the full parity agrees with $\Pi_m$. The norm of
+the tail in $V_*$ is exactly the square root of
+$\sum_{j\in\Omega\setminus\Omega_m}2p_j$ by
+anticommutation, also exponentially small.
+
+\begin{proof}[Conclusion of the approximation theorem]
+The input operator $R=S_0\oplus S_1$ for a finite
+extension has defect at most $2\eps$ by \eqref{e:def}.
+If necessary add a proportion at most $\eps^2$ of
+normalized identity to obtain a positive definite
+operator with defect at most $4\eps$ by continuity.
+This preserves parity and changes the bias by at
+most $2\eps^2$. Use the proof with $2\eps$ in place
+of $\eps$. The conclusions \eqref{e:both} then hold
+also on the original $R$, increasing constants and
+decreasing the exponent if needed. Indeed the change
+of any squared weighted norm with a uniformly bounded
+test is $O(\eps^2)$ by trace norm duality.
+
+Take $J$ to be the positive parity restriction of
+$\widetilde W$, an isometry from the original memory
+on its first copy. Denote the two operators of
+the model by $S_i^*$ to distinguish them from the
+original $S_i$. We have
+\[
+                     \|J S_i J^\dagger-S_i^*\|_1\le C e^{-cL}
+                                    \qquad(i=0,1).
+\]
+For $i=0$ compress the first norm in \eqref{e:both}
+to positive parity. For $i=1$ use
+$S_1=V R_- V$ on positive parity, and replace
+$\widetilde W V$ by $V_*\widetilde W$ on both
+sides of $R_-$. This costs at most twice the
+second norm in \eqref{e:both} by Hilbert--Schmidt
+Cauchy--Schwarz. Then use the state estimate on
+negative parity.
+
+For positive $B,C$ the bound
+$\|\sqrt B-\sqrt C\|_{\HS}^2\le\|B-C\|_1$ follows
+by testing $B-C$ against the sign of
+$X=\sqrt B-\sqrt C$. Indeed this gives
+$\tr |X|(\sqrt B+\sqrt C)\ge\tr X^2$ by considering
+each eigenvector of $X$. Thus Hilbert--Schmidt
+Cauchy--Schwarz on the two factors gives
+\[
+          \|J\sqrt{S_i}\sqrt{S_k}J^\dagger
+                     -\sqrt{S_i^*}\sqrt{S_k^*}\|_1
+                                           \le C e^{-c'L}
+\]
+for every pair of labels. Apply Lemma~\ref{l:polar}
+and sum over the four blocks. This proves the
+desired estimate in finite dimensions. For errors
+bounded away from zero use the trivial bound two
+and an enlarged constant.
+
+Finally, any normal extension is approximable in
+trace norm by finite-memory extensions preserving
+the input marginal, by a finite-rank projection
+and one erasure flag \cite[Section 2]{N}. Embed the
+erasure flag orthogonally to the retained space,
+enlarging the memory if needed. The objectives converge
+by continuity with fixed first two systems. Take an
+approximant within trace norm $\eps$ and objective
+error at most $2\eps$. Extend its isometry to the
+original memory support by adding to the auxiliary
+space a separable unused summand with both parities,
+zero state weight and, if necessary, a reflection
+exchanging the parities. The memory support of a
+normal state is separable. The triangle inequality
+now gives the result for the original extension.
+\end{proof}
+
+\paragraph{Checks.}
+The companion \path{check_thermal_rigidity.py} tests
+the finite occupation isometry including its signs,
+the zero mode, auxiliary parity, the block recurrence
+for the thermal state and the fidelity comparison
+for two label amplitudes. The estimates uniform in
+dimension use the proofs above.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{L} Companion \path{../separable/sech.tex},
+the lattice optimum and its supporting inequality.
+\bibitem{M} Companion \path{../clocks/majorana.tex},
+\emph{Squashing a dephased Bell pair}.
+\bibitem{N} Companion \path{../clocks/normal-squashing.tex},
+normal extensions and unequal priors.
+\bibitem{T} Companion \path{thermal-memory.tex},
+\emph{How many thermal states are necessary?}
+\end{thebibliography}
+\end{document}

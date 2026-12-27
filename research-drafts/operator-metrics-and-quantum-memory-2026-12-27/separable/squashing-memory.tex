@@ -1,0 +1,492 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.97in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,allcolors=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\F}{\mathbb F}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Sep}{\operatorname{Sep}}
+\newcommand{\psdr}{\operatorname{rank}_{\rm psd}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\setlength{\emergencystretch}{1em}
+\newcommand{\bra}[1]{\langle #1|}
+\newcommand{\Es}{E_{\rm sq}}
+\newcommand{\pow}{\alpha_d}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\val}{\mathcal V}
+\newcommand{\mc}{\mathsf M}
+\title{How much quantum memory does squashing need?\\[3pt]
+\large A dimension lower bound from entropy and a rank recurrence}
+\author{Jason Gray mathematics programme}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\vspace{-1.6em}
+\begin{abstract}
+For a partially dephased maximally entangled state of
+local dimension $d$, any conditioning system of dimension
+$D$ in the definition of squashed entanglement leaves a
+gap at least $\exp(-C(\log d)D^{\log_d 3})$. The constant
+depends only on the dephasing parameter. At fixed local
+dimension this forces a power of the number of bits of
+precision, with exponent unbounded as the local dimension
+increases. At error $e^{-d}$ the required dimension is
+at least $\exp(\Omega((\log d)^2))$. The same obstruction
+holds for the corresponding quantum information bottleneck
+at the entropy budget, even when classical storage is
+unrestricted.
+We optimize a linear functional of the coherence minus the
+conditional information. A vector in a kernel improves the
+unrestricted value. If this improvement is small, the
+optimizer can be compressed to a fraction $1/d$ of its
+dimension with controlled loss.
+\end{abstract}
+
+\section{The dimension bound}
+
+All logarithms are natural unless a base is indicated.
+For a positive semidefinite matrix $R$ of trace one on
+$\C^d$, define the maximally correlated state
+\[
+          \mc(R)=\sum_{ij} R_{ij}\ket{ii}\bra{jj}.
+\]
+Let $d\ge2$, $0<u<1$, $e=d^{-1/2}\sum_i\ket i$ and
+\[
+      R_u=(1-u)I/d+u\ket e\bra e,\qquad
+      \rho_u=\mc(R_u),\qquad \pow=\log_d 3.
+\]
+Write $E_D(\rho)$ for the minimum of
+$\tfrac12 I(A:B\mid E)$ over extensions of $\rho_{AB}$
+with $\dim E\le D$. Here
+$I(A:B\mid E)=S(AE)+S(BE)-S(ABE)-S(E)$ in terms of
+von Neumann entropy. The infimum over all finite
+dimensions is squashed entanglement $\Es$ \cite{CW}.
+
+\begin{theorem}\label{t:main}
+For every $u\in(0,1)$ there exists $C_u<\infty$ such
+that for all $d\ge2$ and all $D\ge1$,
+\begin{equation}\label{e:main}
+            E_D(\rho_u)-\Es(\rho_u)
+                  \ \ge\ \exp\big(-C_u(\log d)D^{\pow}\big).
+\end{equation}
+The constant can be taken uniform for $u$ in any compact
+subinterval of $(0,1)$.
+\end{theorem}
+
+In particular, error at most $\eps$ requires
+\[
+       D\ge\left(\frac{\log(1/\eps)}{C_u\log d}\right)^{\log_3 d}.
+\]
+For $d=2$ the exponent is $\log_3 2$. For errors $e^{-d}$
+and fixed $u$ this gives
+$\log D\ge (1-o(1))(\log d)^2/\log 3$ as $d\to\infty$.
+We do not assert a matching upper bound.
+
+Ahmed and Smith \cite{AS} proved strict nonattainment
+for the dephased Bell pair and the improvement
+$E_{3D+2}<E_D$ there. We use their reduction to positive
+matrices, in a variational problem with a linear reward
+for every pairwise overlap. The companion paper
+\cite{Weak} proves nonattainment for every nondiagonal
+$R$ of full rank and calculates the weak-coherence
+asymptotics. We address the size of the gap to the
+unrestricted optimum, allowing arbitrary spectra in
+the memory. Wolff et al.\ \cite{Wolff} identified
+the binary bottleneck consequence of nonattainment.
+Section~\ref{s:bottleneck} gives the quantitative
+extension to this family of sources.
+
+\section{A variational problem with free coherence}
+
+Extend $S(L)=-\tr L\log L$ to unnormalized positive
+operators, with $0\log0=0$. Every extension of a maximally
+correlated state is supported on the correlated subspace
+tensored with the memory, by positivity. Write it as a
+positive block matrix $Y=(Y_{ij})$ there, and put
+\[
+      D_Y=\bigoplus_i Y_{ii},\quad T_Y=\sum_i Y_{ii},
+      \quad L(Y)=\sum_{i\ne j}\tr Y_{ij}.
+\]
+For a positive parameter $\lambda$ consider the homogeneous
+functional
+\begin{equation}\label{e:functional}
+   \val(Y)=\lambda L(Y)-S(D_Y)+
+                      \tfrac12\big(S(Y)+S(T_Y)\big).
+\end{equation}
+On normalized inputs the entropy terms give precisely
+$-\tfrac12 I(A:B\mid E)$. On all inputs the extra log
+terms in scaling cancel. The reward $L$ is real, given by
+testing with the all-ones matrix minus the identity on
+the label register.
+
+To choose $\lambda$ let $f(v)=\Es(\rho_v)$ for
+$-1/(d-1)\le v\le1$. This function is convex since
+including a classical flag in the memory realizes the
+average of the objectives of any mixture. We have
+$f(0)=0$ by recording the label, $0\le f(v)\le\log d$ by
+strong subadditivity and the trivial extension, and
+\[
+      f(u)\ge\log d-S(R_u)\ge
+              \tfrac12 u^2\quad(d\ge2).
+\]
+Indeed in a purification on $ABEF$,
+$I(A:B\mid E)=S(A\mid E)+S(A\mid F)\ge2S(A\mid EF)$,
+with $S(A\mid EF)=S(B)-S(AB)$. For the last inequality
+use Pinsker on $D(R_u\Vert I/d)$ and
+$\|R_u-I/d\|_1=2u(1-1/d)$.
+Take $(d-1)\lambda$ to be a subgradient of $f$ at $u$.
+The slopes to zero and one bound it by
+\begin{equation}\label{e:lambda}
+     u/2\le(d-1)\lambda\le \frac{\log d}{1-u}.
+\end{equation}
+
+Let $g$ be the supremum of \eqref{e:functional} over
+normalized $Y$ with any finite memory. Then
+\begin{equation}\label{e:g}
+              g=(d-1)\lambda u-f(u).
+\end{equation}
+In fact, permuting all labels uniformly and recording
+the permutation in the memory preserves the objective
+and produces an input of the form $\rho_v$, with
+$v=L(Y)/(d-1)$. The supporting line bounds the value
+above by the right hand side. Take extensions of $\rho_u$
+to approach it.
+
+\paragraph{Positive matrices.}
+For positive semidefinite matrices $A_1,\ldots,A_d$
+of size $r$ write $T=\sum_i A_i^2$ and define
+\[
+   F(A)=\lambda\sum_{i\ne j}\tr A_i A_j
+                       -\sum_i S(A_i^2)+S(T).
+\]
+This is $\val(Y)$ for the matrix $Y_{ij}=A_i A_j$
+since $Y$ and $T$ then have the same nonzero spectrum.
+Define $g_r$ as the maximum of $F$ under $\tr T=1$.
+The maximum exists by compactness and continuity.
+We have $0\le g_r\le g\le (d-1)\lambda$, using just
+one nonzero matrix for the first inequality.
+
+\begin{lemma}\label{l:reduction}
+If $Y$ is normalized with memory dimension at most $D$,
+then $\val(Y)\le g_{(d+1)D}$. Consequently
+$g=\sup_r g_r$ and
+\begin{equation}\label{e:target}
+       E_D(\rho_u)-\Es(\rho_u)\ge g-g_{(d+1)D}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Factor $Y_{ij}=M_i M_j^\dagger$ with $M_i$ of size
+$D$ by $dD$, padding with zeros. Use the direct sum
+of Ahmed and Smith \cite{AS} on all labels,
+\[
+      A_i=2^{-1/2}\left((M_i M_i^\dagger)^{1/2}
+                          \oplus (M_i^\dagger M_i)^{1/2}\right).
+\]
+The entropy part of $F$ is exactly the entropy part of
+$\val$ by equality of the nonzero spectra of the two
+squares in each term and the spectrum identity for $Y$
+and $\sum_i M_i^\dagger M_i$. In particular $\tr T=1$.
+For each pair $\tr A_i A_j\ge|\tr M_i M_j^\dagger|$.
+Indeed expand in singular vectors. Each summand on the
+right uses two singular values times the product of a
+left and a right overlap, whereas on the left it uses
+their average squared modulus. The arithmetic-geometric
+mean inequality and triangle inequality suffice. Thus
+$F(A)\ge\val(Y)$ since $\lambda>0$. Equation
+\eqref{e:target} follows from \eqref{e:g}.
+\end{proof}
+
+\section{The first missing direction}
+
+The constants in what follows may depend on a compact
+subinterval containing $u$ inside $(0,1)$. We write
+$C$ for constants at least one, increasing them as needed.
+Dependence on $d$ will be displayed. In particular
+\eqref{e:lambda} gives $\lambda^{-1}\le Cd$ and
+$g\le C\log d$.
+
+For an optimizer for $g_r$ remove the common kernel of
+the $A_i$ and denote the remaining dimension by $s\le r$.
+The value is still $g_r$. Then $T>0$. For each eigenvector
+$v$ of $A_i$ of norm one, with eigenvalue $a$, vary that
+eigenvalue, dividing $F$ by the new trace of $T$.
+For $a>0$ stationarity gives
+\begin{equation}\label{e:stationary}
+       \lambda\sum_{j\ne i}\bra v A_j\ket v
+         = a\big(g_r+\bra v\log T\ket v-2\log a\big).
+\end{equation}
+This follows by differentiating the entropy terms with
+$S'(x)=-1-\log x$. If $a=0$ the right derivative of
+$-S(A_i^2)$ vanishes there and the first variation of
+$T$ is zero. The reward has positive right derivative,
+since some $A_j$ is positive on $v$ in quadratic form,
+a contradiction. Thus each $A_i$ is positive definite.
+
+Since $\log T\le0$ and $A_j^2\le A_j$, we obtain, for
+every $i$,
+\begin{equation}\label{e:control}
+       T\ \le\ K A_i\log(e A_i^{-1}),\qquad
+                           K=C d^2 s .
+\end{equation}
+Here and below the scalar $e$ inside a logarithm is
+Euler's number. Indeed each diagonal value in an
+eigenbasis of $A_i$ is bounded by
+$a^2+\lambda^{-1}a(g_r-2\log a)\le Cd^2 a\log(e/a)$.
+A positive matrix is at most $s$ times its diagonal in
+any fixed basis by Cauchy--Schwarz. Obtaining the first
+power of $a$ in \eqref{e:control} will save one power
+in the entropy perturbation.
+
+Let the eigenvalues of $T$ be $t_1\ge\cdots\ge t_s$.
+Write
+\[
+        h=\lfloor s/d\rfloor,\quad k=h+1,\qquad
+        b=\min_i \lambda_k^\downarrow(A_i),\qquad
+        \ell=\log(e/b),
+\]
+using decreasing eigenvalues with multiplicity. Then
+\begin{equation}\label{e:tail}
+                         t_k\le K b\ell
+\end{equation}
+by \eqref{e:control}, since $a\log(e/a)$ increases on
+$(0,1]$.
+
+\begin{lemma}\label{l:kernel}
+With this notation, for a constant $C$ as above,
+\begin{equation}\label{e:gain}
+              g-g_r\ \ge\ \frac{b^3}{(ds)^C\ell}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+In each label choose the top $k$ eigenvectors of $A_i$.
+The direct sum of these spaces has dimension $dk>s$.
+Consequently it contains a unit vector $z=(z_1,\ldots,z_d)$
+with $\sum_i A_i z_i=0$. Thus $z$ lies in the kernel of
+$Y=(A_i A_j)_{ij}$. Set $Z=\sum_i\ket{z_i}\bra{z_i}$,
+so $0\le Z\le I$ and $\tr Z=1$.
+
+For $0<x\le b$ insert $x\ket z\bra z$ into $Y$.
+The reward drops by at most $\lambda x$ since the
+smallest eigenvalue of the reward matrix without its
+factor $\lambda$ is $-1$. The entropy of $Y$ gains
+$x\log(1/x)$ exactly. For the diagonal entropy
+$S(D_Y)$ use its tangent at the old positive definite
+matrix, and for $S(T)$ use the tangent at $T+xZ$ as
+a lower bound on its increment. We get
+\begin{align}
+ \val(Y+x\ket z\bra z)-g_r
+ &\ge x\big(-\lambda+\tfrac12+\tfrac12\log(1/x)\big)
+ \notag\\
+ &\quad+\frac{x}{2}\sum_i
+       \bra{z_i}\big(2\log A_i^2-\log(T+xZ)\big)\ket{z_i}.
+                                                 \label{e:variation}
+\end{align}
+No lower eigenvalue bound for the whole of $T$ enters
+the estimate. By \eqref{e:control} and operator
+monotonicity,
+\[
+         \log(T+xZ)\le
+              \log\big(K A_i\log(e A_i^{-1})+xI\big).
+\]
+For an eigenvalue $a\ge b$ the corresponding difference
+in the lower bound in \eqref{e:variation} is at least
+\[
+     4\log a-\log(Ka\log(e/a)+x)
+                         \ \ge\ \log\frac{b^3}{(K+1)\ell}.
+\]
+Apply this to each $z_i$. Take
+\[
+        x=\frac{b^3}{(K+1)\ell}
+                     \exp\big(-2\lambda-2g_r-2\big).
+\]
+This is at most $b$. The right hand side of
+\eqref{e:variation} is at least $(g_r+1)x$.
+The perturbed matrix has trace $1+x$. By homogeneity
+and the definition of $g$, $g-g_r\ge x/(1+x)$, giving
+\eqref{e:gain}.
+\end{proof}
+
+\section{Dimension reduction and the recurrence}
+
+If $h\ge1$ let $P$ project onto the top $h$ eigenvectors
+of $T$, and set $B_i=P A_i P$, $T'=\sum_i B_i^2$.
+Write $\tau=\sum_{j>h}t_j$ and $\delta=1-\tr T'$.
+Then
+\[
+  \tau\le\delta=\sum_i\|A_i-B_i\|_{\HS}^2\le2\tau .
+\]
+The equality uses orthogonal projection in Hilbert--Schmidt
+space. For the inequalities, deleting the bottom rows
+has squared cost $\tau$ and so does deleting the bottom
+columns, with the common corner counted twice.
+By \eqref{e:tail},
+\begin{equation}\label{e:mass}
+             0\le\delta\le\min(1,2s K b\ell).
+\end{equation}
+The change in the reward has magnitude at most
+$\lambda(d-1)\delta$ by the orthogonality and the norm
+of the label matrix.
+
+For both the list of eigenvalues of $\bigoplus_i B_i^2$
+and the list for $T'$, the ordered entries are bounded
+above by the corresponding old entries. For the former
+use interlacing on each $A_i$ followed by squaring
+nonnegative eigenvalues, and for the latter use
+$T'\le PTP$. The sum of decreases in each list equals
+$\delta$. The entropy change for a list of length $m$
+is therefore bounded in absolute value by
+$\delta\log(e m/\delta)$. Indeed the change for decreasing
+one entry by $y$ in $[0,1]$ has magnitude at most
+$y\log(e/y)$ by concavity and the endpoint bounds, and
+we sum using concavity again. Since $F(B)\le (1-\delta)g_h$
+and $g_h\ge0$, we conclude
+\begin{equation}\label{e:trunc}
+          g_r-g_h\le C\delta\log(e ds/\delta)
+                              \le (ds)^C b\ell^2 .
+\end{equation}
+For the last estimate use \eqref{e:mass}, monotonicity
+of the bound in $\delta$ and $2sK b\ell\ge b$.
+
+Put $\Delta_r=g-g_r>0$ by Lemma~\ref{l:kernel} and
+$L_r=\max\{1,\log(1/\Delta_r)\}$. The sequence $L_r$
+is nondecreasing. We claim that when $h\ge1$,
+\begin{equation}\label{e:recur}
+       L_r\le 3L_h+C\log(ds)+C\log(2+L_h).
+\end{equation}
+In fact $\Delta_h=\Delta_r+g_r-g_h$. If
+$\Delta_r\ge\Delta_h/2$ the claim follows immediately.
+Otherwise \eqref{e:trunc} implies
+\[
+          \ell\le L_h+C\log(ds)+2\log\ell+C .
+\]
+First absorb $2\log\ell$ at the expense of a factor two
+and an absolute additive constant to bound $\ell$ by
+$O(L_h+\log(ds))$. Substitute this into the log term,
+then apply \eqref{e:gain} to obtain \eqref{e:recur}.
+If $h=0$, then $1/s\le t_1\le Kb\ell$ by
+\eqref{e:tail}. Thus $\ell=O(\log(ds))$ and
+\eqref{e:gain} gives $L_r=O(\log(ds))$ in this case.
+
+For $j\ge0$ put $H_j=\max_{1\le r<d^{j+1}} L_r$.
+Since $s\le r$ we have $H_0\le C\log d$ and
+\[
+      H_j\le3H_{j-1}+C(j+2)\log d+C\log(2+H_{j-1})
+                       \qquad(j\ge1).
+\]
+First use $\log(2+x)\le 2+x$ to obtain
+$H_j\le C_1^{j+1}\log d$ for a fixed $C_1$.
+Thus the log term is $O((j+2)\log d)$. Divide
+by $3^j$ and sum the resulting convergent majorant to
+obtain $H_j\le C 3^j\log d$. For $d^j\le r<d^{j+1}$
+this gives
+\[
+                   L_r\le C r^{\pow}\log d .
+\]
+Taking $r=(d+1)D$ in \eqref{e:target} proves
+Theorem~\ref{t:main}, since $(d+1)^{\pow}$ is bounded
+absolutely.
+
+\section{Classical side information and the bottleneck}\label{s:bottleneck}
+
+In fact the same proof gives \eqref{e:main} without
+any cost for classical storage. If the memory is
+classical on a flag and its quantum part in each
+branch has dimension at most $D$, the extension is a
+direct sum of positive block matrices $Y^{(a)}$ on
+the correlated space and the respective quantum parts.
+The functional $\val$ is additive on these direct sums.
+By Lemma~\ref{l:reduction} it is at most
+$\sum_a(\tr Y^{(a)}) g_{(d+1)D}=g_{(d+1)D}$.
+The branch inputs can vary, including in their diagonals
+and phases. This is one reason to allow the coherence
+to vary during optimization. The argument also works
+whenever the extension can be stored and recovered
+exactly using such a flag and memory, with an encoding
+that preserves the conditional objective or decreases
+it. For instance, exact recovery on the full extension
+suffices since both mutual informations in
+$I(A:B\mid E)=I(A:BE)-I(A:E)$ are then preserved.
+
+Consider a uniform source of $d$ pure states
+$\ket{z_i}$ on $Z$ with pairwise inner product $u$
+for distinct indices. Use the purification
+\[
+          d^{-1/2}\sum_i\ket{ii}_{AB}\ket{z_i}_Z .
+\]
+Its $AB$ state is $\rho_u$. With the convention of
+\cite[Appendix G]{Wolff} a channel $Z\to E$ has cost
+$I(AB:E)$ and relevance $I(A:E)$. Write $J$ for the
+supremum relevance at cost at most $S(Z)$, with arbitrary
+finite output.
+
+\begin{corollary}
+We have $J=\log d-\Es(\rho_u)$. If the output is an
+arbitrary finite classical flag with a quantum system
+of dimension at most $D$ per flag value, then every
+eligible channel satisfies
+\[
+                 J-I(A:E)\ \ge\ \exp(-C_u(\log d) D^{\pow}).
+\]
+\end{corollary}
+\begin{proof}
+The two classical-output marginals $AE,BE$ coincide
+after relabeling $A,B$. Thus
+\[
+    I(A:B\mid E)
+           =2\log d-S(Z)+I(AB:E)-2I(A:E).
+\]
+At the specified budget this gives
+$I(A:E)\le\log d-\tfrac12 I(A:B\mid E)$.
+The quantitative claim follows from the flag argument
+once we know the equality for $J$.
+
+Every extension comes from a channel on $Z$ by
+purification. In an isometric dilation with complementary
+output $F$, $I(AB:E)+I(AB:F)=2S(Z)$ by purity, and
+$I(A:B\mid F)=I(A:B\mid E)$. Output either $E$ or
+$F$ with probability one half each and include the
+choice as a classical flag. This attains cost $S(Z)$
+with the same conditional information. Take the limit
+over extensions to get the formula, as in
+\cite[Proposition 20]{Wolff} and \cite[Section 6]{Weak}.
+\end{proof}
+
+\paragraph{Checks.}
+The companion script \path{squashing_memory_check.py}
+checks the finite linear algebra of the reduction, kernel
+perturbation and truncation. The estimates in the dimension
+recurrence are analytic.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{CW} M. Christandl and A. Winter,
+\emph{Squashed entanglement. An additive entanglement measure},
+J. Math. Phys. \textbf{45} (2004), 829--840.
+\bibitem{AS} R. G. Ahmed and G. Smith,
+\emph{No cardinality bound for squashed entanglement},
+\href{https://arxiv.org/abs/2609.14031v2}{arXiv:2609.14031v2}.
+\bibitem{Weak} Companion manuscript
+\path{../clocks/coherence.tex}, \emph{The entropy of weak coherence}.
+\bibitem{Wolff} L. H. Wolff, M. Christandl, B. Durhuus,
+C. Hirche and A. Winter, \emph{Incompressible quantum information},
+\href{https://arxiv.org/abs/2611.28361v1}{arXiv:2611.28361v1}.
+\end{thebibliography}
+\end{document}

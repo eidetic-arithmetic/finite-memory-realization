@@ -1,0 +1,664 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.95in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,allcolors=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle #1|}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cp}{\mathrm{cp}}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\ppt}{\mathrm{PPT}}
+\newcommand{\ea}{\mathrm{EA}}
+\setlength{\emergencystretch}{1em}
+\newcommand{\Es}{E_{\rm sq}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\Gain}{\mathcal G}
+\newcommand{\sgn}{\operatorname{sgn}}
+\title{Squashing a dephased Bell pair\\[3pt]
+\large An exact formula from anticommuting reflections}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-2em}
+\begin{abstract}
+We reduce squashed entanglement of every dephased Bell
+pair to maximization of an explicit strictly concave
+integral over probability measures of prescribed mean
+on the unit interval. At coherence $2/\pi$ the maximizing
+measure is the law of the cosine of a uniform angle
+on a quarter circle and the squashed entanglement is
+exactly half a bit.
+The proof mixes anticommuting reflections by orthogonal
+transformations. The entropy gain of dephasing along one
+mixed direction is at least the original gain. In the
+limit it is the entropy gain for a finite fermionic
+Gaussian system. We justify convergence through a
+probability distribution of relative eigenvalue ratios,
+without any uniform lower bound on the small eigenvalues
+of tensor powers. The comparison is attainable for
+every finite spectral law and gives uniform finite
+memory bounds for approximation.
+\end{abstract}
+
+\section{A formula and an exact value}
+
+For $0\le t\le1$ write
+\[
+     \rho_t=\frac12\big(\ket{00}\bra{00}+\ket{11}\bra{11}
+                      +t\ket{00}\bra{11}+t\ket{11}\bra{00}\big).
+\]
+Use natural logarithms and denote Shannon entropy by $H$.
+For a bipartite state $\rho_{AB}$
+its squashed entanglement \cite{CW} is
+\[
+ \Es(\rho_{AB})=\frac12\inf_{\omega_{ABE}}
+         (S(AE)+S(BE)-S(E)-S(ABE))_\omega ,
+                         \qquad \omega_{AB}=\rho_{AB}.
+\]
+Here $S$ is von Neumann entropy and the infimum allows
+all finite memory dimensions. Ahmed and Smith \cite{AS}
+prove that no finite memory attains the infimum on
+$\rho_t$ for $0<t<1$. The same issue occurs for an
+information bottleneck with a binary pure-state source
+\cite[Appendix G]{Wolff}.
+
+Let $\cP_t$ consist of the probability measures on
+$[0,1]$ with mean $t$. For any such measure write
+\begin{align}
+      G_\mu(y)&=\int_{[0,1]}\frac{d\mu(s)}{1-y^2+y^2s^2},
+               &&0<y<1, \label{e:st}\\
+      \Psi(\mu)&=\frac12\int_0^1
+                          \log G_\mu(y)\,\frac{dy}{y^2}.
+                                                       \label{e:psi}
+\end{align}
+
+\begin{theorem}\label{t:main}
+For every $t\in[0,1]$,
+\begin{equation}\label{e:answer}
+       \Es(\rho_t)=\log 2-\max_{\mu\in\cP_t}\Psi(\mu).
+\end{equation}
+The maximizing measure exists and is unique. Every
+measure in $\cP_t$ on $m$ points gives an extension
+of memory dimension $2^m$ with objective
+$\log 2-\Psi(\mu)$.
+\end{theorem}
+
+\begin{theorem}\label{t:arc}
+The following bound holds on the entire family,
+with equality exactly at $t=2/\pi$,
+\[
+        \Es(\rho_t)\ \ge\
+             \frac{\log 2}{2}+\frac\pi4(t-2/\pi).
+\]
+In particular $\Es(\rho_{2/\pi})=(\log 2)/2$.
+The unique maximizing measure at this point is the law
+of $\cos\theta$ for uniform $\theta\in[0,\pi/2]$.
+\end{theorem}
+
+For example, by Wolff et al.\ \cite[Proposition 20]{Wolff}
+the binary equiprobable pure-state information bottleneck
+of overlap $2/\pi$ has relevance exactly half a bit
+at cost equal to the entropy of the average input.
+Here cost is mutual information of the compressed system
+with the purifying reference and the classical label
+together. By \cite[Corollary 21]{Wolff} it is a
+supremum unattained in finite dimension.
+
+We first give a sharp inequality for dephasing by a
+reflection. The input to that inequality is an ordinary
+matrix. Its output is the scalar integral \eqref{e:psi}.
+Section~\ref{s:squash} transfers it to both complementary
+memories simultaneously.
+
+\section{Mixing anticommuting reflections}\label{s:mix}
+
+For a density matrix $R$ and a reflection $V=V^\dagger$,
+$V^2=I$, define
+\[
+       \cD_V(R)=\tfrac12(R+V R V),\qquad
+       \Gain(R,V)=S(\cD_V(R))-S(R)
+                           =D(R\Vert\cD_V(R)).
+\]
+The last equality follows by averaging against
+$\log\cD_V(R)$ on the support. With $r_i$ the
+eigenvalues of $R$ in an orthonormal eigenbasis,
+define a probability measure
+\begin{equation}\label{e:spectrum}
+   \mu_{R,V}=\sum_{i,j:\, r_i+r_j>0}
+        \frac{r_i+r_j}{2}|V_{ij}|^2
+                   \delta_{\,2\sqrt{r_i r_j}/(r_i+r_j)} .
+\end{equation}
+Its mass is one by unitarity, its mean is
+$\tr(\sqrt R V\sqrt R V)$, and it is independent
+of the choice of eigenbasis since sums between fixed
+eigenspaces are squared Hilbert--Schmidt norms.
+
+\begin{theorem}\label{t:gain}
+For any finite-dimensional $R,V$ as above,
+\[
+                       \Gain(R,V)\le\Psi(\mu_{R,V}).
+\]
+For every probability measure on $m$ points in $[0,1]$
+there is a pair $R,V$ of size $2^m$ giving this measure
+and attaining equality.
+\end{theorem}
+
+We prove the upper bound first for $R>0$. We may
+assume there is a reflection $P$ commuting with $R$
+and anticommuting with $V$. Indeed one can tensor
+$R$ with $I_2/2$, $V$ with the Pauli $X$ matrix and
+take $P=I\otimes Z$ with the Pauli $Z$ matrix, without
+changing either the measure or the gain.
+
+Set $R_n=R^{\otimes n}$ and introduce the
+Jordan--Wigner strings
+\[
+     V_j=P^{\otimes(j-1)}\otimes V\otimes I^{\otimes(n-j)},
+           \qquad W_n=n^{-1/2}\sum_{j=1}^n V_j .
+\]
+The $V_j$ are pairwise anticommuting reflections,
+so $W_n$ is a reflection too.
+
+\begin{lemma}\label{l:mix}
+For every power of two $n$,
+\[
+                     \Gain(R,V)\le\Gain(R_n,W_n).
+\]
+\end{lemma}
+\begin{proof}
+For any orthogonal real $n$ by $n$ matrix $O$, the
+linear combinations $W_i'=\sum_j O_{ij}V_j$ satisfy
+the same anticommutation relations. Dephasings by
+the $W_i'$ commute as maps, since the minus signs
+cancel in conjugation. Each dephasing is the orthogonal
+projection, for the Hilbert--Schmidt inner product,
+onto the commutant of its reflection. The product
+therefore projects onto the joint commutant, which
+is independent of $O$ by invertibility. For $O=I$,
+applying this product to $R_n$ gives
+$\cD_V(R)^{\otimes n}$, because both $R$ and
+$\cD_V(R)$ commute with $P$.
+
+Consequently the total entropy gain is always
+$n\Gain(R,V)$. Each successive gain is at most
+$\Gain(R_n,W_i')$ by data processing of relative
+entropy through all preceding dephasings, which
+commute with $\cD_{W_i'}$. Take $O$ to be a normalized
+Hadamard matrix, for instance a tensor power of the
+order-two one. Each $W_i'$ is then $W_n$ with some
+individual signs changed. These changes are implemented
+by conjugating by $P$ on the corresponding sites, which
+preserves $R_n$. The sum of the upper bounds is
+$n\Gain(R_n,W_n)$, proving the lemma.
+\end{proof}
+
+\section{The finite model}
+
+Write a finitely supported probability measure as
+$\mu=\sum_{\ell=1}^m w_\ell\delta_{s_\ell}$.
+Set $c_\ell=\sqrt{1-s_\ell^2}$ and form on $m$ qubits
+\begin{align}
+ R_*&=\bigotimes_{\ell=1}^m\frac{I+c_\ell Z}{2},
+     & W_*&=\sum_{\ell=1}^m\sqrt{w_\ell}\,\gamma_{2\ell-1},
+                                                        \label{e:model}\\
+ \gamma_{2\ell-1}&=Z_1\cdots Z_{\ell-1}X_\ell,
+     &\gamma_{2\ell}&=Z_1\cdots Z_{\ell-1}Y_\ell .\notag
+\end{align}
+Here $X,Y,Z$ are the usual Pauli matrices, $XY=\mathrm i Z$.
+The $\gamma$'s are Majorana operators,
+$\gamma_j\gamma_k+\gamma_k\gamma_j=2\delta_{jk}I$.
+In particular $W_*$ is a reflection. Each summand
+flips a different bit, so their matrix entry supports
+are disjoint in this eigenbasis of $R_*$. For a flip
+of bit $\ell$ the spectral parameter in
+\eqref{e:spectrum} equals $s_\ell$ whenever the
+combined eigenvalue weight is positive. Thus
+$\mu_{R_*,W_*}=\mu$.
+
+\paragraph{Products in the model.}
+For $R_*>0$, conjugation by $R_*^z$ preserves the
+complex span of the Majorana operators for every
+real $z$. In fact $(\gamma_{2\ell-1}\pm\mathrm i
+\gamma_{2\ell})/2$ are eigenvectors for conjugation
+by $R_*$, with eigenvalues
+$(1+c_\ell)/(1-c_\ell)$ and its reciprocal. In this
+span, all even products satisfy the pairing rule
+\begin{equation}\label{e:wick}
+  \tr(R_* T_1\cdots T_{2b})
+      =\sum_{\pi}(-1)^{\operatorname{cr}(\pi)}
+                    \prod_{\{i,j\}\in\pi,\ i<j}
+                                  \tr(R_* T_i T_j).
+\end{equation}
+The sum is over pairings of the ordered positions,
+and $\operatorname{cr}$ counts crossings between
+pairs. To check it, take $T_1$ an eigenvector as
+above with eigenvalue $\lambda>0$. Move it to the
+right, using that all anticommutators in the span
+are scalars. The term at the right end gives minus
+$\lambda^{-1}$ times the original trace by cyclicity.
+Thus
+\[
+  (1+\lambda^{-1})\tr(R_*T_1\cdots T_{2b})
+   =\sum_{j=2}^{2b}(-1)^j\{T_1,T_j\}
+               \tr(R_* T_2\cdots\widehat T_j\cdots T_{2b}),
+\]
+identifying scalar operators with their coefficients.
+At length two the ratio
+$\{T_1,T_j\}/(1+\lambda^{-1})$ is the two-point
+expectation. Induction and linearity now give
+\eqref{e:wick}, since the sign for the first pair
+is the parity of its intervening positions.
+Odd products have zero expectation by total parity
+$Z_1\cdots Z_m$. The pairing rule also holds at
+singular $R_*$ by continuity.
+
+\begin{lemma}\label{l:model}
+For the pair \eqref{e:model}, $\Gain(R_*,W_*)=\Psi(\mu)$.
+\end{lemma}
+\begin{proof}
+Write the two-point matrix as
+$\tr(R_*\gamma_j\gamma_k)=\delta_{jk}+\mathrm i K_{jk}$.
+Here $K$ is real skew-symmetric with blocks
+$\left(\begin{smallmatrix}0&c_\ell\\-c_\ell&0\end{smallmatrix}\right)$
+by \eqref{e:model}. Write $v$ for the unit coefficient
+vector of $W_*$ and $\Pi=I-vv^{\mathsf T}$. After
+dephasing the pairing rule still holds, with
+$K'=\Pi K\Pi$ replacing $K$. Indeed choose real
+orthonormal Majorana directions beginning with
+$W_*$. Conjugation by $W_*$ fixes that direction
+and negates all the others. Among even monomials
+of distinct directions, the dephasing kills exactly
+those containing the first direction. This is
+precisely the rule with $K'$ in this basis. Odd
+monomials still have zero expectation. For distinct
+orthonormal directions the product equals its full
+antisymmetrization by anticommutation. Both the
+expectation and the paired formula using $\mathrm i K'$
+on such products therefore transform as alternating
+multilinear forms, so this calculation applies in
+every real orthonormal basis.
+
+Here are details of the entropy calculation. For a
+real skew matrix $L$ equal to $K$ or $K'$, take a
+real orthogonal normal form with blocks of the same
+shape and coefficients $b_\ell\in[0,1]$, possible
+since $\|L\|_{\op}\le1$. In the resulting Majorana
+directions $\gamma_j'$ the state is
+\[
+            2^{-m}\prod_{\ell=1}^m
+               (I-\mathrm i b_\ell
+                         \gamma_{2\ell-1}'\gamma_{2\ell}').
+\]
+Indeed the products of distinct Majorana operators,
+written in increasing order, form an orthogonal basis
+of matrices. Every nonempty product is traceless by
+conjugation by a suitable Majorana operator, one in
+the product for even length and one outside for odd
+length. This also gives orthogonality by cancellation.
+In this basis the displayed state gives the pairing
+expectations on every such product, since only complete
+blocks contribute. The $m$ commuting reflections
+$-\mathrm i\gamma_{2\ell-1}'\gamma_{2\ell}'$ have
+all sign patterns once, by expanding their joint
+spectral projections and taking traces. The entropy
+is therefore the sum of the binary entropies for
+probabilities $(1+b_\ell)/2$.
+
+These entropies satisfy, for $0\le b\le1$,
+\[
+   H((1+b)/2,(1-b)/2)
+       =\log2+\frac12\int_0^1
+                         \log(1-y^2 b^2)\,\frac{dy}{y^2}.
+\]
+Differentiate in $b$ on $(0,1)$ and use continuity
+at the endpoints. Since $\det(I+\mathrm i y L)$
+is the product of $1-y^2 b_\ell^2$, the entropy
+gain is the integral of one half the logarithm
+of the ratio of these determinants, against
+$dy/y^2$. In the basis beginning with $v$,
+the numerator is the principal minor obtained
+by removing the first row and column of the
+denominator matrix. Hence
+\[
+    \frac{\det(I+\mathrm i y K')}{\det(I+\mathrm i y K)}
+        = v^{\mathsf T}(I+\mathrm i y K)^{-1}v
+        = \sum_\ell\frac{w_\ell}{1-y^2 c_\ell^2}
+        =G_\mu(y).
+\]
+This proves the assertion.
+\end{proof}
+
+\section{Convergence of the entropy gain}
+
+We now return to fixed $R>0,V,P$ as in
+Section~\ref{s:mix}. Use the finite model with
+$\mu=\mu_{R,V}$, so $R_*>0$ as well.
+Write $V(z)=R^z V R^{-z}$ and use $W_n(z)$ and
+$W_*(z)$ for the analogous conjugates under $R_n$
+and $R_*$. These are not assumed self-adjoint for
+nonzero real $z$.
+
+\begin{lemma}\label{l:clt}
+For any fixed list of real numbers $z_1,\ldots,z_b$,
+\begin{equation}\label{e:clt}
+ \lim_{n\to\infty}\tr\big(R_n W_n(z_1)\cdots W_n(z_b)\big)
+        =\tr\big(R_* W_*(z_1)\cdots W_*(z_b)\big).
+\end{equation}
+\end{lemma}
+\begin{proof}
+First the two-point expectations $\tr R V(z)V(w)$
+depend only on the spectral measure \eqref{e:spectrum}
+and on $z,w$. In the eigenbasis they equal
+\[
+       \sum_{i,j}r_i |V_{ij}|^2(r_i/r_j)^{z-w}.
+\]
+Average with the sum having $i,j$ exchanged.
+For each pair put $q=\max(r_i,r_j)/\min(r_i,r_j)$.
+Its factor relative to the weight in \eqref{e:spectrum}
+is $(q^{1+z-w}+q^{w-z})/(1+q)$, a function of
+$2\sqrt q/(1+q)$ since $q\ge1$. Thus the two-point
+expectations agree with the model.
+
+Conjugating a string by $R_n^z$ simply replaces its
+single $V$ by $V(z)$, which is still odd under $P$.
+In expanding the left side of \eqref{e:clt}, terms
+are indexed by $b$ choices of sites and have an
+overall factor $n^{-b/2}$. Every site used an odd
+number of times gives zero trace by conjugation by
+$P$ at that site. For fixed $b$ and $z_i$ the
+absolute trace of each term before scaling is
+at most $\prod_i\|V(z_i)\|_{\op}$, independent
+of $n$. Thus only choices with every used site
+appearing exactly twice can contribute to the
+limit. For $b=2a$ each pairing has $n(n-1)\cdots
+(n-a+1)$ such assignments.
+
+Strings on distinct sites anticommute even after
+the indicated conjugations. Bringing the two strings
+of each pair together in their original order
+therefore gives the sign $(-1)^{\operatorname{cr}(\pi)}$.
+Each paired string product acts only on its own site
+since its preceding $P$ operators cancel. The trace
+factors into two-point expectations. The resulting
+limit is exactly \eqref{e:wick} for $W_*(z_i)$,
+which belong to the Majorana span. Odd lengths vanish
+on both sides.
+\end{proof}
+
+\paragraph{Why fixed moments suffice.}
+For positive definite density matrices $A,B$ with
+orthonormal eigenvectors $a_i,b_j$ and respective
+eigenvalues $\alpha_i,\beta_j$, define a random
+variable $Y$ with law
+\[
+                 \sum_{i,j}\alpha_i
+                   |\langle a_i,b_j\rangle|^2
+                        \delta_{\beta_j/\alpha_i}.
+\]
+This is the scalar relative modular spectral measure,
+using the reference $A$. Direct expansion gives
+\begin{equation}\label{e:mom}
+      \EE Y^k=\tr A^{1-k}B^k,\qquad
+      -\EE\log Y =D(A\Vert B).
+\end{equation}
+In particular $\EE Y=1$. When $B\ge A/2$,
+$\EE Y^{-1}=\tr A^2 B^{-1}\le2$ by inverse order.
+
+Apply \eqref{e:mom} to $A=R_n$, $B=\cD_{W_n}(R_n)$,
+and likewise to the finite model, writing $Y_n,Y_*$
+for the resulting variables.
+For $Q_n=(I+W_n(-1)W_n)/2$ we have
+$B=R_n Q_n$, so for any integer $k\ge1$,
+\[
+  \tr R_n^{1-k}B^k=
+    \tr R_n\big(R_n^{-(k-1)}Q_n R_n^{k-1}\big)
+              \cdots\big(R_n^{-1}Q_n R_n\big)Q_n .
+\]
+The right side is a finite linear combination of
+the moments in Lemma~\ref{l:clt}, since
+$R_n^{-j}Q_n R_n^j=(I+W_n(-j-1)W_n(-j))/2$.
+The same algebra holds in the finite model, proving
+convergence of all nonnegative integer moments of
+$Y_n$ to those of $Y_*$.
+
+To spell out the limit, the laws are tight on
+$[0,\infty)$ by the first moment. Along any weakly
+convergent subsequence, convergence of all moments
+to those of the subsequential limit follows by
+uniform integrability of each power using the bound
+on the next moment. The law of $Y_*$ has finite
+support, fixed independently of $n$. If $p$ is
+the polynomial with simple zeros precisely at those
+support points, the expectation of $p^2$ under the
+subsequential limit vanishes. Thus that limit has
+the same support constraint, and interpolation
+recovers all its weights uniquely. This proves weak
+convergence to $Y_*$. No estimate uniform in $k$
+on the conjugates in Lemma~\ref{l:clt} is required.
+Finally the logarithms are uniformly integrable:
+$\EE(Y_n+Y_n^{-1})\le3$ and $|\log y|/(y+y^{-1})$
+tends to zero at either end. Clipping the logarithm
+on a compact interval and then removing the clipping
+gives
+\[
+      \lim_{n\to\infty}\Gain(R_n,W_n)
+         =-\EE\log Y_*=\Gain(R_*,W_*)=\Psi(\mu_{R,V}).
+\]
+Lemmas~\ref{l:mix} and \ref{l:model} prove
+Theorem~\ref{t:gain} for positive definite $R$.
+For singular $R$, replace it by
+$(1-\delta)R+\delta I/\dim R$ and take $\delta\downarrow0$.
+The spectral measures converge weakly by
+\eqref{e:spectrum} in the common eigenbasis, since
+terms with two zero limiting eigenvalues have
+vanishing weights. The functional $\Psi$ is continuous
+for weak convergence: its integrand in \eqref{e:psi}
+is bounded between zero and the integrable function
+$-\log(1-y^2)/(2y^2)$. Thus entropy continuity gives
+the general upper bound, and Lemma~\ref{l:model}
+already gave attainment for every finite law.
+
+\section{From dephasing to the two memories}\label{s:squash}
+
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+Purify any extension of $\rho_t$ in the form
+\[
+          \frac{\ket{00}v_0+\ket{11}v_1}{\sqrt2},
+       \qquad v_i\in E\otimes F,\quad
+       \|v_i\|=1,\quad \langle v_0,v_1\rangle=t .
+\]
+The form follows from the support of $\rho_t$.
+Let $\sigma_i^Z$ denote the reduced state of $v_i$
+on $Z=E,F$ and put
+\[
+      J_Z=S\big((\sigma_0^Z+\sigma_1^Z)/2\big)
+              -\tfrac12\big(S(\sigma_0^Z)+S(\sigma_1^Z)\big).
+\]
+The objective of the extension is
+$\log2-(J_E+J_F)/2$. Indeed the $AE$ and $BE$
+states are classical on their first systems,
+$S(ABE)=S(F)$ and $S(\sigma_i^E)=S(\sigma_i^F)$.
+
+Apply Theorem~\ref{t:gain} on each memory to the
+pair
+\[
+   R_Z=\tfrac12(\sigma_0^Z\oplus\sigma_1^Z),\qquad
+   V=\begin{pmatrix}0&I\\I&0\end{pmatrix}.
+\]
+The gain is $J_Z$, and the law $\mu_Z=\mu_{R_Z,V}$
+has mean $t_Z=\tr(\sqrt{\sigma_0^Z}\sqrt{\sigma_1^Z})$.
+The two means satisfy
+\begin{equation}\label{e:affinity}
+                        t\le(t_E+t_F)/2.
+\end{equation}
+This is the matrix inequality used in \cite[Lemma 1]{AS}.
+Indeed in Schmidt decompositions
+$v_0=\sum_a\sqrt{p_a}e_a\otimes f_a$,
+$v_1=\sum_b\sqrt{q_b}e'_b\otimes f'_b$,
+bound the absolute product of the two overlaps
+$\langle e_a,e'_b\rangle,\langle f_a,f'_b\rangle$
+by half the sum of their squared moduli. The sums
+against $\sqrt{p_a q_b}$ are exactly the two means.
+
+The functional $\Psi$ is concave by the scalar
+logarithm. Thus $(J_E+J_F)/2$ is at most its value
+on $(\mu_E+\mu_F)/2$. If the mean exceeds $t$,
+scale the variable $s$ of this law by the ratio
+of $t$ to its mean. This can only increase $\Psi$
+by \eqref{e:st}. This proves the lower bound on
+$\Es$ in \eqref{e:answer}.
+
+Conversely, for any finite law of mean $t$, take the
+model of \eqref{e:model} and put
+$\sigma_0=R_*$, $\sigma_1=W_*R_* W_*$. Take $v_i$
+to be the vectorization of $\sqrt{\sigma_i}$
+on two copies of the model space. These unit
+vectors have inner product $t$ by \eqref{e:spectrum}.
+Their reduced states on the two memories are
+$\sigma_i$ and its transpose, so
+$J_E=J_F=\Gain(R_*,W_*)=\Psi(\mu)$. This gives
+the claimed extension.
+
+Finite laws of prescribed mean are weakly dense
+in $\cP_t$, by replacing each interval of a fine
+partition by its conditional mean whenever its mass
+is positive. The set $\cP_t$ is weakly compact, and
+$\Psi$ is continuous as already shown. Finally,
+equality in concavity for two distinct laws would
+require equality of $G_\mu(y)$ on $(0,1)$ by strict
+concavity of the logarithm and continuity. The series
+in $y^2$ then gives equality of every moment of
+$1-s^2$, determining the laws on the compact interval.
+Thus the maximum is unique.
+\end{proof}
+
+\section{An exposed point and approximation}
+
+Under $u=\sqrt{1-y^2}/y$ the functional takes the form
+\begin{equation}\label{e:u}
+   \Psi(\mu)=\frac12\int_0^\infty
+       \frac{u}{\sqrt{1+u^2}}\log\big((1+u^2)F_\mu(u)\big)\,du,
+     \qquad F_\mu(u)=\int\frac{d\mu(s)}{u^2+s^2}.
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{t:arc}]
+Let $\mu_*$ be the stated law, of mean $t_*=2/\pi$.
+Substituting the tangent of the angle in the integral
+gives
+\[
+       F_{\mu_*}(u)=\frac{2}{\pi}
+         \int_0^{\pi/2}\frac{d\theta}{u^2+\cos^2\theta}
+                      =\frac1{u\sqrt{1+u^2}}.
+\]
+Equivalently $G_{\mu_*}(y)=(1-y^2)^{-1/2}$.
+The entropy integral from Lemma~\ref{l:model} at
+$b=1$ gives $\Psi(\mu_*)=(\log2)/2$.
+
+Bound the logarithm in \eqref{e:u} by its tangent
+at the corresponding integrand for $\mu_*$. For
+$\mu\in\cP_t$ this gives
+\begin{align*}
+     \Psi(\mu)-\Psi(\mu_*)
+       &\le\frac12\int_0^\infty
+                      u^2\big(F_\mu(u)-F_{\mu_*}(u)\big)\,du\\
+       &=-\frac12\int_{[0,1]}\int_0^\infty
+               \frac{s^2}{u^2+s^2}\,du\,d(\mu-\mu_*)(s)
+        =-\frac\pi4(t-t_*).
+\end{align*}
+The change of order is allowed since the inner
+integral is $\pi s/2$ and the measures have equal mass.
+Equality requires identical transforms and hence
+identical laws as in the previous proof. The result
+now follows from Theorem~\ref{t:main}.
+\end{proof}
+
+\begin{corollary}\label{c:approx}
+Uniformly in $t$, an extension within $\eps$ of the
+infimum exists with memory dimension
+$\exp(O(\log^2(1/\eps)))$ for $0<\eps<1/2$.
+\end{corollary}
+\begin{proof}
+Let $k\ge1$ be an integer and put $\delta=2^{-k}$.
+Start with the maximizing measure $\mu$. Replace its
+part on $[0,\delta)$ by its conditional mean if nonempty.
+The corresponding $F$ in \eqref{e:u} changes pointwise
+by a factor between $(1+\delta^2/u^2)^{-1}$ and
+$1+\delta^2/u^2$, since the integrand on that part
+varies by at most this factor. The absolute change
+in $\Psi$ is therefore $O(\delta^2(1+\log(1/\delta)))$.
+Indeed on $[0,\delta]$ integrate
+$u\log(1+\delta^2/u^2)$ by rescaling. On $[\delta,1]$
+use $\delta^2/u$ as a bound and on $[1,\infty)$ use
+$\delta^2/u^2$.
+
+Partition $[\delta,1]$ into $k$ dyadic intervals,
+assigning endpoints only once. On each interval with
+positive mass and closure $[a,2a]$, replace the
+conditional law by one on at most $2k+1$ points in
+the closure matching the first $2k$ moments of $s$.
+This is possible by the convex hull theorem in
+$\mathbb R^{2k}$ applied to the compact moment curve.
+Mean and mass are preserved. To bound the effect on
+$F$, expand
+\[
+    \frac{1}{u^2+s^2}
+     =\frac{1}{u^2+5a^2/2}\cdot
+              \frac{1}{1+z},\qquad
+        z=\frac{s^2-5a^2/2}{u^2+5a^2/2}.
+\]
+The first $k+1$ geometric terms integrate identically
+under both laws. The remainder relative to the
+integrand has absolute value $|z|^{k+1}$, which is
+bounded by $(3/5)^k\min(1,2/u^2)$ since $a\le1$.
+Thus the absolute change of $F$ is at most this
+last factor times the sum of the old and new $F$.
+The absolute change of $\log F$ is at most a constant
+times the factor, by taking the logarithm of the ratio.
+Integrating in \eqref{e:u} gives a cost $O((3/5)^k)$.
+The resulting measure has $O(k^2)$ atoms. Taking
+$k$ a sufficiently large multiple of $\log(1/\eps)$
+and applying Theorem~\ref{t:main} proves the claim.
+\end{proof}
+
+\paragraph{Checks.}
+The script \path{majorana_check.py} verifies finite
+instances of the invariance under mixing, the signs of
+the pairing limit, the relative moments and the
+determinant formula. The limiting arguments use
+the bounds above.
+
+\begin{thebibliography}{9}
+\bibitem{CW} M.~Christandl and A.~Winter,
+“Squashed entanglement”: An additive entanglement measure,
+\emph{J. Math. Phys.} \textbf{45} (2004), 829--840.
+\bibitem{AS} R.~G.~Ahmed and G.~Smith,
+No cardinality bound for squashed entanglement,
+\href{https://arxiv.org/abs/2609.14031v2}{arXiv:2609.14031v2}.
+\bibitem{Wolff} L.~H.~Wolff, M.~Christandl, B.~Durhuus,
+C.~Hirche and A.~Winter,
+Incompressible quantum information,
+\href{https://arxiv.org/abs/2611.28361v1}{arXiv:2611.28361v1}.
+\end{thebibliography}
+\end{document}

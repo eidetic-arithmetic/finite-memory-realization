@@ -1,0 +1,760 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.97in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,allcolors=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\F}{\mathbb F}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Sep}{\operatorname{Sep}}
+\newcommand{\psdr}{\operatorname{rank}_{\rm psd}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\setlength{\emergencystretch}{1em}
+\newcommand{\bra}[1]{\langle #1|}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\K}{\mathbf K}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\tail}{\mathcal T}
+\DeclareMathOperator{\sech}{sech}
+\title{Optimal energy density at bounded matrix product bond\\[3pt]
+\large Both phases and the critical point of the transverse Ising chain}
+\author{Jason Gray mathematics programme}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\vspace{-1.6em}
+\begin{abstract}
+We determine the leading asymptotic energy error of the best
+matrix product states for the transverse Ising chain, taking
+the thermodynamic limit before the bond dimension $D$ tends
+to infinity. In either gapped phase the log error is
+asymptotic to $-6a(\log D)^2/\pi^2$ with $a$ the elliptic
+spacing parameter. At criticality, combining our upper
+bound with the multiscale lower bound in the companion
+paper gives $D^{-24/(1+\sqrt{48})+o(1)}$. The exponent
+differs from the energy prediction of finite entanglement
+scaling. The upper bound uses an ensemble of matrix product
+states from measurements at all virtual bonds. Each local
+energy term sees just one measurement. For any bounded
+nearest-neighbor Hamiltonian in one dimension the resulting
+energy loss is at most a constant times the sum of the
+discarded Schmidt probabilities with one logarithm.
+We also prove two-sided bounds by the half-line Schmidt
+tail for gapped quadratic chains.
+\end{abstract}
+
+\section{The variational problem}
+
+For $g>0$ define
+\[
+   H_n(g)=-\sum_{j=1}^{n-1}Z_j Z_{j+1}-g\sum_{j=1}^n X_j,
+   \qquad p(g)=\frac1{2\pi}\int_0^{2\pi}|g-\ee^{\ii u}|\,du .
+\]
+Here $X,Z$ are Pauli matrices. The ground energy per
+site tends to $-p(g)$. Write $\mathcal M_{n,D}$ for
+the unit vectors with Schmidt rank at most $D$ at
+every prefix cut. Equivalently, these are the open
+boundary matrix product states of bond at most $D$.
+We allow all site tensors to vary separately. Put
+\begin{equation}\label{e:problem}
+    e_g(D)=\lim_{n\to\infty}\left(
+       p(g)+\frac1n\min_{\psi\in\mathcal M_{n,D}}
+                          \av{\psi,H_n(g)\psi}\right).
+\end{equation}
+The limit exists. Concatenating two vectors costs
+at most one in energy at the join, so the minima
+plus one are subadditive. The same argument works
+for any translation-invariant finite-range interaction
+using a fixed boundary constant. Allowing convex
+mixtures in the minimum does not change it.
+
+\begin{theorem}\label{t:main}
+For fixed $g\ne1$, let $r=\min(g,1/g)$ and
+\[
+    a=\pi\,\frac{\K(\sqrt{1-r^2})}{\K(r)},\qquad
+    \K(r)=\int_0^{\pi/2}(1-r^2\sin^2 u)^{-1/2}\,du.
+\]
+Then
+\begin{equation}\label{e:gap}
+      \lim_{D\to\infty}\frac{\log(1/e_g(D))}{(\log D)^2}
+                              =\frac{6a}{\pi^2}.
+\end{equation}
+At the critical point,
+\begin{equation}\label{e:crit}
+      \lim_{D\to\infty}\frac{\log(1/e_1(D))}{\log D}
+                              =\frac{24}{1+\sqrt{48}}.
+\end{equation}
+\end{theorem}
+
+The lower bound on $e_1(D)$ in \eqref{e:crit} is
+the main theorem of \cite{Rare}, which holds even for
+mixed states of Schmidt number at most $D^2$ across
+every interval. Its proof in Sections 2--5 of that
+paper is independent of the upper bound here. We prove the other
+three bounds here. The upper bounds are existence
+statements for pure vectors. No assumption is made
+about a numerical optimization procedure or its
+convergence.
+
+
+\paragraph{Comparison with finite entanglement scaling.}
+In \cite[(8)--(10)]{Pollmann}, the predicted energy
+error is the sum of a term of order $\xi^{-2}$ and
+one proportional to a discarded probability divided
+by $\xi$. The optimized length is predicted to scale
+as $D^\kappa$, with
+$\kappa=6/(c(1+\sqrt{12/c}))$ at central charge $c$.
+For $c=1/2$ the resulting energy exponent is
+$2\kappa=24/(1+\sqrt{24})$, strictly larger than
+\eqref{e:crit}. The contradiction is with the
+asymptotic energy law. We do not determine a
+transfer matrix correlation length, or the accuracy
+of a fit over any finite range of $D$.
+
+The lower bound includes the energy densities of the
+usual infinite matrix product states with bond at most
+$D$. Indeed on any finite interval with positive left
+and right boundary matrices their local density is a
+mixture of pure open states of that bond, by decomposing
+each boundary matrix into rank-one terms. This covers
+the canonical infinite-chain construction, including
+finite unit cells. Conversely every finite trial vector
+can be repeated in independent blocks, at cost at most
+one per join. Thus \eqref{e:problem} is also the infimum
+when arbitrary finite periods are allowed. Our upper
+bound does not require a prescribed unit cell.
+
+\section{A rounding bound for any ground state}
+
+Let $H$ have one term on each consecutive pair and
+one at each site, all self-adjoint of norm at most $J$.
+Let $\psi$ be any pure ground state, with energy $E$.
+Write
+\[
+     \tau_j(D)=\sum_{k>D}p_{j,k}
+\]
+for the tail of the squared Schmidt coefficients
+in decreasing order at cut $j$. Set
+$\ell(x)=x\log(\ee/x)$ on $[0,1]$, with $\ell(0)=0$.
+
+\begin{theorem}\label{t:round}
+There is an ensemble of pure matrix product states of
+bond at most $D$ that has all the same one-site
+marginals on average as $\psi$. Its mean energy is at
+most
+\[
+                        E+C_J\sum_{j=1}^{n-1}\ell(\tau_j(D)).
+\]
+The constant is independent of length, spectral gap and
+local dimensions. One member satisfies this energy bound.
+\end{theorem}
+
+Compare the ensemble argument of Huang \cite[Theorem 2]{Huang}
+for local approximation via a matrix product operator.
+The estimate here uses the ground-state equation for
+the sum of the energy terms. In particular the bound
+is linear in the discarded mass up to a logarithm,
+even without a gap. We include the elementary local
+energy estimate used in this step. See \cite{AKL}
+for general energy distribution bounds.
+
+
+\begin{lemma}\label{l:exp}
+At any cut write $H=H_L+H_R+h$, with just the crossing
+term $h$ omitted from $H_L+H_R$. Set
+$G_L=H_L-\min H_L$, $G_R=H_R-\min H_R$. There are
+$t>0$ and $C<\infty$ depending only on $J$ such that
+\[
+                \av{\psi,\ee^{t(G_L+G_R)}\psi}\le C .
+\]
+\end{lemma}
+\begin{proof}
+Put $H_0=H_L+H_R$. For $s\ge0$ small,
+$\|\ee^{sH_0}h\ee^{-sH_0}\|_{\op}\le C_J$.
+Indeed the $k$-fold commutator with $H_0$ is supported
+within $k$ sites of the initial pair. At the next
+commutator only $O(k+1)$ local terms can contribute.
+The norm of the $k$-fold commutator is therefore at
+most $J(CJ)^k k!$ for an absolute $C$. Use the
+exponential series. Differentiating
+$U(s)=\ee^{sH_0}\ee^{-sH}$ gives
+$U'=-(\ee^{sH_0}h\ee^{-sH_0})U$, so $\|U(s)\|_{\op}$
+is uniformly bounded at a fixed small positive $s$.
+Now apply $U(s)$ to $\psi$ and use
+$|E-\min H_0|\le J$. Taking $t=2s$ proves the result.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:round}]
+Use successive right Schmidt bases. At cut $j$ write
+$\psi=\sum_k\sqrt{p_{j,k}}\,l_{j,k}\otimes r_{j,k}$
+using only positive coefficients. Expanding $r_{j-1,k}$
+in the site basis at $j$ and the basis $r_{j,a}$
+on its right defines an isometry from the virtual
+space at cut $j-1$ to site $j$ and the next virtual
+space. This expansion exists by inclusion of marginal
+supports under partial trace. The two end virtual
+spaces have dimension one and these isometries
+generate $\psi$ from left to right.
+
+After each isometry except the last, measure the new
+virtual space by the partition of its Schmidt basis
+into the first $D$ indices as one block, and singletons
+for all other indices. Every fixed string of outcomes
+of positive probability gives a pure state of bond
+at most $D$, since the projector on each internal
+index has rank at most $D$. These normalized states
+with their probabilities give the ensemble.
+
+If outcomes are forgotten, the virtual input to
+each isometry is unchanged, since the unmeasured
+virtual marginals are diagonal in the measured bases.
+This follows successively from the left end.
+Operations after any specified output sites can be
+dropped when computing their marginals by trace
+preservation. Thus every one-site marginal is
+unchanged. The average two-site marginal at $j,j+1$
+is exactly the one obtained by measuring just the
+bond between these sites in the original state.
+In particular there is no error accumulation in a
+single term.
+
+At one cut separate the tail vector $\phi$ in the
+Schmidt sum, with squared norm $\tau=\tau_j(D)$.
+The case $\tau=0$ is immediate. The measurement
+separating $\phi$ from the rest changes only the
+crossing energy, as both marginals are fixed. Its
+energy increase is exactly
+\begin{equation}\label{e:stationary}
+  -2\Re\av{\phi,H(\psi-\phi)}
+      =2\av{\phi,(H-E)\phi}
+      \le2\av{\phi,(G_L+G_R)\phi}+4J\tau .
+\end{equation}
+Both reductions of $\ket\phi\bra\phi$ are bounded
+in positive order by the original reductions.
+Hence by Jensen's inequality and Lemma~\ref{l:exp},
+\[
+     \av{\phi,G_L\phi}\le \frac{\tau}{t}
+          \log\frac{\av{\phi,\ee^{tG_L}\phi}}\tau
+                         \le\frac{\tau}{t}\log(C/\tau)
+\]
+and likewise on the right. Further separation of
+the tail into singletons changes the crossing energy
+by at most $2J\tau$. Sum over the cuts and select
+a member of energy no larger than the average.
+\end{proof}
+
+
+\section{A two-sided comparison for gapped quadratic chains}
+
+We next show that the Schmidt tail in the preceding
+bound also gives a lower bound up to logarithmic
+factors and a constant rescaling of the bond.
+This holds well beyond the Ising chain.
+
+\paragraph{Assumptions.}
+There are $m$ fermion modes per cell, or $2m$
+Majorana coordinates. The corresponding spin
+dimension is $2^m$. Use the Jordan--Wigner convention
+of \cite[Section 4]{Cuts} in cell order. Take a
+translation-invariant real skew matrix $A$ of finite
+range on $\ell^2(\ZZ,\R^{2m})$, with $|A|\ge\Delta I$
+for some $\Delta>0$, where $|A|=(A^\top A)^{1/2}$.
+On $n$ cells take
+\[
+ H_n=\frac{\ii}4\sum_{r,s}(A_n)_{rs}\gamma_r\gamma_s ,
+       \qquad A_n=P_n A P_n ,
+\]
+with $P_n$ restriction to the cells $1,\ldots,n$,
+viewed as an orthogonal projection. This is a local
+spin Hamiltonian since strings cancel outside the
+interval between the two coordinates. Its bulk
+ground energy per cell is
+\[
+       e_\infty=-\tfrac14\tr_{\rm cell}|A| ,
+\]
+the trace here summing the diagonal entries at
+one cell. Indeed the finite ground energy is
+$-\tr|A_n|/4$ by two-plane form. Replacing $A_n$
+by its periodic version costs bounded trace norm
+for $n$ large, and the Fourier sum gives the integral
+for the bulk value. Define $e(D)$ as in
+\eqref{e:problem} with $-e_\infty$ in place of $p(g)$.
+
+\paragraph{The tail used for both bounds.}
+Let $J=-A|A|^{-1}$ and split the full line at a
+cell boundary into $L,R$. The crossing block
+$B=J_{LR}$ decays exponentially away from the cut.
+For example approximate $x^{-1/2}$ geometrically
+on $[\Delta^2,\|A\|_{\op}^2]$ by the binomial
+series centered at the upper endpoint. A degree
+$k$ polynomial in $A$ has range $O(k)$.
+Consequently truncating $B$ to distance $k$
+from the cut has Hilbert--Schmidt error at most
+$C\ee^{-c k}$ and rank $O(k)$. In particular its
+singular values decay exponentially.
+
+Every singular value $s$ of $B$ strictly between
+zero and one occurs with even multiplicity. Indeed
+$BB^\top=I+J_{LL}^2$ and $J_{LL}/\sqrt{1-s^2}$
+is an orthogonal complex structure on that eigenspace
+of $BB^\top$. Take one representative $s_j$ from
+each pair with multiplicity, in decreasing order.
+Define the independent occupation law by
+\begin{equation}\label{e:occupation}
+      q_j=\frac{1-\sqrt{1-s_j^2}}2,\qquad
+      \Pr(j\text{ occupied})=q_j.
+\end{equation}
+We omit the finite multiplicity at one. This costs
+only a constant factor in rank. Since $\sum q_j<\infty$,
+the law is supported on finite subsets. Let $\tail(D)$
+be its mass outside its $D$ most probable outcomes,
+using zero if there are fewer.
+
+\begin{theorem}\label{t:quadratic}
+There exist $C<\infty$ and an integer $K\ge1$
+depending only on the fixed quadratic chain such that
+\begin{equation}\label{e:compare}
+ \begin{split}
+   e(KD)&\le C\,\ell(\tail(D)),\\
+   \tail(D)&\le C\,\ell(e(D))\qquad\text{when }e(D)\le 1/2 .
+ \end{split}
+\end{equation}
+The first bound can use $K,C$ uniform for fixed range,
+fixed mode count and bounded interaction coefficients,
+without any uniform lower bound on $\Delta$.
+\end{theorem}
+
+
+\subsection{Upper bound and end effects}
+
+Choose a pure Gaussian ground state with covariance
+$J_n$. On the support of $A_n$ it equals
+$-A_n|A_n|^{-1}$, and on the kernel choose any
+orthogonal complex structure. This is possible since
+the kernel is even dimensional. By the two-plane and
+pairing argument of \cite[Section 4]{Cuts}, the
+squared Schmidt coefficients at a cut are a product
+law as in \eqref{e:occupation}, now taking the
+singular values of $(J_n)_{LR}$ in pairs, including
+those at one. Pure extra modes can be ignored. This
+also follows immediately by putting the restricted
+covariance into real skew blocks, since the associated
+$s$ is the square root of one minus the squared
+block entry.
+
+The number of eigenvalues of $|A_n|$ below
+$\Delta/2$ is bounded by a constant $b$ depending
+only on the range and mode count. In fact on the
+finite space
+\[
+       |A_n|^2=P_n |A|^2 P_n
+                 -((I-P_n)A P_n)^\top ((I-P_n)A P_n),
+\]
+and the subtracted term has uniformly bounded rank.
+Replace $J_n$ by $F_n=-A_n f(|A_n|^2)$, where
+$f$ is smooth on the full bounded interval including
+zero and equals $x^{-1/2}$ for $x\ge\Delta^2/4$.
+The difference has rank at most $b$. As the distances
+of the cut to both ends tend to infinity,
+\[
+                       (F_n)_{LR}\to B
+                          \qquad\text{in Hilbert--Schmidt norm},
+\]
+identifying cut coordinates and padding by zeros.
+Indeed smooth functions on a compact interval have
+uniform polynomial approximations of degree $k$ with
+error $O_M(k^{-M})$ for each $M$. Apply a cosine
+substitution and truncate the Fourier series,
+using repeated integration by parts. Polynomial
+locality gives entrywise convergence at the cut
+and a summable bound for squared entries by choosing
+$M$ large. Constants in this convergence may depend
+on the gap.
+
+Write the singular values of $(F_n)_{LR}$ and $B$
+as $v_{n,i}$ and $v_i$ in decreasing order. They
+converge in $\ell^2$, by convergence term by term
+and convergence of squared norm sums. By the singular
+value minimax principle, the $(i+b)$th singular value
+of $(J_n)_{LR}$ is bounded by $v_{n,i}$. The
+multiplicity of one in $B$ is also bounded solely
+by the range and mode count. Indeed a vector $v$
+on the left with $J_{LL}v=0$ has $Jv$ supported
+on the right. The map $v\mapsto ((I-P_L)A v)$
+is injective on this subspace, since
+\[
+           |\av{Jv,A v}|=\av{v,|A|v}
+                                    \ge\Delta\|v\|^2 .
+\]
+Its rank is bounded by the number of coordinates
+within range of the cut. Call this bound $b'$.
+
+
+Ignore $k$ of the largest finite occupation parameters
+with $2k\ge b+b'$. Denote the remaining ones in
+decreasing order by $q_{n,j}'$, padding with zeros.
+Then
+\[
+                     \sum_j(q_{n,j}'-q_j)_+\to0 .
+\]
+Indeed the $j$th remaining paired singular value is
+at most $v_{n,2k+2j-b}$, with limiting bound
+$s_j$. Apply continuity of the probability in
+\eqref{e:occupation} on $[0,1]$, and use its bound
+by $s^2$ and $\ell^2$ convergence for the tails.
+Here $s_j,q_j$ may likewise be padded with zeros.
+
+Decreasing any occupation parameter in $[0,1/2]$
+can only increase the total mass of the most probable
+$D$ outcomes. Reversing the decrease is mixing with
+a bit flip, and the largest $D$ mass is convex and
+permutation invariant. This extends to infinitely
+many parameters by summability. Replacing the
+$q_{n,j}'$ by their minima with $q_j$ costs $o(1)$
+in total variation by independent coupling.
+Thus the Schmidt tail at rank $2^k D$ is at most
+$\tail(D)+o(1)$, with all ignored bit values restored.
+This estimate holds on any sequence of cuts tending
+away from the ends, hence in the limit of the average
+of $\ell$ of the tails by boundedness and continuity.
+
+To apply Theorem~\ref{t:round}, block a fixed number
+of cells if necessary so all terms are on sites or
+neighboring pairs. Reopening the blocks multiplies
+the bond bound by at most their fixed Hilbert space
+dimension. Apply the estimate along lengths divisible
+by the block size. The limit defining $e$ exists,
+so this proves the first inequality of
+\eqref{e:compare} with the claimed uniformity.
+\qed
+
+\subsection{Low energy forces the entangled modes}
+
+Here the trial vectors are arbitrary. We describe the
+localized modes explicitly to control the possible
+saving from non-Gaussian states.
+
+
+Take a pure trial state $\psi$ on $n$ cells of energy
+per cell at most $e_\infty+\epsilon$. Its covariance
+$\Gamma$ is real skew of norm at most one, as follows
+by positivity of the Gram matrix of the Majoranas
+applied to $\psi$, namely $I-\ii\Gamma$, and its
+conjugate. On the full line extend it by the exterior
+compression of $J$ with zero crossing terms,
+\[
+    \widetilde\Gamma=\Gamma\oplus (I-P_n)J(I-P_n),
+    \qquad T=I+\tfrac12(J\widetilde\Gamma+
+                                         \widetilde\Gamma J).
+\]
+Then $T$ is positive of finite rank, since $J^2=-I$,
+$\widetilde\Gamma-J$ has finite rank and $J$ and
+$\widetilde\Gamma$ are contractions. The gap gives
+\begin{align}
+   \Delta\,\tr T\le\tr |A|T
+     &=\tr A^\top(\widetilde\Gamma-J)
+       \le 4n\epsilon+C .\label{e:bulk}
+\end{align}
+Indeed $A^\top=|A|J$, commuting with $J$, and the
+skew product can be symmetrized in the trace.
+Within the chain $\tr A_n^\top\Gamma=4\av{H_n}$.
+The subtracted terms in rows of the chain are
+$\tr_{\rm cell} A^\top J$ per cell up to a bounded
+boundary error, and $A^\top J=-|A|$. Outside these
+rows only a bounded number of crossing terms
+remain, by finite range.
+
+\paragraph{The ideal four-dimensional spaces.}
+For each $s_j$ in \eqref{e:occupation}, choose
+orthonormal $v_1,v_2$ in the left eigenspace forming
+a plane for $J_{LL}$ and put $w_i=J_{RL}v_i/s_j$,
+$i=1,2$. The $w_i$ are orthonormal on the right.
+All the planes can be chosen orthogonal, including
+under repeated singular values. Each combined
+four-dimensional space is $J$-invariant. Indeed
+$J_{LR}w_i=-s_j v_i$ and
+$J_{RR}J_{RL}=-J_{RL}J_{LL}$. On any finite direct
+sum of these spaces the complex structure therefore
+specifies a pure Gaussian vector with left Schmidt
+probabilities the product of the corresponding
+pairs $(1-q_j,q_j)$. This uses the same two-plane
+calculation as above.
+
+\paragraph{A local test.}
+Fix $0<\delta<1/4$ and keep the spaces with
+$s_j\ge\delta$. Their number is $O(\log(\ee/\delta))$,
+and the sum of the omitted $q_j$ is
+$O(\delta^2\log(\ee/\delta))$. For the latter, bound
+the first $C\log(\ee/\delta)$ terms individually by
+$\delta^2$ when omitted and use exponential decay
+thereafter. The kept columns can be replaced by
+orthonormal columns supported within
+$k=\lceil C_1\log(\ee/\delta)\rceil$ cells of the
+cut, on the same respective sides, changing each
+by at most $\delta^3$ for $C_1$ sufficiently large.
+In fact $v_i=-B w_i/s_j$ and
+$w_i=-B^\top v_i/s_j$, so truncation costs at most
+$C\ee^{-ck}/\delta$ per vector. Correct the Gram
+matrix by its inverse square root separately on
+each side. Its distance from the identity in norm
+is at most the column count times a constant times
+the maximal truncation cost.
+
+
+Use all translates of these columns whose windows
+lie in the chain. Write $U$ for the isometry from
+the ideal coefficient space to the localized columns
+at a particular cut, and $J_0$ for the ideal
+complex structure. For each real coordinate vector
+$v$,
+\[
+              \|JUv-UJ_0v\|\le C\delta^3 .
+\]
+Here each ideal column is sent to a combination
+in its own four-dimensional space. Write
+$\gamma(y)=\sum_r y_r\gamma_r$ for a real column.
+In a two-plane basis of $J_0$, for one unit vector
+$v$ per plane, form the annihilator
+\[
+          b_v=\tfrac12\big(\gamma(Uv)+\ii\gamma(UJ_0 v)\big).
+\]
+The basis change can be done in each four-dimensional
+space so the preceding error bound remains valid.
+The number projections $b_v^\dagger b_v$ commute
+and their joint zero projection $Q$ tests the
+ideal pure Gaussian on the selected modes. Indeed
+on one plane with $(J_0)_{12}=1$ the zero condition
+means $\ii\gamma_1\gamma_2=1$.
+Consequently
+\[
+   1-\av Q\le\sum_v\av{b_v^\dagger b_v}
+       =\tfrac12\sum_v(1+\av{Uv,\Gamma UJ_0v})
+       \le \tfrac12 \tr(P_{\rm win} T)+ C k\delta^3 ,
+\]
+using the quadratic forms of $T$, its positivity
+and the projection $P_{\rm win}$ onto the whole
+window. On averaging in the cut, each cell occurs
+in at most $2k$ windows. Thus for $n$ sufficiently
+large there is a cut where
+\begin{equation}\label{e:test}
+       1-\av Q\le C k(\epsilon+1/n+\delta^3)
+\end{equation}
+by \eqref{e:bulk}.
+
+This is a test of ordinary spin Schmidt rank.
+Rotate the selected columns on either side separately
+into contiguous coordinates next to the cut, using
+a spare coordinate to make each rotation proper.
+One may enlarge the windows for this purpose by
+a fixed factor. A proper rotation is implemented by
+products of exponentials of two-Majorana products
+on that side, which have no spin strings outside
+it. In the resulting order the preceding strings
+cancel for every even operator on the selected
+modes. In particular $Q$ is a rank-one projection
+on their interval tensored with identity elsewhere,
+with the Schmidt probabilities just calculated.
+
+For Schmidt rank at most $D$, $\av Q$ is bounded by
+the sum of the $D$ largest probabilities in this
+finite product. In fact fixing a product basis
+outcome on all unused sites leaves a vector of
+rank at most $D$, and projecting either factor of
+the tested vector onto a subspace of dimension $D$
+captures at most this sum of probabilities. Sum
+over all outcomes. Restoring the omitted modes in
+their unoccupied state now gives
+\[
+       \tail(D)\le C k(\epsilon+1/n+\delta^3)
+                                     +C\delta^2\log(\ee/\delta).
+\]
+For $\epsilon>e(D)$ use the variational vectors for
+all sufficiently large $n$ and take $n\to\infty$.
+Take $\delta=\epsilon$ for small $\epsilon$, and
+then $\epsilon\downarrow e(D)$. For errors bounded
+away from zero enlarge the constant. This proves
+the second bound of Theorem~\ref{t:quadratic}.
+\qed
+
+
+\section{Fixed field away from criticality}
+
+For the Ising chain the odd-even block of $A$ is
+$-2(gI-S)$ with $S$ the bilateral shift. Thus
+$\Delta=2|g-1|$ works and the bounds of
+Theorem~\ref{t:quadratic} apply. By the half-line
+spectrum in \cite[Theorem 5.1]{Cuts}, the probabilities
+in \eqref{e:occupation} are
+\begin{equation}\label{e:thermal}
+     q_j=\frac{1}{1+\ee^{2a(j+\beta)}},
+ \qquad j\ge0,\quad j+\beta>0,\qquad
+      \beta=\begin{cases}0,&g<1,\\1/2,&g>1.\end{cases}
+\end{equation}
+This is the usual half-chain spacing, see also
+\cite[Section 3]{Eisler}. We specify the tail
+asymptotic to fix all factors of two.
+
+For a finite occupation set $F$ put
+$E(F)=2a\sum_{j\in F}(j+\beta)$. Its probability is
+$\ee^{-E(F)}/Z(1)$, where
+\[
+     Z(y)=\prod_{j+\beta>0}(1+\ee^{-2ay(j+\beta)})
+\]
+uses the index set in \eqref{e:thermal}. By the
+partition estimate \cite[Lemma 2.1]{Thermal},
+\[
+    \log\#\{F:E(F)\le L\}\sim
+                       \frac{\pi}{\sqrt{6a}}\sqrt L .
+\]
+Indeed $\log Z(y)\sim\pi^2/(24ay)$ as $y\to0$
+by Riemann summation. The upper bound minimizes
+$yL+\log Z(y)$, and the matching lower bound
+uses the tilted probability proportional to
+$\ee^{-y E(F)}$ with mean just below $L$ and
+variance $O(L^{3/2})$. Both moments follow by
+summing independent occupations as in the cited
+estimate.
+
+Consequently the energy $L_D$ of outcome number
+$D+1$ in descending order of probability satisfies
+$L_D\sim(6a/\pi^2)(\log D)^2$. We have
+\[
+   \frac{\ee^{-L_D}}{Z(1)}
+      \le \tail(D)
+      \le\frac{\ee^{-(1-y)L_D}Z(y)}{Z(1)}
+                                      \qquad(0<y<1).
+\]
+Choose $y=L_D^{-1/2}$. This proves
+$-\log\tail(D)\sim(6a/\pi^2)(\log D)^2$.
+The two inequalities \eqref{e:compare} give
+\eqref{e:gap}, since $\log(1/\ell(v))\sim\log(1/v)$
+as $v\to0$, and multiplication of $D$ by a fixed
+factor preserves the leading term. In particular
+the error is strictly positive at every fixed $D$.
+
+
+\section{The critical upper bound}
+
+We use an auxiliary field $g=1+\delta$, with
+$0<\delta<1/2$. Write $\tail_\delta$ for the product
+tail \eqref{e:thermal} there, and $L=\log(1/\delta)$.
+Apply the rounding ensemble at this field, evaluating
+its energy at field one. Since all one-site averages
+are preserved, the change in mean energy due to
+rounding is exactly the same at both fields.
+The finite ground-state transverse magnetization per
+site at $g$ converges to $p'(g)$. For instance it is
+a subgradient of the convex function $-\min H_n(g)/n$,
+so the assertion follows by convergence of the two
+fixed secants at $g$ and then differentiability of $p$.
+Take $n\to\infty$ at fixed $\delta,D$. By the upper
+proof of Theorem~\ref{t:quadratic} with its uniform
+constants we get
+\begin{align}
+ e_1(KD)&\le p(1)-p(1+\delta)+\delta p'(1+\delta)
+                           + C\,\ell(\tail_\delta(D)) \notag\\
+         &\le C\delta^2(1+L)+C\,\ell(\tail_\delta(D)).
+                                      \label{e:trial}
+\end{align}
+The last estimate follows by integrating
+$v p''(1+v)$ on $0<v<\delta$. In the formula for
+$p''$ the integrand
+$\sin^2 u/|1+v-\ee^{\ii u}|^3$ is at most
+$C/(v+|u|)$ on $[-\pi,\pi]$.
+
+Here $a\sim\pi^2/L$. Indeed the numerator
+$\pi\K(\sqrt{1-r^2})$ tends to $\pi^2/2$ and
+$\K(r)\sim\frac12 L$ for $r=1/(1+\delta)$.
+With $u$ measured from the singular endpoint,
+the latter follows by comparison to
+$(1-r^2+u^2)^{-1/2}$ on a small fixed interval,
+with ratio uniformly close to one for a sufficiently
+small interval and $r$ close to one. For the product
+probabilities $p_F$ and any fixed $0<\alpha<1$,
+\begin{equation}\label{e:renyi}
+      \log\sum_F p_F^\alpha
+        =\log Z(\alpha)-\alpha\log Z(1)
+        =\frac{L}{24}(1/\alpha-\alpha)+o(L).
+\end{equation}
+The Riemann sums here use
+$\int_0^\infty\log(1+\ee^{-x})\,dx=\pi^2/12$.
+
+
+For any probability list $(p_i)$ in decreasing
+order, bound $p_i^{1-\alpha}$ for $i>D$ using
+$p_i^\alpha\le D^{-1}\sum p_k^\alpha$ and sum
+the remaining $p_i^\alpha$. This gives
+\[
+      \tail_\delta(D)\le D^{-(1-\alpha)/\alpha}
+                               \left(\sum_F p_F^\alpha\right)^{1/\alpha}.
+\]
+Choose $\delta=D^{-1/s}$ for any fixed
+$s>s_*=1/12+1/\sqrt3$. Writing $q=1/\alpha>1$
+and using \eqref{e:renyi}, we obtain
+\[
+    L^{-1}\log\tail_\delta(D)
+                 \le -(q-1)s+(q^2-1)/24+o(1).
+\]
+The minimum at $q=12s$ is $-6(s-1/12)^2+o(1)$,
+strictly below $-2$ for large $D$.
+Thus \eqref{e:trial} gives
+$e_1(KD)\le D^{-2/s+o(1)}$. Absorb the fixed factor
+$K$ by monotonicity, and then take $s\downarrow s_*$.
+Since $2/s_*=24/(1+\sqrt{48})$, the lower bound
+of \cite[Theorem 1.1]{Rare} proves \eqref{e:crit}
+and completes Theorem~\ref{t:main}.
+
+\paragraph{Checks.}
+The companion \path{bond_energy_check.py} verifies
+the simultaneous measurement construction on exact
+rational tensors, the energy identity at a single
+cut, the crossing-mode calculation and the optimal
+exponent arithmetic.
+
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Rare} Companion \path{../incidence/critical-lower.tex},
+\emph{Rare Schmidt sectors at every scale of a critical
+Ising chain}.
+\bibitem{Cuts} Companion \path{spin-cuts.tex},
+\emph{An entropy identity across the cuts of a spin chain}.
+\bibitem{Thermal} Companion \path{../arithmetic/thermal-memory.tex},
+\emph{How many thermal states are necessary?}
+\bibitem{AKL} I.~Arad, T.~Kuwahara and Z.~Landau,
+\emph{Connecting global and local energy distributions
+in quantum spin models on a lattice},
+\href{https://arxiv.org/abs/1406.3898v3}{arXiv:1406.3898v3}.
+\bibitem{Huang} Y.~Huang, \emph{Computing energy density
+in one dimension},
+\href{https://arxiv.org/abs/1505.00772v1}{arXiv:1505.00772v1}.
+
+\bibitem{Eisler} V.~Eisler, G.~Di Giulio, E.~Tonni and
+I.~Peschel, \emph{Entanglement Hamiltonians for
+non-critical quantum chains},
+\href{https://arxiv.org/abs/2007.01804v3}{arXiv:2007.01804v3}.
+\bibitem{Pollmann} F.~Pollmann, S.~Mukerjee, A.~M.~Turner
+and J.~E.~Moore, \emph{Theory of finite-entanglement
+scaling at one-dimensional quantum critical points},
+Phys. Rev. Lett. \textbf{102} (2009), 255701.
+\href{https://arxiv.org/abs/0812.2903v2}{arXiv:0812.2903v2}.
+\end{thebibliography}
+\end{document}

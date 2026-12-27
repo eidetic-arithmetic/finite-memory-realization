@@ -1,0 +1,717 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.97in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,allcolors=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\F}{\mathbb F}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Sep}{\operatorname{Sep}}
+\newcommand{\psdr}{\operatorname{rank}_{\rm psd}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\setlength{\emergencystretch}{1em}
+\DeclareMathOperator{\sech}{sech}
+\DeclareMathOperator{\csch}{csch}
+\newcommand{\bra}[1]{\langle #1|}
+\newcommand{\Es}{E_{\rm sq}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\la}{\lambda}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\e}{\mathrm e}
+\title{The exact squashed entanglement of a dephased Bell pair\\[3pt]
+\large Two lattices of spectral parameters and a continuous law between them}
+\author{Jason Gray mathematics programme}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\vspace{-1.7em}
+\begin{abstract}
+We solve the integral optimization for squashed entanglement
+obtained by mixing anticommuting reflections in the companion
+paper. A hyperbolic change of variables turns the first
+variation into convolution by the same kernel that defines
+the spectral transform. An equally spaced set of points is
+optimal when centered either at a point or at the midpoint
+between two points. These two choices give all coherences
+except $2/\pi$, where the optimum is the continuous limit.
+We obtain an explicit convergent series for the entire
+curve. At $2/\pi$ the value is half a bit, the curvature
+vanishes logarithmically and the third derivative does not
+exist. At this parameter the number of spectral values
+needed for error $\eps$ is of order $\log^2(1/\eps)$,
+which forces quantum memory dimension at least
+$\Omega(\log(1/\eps))$ even with arbitrary classical flags.
+\end{abstract}
+
+\section{Two branches and an exact series}
+
+Use natural logarithms throughout. For $0\le t\le1$ put
+\[
+  \rho_t=\tfrac12\big(\ket{00}\bra{00}+\ket{11}\bra{11}
+                 +t\ket{00}\bra{11}+t\ket{11}\bra{00}\big),
+  \qquad E(t)=\Es(\rho_t).
+\]
+Here $\Es$ is the infimum of $\tfrac12 I(A:B\mid E)$
+over all finite extensions \cite{CW}, with
+$I(A:B\mid E)=S(AE)+S(BE)-S(ABE)-S(E)$.
+This family illustrates a significant obstacle to the
+calculation. Ahmed and Smith \cite{AS} proved that for
+$0<t<1$ no finite memory attains the infimum.
+
+Write $t_*=2/\pi$. Take $a>0$ and $\beta=0$ or $1/2$.
+Define
+\begin{align}
+ \Lambda&=a(\mathbb Z+\beta),\qquad
+ p_a(x)=\sum_{j\in\mathbb Z}\sech(x-ja),\qquad
+ P=p_a(a\beta),\label{e:p}\\
+ t_\beta(a)&=\frac1P\sum_{z\in\Lambda}\sech^2 z,\qquad
+ \mu_{a,\beta}=\frac1P\sum_{z\in\Lambda}
+                            \sech z\,\delta_{\sech z}.\label{e:mu}
+\end{align}
+Thus $P=\sum_{z\in\Lambda}\sech z$ and $\mu_{a,\beta}$
+is a probability law of mean $t_\beta(a)$.
+
+\begin{theorem}\label{t:answer}
+The function $t_0$ increases continuously and strictly
+from $t_*$ to $1$ as $a$ increases from zero to infinity.
+The function $t_{1/2}$ decreases continuously and strictly
+from $t_*$ to $0$. With $b=\pi^2/a$ and
+$\eta=\cos(2\pi\beta)\in\{1,-1\}$,
+\begin{equation}\label{e:series}
+ E(t_\beta(a))=\frac{\log 2}{2}
+      +\eta\sum_{\substack{n\ge1\\n\ {\rm odd}}}
+                 \frac{nb\coth(nb)-1}{n\sinh(nb)}.
+\end{equation}
+At $0,t_*,1$ the values are $0,(\log 2)/2,\log 2$.
+The function is strictly convex and continuously
+differentiable on $(0,1)$, with
+\begin{equation}\label{e:deriv}
+         E'(t_\beta(a))=\tfrac14 a P,\qquad
+                         E'(t_*)=\pi/4 .
+\end{equation}
+\end{theorem}
+
+The series is absolutely convergent at every finite
+positive $a$. All parameters are fixed by one monotone
+scalar equation. The same formulas give the maximal
+relevance $\log 2-E(t)$ of the equal-probability
+binary pure-state information bottleneck at cost
+equal to the entropy of its average input, by
+\cite[Proposition 20]{Wolff}. The two source vectors
+have inner product $t$.
+
+For illustration the following are lower endpoints
+of intervals of width $10^{-9}$, certified by
+\path{sech_check.py} from \eqref{e:series},
+\eqref{e:poisson} and \eqref{e:poisson2}.
+\[
+\begin{array}{cc|rrr}
+ b/\log2&\beta &t&E(t)& E'(t)\\ \hline
+ 1&1/2&0.001618478&0.000009979&0.011522634\\
+ 3&1/2&0.183166795&0.048726830&0.442361879\\
+ 3&0&0.966731347&0.644420350&1.228143584\\
+ 1&0&0.999997380&0.693137201&3.559716655
+\end{array}
+\]
+
+\section{The variational problem}
+
+We use the exact reduction in \cite[Theorem 1.1]{Maj}.
+For a probability measure $\mu$ on $[0,1]$ put
+\[
+ G_\mu(y)=\int_{[0,1]}\frac{d\mu(s)}{1-y^2+y^2s^2},
+ \qquad
+ \Psi(\mu)=\frac12\int_0^1\log G_\mu(y)\,\frac{dy}{y^2}.
+\]
+Then
+\begin{equation}\label{e:problem}
+      E(t)=\log2-\max_{\int s\,d\mu(s)=t}\Psi(\mu).
+\end{equation}
+Every finite law on $m$ points gives the displayed
+cost with a quantum memory of dimension $2^m$.
+The converse in \cite{Maj} compares arbitrary memories to
+the entropy of a fermionic Gaussian system with the same
+spectral law. We will also use its precise
+one-reflection estimate in Section~\ref{s:lower}.
+
+The function $\Psi$ is continuous for weak convergence,
+by the integrable majorant $-\log(1-y^2)/(2y^2)$.
+It is strictly concave since equality for the logarithm
+would give equal transforms $G_\mu$, hence equal moments
+of $1-s^2$ by expanding at zero. These moments determine
+the measure. At mean $t_*$ the unique maximizing law
+in \cite[Theorem 1.2]{Maj} is
+\[
+       d\mu_*(s)=\frac{2\,ds}{\pi\sqrt{1-s^2}}\qquad(0<s<1).
+\]
+Its transform is $G_*(y)=(1-y^2)^{-1/2}$. We include
+it in the following first variation.
+
+\paragraph{The same kernel twice.}
+Put $K(x)=\sech x$ and
+\[
+        W_\mu(x)=K(x)G_\mu(\tanh x),\qquad x\in\R.
+\]
+Thus $W_*(x)=1$ and $W_\mu$ is even, with $W_\mu(0)=1$.
+For $s=K(z)$ one has
+\begin{equation}\label{e:add}
+  \frac{K(x)}{1-\tanh^2 x+\tanh^2 x\,s^2}
+                      =\frac{K(x-z)+K(x+z)}{2K(z)}.
+\end{equation}
+This follows by expanding $\cosh(x\pm z)$.
+Consequently
+\begin{equation}\label{e:w}
+          W_{\mu_{a,\beta}}(x)=p_a(x-a\beta)/P.
+\end{equation}
+
+Suppose that $W_\mu$ is bounded away from zero and
+bounded above. Use the function
+\[
+                H_\mu(z)=\frac1\pi\int_\R
+                                  \frac{K(x-z)}{W_\mu(x)}\,dx .
+\]
+For $s\in(0,1]$ let $z_s\ge0$ be determined by
+$K(z_s)=s$, and set $sH_\mu(z_s)=0$ at $s=0$.
+For every probability law $\nu$ on $[0,1]$ we have
+\begin{align}
+     \Psi(\nu)-\Psi(\mu)
+       &=-\frac\pi4\int s H_\mu(z_s)\,d(\nu-\mu)(s)
+                        -\mathcal R(\nu,\mu), \label{e:variation}\\
+     \mathcal R(\nu,\mu)
+       &=\frac12\int_0^1
+          \left(\frac{G_\nu(y)}{G_\mu(y)}-1-
+                     \log\frac{G_\nu(y)}{G_\mu(y)}\right)
+                              \frac{dy}{y^2}\ \ge0.\label{e:rem}
+\end{align}
+To verify the first term, in the linear part of the
+logarithm subtract the integrand at $s=0$ using equality
+of masses. The kernel for $s$ then becomes
+\[
+    -\frac12\int_0^1
+      \frac{s^2\,dy}{G_\mu(y)(1-y^2)(1-y^2+y^2s^2)}
+     =-\frac{s^2}{2}\int_0^\infty
+        \frac{K(x)\,dx}{W_\mu(x)(1-\tanh^2 x+\tanh^2 x\,s^2)}
+     =-\frac\pi4 sH_\mu(z_s),
+\]
+using $y=\tanh x$, \eqref{e:add} and evenness.
+The expression after subtraction has a uniform absolute
+integral bound by the hypothesis on $W_\mu$ and
+$\int_\R K=\pi$. This justifies the changes of order,
+including for atoms at zero.
+
+It follows that if $H_\mu$ has global minimum $m$
+at $z_s$ for $\mu$-almost all $s>0$, then $\mu$ uniquely
+solves \eqref{e:problem} at its mean $t$. In fact for any
+law $\nu$ of mean $t'$,
+\begin{equation}\label{e:support}
+      \log2-\Psi(\nu)\ge E(t)+\tfrac\pi4 m(t'-t)
+                                      +\mathcal R(\nu,\mu).
+\end{equation}
+The remainder vanishes only for $\mu=\nu$. For
+$\mu_*$ we get $m=1$, and
+$\Psi(\mu_*)=(\log2)/2$ by the entropy integral in
+\cite[Lemma 3.1]{Maj}.
+
+\section{Optimization by a periodic sum}
+
+\begin{theorem}\label{t:lattice}
+At $t=t_\beta(a)$ the unique optimizer is
+$\mu_{a,\beta}$, and the supporting slope in
+\eqref{e:support} is $aP/4$.
+\end{theorem}
+\begin{proof}
+For $\mu=\mu_{a,\beta}$ we can sum the translates in
+$H_\mu$ using \eqref{e:w}, since $1/W_\mu$ has period $a$.
+Thus
+\begin{equation}\label{e:jensen}
+        H_\mu(z)=\frac{P}{\pi}\int_0^a
+                       \frac{p_a(x-z)}{p_a(x-a\beta)}\,dx
+                              \ \ge\ \frac{aP}{\pi}.
+\end{equation}
+Indeed the logarithm of the quotient has integral zero
+by periodicity, so Jensen's inequality gives the bound.
+At every $z\in\Lambda$ the quotient is identically one.
+Since the lattice is symmetric about zero, these are
+all the required arguments $z_s$. Equation
+\eqref{e:support} proves the theorem.
+\end{proof}
+
+For each $\beta$ the mean is continuous in $a>0$ by
+exponential decay locally uniformly in $a$. As
+$a\downarrow0$, the ratio of Riemann sums tends to
+$\int_\R K^2/\int_\R K=2/\pi$. At infinity the term
+at zero dominates for $\beta=0$, giving limit one.
+For $\beta=1/2$ every $s$ in the law is at most
+$K(a/2)$, giving limit zero. No two distinct parameters
+give the same mean. Otherwise both laws would be
+optimal, violating uniqueness since their supports
+identify the parameters. In fact the support contains
+one exactly when $\beta=0$, and the largest support
+point strictly below one determines $a$ in either case.
+Nor can a lattice law have mean $t_*$ by uniqueness of
+the continuous optimizer. Continuity and injectivity
+now give the claimed strict monotonicities.
+
+The slope $aP/4$ varies continuously with the mean on
+each branch, and tends to $\pi/4$ as $a\downarrow0$.
+The secant between any two means in $(0,1)$ is bounded
+by their two supporting slopes by \eqref{e:support}.
+Thus these slopes give $E'$ everywhere in the interval.
+Strict convexity follows as the remainder is positive
+for distinct laws. The endpoint values follow directly
+from \eqref{e:problem} using the two point masses.
+
+\section{Evaluation and the change of regularity}
+
+We compute the Fourier coefficients needed for
+\eqref{e:series}, giving details to fix the scaling.
+For $p_a$ in \eqref{e:p} the following identity holds,
+with $b=\pi^2/a$,
+\begin{equation}\label{e:log}
+       \log p_a(x)=c_a+
+           2\sum_{\substack{n\ge1\\n\ {\rm odd}}}
+                 \frac{\cos(2\pi n x/a)}{n\sinh(nb)} .
+\end{equation}
+Indeed the meromorphic sum for $p_a(z)$ has period
+$a$ and changes sign under translation by $\pi\ii$.
+In the strip $-\pi<\Im z<0$ it has one simple pole per
+real period, at $-\pi\ii/2$ modulo $a$. It vanishes
+at $a/2-\pi\ii/2$ by evenness and the two translations.
+Its logarithmic derivative is periodic with periods
+$a,\pi\ii$, so integrating on a period rectangle avoiding
+poles and zeros on the boundary proves there is exactly
+one zero, simple, in that strip per period. Here the
+series converges locally normally away from the poles,
+and the two horizontal boundary lines have no zeros.
+For $n>0$, integrate
+$(p_a'/p_a)(z)\exp(-2\pi\ii n z/a)$ around that rectangle
+clockwise, starting with its real side from left to right.
+Thus for the $n$th Fourier coefficient of the logarithmic
+derivative,
+\[
+   (1-\e^{-2nb})\,\widehat{(p_a'/p_a)}(n)=
+                 \frac{2\pi\ii}{a}(1-(-1)^n)\e^{-nb}.
+\]
+Division by $2\pi\ii n/a$ gives \eqref{e:log}.
+
+Now $y=\tanh x$ in the entropy integral gives
+\[
+   E(t_\beta(a))-\tfrac12\log 2
+       =-\frac12\int_0^\infty
+           \log\frac{p_a(x-a\beta)}{P}\,\frac{dx}{\sinh^2 x}.
+\]
+By \eqref{e:log} the difference inside the integral
+is a sum of multiples of $\cos(2\pi n x/a)-1$ with
+a common sign. For $w>0$ use
+\begin{equation}\label{e:kernel}
+  \int_0^\infty\frac{1-\cos(wx)}{\sinh^2 x}\,dx
+       =\frac{\pi w}2\coth(\pi w/2)-1 .
+\end{equation}
+Indeed expanding $1/\sinh^2 x=4\sum_{j\ge1}j\e^{-2jx}$
+gives $\sum_{j\ge1}2w^2/(4j^2+w^2)$, the partial
+fraction expansion on the right. The latter also
+follows by log differentiation of Euler's product
+for $\sinh$. Thus \eqref{e:series} follows, completing
+the proof of Theorem~\ref{t:answer}.
+
+\begin{theorem}\label{t:critical}
+The function $E$ is real analytic on each of
+$(0,t_*)$ and $(t_*,1)$. It is twice continuously
+differentiable on $(0,1)$. At $t_*$,
+\[
+   E''(t_*)=0,\qquad
+   E''(t)\sim\frac{\pi^2}{8\log(1/|t-t_*|)}
+                       \qquad(t\to t_*,\ t\ne t_*).
+\]
+In particular it has no third derivative there.
+\end{theorem}
+
+\begin{proof}
+For $a>0$ the parameter functions are real analytic
+by local normal convergence, also for complex $a$
+in a small neighbourhood. To justify inversion, fix
+one branch and two nearby parameters $a,a'$. Write
+$t,t'$ for the means and $\lambda,\lambda'$ for the
+slopes in \eqref{e:deriv}. Adding the two instances
+of \eqref{e:support} gives
+\[
+       (\lambda'-\lambda)(t'-t)\ge
+           \mathcal R(\mu_{a',\beta},\mu_{a,\beta}).
+\]
+The right side is at least $c_a(a'-a)^2$ for $a'$
+sufficiently close. Indeed $\partial_a W_{\mu_{a,\beta}}$
+cannot vanish identically in $x$. Differentiating
+$W_{\mu_{a,\beta}}(x+a)=W_{\mu_{a,\beta}}(x)$
+would then give $\partial_x W_{\mu_{a,\beta}}\equiv0$,
+contrary to \eqref{e:log}. Thus on some compact
+interval inside $0<y<1$ the ratio in \eqref{e:rem}
+differs from one by at least a constant times $|a'-a|$.
+Use the quadratic minimum of $v-1-\log v$ at one.
+It follows that the derivatives in $a$ of both the
+mean and the slope are nonzero. The analytic inverse
+function theorem applies.
+
+Periodizing $\sech x$ and $\sech^2 x$ gives
+\begin{align}
+    aP&=\pi\left(1+2\sum_{n\ge1}\eta^n\sech(nb)\right),
+                                               \label{e:poisson}\\
+    aPt_\beta(a)&=2\left(1+2\sum_{n\ge1}
+                                  \eta^n nb\,\csch(nb)\right).
+                                               \label{e:poisson2}
+\end{align}
+Indeed the Fourier integrals of these functions at
+frequency $w$ with phase $\exp(-\ii wx)$ are
+$\pi\sech(\pi w/2)$ and $\pi w/\sinh(\pi w/2)$.
+For example shift the contour down by $\pi\ii$,
+using the residues at $-\pi\ii/2$ and exponential
+decay on the vertical sides. The zero-frequency
+values follow by continuity. The periodizations
+have these integrals divided by $a$ as coefficients
+at $w=2\pi n/a$.
+
+Thus for $b\to\infty$,
+\begin{align*}
+ t_\beta(a)-t_*&=\eta\frac8\pi (b-1)\e^{-b}
+                                      +O(b\e^{-2b}),\\
+ \tfrac14aP-\pi/4&=\eta\pi\e^{-b}+O(\e^{-2b}).
+\end{align*}
+The same error bounds hold after one $b$-derivative
+by the series. Taking the ratio first of the differences
+and then of their derivatives proves the assertions,
+since $\log(1/|t-t_*|)\sim b$.
+\end{proof}
+
+\subsection*{Elliptic parametrization and duality}
+
+For $0<h<1$ write
+\[
+   {\bf K}(h)=\int_0^{\pi/2}(1-h^2\sin^2 u)^{-1/2}\,du,\qquad
+   {\bf E}(h)=\int_0^{\pi/2}(1-h^2\sin^2 u)^{1/2}\,du .
+\]
+Here the argument is the modulus. The same parameter
+evaluates the product which occurs when changing
+the two label probabilities.
+
+\begin{corollary}\label{c:elliptic}
+There is a unique $r\in(0,1)$ such that, with
+$k=\sqrt{1-r^2}$,
+\[
+       a=\pi\,{\bf K}(k)/{\bf K}(r).
+\]
+Writing $t_+=t_0(a)$ and $t_-=t_{1/2}(a)$, one has
+\begin{align*}
+ t_+&=\frac2\pi {\bf E}(r),&
+ E'(t_+)&=\frac{{\bf K}(k)}2,\\
+ t_-&=\frac{2}{\pi r}({\bf E}(r)-k^2{\bf K}(r)),&
+ E'(t_-)&=\frac{r{\bf K}(k)}2,\\
+ E(t_+)+E(t_-)&=\log2,&
+ \prod_{j=0}^\infty\tanh((j+1/2)a)&=(1-r^2)^{1/8}.
+\end{align*}
+\end{corollary}
+
+\begin{proof}
+The sum of the two values follows from \eqref{e:series}.
+Write $p=p_a$, $M=p(0)$ and $m=p(a/2)$. By
+\eqref{e:log} these are the strict maximum and
+minimum on a real period, with $0<m<M$. We claim
+\[
+                  (p')^2=(M^2-p^2)(p^2-m^2).
+\]
+In a period rectangle with sides $a,\pi\ii$, $p^2$
+has a single double pole. Each of the factors on
+the right therefore has two zeros counted with
+multiplicity. Evenness about $0,a/2$ gives all
+these zeros, double at the respective points. Thus
+the ratio of the left side to the right has no
+poles, including at the pole of $p$ where it tends
+to one since the residue of $p$ is $\pm\ii$.
+The ratio is constant by periodicity.
+
+Set $r=m/M$ and $k=\sqrt{1-r^2}$. On the real
+interval from $0$ to $a/2$, $p$ decreases from $M$
+to $m$ with nonzero derivative in the interior.
+Along $a/2+\ii y$, $0\le y\le\pi/2$, $p$ is real
+by reflection and decreases from $m$ to zero.
+Indeed its second derivative in $y$ is negative
+at zero, and the differential equation precludes
+a turning point before the unique zero in this
+half of the vertical period. There are no poles
+on this segment. Separating variables on the two
+segments gives
+\[
+ \frac a2=\frac{{\bf K}(k)}M,\qquad
+ \int_0^a p(x)^2\,dx=2M{\bf E}(k),\qquad
+ \frac\pi2=\frac{{\bf K}(r)}M.
+\]
+Use $p=M\sqrt{1-k^2\sin^2 u}$ on the first segment
+and $p=m\sin u$ on the second. This proves the
+spacing relation, unique by strict monotonicity
+of $\mathbf K$, and both slope formulas.
+
+The difference $p(x)^2-\sum_j\sech^2(x-ja)$
+is constant. It has both periods and the singular
+parts cancel, since $p$ is odd about its pole by
+evenness and the sign change. Integrating over a
+real period gives the constant
+$(2M{\bf E}(k)-2)/a$. Evaluating at the maximum
+and minimum shows that
+\[
+       t_\pm=P-\frac{2M{\bf E}(k)-2}{aP},
+                       \qquad P=M,\ m\quad\text{respectively}.
+\]
+Substitute the preceding expressions and use Legendre's
+relation
+\[
+ {\bf K}(r){\bf E}(k)+{\bf E}(r){\bf K}(k)
+                 -{\bf K}(r){\bf K}(k)=\pi/2.
+\]
+For completeness this follows by differentiating
+the left side using $h{\bf E}'={\bf E}-{\bf K}$
+and $h{\bf K}'={\bf E}/(1-h^2)-{\bf K}$. These
+follow directly from the integrals, in the second
+case integrating the derivative of
+$\sin u\cos u/\sqrt{1-h^2\sin^2 u}$ in $u$.
+The constant is obtained as $r\to0$ since
+$\mathbf K(k)\le\pi/(2r)$ and
+$\mathbf E(r)-{\bf K}(r)=O(r^2)$.
+
+Finally the spacing $b=\pi^2/a$ interchanges $k$
+and $r$, so $p_b(b/2)/p_b(0)=k$. Equation
+\eqref{e:log} at this spacing gives
+\[
+     \log k=-4\sum_{\substack{n\ge1\\n\ {\rm odd}}}
+                        \frac1{n\sinh(na)}
+            =4\sum_{j\ge0}\log\tanh((j+1/2)a).
+\]
+The second equality expands the two logarithms
+in $\log((1-x)/(1+x))$ with $x=\exp(-(2j+1)a)$.
+\end{proof}
+
+\section{The first savings from quantum conditioning}
+
+Write $F(t)$ for the entanglement of formation of
+$\rho_t$ and $C(t)$ for its classical squashed
+entanglement, the infimum with a classical conditioning
+register. The leading asymptotics of $E$ agree with
+$F$ through the term of order $t^2$ \cite{Weak}.
+Here the exact solution identifies the first separation.
+
+\begin{corollary}\label{c:small}
+As $t\downarrow0$,
+\[
+              F(t)-C(t)\sim C(t)-E(t)\sim t^4/32 .
+\]
+\end{corollary}
+\begin{proof}
+Put $q=\exp(-a/2)$ on the branch $\beta=1/2$,
+so $a\to\infty$. The distinct spectral parameters are
+$2q^{2j+1}/(1+q^{4j+2})$ for $j\ge0$, each counted
+twice. Summing gives
+\[
+        P=4q+O(q^5),\qquad t=2q-4q^3+O(q^5).
+\]
+By Wootters' formula \cite{Wootters},
+$F(t)=H_b(\sqrt{1-t^2})$ with
+$H_b(x)$ the binary entropy at probability $(1+x)/2$.
+Write $\phi(x)=\operatorname{arctanh}(\sqrt x)/\sqrt x$.
+Then
+\[
+    F'(t)=t\phi(1-t^2)
+      =\frac{t}{\sqrt{1-t^2}}
+                 \log\frac{1+\sqrt{1-t^2}}t .
+\]
+The prefactor equals $2q+O(q^5)$ and the logarithm
+is $-\log q+q^2+O(q^4)$. Subtracting $aP/4$ gives
+$F'(t)-E'(t)\sim2q^3\sim t^3/4$.
+
+For the classical comparison, \cite[Supplement, IV.A,
+(S111)--(S114)]{QHG} gives for small $t>0$
+\[
+       C'(t)=t\phi(1-t^2-y),\qquad
+       \phi(1-y)=2\phi(1-t^2-y),
+\]
+where $y=1-t^2-z_*(t)^2$ in their notation and the
+derivative here is in nats. Necessarily $y\to0$ by
+the equation, since $\phi$ is positive and continuous
+away from one. Using
+$\phi(1-v)=\tfrac12\log(4/v)+O(v\log(1/v))$
+gives $y\sim(t^2+y)^2/4$, hence $y\sim t^4/4$.
+Since $\phi'(1-v)\sim1/(2v)$, it follows that
+$F'(t)-C'(t)\sim t^3/8$. Integrate the differences
+from zero, where all three costs vanish.
+\end{proof}
+
+\section{The cost of a finite spectral law}\label{s:lower}
+
+The optimizer at the meeting point is continuous.
+We give a lower bound on the number of atoms needed
+to approximate it, and translate this to quantum memory.
+The first argument uses the logarithmic integral of a
+rational function, as in lower bounds for approximation
+of the absolute value \cite{Newman}.
+
+\begin{lemma}\label{l:rational}
+There is an absolute $C$ such that for every probability
+law $\nu$ on $[0,1]$ with at most $m$ atoms and no
+continuous part,
+\[
+                   \mathcal R(\nu,\mu_*)\ge\e^{-C\sqrt m}.
+\]
+Thus among laws of mean $t_*$ the least number of
+atoms to come within $\eps$ of the optimal $\Psi$ is
+$\Theta(\log^2(1/\eps))$ as $\eps\downarrow0$.
+\end{lemma}
+\begin{proof}
+Put $x=\sqrt{1-y^2}$, so
+\[
+   r(x)=G_\nu(y)/G_*(y)=
+             x\int\frac{d\nu(s)}{x^2+(1-x^2)s^2},\qquad
+             Q(x)=\frac{1-r(x)}{1+r(x)}.
+\]
+The rational function $Q$ has degree at most $2m$,
+is real and bounded by one in absolute value on
+$0<x<1$, and satisfies $Q(-x)Q(x)=1$.
+In particular it has no zero or pole at zero or
+infinity. After cancellation it is a product, up
+to a constant of modulus one, of at most $2m$ factors
+$(x-z)/(x+z)$ with $z\ne0$.
+For any such factor the integral of its log modulus
+over any subinterval of $(0,\infty)$ with measure
+$dx/x$ is at least
+\[
+        \int_0^\infty\log\left|\frac{x-1}{x+1}\right|
+                            \frac{dx}x=-\frac{\pi^2}2.
+\]
+Indeed use the triangle inequalities with $|z|$ and
+rescale. The last value follows by inversion on the
+tail and integrating the power series on $(0,1)$.
+
+There is an absolute $c>0$ with
+$v-1-\log v\ge c((1-v)/(1+v))^2$ for $v>0$, by
+the expansion at one and the endpoint limits. The
+measure $|dy|/y^2=x\,dx/(1-x^2)^{3/2}$ dominates
+$x\,dx$. For $L>0$, Jensen's inequality on the log
+scale therefore gives
+\begin{align*}
+  \mathcal R(\nu,\mu_*)&\ge c'\int_{\e^{-L}}^1
+                                      x^2|Q(x)|^2\,\frac{dx}x\\
+       &\ge c'L\exp\left(\frac2L\int_{\e^{-L}}^1
+                 (\log x+\log|Q(x)|)\frac{dx}x\right)
+        \ge c'L\exp(-L-2\pi^2m/L).
+\end{align*}
+Take $L=\sqrt m$ for the first claim.
+At fixed mean $t_*$ this remainder equals the deficit
+in $\Psi$, by \eqref{e:variation}. The opposite bound
+on the required number of atoms follows from the
+dyadic moment matching construction in
+\cite[proof of Corollary 6.1]{Maj}. In brief, replace
+the part on $[0,2^{-k})$ by its barycenter, and match
+the first $2k$ moments on each of $k$ dyadic intervals
+in the complement. The cited estimate gives error
+$O(k4^{-k}+(3/5)^k)$ with $O(k^2)$ atoms and the
+same mean.
+\end{proof}
+
+\begin{theorem}\label{t:memory}
+For every extension of $\rho_{t_*}$ whose memory
+consists of an arbitrary finite classical register
+and a quantum register of dimension at most $D$ in
+each branch,
+\[
+                \tfrac12 I(A:B\mid E)
+                           \ge \tfrac12\log 2+\exp(-C D)
+\]
+for an absolute constant $C$.
+\end{theorem}
+\begin{proof}
+Each nonzero branch is supported on the correlated
+subspace of $AB$ by positivity. Its normalized state
+can be purified as
+\[
+        \sqrt{p_0}\ket{00}v_0+\sqrt{p_1}\ket{11}v_1,
+          \qquad v_i\in E_0\otimes F,\quad\|v_i\|=1,
+\]
+where $\dim E_0\le D$ and $\dim F\le2D$.
+Here $E_0$ denotes the quantum part of the memory.
+Allow arbitrary $p_i\ge0$ summing to one. Write
+$t' = 2\sqrt{p_0p_1}\Re\langle v_0,v_1\rangle$,
+which can have either sign.
+
+For $Z=E_0,F$ take the two reduced states $\sigma_i^Z$
+of $v_i$. Let $\nu_Z$ be the spectral law
+of \cite[Section 2]{Maj} for $R=p_0\sigma_0^Z\oplus
+p_1\sigma_1^Z$ and the reflection $V$ exchanging the
+summands. In an eigenbasis of $R$ the law puts weight
+$(r_i+r_j)|V_{ij}|^2/2$ at
+$2\sqrt{r_i r_j}/(r_i+r_j)$ when $r_i+r_j>0$.
+Thus it has at most $16D^2$ atoms and mean
+$2\sqrt{p_0p_1}\tr(\sqrt{\sigma_0^Z}\sqrt{\sigma_1^Z})$.
+By the two-memory overlap estimate \cite[Lemma 1]{AS},
+the mean of $\nu=(\nu_{E_0}+\nu_F)/2$ is at least $t'$.
+
+The entropy gain of averaging $R$ and $VRV$ is
+$\log 2-H(X\mid Z)$ for the classical label $X$
+with probabilities $p_i$ and conditional states
+$\sigma_i^Z$. By \cite[Theorem 2.1]{Maj} this gain
+is at most $\Psi(\nu_Z)$. The branch cost is the average
+of the two conditional entropies by purity. By concavity,
+\eqref{e:support} and Lemma~\ref{l:rational}, it is at least
+\[
+            \log2-\Psi(\nu)\ge
+            \tfrac12\log 2+\tfrac\pi4(t'-t_*)+\e^{-C D}.
+\]
+The average of $t'$ over the flags is exactly $t_*$.
+Conditional information on a classical direct sum
+is the average of branch costs, giving the result.
+\end{proof}
+
+\paragraph{Exact checks.}
+The companion \path{sech_check.py} verifies finite
+identities, expansions and enclosures for the two
+branches using rational arithmetic. The limiting
+and variational statements use the proofs above.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Maj} Companion manuscript
+\path{../clocks/majorana.tex},
+\emph{Squashing a dephased Bell pair. An exact formula
+from anticommuting reflections}.
+\bibitem{Weak} Companion manuscript
+\path{../clocks/coherence.tex},
+\emph{The entropy of weak coherence}.
+\bibitem{CW} M. Christandl and A. Winter,
+\emph{Squashed entanglement. An additive entanglement measure},
+J. Math. Phys. \textbf{45} (2004), 829--840.
+\bibitem{AS} R. G. Ahmed and G. Smith,
+\emph{No cardinality bound for squashed entanglement},
+\href{https://arxiv.org/abs/2609.14031v2}{arXiv:2609.14031v2}.
+\bibitem{Wolff} L. H. Wolff, M. Christandl, B. Durhuus,
+C. Hirche and A. Winter, \emph{Incompressible quantum information},
+\href{https://arxiv.org/abs/2611.28361v1}{arXiv:2611.28361v1}.
+\bibitem{Wootters} W. K. Wootters,
+\emph{Entanglement of formation of an arbitrary state of two qubits},
+Phys. Rev. Lett. \textbf{80} (1998), 2245--2248.
+\bibitem{QHG} X. Qiu, Y. Han and J. Gu,
+\emph{Separating squashed entanglement from conditional
+entanglement of mutual information},
+\href{https://arxiv.org/abs/2612.39274v1}{arXiv:2612.39274v1}.
+\bibitem{Newman} D. J. Newman,
+\emph{Rational approximation to $|x|$},
+Michigan Math. J. \textbf{11} (1964), 11--14.
+\end{thebibliography}
+\end{document}

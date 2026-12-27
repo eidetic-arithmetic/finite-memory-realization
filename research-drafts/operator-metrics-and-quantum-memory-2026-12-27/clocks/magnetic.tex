@@ -1,0 +1,850 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.95in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,allcolors=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle #1|}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cp}{\mathrm{cp}}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\ppt}{\mathrm{PPT}}
+\newcommand{\ea}{\mathrm{EA}}
+\setlength{\emergencystretch}{1em}
+\newcommand{\Es}{E_{\rm sq}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\Gain}{\mathcal G}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\Ltwo}{\mathrm{L}^2}
+\newcommand{\tv}{\operatorname{TV}}
+\title{The magnetic exponent in squashed entanglement\\[3pt]
+\large Sharp asymptotic decay of parity at the critical law}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-2em}
+\begin{abstract}
+For a maximally correlated qubit pair of population
+imbalance $b$, the least excess of its squashed
+entanglement above the supporting plane at coherence
+$2/\pi$ is $|b|^{16+o(1)}$. We give a quantitative
+parity argument retaining the full exponential rate.
+Smoothing the modular orbit gives approximate Clifford
+relations on time intervals up to the critical length.
+We choose real wave packets in successive intervals so
+the product of their parity contractions attains the
+integral of the logarithm of the hyperbolic tangent.
+The order matters. Errors at late times are multiplied
+by all earlier contractions. A clipping estimate controls
+the change of state of the long products.
+\end{abstract}
+
+\section{Statement}
+
+Use natural logarithms and write $t_*=2/\pi$. On the
+span of $\ket{00},\ket{11}$ put
+\[
+        \rho_{b,t}=\frac12
+             \begin{pmatrix}1+b&t\\t&1-b\end{pmatrix},
+       \qquad b^2+t^2\le1,\qquad t\ge0.
+\]
+Write $\Es$ for squashed entanglement \cite{CW}, the
+infimum of $\tfrac12 I(A:B\mid E)$ over all finite
+extensions. Define
+\[
+         \Delta(b,t)=\Es(\rho_{b,t})-
+                      \frac{\log2}2-\frac\pi4(t-t_*).
+\]
+By \cite{M,N,L}, the subtracted affine function
+supports the cost surface at $(0,t_*)$.
+
+\begin{theorem}\label{t:main}
+Uniformly in $t$, for every $\eta>0$ there is
+$c_\eta>0$ such that
+\[
+                 \Delta(b,t)\ge c_\eta |b|^{16+\eta}.
+\]
+In the other direction,
+\[
+        \min_{0\le t\le\sqrt{1-b^2}}\Delta(b,t)
+                          = |b|^{16+o(1)}\qquad(b\to0).
+\]
+\end{theorem}
+
+The theorem determines a logarithmic exponent.
+It does not give a constant multiple of $|b|^{16}$
+as a lower bound. The essential new estimate is the
+first inequality. The complementary upper bound comes
+from the exact zero-field solution and the interval
+of equal costs in \cite{L,N}.
+
+\section{A reflection with two small defects}
+
+We recall the reduction in \cite[Section 2]{CAR}
+and \cite{N}. Suppose an extension has objective at
+most the supporting plane plus $\eps$, and put
+$L=\log(1/\eps)$. Purify the extension as
+$\ket{00}v_0+\ket{11}v_1$ with unnormalized vectors
+on $E\otimes F$. For $Z=E,F$ let $A_i^Z$ be the
+unnormalized reduction of $v_i$ on $Z$. Form
+\[
+    R=\tfrac12(A_0^E\oplus A_1^E)
+          \oplus\tfrac12(A_0^F\oplus A_1^F).
+\]
+Let $P$ take the sign $(-1)^i$ on each label, and
+$V$ interchange labels within each memory. Then
+$P,V$ are anticommuting reflections, $PR=RP$ and
+$\tr RP=b$. The gain
+$\Gain(R,V)=S((R+VRV)/2)-S(R)$ equals $\log2$
+minus the objective by purity and the classical
+label on each individual memory.
+
+In a simultaneous eigenbasis of $R,P$ let $r_i$
+be the eigenvalues of $R$. Put
+\[
+   \mu=\sum_{i,j:\ r_i+r_j>0}
+         \frac{r_i+r_j}2 |V_{ij}|^2\,
+                    \delta_{2\sqrt{r_i r_j}/(r_i+r_j)} .
+\]
+Its mean $\tr(\sqrt R V\sqrt R V)$ is at least $t$
+by the two-memory overlap inequality
+\cite[Lemma 1]{AS}. We use the transform of \cite{M},
+\[
+    F_\mu(u)=\int\frac{d\mu(s)}{u^2+s^2},\quad
+    \Psi(\mu)=\frac12\int_0^\infty
+       \frac{u\log((1+u^2)F_\mu(u))}{\sqrt{1+u^2}}\,du .
+\]
+By the reflection bound and the critical tangent with
+its exact remainder \cite{M,L}, setting
+$q(u)=u\sqrt{1+u^2}F_\mu(u)$ gives
+\begin{equation}\label{e:defects}
+  0\le\Psi(\mu)-\Gain(R,V)\le\eps,\qquad
+  \int_0^\infty\frac{u(q(u)-1-\log q(u))}{\sqrt{1+u^2}}\,du
+                                                   \le2\eps.
+\end{equation}
+
+It suffices to prove under \eqref{e:defects} that,
+for any fixed $\xi>0$,
+\begin{equation}\label{e:target}
+                 |\tr RP|\le C_\xi e^{-(1/16-\xi)L}.
+\end{equation}
+Indeed one can then take infima of the extension
+costs and choose $\xi$ arbitrarily small. We may assume
+$R>0$ by arbitrarily small admixtures of normalized
+identity. The errors in \eqref{e:defects} may double,
+which we allow throughout. This step uses continuity of
+$\Psi$ and of its tangent remainder \cite{M,L} and
+then a limit in each fixed dimension. We consider only
+large $L$.
+
+Write $\tau(D)=\tr RD$, and use $\|\cdot\|_2$ for
+Hilbert--Schmidt norm and $\|D\|_R=\|D\sqrt R\|_2$.
+The same conventions apply to other states. Put
+\[
+    x_{ij}=\log(r_i/r_j),\quad
+    \nu=\sum_{i,j}\frac{r_i+r_j}2 |V_{ij}|^2\delta_{x_{ij}},
+       \qquad d\nu_*(x)=\frac{dx}{2\pi\cosh(x/2)} .
+\]
+The law $\nu$ is symmetric and its image by
+$x\mapsto\sech(x/2)$ is $\mu$. The comparison law
+$\nu_*$ maps to the critical optimizer of \cite{M}.
+
+\section{The critical time interval}
+
+We need estimates at the correct exponential scale
+on both defects in \eqref{e:defects}. Write $C$
+for an absolute constant that may increase from line
+to line, and $\mathcal P(L)$ for a polynomial bound
+that may likewise change, including its constant
+factor. Dependence on fixed auxiliary parameters will
+be specified. No such bound depends on matrix dimension.
+
+\paragraph{Scalar estimates.}
+As in \cite[Section 3]{CAR}, define the odd function
+\[
+   H(w)=\int\tanh((w-x)/2)\,d\nu(x)
+\]
+and $H_*$ with $\nu_*$ instead. For $w>0$ set
+$u=1/\sinh(w/2)$. Symmetrizing under $x\mapsto-x$
+and using the definition of $q$ gives
+\[
+   H(w)=\coth(w/2)-u q(u),\qquad H_*(w)=\tanh(w/4).
+\]
+Indeed the symmetrized integrand is
+$\sinh w/(\cosh w+\cosh x)$ and
+$q_*(u)=1$. Since
+$u\,|du|/\sqrt{1+u^2}=u^2\,dw/2$,
+\eqref{e:defects}, $q\le\cosh(w/2)$ and
+$(q-1)^2\le2(q+1)(q-1-\log q)$ give by
+Cauchy--Schwarz, for $w\ge1$,
+\begin{equation}\label{e:H}
+        \int_{-w}^w |H-H_*|\,dx\le C e^{-L/2+w/4}.
+\end{equation}
+Thus by monotonicity of $H$ and averaging over
+$[w-1,w]$,
+\begin{equation}\label{e:tail}
+   \nu\{|x|\ge w\}\le2(1-H(w))
+        \le C(e^{-w/2}+e^{-L/2+w/4}),\qquad w\ge1.
+\end{equation}
+
+We will test $\nu-\nu_*$ against Gaussian functions
+times exponentials. For fixed $a>0$, $b\in\mathbb R$,
+and real $s$, let $\varphi(x)=e^{-a x^2+b x+\ii s x}$.
+Then
+\begin{equation}\label{e:gauss}
+      \left|\int\varphi\,d(\nu-\nu_*)\right|
+                   \le C_{a,b}(1+|s|) e^{-L/2+\pi|s|}.
+\end{equation}
+In fact $H'=K*\nu$ for $K(x)=\tfrac12\sech^2(x/2)$,
+whose Fourier transform at frequency $z$ is
+$2\pi z/\sinh(\pi z)$ by the beta integral.
+Consequently $K*\psi=\varphi$ for
+\[
+          \psi(x)=\frac1{4\pi}
+                     \int_{-\pi}^{\pi}\varphi(x+\ii v)\,dv .
+\]
+This follows by shifting the Gaussian contour in
+each Fourier transform and integrating the exponential
+factor. Integrating $\psi(H'-H_*')$ by parts proves
+\eqref{e:gauss}, since
+$|\psi'(x)|\le C_{a,b}(1+|s|)e^{\pi|s|}e^{-a x^2/2}$
+and \eqref{e:H} applies on successive integer intervals.
+
+\paragraph{Keeping one multiplication on the other side.}
+For $V(u)=R^{\ii u}V R^{-\ii u}$, put
+$\widehat\nu(u)=\int e^{\ii ux}\,d\nu(x)$. Define the
+sandwich norm $\|D\|_{R,1}=\|\sqrt R D\sqrt R\|_1$.
+
+\begin{lemma}\label{l:sandwich}
+For all real $u,v$ we have
+\begin{equation}\label{e:sandwich}
+  \|\{V(u),V(v)\}-2\widehat\nu(u-v)I\|_{R,1}
+             \le\mathcal P(L)
+                   \exp\big(-(L/2-\pi|u-v|)/3\big).
+\end{equation}
+\end{lemma}
+\begin{proof}
+It suffices by modular conjugation to take $v=0$.
+Put $s=L/2-\pi|u|$. The bound is immediate for
+$s\le1$ by the operator norm bound. Assume $s>1$.
+
+Use the two-copy comparison in \cite[Section 4]{CAR}.
+Let $A=R\otimes R$, and take the anticommuting
+reflections
+\[
+         W=(V\otimes I+P\otimes V)/\sqrt2,\qquad
+         U=(V\otimes I-P\otimes V)/\sqrt2.
+\]
+Put $B=\cD_W(A)$, $A_0=\cD_U(A)$, $B_0=\cD_U(B)$,
+where $\cD_Z(D)=(D+ZDZ)/2$.
+The log-ratio law of either reflection under $A$
+is $\nu$ by disjoint entry supports of the two
+summands in a simultaneous eigenbasis of $P,R$.
+The two gains coincide by conjugation by $I\otimes P$,
+and joint dephasing gives $\cD_V(R)^{\otimes2}$
+by \cite[Lemma 2.2]{M}. Thus
+\[
+   D(A\Vert B)-D(A_0\Vert B_0)=
+              2\Gain(A,W)-2\Gain(R,V)\le C\eps ,
+\]
+by \eqref{e:defects} and \cite[Theorem 2.1]{M}.
+
+For $X=B^{\ii u}A^{-\ii u}$, $Y=B_0^{\ii u}A_0^{-\ii u}$
+the proof of \cite[Lemma 4.1]{CAR} gives
+\begin{equation}\label{e:raw}
+                  \|X-Y\|_A\le C\sqrt L\,e^{-s}.
+\end{equation}
+We use the estimate there before restricting the time.
+Specifically, since $B\ge A/2$, the integrated norm
+of the difference of the two compressed resolvent
+vectors is $O(\sqrt{\eps L})$, and taking imaginary
+powers costs at most $Ce^{\pi|u|}$ by the integral
+for those powers. These estimates hold for all $u$.
+
+We also need
+\[
+                 \|(X-Y)U\|_A\le \mathcal P(L)e^{-s/3}.
+\]
+Take $w=4s/3$ and replace the entries of $U$ by
+$U_{ij}\chi_w(\log(\alpha_i/\alpha_j))$ in the
+eigenbasis of $A$ with eigenvalues $\alpha_i$.
+Here $0\le\chi_w\le1$ is even, equal to one on
+$[-w,w]$, zero outside $[-w-1,w+1]$, and smooth
+with two derivatives bounded independently of $w$.
+Call the result $U'$. By \eqref{e:tail},
+\[
+        \|U-U'\|_A^2\le C e^{-w/2}
+\]
+since $w\le2L/3$. Also
+$\|A^{-1/2}U'A^{1/2}\|_{\op}\le \mathcal P(L)e^{w/2}$.
+Indeed this matrix is the entry multiplier
+$e^{-x/2}\chi_w(x)$ applied to $U$, expressible by
+Fourier inversion as an integral of unitary conjugates
+of $U$. The Fourier $L^1$ norm is at most
+$C(1+w)e^{w/2}$ by integrating twice by parts for
+frequencies above one. Now use \eqref{e:raw} for
+$U'$ and $\|X-Y\|_{\op}\le2$ for the omitted part.
+
+Write $M=X^\dagger W X=A^{\ii u}WA^{-\ii u}$ because
+$B$ commutes with $W$. The operator $N=Y^\dagger W Y$
+anticommutes with $U$ since $Y$ commutes with $U$.
+In
+\[
+      (M-N)U=X^\dagger W(X-Y)U+(X-Y)^\dagger W Y U
+\]
+use Hilbert--Schmidt Cauchy--Schwarz after sandwiching
+by $\sqrt A$. The first term costs at most
+$\|(X-Y)U\|_A$ and the second at most $\|X-Y\|_A$.
+Together with the adjoint this proves
+$\|\{M,U\}\|_{A,1}\le\mathcal P(L)e^{-s/3}$.
+Only one right multiplication has been paid for.
+
+By parity $\{M,U\}=(H\otimes I-I\otimes H)/2$
+with $H=\{V(u),V\}$, and $\tau(H)=2\widehat\nu(u)$.
+Take the partial trace of the sandwich over the
+second system, proving \eqref{e:sandwich}.
+\end{proof}
+
+\section{A calculus for filtered matrices}
+
+For a function $g$ on the line let $B(g)$ have
+entries $g(x_{ij})V_{ij}$, so $B(g)$ anticommutes
+with $P$. In this section the filters are sums of
+terms
+\[
+             d\, e^{-x^2+b x+\ii u x},\qquad |u|\le T,
+\]
+where $0\le T\le L/(4\pi)$, the sum of absolute
+coefficients $|d|$ is polynomial in $L$ and $b$
+belongs to a fixed finite set. Call these filters
+of time $T$. Constants in the estimates may depend
+on the fixed data including the polynomial bounds.
+Define
+\[
+                E_T=\exp\big(-(L/2-2\pi T)/6\big).
+\]
+Every matrix $B(g)$ and its modular conjugate
+$R^{-1/2} B(g)R^{1/2}=B(e^{-x/2}g)$ have polynomial
+operator norm by Fourier inversion, since the term
+with frequency $u$ has Gaussian Fourier transform
+centered at $u$. The adjoint is $B(\overline{g(-x)})$.
+
+\begin{lemma}\label{l:word}
+For two such filters $g,h$,
+\begin{equation}\label{e:filtered}
+    \left\|\{B(g),B(h)\}-2\int g(x)h(-x)\,d\nu_*(x)\,I\right\|_R
+                       \le \mathcal P(L) E_T .
+\end{equation}
+In particular all fixed-length manipulations of
+these anticommutation relations, including left and
+right multiplication by fixed-length words, incur
+errors of this same form in $\|\cdot\|_R$.
+\end{lemma}
+\begin{proof}
+Use Fourier inversion to integrate Lemma~\ref{l:sandwich}
+against the two filters. The Gaussian transforms give
+\[
+       \|\{B(g),B(h)\}-2\int g(x)h(-x)\,d\nu(x)\,I\|_{R,1}
+                     \le\mathcal P(L) E_T^2
+\]
+by bounding the exponential of the frequency difference
+using the two centers and the Gaussian tails.
+Replacing $\nu$ by $\nu_*$ costs at most
+$\mathcal P(L)E_T^6$ by \eqref{e:gauss}.
+For the resulting difference $D$, use
+\[
+       \|D\|_R^2=\tr\big((\sqrt R D^\dagger\sqrt R)
+                                      R^{-1/2} D\sqrt R\big)
+               \le\|D\|_{R,1}\,\|R^{-1/2}D\sqrt R\|_{\op}.
+\]
+The last factor is polynomial by multiplicativity
+of conjugation. Multiplication on the right by $B(g)$
+costs at most $\|R^{-1/2}B(g)R^{1/2}\|_{\op}$,
+and on the left at most $\|B(g)\|_{\op}$.
+\end{proof}
+
+\paragraph{Real packets and their partners.}
+Let $d(x)=\tanh(x/2)$. We shall use a list of real
+even filters $g_j$ orthonormal in $L^2(\nu_*)$,
+with $d g_j$ also filters of the indicated times.
+Use
+\[
+   r_j'=\|d g_j\|_{\Ltwo(\nu_*)},\qquad
+   B_j=B(g_j),\qquad D_j=B(d g_j/r_j'),\qquad
+   Q_j=D_j B_j .
+\]
+We write $r_j'$ to distinguish this number from an
+eigenvalue of $R$. Assume that all $r_j'$ are in
+a fixed compact interval in $(0,1)$. The $B_j$
+are Hermitian and $D_j$ are skew-Hermitian.
+Lemma~\ref{l:word} gives
+\begin{equation}\label{e:packet}
+   B_j^2\simeq I,\quad D_j^2\simeq-I,\quad
+   \{B_j,B_k\}\simeq 0\ (j\ne k),\quad
+   \{B_j,D_k\}\simeq0\ \text{for all }j,k ,
+\end{equation}
+where $\simeq$ means an error at most
+$\mathcal P(L) E_T$ in $\|\cdot\|_R$, using the
+largest time of the filters involved. The last
+relation uses even and odd parity in $x$.
+We require no orthogonality among the $d g_j$.
+The exact modular identity is
+\begin{equation}\label{e:kms}
+                [R,B_j]=r_j'\{R,D_j\}.
+\end{equation}
+Indeed $d(x_{ik})=(r_i-r_k)/(r_i+r_k)$.
+
+For Hermitian $H$, clipping means replacing its
+eigenvalues by their nearest points of $[-1,1]$.
+Denote the clipped versions of $B_j$ by $\widetilde B_j$
+and of $\mathrm i D_j$ by $\mathrm i\widetilde D_j$,
+and put $\widetilde Q_j=\widetilde D_j\widetilde B_j$.
+By scalar comparison the square of the clipping
+difference is bounded by $(H^2-I)^2$. Hence
+\begin{equation}\label{e:clip}
+      B_j\simeq\widetilde B_j,\qquad
+      D_j\simeq\widetilde D_j,\qquad
+      Q_j\simeq\widetilde Q_j.
+\end{equation}
+Replace factors from left to right so that on
+the right only original factors occur. The clipped
+operators are contractions and clipping respects
+the parity under $P$.
+
+\begin{lemma}\label{l:change}
+Let $J\subset(0,1)$ be a fixed compact interval
+containing the $r_j'$. Suppose for a packet $g_j$
+that
+\begin{equation}\label{e:local}
+   \|(e^{-x/2}-C_j+S_j d(x)/r_j')g_j\|_{\Ltwo(\nu_*)}
+ + \|(e^{-x/2}d(x)/r_j'-C_j d(x)/r_j'+S_j)g_j\|_{\Ltwo(\nu_*)}
+          \le\delta,
+\end{equation}
+where $C_j=(1-(r_j')^2)^{-1/2}$ and $S_j=r_j' C_j$.
+For every fixed $\delta\in(0,1)$ there is a matrix
+$Y_j$ with
+\begin{equation}\label{e:change}
+  \|Y_j\|_{\op}\le1+C_J\delta,\qquad
+  \|\widetilde Q_j\sqrt R-\sqrt R Y_j\|_2
+                           \le\mathcal P(L) E_T .
+\end{equation}
+Here $C_J$ depends only on $J$, and as before the
+polynomial may depend on fixed choices.
+\end{lemma}
+
+\begin{proof}
+We estimate $\Gamma(Q_j)=R^{-1/2}Q_j\sqrt R$ in
+the norm $\|\sqrt R\,\cdot\|_2$, equivalently the
+$\|\cdot\|_R$ norm on adjoints. Drop subscripts.
+By \eqref{e:local},
+\[
+       \Gamma(B)=C B-S D+U,\qquad
+       \Gamma(D)=C D-S B+W ,
+\]
+where each residual is a real filter with function
+of $L^2(\nu_*)$ norm at most $\delta$. Split each
+residual into its even and odd parts in $x$, hence
+a Hermitian term and a skew-Hermitian term. For each
+part, made Hermitian by a factor of $\mathrm i$ if
+needed, the resulting matrix $H$ satisfies
+$H^2\simeq r^2 I$ for some $0\le r\le\delta$ by
+\eqref{e:filtered}. Clipping it at $\pm\delta$
+changes it by at most $\mathcal P(L)E_T$ in both
+weighted norms. Indeed on $|x|>\delta$ we have
+$|x|-\delta\le |x^2-r^2|/\delta$.
+
+Expand $\Gamma(Q)=\Gamma(D)\Gamma(B)$. In the
+product without residual terms,
+\[
+         (CD-SB)(CB-SD)\simeq DB
+\]
+by \eqref{e:packet} and $C^2-S^2=1$, also in the
+adjoint norm by applying the same relations after
+taking adjoints. Replace $DB$ and the factors of
+all terms containing a residual by their clipped
+versions. In estimating the adjoint norm do this
+from right to left, so that on taking adjoints
+the right factors are always original and have
+polynomial modular bounds. Thus
+$\|\sqrt R(\Gamma(Q)-Y)\|_2\le\mathcal P(L) E_T$
+where $Y$ is the resulting sum. Its norm is at
+most $1+C_J\delta$ since the clipped $DB$ has
+norm at most one, the two clipped residuals have
+norm at most $2\delta$ each and $C,S$ are bounded
+in terms of $J$. Use \eqref{e:clip} to replace
+$Q\sqrt R$ by $\widetilde Q\sqrt R$ as well.
+\end{proof}
+
+\section{The ordered trace estimate}
+
+Suppose there are $n=O(L)$ packets as above, with
+nondecreasing times $T_j$ and with \eqref{e:local}
+holding for all of them. Define
+\[
+           a_0=1,\qquad a_j=\prod_{i=1}^j r_i'.
+\]
+
+\begin{lemma}\label{l:iterate}
+Under these assumptions,
+\begin{equation}\label{e:iter}
+ |\tau(P)|\le a_n+
+       \mathcal P(L)(1+C_J\delta)^n
+                         \sum_{j=1}^n a_{j-1} E_{T_j}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Take any product $Q$ of the first $j-1$ clipped
+pairs, in any order. For any matrix $D$ we have
+\[
+    \|D\widetilde Q_i\|_R\le
+      (1+C_J\delta)\|D\|_R+
+                       \|D\|_{\op}\mathcal P(L)E_{T_i}
+\]
+by \eqref{e:change}. Appending such pairs never
+increases operator norm. Thus an error of polynomial
+operator norm and $\|\cdot\|_R$ at most
+$\mathcal P(L)E_{T_j}$ can be multiplied on the
+right by any subword of those pairs and still have
+$\|\cdot\|_R$ at most
+$\mathcal P(L)(1+C_J\delta)^n E_{T_j}$. The
+polynomial absorbs the number of factors. Left
+multiplication by the clipped pairs costs nothing.
+
+In particular $B_j$ can be commuted past $Q$
+at this cost. For a single pair,
+$[B_j,\widetilde Q_i]\simeq0$ by \eqref{e:packet}
+and \eqref{e:clip}, since the replacement error
+multiplied on the right by $B_j$ has only a
+polynomial factor. Then telescope the commutator
+of the whole word. We will only commute $B_j$,
+since $D_j$ need not commute with earlier pairs.
+
+Write $B=B_j,D=D_j$. Multiply \eqref{e:kms} on
+the left by $B P Q$ and take the trace. Cyclicity
+gives
+\[
+      \tau(B^2 P Q-B P Q B)
+           =r_j'\tau(D B P Q+B P Q D).
+\]
+Use $BP=-PB$, $DP=-PD$, the commutation of $B$
+past $Q$, and $BD\simeq-DB$. The left side becomes
+$2\tau(PQ)$ and the right side becomes
+\[
+           r_j'\big(\tau(P\widetilde Q_j Q)
+                                +\tau(P Q\widetilde Q_j)\big)
+\]
+up to errors at most
+$\mathcal P(L)(1+C_J\delta)^n E_{T_j}$ as just
+shown. Indeed $DB$ commutes with $P$, and the
+second right-hand term first becomes $-P Q B D$.
+Multiplication by a single original $B,D$ costs at
+most a polynomial in either direction. Factor
+replacement and passage to traces are justified
+by \eqref{e:clip} and $|\tau(X)|\le\|X\|_R$.
+Thus each step bounds the current expectation
+by $r_j'$ times the mean of two absolute values
+with the new pair put first or last, plus the
+stated error. After $n$ steps every expectation
+is bounded by one. Iterating proves \eqref{e:iter}.
+\end{proof}
+
+\section{Choosing the packets}
+
+The target contraction per unit of positive frequency
+time is
+\begin{equation}\label{e:integral}
+             \frac1\pi\int_0^\infty
+                            -\log\tanh(x/2)\,dx=\frac\pi4 .
+\end{equation}
+Indeed the integrand before division by $\pi$ is
+$2\sum_{n\ge1,\ n\ {\rm odd}} e^{-nx}/n$ and the
+sum of the inverse squares of the positive odd
+integers is $\pi^2/8$.
+
+\begin{lemma}\label{l:pack}
+For every $\kappa\in(0,\pi/4)$ there are a compact
+interval $J\subset(0,1)$ and a constant $A>0$
+with the following property. For every fixed small
+$\delta>0$, there is a fixed time step $H>0$
+such that we can take any number of successive
+batches, up to total time $L/(4\pi)$. Batch $k\ge1$
+has the following properties.
+\begin{itemize}
+\item The time of all its filters can be taken as
+$T=kH$. It has at most $A H$ packets.
+\item All packets together are orthonormal in
+$L^2(\nu_*)$ and satisfy the requirements of
+Section 4, including \eqref{e:local}, with $r_j'\in J$.
+\item Each batch has
+$\sum_j -\log r_j'\ge(\pi/4-\kappa)H$,
+the sum over that batch.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+Choose $0<\alpha<M<\infty$ such that the integral
+in \eqref{e:integral} restricted to $[\alpha,M]$
+exceeds $\pi/4-\kappa/3$. The packets will be
+concentrated near $\pm x_0$ for centers
+$x_0\in[\alpha,M]$. At this pair of points,
+$d(x)^2=d(x_0)^2$. If $r=d(x_0)$, then
+$C=(1-r^2)^{-1/2}=\cosh(x_0/2)$,
+$S=rC=\sinh(x_0/2)$, and both expressions
+\[
+             e^{-x/2}-C+S d(x)/r,\qquad
+             e^{-x/2}d(x)/r-C d(x)/r+S
+\]
+vanish at $x=\pm x_0$. Consequently for a normalized
+packet $g$ it suffices to make
+\begin{equation}\label{e:locgoal}
+    \int_{||x|-x_0|>\eta} (1+e^{|x|})|g(x)|^2\,d\nu_*(x)
+                                                 \le\eta
+\end{equation}
+with $\eta>0$ arbitrarily small, fixed independently
+of the number of batches. Indeed this makes
+$r'=\|dg\|_{\Ltwo(\nu_*)}$ uniformly close to $r$
+and gives \eqref{e:local} by uniform continuity on
+compact intervals and the displayed tail control.
+Fix $J$ slightly larger than $[d(\alpha),d(M)]$
+inside $(0,1)$.
+
+\paragraph{A periodic scalar weight.}
+Let
+\[
+         f(x)=e^{-x^2}\cosh(x/2),\qquad
+         m(x)=\frac{f(x)^2}{2\pi\cosh(x/2)} .
+\]
+The factor $\cosh(x/2)$ ensures that $f$ and
+$d f$ both have the required Gaussian expansions.
+Choose a small spacing $h>0$ with $hM<\pi$.
+For an even trigonometric polynomial $p$,
+the squared norm of $f(x)p(hx)$ is
+\[
+   \int_{-\pi}^{\pi}|p(\theta)|^2 w_h(\theta)
+                                  \frac{d\theta}{2\pi},
+ \qquad
+   w_h(\theta)=\frac{2\pi}h\sum_{\ell\in\mathbb Z}
+                        m((\theta+2\pi\ell)/h).
+\]
+The smooth positive weight has upper and strictly
+positive lower bounds for fixed $h$. The analogous
+periodization of $(1+e^{|x|})m(x)$ is bounded as
+well. Uniformly on $|\theta|/h\le M+1$ in the
+principal interval, the ratio of the latter sum
+over $\ell\ne0$ to $w_h(\theta)$ tends to zero
+as $h\downarrow0$ by Gaussian decay and positivity
+of the principal term. Choose $h$ small enough to
+bound this ratio by $\eta/4$ there. From now on $h$
+is fixed. We will concentrate $p$ near
+$\theta=\pm h x_0$ for this periodic weight. The
+other translates in those neighborhoods are covered
+by the preceding ratio.
+
+\paragraph{A batch in consecutive cosine frequencies.}
+Use the even orthonormal basis
+$e_0=1$, $e_j(\theta)=\sqrt2\cos(j\theta)$ for
+$j\ge1$ in unweighted $d\theta/(2\pi)$.
+Fix a large integer $m_0$ and take
+$H=m_0 h$. In batch $k$ let $J_0=(k-1)m_0$.
+Take the unweighted polynomials
+\[
+  p_\ell=\sqrt{2/m_0}\sum_{r=1}^{m_0}
+       \cos((r-\tfrac12)\theta_\ell)e_{J_0+r},
+       \qquad \theta_\ell=\pi\ell/m_0,\quad
+       1\le\ell<m_0 ,
+\]
+retaining only $\ell$ with
+$x_\ell=\theta_\ell/h\in[\alpha,M]$.
+They are orthonormal by the finite cosine sum
+$\sum_{r=1}^{m_0}\cos((r-1/2)\pi j/m_0)=0$
+for $1\le j<2m_0$. The squared mass of each
+$p_\ell$ outside any fixed neighborhoods of
+$\pm\theta_\ell$ tends to zero uniformly in
+$J_0,\ell$ as $m_0\to\infty$. Indeed the four
+exponential sums have ratios
+$e^{\mathrm i(\pm\theta\pm\theta_\ell)}$, bounded
+away from one there, giving a pointwise bound
+$O(m_0^{-1/2})$. It follows that
+\begin{equation}\label{e:eig}
+         \|(w_h-w_h(\theta_\ell))p_\ell\|_{\Ltwo(d\theta/(2\pi))}
+                         =o(1)
+\end{equation}
+uniformly, by evenness and uniform continuity.
+
+\paragraph{Exact orthogonality with all previous batches.}
+Let $\Pi$ be weighted orthogonal projection onto
+the span of $e_j$ with $0\le j\le J_0$. Put
+$q_\ell=p_\ell/\sqrt{w_h(\theta_\ell)}$.
+We claim that $q_\ell'=(I-\Pi)q_\ell$ can be
+orthonormalized in the weighted space with only
+$o(1)$ change per vector from $q_\ell$, uniformly
+in $J_0,\ell$. First $\|\Pi q_\ell\|=o(1)$ in
+weighted norm. Indeed test against a unit vector
+of the earlier span, use unweighted orthogonality
+to subtract the constant $w_h(\theta_\ell)$ in
+the integral and apply \eqref{e:eig}. The two
+norms are equivalent for fixed $h$.
+
+Let $U$ be the synthesis operator with columns
+$q_\ell$ in the weighted space. Both $U$ and
+$U'=(I-\Pi)U$ are bounded above and below by
+positive constants in norm on coefficient vectors,
+independent of the batch size. For the lower bound
+on $U'$ use the distance from an unweighted linear
+combination of the new frequencies to the earlier
+span, then norm equivalence. For each coefficient
+basis vector $e^{(\ell)}$,
+\[
+       \|(U^\dagger U-I)e^{(\ell)}\|=o(1)
+\]
+by \eqref{e:eig} and Bessel's inequality on the
+unweighted orthonormal polynomials. The same follows
+for $G=(U')^\dagger U'$ in place of $U^\dagger U$,
+since $\|\Pi q_\ell\|=o(1)$ and $U$ is bounded.
+As the spectra of $G$ stay in a compact subinterval
+of $(0,\infty)$, spectral calculus gives
+$\|(G^{-1/2}-I)e^{(\ell)}\|=o(1)$.
+Thus the columns of $U'G^{-1/2}$ prove the claim.
+
+Use these columns as the polynomials in
+$g(x)=f(x)p(hx)$. They give orthonormality also
+between batches, since the preceding polynomials
+use only the earlier frequencies. Their coefficients
+in the cosine basis are bounded in Euclidean norm
+for fixed $h$, so the absolute sums grow at most
+polynomially in $L$. The weighted tail bound
+\eqref{e:locgoal} follows for large $m_0$: outside
+the periodic neighborhoods use concentration of the
+original $p_\ell$, the $o(1)$ changes in unweighted
+norm and the bounded periodization with $1+e^{|x|}$.
+Inside those neighborhoods, taken narrower than
+$h\eta$, only the nonprincipal translates contribute
+to the tail. Use the ratio at most $\eta/4$ and
+normalization in $w_h$.
+
+Finally the number of retained indices divided by
+$H$ tends to $(M-\alpha)/\pi$ and
+\[
+     \frac1H\sum_\ell -\log d(x_\ell)\longrightarrow
+             \frac1\pi\int_\alpha^M -\log\tanh(x/2)\,dx
+\]
+by Riemann sums. Thus $A$ can be fixed independently
+of $\delta$, and choosing $\eta$ small enough in
+terms of both $\kappa$ and $\delta$, followed by
+the choices of $h,m_0$ above, proves the contraction
+estimate for every batch.
+\end{proof}
+
+\section{The exponent}
+
+Apply Lemma~\ref{l:pack} with any small fixed
+$\kappa>0$, and put $\lambda=\pi/4-\kappa$.
+After fixing $J,A$ choose $\delta$ small enough that
+\[
+                A\log(1+C_J\delta)\le\kappa .
+\]
+Take $\lfloor L/(4\pi H)\rfloor$ batches and order
+the packets by batch. Then $n\le A L/(4\pi)$,
+$a_n\le e^{\lambda H-\lambda L/(4\pi)}$, and for
+each $j$,
+\[
+        a_{j-1} E_{T_j}\le
+            \exp\left(\lambda H-\lambda T_j
+                             -\frac{L/2-2\pi T_j}{6}\right)
+          \le \exp\left(\lambda H-\frac{\lambda L}{4\pi}\right).
+\]
+The last inequality uses $\lambda<\pi/3$, so the
+worst exponent is at the final time. This is where
+retaining the factor $a_{j-1}$ in Lemma~\ref{l:iterate}
+is needed. Applying that lemma gives
+\[
+      |\tau(P)|\le\mathcal P(L)
+           \exp\left(\lambda H-\frac{(\lambda-\kappa)L}{4\pi}\right).
+\]
+All parameters except $L$ and the number of batches
+are fixed. Letting $\kappa$ be arbitrarily small
+establishes \eqref{e:target} and the lower bound
+of Theorem~\ref{t:main}.
+
+\paragraph{Complementary estimate.}
+On the lower branch in \cite{L} let $a>0$ be the
+lattice spacing and $t(a)$ the mean of the law
+placing weights proportional to $\sech z$ at
+$\sech z$ for $z\in a(\mathbb Z+1/2)$. By \cite{N}
+the balanced cost at $t(a)$ is unchanged for
+\[
+         |b|\le b_*(a)=\prod_{j\ge0}\tanh(a(j+1/2)).
+\]
+This product increases continuously from zero to
+one as $a$ goes from zero to infinity, by local
+uniform convergence and monotonicity. By
+\eqref{e:integral}, as $a\downarrow0$,
+\[
+                 \log b_*(a)\sim-\frac{\pi^2}{8a}.
+\]
+The midpoint sums converge even at zero since the
+decreasing integrand $-\log\tanh x$ is integrable
+there. For example each rectangle is bounded by
+twice the integral over its first half.
+Writing $z=\pi^2/a$, the Fourier expansions of
+\cite[Section 4]{L} give
+\[
+   t(a)-t_*=-\frac8\pi(z-1)e^{-z}+O(ze^{-2z}),
+ \quad
+   \Es(\rho_{0,t(a)})-\tfrac12\log2=
+                        -2(z-1)e^{-z}+O(ze^{-2z}).
+\]
+The linear terms cancel in $\Delta$. Choosing
+$a$ by $|b|=b_*(a)$ gives
+$\Delta(b,t(a))\le O(ze^{-2z})=|b|^{16+o(1)}$.
+Together with the lower bound this proves
+Theorem~\ref{t:main}.
+
+\paragraph{Checks.}
+The rational calculations in \path{magnetic_check.py}
+check the two-sided trace recurrence on finite systems
+with different partners, the clipping algebra in a
+single frequency, and the endpoint exponent comparison.
+The limiting estimates use the proof above.
+
+\begin{thebibliography}{9}
+\bibitem{CW} M.~Christandl and A.~Winter,
+“Squashed entanglement”: An additive entanglement measure,
+\emph{J. Math. Phys.} \textbf{45} (2004), 829--840.
+\bibitem{AS} R.~G.~Ahmed and G.~Smith,
+No cardinality bound for squashed entanglement,
+\href{https://arxiv.org/abs/2609.14031v2}{arXiv:2609.14031v2}.
+\bibitem{M} Companion \path{majorana.tex},
+Squashing a dephased Bell pair.
+\bibitem{N} Companion \path{normal-squashing.tex},
+When even an infinite memory cannot attain squashed entanglement.
+\bibitem{L} Companion \path{../separable/sech.tex},
+the lattice optimizer and Fourier expansions.
+\bibitem{CAR} Companion \path{../arithmetic/clifford-memory.tex},
+Clifford relations from the defect in entropy gain.
+\end{thebibliography}
+\end{document}
