@@ -50,7 +50,11 @@ drawn representation labels. The lower bound must work for a single
 test, with arbitrarily many uses, arbitrary local entanglement among
 uses and every word in a gate and its adjoint. We reconstruct both
 bounds and distinguish the limiting ratio from equality at a fixed
-dimension. All entropies are in nats.
+dimension. The proof survives. We also give a direct finite-length
+bound for arbitrary spectra. There is important prior work.
+Sen, Lami and Rubboli already proved bipartite nonadditivity.
+A short modification of their operator gives even the sharp PPT
+family, as we show in Section~\ref{s:prior}. All entropies are in nats.
 \end{abstract}
 
 \section{The question and its quantifiers}
@@ -664,7 +668,7 @@ Use a control qubit at each lab. With $q=2d$, $L=q^2$, write
 Each active block has spectrum given by the signed singular values
 of $V$. For $W^\Gamma$ the controls become $01,10$ and the
 blocks are $V^\Gamma,(V^\Gamma)^\dagger$. The spectral bounds
-follow, including both kernels of the inactive blocks of $W$.
+follow. The inactive sectors of $Y$ and $Y^\Gamma$ have eigenvalue one.
 Either partial trace kills the cross term. Also
 $\tr W^2/L=\|V\|_{\HS}^2/(2d^2)\ge1/20$.
 
@@ -733,4 +737,325 @@ For a state locally equivalent to its conjugate,
 $2\E=\pair\le\I$, so the present states eventually cannot
 have that equivalence. The PPT condition is on the examples.
 Replacing $\Sep$ by PPT comparisons would give zero on them.
+
+\section{A second proof with a finite-length remainder}\label{s:finite}
+
+The determinant proof in Section~\ref{s:pair} first fixes the
+ambient dimension and then passes to a larger block. We give a
+direct alternative for general spectra. Its purpose is to control
+the error without a nested regularization. A common highest weight
+replaces the common rectangle. Two issues require care. A weight
+may have multiplicity, and a nonlocal change of basis need not
+preserve the marginal typical spaces.
+
+\begin{theorem}\label{th:finite}
+In fixed total dimension $L$ and for a fixed grouping of parties,
+uniformly over states $\omega$ and $n\ge2$,
+\begin{equation}\label{eq:ratepair}
+ \ER((\omega\otimes\bar\omega)^{\otimes n})
+ \le n\I(\omega)+O_L\big(n^{3/4}\log^{5/4}(n+1)\big).
+\end{equation}
+\end{theorem}
+\begin{proof}
+Ignore one-dimensional parties and the trivial case $L=1$.
+Use a global eigenbasis with eigenvalues $p_1\ge\cdots\ge p_L$,
+including zeros. In the Schur decomposition choose an orthonormal
+weight basis of each $U_\lambda$. Write $w$ for a unit basis
+vector of weight $\mu$, so its eigenvalue under the tensor power
+is $\prod_i p_i^{\mu_i}$. The state is a mixture of
+$\proj{w}\otimes I_{V_\lambda}/f_\lambda$. The two lists use
+independent mixture indices, with the second basis conjugated.
+
+\paragraph{Shapes and weights.}
+Put $h=\lceil A_L\sqrt{n\log(n+1)}\rceil$ with $A_L$ sufficiently
+large. Simultaneously on both lists, except for mass $O_L(n^{-8})$,
+\begin{equation}\label{eq:typical}
+ \|\lambda-np\|_\infty,\ \|\mu-np\|_\infty\le h .
+\end{equation}
+Indeed the weight law is multinomial, by the dimensions of
+the full occupation spaces. Every weight of $U_\lambda$ is
+dominated by $\lambda$ in partial sums. Thus $p^\mu\le p^\lambda$
+by summation by parts for decreasing $\log p_i$, with zeros
+obtained by a limit. The shape probability is at most
+$(n+1)^{O_L(1)}\exp[-nD(\lambda/n\Vert p)]$ by the dimension
+formulas. Use Pinsker and the polynomial number of shapes.
+
+Define a single partition $\nu$ with $\nu_{L+1}=p_{L+1}=0$ by
+\[
+ \nu_i-\nu_{i+1}
+   =\max\{0,\lfloor n(p_i-p_{i+1})-2h\rfloor\},\qquad 1\le i\le L.
+\]
+Each gap of $\lambda$ is at least the corresponding gap of $\nu$
+on the typical event. Thus $\lambda-\nu$ is a partition and, by
+summing the rounding errors, $0\le np_i-\nu_i\le L(2h+1)$. Write
+$m=|\nu|$ and $t=n-m=O_L(h)$. We work at sufficiently large $n$
+so $m\ge n/2$. The dimension formula and continuity of classical
+entropy at total variation $O_L(h/n)$ imply
+\begin{equation}\label{eq:dimension}
+ \log f_\nu=nS(\omega)+O_L(h\log(n+1)).
+\end{equation}
+All thresholds so far are independent of the smallest nonzero
+eigenvalue.
+
+\paragraph{Reaching a specified vector, including multiplicities.}
+In the global eigenbasis write $E_{ij}$ for the sum of the matrix
+unit $\ket i\bra j$ over positions, at the length in question.
+These operators act only on the unitary factor of a Schur block,
+have norm at most $n$ and obey $E_{ij}^\dagger=E_{ji}$.
+For weight $\mu$ in shape $\lambda$ set
+$h_\lambda(\mu)=\sum_i i(\mu_i-\lambda_i)\ge0$.
+This is an integer, $O_L(h)$ in \eqref{eq:typical}.
+At height zero there is just the highest weight line.
+On any other weight space
+\begin{equation}\label{eq:casimir}
+ \sum_{i<j}E_{ji}E_{ij}=c_{\lambda\mu}I,\qquad
+ 2c_{\lambda\mu}
+ =\sum_i\big[\lambda_i^2-\mu_i^2+
+                  (L+1-2i)(\lambda_i-\mu_i)\big]\ge 2 .
+\end{equation}
+Indeed $\sum_{ij}E_{ij}E_{ji}$ commutes with all matrix units of
+the Lie algebra by the commutator relations. Order the terms
+using $[E_{ij},E_{ji}]=E_{ii}-E_{jj}$ and evaluate the scalar
+on the highest vector. The linear part of the displayed difference
+is twice the height. The quadratic part is nonnegative by
+majorization, since permutation matrices permute the weights
+and the decreasing rearrangement of $\mu$ is still dominated by
+$\lambda$.
+
+For any prescribed unit $w$ use the exact recursion
+\[
+ w=\sum_{\substack{i<j\\E_{ij}w\ne0}}
+     \frac{\|E_{ij}w\|}{c_{\lambda\mu}}\,
+              E_{ji}\frac{E_{ij}w}{\|E_{ij}w\|}.
+\]
+The inner unit vectors have strictly smaller height. Each branching
+has at most $L^2$ terms, with coefficients at most $n$.
+Induct down to a fixed highest unit vector, absorbing phases.
+This gives an operator $K_w$ taking that highest vector to $w$,
+acting trivially on the Specht multiplicity. Each word has length
+at most the height. Each $E_{ji}$ expands over $n$ sites and then
+in product matrix units with coefficient sum at most $L^2 n$.
+Thus both operator norm and expansion cost of $K_w$ are at most
+$\exp(O_L(h\log(n+1)))$. Every expanded term acts nontrivially
+on at most $O_L(h)$ sites. This recursion is needed because
+knowing only that lowering operators span the representation
+would give no bound on their coefficients.
+
+\paragraph{Filtering before lowering.}
+Begin with the separable twirl \eqref{eq:twirl} at length $m$
+in the full space. On the first list alone set
+\[
+ B=\bigg(\sum_i i E_{ii}-\sum_i i\nu_i I\bigg)/(Ln).
+\]
+It has expansion cost bounded by a constant depending only on
+$L$. On $U_\nu$ its eigenvalues have the form $j/(Ln)$,
+$0\le j\le Ln$, with the highest line at zero. For
+$b=(h+1)/(Ln)$ use
+\[
+ p(x)=\prod_{j=1}^{h}\left(1-\frac{Ln x}{j}\right)
+       \frac{T_s((1+b-2x)/(1-b))}{T_s((1+b)/(1-b))},
+ \qquad s=\lceil B_L\sqrt{nh}\log(n+1)\rceil .
+\]
+It equals one at zero and annihilates the first $h$ positive
+grid values. On $[b,1]$ its magnitude is at most
+$(1+Ln)^h\,2e^{-2s\sqrt b}$. For any prescribed $M_L$ we can
+choose $B_L$ so this is at most $e^{-M_L h\log(n+1)}$.
+By the recurrence and $b\le1/2$ eventually, its expansion cost
+at $B$ is at most $\exp(O_L(s+h\log(n+1)))$. Its values on other
+shapes need no spectral control. We retain the positive image of
+one summand of the initial twirl.
+
+After this filter the unnormalized identity vector in that summand
+differs from the highest unit vector times its conjugate by at most
+$\sqrt{\dim U_\nu}\exp(-M_L h\log(n+1))$ in norm.
+Append, on the two lists separately, states consisting of the
+highest lines for $\lambda-\nu,\lambda'-\nu$ with normalized
+Specht identities. They are dominated by the maximally mixed
+product state times $L^{2t}$. Independently twirl the two lists
+by permutations of $n$ sites. On the ideal vector this gives
+exactly the two highest lines of $\lambda,\lambda'$ with independent
+normalized Specht identities. In fact the tensor of highest vectors
+has the sum weight and is killed by every raising operator, hence
+belongs entirely to the highest line of that shape times its
+multiplicity space. Permutation averaging mixes that space.
+Apply $K_w$ and $\overline{K_{w'}}$. On the ideal term these yield
+the chosen pair of mixture components. On the filtered term the
+trace-norm error, after removing the scalar $f_\nu/L^m$, is at
+most $n^{-8}$ by choosing $M_L$ larger than the constants from
+both lowering costs. Twirls contract trace norm on Hermitian
+differences. No amplification by the filter cost enters here,
+since the error was estimated \emph{after} filtering.
+
+\paragraph{Paying local entropies.}
+Project the second list at the end onto the product $P_n$ of the
+local occupation windows of radius $h$ around $n$ times each
+conjugate marginal spectrum, in corresponding local eigenbases.
+On the full target this succeeds with probability $1-O_L(n^{-8})$
+by the classical count bound and the union bound. This need not
+hold on each mixture component.
+
+On the initial second list of $m$ sites let $P_m^+$ use the same
+bases and radius $h+2t+Rh$ about the corresponding means at $m$,
+with $R$ bounding the number of sites touched by each second
+lowering term divided by $h$. In the process ending with $P_n$,
+one can insert $P_m^+$ on both sides of the initial operator
+without changing the output. Indeed, on product basis strings
+outside that window a violating count cannot enter the final
+window. Permutations preserve counts, appending $t$ sites changes
+each count and its center by at most $t$ each, and each term of
+the second lowering changes at most $Rh$ sites. The high-degree
+filter acts solely on the first list. This proves the insertion
+as an operator identity, including off-diagonal input terms.
+
+The projected initial separable twirl has trace
+$\rk P_m^+/L^m$, since its second marginal is maximally mixed.
+It is still separable. By the multinomial bound, the polynomial
+number of types and entropy continuity,
+\[
+ \log\rk P_m^+\le n\sum_i S(\omega_i)+O_L(h\log(n+1)).
+\]
+For clarity, apply \eqref{eq:expansion} to this subnormalized
+twirl and to the two lowerings, dominate the suffixes as above
+and use the positivity of the final projection. After restoring
+the factor $L^m/f_\nu$, the projected approximate component is
+bounded in positive order by a separable state times
+\[
+ \frac{\rk P_m^+}{f_\nu}\,L^{2t}
+        \exp(O_L(s+h\log(n+1))) .
+\]
+The projection may decrease trace, so one completes the separable
+comparison by a product state. This bound is uniform over both
+mixture indices and uses \eqref{eq:dimension}.
+
+Sum with the original typical weights, omitting the exceptional
+components. The resulting positive operator is within $O_L(n^{-8})$
+in trace norm of the projected target, hence within $O_L(n^{-4})$
+of the full target by the purification estimate. Its trace is
+$1+O_L(n^{-4})$. Normalize once, then apply \eqref{eq:cont} in
+dimension $L^{2n}$ and the order bound. This yields
+$n\I(\omega)+O_L(s+h\log(n+1))$ as claimed, enlarging the
+constant at bounded $n$ using the maximally mixed comparison.
+\end{proof}
+
+This argument gives an upper bound for the unregularized quantity
+at length $n$. It supplies no convergence rate for the difference
+between that quantity per copy and its own infimum when the paired
+inequality is strict.
+
+\section{Prior work and a second source of sharp PPT examples}\label{s:prior}
+
+\paragraph{The dated comparison.}
+S.~Sen, L.~Lami and R.~Rubboli (SLR),
+\href{https://zenodo.org/records/25251362}{\emph{The regularised relative
+entropy of entanglement is not additive}}, 15 December 2026,
+\href{https://doi.org/10.5281/zenodo.25251362}{doi:10.5281/zenodo.25251362},
+predates the repository's bipartite manuscript. Their
+Theorems 1--2 and (126) already give full-rank conjugate examples,
+a joint saving with liminf at least $\log(5/4)$ in nats, and
+$\E>\I/2$. Equation (126) uses half the joint gap parameter for
+the excess over $\I/2$. They also obtain the flag violation,
+pure tripartite examples and a channel consequence. The joint
+bound in their Theorem 3 is $\log L-S(\rho)$. Local typical
+compression as in Section~\ref{s:pair} immediately turns it into
+the bipartite bound $\pair\le\I$.
+
+SLR average local Bell pairings and reweight by a Haar-averaged
+type. Conditioning a fixed number of sites selects the eigenbasis.
+The separable comparison is the \emph{unconditioned} reduction,
+since conditioning may be nonlocal. Cyclically shifting the second
+blocks of independent repetitions gives common product marginals,
+to which they apply a common-marginal result. The order is first
+many repetitions, then large type length, then large conditioning
+size. Sections~\ref{s:pair} and \ref{s:finite} instead construct
+comparisons for the independent tensor lists themselves. Neither
+uses the common-marginal result.
+
+\begin{proposition}\label{prop:slr}
+The conclusions of Theorem~\ref{th:verdict} also follow from
+SLR's operator, their all-length estimates and their Theorem 3.
+One can dispense with random frames in this alternative construction.
+\end{proposition}
+\begin{proof}
+We specify the inputs taken from SLR so this comparison can be
+checked separately. Use $K$ coprime to six, $r=11^K$, $q=r^2$,
+$L=r^4$, and their characteristic-eleven Weyl basis $W_y$ of
+$r$-by-$r$ matrices indexed by $\F_{r^2}$, $W_0=I$.
+In their notation (31)--(33), (40), the alternating form is
+$\operatorname{Tr}_{\F_{r^2}/\F_{11}}(\kappa x^r y)$ with
+$0\ne\kappa\in\F_{121}$, $\kappa^{11}=-\kappa$. Choose a
+generator $c$ of $\F_{121}^\times$. Put
+$\alpha_y=\exp(2\pi i\operatorname{Tr}_{\F_{r^2}/\F_{11}}(cy^3)/11)$.
+In register order $12:34$ use
+\[
+ H=r^{-1}\sum_y\alpha_y
+       (\bar W_y\otimes W_y\otimes\bar W_y\otimes W_y)S_{13}.
+\]
+SLR Lemma 2 gives $H=H^\dagger$, $\|H\|\le2$,
+$\tr H^2=L$, $\tr H=r^2$. Indeed the Weyl phases cancel in
+$\bar W_y\otimes W_y$, and the simultaneous characters reduce
+the norm to cubic Weil sums divided by $r$. Orthogonality gives
+the second moment. Tracing out either lab leaves $I_q$, since
+the unswapped register kills every $y\ne0$ and the swap has
+partial trace $I_r$.
+
+\emph{The transpose.} On 13 the partial transpose of
+$(A\otimes A)S$ on the second register has entries
+$A_{ik}A_{lj}$ in row $(i,k)$ and column $(j,l)$. It equals
+$\ket{\vct A}\bra{\vct{A^\dagger}}$ in row-column index order.
+Consequently, after grouping 13 and 24,
+\[
+ H^\Gamma=\sum_y\alpha_y\ket{u_y}\bra{v_y}
+                        \otimes(W_y\otimes W_y^{\mathsf T}),
+ \quad u_y=\vct(\bar W_y)/\sqrt r,\quad
+ v_y=\vct((\bar W_y)^\dagger)/\sqrt r .
+\]
+Both lists are orthonormal bases by Weyl orthogonality. Hence
+$H^\Gamma$ is unitary. This computation concerns the linear
+operator. Partial transpose does not generally preserve squares.
+
+\emph{Rate implicit in the proof.} Write $\gamma_K$ for the
+supremum over all lengths in SLR (41). Their Lemma 3 states
+$\gamma_K\to0$, enough for a limiting ratio. In fact its proof
+gives $\gamma_K\le\exp(-c_0K)$ for some $c_0>0$ eventually.
+Otherwise take a subsequence $K\to\infty$ and lengths $n(K)$
+with a four-vector overlap at least $\exp(-o(Kn))$, choosing
+the root within a factor two of the supremum. This is precisely
+the starting hypothesis of their reduction with $m=Kn$.
+Lemma 4 gives (48), Lemma 7 reduces to rank one (the loss
+$5s+(5n/2)\log 2$ on an input exponent $s$ remains $o(m)$
+through four replacements), and Lemma 10 explicitly allows
+arbitrary $n(K)$ and exponents $o(m)$. Lemma 11 then gives a
+code of dimension $m-o(m)$, contradicting the $4m/5$ ceiling
+of Lemma 13. This uses the cited lemmas as inputs. A mere
+qualitative limit in (41), without their proof, would not imply
+this rate.
+
+\emph{Change of state.} Set $\beta=r^{-2}$,
+$Z=(H-\beta I)/(2+\beta)$, $Y=I+Z/2$ and $\rho=Y/L$.
+Both $Z$ and $Z^\Gamma$ are Hermitian contractions and the
+marginals of $\rho$ are exactly uniform. Moreover
+\[
+ L^{-1}\tr Z^2=(1-\beta^2)/(2+\beta)^2>1/20,\qquad
+ h(Y^{\otimes n})\le
+ \left(1+\frac{\gamma_K-\beta}{2(2+\beta)}\right)^n.
+\]
+For the latter, expand in $I,H$ with nonnegative coefficients
+and trace out the inactive positions. Here $\gamma_K\ge\beta$
+by the maximally mixed comparison. The proof of
+Theorem~\ref{th:verdict} now applies, since $q=11^{2K}$.
+This linear density is different from SLR (125),
+$(a_K I+H)^2/\tr(a_K I+H)^2$. No assertion about the partial
+transpose of that squared density is needed.
+\end{proof}
+
+Thus neither priority for bare nonadditivity nor a large
+technical separation from SLR on the sharp PPT question is
+supported. The latter conclusion is a deduction here. SLR do
+not state the sharp PPT theorem in this version. Their (37)
+and (104)--(106) also give $h_\infty(T)<g(T)$ directly, since
+the local Bell product already witnesses the lower bound on
+$g(T)^2$. The independent contributions to compare are the
+actual constructions, error estimates and quantitative consequences.
+These dates concern identifiable documents and do not establish
+the history of anyone's private discovery.
 \end{document}
