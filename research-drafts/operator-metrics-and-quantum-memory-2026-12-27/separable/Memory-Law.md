@@ -1,5 +1,7 @@
 # The memory needed to squash a dephased Bell pair
 
+**Eidetic Arithmetic research programme — Jason Gray and Nick Etz.**
+
 ## The dimension law
 
 Use natural logarithms. In the basis $|00\rangle,|11\rangle$ put

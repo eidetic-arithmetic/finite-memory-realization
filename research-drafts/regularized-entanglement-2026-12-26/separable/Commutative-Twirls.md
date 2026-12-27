@@ -1,5 +1,7 @@
 # Exact paired entanglement from a commutative twirl
 
+**Eidetic Arithmetic research programme — Jason Gray and Nick Etz.**
+
 ## The formula
 
 Use full separability across fixed laboratories. For a state

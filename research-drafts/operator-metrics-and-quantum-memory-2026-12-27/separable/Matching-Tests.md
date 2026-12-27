@@ -1,5 +1,7 @@
 # Matching tests on two conjugate lists
 
+**Eidetic Arithmetic research programme — Jason Gray and Nick Etz.**
+
 ## An additive quantity for arbitrary states
 
 Fix finitely many laboratories and group like laboratories on

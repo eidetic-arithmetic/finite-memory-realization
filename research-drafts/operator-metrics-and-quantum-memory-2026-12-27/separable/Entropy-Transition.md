@@ -1,5 +1,7 @@
 # The entropy and fixed-mass ranks of an almost optimal Bell memory
 
+**Eidetic Arithmetic research programme — Jason Gray and Nick Etz.**
+
 ## The exact leading profile
 
 Use [the dephased Bell pair](Memory-Law.md#the-dimension-law)

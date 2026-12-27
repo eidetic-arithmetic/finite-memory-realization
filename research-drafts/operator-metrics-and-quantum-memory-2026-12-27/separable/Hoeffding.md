@@ -1,5 +1,7 @@
 # The exceptional rate in the regularized Hoeffding problem
 
+**Eidetic Arithmetic research programme — Jason Gray and Nick Etz.**
+
 ## The answer
 
 The two regularizations in [Fang and Hayashi, Definition 10,

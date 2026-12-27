@@ -1,5 +1,7 @@
 # Response just past the parity plateau
 
+**Eidetic Arithmetic research programme — Jason Gray and Nick Etz.**
+
 ## The two sides of the transition
 
 Use the [Bell input and lattice parametrization](Memory-Law.md#the-dimension-law).

@@ -1,5 +1,7 @@
 # Strong converses and the convex envelope of the testing curve
 
+**Eidetic Arithmetic research programme — Jason Gray and Nick Etz.**
+
 ## What the regularized anti-divergence computes
 
 Consider an i.i.d. null $\rho^{\otimes n}$ and a nonempty compact

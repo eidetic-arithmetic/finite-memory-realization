@@ -1,5 +1,7 @@
 # Conditioning gives the exact strong converse
 
+**Eidetic Arithmetic research programme — Jason Gray and Nick Etz.**
+
 ## The statement
 
 Use [the notation of the composite testing problem](Composite-Curve.md#three-answers-for-the-same-data).

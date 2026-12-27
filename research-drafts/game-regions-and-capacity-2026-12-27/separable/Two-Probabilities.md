@@ -1,5 +1,7 @@
 # Moving mass between two questions
 
+**Eidetic Arithmetic research programme — Jason Gray and Nick Etz.**
+
 ## A single predicate
 
 **Theorem.** There is a fixed finite symmetric synchronous

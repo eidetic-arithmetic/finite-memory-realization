@@ -1,5 +1,7 @@
 # Logarithmic entanglement with a vanishing cost for the conjugate
 
+**Eidetic Arithmetic research programme — Jason Gray and Nick Etz.**
+
 Write $E=E_R^\infty$ for regularized relative entropy against
 separable states, $P(\omega)=E(\omega\otimes\bar\omega)$ and
 $I=I(A:B)$ for mutual information. All logs are natural. Group

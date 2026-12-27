@@ -1,5 +1,7 @@
 # The sharp transition in stability of a squashing memory
 
+**Eidetic Arithmetic research programme — Jason Gray and Nick Etz.**
+
 ## What is determined by near equality
 
 Use the [dephased Bell pair, bias interval and lattice spacing](Memory-Law.md#the-dimension-law).

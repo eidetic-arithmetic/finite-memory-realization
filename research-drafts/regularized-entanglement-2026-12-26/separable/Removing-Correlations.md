@@ -1,5 +1,7 @@
 # Removing correlations by adding separable registers
 
+**Eidetic Arithmetic research programme — Jason Gray and Nick Etz.**
+
 ## Product of the marginals
 
 Fix finitely many laboratories and registers $X_1,\ldots,X_k$.

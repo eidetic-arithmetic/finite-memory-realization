@@ -1,5 +1,7 @@
 # Undecidable finite memory for stationary stochastic processes
 
+**Current dated research drafts: Jason Gray and Nick Etz — Eidetic Arithmetic research programme.** The four December 26–27 quantum-information and game/capacity draft collections carry both names on their manuscripts; each has an attribution-only edition record preserving the original public source and priority/AI credits.
+
 [Eleven-page paper](paper.pdf) · [LaTeX](paper.tex) · [Lean library](Lean/FiniteMemory.lean) · [Proof map](PROOF-AUDIT.md) · [Exact examples](verify.py)
 
 Suppose a short linear formula gives the probability of **every** finite word in a stationary process. Can any finite hidden Markov model reproduce it exactly? Can any finite quantum instrument? Both decisions are recursively enumerable complete. An algorithm can recognize every yes instance. No algorithm decides all instances, even when the supplied process is guaranteed valid.

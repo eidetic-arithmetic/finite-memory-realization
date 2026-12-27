@@ -1,5 +1,7 @@
 # Exact winning probabilities with independent uniform questions
 
+**Eidetic Arithmetic research programme — Jason Gray and Nick Etz.**
+
 ## Classification
 
 **Theorem.** For finite two-player games with a deterministic

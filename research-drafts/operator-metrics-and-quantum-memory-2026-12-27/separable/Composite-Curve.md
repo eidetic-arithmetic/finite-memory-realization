@@ -1,5 +1,7 @@
 # What the Rényi curve determines for a composite null
 
+**Eidetic Arithmetic research programme — Jason Gray and Nick Etz.**
+
 ## Three answers for the same data
 
 Keep the [finite-dimensional setup](Strong-Curve.md#what-the-regularized-anti-divergence-computes)

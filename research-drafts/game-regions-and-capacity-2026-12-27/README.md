@@ -1,5 +1,9 @@
 # Game regions and noncomputable capacity — research drafts, 27 December 2026 UTC
 
+**Eidetic Arithmetic research programme — Jason Gray and Nick Etz.**
+
+**27 December 2026 UTC — credit-only edition.** The present manuscript PDFs carry both names visibly on the first page, with matching PDF author metadata. Standalone TeX bylines and written research-note headers likewise carry both names; original AI assistance and priority acknowledgments are preserved. The PDFs use incremental non-overlapping title-page credit overlays, not rebuilt mathematical content. All original pages and mathematical text are preserved. [Original public edition](https://github.com/eidetic-arithmetic/finite-memory-realization/tree/913d6b85beec44ff85512d737bb4cfb5b9a35986/research-drafts/game-regions-and-capacity-2026-12-27) and `SOURCE-BLOBS.tsv` retain the exact original source snapshots; [ATTRIBUTION-EDITION.tsv](ATTRIBUTION-EDITION.tsv) maps changed source blobs to their credit-only versions, and `SHA256SUMS` inventories current bytes. Historical descriptions below refer to those earlier source editions. No new proof or LaTeX certification is claimed.
+
 Exact source snapshot `efda039a7376c42c8fdf0dda249317fec3a9b50c` (27 December 2026, 04:42 UTC). [SOURCE-BLOBS.tsv](SOURCE-BLOBS.tsv) gives the original path, exact Git blob identity, byte count and SHA-256 sum of every exported original file. Original PDFs are copied verbatim where supplied; exact TeX and finite checker programs are alongside. No fresh theorem proof, finite checker replay, Lean or LaTeX build is claimed for this export; named source audits are distinguished from export verification. Earlier public editions remain preserved. All titles and author lines in the original files are retained.
 
 ## Priority and verification

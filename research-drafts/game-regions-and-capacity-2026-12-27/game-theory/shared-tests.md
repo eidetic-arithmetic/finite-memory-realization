@@ -1,5 +1,7 @@
 # Removing a common penalty
 
+**Eidetic Arithmetic research programme — Jason Gray and Nick Etz.**
+
 [Eidetic game theory](README.md)
 
 A team is evaluated on several payoffs at once. A verification gives a vector $R$ of rewards and a scalar defect $D$. On the face $D=0$ the team realizes exactly the desired compact convex body $K$. Away from the face one estimate works for each price $\theta$,
