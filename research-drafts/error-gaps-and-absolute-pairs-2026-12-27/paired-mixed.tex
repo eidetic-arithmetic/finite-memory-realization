@@ -1,0 +1,252 @@
+\section{Absolute pairs with noncomputable faces}\label{sec:pair-mixed}
+
+We need the analogous flag estimate when the generating
+points cannot be given by individual transmissions.
+We specify the modifications to the general absolute
+construction of \cite[Lemma 20.2]{regions}.
+
+\begin{lemma}[Flags with an omitted singleton]\label{lem:pair-mixed}
+Fix a controller $y$ and any $x\ne y$. Let
+\begin{equation}\label{eq:pair-omit}
+ K=\co\left(\{c_i e_i:i\ne y\}\ \cup\
+              \bigcup_{|T|\ge2}\iota_T K_T\right)
+\end{equation}
+where all $c_i$ are positive individual ceilings,
+$\iota_T$ extends by zeros, and the $K_T$ are nonempty
+compact convex subsets of $[\eta,D]^T$ given from below,
+$0<\eta<D$. Fix $Q\ge2$ integral and take prices with
+$w_y=1$ and $w_i\in[1/Q,Q]$. For $H=h_K$ and every
+$0<\delta<\inf H$ there is a table as in
+\eqref{eq:pair-loss} with some $\gamma>0$, constant
+outputs when both flags are one and $\dwn K$ attainable
+perfectly in closure with both flags zero.
+\end{lemma}
+
+\begin{proof}
+Use the notation of the proof in \cite[Section 20]{regions},
+with $b=Q$. We recall the estimates used there so the
+new loss terms can be checked independently of the
+details of the local tests. In the part $J=0$, $y$
+supplies the schedule to all other users and receives
+only constants. The scheduled sets omit $y$ and
+include the singletons other than $y$. Every set has
+a reserved private payment at some member of positive
+bounded size. Its success requires all noncontroller
+bits $I_i$ to be zero.
+
+For $J=1$ a set containing $y$ and a primary
+$t=t(T)\in T\setminus\{y\}$ are specified by $y$,
+together with the local mode $u$ and active group.
+The primary bit $I_t$ gates the private observations.
+Use $q_0=2^l$ groups, $m=q_0^3$ copies per group
+and private alphabet $\{0,\ldots,P\}$ with
+$\log P=2q_0(D+1)$ after increasing $D$ to an integer.
+We use $q_0$ for the group count called $q$ in the
+joint part of that proof, independently of $q$ in
+Lemma~\ref{lem:pair-attach}. In the upper bound
+multiply by $q_0$, summing over groups and averaging
+over copies. Write
+\[
+ j=\Pr(J=1),\quad p_i=\Pr(I_i=1),\quad p_*=\max_{i\ne y}p_i,
+ \quad p=\E[p_t\mid J=1],\quad z=jp .
+\]
+Take conditional terms with $j=0$ to be zero.
+In particular $p\le p_*$. The unmodified argument
+has spare amount per time at least
+\begin{equation}\label{eq:pair-old}
+                q_0\{\nu p_*(1-j)+H j(1-p)\}
+\end{equation}
+before the following errors, summed over the
+corresponding deterministic lists of times:
+\[
+ \begin{cases}
+   P_0(l)(p+j)&\min(p,j)<1/2,\\
+   P_1(l)(1-z)&\min(p,j)\ge1/2 .
+ \end{cases}
+\]
+Here $\nu>0$ is fixed and $P_0,P_1$ are polynomial
+upper bounds. For \eqref{eq:pair-old} retain $p_*$
+from the reserved private transmission before its
+replacement by $p$ in the last estimate there.
+The $J=1$ contribution before errors is bounded by
+$q_0 H j p$ using the mode support inequalities.
+The comparison with a most likely mode on the second
+list also gives a nonpositive term paid by the checking
+bits. These are bounds on the weighted \emph{mean}
+of the block informations with the receiver weights
+in that construction.
+
+\paragraph{Two additional choices.}
+Make the following changes only.
+\begin{enumerate}
+\item Sender $y$ can set $F_y=1$ as an additional
+$J=0$ schedule giving constants everywhere.
+When $J=0,F_y=0$, add the condition $F_x=0$ to
+the success of the reserved private transmission.
+Write $f=\Pr(J=0,F_y=1)=\Pr(F_y=1)$ and $v=\Pr(F_x=1)$.
+The first term inside the braces of \eqref{eq:pair-old}
+can now be replaced by
+\[
+                H f+\nu(1-j-f)\max(p_*,v).
+\]
+Indeed $Y$, the entire input of $y$, is disclosed
+to the other receivers for this estimate. The
+completely blank schedule has zero cost, while at
+an ordinary schedule the failure probability is
+at least $\max(p_*,v)$ by independence of $Y$.
+Only the reserved private output changes. At $y$
+the original comparison already used blanks for $J=0$.
+\item When $J=1$, replace the active primary's
+\emph{private tuple alone} by all zeros if $F_x=1$,
+also when $x=t$. The actual enable event for this tuple
+is now $I_t=1,F_x=0$. Leave every raw input, test,
+marker, public field and checking bit unchanged.
+\end{enumerate}
+Both flags zero retain the original perfect codes.
+
+To check the second change put $d_t=\Pr(I_t=1,F_x=1)$
+for each possible primary and $\bar d=\E[d_t\mid J=1]$.
+No independence of these two bits is needed.
+The old payment to the primary in the active group
+at fixed $Y$ was $p_t V_{tu}$ with
+\[
+                    V_{tu}=h_2(a)+a\log P,\qquad
+                      a=b_{tu}/m\in[1/m,1-1/m] .
+\]
+Uniformly $V_{tu}\ge q_0\eta/2$ for large $l$.
+Indeed the mode cubes cover $q_0 K_T$ with side at
+most one, the raw translations are polynomial in
+$l$, and only cubes meeting $q_0 K_T$ are retained.
+The mean entropy over copies is at most
+$h_2((p_t-d_t)a)+(p_t-d_t)a\log P$ by the count
+of nonzeros. On the first list this costs at most
+$(p_t-d_t)V_{tu}+1$, by revealing success.
+On the second list it costs at most
+\[
+             (p_t-d_t)V_{tu}+(1-p_t+d_t)\log m
+\]
+by the entropy tangent at $a$. In particular
+we can add a positive constant times $q_0 j\bar d$
+to the spare amount on both lists, uniformly since
+$w_t\ge1/Q$ and $\log m=o(q_0)$. The term involving
+$1-p_t$ is the original error on the second list.
+This comparison is conditional on $Y$, as in the
+original argument. It touches no conditional entropy
+subtracted at $y$ and does not change the independent
+copy used to compare the raw public words.
+
+\paragraph{Uniform slack.}
+After reserving $q_0(H-\delta)f$, the remaining
+amount before errors is at least a fixed positive
+constant times $q_0$ times
+\[
+       B=f+(1-j-f)\max(p_*,v)+j(1-p)+j\bar d .
+\]
+This dominates $v$ since $1-p_t+d_t\ge v$ for every
+$t$. It also dominates $(1-j)p+j(1-p)$, hence
+$(p+j)/3$ on the first list and $(1-jp)/2$ on the
+second. Half therefore pays all errors for large
+$l$, leaving a positive uniform multiple of $q_0 v$.
+Sum and divide by $q_0$ to obtain \eqref{eq:pair-loss}.
+\end{proof}
+
+\subsection{Assembling the two regions}
+
+\begin{proof}[Proof of Theorem~\ref{thm:pair-absolute}]
+Necessity follows from perfect-code enumeration, the
+block formula for average error and \eqref{eq:pair-ceil}.
+For sufficiency, use the table for $D^1$ and the intersection
+construction in Section~\ref{sec:paired-absolute}.
+It remains to impose all the required perfect-code
+inequalities. Ignore zero coordinates, whose outputs
+can be constant. If at most one coordinate remains
+the regions coincide and we are done. The common
+ceilings are already imposed by the first table.
+
+Choose an integer $Q\ge2$ above the ratio bound for
+$D^0$. For each $S$ with $|S|\ge2$ we work on this
+subset alone and write $D_S^\xi=\pi_S D^\xi$.
+The geometric condition on generating points passes
+to the projection. It suffices to impose perfect
+upper bounds at all $w\in[1,Q]^S$. We may normalize
+by any $w_y$ when applying the lemmas.
+
+\paragraph{One box per subset.}
+From a compact generating set of $D_S^1$ as in the
+first geometric condition, take all points with at
+least two positive coordinates. This subcollection
+is compact because the positive coordinates are
+bounded below. Let $b_i$ be its coordinate maxima,
+using zero for an empty collection. The box with
+these sides, together with the common singletons,
+generates a region containing $D_S^1$. Uniformly
+on $[1,Q]^S$,
+\begin{equation}\label{eq:pair-slack}
+                h_{D_S^0}(w)>\max_{i\in S}w_i b_i .
+\end{equation}
+Indeed for $b_i<c_i$ the singleton gives strict
+inequality. For $b_i=c_i$ a generating point attains
+this maximum with some other coordinate in $S$ positive.
+Apply \eqref{eq:pair-edge} to that pair. The resulting
+point in $D_S^0$ beats the singleton at every strictly
+positive price. Compactness gives a uniform gap.
+One may enlarge the $b_i$ slightly to rational numbers
+and still choose a common $\delta>0$ in
+\eqref{eq:pair-margin}, allowing division by $w_y$.
+
+If $D_S^0$ is the time-sharing simplex, apply
+Proposition~\ref{prop:pair-simplex} and
+Lemma~\ref{lem:pair-attach} directly. The old perfect
+codes and the new box give the desired lower bounds by
+time sharing. For any other $D_S^0$, at every strictly
+positive price some singleton loses strictly. Otherwise
+the common supporting half space of all the singletons
+would cut out the simplex in the orthant. Thus
+\[
+        \Delta=\min_{w\in[1,Q]^S}
+               \left(h_{D_S^0}(w)-\min_{i\in S}w_i c_i\right)>0 .
+\]
+
+\paragraph{One omitted singleton per table.}
+For each $y\in S$ use the following instance of
+Lemma~\ref{lem:pair-mixed}. For each nonsingleton
+$T\subseteq S$ take the closure of the part of
+$\pi_T D^0$ strictly above a common positive rational
+$\eta'$ in every coordinate. Choose $\eta'$ smaller
+than the separation of the generating points and
+than $\min_{i\in S} c_i/|S|$. These sets are nonempty
+by time sharing and given from below by filtering.
+Their zero extensions and the singletons generate
+$D_S^0$ by downward convex hull. For $T=S$ also take
+the convex hull with
+\[
+                  c_y e_y+\rho\sum_{i\in S\setminus\{y\}}e_i ,
+                  \qquad 0<\rho<\Delta/(Q|S|)
+\]
+for rational $\rho$. This point is computable and
+dominates the omitted singleton. The resulting $K$
+of \eqref{eq:pair-omit} therefore has
+$\dwn K\supseteq D_S^0$, with equality of supports
+wherever $y$ witnesses the gap $\Delta$.
+
+Each such $H=h_K$ still satisfies
+\eqref{eq:pair-margin} on the required normalized
+prices. Apply Lemma~\ref{lem:pair-attach} at just these
+prices, with the base supplied by
+Lemma~\ref{lem:pair-mixed} on the larger normalized
+box. Each table admits $D_S^0$ perfectly and $D_S^1$
+with average error. At each required price one of the
+tables imposes exactly the smaller support.
+All subsets and all choices of $y$ take only finitely
+many tables. Combining them as described proves
+the theorem.
+\end{proof}
+
+The construction is an existence result. Finite choices
+include the margins, the individual transmissions and
+the small cubes used in the absolute construction.
+The new box is allowed to extend beyond $D^1$ because
+a separate receiver list imposes $D^1$ exactly. Conversely
+\eqref{eq:pair-slack} is essential for this use of a box.
+For example at a singleton price tie the deletion lemma
+alone cannot pay an additional amount above that tie.

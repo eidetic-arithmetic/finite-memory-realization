@@ -1,0 +1,102 @@
+\section{The two limiting regions}\label{sec:erase-main}
+
+Two independent senders have independent uniform messages.
+Each writes one fixed codeword per message. A single
+deterministic table $(x,y)\mapsto(A,B)$ is applied at
+each position. Each receiver recovers its own message
+from its own output word. There is no feedback or
+assistance. We use base two logs, rates per use, closed
+regions $\Cz,\Ca$ for perfect codes and vanishing average
+probability of any error, and maximum sums $\Sz,\Sa$.
+Vanishing maximal error gives $\Cz$ since the code
+and table are deterministic.
+
+For a finite set $E\subseteq[N]\times[N]$ consider
+the table
+\begin{equation}\label{eq:erase}
+      (A,B)=
+      \begin{cases}
+           (*,*)&(x,y)\in E,\\
+           (x,y)&\text{otherwise}.
+      \end{cases}
+\end{equation}
+In the clean version always give $A=x$.
+The erasure letter may be a new symbol or a designated
+ordinary letter, for instance zero with the alphabet
+numbered from zero.
+
+\begin{theorem}\label{thm:factor}
+For two-user deterministic interference channels with
+$\Sz>0$,
+\[
+               \sup\frac{\Sa}{\Sz}=2.
+\]
+Already the tables \eqref{eq:erase} with a clean first
+link and equal input and output alphabet sizes suffice.
+With or without the clean link, one can take a sequence
+of tables on which
+\begin{equation}\label{eq:erase-regions}
+    \frac{\Ca}{\log N}\longrightarrow[0,1]^2,\qquad
+    \frac{\Cz}{\log N}\longrightarrow
+          \{(u,v)\in[0,1]^2:u+v\le1\}
+\end{equation}
+in Hausdorff distance. One table in this sequence is
+used at all block lengths for each value of $N$.
+\end{theorem}
+
+Here are quantitative bounds. Let $K$ be a prime power,
+$N=K^{d+1}$ with $d\ge1$, and $l=\log N$. Use letters
+$(x,a),(y,b)$ with $x,y\in\mathbb F_K^d$ and
+$a,b\in\mathbb F_K$. Erase on
+\begin{equation}\label{eq:erase-field}
+                      x\cdot y+a+b=0.
+\end{equation}
+There is a $1/K$ fraction of erasures in each row
+and column.
+
+\begin{theorem}\label{thm:erase-bounds}
+At every length $n\ge1$ the size product of any
+perfect books for \eqref{eq:erase-field} is at most
+\begin{align}
+             &(6400 K N)^n
+                      &&\text{with both outputs erased},\label{eq:erase-both}\\
+             &\big(N\max(400l^2 K,16K^2)\big)^n
+                      &&\text{with a clean first link}.\label{eq:erase-clean}
+\end{align}
+In both cases $\Ca$ contains the square of side
+$(1-1/K)l-h_2(1/K)$, with the binary entropy term
+omitted for a new erasure symbol. For any pattern of
+at most $N^2/K$ erasures, $2\le K\le N$, one use
+admits perfect books of size product at least $NK/8$.
+\end{theorem}
+
+Taking $K$ a power of two and $d=K$ gives, in
+particular, a gap $\Sa-\Sz$ of at least
+$l-O(\log l)$ for either kind of table. For a
+fixed density $1/K$ and growing $d$ the two-output
+estimate is within an absolute additive constant
+of the optimal perfect sum, uniformly in $K$.
+
+\paragraph{Relation to the fixed-error question.}
+Levi, Vilenchik, Langberg and Effros
+\cite[Question 2, Statement 1, Theorem 1 and Corollary 1]{lvle}
+ask whether allowing arbitrarily small fixed average
+error can give a strict increase. They introduce
+\eqref{eq:erase} and give a bound for each fixed block
+length whose relative saving vanishes as the length
+increases. Theorem~\ref{thm:factor} gives a positive
+answer to Question 2 even with vanishing average error,
+and the sharp multiplicative factor. Their Statement 1
+also asks for additive error tending to zero in comparing
+the perfect sum with half the fixed-error sum. That is
+a stronger accuracy requirement. In particular if the
+one-use identity code on the whole alphabet works
+with error $\varepsilon\le1/2$ by having erasure density
+at most $\varepsilon$, the lower bound above forces
+a surplus of at least
+$\log\min(N,1/\varepsilon)-3$ over $\log N$.
+This obstructs that additive estimate along such
+full-alphabet witnesses as both $N$ and $1/\varepsilon$
+grow. We make no inference from the ratio alone
+about a vanishing additive term on general tables
+or about changing the internal code of a network.

@@ -1,0 +1,125 @@
+\section{Many nearly erased pairs in a product}\label{sec:erase-count}
+
+For two arbitrary finite alphabets and any incidence
+relation $E$ on them put
+\[
+          T_{xy}=K\one_{(x,y)\in E}-1,\qquad
+          \Lambda=\norm T_{\op}
+\]
+using the ordinary Euclidean operator norm. Here $K\ge2$
+can be real and does not need to be the reciprocal
+density. For random words $X,Y$ independent of each
+other, let $p_X(S)$ and $p_Y(S)$ be the largest atom
+probabilities in the two projections onto positions
+$S$. Within either word the letters can be dependent.
+
+\begin{lemma}[Forcing incidence]\label{lem:erase-count}
+Suppose $0<\theta\le1$ and at length $n\ge1$ we have
+\begin{equation}\label{eq:erase-mass}
+     p_X(S)p_Y(S)\le Z^{-|S|}
+      \quad\text{for all }S\subseteq[n],\qquad
+           Z\ge(20\Lambda/\theta)^2,\quad Z>0 .
+\end{equation}
+Then with probability at least $(4K^2)^{-n}$ the
+pair lies in $E$ at all but \emph{strictly fewer}
+than $\theta n$ positions.
+\end{lemma}
+
+\begin{proof}
+Form the polynomial
+\begin{equation}\label{eq:erase-poly}
+      F(z)=\E\prod_{i=1}^n (1+z T_{X_iY_i}).
+\end{equation}
+The term of its expansion indexed by $S$, before
+multiplication by $z^{|S|}$, is the bilinear form
+of $T^{\otimes |S|}$ on the two marginal probability
+vectors. Its absolute value is at most
+\[
+      \Lambda^{|S|}\sqrt{p_X(S)p_Y(S)}
+                          \le (\theta/20)^{|S|}.
+\]
+Indeed the squared Euclidean norm of a probability
+vector is at most its largest entry. Independence
+between the two words suffices. Hence
+\begin{equation}\label{eq:erase-global}
+           F(0)=1,\qquad
+           |F(z)|\le(1+|z|\theta/20)^n.
+\end{equation}
+
+Let $M(t)=\max_{|1-z|=t}|F(z)|$ and
+$\rho=K^{-4/\theta}$. The three-circles inequality
+centred at one gives
+\[
+       M(\rho)\ge M(2)^{-\log(1/\rho)}
+          \ge(1+3\theta/20)^{-n\log(1/\rho)}
+          \ge K^{-n}.
+\]
+For the first step $M(1)\ge1$, and $\log M(t)$
+is convex in $\log t$. This follows also by comparing
+$\log|F|$ on the annulus with the harmonic interpolant
+affine in $\log|1-z|$ of its two boundary maxima.
+The last step uses $4\log(1+3\theta/20)\le\theta$.
+
+On the small circle the factor outside $E$ has
+modulus $\rho$ and every factor has modulus at
+most $2K$. A pair missing at least $\theta n$
+positions contributes in absolute value at most
+\[
+               (2K)^n\rho^{\theta n}\le (2K)^{-n}.
+\]
+If $\beta$ is the probability of fewer misses, then
+$K^{-n}\le(2K)^{-n}+\beta(2K)^n$. This proves
+the stated bound.
+\end{proof}
+
+Some pairs may be forced to miss a particular position,
+so a claim of positive value at $z=1$ would require
+more hypotheses. Using a small circle controls the
+number of misses without imposing perfect incidence.
+
+\begin{lemma}[Restriction]\label{lem:erase-restrict}
+If nonempty books $A,B$ of length $n$ satisfy
+$|A||B|>Z^n$, then by fixing letters in each book
+on the same set of positions and dropping those
+positions one obtains books of some length $j\ge1$
+and size product greater than $Z^j$ for which
+the independent uniform laws satisfy the probability
+inequalities in \eqref{eq:erase-mass}.
+Perfect decoding on a memoryless table is preserved.
+\end{lemma}
+\begin{proof}
+When a nonempty set $S$ violates the probability
+bound, keep a largest class of each projection.
+Their product exceeds $Z^{n-|S|}$. The dropped
+positions now have constant inputs and constant
+outputs on this product. Iterate. The strict size
+inequality excludes length zero.
+\end{proof}
+
+\begin{corollary}\label{cor:erase-output}
+Suppose the joint output is constant on $E$ and
+has at most $D$ possible values outside $E$. Every
+perfect code satisfies
+\begin{equation}\label{eq:erase-general}
+     (|A||B|)^{1/n}\le
+         \max\{(20\Lambda/\theta)^2,\,8K^2 D^\theta\}
+                          \qquad(0<\theta\le1).
+\end{equation}
+If only the second output is constant on $E$ and
+it has at most $D$ values outside, replace the second
+term by $8K^2 D^\theta N_1$ where $N_1$ is the first
+input size. Use $D\ge1$.
+\end{corollary}
+\begin{proof}
+Apply Lemma~\ref{lem:erase-restrict} at the claimed
+right side $Z$ if the bound fails. The new product
+contains more than $(Z/(4K^2))^j$ pairs with fewer
+than $\theta j$ misses by Lemma~\ref{lem:erase-count}.
+There are at most $2^j D^{\theta j}$ corresponding
+joint outputs by recording the set of misses and
+the outputs there. Joint outputs distinguish all
+pairs in a perfect code. If only the second output
+has the stated property, each output word identifies
+one second message, hence permits at most $N_1^j$
+pairs. Either count contradicts the strict inequality.
+\end{proof}

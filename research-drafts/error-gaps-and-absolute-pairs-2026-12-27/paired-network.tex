@@ -1,0 +1,437 @@
+\section{One unicast table for both hulls}\label{sec:pair-main}
+
+We prove Theorem~\ref{thm:paired}. The architecture is
+the recursion of \cite[Theorem 11.1]{regions}. We give
+the full induction because a bound on mutual information
+alone at a smaller table would charge the wrong region
+when used in the zero-error argument.
+
+\subsection{Inductive assertion and prices}\label{sec:pair-price}
+
+Take
+\[
+    c=16rQ^2,\qquad b=16rc
+\]
+before applying Lemma~\ref{lem:pair-report}. Next take
+\[
+   \Delta=t+d+m-k_2,\qquad
+   B>16(D+C+\Delta+|k_2-t|+1),\qquad H=cB
+\]
+with $B$ an integer. Write $L=N+\Delta$, $F=L-H$.
+For now $N$ is a sufficiently large integer that
+can increase at each stage. For every pair $y<i$
+put $m$ pairs of marks per use, written respectively
+by $i$ and $y$ in the order $u,v$ of
+Lemma~\ref{lem:coincidence}. These lists are separate
+for distinct pairs. Ultimately every receiver sees
+all marks. We first work with the remaining outputs
+and rates before adding the clean rates of the marks.
+
+On each nonempty suffix of the ordered list of users
+let $G^\xi(w)$ be the support of the hull
+\eqref{eq:paired-hull}, with sets restricted to this
+suffix and the current $N$. We construct a table on
+the suffix satisfying \eqref{eq:co-block} at every
+$w\ge0$ for both $\xi$, with only its internal pairs
+of marks. Condition $J_i$ on $D_*=(D_i)_i$, arbitrary
+private data including the relevant marks, where the
+tuples $(X_i,D_i)$ are independent across users.
+We can use full input words, including irrelevant
+fields, in each mutual information. The output laws
+given the used inputs are unchanged under these
+enlargements. This convention permits the induction
+on any fixed subword. Coefficients can be different
+for different laws and for the two bounds.
+
+The spacing has the following consequences in either
+hull.
+\begin{enumerate}
+\item Adding a user to a nonempty set gains that user
+at least $H-rB-D-\Delta$ and loses each previous
+member at most $B+\Delta+2D<2B$. Dropping a user
+from a nonsingleton gains each retained user at least
+$B-2D$ and loses at most $H$ at the dropped coordinate.
+These comparisons hold for arbitrary points in the
+respective sets.
+\item Every winning set at nonzero prices includes all
+maximal-price indices and no zero-price index.
+For the latter assertion drop the index after observing
+that the set includes a maximal one. On price ratios
+at most $Q^2$ on the positive support, adding any
+missing positive user wins strictly.
+\item For the least index $y$ of the suffix put
+$M=\max_{i\ne y}w_i$. When $M>0$, all winning
+sets omit $y$ for $0\le w_y\le M/b$ and the
+singleton $\{y\}$ wins for $w_y\ge bM$.
+\end{enumerate}
+Indeed at a maximal index the gain from adding it
+exceeds all possible losses by $H=cB$. This remains
+true if its price is replaced by any price at least
+$1/Q^2$ times the maximum. For the third assertion
+drop a weakly priced $y$, or keep a strongly priced
+$y$ and drop the others successively, using
+$H/b=B/(16r)$.
+
+\subsection{Building a layer}\label{sec:pair-layer}
+
+A single user has a noiseless alphabet of size $2^L$.
+Suppose the suffix following $y$ has its table with
+translation $N'$. Use a mode called off and one mode
+for each set $S$ containing $y$. Its controller is
+$y$ and for nonsingletons its first sender $x$ is
+the next index in $S$. At every use let $y$ choose
+the mode and supply the raw fields. In a nonsingleton
+mode use the enable vector $\eta$ computed from those
+fields by Lemma~\ref{lem:pair-report}. The label is
+the mode together with these $m$ bits, with zero bits
+in the other modes. A fixed schedule $\sigma$ of labels
+below substitutes both parts of the label, evaluating
+the raw test at the specified set on the unchanged
+input fields. The bits of the fixed schedule need
+not agree with the resulting raw report.
+
+Take a power of two $R>b\,2^{2(H+m)}$. Each sender
+$i\ne y$ supplies an array of $R$ entries of $H+m$
+bits per use, delivered intact to its own receiver
+in every mode. Write $W_i$ for the array word, $W$
+for the tuple, and $l=R(H+m)$. Take $N_0$ sufficiently
+large for all counts below to be nonnegative and all
+alphabet sizes integral, and put $L_0=N_0+\Delta$,
+$F_0=L_0-H$. This works because $2^\Delta$ has
+a power of two denominator.
+
+\paragraph{Senders other than the controller.}
+Besides the array give each receiver a field $A'_i$.
+Use disjoint input fields for all the listed purposes.
+In the off mode use the recursive table on the tail
+and add $N_0-l-N'$ private bits per tail user.
+In a mode $S$ use for $i\in S\setminus\{y\}$ the
+raw $A_i$ and $N_0-l-b_{|S|}-k_i^S$ private bits.
+At every $i\notin S$ use a free alphabet of size
+$2^{F_0-l}$. This also treats the singleton mode.
+
+\paragraph{The controller.}
+In every mode give its receiver the same public fields
+$T'$ consisting of the raw $T$, a common array index
+in $[R]$ and $N_0-k_2-H-\log R$ free bits. Write
+$Z'$ for the other fields, of total log size $d+H+m$.
+They are as follows.
+\begin{enumerate}
+\item Use the raw $Z$ of log size $d$ in a nonsingleton
+active mode, and a free controller letter of that size
+in off and singleton modes.
+\item Write $u_{\rm off}=H$, $u_{\{y\}}=0$ and
+$u_S=b_{|S|}$ in a nonsingleton mode. Of $H$ positions
+give $H-u$ free controller bits. The other $u$ are
+the coordinatewise binary sum of the first $u$ bits
+of the selected entries of all the arrays $W_i$.
+\item In the last $m$ positions of off and singleton
+modes give $m$ free controller bits. In a nonsingleton
+mode $S$, use the mark pairs for $x,y$ at this time.
+In position $j$, if $\eta_j=1$ and the two marks
+coincide, pass a free controller bit. Otherwise give
+the binary sum of the bits in position $H+j$ of the
+selected entries of all the arrays.
+\end{enumerate}
+The public index is used throughout each selected entry.
+In particular the controller receiver is given no
+additional indication of the label. The total log size
+of $T',Z'$ is $L_0$.
+
+\paragraph{Guessing the label.}
+Every $i\ne y$ guesses the whole label and supplies
+$p$ more bits, delivered to its receiver when the guess
+is correct and replaced by ordinary zeros otherwise.
+Its receiver also sees the actual label. Let $\mathcal A'_i$
+be the common finite alphabets for the fields $A'_i$.
+Choose an integer $p$ large enough that
+\begin{equation}\label{eq:pair-guard}
+      (p/2-1)/b >
+         b\sum_{i\ne y}\log|\mathcal A'_i|+d+H+2m .
+\end{equation}
+Give $y$ also $p$ noiseless bits and set $N=N_0+p$.
+Adding further private bits to every sender can
+increase $N$ by any integer.
+
+\subsection{The two lower bounds}\label{sec:pair-lower}
+
+For a singleton mode the controller gets $L_0$
+bits and the others $F_0$ before the $p$ extra
+bits. For the off mode the controller ignores the
+$H$ sums and gets $F_0$, and the other senders use
+their preceding table shifted by $N_0-N'$.
+In a fixed nonsingleton mode the controller can
+use every field except the array sums and the last
+$m$ positions for its base transmission. Its translation
+before guessing is
+\[
+ k_2+\log R+(N_0-k_2-H-\log R)+H-b_{|S|}
+          =N_0-b_{|S|}.
+\]
+All other translations follow from the array and
+private sizes above. On truthful actions all guesses
+can be correct for every message, since even the
+enable word is fixed.
+
+Use every possible mark list. Each sender has the
+same total $h_*=(r-1)m\log q$ clean bits per use
+from these lists in the final table. For $\xi=0$
+ignore the last $m$ positions in the nonsingleton
+mode and take the first perfect codes of
+Lemma~\ref{lem:pair-report}. The marks have no effect
+on their decoding. For $\xi=1$ use the second perfect
+codes of the lemma and independent uniform data bits
+for the enabled positions. Under uniform independent
+marks the controller knows the passing positions from
+the marks and the prescribed enable word. On average
+it reads $\eps|\eta|_1$ independent bits per block.
+The base messages, arrays and marks at their intended
+receivers decode exactly. Hence for each user the
+block mutual information is at least its base message
+entropy plus its own mark entropy, and at the controller
+also this expected number of additional bits. One
+can discard all positions not used for this decoding.
+Equation~\eqref{eq:paired-block} and the simultaneous
+random coding argument give the desired point in
+closure. In the off mode the same argument applies
+to the earlier suffix, adjoining independent uniform
+marks for the new pairs. This proves availability
+of the two entire hulls shifted by $h_*$, with
+one-use perfect codes at all singleton points.
+
+\subsection{A common schedule independent of the marks}
+\label{sec:pair-upper}
+
+We prove \eqref{eq:co-block}. First normalize
+$w_y=1$ and suppose
+\begin{equation}\label{eq:pair-mid}
+               1/b\le M=\max_{i\ne y}w_i\le b.
+\end{equation}
+Fix $i_*$ of price $M$. For each time let the label
+in $\sigma$ be an \emph{unconditionally} most probable
+guess of $i_*$. In particular the sets of positions
+that will carry the coefficients in \eqref{eq:co-block}
+are fixed before observing the marks. Let $E(Y)$
+count actual labels different from $\sigma$, with
+$Y$ the full controller word including all its fields.
+At a changed site and fixed $Y$ the probability of
+a correct guess by $i_*$ is at most $1/2$, by independence.
+The entropy of its delivered extra bits is then
+at most $1+p/2$ by giving the success bit. This
+bound holds after averaging over the private data
+also, since conditioning can only reduce entropy.
+
+For users other than $y$ disclose $Y$ in the conditional
+information bound. Given $D_*$ it is independent of
+their inputs. The actual label is then known. For
+the controller use the public entropy and the full
+remaining size minus the conditional entropy of $Z'$.
+At fixed $Y,D_*$ the changed positions are fixed.
+Changing to $\sigma$ in each $A'_i$ costs at most
+$E(Y)\log|\mathcal A'_i|$ in conditional information:
+keep the common subword and bound the rest by size.
+The subtracted conditional entropy of $Z'$ costs at
+most $E(Y)(d+H+m)$ by the same argument. The public
+law and all the arrays are unchanged.
+
+Thus after counting $np\sum_i w_i$ and reserving
+a saving of $m\E E(Y)$ by \eqref{eq:pair-guard},
+it remains to bound the following expression for
+the fixed schedule:
+\begin{align}
+ &\sum_{i\ne y}w_i I(X_i;W_i,A'_i\mid Y,D_*)
+     + H(T'\mid D_*)+n(d+H+m)-H(Z'\mid Y,D_*).
+                                      \label{eq:pair-fixed}
+\end{align}
+We may use the reserved saving to correct enable
+bits when applying the raw test.
+
+\paragraph{The off positions.}
+Write $O$ for the fixed set of off positions and $P$
+for the rest. Use the chain rule in the order off,
+arrays, active:
+\begin{align}
+ I(X_i;W_i,A'_i\mid Y,D_*)
+ \le{}& I(X_i;A'_i[O]\mid D_*)+H(W_i\mid D_*) \nonumber\\
+      &+H(A'_i[P]\mid Y,D_*,W).
+                                       \label{eq:pair-off}
+\end{align}
+The off outputs are independent of $Y$ given the
+private data. In the last term drop the off observations
+and use that, given the controller and private data,
+the active observations for $i$ and its array are
+independent of the arrays of all other users.
+The induction hypothesis \eqref{eq:co-block} on
+the first terms gives the support of the tail hull
+at those positions, with their private bits added,
+and coincidence terms involving only pairs inside the
+tail on $O$. All private data can be retained, including
+outside marks. This uses no independence of off and
+active letters within a sender. The controller data
+can be discarded from the off term since they are
+independent of all tail inputs and data.
+
+\paragraph{The two kinds of sums.}
+A nonsingleton active position is usable when its
+first sender $x$ has $w_x\ge1/b$. Retain all sums
+in the $H$ positions. At usable sites also retain
+the sums in the extra $m$ positions, using the
+enable bits of $\sigma$ and the marks. Write $S_*$
+for their combined word, $s_*$ for its length and
+$I$ for the array index word. Given $Y,D_*$ the
+retained positions are known. Let
+\[
+   D_I=n\log R-H(I\mid D_*),\qquad
+   D_W=nl-H(W_{i_*}\mid D_*).
+\]
+We claim
+\begin{equation}\label{eq:pair-pad}
+        \E s_*-H(S_*\mid Y,D_*)\le
+                       D_I/2+2^{2(H+m)}D_W/R.
+\end{equation}
+Condition on the other summands. By conditional
+independence the entropy is at least that of the
+selected bits from $W_{i_*}$. Fix $D_*$. For each
+array entry let $d_j$ be the chain entropy deficit
+of its whole $H+m$ bits in a fixed order of all
+entries, computed at this value of $D_*$. The deficit
+for any selected portion is at most $d_j$ after
+conditioning on all earlier entries. This overestimate
+works even though the selected portion depends on
+the marks. The index distribution $\nu$ at this
+time under the same conditioning satisfies
+\[
+    \sum_j\nu_j d_j\le
+      \tfrac12(\log R-H(\nu))
+         +2^{2(H+m)}R^{-1}\sum_j d_j .
+\]
+Use relative entropy to the law proportional to
+$2^{2d_j}$ and bound the logarithm of the uniform
+mean of these powers by the derivative bound on
+$[0,H+m]$. The controller remains independent
+of the arrays given the private data. Sum and
+use subadditivity of the index entropy, then average,
+obtaining \eqref{eq:pair-pad}. Since $2^{2(H+m)}/R< M$,
+the array and public index deficits pay this cost.
+One can count all arrays and indices at full size
+and subtract the expected number of retained sums.
+
+\paragraph{The joint raw tests.}
+Group all usable positions by $x$, calling the
+subwords of raw controller output $Z_x$. At fixed
+$Y,D_*,W$ the sums are known and these subwords
+for different $x$ use distinct independent senders.
+Hence
+\[
+ H(Z'\mid Y,D_*)\ge
+       H(S_*\mid Y,D_*)+\sum_x H(Z_x\mid Y,D_*,W).
+\]
+Split the public and active positive entropies over
+the same groups by subadditivity. Apply
+Lemma~\ref{lem:pair-report} to each such group
+conditionally on $D_*,W$. This is conditioning
+separately by sender. The controller has no array
+in $W$, so its conditional public law is unchanged
+by adding $W$. Given the restricted controller word
+the other controller inputs have no effect on these
+output laws. The grouping uses all the different
+sets with the same $x$ together.
+
+The last $m$ slots at a usable time leave, after
+the subtraction of sums, just one bit for each
+coincidence at which the fixed enable bit is one.
+The raw estimate subtracts
+$\xi\eps$ times the number of ones in the enable word
+computed from the controller inputs at the scheduled
+set. This word may differ from the scheduled bits,
+but only at the $E(Y)$ changed times. Its replacement
+costs at most $m\E E(Y)$, already reserved. Thus
+the excess over the support of that set is at most
+\begin{equation}\label{eq:pair-excess}
+        \sum_{e\ {\rm enabled\ in}\ \sigma}
+                   (\Pr(u_e=v_e)-\xi\eps)
+\end{equation}
+on the usable groups. The coefficient one is
+admissible by $w_y=1$ and $w_x\ge1/b$. In particular
+the credit is subtracted only for the average-error
+bound. The ordinary private and public contributions
+give exactly the translations used in the lower
+bound, with $N_0$ in place of $N$.
+
+\paragraph{Other positions.}
+The controller is charged $F_0$ on the off positions
+after subtraction of $H$ sums. Together with the
+tail bound in \eqref{eq:pair-off} this uses the
+part of the current hull omitting $y$. In singleton
+mode all the raw sizes give the intended point.
+At an unusable position of set $S$, charge the entire
+raw alphabet including the last $m$ slots and use
+the conditional ranges of the other receivers.
+The resulting rates are at most
+\[
+ N_0-b_{|S|}+\Delta\quad\text{at }y,\qquad
+ N_0-b_{|S|}+C\quad\text{at other members},\qquad
+ F_0\quad\text{outside }S.
+\]
+Dropping $x$ improves each retained rate by at least
+$B-D-C-\Delta>B/2$, including that of $y$.
+The dropped rate costs at most $H/b<B/2$ at its
+price. The same calculation applies when the retained
+set is a singleton. No coincidence term is needed
+at these positions.
+
+Combining the bounds on \eqref{eq:pair-fixed} and
+restoring the $p$ bits proves \eqref{eq:co-block}
+under \eqref{eq:pair-mid}. The inherited coefficients
+use only off times, disjoint from \eqref{eq:pair-excess}.
+All choices of coefficients are independent of the
+realized marks.
+
+\subsection{Zero prices and interpolation}\label{sec:pair-ends}
+
+First let $w_y=0$. Disclose $Y$ and work separately
+at each value. The actual schedule is then fixed.
+Use \eqref{eq:pair-off}, bounding all arrays and
+extra bits by their full sizes. At an active position
+drop $y$. If any users remain there, their conditional
+ranges including arrays and extra bits have log sizes
+at most $N-b_{|S|}+C$ each. The prescribed set with $y$
+removed dominates those rates and retains the floor
+on other users. For $S=\{y\}$ use any tail singleton.
+At off positions use the inductive bound with its
+coincidence terms for tail users. Average over the
+controller. For this last step one can first fix
+the controller input and its own private data,
+leaving the full original independent law of the
+tail including its data. Thus each tail coincidence
+has the same probability for every such choice.
+Averaging the coefficients, taking omitted positions
+with coefficient zero, gives admissible fixed
+coefficients in \eqref{eq:co-block}.
+
+At prices supported on $y$ alone the output size
+bound $L$ suffices, with zero coefficients. For
+$M>0$ and $0<w_y<M/b$ interpolate between zero
+and $M/b$ with the other prices fixed. The support
+is affine there by the spacing assertion, since the
+winning sets all omit $y$. For $w_y>bM$ add the
+ceiling bound to the estimate at $bM$, since the
+singleton wins there and thereafter. The coefficients
+scale under positive rescaling of prices and add
+under addition of bounds because both constraints in
+\eqref{eq:co-price} are linear. This proves the
+inductive assertion everywhere, including the
+all-zero vector.
+
+\begin{proof}[Conclusion of Theorem~\ref{thm:paired}]
+At the top apply Lemma~\ref{lem:co-remove}. It adds
+exactly $h_*$ to every coordinate in both upper bounds.
+The lower bounds in Section~\ref{sec:pair-lower}
+attain both shifted hulls in closure. Increase the
+final $N$ by $h_*$, an integer. The spacing
+comparisons give the stated uniqueness of the
+winning sets. All choices used only the supplied
+descriptions and bounds, with the same uniformity
+conventions for the local compiler as in
+\cite[Section 2]{regions}.
+\end{proof}

@@ -1,0 +1,260 @@
+\section{Arbitrary networks and all prices}\label{sec:erase-many}
+
+Take $r\ge2$ independent unicast senders with direct links.
+Join $i,j$ in a simple graph $G$ if either input can affect
+the other's receiver. The orientations allowed on such a
+pair can be prescribed in advance, including just one arrow.
+For $I\subseteq[r]$ write $R_I$ for the vector obtained by
+zeroing the coordinates outside $I$. Let
+\[
+ P(G)=\co\{\one_I:I\text{ independent in }G\},\qquad
+ \alpha_w(G)=\max_{I\text{ independent}}\sum_{i\in I}w_i .
+\]
+The fractional chromatic number $\chi_f(G)$ is the minimum
+total mass on independent sets covering every vertex to
+mass at least one. Equivalently it is the least $c\ge1$
+with $\one/c\in P(G)$, or the maximum of
+$\sum_i w_i/\alpha_w(G)$ over nonzero $w\ge0$. Indeed
+$P(G)$ is downward closed in the orthant, so separation
+only requires nonnegative prices.
+
+\begin{theorem}[Sharp network factor]\label{thm:network-gap}
+For every such deterministic network,
+\begin{equation}\label{eq:projection-gap}
+       R\in\Ca\quad\Longrightarrow\quad
+       \co\{R_I:I\text{ independent in }G\}\subseteq\Cz .
+\end{equation}
+The factors below are sharp on each prescribed wiring,
+including when every specified arrow has to be used:
+\[
+ \inf\{c\ge1:\Ca\subseteq c\Cz\text{ on every table}\}
+             =\sup_{\Sz>0}\frac{\Sa}{\Sz}=\chi_f(G).
+\]
+In fact for any $d\in[0,1]^r$ there are tables with input
+and output sizes $2^{\lfloor l d_i\rfloor}$ at $i$, for
+allowed arrows, such that as integers $l\to\infty$,
+\begin{equation}\label{eq:many-limits}
+       l^{-1}\Ca\longrightarrow \prod_i[0,d_i],\qquad
+       l^{-1}\Cz\longrightarrow \operatorname{diag}(d)P(G).
+\end{equation}
+With all $d_i=1$ these sizes suffice even for exact arrows.
+\end{theorem}
+
+Thus on $r$ users the sharp factor is $r$, achievable in
+the limit with just one direction per pair and a clean
+first link, for example with arrows from smaller indices
+to larger ones. Every pair must be joined for this factor:
+an independent pair gives a cover of cost $r-1$.
+On a prescribed graph the same theorem applies to every
+induced subgraph. The limits hold simultaneously on all
+projections. A missing direct link forces rate zero and
+can be dropped when computing the upper factor.
+
+\begin{proof}[Proof of the universal inclusion]
+Disclose the outside words to the receivers in $I$.
+For a fixed outside letter tuple $s$, the output at $i\in I$
+has range size $m_i(s)$ as its own input varies. Independence,
+the entropy bound by log range and Fano's inequality bound
+the rates on $I$ by averages of the vectors
+$(\log m_i(s))_{i\in I}$, up to vanishing terms. Every one
+of these vectors works perfectly in one use, by choosing
+one representative per output at every sender in $I$.
+Time sharing, downward closure and passage to the limit
+give \eqref{eq:projection-gap}. A fractional cover now
+gives the upper factor for both assertions.
+
+The same inclusion holds with several receivers per
+message and an edge whenever some such receiver can see
+the other input. Retain in the upper bound the conditional
+entropies for each receiver, using the mixture over the
+time and outside letters of the actual one-letter input
+laws. A fixed schedule approximating this mixture suffices.
+For each sender take words of the prescribed conditional
+types. At each intended receiver the output is uniform
+on its conditional type class by permutation symmetry.
+The largest fibre fraction is therefore at most a polynomial
+times two to the negative block length times the corresponding
+conditional entropy. Greedily keep a word and delete its
+fibres at all its receivers, giving the minimum of their
+conditional entropies in the limit. This can be done
+independently on $I$. The unicast sharpness examples also
+work with repeated copies of each output.
+\end{proof}
+
+\subsection{Local erasures on arbitrary subsets}\label{sec:many-hyper}
+
+Let $\mathcal E$ be a family of subsets of $[r]$ of size
+at least two. Each $e\in\mathcal E$ has a specified
+listener $j(e)\in e$, allowed to see all inputs in $e$.
+Repeated sets with different listeners are permitted.
+Call $I$ independent if it contains no $e$ and use
+$P(\mathcal E)$, $\alpha_w(\mathcal E)$ with this meaning.
+Put $l_i=\floor{ld_i}$, $N_i=2^{l_i}$, and let
+$\mathbf l=(l_i)_{i=1}^r$.
+
+\begin{theorem}[Prescribed perfect projections]\label{thm:hyper-gap}
+There are finite deterministic tables, computable from $r$,
+the listener sets and the integers $l,l_i$, giving the
+following bounds with constants depending only on $r$:
+\begin{align}
+      \prod_i[0,(l_i-O_r(1))_+]&\subseteq\Ca
+                                \subseteq\prod_i[0,l_i],\label{eq:hyp-ave}\\
+  \operatorname{diag}(\mathbf l)P(\mathcal E)&\subseteq\Cz
+        \subseteq\operatorname{diag}(\mathbf l)P(\mathcal E)
+                                      +[0,O_r(\log(l+2))]^r .
+                                      \label{eq:hyp-perf}
+\end{align}
+Every independent projection is the full box in one
+perfect use. With $d_i=1$ and $l$ sufficiently large,
+the minimal subsets on which the two projected regions
+differ are exactly the inclusion-minimal members of
+$\mathcal E$.
+\end{theorem}
+
+In particular any downward closed family containing the
+singletons is the family of projections on which the
+two error criteria agree, for one finite unicast table.
+It suffices to impose tests at one listener in each
+minimal excluded set. For a nonempty family of excluded
+sets their number need not be bounded by the number of
+receivers.
+
+\begin{lemma}[Common colours]\label{lem:erase-colour}
+For each user reserve one idle letter, and take the
+disjoint union of all nonidle alphabets. For sufficiently
+large $l$ there are $L=128r^2l$ colourings of this union
+by $H=4rl^2$ colours, with $K=8rH$, satisfying the following.
+\begin{enumerate}
+\item On independent uniform inputs (idle included) the probability that
+some two nonidle letters agree in some colouring is at
+most $2\binom r2 L/H$.
+\item For any group of at most $r$ users with laws on
+their nonidle letters of largest atom at most $1/K$, there
+is one colouring and one colour to which every law assigns
+mass at least $1/(4rK)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Choose each colour independently and uniformly. The
+first requirement holds with probability at least $1/2$
+by averaging. With probability tending to one, every
+$K$-set hits more than $(1-1/(4r))H$ colours in more
+than $(1-1/(4r))L$ tests. Indeed in a given test the
+probability of failure is at most
+$2^H(1-1/(4r))^K\le2^{H-K/(4r)}$. The total failure
+probability is bounded by
+\[
+              (r2^l)^K 2^L 2^{(H-K/(4r))L/(4r)}=o(1).
+\]
+These two finite rational checks suffice to find the
+list by exhaustive search. If there are fewer than $K$
+nonidle letters the set check is vacuous.
+
+Every law $p$ in the second assertion is a mixture of
+uniform laws on $K$-sets: a vertex of $0\le p_x\le1/K$,
+$\sum_xp_x=1$ cannot have two entries strictly between
+the bounds, and hence cannot have even one. Draw a set
+from the mixture. Its expected number of occupied
+(test, colour) pairs is greater than $(1-1/(2r))LH$.
+A pair of mass less than $1/(4rK)$ has probability of
+occupation less than $1/(4r)$, by counting the expected
+number of hits. Thus more than $(1-3/(4r))LH$ pairs
+have at least the required mass. Intersect these lists
+for the given users.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:hyper-gap}]
+Each receiver gets its input letter, with the following
+exception. Return idle to $j(e)$ if all inputs in $e$
+are nonidle and some test gives them the same colour.
+A single such $e$ suffices. Use idle at every sender
+outside an independent set to obtain the perfect lower
+bound. Under independent uniform inputs an erasure has
+probability $p_i=O_r(1/l)$ at each receiver by
+Lemma~\ref{lem:erase-colour}. The lost information is
+at most $h_2(p_i)+p_i l_i$, by disclosing the erasure flag.
+Independent random coding gives \eqref{eq:hyp-ave}.
+
+Here is the converse for arbitrary block lengths. At one
+position of a perfect code restrict the message sets
+separately, keeping at each sender the uniform law on
+the surviving messages. Every step below refers to the
+\emph{current} first-letter laws. Start with all users
+available.
+\begin{enumerate}
+\item If an available user has an atom of mass at least
+$1/(2K)$, fix that input letter and remove the user
+from the available set.
+\item Otherwise, if the available users contain an $e$,
+condition each of its members on nonidle, retaining at
+least half the mass. Their conditional largest atoms are
+at most $1/K$. Restrict them further to the common colour
+in Lemma~\ref{lem:erase-colour}. Each keeps a fraction at
+least $1/(8rK)$ before these two restrictions. The listener's
+output is now forced to idle. Remove just this listener
+from availability.
+\item If neither step applies, the remaining set $I$ is
+independent. Fix one most frequent input letter at each
+$i\in I$, keeping at least $1/N_i$.
+\end{enumerate}
+Repeat the first two steps until the third applies.
+There are at most $r$ removals. Previously forced
+erasures persist, including when the other users in
+their tests are restricted again.
+
+There is one more issue. A fixed input letter need
+not give a fixed output. For each user with a fixed
+nonidle letter, its erasure condition is now a union
+of at most $M=L|\mathcal E|$ products of letter sets:
+for a specified test the fixed letter dictates the
+colour. For $M>0$, if one product has marginal mass
+at least $1/(2M)$ in \emph{each} factor, restrict to
+that product. Otherwise for each product remove one
+factor of mass less than $1/(2M)$, doing all these
+deletions at once. Each user keeps at least half its
+messages. Either operation decides this output and
+preserves every previous decision. Repeat for all
+fixed letters. When $M=0$ there is nothing to decide.
+
+All first outputs are now constant. Deleting this
+position preserves perfect decoding with the surviving
+message sizes, since the receivers can restore their
+constant output prefixes. At each sender the total
+fraction retained is at least $1/B$ times $1/N_i$
+for $i\in I$, and at least $1/B$ otherwise, where
+\[
+               B=(8rK)^r(2\max(1,M))^r .
+\]
+Thus for every fixed vector of prices $w\ge0$, writing
+$A_i$ for the original message sets, induction from
+length zero gives
+\[
+       \sum_i w_i\log|A_i|
+           \le n\left(\max_{I\ {\rm independent}}\sum_{i\in I}w_i l_i
+                              +\log B\sum_i w_i\right).
+\]
+The same position can cost $l_i$ for a different set
+of users at each step. Nonnegative prices suffice by
+downward closure, so this proves \eqref{eq:hyp-perf}.
+If the displayed union bound is at least $1/2$, use the
+identity table with enlarged constants for these bounded $l$. On each excluded set with all $d_i=1$,
+its sum in \eqref{eq:hyp-ave} exceeds the bound from
+\eqref{eq:hyp-perf} at large $l$. This proves the exact
+projection assertion.
+\end{proof}
+
+\begin{proof}[Sharpness in Theorem~\ref{thm:network-gap}]
+Use one pair test per prescribed crossing arrow, with
+its head as listener. This gives \eqref{eq:many-limits}.
+With positive $d_i$, every crossing is genuine for large
+$l$: with everyone else idle, two uniform nonidle laws
+meet the second condition of Lemma~\ref{lem:erase-colour},
+so some pair erases the listener. Changing the source to
+idle removes this erasure. Each direct arrow is genuine
+by the idle schedule. Taking the ratio of the two sums
+gives $\sum_i d_i/\alpha_d(G)$ in the limit. Positive
+$d_i\le1$ approximate the maximal ratio by homogeneity
+and continuity. A sum ratio lower bound also applies
+to the region inclusion factor.
+\end{proof}

@@ -1,0 +1,151 @@
+\section{Adding a box for average error}\label{sec:pair-attach}
+
+Fix a bounded set of strictly positive prices $w$, a
+bounded function $H=H(w)>0$, a nonnegative vector $b$,
+and a uniform margin $\delta>0$ with
+\begin{equation}\label{eq:pair-margin}
+                \max_i w_i b_i\le H(w)-4\delta .
+\end{equation}
+Two distinct senders $y,x$ have permission to set flags
+$F_y,F_x\in\{0,1\}$ at each use of a base table. At two
+ones all outputs of the base table are constant. For
+the receivers of user $i$ write $\lambda_{ia}$ for
+nonnegative weights summing to one. These may depend on
+the price. Suppose for arbitrary independent input words
+$X_i$, with $O_{ia}$ the corresponding output words,
+\begin{equation}\label{eq:pair-loss}
+  \sum_{i,a}w_i\lambda_{ia} I(X_i;O_{ia})
+     \le nH-(H-\delta)t_y-\gamma t_x,\qquad
+       t_i=\sum_{v=1}^n\Pr(F_{i,v}=1)
+\end{equation}
+for some $\gamma>0$ uniform over the prices. The same
+bound holds when each $X_i$ contains extra fields ignored
+by the table, since the actual input words are functions
+of the enlarged words and all senders are independent.
+
+\begin{lemma}[Adding an average-error box]\label{lem:pair-attach}
+With these hypotheses one finite table retains the perfect
+region of the base table as a subset, has perfect support
+at most $H(w)$ at every specified price, and admits
+$\prod_i[0,b_i]$ with vanishing average error.
+\end{lemma}
+
+\begin{proof}
+Take $q$ copies of every receiver, indexed by $a'\in[q]$.
+Every copy sees the original output. Each of $y,x$ can
+choose a group $g_i\in[q]$ when $F_i=1$ and must take
+$g_i=0$ otherwise. All users have extra letters. The
+copies at $a'$ also see their user's output of the
+following auxiliary table exactly when $g_y=g_x=a'$,
+and a blank otherwise.
+
+For large $q$ the auxiliary table can be chosen with
+these three properties.
+\begin{enumerate}
+\item Its average-error region contains $\prod_i[0,qb_i]$.
+\item Every output alphabet has log size at most $Cq$
+for a fixed $C$.
+\item At a single position, from any product of nonempty
+finite message sets mapped to the input letters, one
+can retain subbooks giving constant outputs, with
+weighted loss in log sizes at most $q(H-3\delta)$.
+\end{enumerate}
+Indeed use \cite[Theorem 4.2 and its position deletion]{erasures}
+for all pairs, one listener per pair. Use log input sizes
+$\ceil{q(b_i+\zeta)}$ for sufficiently small $\zeta>0$,
+taking its common parameter of order $q$. The average
+loss at each user is bounded, and the positional loss
+is bounded by the largest weighted log size plus
+$O(\log q)$ since the remaining independent set has
+size at most one. The proof there uses only first-letter
+frequencies of the messages. It allows duplicate letters
+and uses no decoding hypothesis to get the constant
+outputs. The margin in \eqref{eq:pair-margin} absorbs
+both the increment and this overhead.
+
+Every base code works by ignoring the new observations. To get
+the box, use both flags one and cycle the common group
+in $q$ equal intervals, repeating a code for the
+auxiliary table. Each receiver can use its own interval.
+
+\paragraph{A converse with different restrictions for each group.}
+Consider any perfect code. For each of $x,y$ restrict
+to a largest class having fixed counts of its group
+symbols. This costs at most $(q+1)\log(n+1)$ bits each.
+Write $m_{ia'}$ for the resulting counts at positive
+symbols and $t_i=\sum_{a'}m_{ia'}$ for $i=x,y$.
+They are now deterministic on \emph{every} retained
+message. Write $L$ for the weighted sum of the log
+message sizes after this step.
+
+Fix $a'\in[q]$. Work only with receivers at this
+index, starting anew from the count classes. Fix
+$0<\tau<1/2$ to be chosen independently of $q$. As
+long as some undecided position has probability at
+least $\tau$ of $g_i=a'$ at either of $x,y$, retain
+this event at one such sender and a most likely value
+of the binary indicator at the other. Evaluate all
+probabilities under the current independent uniform
+subbooks. Mark that position decided. If both now
+have $a'$, apply the third auxiliary property and
+delete this position. All outputs there are constant
+at this group, including those of the base table.
+If the indicators differ, the extra outputs at this
+group are permanently blank there. Recompute the
+marginals, including after an auxiliary restriction.
+
+There are at most $m_{ya'}+m_{xa'}$ decisions: each
+consumes a distinct occurrence fixed at one sender,
+including occurrences in deleted positions. If $d$
+positions were deleted then $d\le\min(m_{ya'},m_{xa'})$.
+Apart from the auxiliary loss, the total weighted
+cost is at most $C_1\log(2/\tau)(m_{ya'}+m_{xa'})$,
+with $C_1$ uniform over the prices. On the $n-d$
+remaining positions the two flag counts are exactly
+$t_i-d$. The remaining code is perfect at these
+receivers because their deleted outputs can be
+restored.
+
+\paragraph{Small probabilities.}
+At every undecided position both remaining probabilities
+$u,v$ of choosing $a'$ are below $\tau$. By independence,
+the extra signal has entropy at most $h_2(uv)+Cq uv$
+at any of the copies. Since $h_2(z)\le C_2\sqrt z$ and
+$2\sqrt{uv}\le u+v$, after weighting and summing the
+extra information costs at most
+\[
+                  C_3(1+q\tau)(m_{ya'}+m_{xa'}).
+\]
+This uses the final laws only. In particular it needs
+no comparison of marginal probabilities before and after
+deletion. The mutual information at each receiver equals
+the log size of the corresponding remaining book, and
+is at most the base information plus the extra entropy.
+Apply \eqref{eq:pair-loss} on the remaining positions.
+Taking $0<\gamma\le\delta$ by decreasing it if needed
+gives
+\begin{align*}
+ L&\le (n-d)H-(H-\delta)(t_y-d)-\gamma(t_x-d)\\
+  &\quad +q(H-3\delta)d+
+       C_4\big(\log(2/\tau)+q\tau\big)(m_{ya'}+m_{xa'}).
+\end{align*}
+The first line is at most $nH-(H-\delta)t_y-\gamma t_x$.
+Now average these inequalities over $a'$.
+The deletion counts sum to at most $t_y$, even though
+different subbooks were used for different groups.
+Consequently
+\[
+ L\le nH-2\delta t_y-\gamma t_x+
+           C_4\big(q^{-1}\log(2/\tau)+\tau\big)(t_y+t_x).
+\]
+Choose $\tau$ small and then $q$ large to absorb the
+last term. The initial count-class loss is $o(n)$
+for this fixed table, proving the lemma.
+\end{proof}
+
+Disclosing the whole group words at the start could
+cost order $n\log q$. Even disclosing their individual
+indicator words at each group would leave a binary
+entropy term with unbounded ratio to a rare flag
+probability. The decisions above charge only counts
+of actual occurrences.

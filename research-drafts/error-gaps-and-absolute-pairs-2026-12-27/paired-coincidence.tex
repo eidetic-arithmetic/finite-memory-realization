@@ -1,0 +1,152 @@
+\section{Two prices for a coincidence}\label{sec:coincidence}
+
+Fix an integer $b\ge2$. Take a power of two $q$ with
+$\log q\ge8b$ and put $\eps=1/q$. Letters $u,v$ are
+in $[q]$, written by senders of prices $a,c$ respectively.
+The price $p$ for a coincidence satisfies
+\begin{equation}\label{eq:co-price}
+                 0\le p\le\min(ba,c).
+\end{equation}
+Let $\mu$ be the uniform law on $[q]$. Use
+$D(P)=\log q-H(P)$.
+
+\begin{lemma}\label{lem:coincidence}
+The following two statements hold.
+\begin{enumerate}
+\item Let $f,g$ be nonnegative functions with
+\[
+         f(u)^a g(v)^c\le 2^{p\one_{u=v}}
+                                   \qquad\text{for all }u,v.
+\]
+Then $(\E_\mu f)^a(\E_\mu g)^c\le1$.
+Use $0^0=1$.
+\item For independent letters of laws $P,Q'$,
+\[
+        p(\Pr(u=v)-\eps)\le aD(P)+cD(Q').
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For $p=0$ use the separate maxima in the first
+assertion. Otherwise replace $f,g$ by
+$f^{ba/p},g^{c/p}$. Jensen's inequality reduces
+the first assertion to prices $a=1/b$, $c=p=1$.
+By scaling suppose the largest $f$ is one and
+the next largest is $z^b$, $0\le z\le1$. Then on
+all but one letter $g\le1$ and on the remaining
+letter $g\le\min(2,1/z)$. We need
+\[
+  \left(\frac{1+(q-1)z^b}{q}\right)^{1/b}
+             \frac{q-1+\min(2,1/z)}q\le1 .
+\]
+Up to $z=1/2$ the expression is increasing and
+thereafter its logarithm is convex in $\log z$.
+At $z=1$ it is one. At $z=1/2$ the first factor
+is at most $(1/2^b+1/q)^{1/b}\le 2^{-1+1/b}$,
+which suffices since $b\ge2$ and $q\ge4$.
+This is the special tensor estimate behind
+\cite[Theorem 6.1]{selectors}.
+
+For the second assertion we use
+\begin{equation}\label{eq:co-deficit}
+      D(P)\ \ge\
+      \frac{q(q\ln q-q+1)}{(q-1)^2\ln2}
+          \sum_u(P(u)-1/q)^2
+        \ \ge\ b\sum_u(P(u)-1/q)^2 .
+\end{equation}
+Indeed $(t\ln t-t+1)/(t-1)^2$ decreases on
+$[0,q]$ with the continuous conventions, by
+integrating the second derivative $1/t$ along the
+segment from one to $t$ with triangular weights.
+Use $t=qP(u)$ and sum. The excess coincidence is
+the inner product of the two centred laws. Apply
+Cauchy--Schwarz, $2xy\le x^2+y^2$, and
+\eqref{eq:co-price}.
+\end{proof}
+
+\subsection{Removing the letters after a block bound}
+\label{sec:co-remove}
+
+Call the extra letters \emph{marks}. Give each user
+a list of marks, pairing the individual positions
+between different users with every position used in
+exactly one pair. Write $M_i$ for the entire list
+of sender $i$. In our application the lists include
+all times. The marks will be delivered to their
+owners' receivers. An output may also show the
+other marks. Write $O_i$ for the rest of its output.
+The inputs include the marks.
+
+\begin{lemma}\label{lem:co-remove}
+Let the inputs $X_i$ be independent across users.
+Write
+\[
+              J_i=I(X_i;O_i\mid M_1,\ldots,M_r).
+\]
+Suppose that for $\xi=0,1$ and every such law
+there are coefficients $p_e^\xi$ satisfying
+\eqref{eq:co-price} at the respective prices of
+the two users in pair $e$, such that
+\begin{equation}\label{eq:co-block}
+       \sum_i w_i J_i\le nG^\xi(w)+
+            \sum_e p_e^\xi\big(\Pr(u_e=v_e)-\xi\eps\big).
+\end{equation}
+The coefficients may depend on the law and the
+prices, but are numbers fixed before evaluating
+the indicated events. Let $m_i$ be the number of
+marks of sender $i$ per use. Then the two supports
+are at most
+\[
+             G^\xi(w)+\sum_i w_i m_i\log q
+\]
+if the bound holds at all lengths $n$.
+\end{lemma}
+
+\begin{proof}
+For average error disclose all marks to all receivers.
+The mutual information for user $i$ is then at most
+$H(M_i)+J_i$ by independence. Use $\xi=1$ and
+Lemma~\ref{lem:coincidence}(2) separately on every
+pair. The sum of the individual mark deficits is at
+most the deficit of the entire list for each user.
+
+For zero error, fix a perfect code. Write $f_i(m)$
+for the number of its messages with mark list $m$.
+For each tuple of nonempty classes restrict the
+messages independently to those classes. Given all
+the fixed marks the remaining outputs still decode
+the restricted messages, so $J_i=\log f_i(M_i)$.
+Use \eqref{eq:co-block} at $\xi=0$ for these laws,
+increasing all coefficients to their upper bounds
+$\bar p_e$ from \eqref{eq:co-price}. Thus pointwise
+\begin{equation}\label{eq:co-products}
+       \prod_i f_i(M_i)^{w_i}\le
+                  2^{nG^0(w)}\prod_e 2^{\bar p_e\one_{u_e=v_e}} .
+\end{equation}
+For users of zero price one may first fix any
+nonempty class. The corresponding pair factors are
+one. On positive-price lists an empty class gives
+left side zero automatically.
+
+Hold all but one pair of marks fixed and apply
+Lemma~\ref{lem:coincidence}(1), absorbing the
+constant factors by scaling. Zero constant factors
+on the left give the same conclusion directly.
+This replaces both user functions by their uniform
+averages in these two arguments and deletes just
+this pair factor. Repeat in any order. Each final
+average is the book size divided by $q^{nm_i}$,
+which proves the bound. No rectangularity of the
+list of marks within a sender was used.
+\end{proof}
+
+In the recursion below we prove the stronger hypothesis
+\eqref{eq:co-block} also with $J_i$ conditioned on the
+entire tuple of arbitrary private data, one variable
+per user containing its own marks, independent across
+users jointly with their inputs. This permits keeping
+all marks outside a subblock when estimating the
+conditional mutual informations in that subblock.
+Apply Lemma~\ref{lem:co-remove} at the top with just
+the mark lists as private data.

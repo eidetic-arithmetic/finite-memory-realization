@@ -1,0 +1,81 @@
+\section{An explicit table and both converses}\label{sec:erase-finish}
+
+\begin{proof}[Proof of Theorem~\ref{thm:erase-bounds}]
+For the relation \eqref{eq:erase-field} two rows
+with distinct first vectors have exactly $N/K^2$
+common erasures. Indeed the difference gives one
+nontrivial linear equation for $y$, then $b$ is
+determined. Two rows with the same first vector
+and different final coordinates have no common
+erasure. Thus $TT^{\mathsf T}$ is block diagonal
+with one block
+\[
+                        N(KI_K-\mathbf1\mathbf1^{\mathsf T})
+\]
+per first vector. In particular $\Lambda^2=KN$.
+
+For two erasures take $D=N^2$ and $\theta=1/4$ in
+\eqref{eq:erase-general}. The first term is $6400KN$
+and the second $8K^2\sqrt N\le8KN$. For the clean
+link take $D=N$, $N_1=N$, $\theta=1/l$. Here $N^{1/l}=2$
+since the logs are binary, giving \eqref{eq:erase-clean}.
+
+With independent uniform inputs, conditional on either
+input letter the chance of erasure is $1/K$.
+With a separate symbol this gives an ordinary erasure
+channel to each affected receiver. Its mutual information
+is $(1-1/K)l$. If an ordinary letter replaces the
+erasure symbol, disclosing the erasure indicator can
+increase the mutual information by at most $h_2(1/K)$.
+The two rates are simultaneous under vanishing average
+error by independent random coding
+\cite[Proposition 1.1]{capacity}. A clean receiver
+can use its full rate. Equivalently draw independent
+books at rates below the two mutual informations,
+decode against the channels averaged over the other
+book and message, and sum the expected errors.
+
+Finally, for an arbitrary such density bound take
+$\floor{K/2}$ columns with the fewest erasures.
+Their union of erased rows has size at most $N/2$
+by averaging. All remaining rows work with all the
+chosen columns, yielding at least $NK/8$ pairs.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:factor}]
+For any deterministic table, let $m_1$ be the
+largest number of first outputs at fixed second
+input, and define $m_2$ by interchanging roles.
+Each $\log m_i$ is attainable alone in one use.
+It is also an upper bound on that user's average-error
+rate by disclosing the other word to the receiver,
+using independence and the conditional alphabet sizes.
+Thus $\Sa\le\log m_1+\log m_2\le2\Sz$ as in the
+time-sharing argument of \cite[Lemma 1]{lvle}.
+
+For \eqref{eq:erase-field} each individual maximum
+is at least $\log(N(1-1/K))$ by the unerased letters
+against any fixed letter of the other sender. Both
+regions are contained in $[0,l]^2$ and contain the
+time-sharing triangle with this last logarithm as
+both intercepts. Take $d=K$ and let $K$ increase
+through powers of two. The two bounds of
+Theorem~\ref{thm:erase-bounds} are $l+O(\log l)$
+after taking log size per use. The average-error
+lower square has side $l-O(\log l)$. This proves
+\eqref{eq:erase-regions} and sharpness, including
+with the ordinary erasure replacement.
+\end{proof}
+
+\paragraph{What the operator estimate requires.}
+The proof of \eqref{eq:erase-general} is deterministic
+and applies separately to each incidence matrix.
+It does not require the entries of a chosen block
+word to be independent or the projected books to be
+uniform on their supports. A failure of the projection
+inequality exposes a restriction with strictly greater
+size product per remaining position relative to $Z$.
+Once no restriction is available the estimate uses
+the Euclidean norm in every tensor power. Simply
+counting rectangles on which no erasure ever occurs
+would miss codes that correct erasures.
