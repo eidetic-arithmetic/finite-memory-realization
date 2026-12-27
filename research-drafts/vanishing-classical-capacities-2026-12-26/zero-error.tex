@@ -1,0 +1,671 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.95in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,allcolors=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle #1|}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cp}{\mathrm{cp}}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\ppt}{\mathrm{PPT}}
+\newcommand{\ea}{\mathrm{EA}}
+\setlength{\emergencystretch}{1em}
+\title{Zero-error superactivation with vanishing ordinary capacities\\[3pt]
+\large Robust subspaces and a conditional entropy estimate}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-2em}
+\begin{abstract}
+We give pairs of finite channels whose unassisted zero-error
+classical capacities both vanish exactly and whose ordinary
+classical capacities both tend to zero. Each pair transmits
+an unbounded number of bits perfectly in a single joint use.
+All qubit counts are polynomial in the message length.
+The proof combines selection of random tensor factors with
+a second scale of control, measured relative entropy of
+recovery, and two operator systems which retain their
+zero-error obstruction in the presence of prescribed
+partners. An individual channel very rarely switches to
+an alternative channel that blocks perfect communication.
+Four separate encodings guarantee perfect communication
+on every combination of switches.
+\end{abstract}
+
+\section{Two requirements at once}
+
+Write $C$ for unassisted classical capacity with vanishing
+error and $C_0$ for unassisted classical capacity with
+exactly zero error at the coding block lengths. The
+condition $C_0=0$ means no block length permits even two
+messages to be perfectly distinguished. Both capacities
+allow arbitrary input states across uses. All logarithms
+are binary. All spaces and channels are finite dimensional.
+
+\begin{theorem}\label{t:main}
+Let $b=2^k$ with $k$ sufficiently large and divisible by
+$20$. There are channels $\cN_1,\cN_2$ with
+\begin{align*}
+                C_0(\cN_1)&=C_0(\cN_2)=0,\\
+                C(\cN_1)+C(\cN_2)&=O(b^{-1/50}\log b)
+\end{align*}
+such that one use of $\cN_1\otimes\cN_2$ transmits
+$b-100\log b$ bits with zero error. Each input, output
+and environment uses $O(b^{89})$ qubits.
+\end{theorem}
+
+Cubitt, Chen and Harrow \cite{CCH} constructed channels
+with zero individual $C_0$ and positive joint $C_0$.
+Wang \cite{Cap,Cost} obtained extensive superadditivity of
+ordinary capacity. Our companions \cite{V,Poly} give
+vanishing ordinary capacities with a perfect joint
+code using Wang's Pauli construction and a measurement
+uncertainty estimate. Merely having arbitrarily small
+ordinary capacity gives no exclusion of a two-message
+perfect code at some very large block length. We impose
+both requirements here.
+
+We describe the arrangement first. Every cell in the
+array below will hold a pair of channels with a perfect
+joint code. The first channel of the pair is on the row
+side and the second on the column side.
+\begin{center}
+\begin{tabular}{c|cc}
+  & ordinary branch & rare branch\\\hline
+ ordinary branch & $P_s,Q_s$ & $P_s,Q_s$\\
+ rare branch & $Q_L,P_L$ & $A^{\otimes m},B^{\otimes m}$
+\end{tabular}
+\end{center}
+Here $m=b-100k$. Each entry has its own input registers.
+The first channel chooses a row and runs its two first
+components. Independently the second chooses a column
+and runs its two second components. Each discards the
+other inputs and reports its choice. The sender encodes
+the same classical message independently in all four cells.
+The receiver uses the unique cell at the intersection.
+
+The two scales $s,L$ will have quite different control
+sizes. We need small $C(P_s)$ and $C(Q_s\otimes P_L)$.
+We also need zero $C_0$ for both rare branches. These
+two issues occupy the rest of the proof.
+
+\section{Two sizes of control}
+
+We use \cite[Sections~4--5]{V} with parameter choices
+as follows. To avoid conflict with the channel $B$, use
+$B_*$ for the number of qubits in the control. Each
+target has $b$ qubits. There are $G$ groups, $G$ bases,
+a seed of $2l$ bits and $M=G^2 2^{2l}$ distinct targets.
+The noise has $r$ extra bits. The control and targets
+together have $N=B_*+Mb$ qubits.
+\[
+\begin{array}{c|ccccc}
+ & B_* & G & l & M & r\\\hline
+ s&\lceil b^{47/10}\rceil & b^{6/5} & 27k/4
+                & b^{159/10} &18k\\
+ L&b^{30} & b^4 & 40k & b^{88}&100k
+\end{array}
+\]
+At either scale $P$ measures the control in the randomly
+selected basis, computes $2b$ linear bits from the
+outcome using the seed, displaces the selected target
+by that Pauli label and sends it with its index.
+The channel $Q$ applies Pauli noise with a classical flag
+of seeds. At both scales there is a perfect joint code for
+$b-r$ bits by \cite[Lemma~5.1]{V}, for any choices of the
+target alternating forms. At scale $s$ choose the forms
+to satisfy the bound of \cite[Lemma~5.2]{V}. By
+\cite[Theorem~1.1]{Poly}, all outputs on $n$ uses of
+either small-scale channel then have entropy deficit
+from the maximum at most $O(nk b^{-1/50})$.
+
+We require an additional assertion for the larger scale.
+The linear maps at that scale can be chosen by the proof of
+\cite[Lemma~3.1]{Poly} with $B_*$ in place of the control
+length and $\eta=b^{-3}$ in place of the single-bit
+bias parameter. Indeed $2^l\eta^2=b^{34}\gg B_*$ and
+the mean table length in that proof is at most
+\[
+          4b(2l+1)\left(\frac{1+\sqrt2}{2}\right)^{2l}
+               =O(k b^{1+80\cdot 0.272})=o(B_*).
+\]
+In particular, if the classical-quantum state of the raw
+outcome $X$ and a memory $D$ satisfies
+$\tau_{XD}\le I_X\otimes\sigma$ with
+$\tr\sigma\le2^{-B_*/3}$, the $2b$ bits $W$ of the
+extracted displacement have
+\begin{equation}\label{e:ext}
+       \EE_s d(\tau_{W_i D'},U_1\otimes\tau_{D'})^2
+                    \le O(b^{-3}),\qquad D'=W_{<i}D ,
+\end{equation}
+for each $i$, for independent uniform seed $s$.
+Here and below the use of $s$ as a seed is local to
+averages over seeds. The symbol $U_1$ denotes a uniform
+classical bit and $d$ is the minimum Euclidean distance
+of purifications as in \cite[Section~2]{Poly}.
+
+\begin{lemma}\label{l:common}
+At scale $L$, let $D_1,\ldots,D_G$ be disjoint memories
+and $R$ a further common memory. Measure the control
+of an arbitrary joint state in a uniform one of the $G$
+mutually unbiased bases. At basis $j$ keep the state
+$\rho^j_{XD_j R}$ of the outcome and the indicated
+memories. Put
+\[
+            I_*=\EE_j I(X:R\mid D_j)_{\rho^j}.
+\]
+For the independent seed and $W$ as above,
+\[
+     \EE_{j,s} S(W\mid D_jR)
+           \ge 2b-O\left(k b\left(b^{-2}+
+                        \frac{1+I_*}{B_*}\right)\right).
+\]
+The conditional entropies are computed at the specified
+settings.
+\end{lemma}
+
+\begin{proof}
+First remove the common memory from the uncertainty test.
+With $K=2^{9B_*/20}$ the proof of \cite[Lemma~2.1]{V},
+on the marginal without $R$, gives block diagonal
+contractions $L_j$ on $XD_j$ satisfying
+\[
+ L_j\rho^j_{XD_j}L_j^\dagger\le I_X\otimes\sigma_j,
+ \quad \tr\sigma_j\le1/K,\qquad
+ \EE_j e_j\le G^{-1}+2^{-B_*/20},
+\]
+where $e_j=\|(I-L_j)\sqrt{\rho^j_{XD_j}}\|_2^2$ uses
+the Hilbert--Schmidt norm. The same squared error holds
+on applying $L_j\otimes I_R$ to the full state because
+the expression is the expectation of
+$(I-L_j)^\dagger(I-L_j)$ on the marginal.
+
+If $e_j>1/16$, discard that index from the argument,
+using only nonnegativity of classical conditional
+entropy. Otherwise apply the contraction to the full
+state and normalize to a state $\omega_{XD_jR}$.
+The trace before normalization was at least $9/16$,
+and $d(\omega,\rho^j)^2\le4e_j$ by normalizing the
+contracted purification. In particular
+$\omega_{XD_j}\le I_X\otimes 2\sigma_j$.
+Since trace distance is at most $d$ on normalized
+states, conditional entropy continuity applied to
+$S(X\mid D_j)-S(X\mid D_jR)$ gives
+\begin{equation}\label{e:change}
+ I(X:R\mid D_j)_\omega\le I(X:R\mid D_j)_{\rho^j}
+                             +O(B_*\sqrt{e_j}+1).
+\end{equation}
+Here the other register dimensions play no role. The
+continuity bound is recalled in \cite[Section~4]{V}.
+
+We next use the measured relative entropy of recovery
+bound \cite[Corollary~3.7]{STH}. There is a channel
+$\mathcal R:D_j\to D_jR$ such that every binary
+projective measurement on $\omega$ and on
+$\zeta=(\id_X\otimes\mathcal R)(\omega_{XD_j})$
+gives classical relative entropy at most the left side
+of \eqref{e:change}. Put $\Sigma=\mathcal R(2\sigma_j)$,
+so $\zeta\le I_X\otimes\Sigma$. Take the positive
+spectral projection of
+\[
+               \omega-2^{B_*/20}I_X\otimes\Sigma .
+\]
+Its probability on $\zeta$ is at most $2^{-B_*/20}$,
+since its probability on $\omega$ is at most one.
+The binary relative entropy bound implies that its
+probability on $\omega$ is at most
+\[
+                p_j=\frac{20}{B_*}
+                        (1+I(X:R\mid D_j)_\omega).
+\]
+Therefore $\omega\le 2^{B_*/20}I_X\otimes\Sigma+\Delta$
+with $\tr\Delta\le p_j$ by taking the positive part.
+Discard also indices with $p_j>1/16$. On remaining
+indices the same contraction used in
+\cite[Lemma~2.1]{V}, now on $XD_jR$, and normalization
+give a state $\tau$ satisfying
+\[
+ d(\tau,\omega)^2\le4p_j,\quad
+ \tau\le I_X\otimes(2^{1+B_*/20}\Sigma),\qquad
+ \tr(2^{1+B_*/20}\Sigma)
+                \le 2^{2-2B_*/5}\le2^{-B_*/3}.
+\]
+The contractions preserve the classical blocks of $X$.
+
+The combined discarded fraction and the mean squared
+distance to $\tau$ on retained indices, with weights
+$1/G$, are at most
+\[
+ O\left(\EE_j e_j+\sqrt{\EE_j e_j}
+                    +\frac{1+I_*}{B_*}\right)
+      =O\left(b^{-2}+\frac{1+I_*}{B_*}\right)
+\]
+by \eqref{e:change}, Jensen and Markov.
+
+Now apply \eqref{e:ext}. The triangle inequality and
+contractivity transfer the resulting mean squared
+distance for each bit to the original states at a cost
+of at most a constant times the preceding bound. Indeed
+the distance between one bit with its memory and the
+uniform bit with the same memory changes by at most
+twice the distance between the input states. The
+one-bit entropy estimate of \cite[Lemma~2.1]{Poly}
+bounds the mean deficit for each bit by $O(k)$ times
+this squared distance plus $O(k2^{-4k})$, with a cost
+at most one per discarded index. Sum over the $2b$ bits
+by the entropy chain rule.
+\end{proof}
+
+\begin{lemma}\label{l:scale}
+            $C(Q_s\otimes P_L)=O(k b^{-1/50})$.
+\end{lemma}
+\begin{proof}
+On any input to $n$ uses, carry out the $Q_s$ operations
+first, calling the full output $R$. This has at most
+$O(nb^{169/10})$ qubits. In the $P_L$ operations take
+the $n$ independent random group indices $\mathbf g$.
+For each such choice let $D_{\mathbf g}$ comprise
+\emph{all} targets of the chosen group at each site
+before displacement, including every basis and seed.
+Let $\mathbf X$ be the raw outcomes of all control
+measurements and $\mathbf W$ their displacements.
+
+Consider the entropy of $\mathbf W$ conditional on $R$
+and the actually selected targets before displacement,
+at fixed settings and then averaged over settings.
+Lower bound it by additionally conditioning on all
+of $D_{\mathbf g}$. Expand by sites in order, adding
+all previous raw outcomes to the conditioning in each
+term. These steps use strong subadditivity. In the
+term for site $a$, fix the other bases and the preceding
+raw outcomes of positive probability. The current
+control, $R$ and all targets are now in a common
+conditional state independent of the groups and seeds
+and the current basis. For fixed offsets
+$(h_1,\ldots,h_n)$ in the group index space, write
+$g_\nu=h_\nu+j$ at every site for current basis $j$.
+The memories $D_{\mathbf g}$ for the different $j$
+are disjoint, so Lemma~\ref{l:common} applies. Averaging
+uniform independent offsets gives exactly the original
+joint law of the groups and the current basis.
+
+The sum of the averaged costs $I_*$ in that lemma is
+\[
+ \EE_{\mathbf g,\text{bases}}
+   \sum_{a=1}^n I(X_a:R\mid D_{\mathbf g}X_{<a})
+   =\EE_{\mathbf g,\text{bases}}
+         I(\mathbf X:R\mid D_{\mathbf g})
+   \le 2\log\dim R .
+\]
+Indeed averaging the previously fixed outcomes supplies
+the classical conditioning, the other measurements can
+be carried out with unused outcomes traced out, and the
+memory $D_{\mathbf g}$ is the same in every term. The
+last bound is the range of conditional entropy of $R$.
+Thus the displacement deficit is at most
+\[
+     O\big(nkb(b^{-2}+(1+b^{169/10})/b^{30})\big)
+                               =O(nk/b).
+\]
+Comparing with independent uniform displacements and
+applying data processing to the displacement operation
+as in \cite[Lemma~4.1]{V} bounds the conditional entropy
+deficit of the $P_L$ output given $R$ by the same
+quantity, since the settings are independent of $R$.
+The entropy deficit of $R$ itself is $O(nkb^{-1/50})$.
+Add and use the Holevo bound at every block length.
+\end{proof}
+
+\section{Blocking perfect transmission}
+
+For a channel with Kraus operators $K_i$ use its
+noncommutative graph
+\[
+                     S=\Span\{K_i^\dagger K_j\}_{i,j}.
+\]
+Here $\Span$ is the complex linear span. This is an
+operator system, a self-adjoint subspace containing
+the identity. Graphs of tensor products are tensor
+products of graphs. Say that $S$ is \emph{transitive}
+if for every two nonzero vectors $x,y$ some $T\in S$
+has $\bra xT\ket y\ne0$. This is equivalent to the
+absence of rank-one matrices in $S^\perp$ for the
+Hilbert--Schmidt inner product. Two pure inputs have
+orthogonal outputs exactly when all the displayed
+matrix elements vanish, by examining the spans of the
+Kraus images. Mixed inputs with orthogonal outputs
+also give such pure inputs by refining the ensembles.
+Thus $C_0=0$ exactly when $S^{\otimes n}$ is transitive
+for every $n\ge1$. We call this strong transitivity.
+
+Every operator system occurs as such a graph. For a
+spanning list of Hermitian contractions $H_i$, $1\le i\le m_0$,
+take Kraus operators
+$\ket{i,\pm}\otimes\sqrt{(I\pm H_i)/(2m_0)}$ with
+orthogonal flags. Cross terms vanish, diagonal products
+sum to the identity and span the system.
+
+\subsection{The noise graphs}
+
+At each scale $Q$ uses dual labels $y$ for the Pauli
+operators $\overline{V_y}$ as in \cite[Section~5]{V}.
+The primal commutation form is $J$ in the coordinates
+consisting of the original control and the $M$ graphs.
+In dual coordinates it is $J^{-1}$ over $\F_2$, since
+$V_y=W(J^{-1}y)$. In particular the labels are all
+distinct modulo phases. At fixed flag $h$ the noise
+labels form a linear space with arbitrary control
+component and each other component of the form
+\[
+            y_j=(u_j,\pi(h_j u_j)),\qquad
+            h_j,u_j\in\F_{2^{b+r}},
+\]
+where $\pi$ is a fixed binary surjection to $b-r$ bits.
+Taking products of Kraus operators within flags shows
+that the graph contains every Pauli with $u_j\ne0$
+for every $j$. Indeed each nonzero $u_j$ allows every
+second component by varying $h_j$ independently.
+
+\begin{lemma}\label{l:strongQ}
+At both scales, for sufficiently large $b$ the target
+alternating forms can be chosen so that $Q$ has strongly
+transitive graph. At scale $s$ they simultaneously satisfy
+the entropy bound already used above, with at most a
+constant factor increase in the deficit.
+\end{lemma}
+\begin{proof}
+Vectorize the $N$-qubit Paulis in Hilbert--Schmidt space,
+normalizing by $2^{-N/2}$. For a label subspace $U$ of
+dimension $d$ with commutation nullity $a$, let $\Pi_U$
+be the orthogonal projection onto their vectorized span.
+Partial transpose $\Gamma$ on the second register obeys
+\begin{equation}\label{e:pt}
+                      \|\Pi_U^\Gamma\|_{\op}
+                            \le 2^{-N+(d+a)/2}.
+\end{equation}
+To see this, use Hermitian representatives $W_v$ for
+the Paulis and the standard vectorization
+$(W_v\otimes I)\sum_i\ket{i,i}$. Then
+\[
+         2^N\Pi_U^\Gamma
+               =\left(\sum_{v\in U} W_v\otimes W_v\right)
+                                                 \mathrm{Swap}.
+\]
+Writing $B_U$ for the commutation pairing, the product
+of terms $W_v\otimes W_v$ and $W_w\otimes W_w$ equals
+$(-1)^{B_U(v,w)}W_{v+w}\otimes W_{v+w}$ since a
+noncommuting pair has a purely imaginary product phase.
+Squaring the sum leaves only labels in the radical by
+character orthogonality, each with coefficient $2^d$.
+Its squared norm is therefore at most $2^{d+a}$.
+
+For $T\subseteq\{1,\ldots,M\}$ let $U_T$ be the dual
+label subspace in which all $u_j$ for $j\in T$ are zero.
+Its codimension is $(b+r)|T|$. By nondegeneracy, its
+nullity equals that of its symplectic orthogonal
+complement, since the two radicals coincide. In primal
+coordinates this complement is exactly the subspace
+on the first $b+r$ coordinates of the blocks in $T$.
+Indeed the pairing of a primal label $v$ with a dual
+label $y$ is $v^{\mathsf T}y$. Denote this nullity by
+$a'_T$. The projection $\Pi$ onto the span with every
+$u_j\ne0$ is the inclusion-exclusion sum of the
+$\Pi_{U_T}$. Consequently
+\begin{equation}\label{e:ptcost}
+ \|\Pi^\Gamma-I\|_{\op}
+      \le\sum_{T\ne\varnothing}2^{-(b+r)|T|/2+a'_T/2}.
+\end{equation}
+
+Choose the target alternating forms independently
+uniform among nonsingular ones on $2b$ bits. For any
+$T$,
+\[
+                         \EE 2^{a'_T/2}\le2^{|T|}.
+\]
+As in \cite[Section~5]{V}, expose one restricted block
+at a time. Its pairings with earlier blocks are fixed
+by the control maps, independent of the random forms.
+For a nonzero vector supported on its first $b+r$
+coordinates the full alternating matrix sends it to
+a uniform nonzero functional annihilating that vector.
+Prescribing the first $b+r$ entries of the image has
+probability at most $2^{2b-(b+r)}/(2^{2b-1}-1)$.
+For each prescribed new part of a kernel vector there
+are at most as many possibilities for the old part as
+the old kernel size, by solving the old rows. Including
+the zero new part, the conditional expected kernel size
+increases by a factor at most
+\[
+                   1+(2^{b+r}-1)
+                    \frac{2^{2b-(b+r)}}{2^{2b-1}-1}\le4 .
+\]
+Iterate and use Cauchy--Schwarz. Hence the expected
+right side of \eqref{e:ptcost} is at most
+$(1+2^{1-(b+r)/2})^M-1=o(1)$, since $M$ is polynomial.
+At scale $s$ the simultaneous requirement follows by
+applying Markov's inequality also to the nonempty terms
+of the sum $Z$ in \cite[Section~5]{V}, whose expectation
+is at most $(1+2^{1-r})^M-1$ after omitting the empty
+term.
+
+Choose forms giving $\|\Pi^\Gamma-I\|_{\op}<1$.
+Then $(\Pi^\Gamma)^{\otimes n}$ is positive definite.
+Its expectation on a product vector is the expectation
+of $\Pi^{\otimes n}$ on the product vector with second
+party conjugated. Thus no rank-one matrix is orthogonal
+to the graph at any power, proving the assertion.
+\end{proof}
+
+\subsection{A pair surviving prescribed partners}
+
+We adapt the generic subspace method of \cite{CCH}. The
+following partner requirement matters because the graph
+in a rare branch is a tensor product.
+
+\begin{lemma}\label{l:partners}
+Given any two strongly transitive operator systems
+$D_1,D_2$, there are channels $A,B$ of bounded absolute
+dimensions whose product sends one perfect bit. For all
+integers $u,v\ge1$ the spaces
+\[
+             D_1^{\otimes u}\otimes S(A)^{\otimes v},
+       \qquad D_2^{\otimes u}\otimes S(B)^{\otimes v}
+\]
+are transitive, where $S$ denotes the graph.
+\end{lemma}
+\begin{proof}
+Put $h=32$, $d=2h$ and $Z=\mathrm{diag}(I_h,-I_h)$.
+The real space of Hermitian $d$-by-$d$ matrices splits
+orthogonally into even and odd parts under $X\mapsto ZXZ$,
+each of real dimension $2h^2$. Choose a real subspace
+of dimension $h^2$ in each, imposing on the even subspace
+that it contain $I$ and be orthogonal to $Z$. Let $S$
+be the complex span of both. It is an operator system
+invariant under conjugation by $Z$. Put
+\[
+                        T=\overline{S^\perp Z}.
+\]
+This is another such system. Indeed $S^\perp$ contains
+$Z$, is orthogonal to $I$ and is closed under adjoint
+and conjugation by $Z$. Right multiplication by $Z$
+therefore preserves adjoint closure, switching the roles
+of $I,Z$. On the even Hermitian part it is an isometry,
+and on the odd Hermitian part an additional scalar
+$\mathrm i$ makes it a real isometry again. Entrywise
+conjugation also acts by real isometries. Thus choosing
+the two subspaces independently with invariant Grassmannian
+measures gives exactly the same law for $S$ and $T$,
+since taking orthogonal complements exchanges subspaces
+of equal dimensions, including in the even space after
+removing $I,Z$.
+
+Let $\Phi=d^{-1/2}\sum_i\ket{i,i}$. The inputs $\Phi$
+and $(Z\otimes I)\Phi$ are perfectly distinguished by
+channels with graphs $S,T$. For $X\in S$, $Y\in T$
+write $Y=\overline{C Z}$ for $C\in S^\perp$. Then
+\[
+        \bra\Phi (X\otimes Y)(Z\otimes I)\ket\Phi
+            =d^{-1}\tr(X Z Y^{\mathsf T})
+            =d^{-1}\tr(X C^\dagger)=0 .
+\]
+
+It remains to show that for fixed $u,v$ and any
+transitive $D=D_i^{\otimes u}$, the space
+$D\otimes S^{\otimes v}$ is transitive almost surely.
+First give one witness in the prescribed family.
+For real $t$ let
+\[
+      x(t)=(1,t,\ldots,t^{d-1})^{\mathsf T},\qquad
+      y(t)=(t^{d-1},\ldots,t,1)^{\mathsf T}.
+\]
+Every $x(t)y(t)^\dagger$ is orthogonal to $Z$ since
+all diagonal entries equal $t^{d-1}$. Their complex
+span has dimension at most $2d-1$ from the polynomial
+degrees. Adjoin adjoints, conjugates by $Z$ and the
+identity. The resulting invariant self-adjoint space
+has dimension at most $4(2d-1)+1<h^2$ and remains
+orthogonal to $Z$. Extend its Hermitian parts to the
+two required dimensions to obtain a witness $S_*$.
+
+Given nonzero vectors $p,q$ on the joint space, contract
+their last $v$ registers with $x(t_j)$ and $y(t_j)$
+respectively, using independent variables $t_1,\ldots,t_v$.
+Each contraction is a nonzero vector polynomial because
+the corresponding curves span $\C^d$. For some common
+real arguments both are nonzero. Apply transitivity
+of $D$ to the resulting pair. This gives a nonzero
+matrix element between $p,q$ of an operator in
+$D\otimes S_*^{\otimes v}$.
+
+For clarity, the exceptional set is algebraic in
+spanning matrices, by the projective incidence argument
+of \cite[Lemma~15]{CCH}. In detail, represent bases in
+the odd space and in the even space perpendicular to
+$I,Z$ by independent real Gaussian columns of the required
+counts, adjoining $I$ to the even list. These lists
+are almost surely independent and produce the indicated
+invariant measures. Nontransitivity requires nonzero
+complex column vectors $p,q$ satisfying
+$p^{\mathsf T}Hq=0$ for every member $H$ of the finite
+tensor spanning list, absorbing conjugation into $p$.
+Over complexified parameters these equations are
+polynomial and homogeneous in each vector. Projection
+of their common zero set with $[p],[q]$ in projective
+spaces to the affine parameter space is Zariski closed
+by the projective elimination theorem. The real witness
+excludes at least one point. Hence a nonzero polynomial
+on the real parameters vanishes on the exceptional set,
+so its probability is zero.
+
+The same argument applies to $T$ by equality of laws.
+Intersect the countably many probability-one events
+and realize the two systems by the channels described
+above. All dimensions used in this realization are
+bounded absolutely.
+\end{proof}
+
+\section{Combining the four codes}
+
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+Use Lemma~\ref{l:strongQ} at both scales.
+Take $D_1=S(Q_L)$ and $D_2=S(Q_s)$ in
+Lemma~\ref{l:partners}. Set the probability of the rare
+choice on each side of the array to $p=b^{-100}$.
+The two rare branches are
+\[
+                  Q_L\otimes A^{\otimes m},
+                 \qquad Q_s\otimes B^{\otimes m}
+\]
+up to discarding unused systems. By the partner lemma
+with $u=n,v=mn$ neither permits any perfect two-message
+code on $n$ uses. Discarding unused inputs cannot improve
+this. An individual perfect code would have to remain
+perfect conditional on every flag string of positive
+probability, in particular on the string consisting only
+of rare choices. This proves both $C_0$ equalities.
+
+The ordinary branches are $P_s\otimes P_s$ and
+$Q_s\otimes P_L$. Their output entropy deficits on $n$
+uses are $O(nkb^{-1/50})$ by the small-scale bound and
+Lemma~\ref{l:scale} with its proof. For an arbitrary
+$n$-use ensemble condition on the independent switch
+flags. For a string containing $a$ rare choices, the
+Holevo information from the ordinary outputs alone
+is at most $O(nkb^{-1/50})$ by taking the input
+marginal at those sites. Adding the rare outputs
+increases this by at most twice the logarithm of
+their dimension, or $O(a b^{89})$, by the range of
+conditional entropy. The switch flags carry no
+information by themselves, so averaging uses
+$\EE a=np$ and proves the asserted bounds for ordinary
+capacity.
+
+Every cell carries $m$ bits exactly by the two Pauli
+codes and $m$ repetitions of the code in
+Lemma~\ref{l:partners}. Repeating the message on the
+four cell inputs gives perfect transmission as in
+Section~1. The larger register counts are
+$B_*+Mb$ input qubits and at most
+$B_*+Mb+M(b+r)$ output qubits at scale $L$. All
+other registers together cost $O(b^{89})$ qubits
+as well. The environment bound again follows from
+the input times output dimension bound on Choi rank.
+\end{proof}
+
+\paragraph{Checks.}
+The companion \path{zero_error_check.py} checks the
+partial transpose calculation, the curve and involution
+identities, and the parameter inequalities by exact
+arithmetic. Genericity and the estimates at arbitrary
+block lengths use the proofs.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{CCH}
+T. S. Cubitt, J. Chen and A. W. Harrow,
+\emph{Superactivation of the asymptotic zero-error
+classical capacity of a quantum channel},
+\href{https://arxiv.org/abs/0906.2547v3}
+{arXiv:0906.2547v3}.
+\bibitem{Cap} J. Wang,
+\emph{Classical capacity of quantum channels is extensively
+superadditive}, \href{https://hexagonmath.org/pdf/2612.00345v2}
+{hexagon:2612.00345v2}.
+\bibitem{Cost} J. Wang,
+\emph{Entanglement cost is extensively nonadditive},
+\href{https://hexagonmath.org/pdf/2612.01377v1}
+{hexagon:2612.01377v1}.
+\bibitem{V}
+\emph{Vanishing classical capacities and perfect joint
+communication}, companion \path{vanishing.tex}.
+\bibitem{Poly}
+\emph{Perfect joint communication with polynomially many
+qubits}, companion \path{polynomial-channel.tex}.
+\bibitem{STH}
+D. Sutter, M. Tomamichel and A. W. Harrow,
+\emph{Strengthened monotonicity of relative entropy via
+pinched Petz recovery map},
+\href{https://arxiv.org/abs/1507.00303v3}
+{arXiv:1507.00303v3}.
+\end{thebibliography}
+\end{document}

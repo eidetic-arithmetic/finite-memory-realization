@@ -1,0 +1,392 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.95in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,allcolors=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle #1|}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cp}{\mathrm{cp}}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\ppt}{\mathrm{PPT}}
+\newcommand{\ea}{\mathrm{EA}}
+\setlength{\emergencystretch}{1em}
+\title{Perfect joint communication with polynomially many qubits\\[3pt]
+\large Short linear seeds for the vanishing-capacity construction}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-2em}
+\begin{abstract}
+The two channels with vanishing classical capacities and a
+perfect joint code can be built with polynomial input,
+output and environment qubit counts. On $b+O(\log b)$
+qubits of first output the code sends $b-O(\log b)$ bits
+in one joint use. We use a seed of logarithmic length in
+a linear extractor, allowing many bits of the raw control
+outcome to be spent on a table of previous responses.
+Estimating the entropy of one bit at a time preserves a
+squared error bound from the quantum memory estimate.
+\end{abstract}
+
+\section{Polynomial size}
+
+We use the construction and notation of \cite{V}. In
+particular $C$ denotes unassisted classical capacity,
+all logarithms are binary, and $U_m$ denotes the uniform
+classical state on $m$ bits. Dimensions below are specified
+by qubit counts, including classical flags as qubits.
+
+\begin{theorem}\label{t:main}
+For $b=2^k$ with $k$ sufficiently large and divisible by
+$20$, there are finite channels $P,Q$ such that
+\begin{align*}
+ C(P)+C(Q)&=O(b^{-1/50}\log b),\\
+ \log d_P &= b+\tfrac{159}{10}\log b,
+\end{align*}
+where $d_P$ is the first output dimension. A single joint
+use transmits $b-18\log b$ bits with zero error.
+The input, output and environment of each channel use
+$O(b^{169/10})$ qubits each. For either channel every
+$n$-use output has entropy within $O(n b^{-1/50}\log b)$
+of the maximum, even on inputs entangled across uses.
+\end{theorem}
+
+The number $169/10$ is an upper bound from particular
+parameter choices. We make no optimality claim for this
+power. In contrast the number of perfectly transmitted
+bits differs from the general upper bound of
+\cite[Corollary~1.2]{V} by only $O(\log b)$.
+
+\paragraph{Parameters.}
+Use a control of $B=\lceil b^{47/10}\rceil$ qubits,
+$G=2^{6k/5}$ mutually unbiased control bases and the same
+number of groups of targets. Let the extraction seed
+length be $2l$ with $l=27k/4$. Thus the number of
+$b$-qubit targets is
+\[
+                 M=G^2 2^{2l}=b^{159/10}.
+\]
+Use $r=18k$ extra bits in the noise of \cite[Section~5]{V}.
+All that remains to be proved about $P$ is the displacement
+entropy bound at these parameters. We first explain how
+the error will be measured.
+
+\section{Distances and a single classical bit}
+
+For positive matrices of trace at most one put
+\[
+    d(\rho,\tau)=\min\{\|v-w\|:\,
+                 v,w\text{ purify }\rho,\tau\}.
+\]
+Purifications are allowed to have norm less than one.
+By singular value decomposition
+$d^2=\tr\rho+\tr\tau-2\|\sqrt\rho\sqrt\tau\|_1$,
+since an ancillary unitary can be optimized in comparing
+the vectorized square roots. This is a metric by aligning
+the middle purification using such a unitary. It contracts
+under channels by applying a common isometry and including
+its environment in the purifying register. Write
+$H^2=\|\sqrt\rho-\sqrt\tau\|_2^2$ for the squared
+Hilbert--Schmidt distance of square roots. Then
+\begin{equation}\label{e:H}
+                     d^2\le H^2\le 2d^2 .
+\end{equation}
+Indeed if $s=(\tr\rho+\tr\tau)/2$ and
+$F=\|\sqrt\rho\sqrt\tau\|_1$, then
+$F^2\le s\tr\sqrt\rho\sqrt\tau$ by Schatten H\"older
+on $\rho^{1/4}(\rho^{1/4}\tau^{1/4})\tau^{1/4}$.
+Use $F\le s$, treating $s=0$ separately.
+
+For normalized states,
+\begin{equation}\label{e:entropy}
+              H^2\le D(\rho\Vert\tau)
+                  \le \log \tr(\tau^{-1/4}\rho\tau^{-1/4})^2
+\end{equation}
+when $\supp\rho\subseteq\supp\tau$, with inverses on
+the support. For the first inequality, if the eigenvalues
+are $p_i,q_j$ in bases $u_i,v_j$, put
+$P_{ij}=p_i|\ip{u_i}{v_j}|^2$ and
+$Q_{ij}=q_j|\ip{u_i}{v_j}|^2$. Both $H^2$ and $D$ equal
+their classical versions for $P,Q$, and
+$-\log x\ge2(1-\sqrt x)/\ln 2$ suffices after summing.
+For the upper bound pinch $\rho^{\otimes m}$ into the
+spectral blocks of $\tau^{\otimes m}$. This is an average
+of at most polynomially many diagonal phase conjugations
+at fixed dimension, one per distinct eigenvalue using
+cyclic phases. The entropy increase is at most the
+logarithm of their number, while the cross entropy is
+unchanged. After pinching the two matrices commute, so
+Jensen's inequality gives the upper bound on the pinched
+relative entropy. The squared Hilbert--Schmidt norm
+inside the logarithm cannot increase under this pinching,
+which commutes with the two weights. Divide by $m$ and
+let $m$ tend to infinity.
+
+\begin{lemma}\label{l:bit}
+For a normalized state $\rho$ on one classical bit and
+any quantum memory $R$, let $\tau=U_1\otimes\rho_R$.
+Then for $k\ge1$
+\[
+       1-S(\mathrm{bit}\mid R)_\rho
+              =D(\rho\Vert\tau)
+              \le O(k)d(\rho,\tau)^2+O(k2^{-4k}),
+\]
+with absolute constants.
+\end{lemma}
+\begin{proof}
+Use the classical pair $P,Q$ above. Since $\rho\le2\tau$,
+\[
+                   \sum P^2/Q=\tr\rho^2\tau^{-1}\le2
+\]
+by $\rho^{1/2}\tau^{-1}\rho^{1/2}\le2I$.
+For $x=P/Q\le2^{4k}$, the function
+$x\log x-(x-1)/\ln 2$ is at most
+$O(k)(\sqrt x-1)^2$. This follows by continuity of the
+ratio on $[0,4]$, with the removable singularity at
+one, and by $(\sqrt x-1)^2\ge x/4$ above four. On the
+rest it is at most $4k\,2^{-4k} x^2$ by monotonicity
+of $(\log x)/x$. Sum with weights $Q$ and use
+\eqref{e:H}.
+\end{proof}
+
+\section{Logarithmic seeds}
+
+The extractor is a linear Trevisan construction with
+quantum memory \cite{DPVR}. Both the seed sets and the
+single-bit maps used below can be found by finite search.
+
+\begin{lemma}\label{l:extract}
+There are binary linear maps
+$H_s:\F_2^B\to \F_2^{2b}$ for $s\in\F_2^{2l}$ with
+the following property. Let $\rho_{XR}$ be a normalized
+classical-quantum state, $X\in\F_2^B$, and suppose
+$\rho_{XR}\le I_X\otimes\sigma$ with
+$\tr\sigma\le2^{-B/3}$. For a uniform independent
+seed $s$, write $W=H_s(X)$. For each output position
+$i$ and $R'=W_{<i}R$,
+\begin{equation}\label{e:d}
+       \EE_s d(\rho_{W_iR'},U_1\otimes\rho_{R'})^2
+                            \le O(b^{-51/50}),
+\end{equation}
+where the states in the average are evaluated at the
+specified seed.
+\end{lemma}
+\begin{proof}
+Set $\eta=b^{-51/50}$. Choose binary linear forms
+$f_z$ on $B$ bits indexed by $l$-bit seeds $z$ with
+\[
+             |\EE_z(-1)^{f_z(x)}|\le\eta\qquad(x\ne0).
+\]
+For independent uniform linear forms, the probability
+of failure is at most $2^{B+1}\exp(-2^l\eta^2/2)$
+by the exponential sign bound and a union bound.
+This tends to zero since $27/4-102/50>47/10$.
+
+First consider one output $Y=f_z(X)$ on a normalized
+state with weaker domination
+$\rho_{XR}\le I_X\otimes\sigma'$,
+$\tr\sigma'\le2^{-B/4}$. Put $a=2^{-B/8}$ and
+$\Omega=\rho_R+a^{-1}\sigma'$, so $\tr\Omega\le1+a$.
+Define $Y_x=\Omega^{-1/4}\rho_x\Omega^{-1/4}$ for the
+classical blocks $\rho_x$. We have
+\[
+           0\le Y_x\le a\sqrt\Omega,\qquad
+           \sum_x Y_x\le\sqrt\Omega .
+\]
+Consequently $\sum_x\tr Y_x^2\le a$ and
+$\tr(\sum_x Y_x)^2\le1$, by multiplying by the positive
+matrix in each term and taking the trace. All pairwise
+trace products are nonnegative. Applying
+\eqref{e:entropy} to the reference
+$U_1\otimes\Omega/\tr\Omega$ and Jensen's inequality yields
+\begin{align*}
+ \EE_z D(\rho_{YR}\Vert U_1\otimes\rho_R)
+ &\le \EE_z D(\rho_{YR}\Vert U_1\otimes\Omega/\tr\Omega)\\
+ &\le\log\left((\tr\Omega)
+    \left[\tr(\sum_xY_x)^2+
+        \EE_z\tr\Big(\sum_x(-1)^{f_z(x)}Y_x\Big)^2\right]\right)\\
+ &\le\log((1+a)(1+a+\eta))=O(\eta).
+\end{align*}
+The first inequality adds the relative entropy of
+the memory marginals. The middle line expands the two
+classical blocks as the half sum and half difference
+of the total matrix and the signed matrix.
+
+We need $2b$ subsets $S_i$ of $2l$ seed positions,
+each of size $l$, such that for every $i$,
+\begin{equation}\label{e:leak}
+                  \sum_{j\ne i} 2^{|S_i\cap S_j|}
+                                  \le B/12.
+\end{equation}
+For two uniform independent subsets the expected summand
+is
+\[
+   \frac{\sum_{h=0}^l\binom lh^2 2^h}{\binom{2l}l}
+     \le (2l+1)\left(\frac{1+\sqrt2}2\right)^{2l}.
+\]
+Bound the numerator by the square of the binomial sum
+with terms $\binom lh 2^{h/2}$ and use the largest term
+bound on the denominator. The logarithm of
+$(1+\sqrt2)/2$ is less than $0.272$. Thus starting with
+$4b$ independent subsets, each row sum has expectation
+$O(k b^{1+(27/2)\cdot 0.272})=o(B)$. The expected number
+of rows exceeding $B/12$ is $o(b)$, so we may keep $2b$
+good rows. This proves \eqref{e:leak}.
+
+Use $H_s(X)_i=f_{s|_{S_i}}(X)$ in the increasing order
+of the seed positions. Fix the seed outside $S_i$.
+For each earlier bit append to the memory its truth
+table as a function of the remaining seed positions
+that it uses. These tables occupy at most $B/12$ bits
+and are deterministic given $X$ and the fixed part.
+The state with the tables is dominated by
+$I_X\otimes\sigma\otimes I_{\rm tables}$, giving the
+weaker domination above. Apply the single-bit result
+with this memory and seed $s|_{S_i}$. Compute the
+previous bits from the seed and tables, then discard
+the tables. Data processing preserves the bound when
+averaged over the seed. Equations~\eqref{e:H} and
+\eqref{e:entropy} give \eqref{e:d}.
+\end{proof}
+
+\section{Error accounting for the memories}
+
+\begin{lemma}\label{l:memory}
+On a $B$-qubit system $A$ take $G$ mutually unbiased
+bases. Given any state of $A R_1\cdots R_G$, measure
+$A$ in uniform basis $j$, keep its outcome $X$ with
+memory $R_j$ and form $W=H_s(X)$ with an independent
+uniform seed. Then
+\[
+      \EE_{j,s} S(W\mid R_j)_{j,s}
+                     \ge 2b-O(k b^{-1/50}).
+\]
+This still holds when, at each value of $(j,s)$, some
+of the memory is discarded by a rule depending on that
+pair.
+\end{lemma}
+\begin{proof}
+Use the proof of \cite[Lemma~2.1]{V} at
+$D=2^B$, $K=2^{2B/5}$. For the measured state
+$\rho^j_{XR_j}$ it provides positive $\sigma_j,\Delta_j$
+and contractions $L_j$ block diagonal in $X$ with
+\begin{align*}
+       L_j\rho^j L_j^\dagger &\le I_X\otimes\sigma_j,
+           &\tr\sigma_j&\le K^{-1},\\
+       \|(I-L_j)\sqrt{\rho^j}\|_2^2
+                &\le\tr\Delta_j,
+           &\EE_j\tr\Delta_j&\le G^{-1}+K/\sqrt D .
+\end{align*}
+In particular the squared error is bounded before
+taking any square roots in the trace norm estimate.
+Call $j$ bad if $\tr\Delta_j>1/16$. Their fraction is
+$O(G^{-1})$. At each remaining $j$ normalize
+$L_j\rho^jL_j^\dagger$ to a state $\tau^j$.
+Its trace before normalization was at least $(3/4)^2$
+by the Hilbert--Schmidt triangle inequality. Hence it
+satisfies the domination in Lemma~\ref{l:extract} for
+large $B$, with dominating operator $2\sigma_j$. By
+vectorizing $\sqrt{\rho^j}$ and $L_j\sqrt{\rho^j}$,
+and using the triangle inequality to normalize the
+second vector,
+\[
+                      d(\rho^j,\tau^j)^2\le4\tr\Delta_j .
+\]
+
+Fix an output bit $i$ and keep the previous bits with
+the memory, writing $R'=W_{<i}R_j$. Apply
+Lemma~\ref{l:extract} to each good $\tau^j$.
+The distance between the actual state on $W_iR'$ and
+the product of a uniform bit with its own marginal
+on $R'$ is at most the corresponding distance for
+$\tau^j$ plus $2d(\rho^j,\tau^j)$, by contractivity and
+the triangle inequality. On bad indices use $d^2\le2$.
+Squaring and averaging gives
+\[
+      \EE_{j,s}d(\rho^j_{W_i R'},U_1\otimes\rho^j_{R'})^2
+             \le O(b^{-51/50}+G^{-1})=O(b^{-51/50}).
+\]
+Lemma~\ref{l:bit} and the chain rule over $2b$ bits
+give the assertion. Discarding memory only increases
+conditional entropy at fixed settings.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+Use the channels in \cite[Sections~4--5]{V}, substituting
+the parameters of Section~1 and the maps of
+Lemma~\ref{l:extract}. To make explicit why the memory
+estimate works on arbitrary input powers, fix a site
+in the conditional entropy chain of the displacements
+before their application. Include all past control
+outcomes among the conditioning variables, in addition
+to the settings and all selected targets. This can
+only decrease the term. Fix those past outcomes, all
+other basis choices and all other seeds. At every
+site choose a uniform independent offset in $\F_2^{6k/5}$
+and add the current basis index $j$ to all offsets to
+obtain the groups at all sites. This has precisely the
+required independent uniform law. For fixed offsets,
+the possible target memories as $j$ varies are disjoint
+since their groups differ at every site. At the current
+site include in each memory the targets for all possible
+current seeds. The state of the current control and
+all these memories given the past outcomes is independent
+of the current basis and seed, because the targets have
+not yet been displaced and all earlier measurements
+were on controls with fixed bases. Lemma~\ref{l:memory}
+applies, including the final choice of target by seed.
+
+Summing gives an entropy deficit at most
+$O(nk b^{-1/50})$ for the $n$ displacements conditioned
+on the chosen targets and settings. Data processing
+under displacement and discarding the labels, comparing
+to independent uniform Pauli labels, proves the same
+bound for the output of $P$. For $Q$, the proof of
+\cite[Lemma~5.2]{V} uses only linearity of the maps and
+gives deficit at most
+$n\log((1+2^{1-r})^M)=O(n b^{-21/10})$ for a suitable
+choice of alternating forms. The perfect code of
+\cite[Lemma~5.1]{V} sends $b-r$ bits. The output
+dimensions have logarithms $b+\log M$ and
+$B+Mb+M(b+r)$, and both inputs have $B+Mb$ qubits.
+An environment can have dimension at most the product
+of input and output dimensions by the rank bound for
+the Choi matrix. This proves all claims.
+\end{proof}
+
+\paragraph{Checks.}
+The companion \path{polynomial_channel_check.py} checks
+the seed counting identities and exponent comparisons.
+The Pauli and coding checks are in \cite{V}.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{V}
+\emph{Vanishing classical capacities and perfect joint
+communication}, companion \path{vanishing.tex}.
+\bibitem{DPVR}
+A. De, C. Portmann, T. Vidick and R. Renner,
+\emph{Trevisan's extractor in the presence of quantum side
+information}, \href{https://arxiv.org/abs/0912.5514v3}
+{arXiv:0912.5514v3}.
+\end{thebibliography}
+\end{document}

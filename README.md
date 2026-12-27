@@ -73,10 +73,16 @@ The [MIT license](LICENSE) covers the code. The manuscript and PDF use [CC BY 4.
 
 ## Priority and attribution correction — 26 December 2026 UTC
 
-**[Regularized entanglement: correction and prior work](research-drafts/regularized-entanglement-2026-12-26/PRIORITY-CORRECTION.md).** The December 26 audit identifies Sen–Lami–Rubboli's 15 December work as preceding the bipartite nonadditivity draft; direct external verification of the cited record is pending. The updated audit reconstructs the original argument, supplies a finite-length paired bound and obtains an alternate sharp PPT family from their work. The original manuscripts remain unchanged; no first-proof priority is claimed.
+**[Regularized entanglement: correction and prior work](research-drafts/regularized-entanglement-2026-12-26/PRIORITY-CORRECTION.md).** The December 26 audit identifies Sen–Lami–Rubboli's 15 December work as preceding the bipartite nonadditivity draft; direct external verification of the cited record is pending. The updated audit reconstructs the original argument, supplies a finite-length paired bound and obtains an alternate sharp PPT family from their work. Earlier manuscripts remain preserved at pinned prior revisions; no first-proof priority is claimed.
 
 ## Additional draft — 26 December 2026 UTC
 
 - [Vanishing classical capacities and perfect joint communication](research-drafts/vanishing-classical-capacities-2026-12-26/README.md): a family of channels with vanishing individual capacities but asymptotically optimal one-use joint zero-error transmission relative to the first output size. Research draft.
 
 - [Regularized entanglement, conjugate tests and quantum communication costs](research-drafts/regularized-entanglement-2026-12-26/README.md): PPT bipartite nonadditivity at nearly maximal factor-two savings, logarithmic sign-averaging amplification, triangle and qutrit separations, all-power estimates, and quantum communication tradeoffs. Dated research drafts and source audit, exact originals; fresh full-proof verification not claimed.
+
+
+## Dated research updates — 27 December 2026 UTC
+
+- [Perfect classical and quantum joint communication](research-drafts/vanishing-classical-capacities-2026-12-26/README.md): two independent source audits, affine-line polynomial size, o(1) growing-block Holevo excess, separate exact-zero-C₀, perfect-quantum, antidegradable and shared-output variants and explicit Wang/zero-error prior-work scope.
+- [Paired entropy and conjugate tests continuation](research-drafts/regularized-entanglement-2026-12-26/README.md): completed source audit PDF with prior-work citation, correlation subtraction, matching functional and entropy-region estimates. [Priority correction](research-drafts/regularized-entanglement-2026-12-26/PRIORITY-CORRECTION.md) remains in force.

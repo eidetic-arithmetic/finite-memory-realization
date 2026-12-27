@@ -1,0 +1,490 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.95in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,allcolors=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle #1|}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cp}{\mathrm{cp}}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\ppt}{\mathrm{PPT}}
+\newcommand{\ea}{\mathrm{EA}}
+\setlength{\emergencystretch}{1em}
+\newcommand{\Span}{\operatorname{span}}
+\title{Perfect quantum transmission through channels\\
+with vanishing classical capacities\\[3pt]
+\large Encrypting one input and recovering the key jointly}
+\author{Jason Gray\thanks{Assisted by OpenAI Astra.}}
+\hypersetup{pdfauthor={Jason Gray}}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-2em}
+\begin{abstract}
+There are finite channels with both unassisted classical
+capacities tending to zero such that one joint use transmits
+an unbounded number of qubits perfectly. One can simultaneously
+require that neither channel transmit even a single classical
+bit perfectly at any block length. The total input and output
+qubit counts are polynomial in the number of transmitted qubits.
+We encrypt one quantum input by a uniform Pauli operator.
+The same random choice translates a classical Bell code in
+the other registers. A conditional entropy bound keeps the
+classical capacity small even though an encrypted input is
+now available to the receiver. We also show how to maintain
+the individual zero-error obstructions after encryption.
+\end{abstract}
+
+\section{Statement}
+
+A perfect quantum code of size $q$ qubits is an encoder
+and decoder whose composition through the indicated channel
+equals the identity channel on $q$ qubits, including on
+inputs entangled with an outside system. All codes are
+unassisted. No entanglement is shared between sender and
+receiver. Entanglement across the channel inputs can be
+prepared locally by the sender.
+
+Write $C$ for unassisted classical capacity with vanishing
+error and $C_0$ for unassisted zero-error classical capacity.
+Both allow arbitrary encodings and decodings across uses.
+All logarithms are binary. In particular $C_0=0$ excludes
+a perfect two-message code at every block length.
+
+\begin{theorem}\label{t:main}
+Let $b=2^k$ with $k$ sufficiently large and divisible by $20$.
+There are channels $\cN_1,\cN_2$ with
+\begin{equation}\label{e:C}
+        C(\cN_1)+C(\cN_2)=O(b^{-1/50}\log b)
+\end{equation}
+whose product admits a one-use perfect quantum code of size
+$q=(b-100\log b)/2$ qubits.
+\begin{enumerate}
+\item With $O(b^{187/10})$ qubits per input, output and
+environment, one can take the first output to have at most
+$3b/2+O(\log b)$ qubits.
+\item With $O(b^{89})$ qubits per input, output and
+environment, one can require in addition that
+$C_0(\cN_1)=C_0(\cN_2)=0$.
+\end{enumerate}
+\end{theorem}
+
+Cubitt and Smith \cite{CS} obtained an individual zero-error
+classical obstruction with perfect joint quantum transmission.
+Our additional goal is to have the two ordinary classical
+capacities vanish in the limit, even while the number of
+qubits sent perfectly diverges. The two ordinary \emph{quantum}
+capacities and private classical capacities then tend to zero
+as well, being bounded by $C$. Their exact vanishing at each
+dimension is a separate question.
+
+We use the Pauli approach to superadditivity of $C$ due to
+Wang \cite{Cap,Cost} and the classical codes and estimates
+in \cite{V,Poly,Zero}. The two channels in Part~1 need just
+the smaller of the two control sizes of \cite{Zero}. Part~2
+modifies the four-cell arrangement there. In both cases the
+first channel privately generates a uniform key for a quantum
+one-time pad. It applies this same key in every classical
+code that might be used by the decoder. There is only one
+register containing the unknown quantum input.
+
+\section{An encrypted input}
+
+\paragraph{Classical codes used here.}
+Use $P_s,Q_s$ and $P_L,Q_L$ from \cite[Section~2]{Zero}.
+Change the small-scale group and basis count to
+$G=b^{21/10}$, increasing the number of small-scale targets
+to $M=b^{177/10}$. The number of input qubits is then
+$O(b^{187/10})$. Keep the same seeds and $r$. The proof of
+\cite[Lemma~3.1]{Zero} applies unchanged since $M$ is
+polynomial. In particular the graph of $Q_s$ is strongly
+transitive and the output entropy deficit bound for that
+channel on $n$ uses is $O(nM2^{-18k})=O(nb^{-3/10})$.
+The construction of the mutually unbiased bases still
+applies since $G$ is a power of two smaller than the
+control dimension.
+
+At either scale the sender can encode a classical label
+$a\in\F_2^{b-r}$ in a maximally entangled vector $\Phi$
+on the two inputs by applying a Pauli operator $V_{a^*}$
+to the $P$ input. Here $a^*$ has zero control block and
+label $(0,a)$ at every target block of the dual coordinates.
+The excess noise length $r$ is $18k$ at scale $s$ and
+$100k$ at scale $L$. The decoder recovers $a$ exactly
+by \cite[Lemma~5.1]{V}. Equivalently one can apply
+$\overline{V_{a^*}}$ to the $Q$ input, by the transpose
+identity and self-adjointness of Paulis up to phase.
+Use $m=2q=b-100k$ key bits, padding by zeros at the
+smaller scale. We use $a^*$ also for this padded label.
+
+\begin{lemma}\label{l:side}
+For $n$ uses of $P_s$ and any input with an additional
+memory $R$ of at most $nb$ qubits, the output $Y$ satisfies
+\begin{equation}\label{e:side}
+       S(Y\mid R)\ge n\log d_{P_s}-O(nk b^{-1/50}),
+\end{equation}
+where $d_{P_s}$ is its one-use output dimension. The same
+estimate holds for $P_L$ with memory size $O(nb^{187/10})$
+and its corresponding output dimension.
+\end{lemma}
+\begin{proof}
+For $P_L$ this is the conditional estimate in the proof of
+\cite[Lemma~2.2]{Zero}. Its use of the preceding channel
+was only to bound the memory dimension, until the last
+step of adding the entropy of $R$. Replacing $b^{169/10}$
+by $b^{187/10}$ in the memory bound there still gives
+an error $O(nk/b)$ since the control has $b^{30}$ qubits.
+
+For $P_s$, the parameters there become
+\[
+       B_*=\lceil b^{47/10}\rceil,\qquad G=b^{21/10},\qquad
+       \eta=b^{-51/50}
+\]
+for control length, group count and single-bit extraction
+error in squared distance, by \cite[Lemma~3.1]{Poly}.
+We explain the needed adjustment to \cite[Lemma~2.1]{Zero}.
+In the first smoothing there, with domination parameter
+$K=2^{9B_*/20}$, the mean squared purification error
+before normalization is $O(G^{-1})$. In the next step
+that proof uses conditional entropy continuity.
+This costs $O(G^{-1/2}+1/B_*)$ after dividing by
+the control length. Applying measured relative entropy
+of recovery and smoothing again as there gives a mean
+squared error plus discarded fraction of
+\[
+              O\left(G^{-1/2}+\frac{1+I_*}{B_*}\right)
+\]
+where $I_*$ is the mean conditional mutual information of
+the raw control outcome with $R$ given the selected group
+memory. After extraction, each bit has mean squared
+distance from a uniform independent bit bounded by this
+expression plus $O(\eta)$, including earlier bits in
+the memory. The per-bit entropy cost is bounded by
+$O(k)$ times this amount plus $O(k b^{-4})$ by
+\cite[Lemma~2.1]{Poly}.
+
+Now apply the argument of \cite[Lemma~2.2]{Zero} with
+all targets in the selected groups as memory in addition
+to $R$. The costs $I_*$ sum over the conditional entropy
+chain to at most $2\log\dim R$. The resulting deficit is
+\[
+ O\left(nkb\left(G^{-1/2}+
+           \frac{1+b}{B_*}+\eta+b^{-4}\right)\right)
+                                  =O(nk b^{-1/50}).
+\]
+This holds after displacement by the same data processing
+comparison as in that proof, giving \eqref{e:side}.
+\end{proof}
+
+\paragraph{Encryption.}
+Write $W_a$ for the full $q$-qubit Pauli family with
+binary labels $a\in\F_2^m$, including the identity.
+Consider one or two independent copies of $P_s$ in
+parallel within a single use. Add a $q$-qubit input
+$K$ to be returned in encrypted form. The channel
+samples a uniform $a$ internally, applies $W_a$ to $K$
+and $V_{a^*}$ to \emph{each} selected $P_s$ input.
+It then runs those $P_s$ operations and outputs their
+results together with the encrypted $K$. It does not
+reveal $a$.
+
+On $n$ uses let $Y$ be all $P_s$ outputs. The encrypted
+registers have exactly the maximally mixed marginal,
+by the independent Pauli averages. Condition on the
+key string temporarily. The entropy of $Y$ conditional
+on those encrypted registers is within $O(nk b^{-1/50})$
+of its maximum by Lemma~\ref{l:side} with $n$ or $2n$
+uses, for \emph{each} key string. All key unitaries
+are applied to the input before the selections, so the
+estimate applies even to initially correlated inputs.
+Removing the key string from the conditioning only
+increases the entropy. Thus the entire output has the
+same deficit bound. The Holevo bound at every block
+length gives classical capacity $O(k b^{-1/50})$.
+
+\begin{proof}[Proof of Part~1 of Theorem~\ref{t:main}]
+Take the encrypted single $P_s$ as $\cN_1$ and $Q_s$
+as $\cN_2$. The entropy bounds prove \eqref{e:C}.
+The first output uses $q+b+\log M$ qubits. All the
+remaining qubit counts follow from \cite[Section~5]{V}
+and the Choi rank bound by input times output dimension.
+For the code, put the unknown input in $K$ and prepare
+$\Phi$ locally on the other two inputs. At each value
+of the random key the state on the old inputs is the
+exact Bell codeword for that key, independent of $K$
+and its reference. Decode $a$ from the two old outputs
+and invert $W_a$ on the encrypted register. This gives
+the identity channel for every key, proving perfect
+quantum transmission.
+\end{proof}
+
+\section{A graph after encryption}
+
+We give details for the zero-error obstruction. Recall
+from \cite[Section~3]{Zero} that a channel's graph is
+the span of all pairwise Kraus products $E_i^\dagger E_j$.
+A subspace $D$ of matrices is transitive if each pair
+of nonzero vectors $x,y$ has $\bra x H\ket y\ne0$ for
+some $H\in D$. A graph is strongly transitive if all its
+tensor powers are transitive, equivalent to $C_0=0$.
+A subspace containing the range of a projection $\Pi$
+in vectorized matrix space with $\Pi^\Gamma$ positive
+definite is strongly transitive, by testing on product
+vectors. Here $\Gamma$ denotes partial transpose on the
+second index of a vectorized matrix. In fact one may
+replace the projection by any positive operator with
+the indicated range property.
+
+\begin{lemma}\label{l:encrypted}
+For the larger-scale noise $Q_L$, put $D=S(Q_L)$ and
+$U_a=\overline{V_{a^*}}$. Its alternating forms can
+be chosen so that
+\[
+             D'=\sum_{a\in\F_2^m} D U_a\otimes \C W_a
+\]
+is strongly transitive.
+\end{lemma}
+\begin{proof}
+Use the projection $\Pi$ in \cite[Lemma~3.1]{Zero}
+onto the vectorized span of the Paulis having nonzero
+first part in every dual target label. Its range lies
+in $D$. The proof there bounds the expectation over
+the alternating forms by
+\[
+         \EE\|\Pi^\Gamma-I\|_{\op}
+        \le (1+2^{1-(b+r)/2})^M-1=O(M2^{-(b+r)/2})
+\]
+where now $r=100k$ and $M=b^{88}$. Choose forms meeting
+this bound. We need no separate capacity estimate for
+this larger noise channel.
+
+Let $\Pi_a$ project onto the same matrix span multiplied
+on the right by $U_a$. This multiplication is a local
+unitary on the vectorized space, so
+$\|\Pi_a^\Gamma-I\|_{\op}=\|\Pi^\Gamma-I\|_{\op}$.
+Let $F_a$ be the orthogonal projection onto the line
+of the vectorized Pauli $W_a$. Then
+$\sum_a F_a=I$ and $\|F_a^\Gamma\|_{\op}=2^{-q}$
+by maximal entanglement. The sum
+$\Lambda=\sum_a\Pi_a\otimes F_a$ has range inside $D'$
+and
+\[
+ \|\Lambda^\Gamma-I\|_{\op}\le
+       2^{m-q}\|\Pi^\Gamma-I\|_{\op}
+           =O(M2^{-r})=o(1),
+\]
+using $m=2q=b-r$. Hence $\Lambda^\Gamma$ is positive
+definite for large $b$.
+\end{proof}
+
+\begin{lemma}\label{l:partners}
+There are two channels $A,B$ of bounded absolute
+dimensions and a diagonal sign matrix $Z$ such that
+the following hold. Write $Z_a=\bigotimes_{j=1}^m Z^{a_j}$
+and let $\Phi_0$ be the normalized maximally entangled
+vector on the inputs of $A,B$.
+\begin{enumerate}
+\item The codewords $\Phi_0,(Z\otimes I)\Phi_0$ are
+perfectly distinguished after $A\otimes B$.
+\item The channel $Q_s\otimes B^{\otimes m}$ has zero
+$C_0$.
+\item The channel that applies
+$U_a\otimes Z_a\otimes W_a$ for uniform hidden $a$ and
+then runs $Q_L\otimes A^{\otimes m}\otimes\id_K$ also has
+zero $C_0$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Use exactly the family of \cite[Lemma~3.2]{Zero}.
+For precision, $Z=\mathrm{diag}(I_{32},-I_{32})$.
+The graph $S$ of $A$ is the complex span of two real
+spaces of Hermitian matrices of dimension $32^2$ each,
+respectively even and odd under conjugation by $Z$.
+They are chosen independently with invariant measure
+subject to the even space containing $I$ and orthogonal
+to $Z$. The graph of $B$ is $\overline{S^\perp Z}$,
+where orthogonality uses the Hilbert--Schmidt inner
+product. Property~1 holds throughout this family.
+Property~2 holds almost surely by the proof there and
+strong transitivity of $S(Q_s)$.
+
+For Property~3, the graph of the encrypted channel
+contains, with tensor factors ordered as needed,
+\begin{equation}\label{e:sum}
+       \sum_{a\in\F_2^m} D U_a\otimes
+                    S^{\otimes m} Z_a\otimes \C W_a .
+\end{equation}
+Indeed in the pairwise Kraus products use key zero
+on the left and $a$ on the right. All keys have
+positive probability. For each fixed power $n$,
+failure of transitivity of the power of
+\eqref{e:sum} is algebraic in the spanning lists for
+$S$. This is the same projective elimination argument
+as in \cite[Lemma~3.2]{Zero}. Its use only requires
+a polynomial spanning list, here obtained by using
+all key strings and tensor products of the corresponding
+lists. Therefore a single witness gives transitivity
+almost surely, as the Gaussian basis parameters
+in that proof have a density.
+
+Take the witness $S_*$ constructed there, containing
+all real curve matrices $x(t)y(t)^\dagger$ where
+\[
+       x(t)=(1,t,\ldots,t^{63})^{\mathsf T},
+       \qquad y(t)=(t^{63},\ldots,t,1)^{\mathsf T}.
+\]
+We verify transitivity of \eqref{e:sum} at this witness
+for every power. Suppose two nonzero vectors $p,q'$
+on the joint space annihilate every such matrix element.
+Contract their $mn$ auxiliary registers belonging to
+$S_*$ using $x(t_j)$ on $p$ and $y(t_j)$ on $q'$,
+with independent real variables $t_1,\ldots,t_{mn}$.
+This gives two vector polynomials on the other registers,
+say $p(t),q'(t)$, both nonzero. Each monomial picks out
+a \emph{single} multi-index of the original vector in
+the auxiliary coordinate bases. In the matrix element
+for any fixed string of keys, the contractions on the
+right vector are instead by $Z^{a_j}y(t_j)$ using the
+corresponding individual key bits. This changes only
+the signs of the coefficients of $q'(t)$, since $Z$
+is diagonal.
+
+Order monomials lexicographically. The leading nonzero
+coefficient vectors $p_0,q'_0$ thus do not depend on
+the keys except for an overall sign on $q'_0$.
+The leading pair contributes alone to the coefficient
+at the sum of their two exponent vectors, by compatibility
+of lexicographic order with addition. As the matrix
+elements vanish for every real tuple of variables,
+this coefficient must vanish. For every key string
+$a(1),\ldots,a(n)$ this gives
+\[
+ \bra{p_0}
+    \bigotimes_{\nu=1}^n
+       \left(H_\nu U_{a(\nu)}\otimes W_{a(\nu)}\right)
+     \ket{q'_0}=0\qquad(H_\nu\in D).
+\]
+This contradicts strong transitivity of $D'$ in
+Lemma~\ref{l:encrypted}. Thus the witness works.
+Intersecting the countably many probability-one
+conditions over $n$ and Property~2 gives the required
+pair.
+\end{proof}
+
+\section{One quantum input, four possible key codes}
+
+\begin{proof}[Proof of Part~2 of Theorem~\ref{t:main}]
+Take $A,B$ as in Lemma~\ref{l:partners}. Use the
+following array from \cite{Zero} with the modified
+small-scale counts:
+\[
+\begin{array}{c|cc}
+  &\text{ordinary}&\text{rare}\\\hline
+ \text{ordinary}&(P_s,Q_s)&(P_s,Q_s)\\
+ \text{rare}&(Q_L,P_L)&(A^{\otimes m},B^{\otimes m}).
+\end{array}
+\]
+Use separate input registers in each cell. Channel
+$\cN_1$ chooses a row and uses the first components
+in that row. Channel $\cN_2$ chooses a column and uses
+the second components in that column. The switches are
+independent with rare probability $p=b^{-100}$.
+Each side discards unused inputs and reports its switch.
+
+In addition $\cN_1$ takes a single $q$-qubit input $K$.
+It chooses an independent uniform $a\in\F_2^m$ privately,
+returning $K$ transformed by $W_a$. Before applying
+the chosen first components it also transforms their
+inputs with the same $a$. In the ordinary row these are
+the two translations $V_{a^*}$. In the rare row they
+are $U_a,Z_a$ respectively.
+
+To transmit the quantum input, use $K$ for it and prepare
+the two halves of a standard maximally entangled vector
+at the inputs of each cell, with $m$ separate pairs in
+the last cell. These preparations and the quantum input
+are initially independent. At the intersection of the
+two announced choices the receiver can read $a$ perfectly,
+by the Bell code or Property~1 of Lemma~\ref{l:partners}.
+The receiver then inverts $W_a$. This is again the
+identity on the unknown state with any reference.
+
+On the first side the ordinary branch has entropy deficit
+$O(nk b^{-1/50})$ at every block length, by the encrypted
+two-copy estimate in Section~2. On the second side the
+ordinary branch is $Q_s\otimes P_L$. The output of $Q_s$
+on $n$ uses takes $O(nb^{187/10})$ qubits and has entropy
+deficit $O(nb^{-3/10})$. Use it as the memory in
+Lemma~\ref{l:side} for $P_L$, giving total deficit
+$O(nk b^{-1/50})$ also on this side.
+
+The rare branches have output size $O(b^{89})$ qubits.
+As in \cite[Section~4]{Zero}, condition on the entire
+switch string at any block length. For a string with
+$u$ rare choices, the ordinary output marginal is
+obtained by running the ordinary branch on the corresponding
+input marginal. The rare outputs add at most $O(ub^{89})$
+to the Holevo information by the range of conditional
+entropy. Average over the independent flags with
+$\EE u=np$ to obtain \eqref{e:C}.
+
+Finally a perfect classical code for either individual
+channel would have to work on the string of only rare
+switches, which has strictly positive probability at
+every finite length. This contradicts Property~3 or
+Property~2 of Lemma~\ref{l:partners}, respectively.
+The parameter table in \cite[Section~2]{Zero} with
+the modified smaller scale gives all qubit bounds.
+\end{proof}
+
+\paragraph{Checks.}
+The companion \path{perfect_quantum_check.py} checks
+the full Pauli average and exact recovery on matrix
+units, the role of diagonal signs in the highest
+coefficient, and the parameter comparisons.
+The universal coding assertions use the proofs above.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{CS}
+T. S. Cubitt and G. Smith,
+\emph{An extreme form of superactivation for quantum
+zero-error capacities},
+\href{https://arxiv.org/abs/0912.2737v2}{arXiv:0912.2737v2}.
+\bibitem{Cap} J. Wang,
+\emph{Classical capacity of quantum channels is extensively
+superadditive}, \href{https://hexagonmath.org/pdf/2612.00345v2}
+{hexagon:2612.00345v2}.
+\bibitem{Cost} J. Wang,
+\emph{Entanglement cost is extensively nonadditive},
+\href{https://hexagonmath.org/pdf/2612.01377v1}
+{hexagon:2612.01377v1}.
+\bibitem{V}
+\emph{Vanishing classical capacities and perfect joint
+communication}, companion \path{vanishing.tex}.
+\bibitem{Poly}
+\emph{Perfect joint communication with polynomially many
+qubits}, companion \path{polynomial-channel.tex}.
+\bibitem{Zero}
+\emph{Zero-error superactivation with vanishing ordinary
+capacities}, companion \path{zero-error.tex}.
+\end{thebibliography}
+\end{document}

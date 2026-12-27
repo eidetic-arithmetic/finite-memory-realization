@@ -1,0 +1,434 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.95in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,allcolors=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle #1|}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cp}{\mathrm{cp}}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\ppt}{\mathrm{PPT}}
+\newcommand{\ea}{\mathrm{EA}}
+\setlength{\emergencystretch}{1em}
+\title{When quantum superactivation cannot be perfect\\[3pt]
+\large A fourth moment obstruction for antidegradable and PPT channels}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-2em}
+\begin{abstract}
+An antidegradable channel combined with a PPT channel cannot
+transmit a qubit perfectly at any finite block length.
+More generally, if either of two groups of registers can
+recover a quantum input exactly, their common registers
+cannot be transposed while preserving complete positivity
+of the encoding. The proof uses a fourth moment with
+opposite cyclic orders on the two private shares.
+We also show that perfect private classical communication
+is impossible through a product of channels of zero
+ordinary private capacity. Both results distinguish
+exact activation from activation with vanishing error.
+\end{abstract}
+
+\section{Two decoders with a common register}
+
+All systems are finite dimensional. Partial transposes
+$\Gamma_Z$ use fixed product bases. A quantum channel
+is a completely positive trace-preserving linear map.
+An exact decoder recovers the identity channel on the
+original input, including on inputs entangled with
+a reference.
+
+\begin{theorem}\label{t:overlap}
+Let $\cE$ be a channel from a system of dimension at least
+two to registers $X_1X_2Y$. Suppose that $X_1Y$ permits
+exact recovery of the quantum input. If
+$\Gamma_Y\circ\cE$ is completely positive, then $X_2Y$
+cannot even distinguish any two orthogonal pure inputs
+perfectly.
+\end{theorem}
+
+For example, if either of two collections of shares
+allows exact recovery, order the shared registers as
+$Y$ and each collection's other registers as $X_1,X_2$,
+discarding unused shares. The channel followed by
+transposition of just $Y$ cannot be completely positive.
+The statement permits a trivial common register, in which
+case it gives the familiar loss of all information on the
+other side of an exact quantum transmission.
+
+\begin{lemma}\label{l:moment}
+Let $\cN$ be a channel from a qubit to $A B$ and put
+$\rho_{ij}=\cN(\ket i\bra j)$ in an orthonormal basis.
+If $A$ distinguishes the two basis states perfectly,
+then
+\begin{equation}\label{e:zero}
+     \tr\left(\prod_{\nu=1}^l
+                  \rho_{i_\nu j_\nu}^{\Gamma_B}\right)=0
+       \quad\text{whenever }j_\nu\ne i_{\nu+1}
+                       \text{ for some }\nu ,
+\end{equation}
+where the order is cyclic, $i_{l+1}=i_1$.
+If $A$ recovers the entire qubit exactly, then for
+$j_\nu=i_{\nu+1}$ at every position the trace equals
+\begin{equation}\label{e:same}
+                        \tr\big((\rho_{00}^{\Gamma_B})^l\big).
+\end{equation}
+In particular this last quantity is strictly positive
+for positive even $l$.
+\end{lemma}
+\begin{proof}
+Write the Kraus operators as
+$\sum_b K_{\alpha b}\otimes\ket b_B$ in the transposition
+basis. The $K_{\alpha b}$ are Kraus operators for the
+channel to $A$. Perfect distinction implies
+\[
+   \bra j K_{\alpha b}^\dagger K_{\beta c}\ket i=0
+                              \qquad(j\ne i)
+\]
+for every choice of indices, by orthogonality of the
+two output supports. With exact quantum recovery the
+same holds in every basis. In particular using the
+plus and minus basis shows the diagonal entries of
+each $K_{\alpha b}^\dagger K_{\beta c}$ are equal.
+
+Now expand
+\[
+      \rho_{ij}^{\Gamma_B}=
+       \sum_{\alpha,b,c}
+          K_{\alpha b}\ket i\bra j K_{\alpha c}^\dagger
+                                      \otimes\ket c\bra b .
+\]
+In the cyclic product trace every link on $A$ has the
+form $\bra{j_\nu}K_{\alpha c}^\dagger
+K_{\beta b'}\ket{i_{\nu+1}}$, while the $B$ contractions
+do not involve input labels. This proves \eqref{e:zero}.
+For quantum recovery, when the labels match at every
+link, replacing every label by zero leaves every term
+unchanged, proving \eqref{e:same}. The partial transpose
+of $\rho_{00}$ is Hermitian of trace one, so the even
+moment is positive.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:overlap}]
+Suppose $X_2Y$ can distinguish two orthogonal inputs
+perfectly and restrict to their span, using them as the
+qubit basis. Write $\rho_{ij}$ for the images under
+$\cE$, and $\sigma_{ij}=\rho_{ij}^{\Gamma_Y}$.
+By assumption the $\sigma_{ij}$ come from a channel.
+The marginal outputs on $X_2Y$ for $\sigma_{00},\sigma_{11}$
+are orthogonal as well. Indeed partial transpose preserves
+the Hilbert--Schmidt inner product, and these two
+marginals are positive.
+
+For brevity let $H_{ij}=\rho_{ij}^{\Gamma_{X_2}}$ and
+$F_{ij}=\sigma_{ij}^{\Gamma_{X_1}}$. Since $X_1Y$
+recovers the qubit, Lemma~\ref{l:moment} gives
+\[
+      \tr(H_{01}H_{11}H_{11}H_{10})=\tr(H_{00}^4)>0.
+\]
+But $H_{ij}^{\mathsf T}=F_{ij}$ by the definition of
+$\sigma$. Transposing the entire product gives
+\[
+      \tr(H_{01}H_{11}H_{11}H_{10})
+                    =\tr(F_{10}F_{11}F_{11}F_{01})=0.
+\]
+The last step uses \eqref{e:zero} on the second channel
+with $A=X_2Y$ and $B=X_1$. The first reversed link
+already mismatches. This is a contradiction.
+\end{proof}
+
+\section{Channel activation}
+
+Write $Q_0$ for unassisted zero-error quantum capacity.
+Its vanishing means that no finite number of uses can
+transmit a qubit exactly. We allow all channels to have
+arbitrary finite input and output dimensions.
+A channel is PPT when transposing its output gives
+a completely positive map. A channel is antidegradable
+if its output can be simulated by a channel on its
+environment, or equivalently if it has a joint channel
+to two outputs with equal marginals each simulating
+the original channel.
+
+\begin{corollary}\label{c:ppt}
+For every antidegradable $\cN$ and every PPT $\cM$,
+\[
+                            Q_0(\cN\otimes\cM)=0.
+\]
+The same exclusion of perfect transmission holds for
+arbitrary numbers of uses of the two channels in
+parallel and arbitrary joint encodings.
+\end{corollary}
+\begin{proof}
+Use a joint implementation with two copies of the
+antidegradable output, taking independent implementations
+at different uses. For any encoder let $X_1,X_2$ be
+the resulting two collections of these outputs and
+$Y$ all the PPT outputs. The whole channel from the
+encoded quantum message to these registers stays
+completely positive after partial transpose on $Y$.
+A perfect joint code would give exact recovery on
+both $X_1Y$ and $X_2Y$, contrary to Theorem~\ref{t:overlap}.
+\end{proof}
+
+The ordinary quantum capacity of such a pair can
+be positive by Smith and Yard \cite{SY}. Their
+superactivation therefore necessarily uses nonzero
+error at every finite length carrying a qubit. Cubitt
+and Smith \cite{CS} obtained positive joint $Q_0$ for
+channels of individual zero-error classical capacity
+zero, a different condition. The companion \cite{Sym}
+obtains perfect joint quantum transmission with one
+antidegradable channel and vanishing ordinary classical
+capacities in the limit of a family. Corollary~\ref{c:ppt}
+forces the other channel there to be non-PPT.
+
+\section{Postselection and stronger capacity certificates}
+
+Use the order $\le_{\cp}$ in which the difference of two
+maps is completely positive. Say a completely positive map
+$L$ has full effect if $L^\dagger(I)$ is positive definite.
+In the following two conditions on a channel $\cN:A\to B$,
+the auxiliary maps need not preserve trace.
+\begin{itemize}
+\item[(D)] There is a completely positive $R:A\to B_1B_2$
+of full effect with $B_1,B_2$ copies of $B$ and both
+marginals $\le_{\cp}\cN$.
+\item[(T)] There is a completely positive $L\le_{\cp}\cN$
+of full effect with $\Gamma_B\circ L$ completely positive.
+\end{itemize}
+In (D) one can symmetrize $R$ by averaging with its
+output swap. Thus the conditions only require a nonzero
+probability of a branch on which the desired operation
+is possible, with positive probability on every input.
+An antidegradable channel satisfies (D), a PPT channel (T).
+
+\begin{theorem}\label{t:post}
+If each channel in a finite family satisfies (D) or (T),
+their tensor product has $Q_0=0$. The choice between
+(D) and (T) may be different for each channel.
+\end{theorem}
+\begin{proof}
+Suppose there were an exact code for a product of the
+channels, with repetitions allowed. After encoding, apply
+the maps $R$ on the (D) factors and $L$ on the (T) factors,
+assigning any overlap arbitrarily. Denote the resulting map
+to $X_1 X_2 Y$ by $\cE'$, collecting the two sets of (D)
+outputs in $X_1,X_2$ and the (T) outputs in $Y$. Empty
+collections give trivial systems. This map has full effect
+because positive definiteness is preserved by tensor
+products and by pulling back through a trace-preserving
+channel. Also $\Gamma_Y\circ\cE'$ is completely positive.
+
+Decoding the $X_iY$ marginal gives a completely positive
+map dominated in the order $\le_{\cp}$ by the identity
+channel, by taking products and composing the assumed
+inequalities. Since the identity channel has rank-one
+Choi matrix, each decoded map equals $c_i\id$ for some
+$c_i\ge0$. Both have the trace of $\cE'$ on every
+input, so $c_1=c_2=c>0$. Now $\cE'/c$ is a channel
+contradicting Theorem~\ref{t:overlap}.
+\end{proof}
+
+These conditions constrain exact communication only.
+For example, an arbitrarily small admixture of a
+replacement channel gives (T) and (D) simultaneously.
+The next two observations situate this theorem relative
+to recent sufficient conditions for zero ordinary
+quantum capacity.
+
+\begin{lemma}
+The generalized PPT certificate of Wu \cite[Theorem 1]{Wu}
+implies (T).
+\end{lemma}
+\begin{proof}
+Let $J_\cN$ be the unnormalized Choi matrix with input
+first. The certificate uses a copy $C$ of $B$ and a matrix
+$K$ with
+\[
+  0\le K\le J_\cN\otimes I_C,\qquad
+  K^{\Gamma_A}\ge0,\qquad
+  (I_A\otimes\bra\Omega)K(I_A\otimes\ket\Omega)=I_A,
+  \qquad
+  \ket\Omega=\sum_{i=1}^{d_B}\ket{ii}_{BC}.
+\]
+Take $J_L=\tr_C K/d_B$, which is positive, PPT and
+dominated by $J_\cN$. Since $\ket\Omega\bra\Omega\le
+d_B I_{BC}$, the last equality gives
+$\tr_B J_L\ge I_A/d_B^2$. This proves full effect.
+\end{proof}
+
+\begin{lemma}
+Complete observable shadowing of the output by the
+complement in the sense of Zhu and Wang
+\cite[Definition S3]{Shadows} implies (D).
+\end{lemma}
+\begin{proof}
+Write $V:A\to B\otimes E$ for a Stinespring isometry.
+The hypothesis is that a complex-linear adjoint-preserving
+map $\mathcal J$ from matrices on $B$ to matrices on $E$
+reproduces expectation values under the complementary
+channel and does not increase variances of Hermitian
+observables, also with arbitrary finite reference systems.
+
+For any finite family of matrices $X_s$ on $B$ and
+vectors $\psi_s$ on $A$, $1\le s\le m$, it follows that
+\[
+ \left\|\sum_s (I\otimes\mathcal J(X_s))V\psi_s\right\|
+ \le
+ \left\|\sum_s (X_s\otimes I)V\psi_s\right\|.
+\]
+Indeed take the input proportional to
+$\sum_s\ket s\otimes\psi_s$ and the observable
+$\sum_s\ket0\bra s\otimes X_s$ plus its adjoint, with
+reference basis indexed from $0$ to $m$. Both means vanish
+and comparing second moments gives the inequality directly.
+Consequently a contraction $C$ on $B\otimes E$ satisfies
+\[
+       C(X\otimes I)V=(I\otimes\mathcal J(X))V
+\]
+for every $X$, by defining it first on the indicated span
+and setting it zero on the orthogonal complement. Using
+$X=I$ and the expectation condition gives $V^\dagger C V=I$,
+hence $CV=V$ by contractivity.
+
+Define $W:A\to B_1\otimes B_2\otimes E\otimes B$ by
+its matrix entries
+\[
+ W_{ij\alpha k,a}
+ =\sum_\beta C_{i\alpha,k\beta}V_{j\beta,a}
+ =\sum_\beta\mathcal J(\ket k\bra j)_{\alpha\beta}V_{i\beta,a},
+\]
+where the equality follows by applying the contraction
+identity to $\ket k\bra j$. In the first expression, $W$
+is $V$ with $B$ relabeled as $B_2$ and a linear map
+$\beta\mapsto(i,\alpha,k)$ applied on the environment.
+In the second expression the same holds with $B_1$ and
+a different linear map $\beta\mapsto(j,\alpha,k)$.
+Choose $\lambda>0$ small enough that both environment maps
+become contractions when scaled by $\lambda$. Then
+\[
+       R(\rho)=\lambda^2\tr_{E B} W\rho W^\dagger
+\]
+has both marginals dominated by $\cN$ in completely
+positive order. For each contraction $U$ the difference
+is realized by applying $(I-U^\dagger U)^{1/2}$ on the
+environment before discarding it. Finally
+$\sum_j W_{ij\alpha j,a}=(CV)_{i\alpha,a}=V_{i\alpha,a}$,
+so $W$ is injective and $R$ has full effect.
+\end{proof}
+
+\section{Private signals with exact secrecy}
+
+An exact private classical code distinguishes two or
+more messages perfectly while giving exactly the same
+environment state for all messages. A complementary
+channel $\cN^c$ gives the environment of an isometric
+dilation. The convention here is unassisted, allowing
+private randomness in the encoding and arbitrary joint
+inputs within a block. Ordinary private capacity
+$P_{\rm priv}$ allows vanishing error and leakage.
+
+\begin{lemma}\label{l:kernel}
+If $P_{\rm priv}(\cN)=0$, there is a linear map $L$ such
+that $\cN=L\circ\cN^c$. No positivity is asserted for $L$.
+\end{lemma}
+\begin{proof}
+Otherwise $\ker\cN^c$ is not contained in $\ker\cN$,
+since inclusion defines the desired map on the image
+of $\cN^c$ and one can extend linearly. Take a Hermitian
+matrix $H$ in the first kernel and outside the second
+by taking the Hermitian or skew-Hermitian part of a
+witness, with the factor $\mathrm i$ removed in the
+second case. Trace preservation gives $\tr H=0$. On
+an input of dimension $d$, the two states
+$I/d\pm\eps H$ for sufficiently small $\eps>0$ have
+identical complementary outputs and distinct receiver
+outputs. A binary measurement separates the latter
+in probability, giving a nonconstant classical channel
+of positive Shannon capacity. Ordinary coding transmits
+at positive rate with exactly identical environment
+states for all codewords, a contradiction.
+\end{proof}
+
+\begin{corollary}\label{c:private}
+A product of any finite number of channels, each with
+zero ordinary private capacity, has no exact private
+classical code and no perfect quantum code at any
+finite block length.
+\end{corollary}
+\begin{proof}
+Tensor the linear maps of Lemma~\ref{l:kernel}, also
+across all repetitions. Identical environmental outputs
+give identical receiver outputs. A perfect quantum
+code would in particular give an exact private
+classical code on two basis inputs. Indeed dilate
+the encoding and decoding as well. Every pure input
+must emerge in the decoded system as that input
+tensored with another pure state on all remaining
+registers, and by applying linearity to a superposition
+the other state is independent of the basis input.
+Tracing out the extra registers gives exact secrecy
+on the original channels' environments.
+\end{proof}
+
+In particular the second channel in \cite{Sym} has
+strictly positive ordinary private capacity at every
+parameter of the construction, though that capacity
+tends to zero. Positive joint private or quantum
+capacity with vanishing error for two channels of
+zero ordinary private capacity \cite{ZW,Shadows}
+is consistent with Corollary~\ref{c:private}.
+The question of perfect quantum transmission with
+both \emph{ordinary quantum} capacities zero is
+not settled by these exclusions.
+
+\paragraph{Checks.}
+The integer computations in \path{exact_obstruction_check.py}
+verify all length-four words on a reversible qubit example,
+both marginal contractions of a shadow lift in three
+dimensions of the input space ($2,3,5$), and the generalized
+PPT compression for diagonal channels.
+
+\begin{thebibliography}{9}
+\bibitem{SY} G.~Smith and J.~Yard,
+Quantum communication with zero-capacity channels,
+\emph{Science} \textbf{321} (2008), 1812--1815.
+\bibitem{CS} T.~S.~Cubitt and G.~Smith,
+An extreme form of superactivation for quantum zero-error
+capacities, \href{https://arxiv.org/abs/0912.2737}{arXiv:0912.2737}.
+\bibitem{Sym} Companion paper,
+An antidegradable channel can unlock perfect quantum
+transmission at vanishing classical capacities,
+\texttt{symmetric-channel.tex}.
+\bibitem{Wu} Z.~Wu,
+A generalized PPT criterion for zero quantum capacity,
+\href{https://arxiv.org/abs/2612.32229v1}{arXiv:2612.32229v1}.
+\bibitem{Shadows} C.~Zhu and X.~Wang,
+Quantum incapacity from observable shadows,
+\href{https://arxiv.org/abs/2607.24693v3}{arXiv:2607.24693v3}.
+\bibitem{ZW} C.~Zhu and X.~Wang,
+Private communication via zero-private-capacity quantum channels,
+\href{https://arxiv.org/abs/2609.10520v1}{arXiv:2609.10520v1}.
+\end{thebibliography}
+\end{document}

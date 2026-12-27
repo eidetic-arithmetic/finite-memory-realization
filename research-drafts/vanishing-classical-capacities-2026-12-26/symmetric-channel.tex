@@ -1,0 +1,332 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.95in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,allcolors=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle #1|}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cp}{\mathrm{cp}}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\ppt}{\mathrm{PPT}}
+\newcommand{\ea}{\mathrm{EA}}
+\setlength{\emergencystretch}{1em}
+\title{An antidegradable channel can unlock perfect\\
+quantum transmission at vanishing classical capacities\\[3pt]
+\large Commuting copies of the encrypted output}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-2em}
+\begin{abstract}
+For pairs of channels whose individual classical capacities
+tend to zero, perfect joint quantum transmission of an
+unbounded number of qubits remains possible when the first
+channel is antidegradable. Its ordinary private and quantum
+capacities vanish exactly. The second channel therefore
+has unbounded quantum capacity with a symmetric side channel
+even as its unassisted classical capacity tends to zero.
+Two complementary measurements on one auxiliary register
+ensure compatibility of the first channel with a second
+copy of itself. The relevant commutators cancel those on
+the encrypted quantum input.
+\end{abstract}
+
+\section{The assertion}
+
+A channel $\cN$ is antidegradable if a quantum channel on
+the environment can simulate its output. Equivalently
+it has a joint implementation with two outputs whose
+marginals both equal $\cN$. Indeed one may apply the
+simulation to the environment in one direction. In the
+other, dilate the joint channel to an isometry and count
+the second output as part of the environment for the
+first. A minimal environment suffices by uniqueness of
+Stinespring dilations.
+
+Write $C,P_{\rm priv},Q$ for unassisted ordinary classical,
+private classical and quantum capacities with error tending
+to zero, allowing arbitrary joint encodings and decodings
+across uses. Logs are binary. Antidegradability implies
+$P_{\rm priv}=Q=0$, since at every block length the
+environment can simulate the receiver. Thus it can also
+read any reliably transmitted classical message, and a
+reliably transmitted quantum register would give a private
+classical code in an orthonormal basis.
+
+\begin{theorem}\label{t:main}
+Let $b=2^k$ with $k$ sufficiently large and divisible by
+$20$. There are finite channels $\cN,\cM$ with
+\[
+       \cN\text{ antidegradable},\qquad
+       C(\cN)+C(\cM)=O(b^{-1/50}\log b)
+\]
+such that a single use of $\cN\otimes\cM$ transmits
+$q=(b-100\log b)/2$ qubits perfectly. Each input,
+output and environment uses $O(b^{187/10})$ qubits.
+The output of $\cN$ takes at most $3b/2+O(\log b)$
+qubits.
+\end{theorem}
+
+We use the classical code of \cite{V} with the polynomial
+parameters of \cite{Poly,Zero} and the quantum encryption
+of \cite[Section~2]{Perfect}. Unlike the four-cell
+construction of \cite[Section~4]{Perfect}, the theorem
+here imposes antidegradability on the first channel.
+We do not assert exact zero of $Q(\cM)$, or exact zero
+of the individual zero-error classical capacities.
+
+\section{Extra targets and a common register}
+
+Use the smaller scale in \cite[Section~2]{Perfect} with
+$B_*=\lceil b^{47/10}\rceil$ control qubits,
+$G=b^{21/10}$ bases and groups, seeds of length $27k/2$
+and $M=b^{177/10}$ targets of $b$ qubits each.
+Index a target by $j=(g,i,s)$ with group $g$, measurement
+basis $i$ and seed $s$. Duplicate every target and use
+$(j,d)$ as the new index with $d=0,1$. Use independent
+Pauli coordinate choices for the targets, with nonsingular
+alternating matrices $J_{j,d}$.
+Put $m=2q$ and let $J$ be the standard symplectic
+matrix on $\F_2^m$ interchanging its two $q$-bit halves.
+Write $W_a$ for a Pauli on a $q$-qubit register $K$ with
+label $a\in\F_2^m$ in this convention.
+
+In the $2b$ dual label coordinates of each target,
+the noise channel uses a first part of $b+18k$ bits
+and a second of $b-18k$ bits. Let
+$E:\F_2^m\to\F_2^{2b}$ fill the last $m$ positions,
+setting the rest to zero. Set $J_0=I_m$, $J_1=J$.
+In addition to the main control $A$, take a control
+$R$ of $m$ qubits. Define the following selection
+channel $\cP$ on the controls and targets.
+\begin{enumerate}
+\item Choose $(j,d)$ uniformly. Measure $A$ in basis $i$
+with outcome $X$ as in \cite[Section~4]{V}. Measure $R$
+in its computational basis for $d=0$ and its Hadamard
+basis for $d=1$, obtaining a vector $Y$ of $m$ bits.
+\item Use the linear displacement label
+\[
+                          H_s(X)+EJ_d Y ,
+\]
+where $H_s$ is the extraction map of the smaller scale.
+As in \cite{V}, convert this label to the physical
+target Pauli coordinates by multiplying by $J_{j,d}^{-1}$.
+Return this target and the index $(j,d)$.
+\end{enumerate}
+
+These measurements are on distinct registers, and
+the parities specifying a given target's displacement
+commute. Thus each target Pauli with label $u$ pulls
+back to the same target Pauli times a Pauli on the
+controls with eigenvalue
+$(-1)^{u^{\mathsf T}(H_s(X)+EJ_dY)}$.
+The cross-target pairings of the resulting graph
+labels are independent of the $J_{j,d}$, and the
+target components recover the graph inputs. Use these
+graphs and the original two controls together as direct
+sum coordinates for the total Pauli label space. This
+is precisely the setting of \cite[Section~5]{V} with
+$2M$ target blocks and the larger combined control.
+
+Let $\cM$ be its noise channel with $r=18k$ extra bits.
+The proof of \cite[Lemma~5.2]{V} applies without any
+other change. It gives choices of the alternating forms
+for which every $n$-use output has entropy deficit
+$O(n(2M)2^{-r})=O(nb^{-3/10})$. In particular the extra
+control is among the coordinates randomized by the full
+uniform control noise. Let $a^*$ have zero control
+component and $Ea$ on every target block in the dual
+coordinates. Write $V_{a^*}$ for the corresponding Pauli
+whose commutation sign on a graph label $u$ is
+$(-1)^{u^{\mathsf T}Ea}$. By \cite[Lemma~5.1]{V}, a
+maximally entangled input with $V_{a^*}$ applied on
+the first half transmits $a$ through $\cP\otimes\cM$
+perfectly.
+
+Define $\cN$ by adjoining the $q$-qubit input $K$.
+Draw a uniform $a\in\F_2^m$ privately. Apply $V_{a^*}$
+on the old input and $W_a$ on $K$. Send the first
+through $\cP$ and return its output together with the
+encrypted $K$. Thus a perfect joint code sends any
+state of $K$, even with an external reference, by also
+preparing the maximally entangled input on the old
+registers. The receiver reads $a$ at the joint output
+of the old channels and inverts $W_a$ on $K$.
+
+\begin{lemma}\label{l:small}
+                         $C(\cN)=O(k b^{-1/50})$.
+\end{lemma}
+\begin{proof}
+For $n$ uses first condition on the key string.
+For a fixed sequence of duplicate choices $d$ in the
+$n$ uses, measure the auxiliary controls $R$ first and
+condition also on their outcomes. The unused duplicate
+targets at each site may be traced out. The remaining
+indices $(g,i,s)$ are independent uniform even after
+this conditioning. The distribution of $Y$ may depend
+on the duplicate choices and keys, which are fixed
+here. Given all these variables, the displacement
+contribution $EJ_dY$ is just an additional output
+unitary depending on the classical index. Entropies
+conditional on the encrypted $K$ registers are unchanged
+by these unitaries.
+
+Consequently \cite[Lemma~2.1]{Perfect} applies to the
+remaining control and target inputs with the encrypted
+registers as memory, for every such conditional state.
+The estimate there is uniform in the target alternating
+forms, so it also applies with different duplicate choices
+across sites. The entropy deficit of the original target
+and $(g,i,s)$ outputs given the encrypted registers is
+$O(nk b^{-1/50})$. Remove the conditioning on the auxiliary
+outcomes and keys, which only increases conditional
+entropy. The $d$ choices are uniform and independent of
+the encrypted marginal. That marginal is maximally mixed
+by the full Pauli average. The entropy deficit of the
+whole output is therefore $O(nk b^{-1/50})$, proving
+the claim by the Holevo bound at every block length.
+\end{proof}
+
+\section{Compatibility by cancellation}
+
+For fixed $j,d$ write $\cN_{j,d}$ for the branch without
+its classical flags, still averaged over the hidden key.
+Return only the selected target and the encrypted $K$.
+
+\begin{lemma}\label{l:pair}
+For each $j$ the ranges of the adjoints of $\cN_{j,0}$
+and $\cN_{j,1}$ commute elementwise.
+\end{lemma}
+\begin{proof}
+Take a target Pauli of label $u\in\F_2^{2b}$ and a
+Pauli on $K$ of label $v\in\F_2^m$. Pulling this product
+observable back through the selection and conjugations
+by the hidden key introduces the sign
+\[
+               (-1)^{a^{\mathsf T}(E^{\mathsf T}u+Jv)}.
+\]
+Thus the adjoint gives zero except when
+$v=J E^{\mathsf T}u$, since $J^2=I$.
+For this surviving label the pullback is the graph
+Pauli times $W_v$.
+
+Compare two surviving terms, with target labels $u,u'$
+for duplicate choices zero and one, respectively.
+Their main-control Paulis commute since the main basis
+is identical. Their physical targets are distinct.
+On $R$ the Paulis are computational and Hadamard
+parities with coefficients $E^{\mathsf T}u$ and
+$J E^{\mathsf T}u'$, giving commutation exponent
+\[
+               (E^{\mathsf T}u)^{\mathsf T}J E^{\mathsf T}u'.
+\]
+On $K$ the exponent is
+$(J E^{\mathsf T}u)^{\mathsf T}J(J E^{\mathsf T}u')$,
+the same binary value. Their sum vanishes. Since the
+product observables span the output matrix spaces,
+the lemma follows.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+For fixed $j$, Lemma~\ref{l:pair} gives a joint channel
+for the two branches. Indeed its adjoint takes a product
+observable $X\otimes Y$ to
+$\cN_{j,0}^\dagger(X)\cN_{j,1}^\dagger(Y)$.
+This map is unital and completely positive. To see the
+latter, take the two unital matrix subalgebras generated
+by the adjoint ranges. The tensor product of the two
+completely positive maps into these algebras is completely
+positive, and multiplication from their tensor product
+is a $*$-homomorphism by commutation in finite dimension.
+The marginals agree with the two branch channels.
+
+Draw uniform $j$ and run this joint implementation. Attach
+the correct $(j,d)$ flags to both outputs and interchange
+them with probability one half. Both marginals are now
+$\cN$. This proves antidegradability. Lemma~\ref{l:small}
+and the entropy bound for $\cM$ prove the capacity claim.
+The first output has $q+b+\log(2M)$ qubits. The inputs
+and second output have $O(B_*+Mb)$ qubits and the Choi
+rank bound gives the corresponding environment estimates.
+The perfect code was given in Section~2.
+\end{proof}
+
+\begin{corollary}
+There are channels $\cM$ whose ordinary classical capacities
+tend to zero and whose quantum capacities assisted by a
+symmetric side channel tend to infinity. In fact an
+unbounded number of qubits can be transmitted perfectly
+in one joint use with a suitable symmetric side channel.
+\end{corollary}
+\begin{proof}
+Recall the symmetric side channel of \cite{SS}. Its input
+is the symmetric subspace of $L\otimes L$ for some finite
+space $L$ and it discards the second factor.
+Any antidegradable channel can be simulated locally with
+one use of such a channel. To see this, dilate a joint
+implementation to an isometry $V$ with two outputs of
+equal dimension and an environment. Attach the environment
+to the first output and a fixed pure register of the same
+dimension to the second, producing an isometry $V'$.
+With an extra binary flag in each half, use the encoding
+\[
+    \psi\longmapsto
+    \frac{1}{\sqrt2}\left((V'\psi)\otimes\ket{0,1}
+                 +(\mathrm{Swap}\, V'\psi)\otimes\ket{1,0}\right)
+\]
+with the flags grouped into the corresponding halves and
+the swap exchanging the two enlarged outputs. Its range
+is symmetric. After discarding one half, discard the
+remaining flag and the auxiliary environment register.
+The result is the required marginal, since both original
+marginals agree and the discarded flag removes the cross
+terms. Apply this to $\cN$ in the theorem.
+\end{proof}
+
+\paragraph{Checks.}
+The companion \path{symmetric_channel_check.py} verifies
+the hidden-key selection rule and the two commutation
+exponents by exhaustive binary arithmetic in small sizes.
+The coding and entropy bounds use the proofs.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{V}
+\emph{Vanishing classical capacities and perfect joint
+communication}, companion \path{vanishing.tex}.
+\bibitem{Poly}
+\emph{Perfect joint communication with polynomially many
+qubits}, companion \path{polynomial-channel.tex}.
+\bibitem{Zero}
+\emph{Zero-error superactivation with vanishing ordinary
+capacities}, companion \path{zero-error.tex}.
+\bibitem{Perfect}
+\emph{Perfect quantum transmission through channels
+with vanishing classical capacities},
+companion \path{perfect-quantum.tex}.
+\bibitem{SS}
+G. Smith, J. A. Smolin and A. Winter,
+\emph{The quantum capacity with symmetric side channels},
+IEEE Transactions on Information Theory 54 (2008), 4208--4217.
+\end{thebibliography}
+\end{document}
