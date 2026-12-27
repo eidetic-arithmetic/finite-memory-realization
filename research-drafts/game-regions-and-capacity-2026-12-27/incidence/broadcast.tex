@@ -1,0 +1,558 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.95in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,allcolors=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cC}{\mathcal C}
+\title{The unweighted sum capacity of a broadcast channel\\
+\large Noncomputability with two private messages}
+\author{Jason Gray mathematics programme}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+There is no algorithm to approximate the sum
+capacity of a finite memoryless two-receiver
+broadcast channel to one bit per use. The tables
+may be dyadic and the two outputs conditionally
+independent given the input. The result holds
+for zero error, vanishing maximal error and
+vanishing average error, and for every fixed
+positive rational weighting. This answers the
+unweighted question of Peng. We add a payload
+at the first receiver. The entropy that it
+costs to vary an auxiliary array with the second
+message now pays for exactly the information
+that this dependence can add at the second
+receiver. In particular the comparison incurs
+no factor depending on the array sizes.
+\end{abstract}
+
+\section{A fixed direction}
+
+One encoder knows two independent uniform
+messages $M_1,M_2$. It chooses one input word
+for a finite discrete memoryless channel
+$W(y_1,y_2\mid x)$ with two outputs. Each
+receiver decodes just its own message, from
+its own output word. There is no feedback or
+assistance. Write $\cC$ for the closed region
+of asymptotically achievable rates in bits per
+use, with the average probability of any error
+tending to zero, and put
+\[
+       F_{a,b}(W)=\max_{(r_1,r_2)\in\cC}
+                                 (ar_1+br_2).
+\]
+We also consider separately maximal error
+tending to zero and exact zero error. Use
+deterministic codes, with worst message pair
+for maximal error. The estimates below still
+apply with randomization, since the upper
+bound uses average error and the lower codes
+are deterministic. All logarithms are binary.
+
+\begin{theorem}\label{t:main}
+Fix any positive rational weights $a,b$,
+including $a=b=1$. For each error criterion,
+approximating $F_{a,b}$ on finite dyadic
+broadcast channels has Turing degree $\mathbf 0'$,
+even to additive error one. The outputs may be
+conditionally independent given the input.
+More precisely, no enumeration of the pairs
+$(W,c)$ with $F_{a,b}(W)<c$, $c$ rational,
+is possible, even under this restriction.
+\end{theorem}
+
+The tables and alphabet sizes vary. We make
+no claim of a noncomputable value on one fixed
+table. Peng \cite[Theorem 1.1]{P} proves hardness
+of the weighted support problem for two private
+messages when the weights are part of the
+instance, and explicitly asks about the sum.
+We use the same finite permutation input,
+selection lemma, field entropy estimate and
+two-share audit \cite[Sections 2--3]{P}.
+Our change is at the first receiver. In the
+earlier comparison a growing weight on the first
+message makes any loss there negligible. Here
+an exact information inequality absorbs the
+dependence between the encoder's arrays and
+the second message. The same change gives
+perfect decoding for both honest users.
+
+\section{Paying for arbitrary dependence}
+
+For a $\nu$-bit symbol $z$, use a fixed injection
+into the field of order $2^{2\nu}$. Let $s$ be
+an arbitrary symbol in this field. Use a fresh
+uniform field element $\theta$ and give the
+receiver
+\[
+                     (\theta,s+\theta z).
+\]
+The input can choose $s$ in any dependence on
+$z$. The construction for lists uses fresh
+independent coefficients at every slot, and
+$P(Z)$ denotes the total bit length of the
+field payloads for a list $Z$, twice the raw
+bit length of $Z$. We write $S+\Theta Z$ for
+the componentwise operation.
+
+\begin{lemma}[Peng's estimate, {\cite[Eq.~(16)]{P}}]
+For any additional record $D$, with the
+coefficients independent of $(D,S,Z)$,
+\[
+ H(S+\Theta Z\mid\Theta,D)
+       \ge H(Z\mid D)-\epsilon(Z),\qquad
+ \epsilon(Z)=\sum_{j}\log(1+2^{-\nu_j})
+\]
+where the slots have lengths $\nu_j$.
+\end{lemma}
+\begin{proof}
+At a fixed value of $D$ in one slot, for fixed
+$(s,z)$ the expected probability mass of its
+output at a uniform coefficient is at most
+$p(z)+2^{-2\nu}$. Indeed an independent
+draw with a different $z$ can match at just
+one coefficient. Convexity of $-\log$ and
+averaging over $(s,z)$ give the claim since
+$\EE\log(1+2^{-2\nu}/p(z))\le\log(1+2^{-\nu})$.
+Replace the output slots one at a time in
+the conditional entropy by the corresponding
+raw symbols, conditioning also on the other
+slots in their current form. The coefficient
+at the changed slot is still fresh.
+\end{proof}
+
+Consider four arbitrary lists, written as
+two pairs $(Y,U)$ and $(Z,V)$, and set
+$X=(Y,U,Z,V)$. There are public fields $T$,
+a hidden record $\xi$, and two more lists
+$E,Q$ determined by $(X,T,\xi)$. These
+variables, as well as two payloads $S_1,S_2$,
+can be arbitrary deterministic functions of
+both messages. The two outputs are
+\begin{align}
+  O_1&=(Y,U,\Theta,S_1+\Theta(Z,V)),\label{e:o}\\
+  O_2&=(T,Q,\Lambda,S_2+\Lambda E).\notag
+\end{align}
+All coefficients are independent of one another
+and the inputs. Write $P_1=P((Z,V))$ and
+$P_2=P(E)$, and similarly $\epsilon_1,\epsilon_2$.
+Set $I_i=I(M_i;O_i)$. Let $t$ be a bit budget
+for $T$, so $H(T)\le t$.
+
+\begin{lemma}\label{l:cuts}
+Let $a\ge b>0$. Then
+\begin{align}
+ a I_1+b I_2
+  &\le a(H(Y,U)+P_1+\epsilon_1)+b(t+P_2+\epsilon_2)
+       \notag\\[-3pt]
+  &\hspace{20mm}{}+b\big(H(T,\xi)-H(E\mid Q)\big),\label{e:first}\\
+ a I_1+b I_2
+  &\le a(H(Y,U)+P_1+\epsilon_1)
+          +b(P_2+H(T\mid X)+H(\xi\mid X,T)).\label{e:second}
+\end{align}
+\end{lemma}
+\begin{proof}
+The first receiver has
+\[
+ I_1\le H(Y,U)+P_1-H(X\mid M_1)+\epsilon_1.
+\]
+Indeed the conditional output entropy given
+$M_1,\Theta$ includes $H(Y,U\mid M_1)$, followed
+by at least $H(Z,V\mid M_1,Y,U)-\epsilon_1$.
+At the second receiver the corresponding bound is
+\begin{align*}
+ I_2&\le t+P_2+H(Q)-H(T,E,Q\mid M_2)+\epsilon_2\\
+    &\le t+P_2-H(E\mid Q)+I(M_2;X)+H(T,\xi)+\epsilon_2 .
+\end{align*}
+For the second line use
+$I(M_2;E,Q)\le I(M_2;X,T,\xi)$.
+Independence gives
+\begin{equation}\label{e:cancel}
+           I(M_2;X)\le I(M_2;X\mid M_1)
+                                \le H(X\mid M_1).
+\end{equation}
+This proves \eqref{e:first}. For \eqref{e:second}
+give the second receiver $(X,\xi)$ as well.
+The resulting bound is
+$I_2\le I(M_2;X)+H(T,\xi\mid X)+P_2$
+since $Q$ is then known given $T$ and the
+coefficients are fresh. Use \eqref{e:cancel}
+again.
+\end{proof}
+
+The first bound is useful even if the description
+of the fields costs a constant per channel use.
+After the audit has controlled $H(\xi\mid X,T)$,
+the second bound gives the entropy of $T$
+conditional on all four arrays to accuracy
+tending to zero per use.
+
+\section{Specifying a family of tables}
+
+A finite-action test consists of generators,
+a finite list $\cD$ of reduced words and a
+Boolean predicate on their fixed-point bits.
+On a permutation action $\rho$ of the generators
+on $[n]$ the predicate is evaluated at a uniform
+point. Products act with the rightmost letter
+first. From a machine one effectively obtains
+such a test, perfect everywhere on some finite
+action if the machine halts, and failing on at
+least a fixed positive fraction of points of
+every finite action otherwise
+\cite[Lemma 2.1]{P}. This uses the subgroup
+tests and tailored games of \cite{Al1,Al2}.
+
+\paragraph{Selection rule of \cite[Section 2.3,
+Lemma 2.2]{P}.}
+Fix the test and a power of two $q\ge2$.
+Let $\mathcal W$ be the reduced words through
+length one more than the maximum tested length
+(use maximum zero for an empty list). There
+is an effective rule on one table
+$(t_w,c_w)_{w\in\mathcal W}$ of tags and colours.
+Tags range over a group $\Z_R$ of order
+$R=2^h$ large enough for the colour alphabet,
+and colours use a fixed subset of this group.
+The root tag is $t_e$ at the empty word.
+Legality is checked on the table alone.
+The rule selects two masks $A,B$, each of size
+$k$, in a list of $r$ slots. All these finite
+parameters are independent of the slot length.
+We use the following properties.
+\begin{enumerate}
+\item Each slot is absent from $A$ for some
+root tag regardless of the other fields.
+\item For a perfect action, there is a fixed
+colouring $\chi$ such that at any root tag word
+$t$ of length $n$, taking
+\[
+ t_w(i)=t(\rho(w)i),\qquad c_w(i)=\chi(\rho(w)i)
+\]
+gives legal tables. One fixed permutation $\pi$
+of the $nr$ slots sends the concatenated $B$
+onto $A$ for every $t$.
+\item Suppose $\ell\to\infty$ with $n\ge\ell$,
+and $Y,Z$ contain $\ell$ bits per slot on the
+$nr$ positions. Let $U$ be arbitrary finite
+side information. Allow an arbitrary joint law
+of these arrays and $n$ legal tables with root
+tags $t$. If
+\begin{align}
+ H(Y\mid U)&\ge nr\ell-o(n\ell),\qquad
+ H(t\mid Y,Z,U)\ge nh-o(n),\label{e:sel}\\
+ H(Y_A\mid Z_B,U)&+H(Z_B\mid Y_A,U)
+                                  =o(n\ell),\notag
+\end{align}
+then there exist finite actions with failure at most
+\[
+                  q^{-1}\sum_{w\in\cD}(|w|+1)+o(1).
+\]
+\end{enumerate}
+All selected sublists are in fixed order and
+do not include their masks. Property 3 permits
+the masks to depend on the data.
+
+\paragraph{Channel inputs.}
+Use $\ell\ge2$ and $m=\ell^2$. In one use,
+$T=(s_0,s_1)$ consists of two public shares
+in $\Z_R$, with root tag $s_0+s_1$. Use
+hidden fields
+$\xi_{w,j}\in\Z_R$ for $w\in\mathcal W$,
+$j=0,1,2$. Require that
+\[
+     t_w=\xi_{w,0}+\xi_{w,1},\qquad
+     c_w=\xi_{w,2}-\xi_{w,0}
+\]
+give a legal table with that root tag.
+The rule gives $A,B$ in the primary lists
+$Y,Z$, each list consisting of $r$ slots
+of $\ell$ bits. The additional lists $U,V$
+are for the audit of \cite[Section 3]{P}.
+Each consists of $k'=3|\mathcal W|$ groups,
+one per $(w,j)$, each with $R$ slots of $m$
+bits. Use the masks $C,G$ choosing one slot
+per group, given by
+\[
+  C(w,j)=\xi_{w,j},\qquad
+  G(w,j)=s_{\iota(j)},\qquad
+  \iota(0)=\iota(2)=0,\quad\iota(1)=1 .
+\]
+In \eqref{e:o} use
+\[
+              E=(Y_A,U_C),\qquad Q=(Z_B,V_G).
+\]
+All arrays and both payloads are free inputs.
+These operations specify a finite dyadic table.
+
+\paragraph{Target.}
+Exchange receivers as necessary so that
+$a\ge b$. Put
+\[
+   L=r\ell+Rk'm,\qquad d=k\ell+k'm,\qquad
+   c=a(3L)+b(2h+2d).
+\]
+Indeed the raw length of $(Y,U)$ is $L$ bits
+and that of $E$ is $d$, giving payloads $2L,2d$.
+If there is no legal table at all, use a constant
+channel with threshold one. This case excludes
+a perfect action.
+
+\paragraph{Perfect decoding.}
+For a perfect action, take one block of length
+its number of points. Give the first message
+all arrays $Y,U$ and payload $S_1$, and the
+second all public shares and payload $S_2$,
+freely. Set $Z$ to the rearrangement of $Y$
+given by $\pi$, so that $Z_B$ reorders $Y_A$.
+At time $i$ put $i_w=\rho(w)i$ and use
+\[
+     (\xi_{w,0},\xi_{w,1},\xi_{w,2})(i)
+        =(s_0(i_w),s_1(i_w),s_0(i_w)+\chi(i_w)).
+\]
+In group $(w,j)$ set
+\[
+ V(i_w,w,j,x)=U(i,w,j,x+\mathbf1_{\{j=2\}}\chi(i_w))
+                              \qquad (x\in\Z_R).
+\]
+Thus $V_G$ reorders $U_C$. Both whole
+rearrangements $Y\mapsto Z$, $U\mapsto V$
+are known to receiver one. It can undo its
+field additions exactly. The public shares
+and the fixed action and colouring suffice
+to compute the rearrangement taking $Q$ to
+$E$ at receiver two. This undoes the second
+set of field additions. Repetition gives
+$F_{a,b}\ge c$ with zero error.
+
+\section{Converse}
+
+Fix the test and $q$, and suppose that the
+average-error support is at least $c$ for
+every length $\ell$. Take one block $n\ge\ell$
+at each length such that
+\[
+             a I_1+b I_2\ge nc-o(n)
+\]
+as $\ell\to\infty$. This follows by Fano's
+inequality for each fixed channel, choosing
+the combined loss per use at most $1/\ell$
+before varying the channel. Henceforth the
+variables in \eqref{e:o} denote entire blocks.
+Use $t$ for the root tag word from now on,
+and insert $2nh$ for the public bit budget
+in \eqref{e:first}. The two hashing errors
+are $o(n)$, and $H(T,\xi)=O(n)$.
+The first comparison gives
+\[
+                 nL-H(Y,U)+H(E\mid Q)=O(n).
+\]
+Completing $(Y,U)$ by the masks and missing
+slots gives $H(E)\ge nd-O(n)$. As $H(Q)\le nd$,
+\begin{equation}\label{e:little}
+ H(E\mid Q)+H(Q\mid E)=O(n).
+\end{equation}
+
+We give the remaining audit details to show
+that the $O(n)$ loss suffices. They follow
+\cite[Sections 3.5--3.6]{P}.
+
+\paragraph{Resampling the hidden fields.}
+Draw $\xi'$ independently with the same law
+as $\xi$ given $X,T$. Denote the corresponding
+lists by primes. The two $V_G$ parts are
+identical, so by \eqref{e:little}
+\[
+ H(E,E')\le H(Q,Q')+O(n)
+             \le nk'm+2nk\ell+O(n).
+\]
+On the other hand $E,E'$ supply at least
+$Y_A$ and $U_{C\cup C'}$ given the masks.
+Completing $(Y,U)$ literally, and using
+$|C\cup C'|=nk'+|C\setminus C'|$, gives
+\[
+                 m\,\EE |C\setminus C'|\le nk\ell+O(n).
+\]
+Each discrepancy of hidden fields contributes
+one to this count. Thus
+\[
+ H(\xi\mid X,T)=H(\xi\mid X,T,\xi')
+                            \le H(\xi\mid\xi')=o(n)
+\]
+by concavity of binary entropy applied to the
+error positions and the fixed alphabet size.
+Now \eqref{e:second} yields
+\[
+        H(T\mid X)\ge 2nh-o(n),\qquad
+        H(t\mid X,s_j)\ge nh-o(n)\quad(j=0,1).
+\]
+The latter follows by changing coordinates
+from $(s_0,s_1)$ to $(t,s_j)$.
+
+\paragraph{Stripping off the audit.}
+For each $j=0,1$ let $J$ denote the part of
+$V_G$ indexed by the share $s_j$. Conditional
+on $X,s_j$ make $R$ coupled trials with the
+original law. First generate $R$ ideal root
+tag words using a fresh uniform permutation
+of all tags at each time. Couple each ideal
+word to an actual root tag word with expected
+Hamming cost $o(n)$, averaged over $X,s_j$.
+Indeed, given $X,s_j$ couple successive
+conditional symbols to fresh uniform ones.
+Pinsker and Cauchy--Schwarz bound the expected
+cost by
+$\sqrt{n(\ln 2)(nh-H(t\mid X,s_j))/2}$.
+Apply the resulting conditional kernel given
+each ideal word, and draw the remaining fields
+conditionally. Each trial has its required law.
+The list $J$ is common to all trials.
+
+Write $A_i,E_i,Q_i$ for the primary mask
+and selected lists of trial $i$. Property 1
+gives $\EE|\bigcap_i A_i|=o(n)$, since every
+position is missed whenever all the trials use
+their ideal tag at that time. Let $D$ collect
+all masks, of entropy $O(n)$, and put $D'=(U,D)$.
+Then
+\[
+ H(J\mid D',Y_{A_i})\le H(Q_i\mid E_i)=O(n),
+ \qquad nr\ell-H(Y\mid D')=O(n).
+\]
+For any two masks $A',A''$ determined by $D'$,
+the conditional entropy of $J$ given $D'$ and
+$Y_{A'\cap A''}$ is at most the sum of the
+two corresponding conditional entropies for
+$A',A''$ plus
+\[
+ I(Y_{A'\setminus A''};Y_{A''\setminus A'}\mid
+                   D',Y_{A'\cap A''})\le nr\ell-H(Y\mid D').
+\]
+The first assertion follows by the chain rule,
+and the bound follows by charging the lengths
+of the three disjoint sublists and completing
+the rest of $Y$. Intersecting all $R$ masks
+and paying for the remaining slots gives
+$H(J\mid U)\le O(n)+\ell\,o(n)=o(n\ell)$.
+Thus $H(V_G\mid U)=o(n\ell)$.
+Given $U,Z_B$, supply $V_G$ and apply
+\eqref{e:little} to recover $E$ in conditional
+entropy $o(n\ell)$. Given $U,Y_A$, supply $C$
+and use \eqref{e:little} in the reverse direction.
+This proves \eqref{e:sel}, using also the
+entropy bounds for $(Y,U)$ and $t$.
+
+\section{Computability}
+
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+If the machine does not halt, choose a large
+enough $q$ that the constant term in property 3
+is less than the failure gap of the test.
+The converse just proved implies that for
+some $\ell$ the average-error support is
+strictly below $c$. If the machine halts,
+all the tested supports are at least $c$,
+even under zero error. Dovetailing over all
+$q,\ell$ would therefore semidecide nonhalting
+given an enumeration of strict upper bounds
+for any of the three models. An approximation
+oracle decides halting by running this search
+together with the machine.
+
+For the reverse reduction, in the average-error
+case enumerate all finite blocks with independent
+rational laws on finite auxiliaries $U_1,U_2$
+and a deterministic joint encoder. The supremum
+of $n^{-1}\sum_i a_i I(U_i;O_i)$ with
+$(a_1,a_2)=(a,b)$ is the support. Fano gives
+one direction. For the other use independent
+random codebooks on repeated blocks. Averaging
+over the other book and message gives the
+memoryless marginal channel for decoding each
+book separately. The usual coding theorem at
+rates strictly below positive mutual informations
+gives vanishing expected sum of error probabilities.
+Use a singleton book for a rate of zero. Fix the
+books and pass to the closure, as in
+\cite[Section 7.2]{P}. These are uniformly
+computable entropies. For zero error simply
+enumerate deterministic finite codes and test
+their supports exactly.
+
+For maximal error the same degree upper bound
+follows from equality of the average and maximal
+error regions for a broadcast channel with a
+joint encoder. Here is the argument. On a block
+of length $n$ with small average error $\eta$,
+choose $K=O(n)$ independent pairs of random
+permutations of the two message sets. For
+each message pair the probability that all
+permutations give conditional error above
+$2\eta$ is at most $2^{-K}$.
+The message counts grow at most exponentially
+in $n$ by Fano, so a list with a good choice
+for every pair exists by a union bound.
+The encoder chooses one good index and sends
+it to both receivers in $o(n)$ extra uses,
+then sends the permuted pair. Each receiver
+inverts its permutation. If both marginal
+channels are nonconstant, each can send the
+index with vanishing maximal error on separate
+short blocks by ordinary point-to-point coding.
+A receiver with constant marginal has rate
+zero and can be dropped, leaving a single-user
+problem. Thus all three supports are lower
+semicomputable. A halting oracle computes them
+by bisection with the output alphabet bounds.
+
+Finally grouping $d$ identical parallel copies
+into one use multiplies the support by $d$.
+Serialize in one direction and run $d$
+independent copies of a code in the other.
+This applies also to the maximal and zero-error
+criteria and preserves the dyadic conditional
+product form. Hence error one suffices for
+arbitrary precision.
+\end{proof}
+
+The same comparison covers a common message
+added to the two private ones for the
+unweighted sum. Merge it into the first
+private message for the upper bound and
+use a trivial common message for the lower.
+
+\paragraph{Checks.}
+The companion \texttt{broadcast\_check.py}
+tests the affine readings, both information
+comparisons on a block with joint dependence,
+and exact recovery for nontrivial permutations
+and audit slots.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{P} X.~Peng,
+\emph{Noncomputability of capacity in classical
+multiuser channels},
+\href{https://hexagonmath.org/pdf/2612.02428v1}
+{Hexagon 2612.02428v1} (2026).
+\bibitem{Al1} L.~Bowen, M.~Chapman, A.~Lubotzky
+and T.~Vidick, \emph{The Aldous--Lyons conjecture I:
+Subgroup tests},
+\href{https://arxiv.org/abs/2408.00110v1}{arXiv:2408.00110v1}.
+\bibitem{Al2} L.~Bowen, M.~Chapman and T.~Vidick,
+\emph{The Aldous--Lyons conjecture II: Undecidability},
+\href{https://arxiv.org/abs/2501.00173v1}{arXiv:2501.00173v1}.
+\end{thebibliography}
+\end{document}

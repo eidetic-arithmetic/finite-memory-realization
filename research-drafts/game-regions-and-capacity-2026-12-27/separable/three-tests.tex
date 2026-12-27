@@ -1,0 +1,702 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.97in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,allcolors=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\F}{\mathbb F}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Sep}{\operatorname{Sep}}
+\newcommand{\psdr}{\operatorname{rank}_{\rm psd}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\setlength{\emergencystretch}{1em}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\co}{\mathrm{co}}
+\newcommand{\vv}{\omega^{\co}}
+\newcommand{\vt}{\omega^*}
+\newcommand{\eps}{\varepsilon}
+\title{A single test for three possibilities\\
+\large Two simultaneous gaps with explicit polynomial lists}
+\author{Jason Gray mathematics programme}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Given two disjoint computably enumerable sets, we compile
+membership in the first and nonmembership in the second into
+one polynomial list of bounded equations. In matrices the
+equations have an exact solution precisely on the first set.
+In tracial von Neumann algebras they have a solution precisely
+off the second. Each obstruction has an inverse polynomial
+gap in trace square norm. The construction combines the two
+directions of Lin's compression in one recursion, retaining
+commutation on the verifier's support. We extend the sorting
+argument for graph samplers to polynomial answer length
+and arbitrary traces. The result can be used with one set
+of input wires for all the proposed prefixes of two real
+numbers at once.
+\end{abstract}
+
+\section{The test}
+
+In this paper all traces are faithful normal tracial
+states, and $\|X\|_2^2=\tau(X^*X)$. The matrix case
+uses normalized matrix trace. A projection equation is
+a rational noncommutative polynomial set equal to zero,
+whose variables are required to be projections.
+The error of a list is the maximum $2$-norm of its
+polynomials.
+
+\begin{theorem}\label{t:main}
+Let $A,B\subseteq\{0,1\}^*$ be disjoint c.e.\ sets.
+There is an algorithm producing in time polynomial in
+$n+1$ a list of projection equations with $n$ designated
+input bits. Only finitely many equation patterns occur,
+up to the names of variables. At each specialization
+of the input bits to $u_i I$, $u\in\{0,1\}^n$, the
+following conclusions hold for a fixed polynomial $p$.
+\begin{center}
+\begin{tabular}{c|cc}
+ & matrices & arbitrary tracial von Neumann algebras\\ \hline
+$u\in A$ & exact & exact\\
+$u\notin A\cup B$ & gap & exact\\
+$u\in B$ & gap & gap
+\end{tabular}
+\end{center}
+In each entry marked gap every model has error at least
+$1/p(n+1)$. The negative assertions persist for positive
+contractions with idempotence equations, on enlarging $p$.
+\end{theorem}
+
+A sharp feature is that the implementer need not make a
+computable choice between the two positive cases in the
+last column. For a left c.e.\ real $a$ and a right c.e.\
+real $b\ge a$ one can test any binary fraction $x$ with
+$A=\{x<a\}$ and $B=\{x>b\}$. The middle case includes
+any endpoint where the corresponding strict test fails.
+In particular the test does not require a computable
+separation of $a,b$.
+
+Our starting points are Lin's gap compression
+\cite[Theorem 6.5]{Lin}, including its two recursion
+arguments, and the companion \cite{Sort}. We give the
+simultaneous argument since a family of separate
+reductions for the three cases would not in general
+give these quantifiers. The uniformity in the bit
+wires and the error is needed in applications to
+weighted strategies.
+
+\section{Three outcomes from one recursion}
+
+A game below is given by circuits. One maps uniform
+random bits to two questions, the other tests acceptance
+on the questions and answers. Write $\vt$ and $\vv$ for
+the unrestricted finite tensor and commuting values.
+Call a witness an orthogonal projection partition
+$(P_{q,a})_a$ for each question $q$ such that
+\begin{enumerate}
+\item on a supported pair of questions the measurements
+commute, inside the same algebra,
+\item every rejected answer pair at such questions has
+product zero.
+\end{enumerate}
+The algebra is either a matrix algebra or an arbitrary
+tracial von Neumann algebra. Left and right multiplication
+give a perfect strategy. We will need such witnesses only
+for the positive cases. The negative bounds hold without
+the additional commutations.
+
+\begin{lemma}\label{l:gap}
+For disjoint c.e.\ sets $A,B$ there are polynomial-time
+uniform polynomial-size circuits for games $G_u$,
+using $u$ as shared fixed bits, with
+\[
+\begin{array}{rll}
+ u\in A &: &\text{a matrix witness},\\
+ u\notin A\cup B &: & \vt(G_u)\le1/2\text{ and a tracial witness},\\
+ u\in B &: &\vv(G_u)\le1/2 .
+\end{array}
+\]
+The lengths of random tapes, questions and answers
+can be taken to depend only on $|u|$ and to be
+polynomial in $|u|+1$.
+\end{lemma}
+
+\paragraph{Compression input.}
+We use the following precise parts of \cite{Lin}.
+For fixed $\alpha$ apply $\mathrm{Gapcompress}_{\alpha,8}$
+to a verifier $V$ to obtain $C[V]$. This is always a
+synchronous level-seven conditionally linear verifier,
+even before validity of $V$ is checked. Its sampler and
+decider take polylogarithmic time in the integer index
+$n$ for fixed code. If $V$ itself is a synchronous
+level-seven verifier with both times at most $n^\alpha$
+for all sufficiently large $n$, then, for all sufficiently
+large $n$, each of the following implications holds
+from $V(n)$ to $C[V](n)$:
+\begin{enumerate}
+\item a matrix witness gives a matrix witness, and a
+tracial witness gives a tracial witness,
+\item value at most $1/2$ gives value at most $1/2$
+in the same model, for each of $\ast,\co$.
+\end{enumerate}
+The choice of eight leaves the input level strictly
+smaller than the parameter as in the hypothesis of
+\cite[Theorem 6.5]{Lin}.
+
+Here are details of the witness interpretation. A witness
+is a perfect synchronous oracularizable strategy in the
+sense of \cite[Definition 3.15]{Lin}, with the trace
+vector and the same measurements in the two copies.
+Completeness returns a perfect oracularizable strategy.
+Every used question in the compressed sampler has
+positive diagonal weight. See the positive balance for
+answer reduction in \cite[Appendix B, before (145)]{Lin}
+and then anchoring and repetition, Pseudocode 11
+and Definition 9.1 there. Each retains that property.
+For the trivial games used below it holds as well.
+
+To see that the additional commutations survive, write
+a perfect oracularizable strategy in its defining tracial
+form $p(a,b\mid x,y)=\tau(S A_{x,a} S B_{y,b})$
+with $S\ge0$, $\tau(S^2)=1$. In the finite case
+use Schmidt coordinates. For an equal question
+the disagreement, multiplied by two, is
+\[
+  \sum_a\left(\|A_a S-S B_a\|_2^2+
+       \tau(S(A_a-A_a^2+B_a-B_a^2)S)\right).
+\]
+Thus $A_aS=SB_a$ and each effect is projective on
+the support of $S$, since these effects commute with
+$S^2$ by the equality and its adjoint. On that
+support the two lists agree. The algebraic commutations
+$[A_{x,a},B_{y,b}]=0$ on the supported pairs therefore
+give exactly the required ones there. Rejected products
+vanish by faithfulness on the support, using the
+trace weighted by $S^2$ on the generated algebra.
+In matrices an ordinary normalized trace on that corner
+now suffices. Unused questions can be assigned a
+deterministic outcome.
+
+\begin{proof}[Proof of Lemma~\ref{l:gap}]
+Use a fixed partial decision procedure $D$ for $A,B$.
+It returns $+$ on $A$, $-$ on $B$ and otherwise runs
+forever. We use two further searches, given an explicit
+finite game:
+\begin{enumerate}
+\item search for $\vt>1/2$ by finite-dimensional real
+quantifier elimination,
+\item search for nonexistence of a tracial witness.
+\end{enumerate}
+For the second, enumerate levels of the tracial moment
+problem with all the witness equations, including
+commutations on supported pairs. At level $r$ take words
+through length $2r$, impose normalization, cyclicity,
+adjoint symmetry, modulus at most one, positivity on
+squares through that length, and the equations inside
+all admitted words. Infeasibility is decidable by real
+quantifier elimination. If no level fails, take a diagonal
+limit. Left multiplication by each projection is a
+contraction in the tracial GNS space by idempotence
+and self-adjointness. Taking tracial weak closure with
+the null ideal removed gives a witness. This proves
+the assertion about the search.
+
+Define two constant-size synchronous games $+$ and $-$.
+One may sample $(x,y)=((s,0),(t,0))$ for independent
+uniform bits. This is a linear sampler, padded by
+zero registers to level seven as in \cite[Section 5.1]{Lin}.
+Use one effective answer bit. On the diagonal demand
+equal bits. Off the diagonal
+always accept for $+$, always reject for $-$. The former
+has a deterministic witness and the latter has value
+at most $1/2$ even without constraints on the players.
+
+Use one fixed verifier for all inputs, with disjoint
+sequences of indices distinguished by their odd parts.
+For an odd integer $m$ parse its binary expansion as
+$1\,0^h\,1\,u\,1$, allowing arbitrary $h\ge0$.
+For an index $n\ge1$ write $n=2^j m$ with $m$ odd.
+Use $+$ for invalid parsing and for index zero.
+For each valid $m$ abbreviate
+\[
+                         H_m=C[V](2m).
+\]
+The verifier $V$ at $n$ runs the following instructions.
+\begin{enumerate}
+\item Run $D(u)$ for $n$ steps. If there is a decision
+use the corresponding constant game.
+\item Otherwise simulate the two searches on $H_m$ for
+$n$ steps each, including expansion to an explicit
+game in the time allowed. If the first succeeds use
+$-$. If only the second succeeds use $+$.
+\item Otherwise use $C[V](2n)$.
+\end{enumerate}
+These are common choices of sampler and decider.
+The searches obtain the game from the code of the
+compressed verifier and its index. They may explore
+the entire finite computation tree of its sampler
+and its answer-tape reads, taking all continuations
+when an unexamined bit is read. For a given index
+these trees are finite by the time bounds.
+The second line never waits for completion of an
+unbounded computation.
+
+For clarity on the uniformity, as in \cite[Pseudocodes
+4, 6, 8]{Lin} use the recursion theorem to supply
+the verifier with its own code, here a constant string.
+The two components can be one program with a choice
+of port. Specializing the code is just substitution
+of its finite description in a fixed template.
+No value of $h$ is in the program. By the unconditional
+output and time clauses for compression, the last
+branch is a valid synchronous level-seven verifier
+with times polynomial in $\log(2+n)$ for fixed code
+and $\alpha$. The simulations of $n$ steps have
+time $O((1+n)^c)$ with absolute exponent independent
+of $\alpha$ (simulate a fixed number of bounded
+machines by a fixed universal interpreter). Computing
+the compression of the constant description costs
+a constant. Choose $\alpha$ larger than the fixed
+simulation exponents. The polylogarithmic term,
+even with exponent depending on $\alpha$, is then
+absorbed for sufficiently large $n$. All branches
+are level seven, since the branch depends only on
+the index.
+
+To match the sampling-size convention of
+\cite[Definition 6.4]{Lin}, one can pad every branch.
+Adjoin unused seed coordinates in the zeroth register
+on which both output maps vanish, giving total seed
+length of order $n^{c+2}$ bits for large $n$ (round
+up to a multiple of the field degree, retaining all
+original coordinates). On original coordinates ignore
+the extra inputs to later levels. The questions are
+the old questions with zeros appended. On unsampled
+labels use any synchronous extension. Thus the games
+on their supports, and in particular both witness
+and value implications, are unchanged. Reading and
+writing the padding takes linear time in the padded
+length and the common simulation fits in this bound.
+Choose $\alpha$ above the enlarged fixed exponents.
+Consequently the two implications of
+compression hold above one fixed threshold $n_0$.
+This argument does not require computing a threshold
+from the code of a verifier that contains that threshold.
+
+Take $h$ fixed large enough that $2m\ge n_0$ always.
+For $m$ encoding $u$, consider the sequence
+$n=2m,4m,8m,\ldots$. The first occurrence of a constant
+game at some $n$, if there is one, propagates back to
+$H_m$. Indeed apply compression at $n$, then use the
+third branch at $n/2$ if $n>2m$, and continue.
+A $+$ gives a matrix witness for $H_m$, a $-$ gives
+commuting value at most $1/2$. The first constant
+game cannot come from the second line. A $-$ there
+would contradict the success of the first search,
+and a $+$ would contradict the success of the second.
+If $D$ halts, the first constant game therefore has
+its sign. Otherwise neither search ever succeeds,
+so $H_m$ has a tracial witness and $\vt(H_m)\le1/2$.
+
+Take $G_u=H_m$. Its index has length $O(1+|u|)$,
+hence the compressed verifier runs in polynomial
+time in $1+|u|$. One fixed polynomial bound suffices
+since the code and padding are fixed. The sampling
+algorithm of \cite[Definition 6.4 and p.~59]{Lin}
+uses a uniform seed. Unroll sampler and decider to
+Boolean circuits, leaving $u$ as input wires.
+Pad seeds, encode questions injectively with lengths,
+and represent answers by the bounded tape portions
+readable by the decider, encoding an earlier tape
+end if necessary. Spare answer patterns can decode
+to a fixed legal answer. These changes preserve
+witnesses by choosing representatives and preserve
+the values by merging answer fibres. This proves
+the lemma.
+\end{proof}
+
+\section{Sorting over arbitrary traces}
+
+We now pass from circuits describing a possibly
+exponential game to explicitly listed equations.
+This step must preserve \emph{both} columns
+simultaneously. We record the needed extensions
+of the companion sorting proof \cite{Sort}.
+
+\begin{lemma}\label{l:round}
+The two repairs of \cite[Section 3, Lemma 3.1]{Sort}
+hold in arbitrary tracial von Neumann algebras.
+For $r$ approximate Pauli pairs of signs with trace
+$2$-norm errors at most $\delta$, one may move to
+a corner of a finite matrix amplification to obtain
+the standard $r$ pairs with a common multiplicity
+algebra. Other bounded-length equations on projections
+incur at most $O(r^2\delta)$ additional error when
+$r^2\delta$ is small. For $r$ almost commuting
+projections the repair to commuting projections
+with this error can be done in the original algebra.
+In matrices the first repair still produces matrices.
+\end{lemma}
+\begin{proof}
+As in the companion, write $f(g)$ for the given
+ordered words of signs representing the signed Pauli
+group or the elementary abelian group respectively.
+Interchanging letters gives multiplicative errors
+at most $C r^2\delta$. Use the isometry
+\[
+     J=|G|^{-1/2}\sum_{g\in G}|g\rangle f(g)
+             \quad\text{over }\cM,
+\]
+with the trace on the amplification the ordinary
+matrix trace times $\tau$. Thus $P=JJ^*$ has trace
+one. For right translations $U_h|g\rangle=|gh^{-1}\rangle$,
+$\|U_hJ-J f(h)\|_2\le C r^2\delta$.
+Average $P$ over these translations and round at
+$1/2$ to obtain an invariant $Q$ with
+$\|P-Q\|_2\le C' r^2\delta$. Its trace differs
+from one by at most $\|P-Q\|_2^2$, by the trace
+inequality for projections. In the signed case
+the central negative sign acts by minus identity
+on $Q$ because it does so on $P$. Thus the commuting
+$Z$ signs have joint spectral projections identified
+by the $X$ signs, giving the required matrix factor
+with normalized corner trace. Compress each other
+$JXJ^*$ to $Q$ and round. Both changes cost
+$O(r^2\delta)$ for projections by the idempotence
+estimate. Telescoping gives the conclusion in the
+new normalized trace.
+
+In the abelian case we need a projection $Q'$ equivalent
+to $P$ and commuting with all translations, with
+$\|Q'-Q\|_2\le\|P-Q\|_2$. Here are the details
+when there is a center. Decompose $Q$ by the joint
+eigenprojections of the translations. Match
+subprojections of these pieces to subprojections of
+$P$ by a maximal orthogonal family of partial isometries.
+Such a family exists by the maximality principle,
+using strong sums. The unmatched part of $P$ has
+central support $z$ disjoint from every unmatched piece
+of $Q$. Otherwise a nonzero cross corner gives another
+partial isometry by polar decomposition. Indeed the
+central support of $p$ is the projection on the closure
+of $\mathcal N p\cH$ in a faithful representation
+of the amplified algebra $\mathcal N$.
+
+On $1-z$ trim $Q$ to the matched pieces. On $z$
+keep $Q$ and match the remaining part of $P$ to
+pieces of $I-Q$ in the same way, adjoining those
+pieces. This last matching exhausts the remainder
+of $P$. If not, on the central support of its final
+remainder all of $I-Q$ as well as $Q$ would have
+been matched to a proper subprojection of $P$ there,
+contrary to faithfulness of the finite trace.
+Thus $Q'$ commutes with the translations and
+is equivalent to $P$. The trace changed by addition
+on $z$ and subtraction on $1-z$ is bounded on each
+cut by the corresponding squared distance of $P,Q$,
+as claimed. Extend the polar part of $Q'J$ to an
+isometry onto $Q'$. This is possible by the same
+matching argument since the two kernel projections
+have equal traces on every central cut. The change
+from $J$ has $2$-norm $O(r^2\delta)$ by
+$|\sqrt x-1|\le|x-1|$ and $\|J^*Q'J-I\|_2
+\le\|Q'-P\|_2$. Transport the exact commuting signs
+back along this isometry. For large errors any
+commuting family suffices.
+\end{proof}
+
+\paragraph{Two more trace facts.}
+The sorting inequality \cite[Lemma 2.1]{Sort}
+for three colours applies unchanged to two colours
+by the same proof. It also holds over any tracial
+von Neumann algebra. The path argument uses only
+products of projections and trace Cauchy--Schwarz.
+The elimination of large label counts uses the
+spectral cut $\mathbf1_{[0,2N_q]}(D_q)$ on the
+operator count of label $q$. All shell estimates
+are finite sums of trace inequalities, and the
+final repair uses spectral rounding and successive
+compression. At error zero one may apply those same
+estimates with arbitrarily small positive upper
+bounds. The final clipped operators depend only
+on the data, hence have zero defects and give
+exact partitions. This avoids a compactness
+assumption in a fixed infinite algebra.
+
+For two partitions $(P_a),(Q_a)$ indexed by
+bit strings, let $P^{(h)},Q^{(h)}$ be their
+yes projections at bit $h$. Then
+\begin{equation}\label{e:joint}
+ \left(\sum_a\|P_a-Q_a\|_1\right)^2
+ \le2\sum_a\|P_a-Q_a\|_2^2
+ \le4\sum_h\|P^{(h)}-Q^{(h)}\|_2^2 .
+\end{equation}
+For the first bound $\supp|P_a-Q_a|\le P_a\vee Q_a$
+has trace at most $\tau(P_a)+\tau(Q_a)$, by polar
+decomposition of $(I-P_a)Q_a$. Use Cauchy--Schwarz.
+For the second count the nonnegative overlaps
+$\tau(P_aQ_b)$ for $a\ne b$ with their Hamming
+multiplicities. A sum of overlaps over \emph{any}
+set of answer pairs changes by at most the sum of
+the two trace-norm changes in the first expression,
+since at one endpoint the relevant other projections
+sum to a contraction.
+
+\section{A circuit with long answers}
+
+\begin{proposition}\label{p:compiler}
+Given sampler and decision circuits of total size
+$s$ including input and output lengths, with optional
+fixed input wires, one can produce in polynomial time
+a polynomial list of projection equations of bounded
+size apiece. In either model, a witness gives an
+exact solution after finite amplification. From a
+solution to error $\delta$ one obtains a strategy in
+the same model with loss at most
+\[
+                           p(s+1)\delta^{1/8}
+\]
+for a fixed polynomial $p$. The construction works
+before the fixed input wires are specialized to bits.
+\end{proposition}
+
+\begin{proof}
+Use rows indexed by a random tape and one bit for
+the side of the game. Write $i$ for the row, $\bar i$
+for its partner and $q_i$ for the question computed
+for that row. Let $N=2^r$ be the number of rows.
+Use $r$ Pauli pairs for row addresses. Represent
+each column by a projection commuting with all
+the $Z$ signs. Row flips are conjugation by $X$ signs.
+Take signs to be twice a projection minus identity.
+The averaged squared norm over rows is the squared
+trace norm of order two for a diagonal column.
+All exchanges below use bounded-degree equations
+with a fixed finite coefficient set.
+
+We describe the equations and the rounding that
+analyzes them. Write $O_s(d)$ for $d$ times a
+fixed polynomial in $1+s$ which may increase.
+In any model of error $\delta$, make the row
+factor exact by Lemma~\ref{l:round} and compress
+columns to their row diagonals and round at
+$1/2$. The squared cost of deleting off-diagonals
+is bounded by the sum of squared commutator errors
+with the $Z$ signs. Thus the new equation errors
+are $O_s(\delta)$. If $\delta$ is too large for
+Lemma~\ref{l:round} the proposition follows trivially
+by increasing $p$.
+
+\paragraph{Computing and checking the two answers.}
+Compute the two questions from the random tape
+using the sampler circuit and the fixed wires.
+Supply an answer column per answer bit, with its
+partner copy by conjugation. Evaluate the verifier
+on the two questions and the two sets of answer bits
+in the correct order, using the side bit, and require
+acceptance. Impose pairwise commutations on the
+Boolean computation including both sets of answer
+bits in each row. Use AND and NOT equations with
+one projection per wire. Thus all the gates use
+finitely many patterns. In an exact witness this
+commuting computation is allowed by the support
+condition, even if different questions at unrelated
+rows have noncommuting answers.
+
+For soundness, within each tape take the answer
+bits from the two original rows in their common
+multiplicity algebra. Their mutual commutators are
+small in root mean square by the flip and commutation
+equations. Round these two lists \emph{together}
+to commuting projections with the computation
+wires in a designated orientation, using
+Lemma~\ref{l:round}. Use the row and fixed input
+bits as the prescribed scalars in that row.
+This costs $O_s(\delta)$ in root mean square by
+bounding the mean of the squared maximum error by
+the sum of the mean squares. The rounded answer
+partition on each row will be denoted by $P_{i,a}$,
+with bit projections $P_i^{(h)}$. In the joint
+Boolean algebra a wrong computation violates at
+least one gate. Each failed gate has squared error
+one there. Thus after replacing the question
+labels by their true deterministic values the
+partitions satisfy
+\begin{equation}\label{e:loss}
+ \EE_{\rm tape}\sum_{(a,b)\ {\rm rejected}}
+             \tau(P_{i,a}P_{\bar i,b})=O_s(\delta^2),
+\end{equation}
+where $i$ denotes the first side. Similarly the
+computed question columns on each side differ
+from the true ones by $O_s(\delta)$ in root mean
+square. One may impose the full computation in
+both orientations. The estimate needs just one
+orientation per tape, while the question computation
+on each row is deterministic.
+
+\paragraph{Testing repetitions of questions.}
+For each answer bit separately use the routing
+and dyadic comparisons of \cite[Section 4]{Sort},
+taking the label to be the question and the colour
+to be that single bit. The input columns are the
+computed question and the corresponding supplied
+answer bit. A switch layer on pairs differing at
+one address bit has a projection $B$ equal on
+both rows of each pair, commuting with the local
+input columns. For each column $A$ require
+\[
+                 A'=B A+(I-B)\bar A .
+\]
+There are $2r-1$ layers in the order
+$0,\ldots,r-1,r-2,\ldots,0$, sufficient for any
+permutation by alternating edge colours on the
+bipartite cycles of the initial and final pairs.
+Require each layer's label and colour bits to
+commute within a row. At the end compare labels
+at all forward displacements $2^j$ without wrap,
+requiring nondecrease and equal colours for equal
+labels. Conjugation by successive controlled bit
+flips, highest first when implementing addition
+to an address, realizes these comparisons with
+polynomially many columns. Use the commuting
+Boolean masks of \cite[Section 3]{Sort} and require
+both colours to commute with the two labels and
+comparison wires. The two colours in a comparison
+need not commute with each other.
+
+We recall how the polynomial loss enters this use
+of the sorting estimate. Each intermediate column
+group has a joint rounding at cost $O_s(\delta)$
+by Lemma~\ref{l:round}. To check a switch, first
+identify its two projections in a pair and round
+the inputs inside its two blocks. Then the sum
+over the two rows of the joint projection for
+each label and colour is unchanged exactly.
+Return to the chosen layer roundings by
+\eqref{e:joint}. This gives total $1$-norm change,
+summed over the label-colour counts and divided
+by $N$, of order $O_s(\delta)$ across all layers.
+Use the deterministic questions and $P_i^{(h)}$
+at the initial layer. For each dyadic comparison,
+jointly round the labels and masks, then the
+colour on each side in their common spectral
+blocks. The bad overlap is the probability of
+strict inversion plus the squared distance of
+the two bit projections on equality blocks,
+with wrap excluded. These terms are
+$O_s(\delta^2)$ on this rounding. Restore the
+fixed final rounding by \eqref{e:joint}, at
+cost $O_s(\delta)$. These are the switch and
+comparison estimates of \cite[Section 4]{Sort}.
+All bounds in the block repairs use relative
+trace weights of the blocks. No factor depends
+on the minimum nonzero block weight.
+
+The true multiplicities $N_q$ of questions are
+therefore correct up to $O_s(\delta)$ in the
+normalized sum of absolute trace norms used in
+that paper. They are used in the proof only.
+The total normalized bad overlap at the dyadic
+displacements is of this order as well. By the
+sorting inequality and the count comparison
+back to the initial layer, there are projections
+$R_{q,h}$ with
+\[
+   \frac1N\sum_q\left\|\sum_{i:q_i=q}P_i^{(h)}
+                           -N_q R_{q,h}\right\|_1
+                              =O_s(\delta^{1/4}).
+\]
+Pairing with $I-2R_{q,h}$ gives
+\begin{equation}\label{e:bits}
+       \EE_i\sum_h\|P_i^{(h)}-R_{q_i,h}\|_2^2
+                              =O_s(\delta^{1/4}).
+\end{equation}
+No consistency between the different bitwise
+sorting permutations was required.
+
+\paragraph{One whole measurement per question.}
+The projections $R_{q,h}$ for different $h$ need
+not commute. Select one occurrence $i(q)$ of each
+used question minimizing the sum of the squared
+errors in \eqref{e:bits} relative to its $R_{q,h}$.
+The average squared disagreement with the bit
+projections at the selected occurrence is
+$O_s(\delta^{1/4})$ by the two-term squared
+triangle inequality. Thus, by \eqref{e:joint},
+\[
+      \EE_i\sum_a\|P_{i,a}-P_{i(q_i),a}\|_1
+                                        =O_s(\delta^{1/8}).
+\]
+Use the selected whole partitions in the tracial
+strategy by left and right multiplication, or
+maximally entangled play with transposes in matrices.
+By \eqref{e:loss} and the overlap estimate following
+\eqref{e:joint}, this strategy has the claimed loss.
+The selected partitions need not commute on a
+supported pair for this direction of the proof.
+
+Conversely a witness gives an exact solution by
+using the row factor, evaluating all Boolean circuits
+on commuting data, and sorting by deterministic
+permutations. The labels at each stage are scalar
+on each row. Equal labels carry identical answer
+bits. All equations have zero error. The row and
+circuit descriptions use polynomially many gates,
+layers, comparisons and commutator equations.
+This proves the proposition.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+Apply Proposition~\ref{p:compiler} to the games of
+Lemma~\ref{l:gap} at each input length. The fixed
+wires are specialized only after writing the
+equations. A loss at least $1/2$ implies the stated
+inverse polynomial gap in each relevant model.
+For positive contractions round at $1/2$ at cost
+at most twice the idempotence error. Changing each
+bounded word by telescoping costs a fixed multiple
+of this error, as needed.
+\end{proof}
+
+\paragraph{Checks and dependencies.}
+The finite check \path{three_tests_check.py} covers
+index chains and the three possible propagations,
+and tests the projection inequalities and selection
+step using noncommuting rational matrices. The
+recursion uses the compression theorem of Lin.
+The quantitative estimates for sorting rows by
+one colour bit are proved in the companion.
+
+\paragraph{Earlier results.}
+For an earlier simultaneous construction and its use for Bell
+scores, see \href{https://github.com/devinokeefe/information-theory/tree/main/papers/joint-values-of-nonlocal-games}{\emph{Joint values of nonlocal games and pairs of norms in free group algebras}}
+in \texttt{devinokeefe/information-theory}, Theorems~2.1 and~4.1.
+We give the details of the two searches in a single compression
+recursion and the subsequent conversion to equations.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Lin} J. Lin, $\mathrm{MIP}^{\co}=\mathrm{coRE}$,
+\href{https://arxiv.org/abs/2510.07162v1}{arXiv:2510.07162v1},
+especially Theorem 6.5, Sections 6.3--6.4 and Appendix B.
+\bibitem{Sort} Companion \path{../arithmetic/sorting.tex},
+\emph{Sorting projection data without listing the rows}.
+\end{thebibliography}
+\end{document}

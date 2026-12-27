@@ -1,0 +1,897 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.02in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,xcolor}
+\usepackage[colorlinks=true,allcolors=blue!52!black]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle #1|}
+\newcommand{\defect}{\mathfrak d}
+\newcommand{\Csum}{C_{\mathrm{sum}}}
+\newcommand{\half}{\tfrac12}
+\title{A fixed deterministic interference channel\\
+with noncomputable sum capacity}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-2em}
+\begin{abstract}
+Three independent senders share entanglement. Each receiver wants
+just its own message. For one finite deterministic memoryless
+classical channel, the maximum of the sum of the three Shannon rates
+has the Turing degree of the halting set. In fact the possible degrees
+are exactly the computably enumerable degrees. A direct weighting
+of the dedicated links in the earlier game channel fails for every
+game of value strictly between zero and one. We instead let the
+number of distinguishable symbols at the third output depend on a
+local answer and on a consistency test. A conditional entropy
+inequality prices the answer, and a neutral copy of each question
+controls the error of the test. The converse allows arbitrary
+block measurements.
+\end{abstract}
+
+\section{The scalar problem}
+
+The channel is a fixed map of finite sets with three inputs and
+three outputs, used independently at every position. Each sender
+has its own independent uniform message. Before seeing their messages
+the senders share an arbitrary finite-dimensional state, with no
+dimension bound as a function of block length. Each measures locally
+as a function of its message to produce a whole input word. There is
+no communication, feedback, common message, external state or receiver
+assistance. Each receiver estimates its own message from its own word.
+We take the closed region for vanishing average probability of any
+error. Its maximum sum rate in bits per use is $\Csum$. In proofs
+$\log$ and entropies use nats unless a base is indicated.
+
+\begin{theorem}\label{main}
+There exists one such channel for which $\Csum$ has degree
+$\mathbf 0'$. More generally every computably enumerable degree
+occurs, and no other degree occurs. It suffices to let only the first
+two senders share entanglement. The third sender can be independent.
+\end{theorem}
+
+Here the degree of a real refers to computing approximations to
+arbitrary prescribed precision. The assertion holds for the same
+channel whether or not the third sender may share the state.
+In the construction the first two outputs are noiseless labels.
+The third receiver sees a size and one letter in an alphabet of
+that size. The sizes are $1,K,K+1$ for a single fixed integer $K$.
+For integers $m,n,A,B$ with $m,n,B>0$ and a real $y$ from the
+weighted projection construction of \cite{G}, the answer is
+\begin{equation}\label{answer}
+                 \Csum=\log_2\!\big(m(Kn+A+By)\big).
+\end{equation}
+The real $y$ appears only in the proof. All entries of the channel
+are specified by finite sets, integer sizes and a Boolean test.
+The existence proof allows large fixed constants and gives no
+small-alphabet estimate.
+
+The distinction from \cite{I} matters. That paper fixes both
+dedicated rates at their individual maxima. Section~\ref{tilt}
+proves that no finite positive weights on those rates enforce that
+corner for a nontrivial binary erasure game channel. The new channel
+changes the test and the output alphabet. We do not identify the
+sum capacity of the particular Boolean predicate in \cite{I}.
+
+\section{A coding identity and the failure of finite weights}\label{tilt}
+
+Let the first two inputs be $(x,a),(j,b)$ with dedicated outputs
+$x,j$. Fix a positive integer $d(x,a,j,b)$ in a finite set
+$\mathcal D$. The third input is a tuple $s\in\prod_{r\in\mathcal D}[r]$,
+where $[r]=\{1,\ldots,r\}$, and the third output is $(d,s_d)$.
+We call this the size channel. A single experiment consists of a
+pure bipartite state on $A_0 B_0$ and two local POVMs with outcomes
+$(X,a),(J,b)$. In a conditional entropy the other laboratory is
+retained \emph{before} its measurement.
+
+\begin{lemma}\label{coding}
+The region in nats is the closure of the union of the nonnegative
+boxes bounded coordinatewise by
+\[
+       H(X\mid B_0),\qquad H(J\mid A_0),\qquad \E\log d .
+\]
+\end{lemma}
+\begin{proof}
+This is the variable-alphabet form of \cite[Theorem 2.1]{M}.
+For completeness, purify the marginal of senders one and two
+at the second laboratory, which ignores the purification.
+For a block of length $l$, the first message $U$ is independent
+of $B_0$ before its measurement, so
+\[
+ I(U:X^l)\le I(U:X^l B_0)=I(U:X^l\mid B_0)
+ \le H(X^l\mid B_0)\le\sum_i H(X_i\mid B_0).
+\]
+Use nonnegativity of conditional entropy with a classical target
+and strong subadditivity. The second bound is identical with the
+roles exchanged. The size word is independent of the third
+message by no-signalling. Given this word the third output admits
+at most $\prod_i d_i$ possibilities, even with entanglement at
+sender three. Fano's inequality now gives the converse. At each
+position use the POVMs averaged over independent messages, retaining
+only that position. A uniform common index obtained by measuring
+both halves of an auxiliary maximally entangled pair realizes the
+mean triple, since the unmeasured side carries an orthogonal index
+flag. All rate remainders vanish by the finite output bounds.
+
+Here are details of the reverse direction. For an ensemble
+$\sigma_{XB_0}$ of one measurement and rate $r<H(X\mid B_0)$,
+bin the $l$-letter outcomes into $M=\lfloor e^{lr}\rfloor$ bins
+so that the bin and $B_0^l$ are within $o(1)$ in trace norm of
+the uniform product. For $M=1$ this is automatic. To see the
+claim, delete eigenvalues above $e^{-l(H(XB_0)-\eta)}$ from
+$\sigma^{\otimes l}$ and compress the quantum system to the
+spectrum of its original marginal above $e^{-l(H(B_0)+\eta)}$.
+The spectral law of large numbers and the pure-state projection
+bound give trace norm error $o(1)$. For the remaining classical
+blocks $W_x$ and independent uniform bins $f(x)$, the expected
+sum of squared Hilbert--Schmidt norms of the deviations
+$\sum_x(1_{f(x)=u}-1/M)W_x$ is
+$(1-1/M)\sum_x\Tr W_x^2\le e^{-l(H(XB_0)-\eta)}$.
+Taking the square root after multiplying by
+$M e^{l(H(B_0)+\eta)}$ bounds the expected sum of trace norms.
+Choose $2\eta<H(X\mid B_0)-r$ and restore the discarded parts.
+
+Implement the full local measurement coherently, retaining the
+extra answers. Its branches $\phi_u$ projected onto the bins
+purify the unnormalized bin states. By Uhlmann's theorem local
+isometries $U_u$ satisfy
+$\sum_u\|\phi_u-M^{-1/2}U_u\psi^{\otimes l}\|^2=o(1)$,
+since the optimized sum of overlaps is the root fidelity of the
+two block states just compared. Acting by $U_u$ for message $u$
+and reading the outcome thus gives a reliable bin decoder and,
+averaged over messages, reproduces the original full ensemble
+against the entire unmeasured laboratory in trace norm up to
+$o(1)$. This follows by expanding the difference of pure
+densities and applying Cauchy--Schwarz. Do this on both sides.
+Replacing the averaged encoders one at a time and using trace
+norm contraction gives the original product law of both outcome
+words up to $o(1)$ in total variation. No-signalling preserves
+each decoder's error.
+
+For sender three use independent uniform tuples at each position
+of each random codeword. Given the size word, a competing codeword
+matches with probability $\prod_i d_i^{-1}$. The law of large
+numbers, a union bound at any rate below $\E\log d$, and the
+preceding total variation estimate finish the proof. Zero
+targets may always use singleton codes.
+\end{proof}
+
+\begin{proposition}\label{obstruction}
+In the original channel $d=2$ on a win and $1$ otherwise,
+let the independent uniform game have tensor value $0<\omega<1$.
+For every fixed finite $u,v\ge0$, the supremum of
+$uR_1+vR_2+R_3$ strictly exceeds the value at the full-rate
+corner. In fact the third rate can increase by order $t$ at
+loss $O(t^2\log(1/t))$ on each dedicated link as $t\downarrow0$.
+\end{proposition}
+\begin{proof}
+Use a pure projective strategy of score $p$ arbitrarily close
+to $\omega$, dilating locally if needed. Let $V_{xj}$ be the
+projection onto winning answer pairs on its state space, and
+let $n,m$ count the questions. Share the normalized vector
+\[
+ \frac{1}{\sqrt{nm D_t}}\sum_{x,j}\ket{x}\ket{j}
+           (I+tV_{xj})\psi,\qquad D_t=1+(2t+t^2)p .
+\]
+The first label register belongs to Alice and the second to Bob.
+They read the labels and perform the original local measurements.
+The win probability becomes
+\[
+      \frac{(1+t)^2p}{D_t}
+        =p+\frac{(2t+t^2)p(1-p)}{D_t}.
+\]
+For Alice's entropy, keep her unmeasured strategy space as
+additional side information after reading only $x$. The
+conditional states on the enlarged other side are then pure.
+The label distribution differs from uniform by relative errors
+$O(t)$, hence its entropy loss is $O(t^2)$ by Taylor expansion.
+The average of the conditional pure states has rank at most $n$
+and overlap $1-O(t^2)$ with
+$m^{-1/2}\sum_j\ket{j}\psi$ in squared fidelity. Indeed each
+unnormalized vector before its individual normalization differs
+from this unit vector by at most $t$. Its entropy is at most
+$h_2(q)+q\log(n-1)$ for $q=1-\lambda_{\max}=O(t^2)$,
+where $h_2$ is binary entropy in nats. For $n=1$ the loss is
+zero. Strong subadditivity gives the claimed lower bound on
+$H(X\mid B_0)$, and interchanging the laboratories gives the
+other bound. The constants are independent of strategy dimension.
+Take $p>\omega-t^2$ and apply Lemma~\ref{coding}. The gain
+dominates both weighted losses for small $t$.
+\end{proof}
+
+\section{From a weighted projection bound to a forbidden list}\label{input}
+
+We state exactly the mathematical input from the earlier work.
+For $S\ge0$ with $\Tr S^2=1$ put $\varphi(T)=\Tr S^2T$,
+$\|T\|_\varphi=\|TS\|_2$ with ordinary Hilbert--Schmidt norm.
+Use $\tau$ for normalized matrix trace.
+
+\paragraph{Weighted input.}
+There are finitely many projections $F_i$, rational affine rows
+$r(F)=0$, conflicts $F_iF_j=0$, and a rational affine
+self-adjoint expression $R(F)$ with
+\begin{align}
+ \varphi(R)&\le y+C\defect^2,\label{weighted}\\
+ \defect^2&=\sum_i\|[S,F_i]\|_2^2+
+       \sum_r\|r(F)S\|_2^2+
+       \sum_{i,j\ \mathrm{in\ conflict}}\|F_iF_j S\|_2^2,\nonumber
+\end{align}
+counting both orders of each conflict. There are tracial matrix
+models with $\defect\to0$ and $\tau(R)\to y$.
+Here $y$ can have degree $\mathbf0'$ or any prescribed nonzero
+c.e.\ degree. This is the intermediate conclusion of
+\cite[Proposition 4.3 and the first part of the proof of
+Proposition 5.1, before conversion to two players]{G},
+with the choice of the enumerated set in its Corollary 7.1.
+The clock pays the digits of that set at computable separated
+positions. Replacing its halting query by a program waiting for
+enumeration changes the computable delays, while retaining the
+same bounds. In particular we use the estimate for \emph{all}
+density matrices with the commutator cost. Knowing the numerical
+value of a free game alone would not supply this input.
+Section~\ref{audit} specifies the audit boundary.
+
+\begin{lemma}[Scalar reward in near-optimal trace models]\label{scalar}
+In the preceding tracial models $\|R-yI\|_{2,\tau}\to0$.
+\end{lemma}
+\begin{proof}
+Write $T=R-\tau(R)I$ and $v=\tau(T^2)$. All operator norms
+of $T$ are bounded by a fixed constant. In dimension $q$ take
+$S=(I+tT)/\sqrt{q(1+t^2v)}$ for small positive fixed $t$.
+The reward exceeds or equals $\tau(R)+tv$ for all sufficiently
+small $t$, since the increment is
+$(2tv+t^2\tau(T^3))/(1+t^2v)$.
+The row and conflict errors squared are at most a fixed multiple
+of their tracial values. The new commutator sum is $O(t^2v)$
+by $\|[T,F_i]\|_{2,\tau}\le2\sqrt v$. Choose $t$ small enough
+to absorb this last cost into $tv/2$ in \eqref{weighted}.
+Taking limits forces $v\to0$.
+\end{proof}
+
+A list of tests uses $m$ questions, with a projective partition
+$(Q_{ja})_a$ for each. A forbidden pair consists of two specified
+outcomes, possibly from the same partition. Include both orders
+and all unequal outcomes of each identical question. Let
+\[
+  e_S(Q)=\sum_{j,a}\|[S,Q_{ja}]\|_2^2+
+     \sum_{(i,a;j,b)\ \mathrm{forbidden}}\|Q_{jb}Q_{ia} S\|_2^2.
+\]
+
+\begin{lemma}\label{list}
+There is such a list and a sum $U$ of specified outcomes,
+with repetitions allowed, for which
+\begin{equation}\label{listbound}
+     \varphi(U)\le u_*+C_0 e_S(Q),\qquad u_*=A+By
+\end{equation}
+with integers $A,B$, $B>0$. In tracial matrix models one can
+have simultaneously $e_S(Q)\to0$ and
+$\|U-u_*I\|_{2,\tau}\to0$.
+\end{lemma}
+\begin{proof}
+We give the weighted error argument for the signed-row construction
+of Duman \cite[pp.~19--21]{D}. Represent each $F_i$ by a binary
+question. Clear denominators in $R$ and replace negative copies
+by complements, adjusting the constant. Thus $U=A I+B R$.
+It remains to impose the rows using only forbidden pairs.
+
+Put $\epsilon=\sqrt{e_S(Q)}$. Write $L\simeq M$ when
+$\|(L-M)S\|_2=O(\epsilon)$ for fixed expressions in the named
+projections. Such expressions have bounded operator norm and
+commutators $O(\epsilon)$ with $S$ by the product rule. Hence
+$\simeq$ respects adjoints and fixed sums and products, by
+commuting $S$ past the right factor. All constants here depend
+only on the finite construction.
+
+Containment in a sum of outcomes of one question is imposed by
+forbidding each complementary outcome. It gives
+$(I-\sum Q)P\simeq0$ for the contained projection $P$.
+Two opposite containments give equality up to $\simeq$ by
+taking adjoints. To name a disjoint sum introduce a partition
+with the indicated pieces and a remainder, identifying the
+pieces and their sum by these tests. A common refinement with
+the indicated marginals enforces commutation and names joint
+products, since multiplication of its marginal sums gives the
+corresponding cells. One may use arbitrary finite partition sizes.
+In particular commuting signs, their products and parity equations
+can be imposed by joint partitions with the wrong cells omitted.
+All these statements hold up to $\simeq$ by the same operations,
+and hold exactly on ideal witnesses.
+
+Take $k\ge1$ auxiliary sign pairs $X_i,Z_i$, each pair
+anticommuting, distinct pairs commuting, and all commuting with
+the original projections. For each pair use a magic square of
+signs with commuting rows and columns, row products $I$, and
+column products $I,I,-I$. If its top left square has rows
+$(a,b),(c,d)$, take $b=X_i,c=Z_i$. The remaining entries
+give $abcd\simeq-acbd$, hence $bc\simeq-cb$. Conversely the
+real Pauli flip and diagonal signs on one qubit as $b,c$, and
+a second pair on a separate qubit as $a,d$, give this square
+exactly. Use independent auxiliary factors for the pairs.
+
+Clear a row's denominators, pad both signs of the sum with zeros
+to $2^{k-1}$ terms each, taking $k$ large enough for all rows.
+With $w\in\{0,1\}^k$ write the row as
+$L=\sum_w(-1)^{w_1}B_w$, where $B_w$ is an original projection,
+$I$ or $0$. Name the joint $Z$-cells $E_w$ with eigenvalues
+$(-1)^{w_i}$ and the joint $X$-cells $P_s$ indexed in the same
+way. Write $e=(1,0,\ldots,0)$. Name
+$D=\sum_w E_w B_w$ by commuting products and a disjoint sum.
+For each row require a fresh projection $G$ with
+$P_e\le G$, $G P_0=0$, $[G,D]=0$. Thus $P_0DP_e\simeq0$.
+On exact models where this triple product vanishes, take $G$
+onto the span of the ranges of $P_e$ and $DP_e$.
+This space reduces $D$ and is orthogonal to $P_0$.
+
+Here is the quantitative recovery. Put $Z^s=\prod_i Z_i^{s_i}$
+in fixed order. Conjugation by $Z^s$ shifts the $X$-cells by $s$
+and fixes $D$ up to $\simeq$. Thus $P_sDP_{s+e}\simeq0$ for
+every $s$. For $X^w=\prod_i X_i^{w_i}$, one has
+$E_w\simeq X^w E_0(X^w)^*$ and
+$P_s X^w\simeq(-1)^{s\cdot w}P_s$. Consequently
+\[
+ P_s D P_{s+e}\simeq P_s E_0 P_{s+e} L
+           \simeq 2^{-k}P_s Z^e L .
+\]
+For the last equality expand $E_0\simeq2^{-k}\sum_v Z^v$,
+of which only $v=e$ survives between these cells.
+Sum in $s$ and multiply by $Z^e$ to get $L\simeq0$.
+The original conflicts are forbidden directly. This proves
+\eqref{listbound} by \eqref{weighted} without a loss of power.
+
+For completeness, take the tracial ultraproduct of the witnessing
+matrix sequence of Lemma~\ref{scalar}, where all original
+relations hold exactly. Amplify by the indicated finite Pauli
+factors. The same computation now gives the exact zero triple
+products. The range projections used for $G$ belong to the
+finite von Neumann algebra by spectral calculus. Each finite
+partition lifts to matrix partitions: round self-adjoint lifts
+at $1/2$, successively compress to the unused complement and use
+the remainder last. In the quotient every step has the prescribed
+image, since vanishing idempotence error in trace norm $2$
+implies vanishing rounding error. Choose a subsequence for the
+finitely many defects and the scalar reward. This proves the
+simultaneous assertion.
+\end{proof}
+
+\section{The size channel and the sharp upper bound}\label{upper}
+
+Use Lemma~\ref{list}. Bob has the $m$ questions as labels.
+Alice has one \emph{neutral} copy of each question, and one
+\emph{paid} copy for each summand of $U$. Thus she has $n$
+labels. Write $i(x)$ for the underlying question. Answers
+use the corresponding partitions. On a paid copy let $c(x,a)$
+be one on the designated outcome and zero elsewhere. Set
+$c=0$ on neutral copies. Take $K\ge2$, put $w_{xa}=1+c(x,a)/K$,
+and set
+\begin{equation}\label{channel}
+ d(x,a,j,b)=
+ \begin{cases}
+  1 &\text{if }(i(x),a;j,b)\text{ is forbidden},\\
+  K+c(x,a)&\text{otherwise}.
+ \end{cases}
+\end{equation}
+The same forbidden list applies to every copy. In particular a
+paid answer is checked against the corresponding Bob partition.
+Define
+\[
+         Z=n+u_*/K,\qquad n\le Z\le 2n .
+\]
+The bounds follow from the witnessing limit in Lemma~\ref{list}.
+
+\begin{theorem}\label{transfer}
+For every sufficiently large fixed $K$ the supremum in
+Lemma~\ref{coding} of the sum in nats equals $\log(mKZ)$.
+\end{theorem}
+
+\subsection{Two estimates on a single experiment}
+
+Use an arbitrary experiment of Lemma~\ref{coding} with vector
+$\psi$. Write $\rho=S^2$ for Bob's density matrix and
+$\sigma_{xa}$ for his unnormalized state after Alice obtains
+$(x,a)$, so $\sigma_x=\sum_a\sigma_{xa}$ and
+$\sum_x\sigma_x=\rho$. Define
+\[
+   D_B=\log m-H(J\mid A_0),\qquad
+   F=\Pr\{\text{forbidden pair in the actual experiment}\}.
+\]
+For positive operators define the unnormalized divergence by
+\[
+  D_+(T\Vert L)=\Tr T(\log T-\log L)-\Tr T+\Tr L
+\]
+on supported pairs, and $+\infty$ otherwise. We use
+$D_+(T\Vert L)\ge\|\sqrt T-\sqrt L\|_2^2$.
+This follows by expanding in the two eigenbases and using
+$r\log(r/s)-r+s\ge(\sqrt r-\sqrt s)^2$.
+Let
+\[
+        D_N=\sum_{x\ \mathrm{neutral}}
+                  D_+(\sigma_x\Vert\rho/Z).
+\]
+Crucially the reference mass is $1/Z$ even on the neutral copies.
+
+\begin{lemma}\label{extract}
+After local zero padding there are projective partitions $Q_{jb}$
+on Bob's laboratory such that
+\begin{align}
+ \sum_{x,a}\Tr\sigma_{xa}(I-Q_{i(x),a})&\le C_1(F+D_B),
+                                                       \label{mismatch}\\
+ e_S(Q)&\le C_2(F+D_B+D_N).                            \label{recover}
+\end{align}
+The constants are independent of dimension and $K$.
+\end{lemma}
+\begin{proof}
+Implement Bob's coarse label instrument with a coherent dilation
+retaining the answer. Let $T_j$ be the branch maps multiplied
+by $\sqrt m$, with $\|T_j\|_{\op}\le\sqrt m$. By label-dependent
+unitaries on the target, chosen by Uhlmann's theorem, we can
+arrange
+\begin{equation}\label{branch}
+          m^{-1}\sum_j\|(T_j-I)\psi\|^2\le D_B.
+\end{equation}
+Here and below local maps on the full vector have implicit
+identities. Embed the original space in a common enlarged space,
+extend maps by zero on unused inputs and conjugate the answer
+partitions by the same unitaries, obtaining $Q_{jb}$. In detail,
+if $\beta_j$ are the subnormalized states on Alice and
+$\beta=\sum_j\beta_j$, the optimized left side is
+$2-2\sum_j\|\sqrt{\beta_j}\sqrt{\beta/m}\|_1$.
+Replacing the trace norm by the trace bounds this by
+$\sum_jD_+(\beta_j\Vert\beta/m)=D_B$.
+
+Let $A_{xa}$ denote Alice's POVM effects. Replacing $T_j\psi$
+by $\psi$ in forbidden amplitudes gives
+\begin{equation}\label{replace}
+   \sum_{x,a,j,b\ \mathrm{forbidden}}
+      \Tr \sigma_{xa}Q_{jb}\le 2m(F+D_B).
+\end{equation}
+Indeed the amplitudes are
+$(\sqrt{A_{xa}}\otimes Q_{jb})T_j\psi$ with the common
+factor $1/\sqrt m$ suppressed. Their squared norms sum to
+$mF$. For the difference vectors sum over all outcomes at
+each $j$ and apply \eqref{branch}. This proves \eqref{mismatch}.
+
+For each neutral $x$, take Alice's corresponding coherent branch
+map multiplied by $\sqrt Z$, and align it by a local unitary
+with $\psi$ as before. Call it $L_x$ with answer partition
+$P_{xa}$. The sum of $\|(L_x-I)\psi\|^2$ over neutral labels
+is at most $Z D_N$, by the same subnormalized fidelity calculation.
+It follows from \eqref{replace} and $Z\le2n$ that
+\[
+ \sum_{x\ \mathrm{neutral},\,a,j,b\ \mathrm{forbidden}}
+      \|(P_{xa}\otimes Q_{jb})\psi\|^2
+          \le C(F+D_B+D_N).
+\]
+For the replacement error one may sum over all $a,b$ and
+all $m$ labels $j$. Write $P_{ia}$ for the neutral partition
+at $i$. Equal-question disagreements now give
+$\|(P_{ia}\otimes I-I\otimes Q_{ia})\psi\|^2$
+bounded by the same right side for every $i,a$. Multiplying
+by $I\otimes Q_{jb}$ gives the required forbidden product
+bound on $Q_{jb}Q_{ia}S$.
+
+Finally in padded Schmidt bases with Bob first the discrepancy
+is $\|Q_{ia}S-SP_{ia}^{\mathsf T}\|_2$. For Hermitian $Q,P$,
+$\|[S,Q]\|_2^2\le2\|QS-SP\|_2^2$ by adding the adjoint
+squared norm and using
+$|yu-xv|^2+|xu-yv|^2\ge(x-y)^2|u|^2$ for $x,y\ge0$.
+This proves \eqref{recover}. Padding either laboratory further
+only requires extending partitions arbitrarily on the unused
+space.
+\end{proof}
+
+\begin{lemma}[Entropy price]\label{price}
+Set $W_x=\sum_a w_{xa}Q_{i(x),a}$. Then
+\begin{equation}\label{entropy}
+ H(X\mid B_0)+\sum_x\Tr\sigma_x\log W_x
+ \le \log Z+\frac{\varphi(U)-u_*}{KZ}-D_N .
+\end{equation}
+\end{lemma}
+\begin{proof}
+For any $W>0$ and $T$ supported by $\rho$,
+\[
+ -\Tr T(\log T-\log\rho-\log W)
+ \le (\log Z-1)\Tr T+Z^{-1}\Tr\rho W .
+\]
+For invertible $\rho$ apply nonnegativity of $D_+$ against
+$Z^{-1}\exp(\log\rho+\log W)$ and the Golden--Thompson
+inequality. For singular $\rho$ first replace it by $\rho+\eta I$
+and pass to the limit. For $W=I$ the slack is exactly
+$D_+(T\Vert\rho/Z)$. Sum with $T=\sigma_x$ and use
+$\sum_xW_x=nI+U/K$. This gives \eqref{entropy}.
+\end{proof}
+
+\subsection{Absorbing the rate losses}
+
+Since $\log W_x$ takes values $0,\log(1+1/K)$ on its
+partition, \eqref{mismatch} gives
+\[
+  \E\log w_{Xa}\le\sum_x\Tr\sigma_x\log W_x+
+                          C_1(F+D_B)/K .
+\]
+On failure the channel removes at least $\log K$ nats of
+potential payload, so
+$\E\log d\le\log K+\E\log w_{Xa}-F\log K$.
+Combining \eqref{listbound}, \eqref{recover} and \eqref{entropy}
+gives, for a fixed $C_3$,
+\begin{align}
+ H(X\mid B_0)+H(J\mid A_0)+\E\log d
+ &\le \log(mKZ)-D_N-D_B-F\log K\nonumber\\
+ &\hspace{7mm}+\frac{C_3}{K}(F+D_B+D_N).             \label{sharp}
+\end{align}
+There is no hidden dependence of $C_3$ on $K$: the partitions
+and copies were fixed before choosing the integer size. For
+$K\ge3$ and $K>2C_3$ this proves the desired converse, even
+with slack at least $(F+D_B+D_N)/2$. A fixed multiplicative
+loss on the dedicated rates has been avoided. What is small
+is the logarithmic increment from one extra available letter.
+
+\subsection{Attaining the normalization}\label{lower}
+
+Take the tracial witnesses of Lemma~\ref{list} in dimension $q$.
+Use a maximally entangled state, and on Bob's side effects
+$Q_{jb}/m$. His label is uniform and independent of Alice's
+unmeasured system. On Alice's side use the transposes of
+\[
+   T_{xa}=D^{-1/2}w_{xa}Q_{i(x),a}D^{-1/2},\qquad
+   D=\sum_x W_x=nI+U/K .
+\]
+They form a POVM. Since $nI\le D\le 2nI$ and
+$\|D-ZI\|_{2,\tau}\to0$, functional calculus implies
+$\|T_{xa}-w_{xa}Q_{i(x),a}/Z\|_{2,\tau}\to0$.
+Each joint probability is $\tau(T_{xa}Q_{jb})/m$, so $F\to0$
+by the forbidden product bounds. With $T_x=\sum_a T_{xa}$,
+\[
+ H(X\mid B_0)=-\sum_x\tau(T_x\log T_x),\qquad
+ \E\log w_{Xa}=\sum_{x,a}\tau(T_{xa})\log w_{xa}.
+\]
+In these expressions we may replace $T_{xa}$ by
+$w_{xa}Q_{i(x),a}/Z$ up to $o(1)$. For the entropy this
+follows by uniform polynomial approximation of $s\log s$ on
+a common compact interval and telescoping powers in normalized
+trace norm. The sum of the resulting expressions is
+$(\log Z)\tau(D)/Z\to\log Z$ by the spectral partitions.
+The actual payload differs from $\log K+\E\log w_{Xa}$ by
+at most $F\log(K+1)$. This proves Theorem~\ref{transfer}
+by Lemma~\ref{coding}, first taking long codes for each fixed
+experiment and then taking the limit of experiments.
+
+\paragraph{Degrees and quantifiers.}
+Equation~\eqref{answer} follows. Exponentiation and an affine
+inverse compute $y$ from $\Csum$ and conversely. The constants
+are fixed integers for each channel. No uniform procedure
+selecting them from a degree is needed. A noiseless channel
+supplies degree zero.
+
+For the upper classification, even for an arbitrary finite
+deterministic channel in this model, enumerate finite block
+lengths, independent uniform message alphabets, dimensions,
+and algebraic states and POVMs. For each block the sum of
+the three message--own-output mutual informations divided by
+length is an achievable supremum from below: use independent
+random outer codebooks and fresh shared states for each block.
+For each receiver, averaging the other codebooks and messages
+gives its memoryless marginal channel. Sum the expected errors
+and fix all codebooks. Conversely Fano bounds every reliable
+sum by the supremum of these expressions. Algebraic points
+are dense by real closed fields applied to rational open boxes
+meeting the feasible set, and each finite entropy is computable.
+Thus the sum is left c.e. Its degree is c.e. since for an
+irrational real its lower rational cut is equivalent to its
+approximation oracle, and rational values are computable.
+This completes Theorem~\ref{main}.
+
+
+\subsection{What a near-optimal code must reveal}\label{frequency}
+
+The neutral labels have an operational consequence. Pick any
+one neutral label $x_0$. In a block code let $p_i$ be the
+probability that the first dedicated output at position $i$ is
+$x_0$. Write $s$ for the rate sum in nats, $l$ for length,
+and $\eta$ for the probability of any error.
+
+\begin{corollary}\label{freq}
+For the choice $K\ge3$, $K>2C_3$, every code satisfies
+\[
+ \frac1l\sum_{i=1}^l (p_i-Z^{-1})^2
+ \le 8\left(\log(mKZ)-(1-\eta)s+3h_2(\eta)/l\right)
+\]
+when $0\le\eta\le1/2$. Thus every reliable sequence approaching
+the optimum forces the same noncomputable limiting frequency in
+the halting example, even in mean square over positions.
+\end{corollary}
+\begin{proof}
+At position $i$, $D_N$ dominates
+$(\sqrt{p_i}-\sqrt{1/Z})^2$ by the square-root bound and the
+reverse triangle inequality. This is at least
+$(p_i-1/Z)^2/4$. Apply \eqref{sharp} separately at each
+position in the converse to Lemma~\ref{coding}. Fano costs
+at most $3h_2(\eta)+\eta ls$ in total. Finally
+$Z^{-1}=mK\,2^{-\Csum}$.
+\end{proof}
+
+\begin{corollary}\label{resource}
+In the halting example consider all codes with sum in bits at
+least $\Csum-2^{-k}$ and error at most $2^{-k}$, at any length.
+The least local dimension of either specified dedicated sender
+eventually exceeds every total computable function of $k$.
+Any pointwise upper bound computes the halting set.
+\end{corollary}
+\begin{proof}
+Let $f_D$ be the maximum single-experiment sum in bits in local
+dimensions at most $D$. It is computable uniformly in $D$:
+compress to the Schmidt supports and optimize over compact
+semialgebraic sets of pure states and POVMs. Approximate
+$-x\log_2 x$ on $[0,1]$ by rational polynomials with effective
+uniform error, for instance by Bernstein approximation with
+the elementary modulus $O(\sqrt{|x-y|})$. Take traces with
+the dimension factor allowed for in the error, and apply real
+quantifier elimination. Thus $f_D<\Csum$ by noncomputability.
+If either local dimension is at most $D$, purify onto the
+opposite side and compress. Every position has sum bound $f_D$,
+without adding a common index. Fano as above implies
+$\Csum-f_D\le C(k+1)2^{-k}$ for the stated codes with a
+computable $C$ from the output sizes. This proves the oracle
+assertion.
+
+For eventual domination we use the delayed halting weights,
+a stronger input than noncomputability. Use the particular
+expansion of \cite[Section 7]{G},
+$y=\sum_{e\in\mathcal K} w_e$ with computable decreasing
+positive rational weights and programs in length order.
+The inverse of \eqref{answer} on the bounded rate interval has
+a computable Lipschitz bound $L$. Choose a strictly increasing
+computable $g(j)$ so that $LC(k+1)2^{-k}<w_j/2$ whenever
+$k\ge g(j)$. For any nondecreasing computable integer bound
+$d$ with $d\ge1$, put $D_j=d(g(j+1))$. Dovetail the programs
+until their verified partial sum strictly exceeds the inverse
+image of $f_{D_j}$. The comparison is semidecidable and
+terminates since $f_{D_j}<\Csum$. Use one parallel step per
+program already started at each stage, and call the stopping
+stage $T(j)$.
+
+For all large $j$ there is a halting program of index at most
+$j$ whose runtime exceeds $T(j)$. Indeed for
+$2^r\le j<2^{r+1}$, hardwire $r$ in $O(\log(r+2))$ bits,
+compute the maximum of $T$ on that interval and run longer
+than the maximum. Its index is polynomial in $r$ in the
+programming convention of \cite{G}. Its weight was absent at
+the stopping stage. Thus the inverse image of $f_{D_j}$ is
+below $y-w_j$, ruling out a code of dimension at most $d(k)$
+throughout $g(j)\le k<g(j+1)$. Take running maxima for a
+general computable candidate.
+\end{proof}
+
+\section{Independent audit of the full-rate theorem}\label{audit}
+
+I checked the version of \cite{I} at \texttt{ec10564d680c}
+against the subsequent coding theorem \cite{M}. The original
+source was unchanged at \texttt{6aa21e90ae7e}. The corner
+identity, exponential statement, degree reduction and total
+resource quantifiers survive the following checks.
+
+\subsection{A direct rate-loss bound}
+For the original game channel let $R_i$ here be in nats and put
+$\Delta_1=\log n-R_1$, $\Delta_2=\log m-R_2$. Then
+\begin{equation}\label{root}
+           R_3/\log 2\le\omega+\sqrt{\Delta_1}+\sqrt{\Delta_2}.
+\end{equation}
+In a single experiment align both sets of coarse branches as
+in \eqref{branch}, obtaining $L_x,T_j$ scaled by $\sqrt n,\sqrt m$
+respectively. Consider vectors in the direct sum over $x,j$,
+with components $(L_x\otimes T_j)\psi/\sqrt{nm}$ and
+$\psi/\sqrt{nm}$. Both are unit vectors. Insert the intermediate
+components $(I\otimes T_j)\psi/\sqrt{nm}$. The first distance
+is bounded by $\sqrt{\log n-H(X\mid B_0)}$, using
+$\sum_j T_j^*T_j/m=I$ on the original input space. The other
+distance is bounded by $\sqrt{\log m-H(J\mid A_0)}$.
+The block diagonal winning projection reads the actual score on
+the first vector and a legal external-question score on the
+second. Their probability difference is bounded by pure-state
+trace distance, hence by vector distance. Take boxes and closure.
+This proves \eqref{root}. Uniform external questions with any
+finite strategy give the lower bound at the corner. The square
+root power cannot be improved uniformly over games: for a game
+accepting exactly the first of two Alice labels, bias it by $t$.
+The gain is $t$, at entropy cost $2t^2+O(t^4)$ in nats.
+Proposition~\ref{obstruction} treats even games without such
+a marginal direction.
+
+\subsection{Exponential converse}
+The following reconstruction uses bits for rates and base-two
+logarithms written $\log_2$. For a block of length $l$ let $W$
+count wins. For every $u$, no-signalling and output counting give
+\[
+  \Pr(\text{third correct}, W\le lu)\le 2^{lu}/M_3 .
+\]
+Indeed conditional on a specific pattern of wins the message
+remains uniform, and at most $2^W$ decoded names occur. No
+conditional independence of the transmitted word is needed.
+Given external independent uniform strings $x,j$, use the
+first two decoders to choose encoder messages, then return the
+answer strings while ignoring the generated labels. For any
+threshold $s$ the probability that both generated strings
+equal the external strings and $W\ge s$ equals
+\[
+  \frac{M_1M_2}{(nm)^l}
+  \Pr_{\rm code}(\text{first two correct}, W\ge s).
+\]
+This is termwise equality after summing over strings. Each
+string pair selects exactly one message pair, even for
+many-to-one decoders. On the matching event the wins are real
+external wins.
+
+For clarity, here are the dimension-uniform details of the
+external threshold step. Compute the strategy coherently on
+local superpositions of questions with local copies. Fix $k$
+positions and condition on a full winning transcript $z$ there
+of unconditional probability $p_z$. Its projection factors
+across the two laboratories. For the classical first string $X$
+and the whole opposite lab $B$ after conditioning,
+$p_z\rho^z_{XB}\le\pi_X\otimes\sigma_B$ with
+$\Tr\sigma_B\le1$: project only on Bob first, then discard
+Alice's failing branches, which commute with reading $X$.
+Before the projections $X$ and $B$ are independent. Operator
+monotonicity of the logarithm and minimization at the true
+marginal give $D(\rho^z_{XB}\Vert\pi_X\otimes\rho^z_B)
+\le\log(1/p_z)$ in nats. The sum of the single-position
+divergences is at most this by conditional subadditivity.
+The same holds in reverse.
+
+For a fresh position, align each conditioned question branch
+by Uhlmann as in \eqref{branch}, now with that position's
+question projections and the conditioned pure state. The
+two-sided comparison above gives an external strategy whose
+score differs from conditional success by at most the sum of
+the two square roots of the divergences. The alignment
+unitaries are undone in the external answer measurements,
+so both probabilities are evaluated by the same projections.
+If all $k$ positions win with probability $p$, the conditional
+mean of $\log(1/p_z)$ is at most $\log(1/p)+k\log T$ for
+transcript alphabet size $T$. For a random set of positions
+the posterior mean of $\log(1/p(S))$ is at most
+$\log(1/\E p(S))$ by relative entropy of posterior to prior.
+Thus success on a random fresh position is at most
+\[
+          \omega+2\sqrt{\frac{\log(1/p)+k\log T}{l-k}}
+\]
+also for uniformly sampled positions with the averaged $p$.
+
+Suppose $\Pr(W/l\ge\omega+d)=P>e^{-a d^4l}$ for
+$0<d\le1-\omega$. Sample without replacement and let $p_j$
+be the probability the first $j$ sampled games all win.
+For $j\le h=\lfloor b d^3 l\rfloor$, $b\le1/4$, we have
+$p_j\ge P(\omega+3d/4)^j$ by counting remaining wins.
+Hence $\log(1/p_j)\le ad^4l+j\log(4/(3d))$.
+Since $d\log(4/(3d))$ is bounded, choosing $b$ small
+depending only on $T$, then $a$ small, gives
+$p_{j+1}/p_j\le\omega+d/2$ for $j<h$.
+Now $P\le e^{-dh/4}$ contradicts the assumption if
+$bd^3l\ge2$ and $a<b/8$. This verifies the threshold
+including its dependence on $d$. With $d$ half the third-rate
+excess in bits, the reverse-decoder factor consumes at most
+half the threshold exponent for sufficiently small dedicated
+sum deficit. The low-win term is at most $2^{-dl}$. If the
+threshold exceeds one, only that term is needed.
+
+\subsection{Information and resources}
+A compact-region oracle semidecides that the corner segment
+above a rational height misses the region by positive distance.
+This provides upper information, paired with increasing finite
+game lower bounds. The reverse reduction enumerates the mutual
+information boxes used after \eqref{sharp}, retaining rational
+points strictly inside positive coordinates and allowing zero.
+A halting oracle tests whether a later point escapes a finite
+union of closed balls of given rational radius. Compactness
+ensures a finite initial net. In particular the argument needs
+no general computability assertion about slicing closed sets.
+
+For the resource assertion replace $\omega$ throughout the
+threshold argument by the maximum $\omega_D$ for Schmidt rank
+at most $D$. The transcript, including both answers, must be
+fixed before applying the rank argument. Its local projections,
+the copies of questions and the local alignments preserve the
+rank bound. Mixed states with one local dimension bounded by
+$D$ can be purified on the other side, assigning the third
+register there. With $\epsilon=2^{-k}$, $l\ge1/\epsilon$
+and dedicated deficits at most $\epsilon$ bits each, choose
+$d=C\epsilon^{1/4}$. Then $bd^3l\to\infty$, and
+$e^{(2\epsilon\log 2-ad^4)l}<1/8$ for sufficiently large
+fixed $C$. If $\omega-\omega_D>2d$ and the third rate is at
+least $\omega-\epsilon$, the remaining term is at most
+$2^{-(d-\epsilon)l}<1/8$. Thus success at least $1/4$
+forces $\omega_D\ge\omega-O(2^{-k/4})$.
+
+For a pure state of entropy $H$ bits truncate to the top
+$2^{\lceil64(H+1)\rceil}$ Schmidt weights. The discarded mass
+is at most $1/64$, so joint success changes by at most $1/8$.
+Increase a bound on an infimum by one before this step.
+The dimension theorem of \cite{G} thus applies at precision
+$2^{-\lfloor k/5\rfloor}$ for large $k$. Grouping five
+successive indices handles arbitrary computable candidate
+bounds and gives eventual domination. An upper-bound oracle
+also computes the value via finite-dimensional optimization.
+This concerns total entropy across a cut. The proof yields
+no lower bound of this kind per channel use.
+
+\paragraph{Audit boundary.}
+The original integer script gave 3,888 decoder and 1,792
+pattern and sampling checks. The later matching script gave
+979 bin maps and 16 mode-law pairs. These are checks on finite
+identities. The channel arguments above do not require the
+squashed-entanglement solution of the binary matching example.
+The upstream weighted projection estimate and the original
+game's dimension growth are research inputs from \cite{G}.
+This audit reconstructs the channel arguments and uses those
+results as lemmas. It does not independently reprove the
+underlying undecidable colouring gap or the universal reader.
+
+\section{Priority and scope}
+
+Leditzky, Alhejji, Levin and Smith \cite{L} encode nonlocal
+games in classical multiple-access channels and establish an
+undecidability result for perfect rate attainment with finite
+entanglement. Hawellek et al.\ \cite{H} study bounds for the
+interference channel with entangled transmitters. Nam et
+al.\ \cite{N} study sum-capacity advantages in game channels.
+Xiao \cite{X} proves uniform uncomputability of unassisted
+quantum capacity for varying quantum channels. The companion
+\cite{MC} treats uniform hardness in a classical multicast
+network with a different demand pattern. Uniform hardness
+allows every individual answer to be computable.
+
+The present argument uses the full-rate result of \cite{I}
+as motivation, the coding method of \cite{M}, the weighted
+reward of \cite{G} and the signed-row construction of \cite{D}.
+Its specific contribution is the fixed-channel scalar reduction:
+the scalar concentration lemma, weighted recovery from forbidden
+outcomes, and the two kinds of labels in \eqref{sharp}.
+For unassisted senders, \href{https://github.com/devinokeefe/information-theory/tree/main/papers/interference-channel}{\emph{A two-user interference channel with noncomputable capacity}}
+in \texttt{devinokeefe/information-theory}, Theorem~1.1,
+already gives a fixed deterministic two-user table of
+halting degree for both sum and equal-rate capacities.
+See also X.~Peng, \href{https://hexagonmath.org/2612.02428v1}{2612.02428v1}, Theorem~1.1(3) and Corollary~1.2,
+for uniform hardness even with one-sided interference.
+The converse for shared entanglement here uses a different
+argument, since the encoders may now correlate their outputs
+through arbitrary local measurements.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{I} Companion, \emph{A fixed deterministic interference channel
+with a noncomputable capacity region}, \path{interference.tex},
+\href{https://github.com/Jason1649/Math/commit/ec10564d680cb35a32ae6776077afedb64109c9d}{ec10564d680c}.
+\bibitem{M} Companion, \path{matching.tex}, Theorem 2.1,
+\href{https://github.com/Jason1649/Math/commit/d6a04db59544bee0ce2d65550a297fbfeadbf48b}{d6a04db5954}.
+\bibitem{G} Companion, \emph{One finite game with a noncomputable
+quantum value}, \path{../separable/one-game.tex}, Sections 4--5 and 7.
+\bibitem{MC} Companion, \emph{No algorithm for the sum capacity
+of deterministic memoryless multicast networks}, \path{multicast.tex}.
+\bibitem{D} A. Duman, \emph{Forced probabilities and computability
+on faces of synchronous quantum correlations},
+\href{https://hexagonmath.org/pdf/2612.04832v1}{Hexagon 2612.04832v1},
+pp.~19--21.
+\bibitem{L} F. Leditzky, M. A. Alhejji, J. Levin and G. Smith,
+\emph{Playing games with multiple access channels},
+Nature Communications 11, 1497 (2020),
+\href{https://arxiv.org/abs/1909.02479}{arXiv:1909.02479}.
+\bibitem{H} J. Hawellek, A. Mohan, H. Aghaee and C. Deppe,
+\emph{The interference channel with entangled transmitters},
+\href{https://arxiv.org/abs/2411.10067}{arXiv:2411.10067}.
+\bibitem{N} S.-H. Nam, H.-Y. Park, J. Yun, A. Rai, S.-H. Lee and J. Bae,
+\emph{Enhancing sum capacity via quantum and no-signaling cooperation
+between transmitters}, \href{https://arxiv.org/abs/2509.08219}{arXiv:2509.08219}.
+\bibitem{X} M. Xiao, \emph{The uncomputability of quantum capacity},
+\href{https://arxiv.org/abs/2612.19998}{arXiv:2612.19998}.
+\end{thebibliography}
+\end{document}

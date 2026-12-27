@@ -1,0 +1,447 @@
+\section{Paying for a finite action with two unicast links}\label{sec:channel}
+
+A \emph{local score} uses a finite list of permutations and a finite
+vertex alphabet. At a vertex it can read colours at the ends of
+fixed words and test equalities of such endpoints. Its value there
+is a table of rational values of the answers, in $[0,1]$. Write
+$\omega$ for the supremum of the mean score on nonempty finite
+coloured actions. Replace each comparison of $w(v)$ with $w'(v)$
+by a fixed-point query for $(w')^{-1}w$.
+Use $d\ge1$ generators (pad if necessary), $L$ fixed-point words
+$w_i$, and a list of colour words. Let $l$ be the total length of
+both lists, counting multiplicity, and let $R$ be a common positive
+denominator for the scores.
+
+\begin{theorem}\label{thm:channel}
+Effectively from any such score one can make a single finite
+deterministic two-input, two-output table with one receiver for
+each independent message and
+\[
+        C=C_0+\lambda\omega,\qquad
+        \lambda=R\log(1+1/M)>0,
+\]
+where $M$ is an explicit power of two and $C_0$ is an integer.
+The same value holds with zero error, vanishing maximal error
+and vanishing average error. There is no channel state or random
+transition.
+\end{theorem}
+
+The 15 December manuscript in \texttt{devinokeefe/information-theory}
+\cite[Theorems 1.1 and 2.1]{okeefe} already obtains a
+fixed two-user example of halting degree, including for zero
+error and equal rates. Peng \cite[Theorem 1.1(3) and Corollary 1.2]{peng}
+proves the uniform barrier even with one-sided interference.
+The present construction gives a conversion for arbitrary local
+scores. The information distance, lattice argument and rounding
+from a linear map to a permutation also occur in
+\cite[Sections 3--4]{okeefe}, and the selection method is related
+to \cite[Section 6]{peng}. We give the details for a different
+choice of masks. Here their sizes encode the labels, and the
+crossed pads pay for conditional entropies.
+
+The two links have different tasks. One carries data and the other
+chooses subsets of the data. The change in the number of clean bits is exactly the difference
+of the two mask sizes, with four data bits per slot.
+The same accounting pays for a false fixed-point declaration.
+We first give the entire table, then prove that these costs control
+the error in the score linearly.
+
+\subsection{Local records and a connected partially ordered set}
+Use the prefix convention of \cite{multi}. In each use, at vertex
+$v$, the second sender supplies a record $F_v$. It gives for every
+prefix $w$ in the two lists, including the empty word, a triple
+\[
+ C_{w,v}\in\bits\times[2L+1]\times\mathcal A ,
+\]
+where $\mathcal A$ is the vertex alphabet. The first component
+at the empty prefix is $K_v$. The record reports a vector $B_v$
+of fixed-point bits by comparing the full triples at the tested
+words with the empty one. It reports colours by the third
+components at the colour words. Write $r(F_v)=j(F_v)/R$ for the
+score computed from these reports. A prefix indexed by the same
+word is stored only once.
+
+For each generator $s$ make one row table and one column table.
+Each starts with its generator name. At a positive or negative
+extension with this generator the two entries are as follows.
+\[
+\begin{array}{c|cc}
+ &\text{row at }v&\text{column at }v\\ \hline
+ w\longrightarrow ws&C_{ws,v}& C_{w,v}\\
+ w\longrightarrow ws^{-1}&C_{w,v}& C_{ws^{-1},v}
+\end{array}
+\]
+Here $[m]=\{1,\ldots,m\}$. Use a common injective numbering by
+integers in $[h-1]$ for all
+possible tables, with $h\ge2$. Call the row and column numbers
+$u_i,v_i$ at index $i=(v,s)$. For a block of $n$ uses there are
+$N=nd$ indices, called cells.
+
+In every cell use $p=2h$ slots in two disjoint chains of length
+$h$, numbered zero and one. Add the relation that the bottom
+of chain zero precedes the top of chain one. Thus the undirected
+comparability graph is connected. An ideal is a downward closed
+set. For a digit $s=(b,c)\in\bits^2$ and number $u\in[h-1]$ define
+$I(s,u)$ by taking all of chain $c$ if $b=1$, none of it if $b=0$,
+and the first $u$ slots of the other chain. This is an ideal,
+including across the extra relation. Its cardinality $hb+u$
+identifies $u$. Two digits with $b=1$ and opposite $c$ cover
+the cell whatever their numbers. Two with $b=0$ and opposite $c$
+have disjoint ideals. These last statements hold for arbitrary
+numbers separately on every occurrence.
+
+\subsection{The table}\label{sec:table}
+One use has $d$ cells. The second sender supplies $F$, two lists
+$S,T$ of $d$ digits each, and a single bit $R_0$.
+Require $K$ to be the first bit of the first $S$ digit at this
+vertex. There are no other restrictions on the record. Put
+\[
+ I_i=I(S_i,u_i),\quad J_i=I(T_i,v_i),\quad
+ I=\bigcup_i I_i,\quad J=\bigcup_i J_i .
+\]
+The first sender supplies data $X,Y$ of four bits apiece per slot,
+and a proposed vector $A$ of $L$ fixed-point bits.
+Choose $q$ large enough to encode either the full $X$ or
+the tuple $(T,F)$ in $q$ bits, and set $c_0=2hd$.
+In the outputs below omitted slots are filled with zero before
+padding. All encodings are injective on the selected entries
+when the selected set is known.
+
+The first sender also supplies a $q$-bit pad $U$ and a bit $W$.
+The second supplies a $q$-bit pad $V$, a word $D_2$ of $2c_0$
+clean bits and
+$Z\in\{0,\ldots,M^R(M+1)^R-1\}$. Define
+\[
+ m(F)=M^{R-j(F)}(M+1)^{j(F)},\quad
+ t=c_0+|I|-|J|.
+\]
+Write $D_2[1:t]$ for the first $t$ bits. This is defined since
+$0\le |I|,|J|\le c_0$. The two receivers see, respectively,
+\begin{align*}
+ O_1&=\big(X,S,U\oplus(T,F),W\oplus (R_0\one_{A\ne B})\big),\\
+ O_2&=\big(S,T,F,R_0,Y_J,V\oplus X_I,D_2[1:t],Z\bmod m(F)\big).
+\end{align*}
+The second receiver knows both masks, the prefix length and the
+modulus from the displayed letters.
+All pads, choices and bits
+are message inputs to an ordinary deterministic table.
+
+\subsection{Simultaneous entropy bounds}\label{sec:account}
+Take arbitrary independent input laws on blocks of $n$ uses.
+Use the same letters for the resulting words and let
+$\mathcal I_i$ be the mutual information between sender $i$'s
+whole input and $O_i$. Put
+\begin{align*}
+ D_X&=4pN-H(X),& D_S&=2N-H(S),\\
+ D_R&=n-H(R_0\mid S,T,F),& \Delta&=\E(|I|-|J|),\\
+ P&=H(X_I\mid Y_J,S,T,F),&
+ E&=H(R_0\one_{A\ne B}\mid S,T,F,A),\\
+ D&=D_X+D_S+D_R+E+P-\Delta .
+\end{align*}
+The indicator in $E$ is applied separately at each use.
+The following bound is the reason for the crossed pads.
+\begin{align}
+ \mathcal I_1+\mathcal I_2
+ &\le n C_0-D+\lambda\E\sum_{v=1}^n r(F_v),\label{eq:rate}\\
+ C_0&=4pd+2d+2q+2+c_0+R\log M .\nonumber
+\end{align}
+Indeed $S$ is independent of the first input. Given that input
+and $S$, the first pad output reveals $T,F$. The remaining
+conditional entropy is $E$ by independence. Thus
+\[
+ \mathcal I_1\le H(X)+n(q+1)
+                      -H(T,F\mid S)-E .
+\]
+At the second receiver, conditional on $S,T,F,R_0$, the word $Y_J$
+is independent of the whole second input. Conditional on this
+input and $Y_J$, the padded observation costs exactly $P$ in
+entropy since the first sender is independent. The other registers
+are bounded by the displayed sizes. Hence
+\[
+ \mathcal I_2\le H(S,T,F,R_0)+nq+\E\sum_v(t_v+\log m(F_v))-P .
+\]
+Now use $H(S,T,F,R_0)-H(T,F\mid S)=H(S)+H(R_0\mid S,T,F)$
+and $\log m(F)=R\log M+\lambda r(F)$.
+
+For any fixed sets $I,J$ of slots, $H(X_I)\ge4|I|-D_X$ and
+$H(Y_J)\le4|J|$. Averaging over the masks, jointly independent of the first input, yields
+$4\Delta\le D_X+P$, whence
+\begin{equation}\label{eq:loss}
+ D\ge\tfrac34(D_X+P)+D_S+D_R+E,\qquad |\Delta|\le D .
+\end{equation}
+For negative $\Delta$ use the definition of $D$ directly.
+Given $S,T,F,A$, the mismatch mask is fixed and the conditional
+law of $R_0$ is unchanged by $A$. Omitting bits costs at most
+their count, giving
+\begin{equation}\label{eq:flag}
+    \E\#\{v:A_v\ne B_v\}\le E+D_R\le D .
+\end{equation}
+For random variables on the same space write
+$\delta(U,V)=H(U\mid V)+H(V\mid U)$.
+Abbreviate $\delta(X_I,Y_J)$ at \emph{fixed} masks by
+$\delta(I,J)$, always using the law of the first sender.
+Then
+\begin{equation}\label{eq:delta}
+ \E\delta(I,J)\le 2P-4\Delta+D_X\le8D ,
+\end{equation}
+by $H(Y_J\mid X_I)=H(X_I\mid Y_J)+H(Y_J)-H(X_I)$.
+Thus one observation gives a two-sided comparison after pricing
+the difference of the two mask sizes.
+
+\subsection{Recovering a permutation with linear loss}\label{sec:recover}
+We give details including constants so the single table can be
+specified without a limiting choice of price. Write
+$D_Y=4pN-H(Y)$. For a set $A'$ of cells let $\overline{A'}$
+denote all slots in those cells. Complements are denoted by
+superscript $c$. In this subsection $+$ on sets denotes symmetric
+difference and juxtaposition denotes intersection.
+
+The chain rule gives the triangle inequality for $\delta$. On the
+same side,
+\[
+ 4|K+K'|-2D_X\le\delta(X_K,X_{K'})\le4|K+K'|
+\]
+by omitting coordinates, and likewise for $Y$. On unions the
+distance between the two sides is at most the sum of the two
+distances, by the chain rule. On intersections,
+\begin{equation}\label{eq:meet}
+ \delta(II',JJ')\le \delta(I,J)+\delta(I',J')+D_X+D_Y .
+\end{equation}
+In fact
+\[
+ H(U\mid C)\le H(U\mid C,V)+H(U\mid C,W)+I(V;W\mid C).
+\]
+The difference is $H(U\mid C,V,W)+I(V;W\mid C,U)$.
+Use $U=X_{II'}$, $C=Y_{JJ'}$ and let $V,W$ be the remaining
+disjoint pieces of $Y_J,Y_{J'}$. Then $I(V;W\mid C)\le D_Y$
+by the bit count and the conditional entropy lower bound for
+$V$ given all the other slots. Interchange the two sides and add.
+
+\paragraph{Coupled selections.}
+Order the $N$ digits and write $d_i=2-H(S_i\mid S_{<i})$, so
+$\sum d_i=D_S$. In any fixed number of copies of the second
+input law, provisionally choose digits at each site with arbitrary
+joint dependence across copies and uniform individual marginals,
+fresh given the entire past. Couple each to the actual conditional
+distribution given that copy's own past. Each copy has its correct
+law and at site $i$ the probability of a change in a given copy
+is at most $\sqrt{d_i}$ by Pinsker and Jensen. Draw the other
+input variables conditionally afterwards. Independent groups of
+copies may use independent experiments. These couplings enter the
+proof only.
+
+In a group of four copies use a random permutation of all four
+digits at each site. The union of the four row masks covers a
+cell if none of those digits changes. Use two independent groups
+and take the union of all eight. The chance of missing any part
+of cell $i$ is at most $16d_i$. The corresponding column union
+has distance at most $64D$ in expectation by \eqref{eq:delta}.
+The entropy of the row union is at least $4pN-D_X$ minus four
+times the number of omitted slots. The column union has entropy
+at most $H(Y)$. Thus
+\begin{equation}\label{eq:DY}
+ D_Y\le D_X+(64p+64)D,\qquad D_X+D_Y\le B_*D,\quad B_*=68+64p .
+\end{equation}
+
+\paragraph{Synthesizing an arbitrary set of cells.}
+Fix a subset $A'$ of cells. On 16 copies indexed by $j,k\in[4]$
+form $\bigcup_j\bigcap_k I_{jk}$. At a site in $A'$ use one
+random permutation of the four provisional digits indexed by $j$,
+repeating each across $k$. At any other site index the random
+permutation by $k$ and repeat across $j$. When no digit changes,
+the first arrangement contains a full chain in each of two
+intersections, giving the whole cell. In the second arrangement
+each intersection is empty. Both facts hold for arbitrary records,
+which may depend on all actual digits. Take three independent
+repetitions and the majority of their results, expressed as the
+union of three pairwise intersections. Cell $i$ can be wrong only
+if two repetitions suffered a change there, with probability at
+most $3(16\sqrt{d_i})^2=768d_i$.
+
+Perform the identical lattice operations on the column masks.
+These remain ideals in each cell. By \eqref{eq:meet} and the
+union bound for distance, the expected distance between the two
+results is at most
+\[
+      \big(6(16\cdot 8+12B_*)+3B_*\big)D.
+\]
+Replacing the row result by $\overline{A'}$ costs at most another
+$3072pD$ in expectation. For each $A'$ choose a minimizing
+cellwise ideal $\Phi(A')$ on the column side. Consequently
+\[
+   \delta(\overline{A'},\Phi(A'))\le aD,\qquad
+   a=768+75B_*+3072p .
+\]
+The choice is made from the laws alone, independently of the
+actual masks to which it will be applied.
+
+\paragraph{From ideals to Boolean operations.}
+Write $A$ temporarily for a set of cells. Apply intersection and
+union to $A,A^c$. Comparing entropies with bit counts gives
+\begin{align*}
+ 4|\Phi(A)\cap\Phi(A^c)|&\le(2a+2B_*)D,\\
+ 4|(\Phi(A)\cup\Phi(A^c))^c|&\le(2a+B_*)D .
+\end{align*}
+Thus on all but at most $(a+B_*)D$ cells the two ideals are
+complementary. Comparable elements must then lie on the same
+side, so connectedness makes one ideal full and the other empty.
+Let $Q(A)$ be the cells full in $\Phi(A)$. It follows that
+\begin{align*}
+ \delta(\overline A,\overline{Q(A)})&\le m_*D,
+     & m_*&=a+4p(a+B_*),\\
+ |Q(A^c)+Q(A)^c|&\le (a+B_*)D .
+\end{align*}
+The cardinality difference $\big||Q(A)|-|A|\big|$ is at most
+$(m_*+B_*)D/(4p)$. For union the error in number of cells
+is at most $(3m_*+2B_*)D/(4p)$, by comparing the two $Y$
+observations through the union on the $X$ side and applying
+the same-side lower bound. Intersection costs at most
+$(3m_*+3B_*)D/(4p)$ by \eqref{eq:meet}. All four errors are
+therefore at most $u_*D$ with $u_*=3m_*+3B_*$. Writing symmetric
+difference as a union of two intersections with complements
+gives
+\[
+        |Q(A+A')+Q(A)+Q(A')|\le5u_*D.
+\]
+
+\paragraph{Rounding to a bijection.}
+Identify the sets with binary vectors. There is a linear map $L'$
+with $\E|Q(U)+L'(U)|\le5u_*D$ for uniform $U$. Indeed for one
+output bit $f$, put $g=(-1)^f$ and let $\epsilon$ be its additive
+test failure on independent uniform $U,V$. Orthogonality gives
+\[
+ 1-2\epsilon=\E g(U)g(V)g(U+V)
+       =\sum_\chi \widehat g(\chi)^3\le\max_\chi\widehat g(\chi),
+\]
+since the squared coefficients sum to one. Choose this character
+and sum the disagreement probabilities over the bits.
+Writing any $A$ as $U+(U+A)$ upgrades the distance to at most
+$15u_*D$ for every $A$. The cardinality and intersection errors
+of $L'$ are at most $16u_*D$ and $46u_*D$, respectively.
+
+A row $q'$ of $L'$ of weight at least two gives a nonzero bilinear
+form $q'(xy)+q'(x)q'(y)$, with products taken coordinatewise.
+For independent uniform $x,y$ this is one with probability at
+least $1/4$, first avoiding the left kernel, then evaluating a
+nonzero functional. Hence at most $184u_*D$ rows have weight
+at least two. At most $16u_*D$ vanish by testing the full set.
+Test the set of inputs unused by weight-one rows. Its image has
+size at most $184u_*D$, so there are at most $216u_*D$ unused
+inputs. Keep one weight-one row per used input and complete
+arbitrarily to a permutation matrix. Its permutation $\pi$ has
+$|\pi A+Q(A)|\le231u_*D$ for all $A$. We have proved
+\begin{equation}\label{eq:all}
+  \delta(\overline A,\overline{\pi A})\le w_*D
+    \quad\text{for every }A,\qquad w_*=m_*+924p u_* .
+\end{equation}
+
+\paragraph{Prices of the actual tables.}
+For any realized masks $I,J$ and any set $A$ of cells,
+intersect with \eqref{eq:all} and compare cardinalities to get
+\[
+ 4\left|\sum_{i\in A}\big(|I_i|-|J_{\pi(i)}|\big)\right|
+       \le\delta(I,J)+(w_*+2B_*)D.
+\]
+Choose separately the positive and negative differences, then
+average. The cardinalities identify the table numbers, so
+\begin{equation}\label{eq:tags}
+ \E\#\{i:u_i\ne v_{\pi(i)}\}\le C_TD,\qquad C_T=4+w_*+2B_* .
+\end{equation}
+The uniformity in \eqref{eq:all} is needed because the optimizing
+sets in this last step depend on the records.
+
+\subsection{Closing the paths and attaining the bound}\label{sec:close}
+Remove matches between different generators and complete in
+fixed order within each generator. Every removed match already
+had unequal numbers, so \eqref{eq:tags} still holds. This gives
+$d$ fixed permutations on the $n$ vertices, independent of the
+realized records. Give each vertex the colour reported at its
+empty prefix. Along a path read from the right, the prefix table
+rule identifies the reported endpoint with the actual endpoint's
+root triple unless a table error occurs. For an inverse step use
+the forward edge at the resulting vertex. Each intermediate map
+is bijective. Thus the expected number of pairs of a vertex and
+a queried word encountering a bad edge is at most $C_T lD$.
+
+Return to $A$ for the first sender's proposed bits. On the
+fixed-point queries also count every pair based at $A_v\ne B_v$
+as exceptional. The expected number of exceptional pairs on
+those queries is at most $(C_T l_{\rm fix}+L)D$ by
+\eqref{eq:flag}, where $l_{\rm fix}$ counts their lengths only.
+A loop declared nonfixed by $A$ is exceptional. For a non-loop
+$i\to j$ declared fixed by $A$, unequal identifiers imply an
+exceptional pair. Unlike $B$, the word $A$ is independent of
+$K$. Since the latter consists of distinct bits of $S$,
+$H(K)\ge n-D_S$. Put $a_i=1-H(K_i\mid K_{<i})$. For $i\ne j$,
+\[
+  2-H(K_i,K_j)\le a_i+a_j,\qquad
+  1\le4\Pr(K_i\ne K_j)+8(a_i+a_j).
+\]
+Indeed if the probability is below $1/4$, the pair is at total
+variation distance at least $1/4$ from uniform and its entropy
+deficit exceeds $1/8$ by Pinsker. Apply the second inequality
+for fixed $A$ to the non-loops declared fixed and then average.
+Each vertex has at most two incidences per word. Adding the loop
+errors bounds the expected number of wrong bits of $A$ by
+$(5C_T l_{\rm fix}+21L)D$. Changing back to $B$ costs at most
+$D$ further \emph{vertices}. Including the colour paths and using
+the score range $[0,1]$ gives
+\[
+  \E\sum_v r(F_v)\le n\omega+C_rD,\qquad C_r=5C_T l+21L+1 .
+\]
+The vertex colouring may be random here. Every realization gives
+a finite coloured action, which suffices for this inequality.
+
+Take $M$ to be the least power of two at least $4R(1+C_r)$.
+Then $\lambda\le1/(2(1+C_r))$. Equation \eqref{eq:rate} gives
+\[
+ \mathcal I_1+\mathcal I_2\le n(C_0+\lambda\omega)-D/2 .
+\]
+
+Conversely fix any finite coloured action on $n$ vertices. Use
+the cell permutation taking $(v,s)$ to $(\pi_s(v),s)$, retaining
+the order of the slots. Take $X,S$ independently uniform and set
+$Y=\pi X$, $T=\pi S$. In the second component of each root triple
+use a deterministic proper colouring of the undirected graph of
+all non-loop fixed-point queries. Its maximum degree is at most
+$2L$. Use the prescribed first bits of $S$ as identifiers, the
+given vertex colours as third components, and the actual endpoint
+triples at all prefixes. Then $F,T$ are functions of $S$, $T$
+recovers $S$, and $B$ is deterministic and correct. Choose $A$
+equal to this fixed vector word.
+The lower bound uses deterministic zero-error codes.
+Take $X,U,W$ as arbitrary message bits of sender one and use the
+indicated $Y,A$. Sender two takes $S,R_0,V$ as arbitrary message
+bits and makes $T,F$ from $S$ as above. Since $I$ and $J$ match
+exactly, the prefix lengths sum to $nc_0$ over the block for every
+$S$. Pack $nc_0$ further message bits consecutively in these
+prefixes. Both sender two and its receiver know the lengths.
+The reported scores are fixed by the action and colouring,
+independently of $S$, so send one additional message digit in
+$\{0,\ldots,m(F_v)-1\}$ as $Z_v$ at every $v$.
+
+Receiver one reads $X,W$ and recovers $U$ since $S$ determines
+$T,F$ under the fixed code. Receiver two recovers $V$ since
+$Y_J$ gives $X_I$ by the matching. It reads its other symbols
+directly. The logarithm of the product of message sizes equals
+$n(C_0+\lambda\bar r)$ for the chosen mean $\bar r$. The first
+rate is $4pd+q+1$, its individual ceiling by independence of $S$.
+Repeat each block and take the supremum. The average-error upper
+bound includes maximal error and zero error, proving
+Theorem~\ref{thm:channel} for all three criteria.
+
+\begin{corollary}\label{cor:uniform}
+For two senders and two receivers, strict rational sum-capacity
+threshold is c.e.-complete. No algorithm on such tables guarantees
+an additive error of one bit per use.
+\end{corollary}
+\begin{proof}
+Use the single challenge of Xiao's Appendix B with reward one on
+acceptance and zero otherwise. The two cases of the construction
+differ by at least $\lambda/2$. Choose a rational threshold strictly
+between $C_0+\lambda/2$ and $C_0+\lambda$. For the approximation
+claim use parallel letters in a group of size $m$ with
+$m\lambda/2>4$. The block formula gives exact multiplication by
+$m$ as in Section~\ref{sec:audit}. Uniform lower enumeration gives
+the upper classification for the strict threshold.
+\end{proof}

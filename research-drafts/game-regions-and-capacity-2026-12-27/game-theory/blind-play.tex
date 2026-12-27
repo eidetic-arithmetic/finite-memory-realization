@@ -1,0 +1,609 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,allcolors=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\aff}{\operatorname{aff}}
+\newcommand{\supp}{\operatorname{supp}}
+\title{Payoff regions of finite blind games}
+\author{Jason Gray mathematics programme}
+\date{27 December 2026}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\maketitle
+\begin{abstract}
+We characterize the closed payoff regions of finite rational absorbing
+referees seen by a player who receives no observations. They are exactly
+the nonempty compact convex sets with a rational affine hull and a
+computably enumerable dense set of rational points. One player and two
+actions suffice. We use Douglas and Mghirbi's comparison of unary counter lengths by
+survival probabilities that agree on correct transitions and separate
+uniformly on incorrect ones. This makes every accepted transcript's
+conditional payoff lie in the prescribed region. With binary win and loss,
+every left computably enumerable number in $[0,1]$ is a value. The
+supremum at each fixed size of time-homogeneous classical or quantum
+memory is computable and algebraic. One fixed referee forces both memory
+requirements to eventually exceed every computable bound on the precision.
+\end{abstract}
+
+\section{The closed region}
+
+A finite rational absorbing referee has finitely many live states and
+terminal states, a rational initial law, and a rational transition law
+for each action. At a terminal state it pays a rational vector. It pays a
+fixed rational vector $b$ on nonabsorption. The player receives no signal
+about the referee's state, random choices or decision to stop. A pure
+strategy is an infinite action word. A mixed strategy is a probability
+law on such words, independent of the referee. We take the closure of the
+set of expected payoff vectors of mixed strategies.
+
+We call an affine subspace rational if it has a rational point and a
+basis of rational directions. A computably enumerable dense set means
+that an ordinary program lists rational points of the set, with
+repetitions allowed, whose closure is the whole set.
+
+\begin{theorem}\label{thm:region}
+A nonempty set $K\subset\RR^p$ is the closed payoff region of a finite
+rational absorbing referee if and only if it is compact and convex, its
+affine hull is rational, and it has a computably enumerable dense set
+of rational points. For the realization one player with two actions
+suffices. The default payoff can be any given rational point in the
+relative interior of $K$. The number of referee states can be bounded
+in terms of $d=\dim\aff K$ alone.
+\end{theorem}
+
+\paragraph{Necessity.}
+The payoff of a word is a bounded Borel function of the word. To see
+this, pay $b$ to trajectories that are still live after $n$ steps and
+let $n$ tend to infinity. The finite-time payoffs depend on finite
+prefixes, and converge to the true payoff by bounded convergence. The
+closed mixed region is consequently the closed convex hull of the pure
+payoffs. Finite mixtures give one inclusion, and integrating any law
+on words stays in the closed convex hull by linear separation. The
+region is bounded and hence compact.
+
+We show that ultimately periodic words have dense payoffs among pure
+words. Fix a word and let $\mu_n$ be the subprobability vector of the
+live states after its first $n$ steps. Pass to a subsequence along
+which $\mu_n\to\mu$, and set $S=\supp\mu$. The total additional
+absorption mass along the original word after time $n$ tends to zero.
+If $S$ is nonempty, every state in $S$ has a mass bounded below along
+this subsequence. The original suffixes therefore have absorption
+probability tending to zero from every starting state in $S$.
+By taking a diagonal subsequence of these suffixes we get an infinite
+word with no absorption from any state in $S$. Indeed, absorption up to
+any fixed length depends only on the prefix of that length.
+
+There is an ultimately periodic word with this same safety property.
+Track the set of live states of positive probability, starting from
+$S$, and permit an action if it has no positive probability of
+absorption from any state in the current set. The new support is then
+uniquely determined. A safe infinite word gives an infinite path in
+this finite graph, from which a reachable cycle supplies the required
+suffix. Append that suffix at the selected times $n$ to the original
+prefix. The absorption mass after $n$ is now at most the mass
+$\mu_n(S^c)$, which tends to zero. If $S$ is empty any periodic suffix
+will do. In either case the payoff of the replaced word tends to the
+original payoff, since after $n$ both procedures differ from the
+finite-time payoff by at most a fixed payoff bound times their
+remaining absorption mass.
+
+The payoff of an ultimately periodic word is rational and computable.
+After its preperiod, include its phase in a finite rational Markov
+chain. For each terminal state, set the reach probability to zero on
+live states that have no positive-probability path to it. On the
+remaining states the linear equations for its reach probability have
+a unique solution. In fact from each of them a path to that terminal
+has bounded length and probability bounded below by a common positive
+number. Thus powers of the live transition restricted to these states
+tend to zero geometrically. Gaussian elimination gives the solution,
+and the leftover mass pays $b$. Enumerating ultimately periodic words
+and their finite rational convex combinations gives a computably
+enumerable dense rational subset of $K$. Any dense rational subset of
+a nonempty finite-dimensional set contains an affine basis of its
+affine hull. Choose such a basis by repeatedly adding a point outside
+the span until the span contains the subset. This proves rationality
+of the affine hull.
+
+\section{Checking a computation with two survival probabilities}
+
+The arithmetic verifier, initial program comparison and restart
+principle are those of Douglas and Mghirbi \cite[Sections 4--7]{DM}.
+We give the details used here because the same erroneous transcript
+must be harmless in every direction, including directions of negative
+price.
+
+Fix a finite counter machine with a fixed number of counters in
+$\NN$. An instruction gives its old and new control states, either
+no guard or a zero or nonzero guard on one counter, and changes each
+counter by $-1,0$ or $1$. A decrement instruction is guarded by
+nonzero on the counter it decrements. It suffices to allow changes to
+one counter per instruction. Each instruction can also emit a member
+of a fixed finite output alphabet. A distinguished halt instruction
+has no outgoing update. We use a fixed machine of this kind, with
+one initial counter for a program code $e$ and another for a freely
+chosen index. All other counters start at zero.
+
+For clarity, such a machine can simulate any program given by its
+code. A fixed Turing machine takes a unary program code and unary
+index, decodes the code as a finite instruction table and simulates
+that table on the index. It keeps a simulated tape and state, and
+looks up the next instruction by scanning the decoded table. These
+operations, as well as conversion of unary integers to the code and
+index representations, are finite tape algorithms. An output command
+of the simulated program causes the simulator to emit the specified
+output symbol. To implement this fixed Turing machine using counters,
+keep the current tape symbol in the finite control and the cells to
+its left and right in two stacks. A stack is a natural number with
+nonzero base-$q$ digits, top digit least significant, and the empty
+stack is zero. Pushing $a$ replaces $n$ by $qn+a$. To implement this,
+empty the stack counter, adding $q$ to a spare counter for each
+decrement, add $a$, and transfer back. For a pop, empty the stack
+counter, count residues modulo $q$ in the control, add one to the
+spare counter per complete group, and transfer back the quotient.
+The residue gives the popped symbol, with empty stack giving blank.
+Tape moves use one push and one pop. The starting counters can form
+the initial input stack by pushing $n$ copies of a mark, a separator,
+and $e$ copies of a mark in reverse reading order. Two input counters,
+two stack counters and one spare suffice. The machine's instruction
+table and counter count are independent of $e$ and the index. Machine
+programs can therefore prescribe any partial computable finite output
+string of the index, with the same fixed interpreter.
+
+A trial is a finite word with start and end markers, and a sequence of
+records. Each record begins with a declared instruction tag and then
+lists the current counters in order as unary blocks with separators.
+The first tag must start in the initial control state. The tag of the
+following record must start at the control state named as successor
+by the current tag. A final record has the halt tag. The parser checks
+the initial zero counters, all guards by presence or absence of unary
+marks, and the order and delimiters of the output. These are finite
+state tests. The prescribed value $e$ of the first counter and the
+numerical changes between adjacent records remain to be checked.
+If an instruction claims change $c\in\{-1,0,1\}$ from $n$ to $m$,
+compare the two nonnegative lengths
+\[
+                n+\max(c,0),\qquad m+\max(-c,0).
+\]
+Their equality is equivalent to $m=n+c$. The initial code is checked
+by comparing the first counter in the first record with $e$.
+Call a completed trial \emph{correct} if all these comparisons hold.
+Then the specified initial index, the prescribed program and the
+checked control and guards make it an actual halting run. Conversely,
+every actual halting run with the prescribed output form supplies a
+correct trial.
+
+\begin{lemma}\label{lem:comparison}
+Fix rational $B>1$. On a completed trial that passes the finite state
+checks, let $(n_j,m_j)$ be the list of compared nonnegative lengths,
+including the comparison with $e$. A finite rational referee can have
+two alternative survival probabilities
+\[
+ U=\prod_j B^{-n_j-m_j},\qquad
+ V=\prod_j\frac{B^{-2n_j}+B^{-2m_j}}{2}.
+\]
+Both are positive. On a correct trial $U=V$. On any other such trial
+$V/U\ge B/2$. The number of referee states for the comparison does
+not depend on $e$ or $B$.
+\end{lemma}
+
+\begin{proof}
+In the first alternative charge a factor $B^{-1}$ per mark at both
+ends of each comparison. In the second, for each comparison choose
+one end by a fresh fair coin and charge $B^{-2}$ per mark only at
+that end. Multiplication is implemented by independent survival
+choices. If a choice fails, the parser continues in a state marked
+as unable to stop at the end of this trial. These choices can be
+thought of as made even on failed paths. The list of comparisons is
+fixed by the word, and the mean survival probability is therefore
+the displayed product even when comparisons share a unary block.
+
+The instruction tag is read before any unary blocks of its record.
+It supplies the offsets, which are charged by the corresponding
+constant factors. Between successive records there is at most one
+pending comparison per counter, in addition to the initial code
+comparison. While reading a block, one incoming and one outgoing
+comparison may use its marks. A finite number of bits suffices to
+remember all choices of ends. A product of the required factors at
+one mark is a rational transition probability. The known endpoint
+$e$ is handled as a single factor $B^{-e}$ or $B^{-2e}$, according to
+the alternative and the end chosen. Its numerical size changes the
+transition probabilities and needs no new states. Finally, each
+ratio factor is
+\[
+          \frac{B^{n_j-m_j}+B^{m_j-n_j}}2 .
+\]
+It is at least one, equals one for equal lengths, and is at least
+$B/2$ for distinct integer lengths. This proves the assertions.
+\end{proof}
+
+\section{Realizing a region}
+
+Take $K$ satisfying the conditions of Theorem~\ref{thm:region} and a
+rational relative interior point $b$. Such a point exists since the
+hull is rational and the relative interior is nonempty. If $d=0$ pay
+$b$ constantly. Otherwise let $L\colon\RR^d\to\RR^p$ be an injective
+rational linear map with image the directions of $\aff K$, scaled by
+a large rational so that $K'=L^{-1}(K-b)$ lies in $(-1,1)^d$. Fix a
+rational $r\in(0,1)$ with $[-r,r]^d\subset K'$. We first get an
+effective list of dyadic vectors dense in $K'$. Translate the given
+rational enumeration into these coordinates. For each listed $x$
+and integer $j\ge1$, choose a dyadic vector $z$ satisfying
+\[
+           \|z-(1-2^{-j})x\|_\infty\le 2^{-j}r/2.
+\]
+The error term is $2^{-j}$ times a vector of $K'$. Hence $z\in K'$
+by convexity, and these vectors are dense. The dyadic vectors may
+be indexed by a total computable enumerator, using repetitions if
+needed.
+
+Let the machine program at index $e$ compute one such vector $z$ on
+its freely chosen input index, and emit $d$ finite binary fractions
+$t_i=(1+z_i)/2$ with separators. The decoder checks that a trial emits
+exactly $d$ such strings in order. Their digits are read most
+significant first. For an arbitrary output of the allowed form,
+write $z_i=2t_i-1\in[-1,1]$. A finite randomized decoder produces
+this vector as the mean of sign vectors. For each coordinate it
+keeps one of three statuses, unresolved, zero and one. At each digit
+while unresolved it freezes at the current bit with probability
+$1/2$. If still unresolved at the end, it takes zero. Thus the mean
+bit is $\sum_{j\ge1}a_j2^{-j}=t_i$ for the finite list of output bits
+$a_j$. The coins for decoding and for testing a trial are independent.
+
+Choose a rational $0<\lambda<1$ and rational $B>1$ such that
+$\lambda+(1-\lambda)B/2\ge 2/r$. At the start of a trial the referee
+chooses the first alternative of Lemma~\ref{lem:comparison} with
+probability $\lambda$ and the second with probability $1-\lambda$.
+A syntax error terminates at $b$. Otherwise a completed trial stops at
+a payoff when its selected survival choices all succeed. The second
+alternative pays $b$. The first pays $b+L\xi/\lambda$, where $\xi$
+is the decoded sign vector. On failure to survive, the referee
+returns to its initial live state for the next trial. An unfinished
+trial cannot give a nondefault payoff.
+
+For a completed trial passing the syntax checks, its stopping
+probability is $s=\lambda U+(1-\lambda)V>0$. Its conditional mean
+payoff on stopping is
+\begin{equation}\label{eq:mix}
+                  b+L\frac{z}{\lambda+(1-\lambda)V/U}.
+\end{equation}
+For a correct trial the denominator is one and $b+Lz\in K$.
+For an incorrect trial the coordinate vector displayed in
+\eqref{eq:mix} lies in $[-r/2,r/2]^d$. Thus every conditional mean lies
+in $K$. For any word, the probabilities of stopping in its different
+completed trials give a countable convex combination of these means,
+with remaining mass at $b$. An error or an infinite incomplete trial
+can only add mass at $b$. This proves the payoff bound for every
+word, including words that change trials after every restart.
+Taking any probability law on words preserves the bound.
+
+For each enumerated point, repeat the word for its correct trial
+indefinitely. The trial has positive stopping probability and each
+restart has the same initial law. It therefore stops almost surely
+with the mean of that trial, the chosen point. Closure now gives
+all of $K$.
+
+All the tests, status bits and markers used above take values in fixed
+finite sets. The interpreter is fixed. Only the number of output
+coordinates affects the finite control, while $e,B,\lambda,b,L$ enter
+as transition probabilities or terminal payoff vectors. A fixed
+finite token alphabet can be encoded in binary by distinct words of
+a common length. A parser stores a partial codeword until it is
+complete, then applies its token transition. An unused codeword is
+an error. This changes the state bound by a factor depending only on
+the token alphabet, and both valid and invalid trials obey the same
+payoff bounds. This completes the proof of Theorem~\ref{thm:region}.
+
+\subsection{Prescribing what is actually attainable}
+
+\begin{theorem}\label{thm:actual}
+Let $S$ be any nonempty bounded computably enumerable set of rational
+vectors, and put $K=\overline{\operatorname{conv}}S$. In
+Theorem~\ref{thm:region} one can prescribe the set of actual mixed payoffs
+to be exactly $\operatorname{conv}S$, with every member of $S$ earned
+by a periodic word. The same set is earned by finite classical memory
+with arbitrary real transition probabilities, and by finite quantum
+memory. These assertions take the union over memory sizes.
+\end{theorem}
+
+\begin{proof}
+In finite dimension the barycentre of a probability measure concentrated
+on a bounded convex set $C$ belongs to $C$, even when $C$ is not closed.
+Indeed, the relative interior of its closure belongs to $C$, by enclosing
+a point in a small simplex and perturbing the vertices into $C$. At a
+relative boundary point use a proper supporting hyperplane. If the mean
+is there, the distribution lies on the hyperplane almost surely. Intersect
+with it and induct on affine dimension.
+
+Use $S$ itself in the enumerator and choose $b,L,r$ as before, with the
+small cube lying inside the relative interior. Allow the program to
+emit two finite binary fractions $p_i,q_i$ per coordinate. For a
+rational $z_i\in(-1,1)$ choose positive dyadic $p_i,q_i<1$ with
+$p_i/q_i=(1+z_i)/(1-z_i)$, by scaling the two integer terms of this
+ratio by a common negative power of two. For each $i$ choose a fair
+sign, and on that sign require the decoder for $p_i$ or for $q_i$ to
+output one, respectively. In \emph{both} alternatives require all these
+extra tests before stopping. Their common survival factor is
+$2^{-d}\prod_i(p_i+q_i)$, independent of the computation checks. Given
+survival the sign means are $(p_i-q_i)/(p_i+q_i)$. A zero denominator
+prevents stopping. The common factor cancels in \eqref{eq:mix}, and on
+a correct trial has positive probability. A wrong comparison sends
+the conditional mean into the small cube whatever ratios were printed.
+All conditional means, and the default, belong to $\operatorname{conv}S$.
+The barycentre argument gives containment for arbitrary mixed strategies.
+A finite initial lottery over finitely many periodic controllers gives
+each point of the convex hull, using only finite memory. Quantum
+controllers also induce laws on words, as detailed below.
+\end{proof}
+
+For example, prescribing the rational points of an open rational box
+gives an open attainable box. Enumerating also its vertices gives the
+same closed region with every point attained. Closed regions alone
+forget the difference.
+
+\section{Win probabilities}
+
+\begin{corollary}\label{cor:scalar}
+The suprema of winning probabilities of finite rational blind
+absorbing referees with binary actions are exactly the left computably
+enumerable reals in $[0,1]$. Each such $u$ can be realized with closed
+payoff region $[0,u]$ and with two terminal outcomes, win and loss.
+Nonabsorption counts as loss. The number of referee states can be
+bounded independently of $u$.
+\end{corollary}
+
+\begin{proof}
+The necessary condition follows by computing the rational payoffs of
+ultimately periodic words and taking successive maxima. For $u=0$
+lose constantly. For $u=1$ let the first bit decide between win and
+loss. For $0<u<1$ choose rational constants $u<c<\lambda<1$.
+Use the counter machine to enumerate the dyadic $t\in[0,1]$ with
+$ct<u$ and to emit one such $t$ for each index. This is effective
+from an increasing rational approximation of $u$, and the numbers
+$ct$ are dense in $[0,u]$. Set the default to loss. Use the same
+trial parser, comparisons and one-coordinate bit decoder. On stopping
+in the first alternative, win if the sampled bit is one and an
+independent coin of probability $c/\lambda$ succeeds. Stop with a
+loss in the second alternative. The conditional winning probability
+is now
+\[
+                   \frac{ct}{\lambda+(1-\lambda)V/U}.
+\]
+It equals $ct$ on correct trials and belongs to $[0,u]$ on all other
+trials by choosing rational $B$ with
+$\lambda+(1-\lambda)B/2\ge 2c/u$. This choice exists since $u>0$.
+Repeat correct trials to attain the dense points. The parser and
+number of states are fixed as before. The numerical choices $c$,
+$\lambda$ and $B$ are rational constants of the resulting game.
+For noncomputable $u$, every conditional win probability of a completed
+trial is rational and so is strictly below $u$. The default payoff is
+also strictly below $u$. A word's countable convex combination of these
+means is strictly below $u$, as is its integral under any mixed strategy.
+\end{proof}
+
+\begin{corollary}[Douglas and Mghirbi, Theorems A and B]\label{cor:pfa}
+The values $\sup_{w\in\{0,1\}^*}P(w)$ of rational probabilistic
+finite automata on finite words, even with a common constant bound on
+the number of states, include every left computably enumerable number
+in $[0,1]$ and no other real.
+\end{corollary}
+
+\begin{proof}
+Make both terminal states absorbing. Accept a finite word exactly when
+the win state has been reached by its end. This probability never
+exceeds the infinite-word supremum, and truncations of any infinite
+word approach its winning probability, since nonabsorption loses.
+In the reverse direction simply enumerate all words and compute their
+acceptance probabilities. A rational initial law, if necessary, is
+implemented by one additional initial state taking the mixture of the
+first transitions. The constructed referees begin live.
+\end{proof}
+
+For context, the value-one problem and a gap reduction from
+cutpoint emptiness concern the difficulty of a \emph{family} of inputs.
+See Gimbert and Oualhadj,
+\href{https://doi.org/10.1007/978-3-642-14162-1_44}{ICALP 2010},
+and Rote, \href{https://doi.org/10.4230/LIPIcs.MFCS.2025.86}{MFCS 2025},
+Theorem 7. Douglas and Mghirbi \cite{DM} obtained the
+\emph{single}-automaton result above and, in their fixed-apparatus
+theorem, all scalar suprema by varying only the rational initial
+law. Their five-coordinate construction uses one common certificate
+for all readings. Here the entire closed mixed region, as well as
+actual attainment for a prescribed convex hull, is controlled. For
+a prescribed finite list of terminal outcomes and the limitation of
+fixed hardware see the companion \path{public-outcomes.tex}. In
+the scalar construction here a rational probability encodes the
+program and has unbounded description size.
+The choices of enclosing constants in the proof need not be uniform
+in an index for a left approximation.
+
+\section{Finite memory and the information in its size}
+
+A time-homogeneous controller has a fixed initial memory state and
+uses the same operation at every round. In the classical model with
+$d$ memory states this operation is a stochastic kernel giving an
+action and a new state from the old state. In the quantum model with
+memory $\mathbb C^d$ it is an instrument $(\Phi_a)_a$, one completely
+positive linear map on $d$ by $d$ matrices per action, with
+$\sum_a\Phi_a$ trace preserving. The choice of outcome gives the
+action, and the conditional output is the new memory state. Fresh
+ancillas incorporated in this operation are allowed. Randomization
+that chooses a controller before play also cannot increase a scalar
+supremum. These definitions have no external round counter. A finite
+word can be followed by a repeated finite word using a deterministic
+classical controller that stores its position. A quantum controller
+can implement the same memory with orthogonal states.
+
+\begin{proposition}\label{prop:algebraic}
+For a rational absorbing referee, the supremum of a rational linear
+payoff at each fixed positive classical memory size or quantum memory
+dimension is a computable real algebraic number. It is the maximum
+over the closure of the payoffs at that size. These assertions are
+uniform in the game and the memory size.
+\end{proposition}
+
+\begin{proof}
+For a classical controller, use the nonnegative entries of its
+stochastic kernel and initial distribution as parameters. For a
+quantum controller, use an initial positive semidefinite matrix of
+trace one and a positive semidefinite Choi matrix $J_a$ for each
+$\Phi_a$. The sum of the partial traces over the output is the
+identity. In these coordinates the maps are linear in the $J_a$.
+Indeed, using matrix units $E_{ij}$ for the input, write
+$J_a=\sum_{i,j} E_{ij}\otimes\Phi_a(E_{ij})$. If $\Phi_a$ is
+completely positive then $J_a$ is positive by acting on the second
+factor of the unnormalized maximally entangled projector. Conversely,
+decompose a positive $J_a$ into outer products of vectors and reshape
+each vector as a matrix to obtain a sum of maps $X\mapsto KXK^*$.
+The stated partial trace condition is exactly trace preservation of
+the sum. Splitting complex entries into real and imaginary parts,
+all these parameters constitute a compact set given by polynomial
+relations and inequalities with rational coefficients.
+
+Keep one unnormalized memory state for each live referee state. In the
+quantum case, if $P_a(s,s')$ is the referee's probability of a live
+transition, the live transfer is
+\[
+              (T X)_{s'}=\sum_{s,a} P_a(s,s')\Phi_a(X_s).
+\]
+The mass that moves to terminal outcome $j$ is a linear form
+$\ell_j(X)$ given by the other transition probabilities and the
+traces of $\Phi_a(X_s)$. In the classical model the same expressions
+use nonnegative vectors and stochastic action maps. Thus $T$ and
+$\ell_j$ have polynomial coefficients in the controller parameters.
+The initial live vector $X_0$ is the product of the referee's live
+law and the initial memory. Any initial terminal mass is a separate
+rational term.
+
+On the positive cone $T$ does not increase total trace, or total mass
+in the classical model. On the whole real vector space of Hermitian
+blocks it is contractive in the sum of trace norms. For a Hermitian
+block vector split each block into its positive and negative parts,
+then use positivity, the triangle inequality and the trace bound.
+Consequently $I-zT$ is invertible for $0\le z<1$ by the Neumann
+series. The probability of eventually reaching terminal outcome $j$
+from the initial live law is
+\[
+ \sum_{n\ge0}\ell_j(T^n X_0)
+       =\lim_{z\uparrow1}\ell_j((I-zT)^{-1}X_0).
+\]
+The series has nonnegative terms with finite sum. The equality follows
+by first taking any finite partial sum and then letting its length tend
+to infinity, and the other bound holds term by term. This treatment
+also covers controllers that can keep nonzero probability live forever.
+The default payoff accounts for the probability remaining after
+subtracting all terminal probabilities.
+
+The graph of the expression for $0\le z<1$ is rational semialgebraic.
+To see this, introduce $Y$ satisfying $(I-zT)Y=X_0$, and read $\ell_j(Y)$. The
+assertion that a real number is its one-sided limit at $1$ is a
+first-order formula over the real field, using the usual quantified
+$\varepsilon$ and $\delta$. Hence the set of attainable expected
+payoff vectors, its closure, and every rational scalar supremum have
+uniform first-order descriptions with rational coefficients. By real
+quantifier elimination a bounded nonempty scalar set of this kind
+has a computable algebraic supremum. Closedness of the bounded
+closure gives a maximum there.
+\end{proof}
+
+The maximum need not be attained by a fixed-size controller. For
+example, wait until the first action $1$, then win if the next action
+is $0$, and count nonabsorption as loss. A controller of one classical
+state or quantum dimension one produces independent Bernoulli bits of
+some parameter $p$. Its winning probability is $1-p$ for $p>0$ and
+zero for $p=0$. The supremum is one and every such controller falls
+short.
+
+Neither a quantum instrument nor other private processing with no
+referee observations evades the word bound. The sequential
+probabilities of its finite action strings are consistent and give
+a probability law on infinite words, whether or not memory is
+finite. The player can be considered to run forever, even if the
+referee has stopped internally. Its operations receive no information
+about the referee, so this law is independent of the referee's coins.
+The winning probability and each payoff coordinate are obtained by
+integrating the payoff of a word against this law.
+
+\begin{theorem}\label{thm:rates}
+There is one finite rational binary blind absorbing referee for
+which the least classical memory size and the least quantum memory
+dimension for additive error $2^{-k}$ both eventually exceed every
+total computable function of $k$. Each least-size function has the
+Turing degree of the halting set, and any upper bound on either
+function computes the halting set.
+\end{theorem}
+
+\begin{proof}
+Choose a universal binary programming language with binary literals,
+and enumerate programs by length and then lexicographically. Write
+$\mathcal K$ for the set of programs that halt on empty input. Apply
+Corollary~\ref{cor:scalar} with
+\[
+                  u=\sum_{e\in\mathcal K} w_e,
+                  \qquad w_e=4^{-e-1}.
+\]
+The real $u$ is left computably enumerable by dovetailing. It has
+degree $\mathcal K$ because the tail after $w_e$ is at most $w_e/3$.
+After subtracting the known earlier digits, approximating the
+remainder to accuracy less than $w_e/6$ distinguishes absence of the
+digit, when the remainder is at most $w_e/3$, from presence, when it
+is at least $w_e$. The converse oracle computation uses the geometric
+tail bound. In particular $u$ is noncomputable.
+
+Consider either memory model and denote its supremum at size at most
+$d$ by $a(d)$. Proposition~\ref{prop:algebraic} gives a computable
+algebraic number $a(d)<u$. Controllers that repeat correct trials
+approach $u$, so the least size $D(k)$ at accuracy $2^{-k}$ exists.
+Since $u-2^{-k}$ is noncomputable, it cannot equal $a(d)$. Hence
+$D(k)$ is the least $d$ for which $a(d)>u-2^{-k}$. The oracle for $u$
+decides each such comparison by successive approximations. Conversely
+from any upper bound $f$ for $D$ the numbers $a(f(k))$ approximate
+$u$ within $2^{-k}$. This proves all the degree statements.
+
+For eventual domination fix a total computable $f$, enlarged to a
+nondecreasing positive integer function. Choose a strictly increasing
+computable $g(j)$ with $2^{-g(j)}<w_j$. For each $j$ dovetail the
+programs and stop when the partial sum of verified weights exceeds
+$a(f(g(j+1)))$. These are exact comparisons of rationals with
+computable algebraic numbers. The search terminates since the finite
+size supremum is strictly below $u$. Let $T(j)$ bound the number of
+steps simulated for each individual program at the stopping time.
+This is a total computable function.
+
+If $2^m\le j<2^{m+1}$, consider a program with $m$ as a binary literal
+that computes the maximum of $T$ on this interval, then runs longer
+than that maximum and halts. The program length is $O(\log(m+2))$,
+so its index is polynomial in $m$ and at most $j$ for all sufficiently
+large $m$. Its weight is still missing when the computation defining
+$T(j)$ stops. The partial sum at that time is at most $u-w_j$.
+Consequently
+\[
+                  a(f(g(j+1)))<u-w_j<u-2^{-g(j)} .
+\]
+If $g(j)\le k<g(j+1)$, monotonicity implies that memory size $f(k)$ is
+insufficient for error $2^{-k}$. The argument applies separately to
+both memory models and to every total computable $f$.
+\end{proof}
+
+\paragraph{Exact checks.}
+The companion \path{blind_play_check.py} checks the comparison
+probabilities against explicit survival choices, the finite decoder,
+the conditional trial payoff and restart formulas, and elementary
+fixed-memory examples using rational arithmetic.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{DM} S. Douglas and N. Mghirbi,
+\href{https://github.com/Apsiape/pfa-values/tree/8119f8d10add100b9bf8b7f75fc83e3f157f179c/paper}
+{\emph{The values of rational probabilistic finite automata are the
+left-c.e.\ reals}}, version 2.0.0, November 2026.
+See \path{main.tex}, Sections 4--7, and \path{fixed-apparatus.tex}.
+\end{thebibliography}
+\end{document}

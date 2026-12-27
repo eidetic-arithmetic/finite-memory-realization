@@ -1,0 +1,382 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.96in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,allcolors=blue!55!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\aff}{\operatorname{aff}}
+\newcommand{\relint}{\operatorname{relint}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\ten}{\mathrm{ten}}
+\newcommand{\com}{\mathrm{com}}
+\newcommand{\dis}{\operatorname{dis}}
+\newcommand{\dist}{\operatorname{dist}}
+\setlength{\emergencystretch}{1.8em}
+\title{The operations forced by a quadratic price\\\large Values, best replies and the cost of recognizing them}
+\author{Jason Gray mathematics programme}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+One fixed rational game is evaluated at all prices on a cube.
+We give a simultaneous inverse theorem for its optimal output
+correspondences in tensor and commuting play, even with both
+optimal value functions prescribed to be the same quadratic plus
+respective constants. In the tensor closure one can prescribe any
+nonempty compact convex fibres with graph effectively closed relative
+to the halting set. In commuting play the correct oracle is the
+commuting constant itself. The two correspondences are independent
+at a strict value gap. At equality the sole extra condition is
+inclusion. In particular the operation forced by a simple price can
+be noncomputable even at a rational optimum. The rate at which
+small regret forces a computable output can carry an independent
+enumerable obstruction.
+\end{abstract}
+
+\section{A simultaneous inverse theorem}
+
+A device has a finite list of rational payoffs $(u,t,v)$ with
+$u\in\R^m$, $t\in\R$ and $v\in\R^l$. The same letters denote their
+expectations on a single strategy. On input $x\in X=[0,1]^m$ the team
+is paid
+\begin{equation}\label{e:price}
+                       2\langle x,u\rangle-t.
+\end{equation}
+The output observed is $v$. The input enters only in this external
+price. The list of tests, questions, answers and their distribution
+never changes. One may also take $m=0$, a single price.
+Let $Y=[0,1]^l$ with $l\ge1$. We prescribe outputs in $Y$ at
+optimality. A rational change of output coordinates permits other boxes.
+Write $\mathcal K$ for the halting set.
+
+A correspondence is given by a graph $A\subseteq X\times Y$ and
+$A_x=\{v:(x,v)\in A\}$. Effectively closed relative to an oracle
+means that with this oracle one can enumerate open rational boxes
+covering exactly the complement, relative to the ambient box.
+For a real number we use the oracle giving approximations to any
+prescribed accuracy. Equivalently, for a fixed irrational one may
+use its rational cut. For a fixed rational the oracle is unnecessary.
+
+\begin{theorem}\label{t:responses}
+Fix $a\le b$, with $a$ left computably enumerable and $b$ right
+computably enumerable. In one finite rational two-player game one can
+prescribe the following data, and only these data, for all $x\in X$.
+\[
+\begin{array}{c|c|c|l}
+\text{model}&\text{maximum}&\text{optimal outputs}&\text{condition on graph}\\ \hline
+\text{tensor closure}&\|x\|_2^2+a&A_x&
+    A\text{ effectively closed relative to }\mathcal K\\
+\text{commuting}&\|x\|_2^2+b&B_x&
+    B\text{ effectively closed relative to }b
+\end{array}
+\]
+Each fibre must be nonempty, compact and convex.
+If $a=b$ we need $A_x\subseteq B_x$ for all $x$. There is no
+coupling condition if $a<b$. In the realizations one also has
+$u=x$ at every optimum, including at the boundary of the input cube.
+All optima are synchronous and admit synchronous approximants.
+The questions may be independent uniform and the payoffs symmetric.
+
+The first row alone, with exactly the same conditions, is the
+classification for the closed region of a binary blind absorbing
+referee. The output set in a closure is equivalently the set of
+limits of outputs of strategies with regret tending to zero at
+the specified input.
+\end{theorem}
+
+\paragraph{Necessity.}
+Use the full payoff region in each model. Compactness and convexity
+give the fibre conditions, by taking the image of a supporting face.
+Inclusion at equality follows immediately. At $x=0$ one-sided
+computability of the two constants follows from the region
+theorem \cite{Regions} or the blind region theorem \cite{Blind}.
+A lower body, given by a dense computable sequence of rationals
+in a bounding box, is computably compact relative to $\mathcal K$.
+Indeed for any rational grid of small open balls covering the box,
+hitting a ball is semidecidable. Decide all such hits with the oracle
+and retain the corresponding centres to approximate the body in
+Hausdorff distance. This also computes $a$. For the commuting body
+we already have effective closedness without an oracle. In either
+case impose equality with the corresponding value function, using
+the indicated oracle. Projecting an effectively closed subset of
+a computably compact box keeps it effectively closed. To enumerate
+a box of excluded parameters, certify by a finite subcover that its
+closure times the entire auxiliary box misses the set. This proves
+the graph conditions. Compactness also proves the interpretation by
+limits of approximate play.
+
+\section{Realizing a graph with no effective convergence rate}
+
+The following computable-analysis fact is the change of representation
+we use. A nonempty closed subset $A$ of a compact rational cube is
+effectively closed relative to $\mathcal K$ if and only if it is the
+cluster set of a computable sequence of rational points. This follows
+from Brattka, Hendtlass and Kreuzer \cite[Proposition 3.6]{Cluster}.
+Their cluster representation is computably equivalent to the jump of
+the negative-information representation. A name computable with the
+halting oracle is a pointwise limit of computable guesses, by finite
+oracle simulation with the current enumeration. Conversely the
+halting oracle finds a stabilization stage for each converging
+discrete coordinate. Delete the isolated infinity symbol if used
+in the cluster name, which leaves infinitely many points since
+$A$ is nonempty, and approximate term $n$ to error $2^{-n}$ by a
+rational point in the cube. These changes preserve the cluster set.
+In particular no Hausdorff rate of approximation to $A$ is assumed.
+
+Take a rational sequence $(x_n,v_n)$ with cluster set $A$ and a
+computable strictly lower rational approximation $a_n<a$ tending
+to $a$. Use the rational points
+\begin{equation}\label{e:lower}
+            p_n=(x_n,\|x_n\|_2^2-a_n,v_n).
+\end{equation}
+Let $P$ be a full-dimensional rational polytope strictly below the
+required support at every input, with a uniform gap. For example
+use a small simplex with $u,v$ in the two cubes and $t$ large.
+Put $K=\cl\conv(P\cup\{p_n:n\ge1\})$. This is a lower body by
+enumerating finite rational mixtures. At input $x$ the regret
+relative to the claimed optimum at $p_n$ is
+\[
+                       \|x-x_n\|_2^2+a-a_n>0 .
+\]
+By compactness and the finite convex combination theorem, the closed
+hull is the ordinary convex hull after adding the limit points.
+The only generators with zero regret are exactly
+$(x,\|x\|_2^2-a,v)$ with $v\in A_x$. No other convex mixture can
+have zero regret, and the fibre is already convex. All inputs are
+covered. This proves the lower realization, including the assertion
+for blind play by \cite[Theorem 1.1]{Blind}.
+
+\section{The upper body and the two kinds of contact}
+
+We use two elementary facts about negative information. The continuous
+computable image of an effectively closed subset of a computably
+compact box is effectively closed in a known bounding box, by the
+finite-cover test. So is its convex hull, by taking the image of
+a finite Cartesian power times a simplex. All domains below have
+such rational bounds, chosen once for the fixed data.
+
+\subsection{Strict separation}
+
+Suppose $a<b$ and fix a rational $s$ strictly between them.
+We can replace the sequence $a_n$ above by its maximum with a fixed
+rational lower bound on $a$. Choose a large rational $M$ so that
+\[
+       D=\{(u,t,v):u\in X,\ v\in Y,\ \|u\|_2^2-s\le t\le M\}
+\]
+contains $P$ and every $p_n$. Thus it contains $K$ and has a positive
+gap from the upper target. We construct an effectively closed set
+$H\subseteq X\times Y\times[s,b]$ whose top slice at $b$ is precisely
+$B$. For rational $b$ take $B\times\{b\}$. For irrational $b$ enumerate
+the complement of $B$ using rational cut queries to $b$. Run all
+finite transcripts of this enumeration, treating the real parameter
+as an extra variable $z$. Whenever an open box is printed, delete its
+product with the open interval of parameters satisfying the finitely
+many strict cut answers used up to that output. A bounded simulation
+at each stage and dovetailing suffice. No query at $b$ is an equality.
+At $z=b$ the deleted union is exactly the required complement.
+Also delete $z>b$ by the decreasing rational information on $b$.
+This constructs $H$ in a larger rational box with lower endpoint $s$,
+using no oracle.
+
+Set
+\[
+    L=\conv\big(D\cup
+       \{(u,\|u\|_2^2-z,v):(u,v,z)\in H\}\big).
+\]
+The body $L$ is upper. Regret at a generator from $H$ equals
+$\|x-u\|_2^2+b-z$. Therefore the exposed outputs are exactly $B_x$
+and $u=x$ there. The construction includes the entire lower body
+regardless of $A$.
+
+\subsection{Equal scores, different faces}
+
+When $a=b$ the constant is computable and $B$ is effectively closed.
+There exists a computable continuous $d:X\times Y\to[0,1]$ with
+zero set $B$. For instance sum a fast-converging series of normalized
+piecewise linear tents on the enumerated open boxes, with a zero term
+at idle computation stages. Use a tent positive throughout each
+relative box, by first viewing the boxes as open in the ambient space.
+For the cluster sequence in \eqref{e:lower} choose, separately at
+each $n$, a rational $a_n$ with
+\[
+ d(x_n,v_n)+2^{-n}< a-a_n < d(x_n,v_n)+2^{1-n}.
+\]
+Every cluster point lies in $A\subseteq B$, so compactness implies
+$d(x_n,v_n)\to0$. Thus $a_n<a$ tends to $a$, which is all that
+\eqref{e:lower} used. This need not be a monotone approximation.
+For sufficiently large rational $M$ set
+\[
+ L=\conv\big(P\cup
+   \{(u,t,v):u\in X,\ v\in Y,\quad
+               \|u\|_2^2-a+d(u,v)\le t\le M\}\big).
+\]
+This is upper and contains $K$, even if the cluster sequence enters
+small neighbourhoods of $B$ extremely slowly. The generators of zero
+regret at $x$ have $u=x$, $d(x,v)=0$ and $t=\|x\|_2^2-a$. This proves
+the asserted section.
+
+In each case apply \cite[Theorems 1.1 and 1.2]{Regions} to $P,K,L$
+in a large rational box. The price is nonzero because the coefficient
+of $t$ is $-1$. Hence the synchrony assertions also follow. This
+completes the proof of Theorem~\ref{t:responses}.
+
+\section{What does one near-optimal device compute?}
+
+\begin{corollary}\label{c:single}
+For a single-valued forced output on the entire input cube the
+possible operations in the tensor or blind closure are exactly
+the continuous maps computable relative to $\mathcal K$.
+In commuting play with the stated value function they are exactly
+the continuous maps computable relative to $b$. The assertions
+also hold jointly, subject to equality of the two operations at
+equal values.
+\end{corollary}
+\begin{proof}
+An effectively closed graph on the product of the compact cubes,
+with one value at every point, gives a continuous computable
+function, relative to the same oracle. For any open target ball
+enumerate the complement of the projection of the part of the graph
+outside that ball. These are the inverse images of the target balls.
+The converse follows by testing strict positive distance between
+an output and the computed function value. Apply
+Theorem~\ref{t:responses}.
+\end{proof}
+
+For example take $m=0$, $a=b=0$, $B=Y=[0,1]$ and
+\[
+             A=\{w\},\qquad w=\sum_{e\in\mathcal K}4^{-e-1}.
+\]
+Here $\mathcal K$ enumerates halting programs in a fixed length ordering,
+starting at zero. The geometric tail is at most one third of the
+current place value, so $w$ has the degree of $\mathcal K$.
+At this rational tensor optimum no finite strategy attains the value.
+Otherwise, in some fixed dimension the rational equality would cut out
+a nonempty rational semialgebraic set of strategies whose output image
+is the singleton $w$. That would make $w$ real algebraic. No
+normal spatial strategy attains it either, by the supporting-face
+result of \cite[Corollary 5.2]{Regions}. This gives a useful
+nonattainment device with a \emph{rational} optimum. One can even
+make the optimum exactly one with all entries of the scalar test
+nonnegative, by adding one to the score after division by a large
+positive integer. Its score operator for any fixed local measurements
+lies between zero and the identity, since all states are allowed.
+We use this operator property in games with several teams.
+
+\begin{proposition}\label{p:mod}
+Suppose the forced output is a single continuous function $g$.
+Call $M$ a modulus of recognition if regret below $2^{-M(n)}$
+guarantees $\|v-g(x)\|_\infty\le 2^{-n}$ at every input.
+In commuting play one such modulus is computable from $b$.
+In tensor and blind closure one is computable from $\mathcal K$.
+Conversely, in the latter two models any such modulus together
+with $a$ computes the function.
+\end{proposition}
+\begin{proof}
+Using the indicated oracle, all bodies are effectively closed and
+the relevant functions computable. Search for $k$ so the compact
+set with regret at most $2^{-k}$ and distance at least $2^{-n}$ is
+empty. Compactness and uniqueness imply termination for each $n$.
+For the converse search the dense rational enumeration of the lower
+body for strict regret less than $2^{-M(n)}$. The test uses $x$
+and $a$ and will eventually succeed. The resulting output gives
+the requested approximation.
+\end{proof}
+
+With $w$ above every modulus thus computes the halting set.
+There is an independent source of difficulty even when the output
+itself is known.
+
+\begin{theorem}\label{t:rates}
+Let $N(n)$, $n\ge1$, be any nondecreasing finite nonnegative
+integer-valued function given by a uniform computable approximation
+from below. One rational tensor game and one binary blind game
+have optimal score zero at a single price and unique optimal
+output zero. For each the least nonnegative recognition modulus
+$M$ satisfies
+\[
+              N(n)\le M(n)\le N(n)+n+2 .
+\]
+In the tensor game finite-dimensional strategies can attain the
+optimum, and in the blind game even a periodic strategy can.
+\end{theorem}
+\begin{proof}
+Use coordinates $(t,v)$, score $-t$, and $P$ the rational triangle
+with vertices $(0,0),(1,0),(1,1)$. Whenever $j$ occurs as a current
+guess for $N(i)$, adjoin to the lower body the point
+\[
+                      (2^{-j},\, 3\cdot 2^{-i-1}) .
+\]
+Take the closed convex hull $K$. All these points lie in $[0,1]^2$.
+The upper body can be that square. The only generator or limit
+generator with $t=0$ is the origin, since each fixed $i$ has a
+bounded list of guesses. Convexity and compactness give the unique
+output. The origin belongs to $P$ and can be listed in the generating
+set of the blind realization \cite[Theorem 3.1]{Blind} for actual
+attainment. For $i=n$ the final guess is reached. Its point has
+regret $2^{-N(n)}$ and output greater than $2^{-n}$, proving the
+lower bound even with strict regret, by density if necessary.
+
+In a mixture of generators, those from $i\le n$ and the two
+nonzero triangle vertices have $t\ge2^{-N(n)}$. Their total weight
+is at most $2^{N(n)}t$. The others have output at most
+$3\cdot 2^{-n-2}$. These bounds persist in the closure. Thus
+$t<2^{-N(n)-n-2}$ suffices.
+\end{proof}
+
+For any computably enumerable set $W$, take $N(n)$ to be the
+last stage at which an element less than $n$ enters $W$, or zero.
+Any recognition modulus now decides $W$, and $W$ supplies a modulus.
+One may instead take the largest running time of a halting program of
+length at most $n$, or zero. This eventually dominates any computable
+function of $n$, by writing $n$ as a binary literal in a short program
+computing and then outlasting that function. In that case the exact
+answer and a strategy earning it are both available, yet every uniform
+bound guaranteeing the answer from small regret eventually exceeds
+every computable bound. The dimension cost of \emph{finding one}
+good strategy can be constant at the same time.
+
+\paragraph{Relation to forced probabilities.}
+Duman \cite[Theorems 1 and 6]{Duman} studies agreement at perfect
+play and optimizations on a common face. Here the observed outputs
+are rational linear readings, the price has no auxiliary equality
+constraint, and a continuum of inputs is imposed on one list of
+readings. The graph theorem specifies whole fibres even when no
+particular selection from them is distinguished. The upper oracle
+in the theorem is necessary for reading the \emph{optimal} face of
+an effectively closed body, as opposed to the body itself.
+
+\paragraph{Finite checks.}
+The companion \path{forced_responses_check.py} tests the lift at
+equal scores and the recognition bound on rational segments, including
+a large jump of the precision requirement.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Cluster}
+V. Brattka, M. Hendtlass and A. P. Kreuzer,
+\emph{On the uniform computational content of the Baire category
+theorem}, \href{https://arxiv.org/abs/1510.01913v2}{arXiv:1510.01913v2},
+Proposition 3.6.
+\bibitem{Duman} A. Duman,
+\emph{Forced probabilities and computability on faces of synchronous
+quantum correlations},
+\href{https://hexagonmath.org/pdf/2612.04832v2}{Hexagon 2612.04832v2}.
+\bibitem{Regions} Jason Gray mathematics programme,
+\emph{What payoffs can the same two players realize?},
+\path{payoff-regions.tex}.
+\bibitem{Blind} Same programme,
+\emph{Payoff regions of finite blind games}, \path{blind-play.tex}.
+\end{thebibliography}
+\end{document}

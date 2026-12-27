@@ -1,0 +1,886 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.95in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,allcolors=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle #1|}
+\newcommand{\eps}{\varepsilon}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\Pa}{A_{\rm pair}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\cost}{\mathcal E}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Csum}{C_{\rm sum}}
+\newcommand{\loss}{\mathcal L}
+\newcommand{\KL}{\mathcal K}
+\newcommand{\Ev}{\mathcal E}
+
+\newcommand{\ph}{\varphi}
+\newcommand{\forb}{\mathcal F}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\gap}{\mathcal G}
+\newcommand{\nat}{\mathsf H}
+\title{A fixed deterministic interference channel with\\
+noncomputable entangled sum capacity\\[3pt]
+\large Arbitrary shared states between the senders}
+\author{Jason Gray mathematics programme}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We construct a finite three-user classical interference
+channel for which the supremum of the ordinary sum of
+rates has the Turing degree of the halting set. The
+senders may share arbitrary entanglement. There are no
+side conditions on the rates and the receivers are
+unassisted. Two users transmit labels noiselessly.
+Their inputs also select the number of symbols passed
+on the third link. The entropy budget for choosing
+the first label has a Gibbs optimizer which realizes
+an operator-valued payment. We show that a near
+optimizer supplies the projective measurements of a
+weighted verification problem, including the required
+approximate commutation with the Schmidt matrix.
+The quadratic error control survives even for Schmidt
+coefficients of arbitrarily disparate sizes.
+The possible fractional parts of these capacities
+are exactly the left computably enumerable numbers
+in $[0,1)$.
+\end{abstract}
+
+\section{One sum}
+
+A finite deterministic channel has three input
+and three output alphabets. The channel acts
+independently on successive letters. Sender $i$
+knows one independent uniform message, and
+receiver $i$ must decode it from output $i$ alone.
+At each block length the senders may have any
+finite-dimensional shared quantum state, independent
+of the messages. Each sender makes a local measurement
+depending on its message to produce its entire input
+block. No communication, feedback, or receiver
+assistance is available. We use the ordinary average
+probability of any error, required to tend to zero.
+Write $\Csum$ for the supremum of the sum of
+achievable rates, in bits per use.
+
+\begin{theorem}\label{t:main}
+For every left computably enumerable $y\in(0,1)$
+there exist positive integers $N,h$ and one fixed
+finite deterministic channel such that
+\[
+                  \Csum=N+\log_2(1+2^{-h} y).
+\]
+The same supremum holds with only Bell pairs between
+senders one and two. The first two receivers see
+their respective input labels without noise. The
+third sender affects only the third output.
+\end{theorem}
+
+In particular, for a computably enumerable set $W$
+take $y=\tfrac14+\sum_{j\in W}4^{-j-2}$. Its digits
+can be recovered by the gap between successive
+prefix intervals. As the maps in the theorem are
+computably invertible for fixed $N,h$, every
+computably enumerable Turing degree occurs,
+including the degree of the halting set.
+Left computably enumerable means approximable
+by an increasing computable sequence of rationals.
+Section 6 prescribes the fractional part exactly.
+
+The converse applies to joint strategies across
+arbitrarily many uses. The label channel is based
+on \cite{I,Match}. The companion \cite{Sum} already
+realizes noncomputable sums with Bell pairs by
+requiring a single third bit to pass a deterministic
+predicate. Its universal boundary theorem implies
+a strictly larger sum with arbitrary shared states
+for those constructions. Our third link here has a
+variable number of symbols. We use a payment that
+depends on the \emph{answer} of the first sender.
+With an appropriate conditional label distribution,
+the combination of information transmitted and
+payment earned is stationary even under perturbations
+of the shared state. The proof below identifies the
+exact value by inequalities valid in every dimension.
+
+Except for displayed $\log_2$, we use natural
+logarithms, entropies and rates in nats, ordinary
+matrix trace $\Tr$ and Hilbert--Schmidt norm
+$\|\cdot\|_2$. A normalized trace is denoted by
+$\tau$.
+
+\section{A weighted test and its scalar limit}
+
+Use labels $1\le i\le n$ with finite nonempty answer
+sets $\cA_i$. Use a symmetric list $\forb$ of forbidden
+pairs $(ia,jb)$, including all pairs of different
+answers at the same label. A projection assignment
+$Q$ consists of partitions of the identity into
+orthogonal projections $Q_{ia}$ at each label. For
+$S\ge0$ with $\Tr S^2=1$ define
+\[
+ \cost_S(Q)=\sum_{i,a}\|[S,Q_{ia}]\|_2^2+
+            \sum_{(ia,jb)\in\forb}\|S Q_{ia}Q_{jb}\|_2^2 .
+\]
+
+\begin{lemma}\label{l:input}
+For $y$ of Theorem~\ref{t:main} we can take
+such a fixed list with $n$ a power of two and
+dyadic rational coefficients $c_{ia}$ such that,
+writing $Y(Q)=\sum_{ia} c_{ia} Q_{ia}$,
+\begin{equation}\label{e:weighted}
+                  \Tr S^2 Y(Q)\le y+C\cost_S(Q)
+\end{equation}
+for all finite matrix sizes, all $S$ and all
+projection assignments. Moreover there is a
+sequence of such assignments with
+\begin{equation}\label{e:scalar}
+    \cost_{I/\sqrt d}(Q)\longrightarrow0,\qquad
+           \tau\big((Y(Q)-yI)^2\big)\longrightarrow0
+\end{equation}
+where $d$ is the matrix size.
+\end{lemma}
+
+\begin{proof}
+Use the weighted affine projection system in
+\cite[Lemma 3.1]{Sum}, obtained from \cite{Left,One}.
+This gives \eqref{e:weighted} allowing also
+squared weighted $2$-norm errors for rational
+affine rows and gives limiting tracial assignments
+with vanishing errors and $\tau(Y)\to y$.
+
+We detail why the elimination of affine rows by
+Duman \cite[Lemma 5]{D} preserves these estimates.
+We use the finite calculation of
+\cite[Section 5]{Clock} with the weighted norm.
+Give each named projection its own binary
+partition, with the yes part serving as that
+projection. A desired partition of several such
+projections is another label. Identify its cells
+with the corresponding yes parts by forbidding
+each cell against the no part and all other cells
+against the yes part. This works also for a
+disjoint sum of cells. Indeed multiplication by
+the two resolutions of the identity shows the
+difference is a signed sum of forbidden products.
+
+Write $A\simeq B$ for an error of
+$O(\cost_S(Q)^{1/2})$ after multiplication by
+$S$ on the right. All terms are bounded
+polynomials of fixed length in projections.
+Their commutators with $S$ have the same bound
+before multiplying by $S$, by expansion.
+Thus $\simeq$ is stable under adjoint and
+multiplication on either side by any such term.
+Containment uses a conflict with a complement.
+Commuting products can be required by a joint
+partition with the two prescribed marginals.
+Multiplying the marginal sums recovers the
+product in both orders up to $\simeq$.
+The same convention applies to signs with
+values $1,-1$.
+
+Use $l$ auxiliary pairs of signs $X_j,Z_j$
+commuting between pairs and with the original
+projections, anticommuting within each pair.
+For anticommutation use the magic square with
+top left entries
+$\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)$,
+$b=X_j,c=Z_j$. Require commuting entries in
+rows and columns, row products $1$ and column
+products $1,1,-1$. The bottom right entry gives
+$acbd\simeq-abcd$, hence $bc\simeq-cb$.
+In the converse use an extra Pauli pair for
+$a,d$ commuting with $b,c$.
+All constraints here use partitions and forbidden
+pairs as just explained.
+
+Clear a row's denominators and repeat its terms.
+Index the positive and negative lists by bit
+strings $w$ of length $l$ with first bit zero
+and one respectively, padding by zeros to equal
+size for sufficiently large $l$. Write $B_w$ for
+the individual unsigned terms (projections,
+identities or zeros). Use joint $Z$-cells $E_w$
+with signs $(-1)^{w_j}$ and two joint $X$-cells
+$P_+,P_-$ with all signs positive except the
+first sign in $P_-$. Name $D=\sum_w E_w B_w$
+by disjoint sum. Require a projection $G$ to
+contain $P_-$, be orthogonal to $P_+$ and
+commute with $D$. Then $P_+ D P_-\simeq0$.
+Writing $X^u$ for the ordered product of the
+$X$'s indicated by $u$, we have
+\[
+ X^u E_v\simeq E_{u+v}X^u,\quad
+ P_+\simeq 2^{-l}\sum_u X^u,\quad
+ P_-\simeq 2^{-l}\sum_u(-1)^{u_1}X^u
+\]
+with addition modulo two. Therefore
+\[
+       0\simeq E_v P_+ D P_- E_v
+        \simeq 2^{-2l}(-1)^{v_1} E_v
+                          \sum_w (-1)^{w_1}B_w .
+\]
+Only the two copies of $X^{v+w}$ survive at
+each $w$. Summing with the indicated signs
+recovers the row. Thus all original weighted
+errors are controlled linearly while the reward
+is unchanged. We may pad with unused labels.
+
+Conversely pass to a tracial matrix ultraproduct
+of the limiting tracial assignments, where
+the rows hold exactly. Use auxiliary qubits
+and their Pauli signs. The signed row gives
+$P_+ D P_-=0$ by computing the $(+,-)$
+block. For $G$ take the support of
+$D P_- D+(I-D)P_-(I-D)$. Its range contains
+the range of $P_-$ and is orthogonal to that
+of $P_+$. Thus there are exact partitions
+and conflicts with reward trace $y$.
+Each finite projection partition lifts to
+matrix partitions by rounding self-adjoint
+lifts successively on the unused complement,
+using that the preceding cells have the right
+images and the rounding at $1/2$ preserves
+a projection image in the tracial ultraproduct.
+Use the remaining complement for the final cell.
+Taking successive tolerances gives the limiting
+finite assignments.
+
+It remains to see why the reward itself becomes
+scalar. Put $m=\tau(Y)$, $B=Y-mI$ and in
+\eqref{e:weighted} use
+\[
+                  S=\frac{I+tB}
+                         {\sqrt{d\,\tau((I+tB)^2)}}
+\]
+for any fixed sufficiently small $t>0$. All
+operator norms of $Y$ are uniformly bounded.
+The forbidden cost still vanishes in the
+limit, the commutator cost is $O(t^2)$ and
+the left side is $m+2t\tau(B^2)+O(t^2)$.
+Since $m\to y$, take the limit superior
+then $t\downarrow0$. This proves \eqref{e:scalar}.
+\end{proof}
+
+\section{A Gibbs estimate with separated spectra}
+
+The following estimate keeps the commutator
+of a Gibbs weight explicit. The coefficient in
+front of this commutator will be small in
+our application.
+
+\begin{lemma}\label{l:gibbs}
+For $S,R\ge0$ with $\supp R\subseteq\supp S$
+and $W>0$ put
+\begin{align*}
+ g(R,S,W)&=\Tr R^2(\ln R^2-\ln S^2-\ln W)
+                          -\Tr R^2+\Tr S^2 W .
+\end{align*}
+Take logs on supports in the traced terms.
+Then $g\ge0$ and for $\|\ln W\|_{\op}\le1$
+one has with an absolute constant
+\[
+       \|R-S\sqrt W\|_2
+            \le \sqrt{g(R,S,W)}
+                         +C\|[S,\ln W]\|_2 .
+\]
+\end{lemma}
+\begin{proof}
+First take $S>0$. Write $B=(\ln W)/2$ and
+$T=\exp(\ln S+B)$. The Golden--Thompson
+inequality gives $\Tr T^2\le\Tr S^2 W$.
+Also
+\[
+    \Tr R^2(\ln R^2-\ln T^2)-\Tr R^2+\Tr T^2
+                             \ge\|R-T\|_2^2
+\]
+by expanding in the two eigenbases with
+squared overlaps and using the scalar
+inequality $x\ln(x/y)-x+y\ge(\sqrt x-\sqrt y)^2$.
+
+To compare $T$ with $S\sqrt W$, put
+$F(t)=\exp(\ln S+tB)$ for $0\le t\le1$.
+Differentiation gives
+\[
+ F'(t)=\int_0^1 F(t)^{1-s} B F(t)^s\,ds
+                 = F(t) B+E(t),\qquad
+            \|E(t)\|_2\le\|[F(t),B]\|_2 .
+\]
+Indeed each coefficient multiplying $B_{ij}$
+in this eigenbasis lies between the two
+corresponding eigenvalues of $F(t)$. Thus
+\[
+   \|[F'(t),B]\|_2
+          \le 3\|B\|_{\op}\,\|[F(t),B]\|_2.
+\]
+Integration and Gronwall give a uniform bound
+$e^{3/2}\|[S,B]\|_2$ for the commutator of
+$F(t)$ with $B$. Now
+$T-S e^B=\int_0^1 E(t)e^{(1-t)B}\,dt$,
+proving the claim. For singular $S$ use
+$S+\eps I$ and let $\eps$ tend to zero in
+the asserted inequalities.
+\end{proof}
+
+\section{The two label measurements}
+
+Fix the data of Lemma~\ref{l:input}. Let
+$\lambda>0$ be a small dyadic rational and put
+\[
+             w_{ia}=1+\lambda c_{ia}.
+\]
+Always take $\lambda$ small enough that
+$|\ln w_{ia}|\le1$. All constants in the
+following argument may depend on the fixed
+test but are uniform in the matrix sizes
+and all sufficiently small $\lambda$.
+
+Take any finite pure state shared by Alice
+and Bob, with Schmidt matrix $S$ diagonal
+positive on its support, $\Tr S^2=1$.
+Alice and Bob make arbitrary local measurements
+with outcomes $(i,a),(j,b)$ respectively.
+The labels $I_1,I_2$ are the first entries
+$i,j$. Let $\varepsilon$ be the probability
+of a forbidden pair. Write
+\[
+              h_1=\nat(I_1\mid B),\qquad
+              h_2=\nat(I_2\mid A)
+\]
+with $A,B$ the original quantum registers,
+each used for conditioning before its local
+measurement. Only the labels enter these
+entropies. We will prove the following equality
+over all such experiments.
+
+\begin{proposition}\label{p:value}
+For all sufficiently small $\lambda$ one has
+\[
+     \sup\big(h_1+h_2+\EE\ln w_{ia}
+                     -(\ln2)\varepsilon\big)
+                  =\ln n+\ln(n+\lambda y).
+\]
+The supremum can be approached on maximally
+entangled states.
+\end{proposition}
+
+\subsection{Putting the second label at uniform weight}
+
+Denote Alice's effects by $M_{ia}$ and
+the transposes of Bob's by $N_{jb}$.
+Write $M_i=\sum_a M_{ia}$,
+$N_j=\sum_b N_{jb}$, and
+\[
+       R_i=\sqrt{S M_i S},\qquad
+       U_j=\sqrt{n S N_j S},\qquad
+       d_B=\ln n-h_2 .
+\]
+The entropy formula for classical-quantum
+states gives
+\begin{align}
+  h_1&=-\sum_i\Tr R_i^2(\ln R_i^2-\ln S^2),
+                                                         \label{e:h}\\
+  d_B&= n^{-1}\sum_j\Tr U_j^2(\ln U_j^2-\ln S^2)
+                     \ge n^{-1}\sum_j\|U_j-S\|_2^2
+                                                         \label{e:d}
+\end{align}
+by the same scalar inequality as above and
+$\sum_i R_i^2=n^{-1}\sum_j U_j^2=S^2$.
+
+Factor $N_{jb}=\sqrt{N_j}F_{jb}\sqrt{N_j}$
+by inverting on the support and completing
+a measurement on the kernel. Write
+$\sqrt n S\sqrt{N_j}=U_j V_j$ by polar
+decomposition, with $V_j$ unitary. Rotate
+the effects $F_{jb}$ by $V_j$ and dilate
+to projective measurements $Q_{jb}$, on
+a common larger space with zero padding on
+$S,R_i,U_j$ and $M_{ia}$. We can dilate
+separately for each label since no two effects
+of that label are multiplied in the probabilities.
+Explicitly, sending a vector to the column
+of its images by the square roots of a POVM
+is an isometry, and the coordinate projections
+compress to the original POVM. Identify the
+isometry range with the original space by
+a unitary, separately for each POVM. Thus
+\[
+   \Pr(ia,jb)=\Tr M_{ia} S N_{jb} S
+               =n^{-1}\|\sqrt{M_{ia}}\,U_j Q_{jb}\|_2^2.
+\]
+The middle expression here uses the original
+support matrices.
+
+Replace $U_j$ by $S$, recording the quantities
+\[
+       q(ia,jb)=\|\sqrt{M_{ia}}\,S Q_{jb}\|_2^2
+                  =\|P_{ia} R_i Q_{jb}\|_2^2 .
+\]
+For the second equality use projective measurements
+$P_{ia}$ obtained in the same way from $M_i$
+and $\sqrt{M_i} S$, padding the other side
+further if necessary. Indeed the rotated effects
+sandwiched by $R_i$ recover $S M_{ia} S$.
+Any projective measurement on an earlier space
+may be extended on a new complement by assigning
+the complement to a fixed answer. Now
+\begin{equation}\label{e:error}
+       e=\sum_{\forb}q(ia,jb)
+           \le 2n\varepsilon+2\sum_j\|U_j-S\|_2^2
+           \le 2n(\varepsilon+d_B).
+\end{equation}
+For the error terms sum over all $ia,b$ for
+each $j$ and use the resolutions of the identity
+(on the original support for the $M$'s).
+
+\subsection{Reconstructing a weighted assignment}
+
+Put
+\[
+  W_i=\sum_a w_{ia}Q_{ia},\qquad
+     Z=\sum_i\Tr S^2 W_i=n+\lambda\Tr S^2Y(Q).
+\]
+On matching labels $j=i$ the numbers
+$q(ia,ib)$ form a joint distribution of
+$i,a,b$ after summing over $i$ and both
+answers. Its first marginal is
+$\Pr(ia)=\Tr S^2 M_{ia}$ and its second
+is $\Tr R_i^2 Q_{ib}$. Their disagreement
+is at most $e$. Consequently
+\begin{equation}\label{e:replace}
+       \EE\ln w_{ia}
+        \le\sum_i\Tr R_i^2\ln W_i+O(\lambda e).
+\end{equation}
+Define the nonnegative Gibbs shortfall
+\[
+     G=\sum_i g(R_i,S/\sqrt Z,W_i)
+       =\ln Z-h_1-\sum_i\Tr R_i^2\ln W_i .
+\]
+This identity uses \eqref{e:h} and Lemma~\ref{l:gibbs}.
+The key estimate is
+\begin{equation}\label{e:coercive}
+                      \cost_S(Q)\le C'(G+e).
+\end{equation}
+
+First use the matching-label pairs to get
+\begin{equation}\label{e:pair}
+       \|P_{ia} R_i-R_i Q_{ia}\|_2^2\le e,\qquad
+       \|[R_i,Q_{ia}]\|_2^2\le 2e .
+\end{equation}
+The first square is the sum of the two disjoint
+events on that label where exactly one answer
+is $a$. The second follows for projections
+$P,Q$ and positive $R$ from
+$\|[R,Q]\|_2^2\le2\|P R-R Q\|_2^2$.
+In a diagonal basis of $R$, combine both
+orientations using
+\[
+    |y u-x v|^2+|x u-y v|^2\ge(x-y)^2|v|^2
+\]
+for nonnegative $x,y$.
+
+Let $b=\max_{ia}\|[S,Q_{ia}]\|_2$.
+Since $\ln W_i=\sum_a(\ln w_{ia})Q_{ia}$,
+Lemma~\ref{l:gibbs} gives
+\[
+  \max_i\|R_i-Z^{-1/2}S\sqrt{W_i}\|_2
+                         \le \sqrt G+O(\lambda b).
+\]
+Commute this approximation with each $Q_{ia}$.
+Using $[W_i,Q_{ia}]=0$, \eqref{e:pair} and
+the fixed bounds on $\sqrt Z,W_i^{-1/2}$
+we get
+$b\le C(\sqrt G+\sqrt e)+C\lambda b$.
+Take $\lambda$ small and absorb. It follows that
+\[
+    P_{ia}R_i=R_i Q_{ia}+O_2(\sqrt{G+e})
+      =\sqrt{w_{ia}/Z}\,S Q_{ia}+O_2(\sqrt{G+e}),
+\]
+where $O_2$ is in Hilbert--Schmidt norm.
+For a forbidden pair multiply on the right by
+$Q_{jb}$ and use
+$\|P_{ia}R_i Q_{jb}\|_2^2\le e$.
+This proves \eqref{e:coercive}. No comparison
+between the largest and smallest nonzero entries
+of $S$ was used.
+
+
+\begin{proof}[Proof of Proposition~\ref{p:value}]
+By \eqref{e:weighted} and \eqref{e:coercive},
+$\ln Z\le\ln(n+\lambda y)+O(\lambda(G+e))$.
+Using \eqref{e:replace} and \eqref{e:error},
+\begin{align*}
+  h_1+h_2+\EE\ln w_{ia}-(\ln2)\varepsilon
+  &\le\ln(n+\lambda y)+\ln n
+              -G-d_B-(\ln2)\varepsilon\\
+  &\hspace{28mm}+O\big(\lambda(G+d_B+\varepsilon)\big).
+\end{align*}
+Taking $\lambda$ sufficiently small proves
+the upper bound.
+
+Use the assignments in \eqref{e:scalar} with
+$S=I/\sqrt d$ and put
+\[
+       W=\sum_i W_i=nI+\lambda Y(Q),\qquad
+       M_{ia}=W^{-1/2} w_{ia}Q_{ia} W^{-1/2},
+       \qquad N_{jb}=Q_{jb}/n .
+\]
+These are measurements. With $Z_*=n+\lambda y$,
+$W^{-1/2}$ differs from $Z_*^{-1/2}I$
+by a vanishing amount in normalized trace
+$2$-norm, by \eqref{e:scalar} and the fixed
+spectral bounds. Thus $M_{ia}$ differs from
+$w_{ia}Q_{ia}/Z_*$ in that norm by $o(1)$.
+The forbidden mass goes to zero. We have
+$h_2=\ln n$ and
+\[
+  h_1=-\sum_i\tau(M_i\ln M_i)
+     =\ln Z_*-\sum_{ia}\frac{w_{ia}\ln w_{ia}}{Z_*}
+                                    \tau(Q_{ia})+o(1).
+\]
+Indeed one can replace $M_i$ by $W_i/Z_*$
+by uniform polynomial approximation on a
+fixed spectral interval, and
+$\tau(W)/Z_*\to1$. The subtracted term agrees
+with the expected log payment up to $o(1)$.
+This proves the lower bound.
+\end{proof}
+
+\section{The deterministic table}
+
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+Fix a sufficiently small $\lambda=n2^{-h}$.
+Take $L$ a power of two large enough for all
+\[
+             D_{ia,jb}=L w_{ia}\,
+                         2^{-1_{\{(ia,jb)\in\forb\}}}
+\]
+to be positive integers. Use the two input
+alphabets $ia$ and $jb$ and a third alphabet
+$0\le s<K$ where $K$ is a common multiple
+of all $D$'s. The table is
+\[
+               (ia,jb,s)\longmapsto
+                     (i,j,(D_{ia,jb},s\bmod D_{ia,jb})).
+\]
+
+For any such table the sum capacity in nats is
+the supremum of
+\begin{equation}\label{e:sum}
+                     h_1+h_2+\EE\ln D_{ia,jb}
+\end{equation}
+over the finite pure experiments of Section 4.
+We give the argument adapting
+\cite[Theorem 2.1]{Match}. At any block length
+the entire word of flags $D$ is independent
+of the third message by no-signalling. Given
+these flags, the entropy of the remaining
+third output is at most the expected sum of
+their logarithms. This bounds the mutual
+information of the third message with its
+output even when its sender is entangled
+with the others.
+
+For the other two messages trace out the
+third sender, purifying the remaining state
+by extra registers assigned to the second
+sender who ignores them. Write $M$ for
+the first message and $X^l$ for the labels
+received on the first link over $l$ uses.
+Before the second measurement the second
+sender's register $B$ is independent of $M$.
+Thus
+\[
+ I(M:X^l)\le I(M:X^l B)
+   = I(M:X^l\mid B)\le \nat(X^l\mid B)
+                       \le\sum_t \nat(X_t\mid B)
+\]
+by nonnegativity of the conditional entropy of
+a classical register and strong subadditivity.
+Apply the same argument to the second link.
+Averaging the two measurements over their
+independent messages at each coordinate
+gives exactly the experiment in \eqref{e:sum}.
+Sum and apply Fano's inequality.
+
+For the other direction the binning and local
+isometry proof of \cite[Section 2]{Match}
+achieves the first two rates up to arbitrary
+slack while making the joint distribution of
+the full inputs of the first two senders close
+in total variation to independent copies of
+their experiment. This part of that proof uses
+only the noiseless label outputs. Under the
+ideal product law, independent uniform third
+symbols give mutual information $\EE\ln D$ per
+use since every residue is uniform given its
+flag. The ordinary memoryless coding theorem
+gives the third rate, and the total variation
+error changes its decoding error by $o(1)$.
+The local isometries in the first two codes
+act on copies of the initial state. When that
+state is maximally entangled the codes can be
+implemented with Bell pairs up to vanishing
+error. Indeed partition the standard basis
+of a sufficiently large power-of-two dimension
+into equal groups of the desired Schmidt size
+and one remainder of negligible relative size.
+Measuring the group gives matching indices.
+
+For the chosen table \eqref{e:sum} adds $\ln L$
+to the optimization of Proposition~\ref{p:value}.
+Thus
+\[
+       \Csum=\log_2(L n(n+\lambda y))
+           = \log_2(L n^2)+\log_2(1+2^{-h}y),
+\]
+and $N=\log_2(L n^2)$ is a positive integer
+for $L$ sufficiently large.
+\end{proof}
+
+
+\section{Prescribing the fractional part}
+
+\begin{theorem}\label{t:all}
+The fractional parts of entanglement-assisted
+sum capacities of finite deterministic three-user
+interference channels are exactly the left
+computably enumerable numbers in $[0,1)$.
+For every realizing example in this assertion
+we can use a single table of the form in Section 5,
+with at most three possible answers per label
+for the first two senders. The same channel gives
+the same sum with only Bell pairs between these
+two senders.
+\end{theorem}
+
+The dependence on a finite input to the weighted
+test matters in this statement. We give the details
+before the arithmetic adjustment.
+
+\begin{lemma}\label{l:poly}
+Suppose a binary string $u$ of length $s$ specifies
+a number $y_u\in[0,1]$ by a fixed c.e.\ test on
+pairs $(u,z)$ accepting exactly when $0.z< y_u$.
+Here $0.z$ denotes the binary fraction.
+The condition need hold only on the strings
+of interest. In Lemma~\ref{l:input} one can
+take $n,\max |c_{ia}|,C$ polynomially bounded
+in $s+1$, and use at most three answers per label.
+In Proposition~\ref{p:value} it suffices that
+$0<\lambda\le 1/p(s+1)$ for some fixed positive
+polynomial $p$.
+\end{lemma}
+\begin{proof}
+Use the proof of \cite[Lemma 2.1]{Scale} with
+the stated test for the lower cut and an empty
+upper cut (the second target is one). Use its
+interior affine rescaling and undo it on the
+reward. The constant can be implemented by
+an identity projection, for instance a
+single-outcome label. Up to and including
+the affine projection rows the proof there
+gives polynomial bounds on all counts, coefficient
+magnitudes and the weighted error multiplier,
+and the coefficients in the reward are dyadic
+as in \cite[Section 9]{Sum}.
+
+Here we need also polynomial bounds on the
+lengths of the repeated lists after clearing
+row denominators. We record why this follows
+for that construction. In \cite[Sections 3--5]{Left}
+the digit base, discount and link multiplicity
+are fixed. The variable address parameter
+$T_0$ can be chosen polynomial in $s+1$.
+In the equations only the initial clock value
+$1/T_0$, spacing $R/T_0$ for the level variable
+$R$, and the address comparisons introduce
+variable denominators. The additional track
+uses comparisons to $(j+1/2)R/T_0$ for
+$0\le j\le s$ and symbol masks made from
+the corresponding projection variables.
+The test generator itself uses fixed local
+equation patterns. The extra large root
+partition has unit coefficients and the
+coefficient $\ell=2T_0$ in the reward is integral.
+Take integer norm bounds for positive slack
+equations, writing the bound times the slack
+variable in the equation. The scalar projection
+decompositions of \cite[Section 4]{One} likewise
+use integer coefficients for integer bounds.
+The conversion of bounded words to unitaries
+and then affine projection equations uses fixed
+rational factors from \cite[Section 5.1]{One}.
+Thus common denominators divide $C_0 T_0^{C_1}$
+for fixed integers $C_0,C_1$ (only a bounded
+number of rational factors occurs in a term).
+This gives the required polynomial list lengths.
+
+Hence in Section 2 one can use $d=2^l$
+polynomial in $s+1$ for the auxiliary cells.
+The magic square uses fixed-size lists per bit.
+Joint partitions, affine-row cells, disjoint
+sums and all identifications use only a
+polynomial number of entries. The weighted
+error losses are polynomial as well. In detail
+each marginal equality costs a sum over the
+cell conflicts. Expanding the $X,Z$-cells
+costs at most $2^l$ terms each. Reordering
+individual words requires $O((l+1)^2)$
+interchanges of contractions, and moving
+$S$ through a suffix costs at most its length
+times the maximum generator commutator norm.
+Even after expanding the two joint cells,
+$D$ and its terms, and summing the identities
+with $E_v$, there are only a fixed power of
+$d$ terms. Division by $2^{-2l}$ also costs
+a fixed power. Thus all counts and multipliers
+in \eqref{e:weighted} have the required bounds.
+
+For the answer bound, use a binary label for
+each projection. Replace every large partition
+by a binary tree, using a binary label for each
+partial sum and a single-outcome root. Each
+split $P=P'+P''$ is represented by a three-cell
+partition identified with $P',P'',I-P$ by
+the forbidden pairs of Section 2. This gives
+the split to linear precision. To recover
+orthogonality of any two leaves, each child
+is contained in its parent to linear precision
+by the identification with the three-cell
+partition. Iterating along a path of length
+$k$ by inserting successive parent projections
+costs $O((k+1)^2)$ times the basic error by
+the same suffix estimate. Use the split at
+the first divergence of the paths. All uses
+of partitions in Section 2 need only their
+sum and orthogonality to this precision.
+The reward may always be read on the binary
+labels, and the tracial witnesses extend by
+the exact tree sums in the ultraproduct.
+
+Finally \eqref{e:error} has coefficient $2n$,
+and \eqref{e:replace} costs at most a constant
+times $\lambda(\max|c_{ia}|)e$ for weights in
+$[1/2,2]$. In \eqref{e:coercive} the commutator
+absorption uses only the absolute estimate of
+Lemma~\ref{l:gibbs}, $\sqrt Z\le\sqrt{2n}$,
+the common bound on inverse square roots of
+the $W_i$ and the sum of the absolute log
+weights at one label. The remaining estimates
+use sums of these bounds, squared, over all
+forbidden pairs. Therefore all absorption
+requirements of Section 4 hold for inverse
+polynomially small $\lambda$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:all}]
+Given a left c.e.\ $t\in[0,1)$, take
+\[
+         l_h=\lfloor 2^h 2^t\rfloor,\qquad
+         y_h=2^h\left(\frac{2^h 2^t}{l_h}-1\right).
+\]
+Then $0\le y_h<1$ and its lower cut has
+a fixed c.e.\ test given $h$ in unary and
+$l_h$ in binary. Use successive lower
+approximations to $2^t$. We only need
+existence for each $h$, with no algorithm
+computing $l_h$ from a one-sided name.
+For all sufficiently large $h$ use
+Lemma~\ref{l:poly} with this $O(h)$-bit input
+and $\lambda=n2^{-h}$, since $n$ is polynomial
+in $h$. In Section 5 now take $L=2^k l_h$
+for $k$ large enough for integrality. The
+same proof gives, in bits,
+\[
+       \Csum=\log_2(Ln^2(1+2^{-h}y_h))
+                    =k+2\log_2 n+h+t .
+\]
+No parallel product is needed.
+
+For completeness the reverse inclusion holds
+for all finite deterministic interference tables.
+As in \cite[Section 4]{I}, the sum capacity
+is the supremum over finite block lengths $l$,
+independent uniform finite messages $M_i$,
+finite shared states and local measurements
+of $l^{-1}\sum_i I(M_i:Y_i^l)$ in bits.
+Fano's inequality gives one direction. For the
+other take independent copies of the chosen
+experiment and classical random codebooks,
+treating each block as one symbol. At each
+receiver averaging the other codebooks and
+messages leaves an ordinary memoryless channel
+for its own input. Fix all three codebooks
+for the sum of the decoding errors. Real
+algebraic entries for the real and imaginary
+parts of the states and effects suffice by
+real closed fields and continuity. Enumerating
+these and computing mutual informations proves
+left computable enumerability. Subtracting
+the fixed integer part preserves this property.
+\end{proof}
+
+The companion \texttt{arbitrary\_sum\_check.py}
+checks the signed-row identity, scalar perturbation,
+commutator estimate, normalization, logarithmic
+payment and final arithmetic on exact examples.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Sum}
+\emph{Noncomputability of the sum capacity with shared Bell pairs}.
+Companion manuscript, \texttt{sum-capacity.tex}.
+\bibitem{I}
+\emph{A fixed deterministic interference channel with
+a noncomputable capacity region}.
+Companion manuscript, \texttt{clocks/interference.tex}.
+\bibitem{Match}
+\emph{The capacity region of a three-bit interference channel}.
+Companion manuscript, \texttt{clocks/matching.tex}.
+\bibitem{Left}
+\emph{Which reals occur as quantum Bell values?}
+Companion manuscript, \texttt{arithmetic/left-values.tex}.
+\bibitem{One}
+\emph{One finite game with a noncomputable quantum value}.
+Companion manuscript, \texttt{separable/one-game.tex}.
+\bibitem{Clock}
+\emph{One rational Bell functional with noncomputable synchronous value}.
+Companion manuscript, \texttt{arithmetic/clock-payoffs.tex}.
+\bibitem{D}
+A. Duman, \emph{Forced probabilities and computability
+on faces of synchronous quantum correlations},
+\href{https://hexagonmath.org/pdf/2612.04832v2}
+{Hexagon 2612.04832v2} (2026).
+\bibitem{Scale}
+\emph{Prescribing the exact value of a binary game}.
+Companion manuscript, \texttt{arithmetic/scaling.tex}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,941 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.95in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,allcolors=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle #1|}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cp}{\mathrm{cp}}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\ppt}{\mathrm{PPT}}
+\newcommand{\ea}{\mathrm{EA}}
+\setlength{\emergencystretch}{1em}
+\newcommand{\Es}{E_{\rm sq}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\Gain}{\mathcal G}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\Ltwo}{\mathrm{L}^2}
+\newcommand{\tv}{\operatorname{TV}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\bb}{\mathbf}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\wh}{\widehat}
+\newcommand{\del}{\partial}
+\newcommand{\Sop}{S}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\Capacity}{\mathcal C}
+\newcommand{\trm}{\operatorname{Tr}}
+\newcommand{\bv}{\mathbf v}
+\newcommand{\bq}{\mathbf q}
+\newcommand{\cov}{\operatorname{Cov}}
+\newcommand{\off}{\operatorname{off}}
+\newcommand{\Bool}{\{0,1\}}
+\title{The sum capacity of a three-user interference channel\\
+cannot be computed\\[3pt]
+\large Classical deterministic tables and three private messages}
+\author{Jason Gray mathematics programme}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\vspace{-2em}
+\begin{abstract}
+No algorithm approximates the Shannon sum capacity
+of finite deterministic memoryless three-user
+interference channels within one bit per use.
+We give an alternative argument for this
+known impossibility. Each sender has its own independent message and
+each receiver decodes just its intended message.
+Two private inputs combine by bitwise addition to
+supply the two ends of a matching. A single entropy
+at the third receiver tests both the existence of
+the matching and its consistency with prescribed
+labels. The proof recovers the matching from
+near equality in a submodular entropy inequality
+by first weakening the observations on one side.
+It then removes the dependence of the recovered
+permutations on the labels by using independence
+of the senders.
+\end{abstract}
+
+\section{Three independent senders}
+
+A channel use is a map on finite alphabets
+\[
+          W:(x_1,x_2,x_3)\longmapsto(y_1,y_2,y_3).
+\]
+Each sender $i$ encodes an independent uniform message
+as its own length-$n$ word. Apply the map coordinate
+by coordinate. Receiver $i$ observes just $y_i^n$
+and estimates message $i$. We use the ordinary
+classical model, with no feedback, assistance,
+external state or communication among senders.
+Rates are in bits per use. The sum capacity $C(W)$
+is the supremum of asymptotic sums of rates with
+probability of any error tending to zero.
+
+\begin{theorem}\label{t:main}
+The strict threshold problem $C(W)>q$, with
+rational $q$, is complete for the computably
+enumerable sets. No algorithm on these tables
+returns a rational approximation to $C(W)$ within
+one bit per use. The alphabet sizes may vary.
+\end{theorem}
+
+The result is uniform over the input tables.
+It does not decide whether one fixed table has
+a noncomputable capacity. It concerns the
+unconstrained sum of rates. One may restrict to
+channels where the first two receivers have
+noiseless access to a component of their own
+input and observe nothing else.
+
+Peng \cite[Theorem 1.1(3), Corollary 1.2]{Peng}
+proves uniform hardness already for two users,
+even with a one-sided deterministic channel.
+Theorem 1.1 of \cite{OK} gives a fixed two-user
+table with noncomputable sum and equal-rate
+capacities under all three error criteria.
+Adding a dummy user gives the uniform obstruction
+for unrestricted three-user tables immediately.
+The purpose of this alternative proof is the
+particular channel structure and the inverse
+theorem on signs in Section 3. The latter is
+used for two users in \path{two-users.tex}.
+
+As in \cite{Multi}, the external undecidability
+input is the finite permutation test used by
+Xiao \cite{X} for quantum capacity. That paper
+supplies the idea of a matching across channel
+uses, certified via entropy at varying sampling
+densities, and the local encoding of path queries.
+We eliminate the multiple receivers per message
+in \cite{Multi}. Our objective uses only one
+additive interference channel. New issues are
+how to infer individual matches with no private
+observation noise in the test, and how to stop
+the inferred action from depending on the very
+colours against which it is checked.
+
+We use the following elementary capacity formula,
+also for stochastic memoryless transitions on
+finite alphabets:
+\begin{equation}\label{e:cap}
+           C(W)=\sup_{n,P_1,P_2,P_3}
+                 \frac1n\sum_i I(x_i^n:y_i^n).
+\end{equation}
+Here $x_i^n$ are independent with arbitrary
+respective word laws $P_i$. For the converse
+fix any encoder randomness for success and use
+Fano's inequality. Conversely repeat any one
+block with independent random codebooks for
+the three users, choosing all symbols of each
+book independently with law $P_i$ on whole words.
+For any receiver, averaging over the other books
+and messages gives a memoryless transition on
+the block symbols for that user. The random coding
+theorem gives vanishing mean error at strictly
+smaller positive rates. Singleton books apply
+to zero rates. Fix the books for the sum of
+the three errors. All logarithms and entropies
+below are in bits.
+
+\section{The entropy at a single mask}
+
+Let $X,Y$ be strings of $N$ signs each, with
+arbitrary joint law and a finite record $F$.
+Let $u_i,v_i\in[1/2,3/4]$ be functions of $F$.
+Select sets $I,J$ by including each row or
+column independently with these probabilities
+given $F$, using fresh randomness.
+Define the deficits
+\[
+        d_X=N-H(X\mid F),\qquad d_Y=N-H(Y\mid F),
+\]
+and the reference count
+\[
+         P(u,v)=\EE\sum_i
+                    \left(u_i+v_i-\tfrac12(u_i^2+v_i^2)\right).
+\]
+A uniform mask of densities $s,t$ uses $u_i=s,v_i=t$
+for every $i$, allowing all values in $[0,1]$.
+
+\begin{lemma}\label{l:mask}
+We have
+\begin{equation}\label{e:price}
+        H(X_I,Y_J\mid F,I,J)
+                 \ge P(u,v)-\tfrac34(d_X+d_Y).
+\end{equation}
+If the left side is at most $P(u,v)+\delta N$
+and $d_X+d_Y\le\delta N$, then on the same
+law with the uniform mask of densities $1/2,1/2$
+we have
+\begin{equation}\label{e:mid}
+            H(X_I,Y_J\mid F,I,J)\le (3/4+8\delta)N .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Averaging entropy over selected subsets can
+only decrease if we replace independent row
+selection by a single threshold. Namely draw
+a uniform $a\in[0,1]$ and take $\{i:u_i>a\}$.
+To see this at fixed $F$ and fixed columns, order
+the rows by decreasing $u_i$. On adding a selected row
+its conditional entropy is bounded below by the
+one given \emph{all} preceding rows and the selected
+columns. The resulting lower bound depends just on
+the marginal inclusion probabilities and is exact
+for the threshold rule. Repeat for columns with
+an independent threshold.
+
+For fixed record and masks the entropy is
+at least the larger of $|I|,|J|$ minus the
+deficit of that side under this conditional law.
+Only pay the deficit for nonempty sets. Since each
+threshold gives a nonempty set with probability at
+most $3/4$, we obtain the bound
+\[
+       H(X_I,Y_J\mid F,I,J)\ge
+          Q(u,v)-\tfrac34(d_X+d_Y),\quad
+       Q(u,v)=\EE\sum_i (u_i+v_i-u_i^\downarrow v_i^\downarrow).
+\]
+The arrows denote decreasing rearrangements at
+the given record. Indeed the smaller set size
+for the two independent thresholds has mean
+$\sum_i u_i^\downarrow v_i^\downarrow$ by counting
+positions up to both sizes. Now $Q\ge P$ by
+the arithmetic-geometric mean inequality.
+
+For the second assertion allow probabilities up
+to one. Write $H(u,v)$ for the indicated entropy
+with independent selections given $F$, and put
+$R(u,v)=H(u,v)-Q(u,v)+d_X+d_Y\ge0$
+by the same argument. Write $\mathbf a$ for the
+constant vector of entries $1/2$. Then $u$ is
+the midpoint between $\mathbf a$ and $2u-\mathbf a$
+whose entries are in $[1/2,1]$. Along this
+segment $Q$ is affine since the order is unchanged.
+The function $H$ is concave along the segment by
+submodularity of entropy. Indeed for a fixed
+record the multilinear expectation has nonpositive
+mixed second derivatives in distinct coordinates
+and zero pure second derivatives. All components
+of the direction are nonnegative. Consequently
+$R(\mathbf a,v)\le2R(u,v)$. Applying the column
+argument also gives
+$R(\mathbf a,\mathbf a)\le4R(u,v)\le8\delta N$.
+This proves \eqref{e:mid}.
+\end{proof}
+
+\section{Rigidity with noiseless observations}
+
+The next result uses only the half-density
+entropy and near uniformity. All constants in
+this section are absolute, independent of $N$
+and of the record.
+\begin{theorem}\label{t:raw}
+Suppose $0<e<1/10$, $d_X+d_Y\le e^{24}N$,
+and the uniform masks of densities $1/2,1/2$
+satisfy \eqref{e:mid} with $\delta=e^{24}$.
+Put $r=e^6$. Take sets $S,T$ with independent
+uniform densities from $[r,2r]$ and $[er,r]$
+respectively, then independent selections at
+the chosen densities. The choices are independent
+of the data. There is a signed permutation
+$(\pi,\sigma)$ determined by
+$F,S,T,X_S,Y_T$ and independent auxiliary coins,
+with
+\begin{equation}\label{e:raw}
+        \EE\#\{i:X_i\ne \sigma_i Y_{\pi(i)}\}
+                                          \le C\sqrt e\,N .
+\end{equation}
+The auxiliary coins may be taken as independent
+flips of the signs $Y_T$ with probability $e^2/2$.
+\end{theorem}
+
+\begin{proof}
+For fixed uniform densities $s,t$ use the deficit
+\[
+       D_0(s,t)=N(s+t)-H(X_S,Y_T\mid F,S,T).
+\]
+It is separately convex by entropy submodularity.
+At the four corners it is at most $Nst+e^{24}N$,
+using $H(X,Y\mid F)\ge N-d_X$. Thus the
+right side minus $D_0$ is nonnegative separately
+concave, and at the midpoint it is at most
+$9e^{24}N$. Twice using the midpoint bound
+for a nonnegative concave function gives
+\begin{equation}\label{e:bilinear}
+                   |D_0(s,t)/N-st|\le36e^{24}.
+\end{equation}
+
+\paragraph{Weaken just one side.}
+Let $V$ be $Y$ with independent flips of
+probability $e^2/2$. Put
+\[
+    \gamma=1-e^2,\qquad
+    g(a)=1-h((1+a)/2),\qquad c=g(\gamma),
+\]
+where $h$ denotes binary entropy. We have
+$c\ge1-O(e)$, and on $[-1,1]$
+\[
+        a^2/(2\ln2)\le g(a)\le a^2,\qquad
+                         g(\gamma a)\ge c\,g(a).
+\]
+Indeed
+$g(a)=\sum_{j\ge1}a^{2j}/(2j(2j-1)\ln2)$
+is a probability mixture of even powers.
+For the last inequality use positive covariance
+of the two decreasing sequences $\gamma^{2j}$
+and $a^{2j}$ under those weights.
+
+Define $D(s,t)$ as $D_0(s,t)$ with $V_T$
+in place of $Y_T$. Then
+\[
+            D(s,t)\ge D_0(s,ct).
+\]
+To see this, observe a bit of $Y$ given all
+the other observations and the record, and let
+$a$ be its conditional mean. If the bit is
+included with probability $t$ and observed through
+the flip, its contribution to the deficit is
+$t\EE g(\gamma a)$, at least $ct\EE g(a)$.
+The other observations are unchanged in this
+comparison. Replace the experiments one at a time.
+On the other hand $D$ is separately convex and
+its corner at $(1,1)$ is at most $cN+d_X$
+by the independent flip entropy. The $V$ deficit
+is at most $d_Y$. Thus for all $s,t$,
+\begin{equation}\label{e:weak}
+                 |D(s,t)/N-cst|\le36e^{24}.
+\end{equation}
+The auxiliary flips are used only in the proof.
+Their purpose is to bound the denominator in the
+next differentiation.
+
+\paragraph{Differentiation.}
+Put $Z=(F,S,T,X_S,V_T)$. Conditional on a
+record $Z=z$ the remaining law is independent
+of which densities generated these masks. Let
+$G,H,L$ be respectively the two covariance matrices
+and cross covariance of $X,Y$ under this law
+with the entries in $S,T$ respectively set to
+zero. Denote the corresponding means by $a_i,b_j$.
+As in \cite[Section 2]{Multi},
+\begin{align*}
+  (1-s)^2D_{ss}&=\EE\sum_{i\ne j} I_z(X_i:X_j),\\
+  (1-t)^2D_{tt}&=\EE\sum_{i\ne j} I_z(V_i:V_j).
+\end{align*}
+Here $I_z$ is mutual information in the
+conditional law. Indeed each derivative in
+an inclusion probability gives the difference
+between forcing presence and forcing absence.
+Second derivatives in the same coordinate vanish,
+and for distinct coordinates we get mutual
+information when both are absent. Already
+observed variables contribute zero.
+
+Average over the indicated density intervals.
+The outward secants of length $r$ at the two
+ends of the first interval bound the mean second
+derivative by $O(e^{24}/r^2)N$ using
+\eqref{e:weak}. For the second interval use
+outward secants of length $er$ to obtain at
+most $O(e^{24}/(er)^2)N$. Pinsker bounds squared
+covariances by $2\ln 2$ times mutual information.
+For unread columns the covariance of their
+noisy observations is $\gamma^2$ times the
+raw covariance. Thus
+\begin{equation}\label{e:off}
+   \EE(\|\off G\|_F^2+\|\off H\|_F^2)=O(e^{10})N,
+   \qquad
+   \EE\Big(\sum_i a_i^2+\sum_j b_j^2\Big)=O(r)N .
+\end{equation}
+Here $\off$ deletes the diagonal, and the norm is
+Frobenius. The last bound follows from Pinsker
+and subadditivity since
+$H(X\mid Z),H(Y\mid Z)\ge(1-e^{24}-3r)N$
+by counting the observed bits.
+
+\paragraph{Almost all squared mass survives.}
+Consider the function
+\[
+   M(s,t)=\sum_i\EE\left(
+        \EE[X_i\mid F,S,T,X_{S\setminus\{i\}},V_T]^2\right).
+\]
+The derivative $D_s$ is the analogous sum
+using $g$ of each conditional mean in place of
+its square. Thus
+$D_s\le M\le(2\ln2)D_s$.
+Secants of length $r$ on either side of any
+$s\in[r,2r]$ give
+$D_s/N=ct+O(e^{24}/r)$ by \eqref{e:weak}.
+In particular,
+\[
+             M(s,r)-M(s,er)\ge (1-O(e))r N .
+\]
+On differentiating in the other density, for
+fixed $s,t$,
+\[
+        (1-s)(1-t)M_t
+          =\EE\sum_{ij}\frac{\gamma^2 L_{ij}^2}
+                                  {1-\gamma^2 b_j^2}.
+\]
+Indeed the gain in squared norm of a predictor
+on revealing a binary variable is the squared
+conditional covariance divided by its conditional
+variance, averaged over the previous observations.
+For $i,j$ both unread these quantities involve
+$V_j$, giving the factors of $\gamma$ above.
+The multipliers on the left charge the probability
+that both are unread. Averaging the derivative
+therefore lower bounds the expected sum on the
+right by $(1-O(e))N$, since $M_t\ge0$.
+
+The denominators can now be removed. We have
+\[
+   \sum_{ij} b_j^2 L_{ij}^2
+        \le \|G\|_F
+                  \left(\sum_{jk} b_j^2 b_k^2 H_{jk}^2\right)^{1/2}.
+\]
+This is Cauchy--Schwarz for the sums of
+rank-one matrices of the centred row variables
+and of the centred column variables multiplied
+by $b_j$, viewed as real vectors in conditional
+$L^2$. By \eqref{e:off} and the diagonal bounds
+of one, the expectation is $O(\sqrt r)N$.
+Since $1-\gamma^2\ge e^2$, the contribution
+of the reciprocal denominators above one
+is at most $O(e^{-2}\sqrt r)N=O(e)N$.
+Consequently
+\[
+                     \EE\|L\|_F^2\ge(1-O(e))N .
+\]
+
+\paragraph{Rounding to a signed permutation.}
+For each $Z$ choose an orthogonal matrix $O$
+with $\tr O^tL=\sum_i l_i$ for the singular
+values $l_i$ of $L$. With corresponding left
+and right singular vectors $x_i,y_i$ we have
+\[
+       l_i\le\tfrac12(x_i^tGx_i+y_i^tHy_i),\qquad
+       \sum_i(l_i-1)_+^2\le\|\off G\|_F^2+\|\off H\|_F^2 .
+\]
+The first inequality follows by positivity of
+the joint covariance and the second by dropping
+the diagonals bounded by one, then using
+orthonormality. Hence
+$\EE\sum_i(l_i^2-l_i)_+=O(e^5)N$
+by Cauchy--Schwarz and \eqref{e:off}. This gives
+$\EE\sum_i l_i\ge(1-O(e))N$.
+
+For the centred, masked-off signs the mean squared
+distance from the rows to the orthogonal image
+of the columns is therefore at most $O(e)N$,
+since $\tr G,\tr H\le N$. Restoring the means
+by \eqref{e:off} and the observed bits using
+$\EE(|S|+|T|)\le3rN$ gives
+$\EE\|X-OY\|_2^2=O(e)N$.
+
+Couple $Y$ given $Z$ to independent fair signs
+$Y'$ with expected Hamming distance $O(\sqrt r)N$.
+Indeed generate the bits in order, coupling each
+conditional law to a fresh fair sign. Sum Pinsker's
+bound on the mismatch probabilities by
+Cauchy--Schwarz and use the entropy chain rule
+with $H(Y\mid Z)\ge(1-e^{24}-3r)N$.
+Keep the original joint law by conditional extension.
+For $U=OY'$ we get $\EE\|X-U\|_2^2=O(e)N$.
+By the fourth moment identity for signs and their
+sixth moment bound by Gaussian comparison termwise,
+\[
+       \EE[U_i^4\mid Z]=3-2\sum_j O_{ij}^4,\qquad
+       \EE[U_i^6\mid Z]\le15 .
+\]
+It follows that
+\begin{align*}
+   2\EE\sum_i(1-\textstyle\sum_j O_{ij}^4)
+    &=\EE\sum_i (U_i^2-1)^2\\
+    &\le(\EE\|U-X\|_2^2)^{1/2}
+        \left(\EE\sum_i(|U_i|+1)^6\right)^{1/2}
+      = O(\sqrt e)N .
+\end{align*}
+
+In each row choose an entry with square above $1/2$
+when available. These choices have distinct columns.
+Since $\sum_j O_{ij}^4\le\max_j O_{ij}^2$,
+there remain $O(\sqrt e)N$ rows in expectation.
+Complete arbitrarily to a permutation and take
+the sign of the selected entry, breaking all
+ties deterministically. For the resulting signed
+permutation matrix $B$,
+\[
+  \EE\|(O-B)Y'\|_2^2=\EE\|O-B\|_F^2\le O(\sqrt e)N
+\]
+since on a selected row the squared cost is
+$2(1-\max_j|O_{ij}|)$.
+Returning to $Y$ by the coupling proves
+\eqref{e:raw}.
+\end{proof}
+
+\section{A matching independent of the test labels}
+
+Let $(F,X^A,Y^A)$ and $(X^B,Y^B)$ be independent,
+with all four sign strings of length $N$. Use
+the coordinatewise products
+\[
+               X_i=X_i^AX_i^B,\qquad Y_i=Y_i^AY_i^B.
+\]
+The masks of Section 2 still depend on $F$.
+\begin{theorem}\label{t:blind}
+Suppose $0<e<1/10$,
+\[
+       N-H(Y^B)\le e^{24}N,\qquad d_X+d_Y\le e^{24}N,\qquad
+       H(X_I,Y_J\mid F,I,J)\le P(u,v)+e^{24}N.
+\]
+There is a fixed permutation $\tau$ such that
+\begin{equation}\label{e:blind}
+             \EE\sum_i (u_i-v_{\tau(i)})^2\le C e^{1/4}N
+\end{equation}
+for an absolute constant $C$.
+\end{theorem}
+
+\begin{proof}
+Apply Lemma~\ref{l:mask} and Theorem~\ref{t:raw}
+to get $\pi,\sigma$ determined by $Z$.
+The error signs $E_i=X_i\sigma_iY_{\pi(i)}$
+have joint entropy at most $O(e^{1/4})N$
+by \eqref{e:raw}, subadditivity and
+$h(p)\le2\sqrt p$. Use fresh masks $I,J$.
+Then
+\begin{align*}
+ H(X_I,Y_J\mid F,I,J)
+  &\ge H(X_{I\cup\pi^{-1}J}\mid Z,I,J)-H(E)\\
+  &\ge\EE|I\cup\pi^{-1}J|-O(e^{1/4})N\\
+  &=P(u,v)+\tfrac12\EE\sum_i(u_i-v_{\pi(i)})^2-O(e^{1/4})N .
+\end{align*}
+The second line uses $H(X\mid Z)\ge (1-e^{24}-3r)N$
+as in the preceding proof and bounds the entropy
+outside a given subset by its size. This proves
+the desired bound with the record-dependent $\pi$.
+
+Enlarge the record to
+\[
+     Z'=(F,S,T,X^A_S,Y^A_T,X^B_S,Y^B_T,\text{flip coins}),
+     \qquad R=(S,T,X^B_S,Y^B_T).
+\]
+Given $Z'$, the two sources remain independent,
+and the conditional law of source $B$ depends
+only on $R$. For each pair of positions the
+conditional correlation
+$\EE[X_iY_j\mid Z']$ is the product of the
+corresponding two source correlations, and hence
+bounded in magnitude by that for $B$.
+
+Thus using $\pi$ with optimal signs for $B$ given
+$Z'$ predicts the $X^B_i$ from $Y^B$ with
+$O(\sqrt e)N$ total expected errors.
+The best signed permutation for $B$ given
+$R$, with permutation part $\tau_R$, does
+at least as well on average.
+
+For each changed row, $\pi(i)\ne\tau_R(i)$,
+the two predictions yield a signed relation
+between two distinct $Y^B$ bits. In expectation
+at most $O(\sqrt e)N$ of these relations fail.
+Yet $H(Y^B\mid Z')=H(Y^B\mid R)\ge(1-e^{24}-3r)N$.
+Indeed, for fixed $Z'$, form the chain deficits
+$1-H(Y_j^B\mid Y^B_{<j})$ in this conditional law.
+The deficit of each pair from two uniform bits
+is bounded by the sum of its two chain deficits,
+and each position occurs at most twice in the
+list of changed rows. Thus by Pinsker and
+Cauchy--Schwarz the expected number of failures
+is at least half the expected number of changed
+rows minus $O(\sqrt r)N$. Changing from $\pi$
+to $\tau_R$ therefore costs $O(\sqrt e)N$ in
+the squared label bound. Finally $R$ is independent
+of $F$, so averaging gives a fixed $\tau$ as
+claimed.
+\end{proof}
+
+\section{The interference channel with fresh coins}
+
+\paragraph{Finite permutation tests.}
+We use Xiao \cite[Proposition 2]{X}, based on
+the subgroup tests of Bowen, Chapman, Lubotzky
+and Vidick and tailored games of Bowen,
+Chapman and Vidick. Given a program one can
+compute the following data:
+\begin{itemize}
+\item $d\ge1$ generators, a list $w_1,\ldots,w_L$
+of $L\ge1$ words on these generators and their
+inverses, and a rational distribution on Boolean
+challenges on $L$ bits,
+\item a rational $g\in(0,1]$.
+\end{itemize}
+For an action by permutations $\pi_s$ on a
+finite nonempty set, write
+$\pi_{ws}=\pi_w\circ\pi_s$ using inverse permutations
+for inverse letters. At a uniform point $v$ of the
+set, a random challenge evaluates
+$(1_{\pi_{w_i}(v)=v})_{i=1}^L$.
+If the program halts, some finite action has
+rejection probability zero. Otherwise every
+finite action has rejection probability at
+least $g$. Unused generators or words are permitted.
+
+\paragraph{Tables.}
+Choose $k$ with $L2^{-k}<g/4$. A channel
+use corresponds to a vertex $v$. The record
+letter $F_v$ consists of colours
+$C_{w,v}\in\Bool^k\times[2L+1]$ for every
+prefix of every tested word, including the empty
+prefix. Let $K_v$ denote the first $k$ bits of
+$C_{\emptyset,v}$. Allow only letters for which
+every positive-weight challenge accepts
+$(1_{C_{w_i,v}=C_{\emptyset,v}})_{i=1}^L$.
+If no such letter exists, the zero-rejection
+case is impossible by the construction below.
+
+Use indices $i=(v,s)$ for the $d$ generators
+at a vertex. For each generator form a row and
+column table as in \cite[Section 3.1]{X}, starting
+with the generator name. Append entries for
+each prefix extension by that generator or its
+inverse in a fixed order:
+\[
+\begin{array}{c|cc}
+  &\text{row}&\text{column}\\ \hline
+  w\to ws & C_{ws,v}& C_{w,v}\\
+  w\to ws^{-1} & C_{w,v}& C_{ws^{-1},v}.
+\end{array}
+\]
+Encode all possible tables injectively by
+dyadic numbers in $[1/2,3/4]$ with common grid
+spacing $\Delta>0$. Write $u_i,v_i$ for these
+two numbers at index $i$. All choices are effective.
+
+\paragraph{Inputs and outputs.}
+Sender $A$ provides $F_v$ and $d$ pairs
+$(X_i^A,Y_i^A)$ of arbitrary signs.
+Its receiver sees $K_v$ and the $X_i^A$.
+Sender $B$ provides $d$ pairs $(X_i^B,Y_i^B)$.
+Its receiver sees the $Y_i^B$.
+Sender $C$ provides an arbitrary $b$-bit string
+$U$, where $b$ is the fixed bit length of the
+following noise $D$ in an injective encoding.
+
+Form the products $X_i,Y_i$ of Section 4.
+Select $X_i$ with probability $u_i$ and $Y_i$
+with probability $v_i$. For every probability
+$z$ in this list of length $2d$ select an
+additional fair bit with probability
+$1-z+z^2/2$. Use independent uniform draws
+of a common power-of-two size for all selections
+and independent fair bits, fresh at every use.
+
+Let $D$ consist of $F_v$, the selected signs
+and selected additional bits, with fixed fills
+for omissions. Let $J_0$ consist of $K_v$
+and the uniform draws for all selections.
+Receiver $C$ sees
+\[
+                          (U\oplus D,J_0).
+\]
+Here $\oplus$ is bitwise addition modulo two.
+In particular $J_0$ excludes the additional
+fair bits.
+
+For $n$ uses put $N=nd$, $F=(F_v)_v$ and
+$K=(K_v)_v$. Use $I,J$ for the masks on
+signs. Then
+\begin{equation}\label{e:entropy}
+    H(D^n\mid J_0^n)
+     = H(F\mid K)+H(X_I,Y_J\mid F,I,J)+2N-P(u,v).
+\end{equation}
+Indeed given $F$ and the selection draws all
+inclusions are known, and the draws give no
+further information on the signs given the masks
+and record. The expected number of selected
+fair bits is $2N-P(u,v)$.
+
+\paragraph{The reference value.}
+Let $C_0=k+b$. If a perfect action on $n$
+vertices exists, use independent uniform
+$K_v$. Fix a proper colouring in $2L+1$ colours
+of the graph joining $v$ to $\pi_{w_i}(v)$
+when distinct. Its degree is at most $2L$.
+Use these colours as the second components of
+$C_{\emptyset,v}$, and assign
+$C_{w,v}=C_{\emptyset,\pi_w(v)}$.
+Thus $F$ is determined by $K$ and every letter
+is allowed, since the comparison bits correctly
+report all fixed points. The tables agree
+between each row $(v,s)$ and column
+$(\pi_s(v),s)$ by the two extension rules.
+
+Both senders use this same fixed matching of
+rows to columns. Each takes independent uniform
+row signs and sets its column signs equal to
+their matches. Use independent uniform $U^n$
+and all independent choices across senders.
+The products are then uniform independent row
+bits with matching column bits. Given $F,I,J$
+the entropy of the selected signs is the
+expected size of the union of selected rows
+and rows matched to selected columns. This
+equals $P(u,v)$ since matched tables agree.
+Thus \eqref{e:entropy} equals $2N$, giving
+mutual informations per use $k+d,d,b-2d$ and
+sum $C_0$.
+
+\begin{lemma}\label{l:gap}
+There is an effectively chosen rational
+$\eta>0$ such that in the nonhalting case
+the sum in \eqref{e:cap} divided by $n$ is
+at most $C_0-\eta$ for every independent triple
+of input laws.
+\end{lemma}
+\begin{proof}
+For any such laws put
+\[
+  D_A=nk+N-H(X^A,K),\quad D_B=N-H(Y^B),\quad
+                   D_F=H(F\mid K).
+\]
+The entropy deficits of the products given
+$F$ obey
+\[
+                 d_X\le D_A+D_F,\qquad d_Y\le D_B .
+\]
+For the first, condition further on $X^B$ and
+use independence to retain $H(X^A\mid F)$.
+For the second condition on $Y^A$ to retain
+$H(Y^B)$. By independence from sender $C$,
+its mutual information is at most
+$nb-H(D^n\mid J_0^n)$. Hence the loss of
+the sum of the three mutual informations from
+$nC_0$ is at least
+
+\[
+          D_A+D_B+D_F+H(X_I,Y_J\mid F,I,J)-P(u,v)
+             \ge \tfrac14(D_A+D_B+D_F)
+\]
+by Lemma~\ref{l:mask}. Take $\eta=e^{24}/4$
+for a small dyadic $e$. Loss at most $n\eta$
+implies the hypotheses of Theorem~\ref{t:blind},
+as well as $H(K)\ge n(k-4\eta)$.
+
+Take its fixed permutation $\tau$. The expected
+number of unequal matched tables is at most
+$C e^{1/4}N\Delta^{-2}$. Delete matches across
+generator types and complete the remaining
+partial matches separately for each generator.
+Every deleted match already had unequal tables.
+Thus the new matching defines fixed permutations
+$\pi_s$ of the $n$ vertices with no increase in
+expected errors.
+
+For an independent uniform vertex follow the
+paths of all $w_i$ from right to left. Each
+step starts and ends at a uniform vertex
+independent of the record. For an inverse step
+check the forward edge out of the resulting
+vertex. The probability of seeing an unequal
+pair of tables on any of these paths is at most
+\[
+                C e^{1/4} d\Delta^{-2}\sum_i |w_i|.
+\]
+On good paths the two table rules give
+$C_{w_i,v}=C_{\emptyset,\pi_{w_i}(v)}$ by
+successively shortening the prefix.
+For a fixed word permutation, each vertex
+occurs at most twice in its list of non-loop
+edges. Using chain deficits of $K_v$ from $k$
+bits as at the end of Section 4, the average
+over all vertices of the probability of a non-loop
+with equal identifiers is at most
+$2^{-k}+4\sqrt\eta$ by Pinsker. Except on
+these events all comparison bits are correct
+and every challenge of positive weight accepts.
+
+Choose $e<1/10$ so that the path bound plus
+$L(2^{-k}+4\sqrt\eta)$ is strictly below $g$.
+This contradicts the nonhalting promise. All
+bounds use uniform numerical constants, so one
+absolute integer majorant of $C$ may be fixed
+once and for all in this effective choice.
+\end{proof}
+
+\section{Replacing all coins by deterministic inputs}
+
+Let $G$ be the number of fresh fair bits per
+use required by Section 5, including all selection
+draws. Add $G$ strings of $m$ bits per use to
+each of the first two inputs, with each receiver
+also seeing all its own added strings. For each
+corresponding pair $a,b'\in\Bool^m$, generate
+one required bit by the deterministic rule
+\[
+           a_1+b'_1+\sum_{i=2}^m a_i b'_i\pmod 2 .
+\]
+The resulting channel is a finite deterministic
+interference table of exactly the kind stated in
+Theorem~\ref{t:main}. Set
+$C_*=C_0+2Gm$. In the halting case we have
+$C(W)\ge C_*$ by appending independent fair
+payload bits to both inputs of the perfect
+construction. All generated coins are then
+independent fair bits independent of the
+original inputs.
+
+\paragraph{Uniform replacement estimate.}
+Suppose a block law in \eqref{e:cap} reaches
+at least $C_*-1$ per use. As $C$ can contribute
+at most $b$ bits per use and the first two
+receivers see at most $k+d+Gm$ and $d+Gm$ bits
+per use, their combined output deficit from
+these sizes is at most $n(2d+1)$.
+
+Write $M_A,M_B$ for all the added payloads in
+the block and $T_0$ for the original three input
+words without them. Taking $c_0$ to be the sum
+of the logarithms of the three original input
+alphabet sizes rounded up, we get
+\[
+             2nGm-H(M_A,M_B\mid T_0)\le n(2d+1+c_0).
+\]
+Indeed dropping the original output components
+of receivers $A,B$ leaves the payloads with
+deficit at most $n(2d+1)$ before conditioning.
+
+Generate the $nG$ pairs of payload strings
+in order conditioned on $T_0$ and all previous
+pairs. The two laws at each step remain
+independent by independence of the senders.
+For one such law $p$ with deficit $l=m-H(p)$,
+zero out atoms of probability above $2^{-3m/4}$.
+The mass lost is at most $4(l+1)/m$. This follows
+by bounding the entropy with the indicator of
+these atoms, on which the support has size at
+most $2^{3m/4}$. The remaining vector has
+Euclidean norm at most $2^{-3m/8}$. The sign
+matrix of the displayed deterministic rule
+has operator norm $2^{(m+1)/2}$ by the tensor
+product of a $2$ by $2$ rank-one sign matrix
+and a Walsh matrix of order $2^{m-1}$.
+Hence the bias in the generated bit, measured
+as absolute sign mean, is at most
+\[
+         4(l_A+l_B+2)/m + 2^{1/2-m/4}
+\]
+for the conditional deficits of the two laws.
+
+Couple each next bit to a fresh uniform bit
+at discrepancy probability at most this bound.
+At each step sample the payload pair with its
+conditional law independently of all earlier
+coupling randomness given the stated history,
+then use a maximal coupling conditional on the
+history. Thus the new bits are iid and independent
+of $T_0$. The entropy chain rule bounds the
+expected number of discrepancies by $n\rho$,
+where
+\[
+             \rho=4(2d+1+c_0+2G)/m+G\,2^{1/2-m/4}.
+\]
+Under this coupling the pair $(D^n,J_0^n)$ at
+the third output changes at most at uses with
+some discrepancy. Its alphabet size per use
+$B_0$ is independent of $m$. For $\rho<1/2$
+the conditional entropy $H(D^n\mid J_0^n)$
+therefore changes by at most
+\[
+             2n\big(h(\rho)+\rho\log B_0\big).
+\]
+Indeed compare joint and marginal entropies
+separately by encoding the discrepancy locations
+and changed letters in either direction. The
+first two raw mutual informations stay unchanged
+and the added payloads contribute at most $2nGm$.
+
+\paragraph{Gap and amplification.}
+Choose $m$ effectively so the displayed change
+is below $n\eta/2$ with $\rho<1/2$. The noise
+and side information remain independent of
+sender $C$ under either rule. Thus the upper
+bound for the sum by the two raw entropies plus
+$nb-H(D^n\mid J_0^n)$, proved in Section 5,
+applies with the payload contribution and this
+additional error. In the nonhalting case the
+sum per use is at most $C_*-\eta/2$. This also
+holds if the original block law failed to reach
+$C_*-1$, since $\eta<1$.
+
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+Take threshold $C_*-\eta/4$. If the allowed
+letter set was empty, use a constant zero-capacity
+table with threshold one. This reduces halting
+to the strict threshold problem. Conversely
+\eqref{e:cap} makes that problem computably
+enumerable by continuity on finite laws and
+enumeration of all lengths and rational word
+laws independently for each sender.
+
+Grouping $q$ simultaneous letters for each
+sender and receiver multiplies the sum capacity
+by $q$. This follows from \eqref{e:cap} by
+ungrouping in one direction and repeating each
+fixed block law independently $q$ times to
+obtain a divisible length in the other. Choose
+$q\eta/2>4$. A one-bit approximation on the
+grouped table would distinguish the two cases.
+\end{proof}
+
+\paragraph{Checks.}
+The companion \path{unicast_check.py} verifies
+144 conditional predictor increments with noisy
+binary observations, four unit-vector moment
+examples and 576 pairs of matchings by exact
+arithmetic.
+
+\begin{thebibliography}{9}
+\bibitem{Multi} Companion paper in this directory,
+\path{multicast.tex}.
+\bibitem{X} M.~Xiao,
+The uncomputability of quantum capacity,
+\href{https://arxiv.org/abs/2612.19998v1}{arXiv:2612.19998v1}.
+\bibitem{Peng} X.~Peng,
+Noncomputability of capacity in classical multiuser channels,
+\href{https://hexagonmath.org/pdf/2612.02428v1}
+{Hexagon 2612.02428v1} (2026).
+\bibitem{OK} \emph{A two-user interference channel
+with noncomputable capacity}, manuscript,
+15 December 2026, GitHub
+\href{https://github.com/devinokeefe/information-theory/tree/main/papers/interference-channel}{devinokeefe/information-theory}.
+\end{thebibliography}
+\end{document}

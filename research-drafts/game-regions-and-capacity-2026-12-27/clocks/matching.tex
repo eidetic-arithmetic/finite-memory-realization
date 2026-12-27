@@ -1,0 +1,746 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.95in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,allcolors=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle #1|}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cp}{\mathrm{cp}}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\ppt}{\mathrm{PPT}}
+\newcommand{\ea}{\mathrm{EA}}
+\setlength{\emergencystretch}{1em}
+\newcommand{\Es}{E_{\rm sq}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\Gain}{\mathcal G}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\Ltwo}{\mathrm{L}^2}
+\newcommand{\tv}{\operatorname{TV}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\bb}{\mathbf}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\wh}{\widehat}
+\newcommand{\del}{\partial}
+\newcommand{\Sop}{S}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\Capacity}{\mathcal C}
+\newcommand{\trm}{\operatorname{Tr}}
+\newcommand{\bv}{\mathbf v}
+\newcommand{\bq}{\mathbf q}
+\title{The capacity region of a three-bit interference channel\\[3pt]
+\large A coding interpretation of squashed entanglement}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-2em}
+\begin{abstract}
+Three senders transmit one bit each. The first two
+links are noiseless. The third bit arrives if the
+first two bits agree, and is erased otherwise.
+We compute the capacity region with entanglement
+between the senders. At equal rates on the first
+two links, the boundary is exactly the inverse
+squashed entanglement of the dephased Bell pair
+up to affine changes of coordinates. Even the sum
+capacity increases strictly with entanglement.
+We also give a single-letter formula for arbitrary
+finite game predicates in place of equality.
+Its proof codes by grouping independent steering
+outcomes into bins. The average state within each
+bin approximates the same fixed remote state.
+\end{abstract}
+
+\section{One bit per sender}
+
+Inputs are signs $x,y$ and a bit $s$. The
+deterministic memoryless channel acts as
+\[
+    (x,y,s)\longmapsto
+    \begin{cases}
+       (x,y,s),&x=y,\\
+       (x,y,\bot),&x\ne y .
+    \end{cases}
+\]
+Each receiver sees just its own coordinate.
+There are three independent uniform messages.
+Each sender makes an arbitrary local measurement
+depending on its message on a shared finite-dimensional
+state independent of the messages and uses the outcome
+as its entire block of inputs. We allow arbitrary
+finite dimensions, growing with block length. There
+is no feedback, no assistance at the receivers and
+no communication between the senders. Rates are in
+bits per use. We take the closure of the rates
+achievable with vanishing average probability of
+any error, as in \cite{I}.
+
+For a probability law $\mu$ on $[0,1]$ put
+\[
+ P_\mu(u)=\int\frac{d\mu(s)}{1-(1-s^2)u^2},\qquad
+ \Psi(\mu)=\frac12\int_0^1\log P_\mu(u)\,\frac{du}{u^2}.
+\]
+Here and throughout the paper $\log$ denotes
+natural logarithm, and all entropies use nats.
+For a second such law $\nu$ put
+\[
+      J(\mu,\nu)=\int s\sqrt{\frac{d\mu}{d\lambda}
+                              \frac{d\nu}{d\lambda}}\,d\lambda,
+            \qquad \lambda=\mu+\nu .
+\]
+Write $\ell=\log2$. Define $E(t)$ to be the
+squashed entanglement in nats of the dephased Bell pair
+\[
+      \rho_t=\frac12(\ket{00}\bra{00}+\ket{11}\bra{11}
+                    +t\ket{00}\bra{11}+t\ket{11}\bra{00}),
+              \qquad 0\le t\le1,
+\]
+that is, the infimum of half the conditional mutual
+information of its two qubits given any finite
+extension.
+
+\begin{theorem}\label{t:answer}
+The capacity region consists precisely of all
+nonnegative triples $(R_1,R_2,R_3)$ satisfying,
+for some probability laws $\mu,\nu$ on $[0,1]$,
+\begin{equation}\label{e:capacity}
+      R_1\le\frac{\Psi(\mu)}{\ell},\qquad
+      R_2\le\frac{\Psi(\nu)}{\ell},\qquad
+      R_3\le\frac{1+J(\mu,\nu)}2 .
+\end{equation}
+The same symmetric boundary applies if one fixes
+only the sum of the first two rates:
+\begin{equation}\label{e:inverse}
+   \max_{R_1+R_2=2R} R_3
+      =\max_{R_1=R_2=R} R_3
+      =\frac{1+E^{-1}((1-R)\ell)}2,\qquad 0\le R\le1 .
+\end{equation}
+\end{theorem}
+
+For example at half a bit on each of the first
+two links the third rate is $1/2+1/\pi$. The
+proof applies a general coding theorem, then
+uses an entropy identity for a pair of matrices
+to pass from the resulting quantum optimization
+to the measures in \eqref{e:capacity}. The two
+measures are free to vary independently. One
+shared state can realize both laws when each has
+finite support. Section~\ref{s:consequences}
+compares the classical region and gives the
+boundary behavior and sum capacity.
+
+\section{A coding theorem for arbitrary predicates}
+
+Take arbitrary finite alphabets $\mathcal X,\mathcal Y$
+and optional additional symbols $a,b$ in finite alphabets.
+The new first two inputs are $(x,a),(y,b)$. Their
+dedicated outputs are $x,y$ as before. Pass the third
+bit if $V(x,y,a,b)=1$ and erase it otherwise, for
+any fixed Boolean predicate $V$.
+
+Use the following one-copy experiment. Alice and Bob
+share a pure bipartite state on $A,B$ and perform
+measurements with outcomes $(X,a),(Y,b)$ respectively.
+Define
+\[
+       h_1=H(X\mid B),\qquad h_2=H(Y\mid A),\qquad
+       p=\EE V(X,Y,a,b).
+\]
+Here $h_1$ uses Alice's measurement with Bob's quantum
+register \emph{before} Bob measures, and similarly
+$h_2$ has Alice's register unmeasured. Extra outcomes
+$a,b$ are omitted in the two entropies. The probability
+$p$ uses both measurements.
+
+\begin{theorem}\label{t:general}
+The capacity region is the closure of the union, over
+these finite-dimensional experiments, of the boxes
+\[
+              R_1\le h_1/\ell,\qquad R_2\le h_2/\ell,
+                           \qquad R_3\le p
+\]
+in the nonnegative orthant. For achievability the
+third sender can be independent of the others.
+\end{theorem}
+
+\begin{proof}[Converse]
+Take a reliable code of length $n$. The pattern of wins
+does not depend in law on the third message, by
+no-signalling. Conditional on a pattern with $k$ wins
+the third output has at most $2^k$ possibilities. Thus
+the mutual information between this output and the
+third message is at most $\ell$ times the expected
+number of wins. This uses only the marginal state
+at the first two senders for the bound.
+
+Purify that marginal by adding registers to the
+second sender and call the resulting two systems
+$A,B$. The measurement of the first sender produces
+$(X^n,a^n)$ as a function of an independent message
+$M$. Before any measurement on $B$, the registers
+$M,B$ are independent. Hence
+\[
+ I(M:X^n)\le I(M:X^nB)=I(M:X^n\mid B)
+       \le H(X^n\mid B)\le\sum_i H(X_i\mid B)
+\]
+by nonnegativity of classical-quantum conditional
+entropy and strong subadditivity. The analogous
+bound on the other message uses $A$ as conditioning
+register, with the second sender ignoring the
+purifying registers.
+
+For coordinate $i$, average each sender's measurement
+over its independent message and retain just that
+coordinate. This gives exactly the one-copy experiment
+in the corresponding terms of all three bounds.
+The mean of the triples over $i$ is itself obtainable:
+append a maximally entangled pair of dimension $n$,
+measure in the same basis for a shared index $i$, and
+perform the indicated measurement. In each conditional
+entropy the other party has the orthogonal index flag.
+Now Fano's inequality proves the converse.
+\end{proof}
+
+\paragraph{Random bins with a quantum register.}
+We include the privacy amplification step used in
+the coding direction, to make the approximation of
+the whole measurement explicit.
+
+\begin{lemma}\label{l:bins}
+Let $\sigma_{XB}=\sum_x p_x\ket x\bra x\otimes\sigma_x$
+have finite classical $X$ and finite-dimensional
+quantum $B$, and write $\sigma_B=\tau$. For
+$0<r<H(X\mid B)$ and $M=\lfloor e^{nr}\rfloor$,
+there exist functions $f:\mathcal X^n\to [M]$ with
+\[
+  \big\|\sigma_{f(X^n)B^n}-I_M/M\otimes\tau^{\otimes n}
+                                      \big\|_1=o(1)
+\]
+for independent copies of the state. For $M=1$
+this holds without restriction.
+\end{lemma}
+\begin{proof}
+Fix sufficiently small $\delta>0$. Take $\Pi$ the
+spectral projection of $\tau^{\otimes n}$ onto
+eigenvalues at least $e^{-n(H(B)+\delta)}$. Its rank
+is at most $e^{n(H(B)+\delta)}$ and its mass tends to
+one. In $\sigma_{XB}^{\otimes n}$ discard eigenvalues
+above $e^{-n(H(XB)-\delta)}$ and compress the result
+by $I\otimes\Pi$, obtaining a positive operator
+with classical blocks $W_x$ indexed by strings $x$.
+The discarded mass tends to zero in both steps
+by the law of large numbers on the respective
+spectra. Compression costs $o(1)$ in trace norm,
+by expanding a purification in its projected and
+discarded parts and tracing out the purifying register.
+
+Choose $f(x)$ independently uniformly. Then, writing
+$\Delta_j=\sum_x(\bb1_{f(x)=j}-1/M)W_x$,
+\[
+   \EE\sum_j\tr\Delta_j^2
+       =(1-1/M)\sum_x\tr W_x^2
+                  \le e^{-n(H(XB)-\delta)}
+\]
+since the eigenvalue bound persists under compression
+and $\sum_x\tr W_x\le1$. By Cauchy--Schwarz,
+\[
+    \EE\sum_j\|\Delta_j\|_1
+          \le\sqrt{M e^{n(H(B)+\delta)}e^{-n(H(XB)-\delta)}}
+               =o(1).
+\]
+Restoring the original state costs $o(1)$ in each
+term of the difference of the two block-diagonal
+operators by trace norm contraction. Fix a good $f$.
+\end{proof}
+
+\begin{proof}[Achievability in Theorem~\ref{t:general}]
+Start with $n$ copies of the given pure state.
+Take a strictly smaller nonnegative target rate in
+each positive coordinate, and zero otherwise. For
+the first sender take $r$ equal to its target in
+nats, $M$ as in the lemma and fix a good $f$ for
+the ensemble obtained by Alice's original measurement
+with Bob's register unmeasured. This $f$ will be
+the first decoder.
+
+Implement the original product measurement coherently
+on Alice's side and project its output onto each
+bin in turn to define unnormalized vectors $\phi_j$,
+one per bin, all on the same enlarged space. They
+are the branches of a single projective decomposition.
+Their reduced states on $B^n$ are the corresponding
+blocks in Lemma~\ref{l:bins}. There are local isometries
+$U_j$ on Alice's side, allowing further local workspace,
+such that
+\begin{equation}\label{e:uhl}
+       \sum_j\|\phi_j-M^{-1/2}(U_j\otimes I)
+                                \ket{\psi}^{\otimes n}\|^2=o(1),
+\end{equation}
+where $\psi$ is the shared state. Indeed maximize
+each inner product by Uhlmann's theorem. Their sum
+is then the root fidelity of the two normalized
+block-diagonal states in the lemma, tending to one
+by the fidelity and trace distance inequalities.
+Both sums of squared norms are one.
+
+To encode message $j$ apply $U_j$ and read all
+the output symbols $(X^n,a^n)$. The joint state of
+the uniform message, those symbols and Bob's
+unmeasured register is $o(1)$ in trace norm from
+the one for the original product measurement
+with the bin number recorded as the message.
+This follows from \eqref{e:uhl} by the two-term
+expansion of a difference of pure densities,
+Cauchy--Schwarz and partial trace. In particular
+the average error tends to zero, and forgetting
+the message reproduces the original ensemble on
+all symbols and Bob's register with $o(1)$ error.
+
+Use the same construction for Bob on the same
+shared state. Each decoder still works by
+no-signalling. The law of all four symbol strings
+under independent uniform messages is $o(1)$ in
+total variation from the original product law.
+Indeed replace Alice's encoding, averaged over
+her message, by the original measurement while
+keeping Bob's encoding fixed. The error is
+$o(1)$ by trace norm contraction under Bob's
+operation. Then replace Bob's encoding by his
+original measurement, using the opposite estimate.
+This is where the approximation with an entire
+unmeasured quantum register is needed.
+
+The third sender now uses an ordinary independent
+binary erasure code. Its success probability changes
+by $o(1)$ compared with independent erasures of
+probability $1-p$ because the pattern is computed
+from the four strings. Rates below $p$ are possible,
+for instance by independent uniform random codewords
+and the law of large numbers for the number of
+received bits. This proves simultaneous achievability
+by the union bound.
+\end{proof}
+
+\section{Solving the binary region}
+
+Return to equality of signs. In Schmidt bases
+use the shared vector with coefficient matrix
+$\sqrt Q$, where $Q>0$ is diagonal of trace one.
+We restrict each measurement to the local Schmidt
+support. Write $T$ and $U^{\mathsf T}$ for the
+respective differences of the two effects, with
+$T,U$ self-adjoint contractions. Set
+\[
+             c=\EE XY=\tr\sqrt Q T\sqrt Q U .
+\]
+Thus $p=(1+c)/2$. The ensemble for $H(X\mid B)$,
+up to simultaneous transposition, is
+\[
+             A_\pm=\tfrac12(Q\pm\sqrt Q T\sqrt Q).
+\]
+The one for $H(Y\mid A)$ uses $U$ instead.
+
+Write $q_i$ for the positive entries of $Q$,
+\[
+     s_{ij}=\frac{2\sqrt{q_i q_j}}{q_i+q_j},\qquad
+     w_{ij}=\frac{q_i+q_j}{2},\qquad
+     \mu_T=(1-\tr Q T^2)\delta_0+
+          \sum_{i,j}w_{ij}|T_{ij}|^2\delta_{s_{ij}} .
+\]
+This is a probability measure. We recall two
+ingredients of the entropy identity in \cite{J}.
+
+\begin{lemma}\label{l:jn}
+For the binary ensemble above,
+\[
+                    H(X\mid B)\le\Psi(\mu_T).
+\]
+Equality holds whenever the components $T_\lambda$
+formed by retaining the entries with
+$\log(q_i/q_j)=\lambda$ satisfy
+\[
+ \{T_\lambda,T_\eta\}=0 \quad(\lambda+\eta\ne0),
+       \qquad \{T_\lambda,T_{-\lambda}\}\in\R I .
+\]
+Here $\{A,B\}=AB+BA$.
+\end{lemma}
+\begin{proof}
+Apply \cite[Theorem 2.1]{J} to $A_+,A_-$.
+In its notation $R=Q$, $D=\sqrt Q T\sqrt Q$ and
+$\ell-G=H(X\mid B)$. The positive part of its
+complementary law $\widehat\mu$ has weights
+$w_{ij}|D_{ij}|^2/(q_iq_j)$ at $s_{ij}$, so that
+$\widehat\mu=\mu_T$. The second Jensen gap there
+gives the inequality. Its equality condition is
+the same as for the first gap, which holds under
+the stated anticommutations by \cite[Theorem 4.1]{J}.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{e:capacity}, outer bound]
+For any one-copy experiment put $\mu=\mu_T$,
+$\nu=\mu_U$. The two entropy estimates follow
+from Lemma~\ref{l:jn}. Since
+\[
+       c=\sum_{i,j}s_{ij}w_{ij} T_{ij}\overline{U_{ij}},
+\]
+Cauchy--Schwarz at each common value of $s_{ij}$
+gives $c\le J(\mu,\nu)$.
+
+The resulting region is closed. Indeed $\Psi$ is
+weakly continuous by dominated convergence with
+majorant $-\log(1-u^2)/(2u^2)$, and $J$ is
+upper semicontinuous since
+\[
+      J(\mu,\nu)=\inf_{g>0}\frac12
+                      \left(\int sg\,d\mu+\int s/g\,d\nu\right)
+\]
+over continuous positive functions on $[0,1]$.
+To see equality, the pointwise minimizing ratios
+$\sqrt{(d\nu/d\lambda)/(d\mu/d\lambda)}$ may first be
+clipped to $[1/k,k]$ with $k\uparrow\infty$,
+including zero and infinite ratios. Dominated
+convergence applies since the clipped value of the
+objective is no worse than at one. At fixed $k$
+approximate the clipped function in $L^1(\lambda)$
+by continuous functions, clipping to the same
+range. Compactness of the laws now proves closedness.
+Apply Theorem~\ref{t:general}.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{e:capacity}, inner bound]
+First take finite support laws. Use the list
+$s_1,\ldots,s_m$ of all distinct points in
+$(0,1)$ from the union of their supports, and
+$s_0=1$. Take $\lambda_i>0$ with
+$\sech(\lambda_i/2)=s_i$ for $i>0$. On $m$ qubits
+define
+\[
+ Q=\bigotimes_{i=1}^m
+                   \frac{\diag(1,e^{-\lambda_i})}{1+e^{-\lambda_i}},
+ \qquad F_0=Z_1\cdots Z_m,\qquad
+ F_i=Z_1\cdots Z_{i-1}X_i\quad(1\le i\le m),
+\]
+with Pauli matrices $X_i,Z_i$. Use the same
+operators and the same $Q$ for both sides, setting
+\[
+  T=\sum_{i=0}^m\sqrt{\mu(\{s_i\})}\,F_i,\qquad
+  U=\sum_{i=0}^m\sqrt{\nu(\{s_i\})}\,F_i .
+\]
+For $m=0$ these are scalars.
+
+The $F_i$ square to identity and anticommute in
+distinct positions, so $T^2=(1-\mu(\{0\}))I$ and
+likewise for $U$. Each $F_i$ for $i>0$ has just
+two components, at $\pm\lambda_i$, obtained by
+splitting $X_i$ into its two matrix units. They
+square to zero, anticommute with the components
+in every other position, and their mutual
+anticommutator is $I$. The diagonal component
+comes from $F_0$. Thus Lemma~\ref{l:jn} gives
+equality for both sides. Each $F_i$ is a signed
+permutation supported on pairs with $s_{jk}=s_i$.
+The total weight there is $\tr QF_i^2=1$ before
+scaling. Consequently $\mu_T=\mu,\mu_U=\nu$,
+and the proportional coefficients at each
+frequency give $c=J(\mu,\nu)$ even if either
+weight is zero. This proves the assertion for
+finite support laws by Theorem~\ref{t:general}.
+
+For general laws round both by the same map
+to the next grid point above or equal, on
+grids of mesh tending to zero. Then $\Psi$
+converges and $J$ cannot decrease, by
+Cauchy--Schwarz on each cell and upward rounding.
+Closure proves the inner bound.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{e:inverse}]
+The exact optimization in \cite{M,S} gives
+\begin{equation}\label{e:squash}
+    \max_{\int s\,d\mu=t}\Psi(\mu)=\ell-E(t).
+\end{equation}
+The function $E$ increases strictly and continuously
+from $0$ to $\ell$. By arithmetic-geometric mean
+and concavity of $\Psi$, the common law
+$\gamma=(\mu+\nu)/2$ satisfies
+\[
+      J(\gamma,\gamma)=\int s\,d\gamma\ge J(\mu,\nu),
+       \qquad 2\Psi(\gamma)\ge\Psi(\mu)+\Psi(\nu).
+\]
+Thus replacing the first two rates by their mean
+and both laws by $\gamma$ preserves feasibility.
+Equation \eqref{e:squash} now yields the result.
+\end{proof}
+
+
+\section{Consequences}\label{s:consequences}
+
+\paragraph{Without entanglement.}
+For $0\le z\le1$ put
+\[
+ d(z)=h((1+\sqrt z)/2),\qquad
+ h(u)=-u\log u-(1-u)\log(1-u).
+\]
+This function $d$ is decreasing and concave since
+$\ell-d(z)=\sum_{j\ge1}z^j/(2j(2j-1))$.
+With arbitrary shared randomness in place of
+entanglement, the full capacity region is
+\begin{equation}\label{e:classical}
+  R_1\le d(z)/\ell,\qquad R_2\le d(w)/\ell,\qquad
+  R_3\le(1+\sqrt{zw})/2
+              \quad\text{for some }z,w\in[0,1].
+\end{equation}
+Indeed condition on the shared randomness.
+For each coordinate let $u,v$ be the respective
+conditional means of the two signs, which are
+conditionally independent. Average over the
+randomness and coordinates, giving $z=\EE u^2$,
+$w=\EE v^2$. Then $\EE uv\le\sqrt{zw}$. The
+message information bounds follow from
+$H(X^n\mid\text{randomness})\le n\EE d(u^2)$
+and concavity, and likewise on the other side.
+The pattern argument still applies. Conversely
+use independent random codes of biases $\sqrt z$
+and $\sqrt w$, with an independent erasure code.
+On averaging over the codebooks the desired
+independent pattern law holds, and the individual
+decoders can have vanishing average errors at
+strictly smaller positive rates by ordinary
+random coding on the noiseless links.
+
+For any $0<t<1$ one has
+\begin{equation}\label{e:strict}
+                     d(t)<\ell-E(t).
+\end{equation}
+Indeed take scalar $Q=1,T=\sqrt t$. By
+Lemma~\ref{l:jn} one gets $d(t)=\Psi(\mu_T)$,
+where $\mu_T=(1-t)\delta_0+t\delta_1$. In
+\eqref{e:squash} the unique maximizing law
+has infinite support for every such $t$ by
+\cite{S}. Thus the advantage over
+\eqref{e:classical} at equal first two rates
+is strict throughout the interior.
+
+
+\paragraph{Sum capacity and shape.}
+The sum capacity without entanglement is $5/2$,
+since $\ell-d(z)\ge z/2$ and $\sqrt{zw}\le(z+w)/2$.
+The entangled sum capacity is
+\[
+                  \frac52+\frac{t_0}{2}-\frac{2E(t_0)}{\ell},
+            \qquad E'(t_0)=\ell/4 .
+\]
+This is strictly larger since $E'(0+)=0$.
+The root is unique by strict convexity and
+$E'(2/\pi)=\pi/4$ from \cite{S}. The maximum
+$R_3$ in \eqref{e:inverse} is real analytic on
+each side of $R=1/2$ in the interior. It is
+twice continuously differentiable there with
+zero second derivative, but has no third
+derivative at that point. This follows by
+inversion of the corresponding statements for
+$E$ at $t=2/\pi$ in \cite{S}. At the high-rate
+end, put $R=1-\delta$. As $\delta\downarrow0$,
+\[
+       \max R_3-\tfrac12\sim
+       \begin{cases}
+        \displaystyle\sqrt{\delta/\log_2(1/\delta)},
+                               &\text{with entanglement},\\[3pt]
+        \ell\delta,&\text{without entanglement}.
+       \end{cases}
+\]
+Indeed $E(t)\sim(t^2/2)\log(1/t)$ by \cite{C},
+while $\ell-d(t)\sim t/2$.
+
+\section{Strict loss for bounded block length}
+
+One may ask whether measurements using unlimited
+entanglement on a fixed number of channel uses,
+combined with ordinary classical random coding,
+already suffice. We quantify the gap for this
+particular regularization. Take $n$ uses with any
+finite independent messages $M_j$, arbitrary
+shared entanglement, and encoders as before, with
+outputs $Y_j^n$ at the three receivers. Consider
+the mutual information box
+\[
+          R_j\le\frac{I(M_j:Y_j^n)}{n\ell}.
+\]
+The closure of the union over all $n$ and all
+such choices is the capacity region, as in \cite{I}.
+
+
+\begin{theorem}\label{t:gap}
+Fix $0<t<1$ and set $R=1-E(t)/\ell$. There
+is a constant $c_t>0$ such that every length-$n$
+box with $R_1+R_2\ge2R$ satisfies
+\[
+                      R_3\le(1+t)/2-c_t/n .
+\]
+The same statement with denominator $n$ holds
+for the closed convex hull using lengths at most
+$n$, independently of all local dimensions and
+message alphabets.
+\end{theorem}
+
+To prove this we track the entropy discarded in
+the general converse. There are two useful
+one-copy estimates for a binary measurement of
+difference $T$ on a state with Schmidt matrix
+$\sqrt Q$ as above. Write
+\[
+       z=\tr\sqrt Q T\sqrt Q T,\qquad
+       u=\tr Q T^2-z=\tfrac12\|[\sqrt Q,T]\|_2^2.
+\]
+Here $\|\cdot\|_2$ is Hilbert--Schmidt norm.
+
+\begin{lemma}\label{l:loss}
+The entropy $h=H(X\mid B)$ obeys
+\[
+           1-z\le 4h,\qquad
+           h\le d((z-u)_+).
+\]
+\end{lemma}
+\begin{proof}
+Use the ensemble $A_\pm$ from Section 3.
+For a binary test with effects $E_\pm$ let
+$p_g$ be the maximum guessing probability
+$\sum_\pm\tr A_\pm E_\pm$. By finite-dimensional
+semidefinite duality this equals
+$\min\{\tr L:L\ge A_+,L\ge A_-\}$, since strictly
+feasible points exist. Then $h\ge-\log p_g$.
+Indeed for a minimizing $L$,
+$\sigma_{XB}\le I\otimes L$, so operator
+monotonicity of logarithm gives
+$H(XB)\ge-\tr Q\log L\ge H(B)-\log p_g$
+using relative entropy against $L/p_g$.
+Regularization handles zero eigenvalues.
+
+On the other hand Cauchy--Schwarz on
+$Q^{-1/4}A_\pm Q^{-1/4}$ and $Q^{1/4}E_\pm Q^{1/4}$
+gives
+\[
+          p_g^2\le \left(\sum_\pm
+                       \tr Q^{-1/2}A_\pm Q^{-1/2}A_\pm\right)
+                    \left(\sum_\pm\tr Q E_\pm\right)
+                   =\frac{1+z}2 ,
+\]
+using $0\le E_\pm\le I$. This gives the first
+inequality.
+
+For the second, on the system holding the ensemble,
+measure in the spectral projections $P_j$ of $T$
+with eigenvalues $t_j$. Write $p_j=\tr QP_j$ and
+$a_j=\tr\sqrt Q T\sqrt Q P_j/p_j$, the conditional
+mean of the sign. Then
+\[
+          \sum_j p_j a_j^2
+              \ge \sum_j p_j(2a_j t_j-t_j^2)=z-u .
+\]
+By data processing and concavity,
+$h\le\sum_j p_j d(a_j^2)\le d((z-u)_+)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:gap}]
+First work in one box of length $m\le n$ with
+the purified state of the converse of
+Theorem~\ref{t:general}. For Alice put
+$e_A=H(X^m\mid M_1 B)$ and similarly define $e_B$
+using Bob's symbols. In addition to the earlier
+entropy bounds, the message information of Alice
+is bounded above by
+\[
+             \sum_{i=1}^m H(X_i\mid B)-e_A.
+\]
+
+At coordinate $i$ for fixed message $a$ let
+$T_{i,a}$ be the difference of the two marginal
+effects. Its $u$ is at most $1-z$ for this
+measurement. Thus by Lemma~\ref{l:loss} its
+message-averaged $u$ is at most
+$4H(X_i\mid M_1 B)\le4e_A$, since discarding
+classical symbols cannot increase this conditional
+entropy. For $T_i=\EE_a T_{i,a}$ the same bound
+holds by convexity of the squared commutator norm.
+The analogous $u$ for Bob is at most $4e_B$.
+
+Now average $h,z,u$ of the message-averaged
+measurements over both senders and all
+coordinates, then over any convex combination
+of boxes. Denote the resulting quantities by
+$\bar h,\bar z,\bar u$. Denote by $e$ the
+average of $(e_A+e_B)/(2m)$ over boxes. We have
+\begin{align*}
+         \ell(R_1+R_2)/2&\le\bar h-e,\\
+         2R_3-1&\le\bar z,\qquad \bar u\le4ne,\\
+         \bar h&\le\min\{\ell-E(\bar z),
+                              d((\bar z-\bar u)_+)\}.
+\end{align*}
+The second line uses $2\tr\sqrt Q T\sqrt Q U
+\le z(T)+z(U)$ by a square. The last uses
+$z=\int s\,d\mu_T$, Lemmas~\ref{l:jn} and
+\ref{l:loss}, \eqref{e:squash}, convexity of $E$,
+and concavity and monotonicity of $d$.
+All these inequalities pass to closure by
+boundedness of the auxiliary quantities.
+
+Under the rate hypothesis, $e\le E(t)-E(\bar z)$,
+so $\bar z\le t$ and $e\le E'(t)(t-\bar z)$.
+Also $\bar z-\bar u\le d^{-1}(\ell-E(t))$.
+Consequently
+\[
+     0<t-d^{-1}(\ell-E(t))
+           \le t-\bar z+\bar u
+           \le (1+4n E'(t))(t-\bar z)
+\]
+by \eqref{e:strict}. This proves the claimed gap.
+\end{proof}
+
+\paragraph{Finite checks.}
+The companion \path{matching_check.py} verifies
+the second moment in the random bin proof over
+all maps on four noncommuting blocks to at most
+five bins. It checks the simultaneous law and
+correlation formulas on sixteen pairs of rational
+amplitudes with two common modes, including
+vanishing weights, using exact arithmetic.
+
+\begin{thebibliography}{9}
+\bibitem{I} Companion \path{interference.tex},
+A fixed deterministic interference channel with
+a noncomputable capacity region.
+\bibitem{J} Companion \path{jensen.tex},
+A one-copy entropy identity for two positive matrices.
+\bibitem{M} Companion \path{majorana.tex},
+Squashing a dephased Bell pair.
+\bibitem{S} Companion \path{../separable/sech.tex},
+The exact squashed entanglement of a dephased Bell pair.
+\bibitem{C} Companion \path{coherence.tex},
+The entropy of weak coherence.
+\end{thebibliography}
+\end{document}

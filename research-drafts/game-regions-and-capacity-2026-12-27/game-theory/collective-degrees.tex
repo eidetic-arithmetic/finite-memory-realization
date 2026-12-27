@@ -1,0 +1,554 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.96in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,allcolors=blue!55!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\N}{\mathbb N}
+\newcommand{\bd}{d_{\mathrm H}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\row}{\operatorname{row}}
+\newcommand{\degT}{\deg_{\mathrm T}}
+\newcommand{\EE}{\mathbb E}\newcommand{\eps}{\varepsilon}
+\setlength{\emergencystretch}{1.8em}
+
+\title{How much can a coalition learn from its payoff region?\\
+\large Turing degrees of projections of one finite game}
+\author{Jason Gray mathematics programme}
+\date{27 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A finite game pays a vector. Each coalition reads its own coordinates and
+retains the whole closed region of possible joint payoffs. The Turing
+degrees of these regions form an inclusion-monotone family of computably
+enumerable degrees. Every such family occurs, independently for tensor
+and commuting play in the same game. We give a formula that also covers
+every computable linear reading, and obtain a blind-game version. The full
+region can have the halting degree while every fixed computable linear
+reading of smaller rank gives a computable polytope. A bilinear
+payoff for two independent teams can recover the hidden degree. The same construction can force the
+resource required for Hausdorff approximation of the full region to
+eventually exceed every computable bound, even though every smaller
+reading has a computable bound.
+\end{abstract}
+
+\section{Degrees of payoff readings}
+
+For a nonempty compact set $C\subset\R^d$, a Hausdorff name gives a rational
+finite set within $2^{-k}$ of $C$ on input $k$. For convex $C$ we may
+equivalently use rational polytopes by taking convex hulls. We use the
+Turing degree of a Hausdorff name in the sense of the least oracle
+degree needed to produce one. We establish that such a least degree
+exists for the sets in this paper. Equivalently for a convex set we
+use precision access to the support function
+\[
+                 h_C(w)=\max_{x\in C} w\cdot x
+\]
+on rational inputs, uniformly in input and precision. Indeed
+$h_C$ is Lipschitz with constant $R$ when $C$ lies in a ball of radius
+$R$. To pass from support access to a Hausdorff name, fix a rational
+bounding box within this ball, take a finite rational $\delta$-net
+of unit directions, and intersect the box with the half-spaces given
+by upper support approximations on the net with excess at most
+$\eps$. For every point in the resulting rational polytope and every
+unit direction, the support inequality holds with excess at most
+$\eps+2R\delta$. The equality
+\[
+             \bd(C,D)=\sup_{\|w\|=1}|h_C(w)-h_D(w)|
+\]
+for nonempty compact convex sets gives the claimed approximation. This
+equality follows by applying convex separation to the two inclusions in
+the respective closed Euclidean neighbourhoods.
+
+Write $P,K,L$ for the closed regions of one rational two-player game for
+shared randomness, the closure of finite tensor strategies, and
+commuting strategies. The region theorem of \cite[Theorems 1.1 and
+1.2]{Regions} characterizes these triples. They are the nonempty
+nested compact convex sets with common affine hull such that $P$ is
+a rational polytope, $K$ has a computably enumerable dense set of
+rational points, and the complement of $L$ is effectively open.
+We call the last two properties \emph{lower} and \emph{upper}.
+For full-dimensional regions inside an open cube the theorem gives
+one game with deterministic symmetric Boolean tests and independent
+uniform questions. A coalition $I\subseteq\{1,\ldots,d\}$ reads the
+coordinate projection $\pi_I$. A matrix $A$ with computable real entries reads $AC$ with
+rowspace $\row A$ viewed as a subspace of $\R^d$. Let $E_I$ be the
+span of the coordinate vectors indexed by $I$. A computable subspace
+has a basis of computable vectors.
+
+\begin{theorem}[Degrees on computable readings]\label{t:main}
+Let $F_1,\ldots,F_m$ be distinct nonzero computable subspaces of
+$\R^d$, with $d\ge1$. Let $\mathbf a_j,\mathbf b_j$ be arbitrary
+computably enumerable Turing degrees. There is one finite rational
+two-player game satisfying, for every computable matrix $A$ with $d$
+columns,
+\begin{equation}\label{e:formula}
+ \degT(AK)=\bigvee_{j:F_j\subseteq\row A}\mathbf a_j,
+ \qquad
+ \degT(AL)=\bigvee_{j:F_j\subseteq\row A}\mathbf b_j .
+\end{equation}
+An empty join equals $\mathbf 0$. In each model a reading of degree
+$\mathbf 0$ has the image under $A$ of a rational polytope as its region.
+The game can consist of $d$ deterministic symmetric Boolean tests
+on independent uniform questions. There is also a finite binary blind
+absorbing referee satisfying the first formula.
+\end{theorem}
+
+\begin{corollary}[Exact finite classification]\label{c:finite}
+For any finite list of computable readings, in each model the degree
+at the zero rowspace is $\mathbf 0$, all degrees are computably
+enumerable, and the degrees are monotone in the rowspaces. These are
+the only restrictions, with the tensor and commuting assignments
+independent. In particular, for coalitions, monotonicity in the subset
+and degree $\mathbf 0$ at the empty coalition are the exact
+conditions, together with the computably enumerable degree
+condition.
+\end{corollary}
+
+We first verify the restrictions. When $\row A\subseteq\row B$,
+one has $A=TB$ for a computable matrix $T$, by choosing a fixed
+maximal nonsingular minor of $B$. Computable linear images are
+computable on Hausdorff names, by projecting a rational approximant
+and bounding the error by the operator norm. For a lower convex
+region its support values at rational prices are uniformly
+approximable from below by enumeration. For an upper convex region
+they are uniformly approximable from above, by enumeration of strict
+rational upper bounds. The same statements hold on images, from
+$h_{AC}(w)=h_C(A^\mathsf T w)$ and the Lipschitz bound, even
+when the pulled back price has irrational entries.
+
+Here is a single real with the degree of all the support data of a
+lower region $C$. Take a computable dense sequence $(w_j)_{j\ge0}$
+of rational vectors in the unit ball. Choose a rational bound $R$ on
+the radius of $C$ and write
+\[
+              u=\sum_{j\ge0}2^{-j-1}\bigl(R+h_C(w_j)\bigr).
+\]
+This real is computable from a Hausdorff name, by the uniform bound
+on the tail. It is left computably enumerable, by truncating the sum
+and increasing rational lower estimates for each nonnegative term.
+Given $u$, find a stage at which the partial lower sum falls below
+$u$ by less than $2^{-k-j-1}$, including the $j$th term. This search,
+with a strict comparison, terminates and bounds the error of the
+$j$th estimate by $2^{-k}$. Values on the dense sequence give the
+support function by the Lipschitz bound. Homogeneity gives it at
+every rational price. An irrational left computably enumerable
+real has the degree of its computably enumerable rational lower
+cut, since all rational comparisons then terminate with a real
+oracle and the cut determines arbitrary approximations. A rational
+real is computable. For upper regions apply the sum argument with
+$R-h_C(w_j)$ in place of $R+h_C(w_j)$. This proves the degree
+condition without assuming decidability of equality at rational
+support values.
+
+For sufficiency in Corollary~\ref{c:finite}, take the distinct nonzero
+rowspaces in the list as the $F_j$ in Theorem~\ref{t:main}. The join
+at each listed rowspace includes its own degree and all other
+contributions there are at most that degree. The coordinate version
+takes $F_j=E_I$ for nonempty $I$.
+
+\section{A body whose exceptional direction moves with its degree}
+
+A fixed algebraic exceptional direction would let a single computable
+price read the hidden number. We make the direction depend on that
+number as well. Let $F$ be a nonzero computable subspace with a fixed
+computable orthonormal basis $v_1,\ldots,v_s$. For $1\le t\le 3$ set
+\[
+ p(t)=x(t)=\sum_{j=1}^s t^j v_j,\qquad \nu(t)=p(t)/\|p(t)\|.
+\]
+If $\alpha\in[2,3]$ is noncomputable and $W$ a computable subspace, then
+\begin{equation}\label{e:visibility}
+                 \nu(\alpha)\in W\quad\Longleftrightarrow\quad F\subseteq W .
+\end{equation}
+Indeed take a computable basis of $W^\perp$. A nonzero polynomial
+with computable real coefficients has only computable real roots.
+For a root of multiplicity $k$ fix a rational interval isolating
+it as a simple root of the $(k-1)$st derivative, then search
+for arbitrarily short strict sign brackets inside. Thus the coefficients in
+each orthogonality equation must vanish. In particular the exceptional
+directions of different $F$ are distinct, even with different
+noncomputable parameters. Here and below the classification concerns
+each \emph{fixed} reading. It requires no uniform algorithm for ranks
+or for deciding whether a real number is computable.
+
+Let $D\ge2$ be a computable integer bounding $\|x\|,\|p\|,\|p'\|$
+on the interval. We use two inequalities for $1\le t\le u\le3$,
+\[
+       p(u)\cdot p(t)\ge1,\qquad p(u)\cdot(x(u)-x(t))\ge u-t ,
+\]
+the latter by integrating $p(u)\cdot x'(t)\ge1$. Put $Q=[-1/(4d),1/(4d)]^d$.
+For each $t$ use the signed tangent vectors
+$U(t)=\{\pm(I-\nu(t)\nu(t)^{\mathsf T})e_i:1\le i\le d\}$.
+Take $r_n=2^{-n}$ starting at $n_0$ large enough that
+$Dr_{n_0}\le1/4$. For every
+$t\in r_n^2\N\cap[1,3]$ and $a\in U(t)$ take a fixed rational
+point $q(n,t,a)$ within $r_n^2/(8D)$ of
+\[
+                          x(t)-r_n^2 p(t)+r_n a .
+\]
+They can be chosen uniformly computably. Define $C_F(\alpha)$ as
+the closed convex hull of $Q$ and all the points with $t\le\alpha$.
+Each point is within $2r_n$ of $x(t)$, so the bodies lie in a ball
+of radius $D+1$.
+
+\begin{lemma}\label{l:cap}
+The bodies $C_F(\alpha)$ increase with $\alpha$. They contain
+$x([1,\alpha])$ and for $u\in[\alpha,3]$ satisfy
+\begin{equation}\label{e:recover}
+     h_{C_F(\alpha)}(p(u))
+        \le p(u)\cdot x(u)-\tfrac12(u-\alpha) ,
+\end{equation}
+with equality at $u=\alpha$. For nondyadic $\alpha$ a Hausdorff
+name is computable from $\alpha$. For left-c.e.\ nondyadic $\alpha$
+the body is lower, and for right-c.e.\ $\alpha$ it is upper.
+On every closed subset of the unit sphere omitting $\nu(\alpha)$,
+its support agrees with that of a rational polytope contained in it.
+\end{lemma}
+
+\begin{proof}
+Grid approximation from below gives the entire arc in the body.
+For $t\le\alpha\le u$ we have
+$|p(u)\cdot a|\le D(u-t)$ by tangency, so
+\[
+ p(u)\cdot(x(u)-q(n,t,a))
+ \ge (1-Dr_n)(u-t)+3r_n^2/4 .
+\]
+For the box $h_Q(p(u))\le\|p(u)\|/4$ while
+$p(u)\cdot x(u)=\|p(u)\|^2\ge u^2$. This proves \eqref{e:recover},
+and the arc gives equality at $\alpha$.
+We also have the useful identity
+\begin{equation}\label{e:radius}
+          \max_{z\in C_F(\alpha)}\|z\|^2
+                        =\|x(\alpha)\|^2=\sum_{j=1}^s\alpha^{2j}.
+\end{equation}
+Indeed the ideal grid point has squared norm at most
+$(1-r_n^2)^2\|x(t)\|^2+r_n^2\le\|x(t)\|^2-3r_n^2/4$.
+The rational perturbation changes this by less than $r_n^2/2$.
+The box is smaller and convexification cannot increase the maximum.
+The only point attaining it is $x(\alpha)$, by compactness of the
+arc with the grid points and strict convexity.
+
+Truncation at a finite index $N$, retaining the arc, has Hausdorff
+error at most $2r_{N+1}$. The arc is computably compact given
+$\alpha$ by the derivative bound. Nondyadic $\alpha$ permits all
+finitely many grid comparisons at these levels, and rational
+$\alpha$ given exactly does too. For left-c.e.\ nondyadic $\alpha$
+enumerate points by $t<\alpha$ and take rational convex combinations
+with the box vertices. For right-c.e.\ $\alpha$ take rational
+$\alpha_i\downarrow\alpha$ in $[2,3]$. The comparisons at every
+finite level eventually stabilize, including equality. The tail
+estimate gives $C_F(\alpha_i)\to C_F(\alpha)$. This decreasing
+sequence of uniformly computably compact sets gives upper information.
+
+Let $\|w\|=1$, $w\ne\nu(\alpha)$ and maximize $w\cdot x(t)$ on
+the arc at $t_0$. If $w=-\nu(t_0)$ the box beats the maximum.
+The case $w=\nu(t_0)$ would force $t_0=\alpha$ since
+$p(t_0)\cdot x'(t)\ge1$. In every other case
+$\max_{a\in U(t_0)}w\cdot a>0$. Take grid times within $r_n^2$
+of $t_0$ from below. By continuity some signed tangent gains
+at least $c(w,t_0)r_n$ for all sufficiently large $n$, while the
+other errors cost at most $(2D+1)r_n^2$. Thus the support of the
+body strictly exceeds that of the arc at every such $w$.
+On a compact set of directions omitting $\nu(\alpha)$ the gap has a
+positive minimum. All late points lie closer than that to the arc.
+The box and finitely many early points therefore give the entire
+support on this set.
+\end{proof}
+
+For a rowspace $W=\row A$ omitting $\nu(\alpha)$, apply the last
+statement to the unit sphere in $W$. Then $AC_F(\alpha)$ is the
+image by $A$ of a rational polytope, including when $W=\{0\}$.
+When $F\subseteq W$ there is a computable linear right inverse
+$J$ of $A^{\mathsf T}$ on $W$, by choosing a fixed nonsingular minor.
+Then $z(u)=Jp(u)$ is a computable family of prices on the image.
+For any closed rational interval $I\subset[1,3]$ containing $\alpha$,
+\begin{equation}\label{e:read}
+ \alpha=\max_{u\in I}
+ \big\{u+2\min(0,h_{AC_F(\alpha)}(z(u))-p(u)\cdot x(u))\big\}.
+\end{equation}
+Indeed the expression is at most $u$ for $u\le\alpha$, at most
+$\alpha$ for $u\ge\alpha$ by \eqref{e:recover}, and exact at
+$\alpha$. The right side is computable on Hausdorff names by the
+bounded derivatives and support Lipschitz bound. On arbitrary
+nonempty compact input sets it is increasing under inclusion and
+Lipschitz with constant $2\max_I\|z(u)\|$.
+
+\section{Independent prescriptions in one game}
+
+For a c.e.\ set $B\subseteq\N$ put
+\[
+ u_B=\sum_{n\in B}4^{-n-1},\qquad t_B^-=\tfrac73+u_B,\qquad
+ t_B^+=\tfrac83-u_B .
+\]
+These parameters are in $[7/3,8/3]$, left and right computably
+enumerable respectively, of the degree of $B$. After subtracting
+earlier digits in $u_B$ the remainder for a zero at $n$ is at most
+$4^{-n-1}/3$, and for a one at least $4^{-n-1}$. Each $t_B^\pm$
+has only digits $1,2$ in its base-four fractional expansion and is
+nondyadic.
+
+Drop all degree-zero indices in each model separately. Choose c.e.\
+representatives $B_j,D_j$ of the remaining specified degrees. Take
+a common bound $D$ in the lemma and form the Minkowski sums
+\[
+ P=Q,\qquad K=Q+\sum_j C_{F_j}(t_{B_j}^-),\qquad
+ L=[-M,M]^d+\sum_j C_{F_j}(t_{D_j}^+),\qquad M=m(D+1)+1 .
+\]
+All summands contain zero, and $K$ fits in the padding cube of $L$.
+The triple is nested and full dimensional. Dense rational point
+enumerations give a lower presentation of $K$. The uniformly
+computably compact decreasing approximants give an upper presentation
+of $L$, by taking sums and adding supports. Apply a common rational
+translation and positive rational scaling to fit inside the open
+unit cube. This preserves degrees, and preserves the property of
+being the image of a rational polytope under each fixed reading.
+The theorem of \cite{Regions} gives the deterministic tests.
+The lower-region theorem of \cite[Theorem 1.1]{Blind} gives the
+binary blind referee with region $K$.
+
+Fix a computable $A$ with rowspace $W$. For each $F_j\nsubseteq W$
+the projected summand is the image of a rational polytope. The
+finite vertex list can be built into an algorithm for this $A$.
+Every other summand has a Hausdorff name computable from its
+parameter. This proves the upper bounds in \eqref{e:formula}.
+
+For the lower bounds, fix a retained $F_j\subseteq W$ and denote
+its parameter by $\alpha$. The exceptional directions of the
+other summands are distinct from $\nu_j(\alpha)$. Choose a closed
+rational interval $I$ around $\alpha$ so that $\nu_j(I)$ misses
+them all. This finite choice needs no uniformity. By the lemma
+all the other summands including the padding contribute the support
+of one fixed rational polytope $T$ on these directions.
+Undo the common affine change and in \eqref{e:read} replace
+$h_{AC_{F_j}(\alpha)}(z(u))$ by
+\[
+                  h_{A\,\mathrm{sum}}(z(u))-h_T(p_j(u)).
+\]
+Here $\mathrm{sum}$ denotes the body $K$ or $L$ before scaling.
+The resulting functional is again computable, monotone and
+Lipschitz on compact inputs and recovers precisely $\alpha$.
+This proves Theorem~\ref{t:main}. The reduction uses optimization
+over a computable interval. There need not be a computable
+maximizing price.
+
+\begin{corollary}[The entire region can be necessary]\label{c:full}
+In each dimension $d\ge2$ one game has both $K$ and $L$ of halting
+degree, although every fixed computable reading of rank less than
+$d$ gives the image of a rational polytope in each model. Every
+computable scalar price has a computable value and every rational
+price a rational value. Either model may instead have a rational
+polytope as its full region. The lower conclusion holds for one
+binary blind referee.
+\end{corollary}
+
+Take $F=\R^d$ alone. Uniform access even to all rational scalar
+values at arbitrary precision would compute a Hausdorff name.
+Thus each proper computable view can be simple while their joint
+evaluation is uncomputable.
+
+\section{What two independent teams can see}\label{s:two}
+
+\begin{theorem}\label{t:two}
+For each $d\ge2$ there is a list of $d$ simultaneous Boolean tests
+with the following properties.
+\begin{enumerate}
+\item Every fixed computable linear observation of rank less than $d$
+has a polytope of answers in each of the three closed models.
+The polytope is the image under the observation of a rational polytope.
+\item Have two independent teams play the device on independent
+questions. Give them the same rational payoff, bilinear in the
+two vectors after subtracting a fixed rational centre. In tensor
+and commuting play the resulting suprema can have independently
+prescribed nonzero c.e.\ degrees. The pair of optimal vectors in
+each closed model is unique, with no computable optimal vector.
+\item There is a blind version for the lower degree. Each proper
+computable linear observation of a single device has its entire
+closed region \emph{attainable} with one fixed finite memory bound
+depending on that observation. Each computable opponent payoff
+vector admits a periodic best response. The cooperative supremum
+is unattainable even with unrestricted blind strategies.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Use $F=\R^d$, $v_j=e_j$ and the single unpadded body
+$K=C_F(t_B^-)$, with $P=Q$. Take $L=M C_F(t_D^+)$ for an integer
+$M$ large enough that $M Q$ contains $K$. Fit them in the open
+cube by common scaling $\lambda>0$ and translation by a rational
+centre $c$. The first assertion follows from Lemma~\ref{l:cap}.
+If the reports on independent copies are $U,V$, pay
+$(U-c)\cdot(V-c)$ after the two plays. Independence between teams
+makes the expectation $(\EE U-c)\cdot(\EE V-c)$. The maximum of
+$z\cdot z'$ over two copies of a compact body is its maximum
+squared radius. At equality the vectors coincide, by
+$2z\cdot z'=\|z\|^2+\|z'\|^2-\|z-z'\|^2$. Thus \eqref{e:radius}
+gives the two optima
+\[
+  \lambda^2 \sum_{j=1}^d(t_B^-)^{2j},
+       \qquad \lambda^2 M^2\sum_{j=1}^d(t_D^+)^{2j}.
+\]
+Their degrees follow by strict monotonicity with effective inverse.
+The unique farthest point gives the claim about strategies. A
+positive rational affine change converts the common payoff to
+a winning probability. Independent teams here have no shared
+quantum state across teams. A lottery over product strategies
+does not change the supremum.
+
+For blind play use the grid points and the box vertices of the
+lower body as the enumerated set in \cite[Theorem 3.1]{Blind},
+with the affine change applied. Every proper computable reading
+is exhausted by finitely many such generators, so a fixed finite
+list of periodic words and arbitrary initial lotteries between them
+suffice. Every computable linear objective therefore has a periodic
+maximizer, including the objective against any computable
+opponent vector. The unique tip has strictly larger norm than
+every generator before translation. It lies outside their ordinary
+convex hull, which is the entire actual mixed region.
+This proves nonattainment. The blind device has a bounded rational
+terminal report, with the specified default on nonabsorption.
+The joint payoff uses both reports including these defaults.
+\end{proof}
+
+\begin{corollary}[Prescribed values]\label{c:exactprices}
+For any noncomputable left-c.e.\ $a$ and noncomputable right-c.e.\
+$b$ with $a<b$, the two team suprema can be exactly $a,b$ with a
+common rational affine change of the bilinear price. The single
+device still has the first property of Theorem~\ref{t:two}.
+\end{corollary}
+\begin{proof}
+Put $f(t)=\sum_{j=1}^d t^{2j}$. Choose a positive rational affine
+map $g$ whose image of $(2,3)$ under $g\circ f$ contains
+$[a,b]$. Take $\alpha,\beta$ with $g(f(\alpha))=a$,
+$g(f(\beta))=b$. They remain noncomputable, respectively left
+and right computably enumerable by strict comparison, and
+$\alpha<\beta$. Now $Q\subset C_F(\alpha)\subset C_F(\beta)$
+by monotonicity. Pay $g((U-c)\cdot(V-c)/\lambda^2)$, with the
+same scaling and translation as before. The price is rational
+and can be signed. In the blind case use just $\alpha$ and the
+same argument for a prescribed noncomputable left-c.e.\ value.
+\end{proof}
+
+The theorem concerns the information lost on fixing an observation
+before optimizing. An arbitrary computable nonlinear reading can
+see much more. Even the squared distance from a rational centre
+can suffice.
+
+\section{The cost of approximating the region}
+
+Fix a computable reading $A$. We use the least resource at
+Hausdorff error strictly less than $2^{-k}$. For tensor play the
+approximants are the bounded-dimension payoff sets with each local
+dimension at most $m$. We can use pure states here since local
+purification gives the same limiting region. For commuting play
+the approximants are the moment outer regions at order $m$. For
+blind play they are the closures of the payoff sets at classical
+or quantum memory size at most $m$, with time-homogeneous
+controllers. Apply $A$ to each approximant before measuring the
+error. In each case the approximants are uniformly computably
+compact and converge monotonically in Hausdorff distance to the
+indicated region. The tensor assertion uses real quantifier
+elimination and the definition of the closure. The commuting
+assertion uses the decreasing compact moment bounds in
+\cite{Regions}. For blind memory the proof of
+\cite[Proposition 5.1]{Blind} gives the rational semialgebraic
+payoff set and its closure, and ultimately periodic words
+implemented in finite memory give density after finite mixtures.
+Such mixtures can be implemented at a finite size by a direct
+sum with random initial choice.
+
+For any of these resources, every total integer majorant of the
+least-resource function computes a Hausdorff name of the target
+image, since it specifies a uniformly computable approximant
+within the target precision. Conversely, a name of the target
+computes a total majorant by searching for strict Hausdorff
+accuracy. In particular a computable polytope target has a
+computable total majorant for each fixed reading.
+
+For a left computably enumerable real $u$, call it
+\emph{regainingly approximable} if some computable nondecreasing
+rational sequence $b_k\to u$ has $u-b_k<2^{-k}$ for infinitely
+many $k$. Use the negated real for a right computably enumerable
+target. The sum $u_H$ above for the binary-program halting set $H$
+in length-lexicographic order fails this property by
+\cite[Section 2]{Rates}.
+Adding a computable constant and multiplying by a positive
+rational preserve the property. In each direction approximate
+the constant monotonically from below with error at most
+$2^{-k-2}$, and shift the successful indices by a fixed amount
+to absorb the scale. This argument also applies after negating
+an upper approximation.
+
+Suppose $A$ sees a summand encoded by $H$. Apply the monotone
+Lipschitz recovery functional of \eqref{e:read} with the subtraction
+for other summands to the resource approximants. Its values are
+uniformly computable and converge from below on the inner regions,
+from above on the outer regions. Any computable function bounding
+the least Hausdorff resource infinitely often would give regaining
+approximation. For the lower case use the running maximum of the
+budget, enlarged to exceed the input, and approximate the resulting
+values from below within $2^{-k}$ using running maxima. At every
+successful input the total error is at most $(1+C)2^{-k}$ for a
+fixed Lipschitz constant $C$. A fixed shift of index absorbs this
+constant. In the upper case use negated values. This contradicts
+the choice of $H$, so the resource eventually exceeds every
+computable function. For the two-team example the same proof
+applies to the single body without additional summands, and
+directly to the squared radius by the effective inverse with
+bounded derivative on the indicated range.
+
+For pure-state entropy, use the infimum of entropy budgets
+whose attainable payoffs are a strict $2^{-k}$-net of the
+target image. Dimension $m$ provides entropy at most $\log m$.
+Conversely, the Schmidt tail beyond rank $m$ has mass at most
+$H_0/\log m$ for a pure state of entropy $H_0$. Compression of the
+effects and normalization of the truncated state change the
+payoff vector by at most $C\sqrt{H_0/\log m}$ for a computable
+constant $C$ from the payoff table and $A$, by the trace-distance
+bound on each coordinate. Thus an entropy majorant $f(k)$ gives
+a dimension bound at index $k-1$ by choosing
+$\log m>C^2(f(k)+1)4^k$. The extra unit allows use of the
+infimum even when it is unachieved. The same inequalities at
+an infinite subsequence transfer affordability for these two
+resources. See also the scalar argument of
+\cite[Proposition 1.2]{Rates}.
+
+Consequently in Corollary~\ref{c:full} each model assigned halting
+degree can have the eventual domination property for its indicated
+resources on every full-rank computable reading, while all smaller
+readings have computable all-precision bounds. More generally,
+choose independently in the two models any downward-closed
+family of coordinate coalitions containing the empty coalition.
+Place the halting summands at their respective minimal excluded
+coalitions. A coalition in the family sees a rational polytope.
+Every other coalition eventually exceeds every computable bound.
+Conversely, the family of coalitions admitting a computable
+budget along an infinite subsequence is downward closed, because
+coordinate projection is a contraction for Hausdorff distance.
+Here a resource for the whole region allows a separate strategy
+for each target vector, under one common resource bound. The
+conclusions concern approximation of the entire projected set.
+
+\paragraph{Finite checks.}
+\path{collective_degrees_check.py} checks the moving arc, squared radii, digit
+separation and rational rowspace inclusions on exact rational
+examples.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Regions} Jason Gray mathematics programme,
+\emph{What payoffs can the same two players realize?},
+\path{payoff-regions.tex}.
+\bibitem{Blind} Same programme,
+\emph{Payoff regions of finite blind games}, \path{blind-play.tex}.
+\bibitem{Rates} Same programme,
+\emph{Affordable accuracy in one game}, \path{affordable-accuracy.tex}.
+\end{thebibliography}
+\end{document}

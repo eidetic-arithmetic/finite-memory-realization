@@ -1,0 +1,255 @@
+\section{One set of local rules for all lengths}\label{sec:records}
+
+We now work entirely with ordinary permutations, colours and
+equality of endpoints. A rule is a Boolean local test of
+Section~\ref{sec:channel}. Count
+\[
+ e=\#\{v\in\Omega:\text{at least one rule fails at }v\}.
+\]
+A loss exponential in the input length could invalidate the final
+payment estimate. We detail how to keep this loss polynomial.
+
+\subsection{Records of unbounded length}\label{sec:tapes}
+
+Take a permutation $g$ and mark some vertices as heads. The record
+beginning at a head consists of that vertex and the following
+vertices up to but excluding the next head on its $g$-cycle.
+Its length is at least one. Distinct records are disjoint even in
+a defective model. A cycle with no head contributes no record.
+Allow finite fields at the head and finitely many tracks of letters
+along each record. A head is \emph{good} if every vertex of its
+record passes every rule. There are at most $e$ other heads.
+All references to goodness occur in the analysis only.
+
+We use the following conventions for partial bijections between
+records. A port uses a new permutation $p$ and two predicates on
+head fields, specifying the sources and targets. At each source
+require the $p$-image to be a target head and at each target
+require the $p^{-1}$-image to be a source head. Predicates can
+read flags at a head that are verified along the record. We
+can impose any of the following additional conditions.
+\begin{enumerate}
+\item Each record obeys a specified finite automaton, including
+checks of its head fields. Store the running state before each
+letter and check the initial state, steps and acceptance. The
+last letter is recognized by the head mark on the next vertex.
+\item Across a port compare the two records by a finite automaton
+reading in parallel, with length difference at most one. Start
+a state at the source head. At an active letter $x$ read the pair
+at $x,px$. If neither ends, require the successor to carry the next
+active state and $pgx=gpx$. If either ends, check that the other
+has at most one further letter, read it if present, and check the
+final decision. Use a separate inactive symbol for each port's
+track. This permits equality of strings, deletion of the last
+letter, and comparison of unary counters with difference one.
+\item At heads impose local tests involving any fixed bounded
+paths of ports, their inverses, head colours and endpoint identities.
+Use only paths for which the traversed directions are prescribed.
+\end{enumerate}
+
+In particular a port, restricted to good sources and good targets
+of its declared types, is a partial bijection satisfying its
+comparison. On each side at most $e$ good heads requiring this
+port are unmatched. Indeed an unmatched source must map to a
+defective head, and the inverse gives the other assertion. The
+count is over \emph{all} record lengths and contents together.
+This observation is related to the private counter lists
+in \cite[Section 2]{okeefe}.
+
+Conversely a prescribed partial matching satisfying the comparisons
+is implemented by sending paired letters in order as far as both
+records extend. This is an injection, since the matched records
+are disjoint on each side. Complete separately to a permutation
+for each port. Make only the required comparisons active. One
+can take one $g$-cycle per record. Extra vertices can be unused
+one-letter records. These conventions compile to a finite list
+of the allowed local rules. Finitely many colour fields can be
+combined into one alphabet.
+
+\subsection{Verifying a list on each set of equal words}\label{sec:grid}
+
+Distinguish \emph{primary} heads and put on each of their records
+one nonempty word $u$ of base-four digits, one per vertex.
+Its binary encoding has two bits per digit. Let $W_u$ be the set
+of good primary heads with this word. All other rules added later
+are included in the definition of good.
+
+\begin{lemma}\label{lem:grid}
+Fix a c.e.\ language $A$ of such words. There are finite local
+rules, a polynomial $T$ and a polynomial $P$, all effective,
+with the following properties.
+\begin{enumerate}
+\item For every length $\ell\ge1$,
+\[
+        \sum_{\substack{|u|=\ell\\u\notin A}} |W_u|\le P(\ell)e.
+\]
+\item For $u\in A$ one can satisfy the rules exactly on any
+positive multiple of a suitable finite number of primaries of
+word $u$. Per primary the auxiliary cost is $T(\ell)^2$ records
+of length $\ell$. Different words can be treated disjointly.
+\end{enumerate}
+Here the rules concern the word and its verification. Other ports
+can still use these primaries independently.
+\end{lemma}
+\begin{proof}
+Apply Theorem~\ref{t:local} with $b=2\ell$. Fix a deterministic
+one-tape program generating the list from the length, storing
+it and scanning through it. A literal input bit in the list will
+be read from the word, so the schedule needs only $\ell$. Give
+each named Boolean variable and each named permutation a storage
+position, indexed densely by a nonnegative integer. Renumber the
+names by scans if necessary. An instruction can
+load a register of its type from the storage position currently
+under the head. Two additional Boolean tracks there supply the
+two input bits for that position, indexed from zero. The program
+moves to the required positions, loads the operands of one test
+into registers, then issues a command naming its template. Use
+fresh loads for all operands of the next test. There is a constant
+number of registers because the templates are bounded. Generating
+the list, locating the operands by scans and moving to them all
+take polynomial time. This simulation uses only classical symbols
+for the instructions, positions and head state. It never branches
+on the variables or permutations to be checked.
+
+Fix integers $c,a\ge1$ so that $T=T(\ell)=c(\ell+1)^a$ exceeds
+the time, space, all positions needed and the size parameter $s$,
+by at least two. Use the uniform polynomial clocks in the construction
+of Theorem~\ref{t:local} and the fixed polynomial overhead of scans.
+Equivalently, fix the short-list theorem once for the universal c.e.\
+membership language, prefix each input by a self-delimiting program
+description and supply its bits by constant loads. Substitution of
+the fixed description length in the universal polynomial bound gives
+$c,a$ without having to infer a clock for an arbitrary recognizer.
+Use a stationary halt instruction. Start the program on $\ell$
+marks followed by blanks. Take a square of locations $(x,t)$
+with $0\le x,t<T$, for space and time. The following is a finite
+description of the rules on auxiliary heads of type grid.
+\begin{enumerate}
+\item Each grid record has the word $u$, a copy of the program
+symbol including a possible head state at its head, and indices
+$x,t$. Represent each index by $a$ digits in base $\ell+1$
+with a leading component in $\{0,\ldots,c-1\}$. Store a digit
+$j$ by $j$ ones followed by zeros on an $\ell$-letter track.
+Finite automata check these tracks, first and last index flags,
+and successor across two records by the finitely many carry
+cases. The condition $x<\ell$ says the higher components vanish
+and the low digit has a zero. Its first zero locates the digit
+$u_x$ in the word. This verifies the input tracks, taken as zero
+outside the word, as well as the initial program tape.
+\item A port $O$ sends all primaries onto all grid origins. Ports $R,H$
+advance space and time by one, respectively, from all locations
+except the corresponding last ones onto all except the first.
+Each port preserves the word. Each shift preserves the other index. Require $HR=RH$ on each available
+square. Check the initial configuration at time zero and the
+deterministic time transition at each site from it and its two
+space neighbours, using end markers on the boundary. Forbid
+motion across an end. These are finite local tests by encoding
+the head state in the scanned letter. On a true square with
+correct initialization they uniquely force the run by induction.
+\item At every grid head store the Boolean tracks and the
+Boolean registers as colours. A storage track for permutations
+and every permutation register are separate ports, from all grid
+heads to all grid heads preserving $u,x,t$. They thus act within
+one location and word. Variables in storage persist across $H$.
+Registers are constant across $R$ at the same time. Equality of
+a permutation $U$ with $U'$ at the adjacent location along $p$
+means $pU=U'p$ there. For colours require equality of values.
+Initialize registers by zeros and identities. At the program
+head require the register values one time later to be the present
+values, except for the specified load from the current storage
+position. These are again transport equations along $H$. When
+the head issues a test, check its finite template using the
+registers at this location.
+\end{enumerate}
+In item 1 the length of the grid record is the length of its word.
+The unary tracks, program letters, flags and all other finite fields
+use this same record. The port comparisons and local rules above
+are exactly of the three kinds already implemented.
+
+For completeness take a perfect finite model from
+Theorem~\ref{t:local} on the primaries of this word, using disjoint
+copies for multiples. Use its product with the location square for
+the grid records. The shifts preserve the point of the finite model.
+Store the actual variables, copy them literally into registers,
+and use the true program run. All requirements hold.
+
+\paragraph{Transport to primary heads.}
+For soundness fix $\ell$ and write $W=\bigsqcup_{|u|=\ell}W_u$.
+Write $G_{x,t}$ for the good grid heads at this length and location,
+again over all $u$. Restrict each port to the partial bijection on
+good heads above. A composition along a prescribed path of length
+$k$ misses at most $ke$ heads on each side. At each next step
+pull the at most $e$ missing sources back through an injection,
+and use the reverse argument for targets. This applies to each
+path at these indices, because the required types, lengths and
+indices change bijectively along each such step.
+
+Identify a subset of $W$ with a subset of $G_{x,t}$ by
+\[
+           J_{x,t}=H^tR^x O .
+\]
+It omits at most $2Te$ heads on each side and preserves $u$.
+Pull back colours through it, filling omissions arbitrarily.
+For each internal permutation port $U$ complete
+$J_{x,t}^{-1} U J_{x,t}$ to a permutation on each $W_u$.
+Both directions agree with this transport off at most $(4T+1)e$
+points per direction in $W$, since the composition has that
+length bound. Take $R,H$ on the abstract copies of $W$ to act
+by the identity between neighbouring locations. This is consistent
+with the actual $H$ wherever the longer defining path exists.
+For $R$ compare
+\[
+           R H^t R^x O \quad\text{and}\quad H^t R^{x+1} O .
+\]
+There are $t$ interchanges, each valid at a good square origin.
+All $t+1$ paths have length at most $2T+1$. Thus off at most
+$(t+1)(2T+1)e$ points they are defined and give equal images.
+The same comparison at the smaller index handles inverse steps.
+
+Evaluate the program rules on these abstract copies of $W$. Count
+one initial site visit and all primitive steps of all inspected
+paths, including both branches when applicable. Let $A_0$ bound
+this count per location over the whole fixed collection of program
+rules, including storage, loads, template tests and colour checks.
+Only valid grid directions at that location are used. Each visit
+costs at most $4(T+1)^2 e$ exceptional starting points by the
+preceding estimates, since preceding abstract steps are bijections.
+If there is no exception, endpoints are identified by the same
+injection at a common location and different locations are
+disjoint. All the actual tests started at a good grid head.
+It follows, summing over the $T^2$ locations, that except on a
+set $D\subset W$ with
+\[
+        |D|\le 10(A_0+1)(T+1)^4e
+\]
+every primary has all the abstract program rules valid at all
+locations. In this assertion an abstract permutation equality
+at a primary means equality of its two target points.
+
+Read each variable from its storage position at time zero on
+$W_u$. These are genuine permutations and colours. For $w\notin D$
+the scalar computation is the prescribed run, so its test schedule
+is correct. At this $w$ each stored value persists, and each
+register value agrees across space. Following the unique program
+head from one time to the next thus proves by induction that every
+loaded value is correct at $w$. For permutation registers this
+asserts equality of forward images, which suffices also for an
+inverse step if its intended preimage is outside $D$.
+
+Let $B_0$ bound the number of visited points in a list template,
+including its start, all word prefixes and both branches.
+On $W_u$ any single intended test then fails on at most
+$B_0 |D\cap W_u|$ points. Indeed its intended paths visit $D$
+on at most this many starts by bijectivity. Else the checked
+register test follows precisely these paths, including inverse
+steps. For each nonempty $W_u$ with $u\notin A$ take a test
+given by Theorem~\ref{t:local}. Taking $s_\ell=T(\ell)$ as a polynomial upper bound
+for its size parameter, we obtain
+\[
+  \sum_{\substack{|u|=\ell\\ u\notin A}}|W_u|
+     \le B_0s_\ell^{32}|D|
+     \le 10(A_0+1)B_0s_\ell^{32}(T+1)^4e .
+\]
+This gives $P$. No factor for the number of words occurs, even
+when each word fails a different test.
+\end{proof}

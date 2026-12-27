@@ -1,0 +1,63 @@
+\section{Channel model and computable cases}\label{sec:model}
+
+A table has finite nonempty input sets, one per sender, and finite
+nonempty output sets, one per receiver. A single deterministic map
+takes the input tuple to the output tuple. Sender $i$ knows only its
+own independent uniform message, and each receiver in a nonempty
+group $G_i$ must recover that message. The groups partition the
+receivers. Apply the same table coordinatewise without feedback.
+The codebooks and decoders are fixed. Sum capacity counts each rate
+once, in bits per use, with the probability of any error tending
+to zero. We use base two logarithms.
+
+\begin{proposition}\label{prop:block}
+For an arbitrary such table $W$,
+\[
+ C(W)=\sup_{n\ge1}\sup_{\prod_i P_{X_i^n}}
+ \frac1n\sum_i\min_{j\in G_i} I(X_i^n;Y_j^n).
+\]
+In particular $C(W)$ is uniformly left computably enumerable
+(left c.e.), meaning the limit of a computable increasing sequence
+of rational lower bounds, allowing repetitions.
+\end{proposition}
+\begin{proof}
+Apply Fano's inequality to each intended decoder. With error
+probability $p$, the message entropy times $1-p$ is bounded by
+the indicated mutual information plus one. Indeed independence
+and deterministic encoding give the Markov chain from the
+message through its own word to that output. Conversely take
+independent random codebooks over repeated $n$-blocks. For a
+fixed receiver the other sampled codebooks and their uniform
+messages average to a memoryless channel on blocks. Its decoder
+can use that averaged transition and the intended codebook.
+The single-user random coding bound therefore controls the
+ensemble mean error for every positive rate strictly below the
+displayed minimum per use. Use a singleton codebook drawn from
+the prescribed law at zero rate. Sum the error probabilities
+and choose one deterministic realization for all receivers.
+Padding a bounded remainder of uses does not affect the limit.
+Finally enumerate the block lengths and rational laws, retaining
+successive rational lower bounds. Entropy is computable and
+continuous on each finite simplex, including its boundary.
+\end{proof}
+
+\begin{proposition}\label{prop:one}
+For one sender and any finite number of receivers, sum capacity is
+uniformly computable and equals $\max_P\min_j H_P(Y_j)$.
+The same conclusion, with the answers added, holds when every
+output depends only on its intended sender.
+\end{proposition}
+\begin{proof}
+The one-sender mutual informations are output entropies. Apply
+subadditivity and concavity separately for each receiver with the
+same average input law, then take the minimum. One use attains
+the formula in Proposition~\ref{prop:block}. For effectivity,
+on an $m$-letter simplex the rational grid of denominator $k$
+has covering radius at most $m/k$ in total variation. For
+$r=m/k\le 1/2$, every output entropy changes by at most
+$h(r)+r\log M$, where $h$ is binary entropy and $M$ is the
+maximum output alphabet size. Couple the inputs, disclose the
+disagreement bit and then a replacement letter. This gives both
+a computable error bound and a finite search. Without interference
+the optimizations separate.
+\end{proof}

@@ -1,0 +1,280 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.96in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,allcolors=blue!55!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\aff}{\operatorname{aff}}
+\newcommand{\relint}{\operatorname{relint}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\ten}{\mathrm{ten}}
+\newcommand{\com}{\mathrm{com}}
+\newcommand{\dis}{\operatorname{dis}}
+\newcommand{\dist}{\operatorname{dist}}
+\setlength{\emergencystretch}{1.8em}
+\title{Entire payoff regions on a finite list of outcomes\\\large Boundary points in blind play and the cost of a universal apparatus}
+\author{Jason Gray mathematics programme}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A blind player sends a binary word to a finite probabilistic referee.
+The referee must report one of a prescribed list of public outcomes.
+We give the complete range of closed convex regions of their laws,
+including contact with any faces of the probability simplex. All points
+can be approached by single words. The state count can be bounded
+in terms of the number of outcomes. A fixed pair of transition matrices,
+however, cannot even approximate all planar regions with arbitrary
+priors and linear readings. We give a quantitative obstruction which
+also applies to fixed classical and quantum correlation scenarios.
+\end{abstract}
+
+\section{A list of outcomes}
+
+Let $t_1,\ldots,t_m\in\Q^p$, $T=\conv\{t_1,\ldots,t_m\}$.
+A binary probabilistic automaton has a rational initial law and
+two rational stochastic matrices on a finite set. On stopping the
+input after any finite word, a deterministic function of the current
+state chooses one of the $m$ outcomes. The payoff is its expected
+vector. We take the closure of all finite mixtures of word payoffs.
+The special case $t_j$ the $j$-th coordinate unit vector retains
+the entire law of the public report.
+
+\begin{theorem}\label{t:menu}
+The possible regions are exactly all nonempty compact convex
+$K\subseteq T$ having a computably enumerable dense set of rational
+points. In the realizing automaton the closure of the payoffs of
+\emph{single} words is already $K$. The number of states can be
+bounded in terms of $m$ alone. The same construction gives an
+infinite binary blind absorbing game with this closed region and
+with any chosen rational default $b$ in the relative interior of $K$.
+The default can be a public lottery over the listed outcomes.
+\end{theorem}
+
+The scalar theorem for the supremum over finite words is due to
+Douglas and Mghirbi \cite[Theorems A and B]{DM}. Their joint and
+split comparison of unary lengths, followed by absorption and restart,
+is our arithmetic test. They also calibrate a fixed apparatus by
+varying its prior, using a simultaneous five-coordinate support
+calculation \cite[fixed PFA theorem]{DM}. The problem here concerns
+the full region, including all supporting directions. Diluting every
+valid certificate by a fixed positive share of the default would
+lose true boundary points. We instead give a list of $n$ certificates
+$n$ ways to be paid and just one way to be diluted. An incorrect
+certificate contributes at most a constant amount to the error,
+while each one multiplies the dilution by a large factor.
+
+\begin{proof}
+Necessity follows by enumerating words and rational finite lotteries.
+For the converse, the affine hull $H$ of $K$ is rational because it
+has an affine basis in the rational enumeration. Choose the indicated
+$b$, and let $T'=T\cap H$. This is a rational polytope, and each
+of its vertices is the mean of a rational lottery over the listed
+outcomes. The number $l$ of its vertices is bounded in terms of $m$.
+Indeed $T$ has at most $2^m$ faces. The minimal face of $T$ containing
+a vertex of the section has that vertex in its relative interior,
+and cannot contain a second point of the section, since otherwise
+the vertex would lie inside a segment of the section. Thus each
+such face accounts for at most one vertex.
+
+For a singleton $K$ use the constant lottery. Otherwise choose
+rational $r>0,M>0$ such that
+\[
+ \{b+w:w\in H-b,\ \|w\|_\infty\le r\}\subset K,\qquad
+ \max_{z\in T'}\|z-b\|_\infty\le M .
+\]
+With the counter-machine parser of \cite[Section 2]{Blind}, verify
+one certificate at a time. The fixed interpreter reads a program
+number checked against a rational survival factor in the initial
+comparison, and a free index. Its job is to enumerate points of
+$K$ and represent each by rational barycentric coordinates on
+the $l$ vertices of $T'$. These coordinates exist and are computable
+by rational linear programming. For one certificate, the prescribed
+output is a list of $l$ finite binary fractions $a_i\in[0,1)$
+proportional to the coordinates. Clear denominators and divide the
+resulting integers by a common sufficiently large power of two.
+Use a uniform choice of $i$ and keep it if its binary decoder outputs
+one. This gives a survival factor $\sum_i a_i/l$. On survival
+the conditional mean $z$ is the corresponding convex combination
+of the vertices, whether or not the arithmetic in the certificate
+is valid. When the factor is zero both tests below have zero live
+mass. The restriction to $T'$ matters if $H$ is a proper affine
+subspace.
+
+For a syntactically valid certificate, use the two survival tests of
+\cite[Section 4]{DM} and \cite[Lemma 2.1]{Blind}. For the comparisons
+of nonnegative lengths $(p_j,q_j)$, their probabilities are
+\[
+             U=\prod_j B^{-p_j-q_j},\qquad
+             V=\prod_j (B^{-2p_j}+B^{-2q_j})/2 .
+\]
+They are equal for valid arithmetic. The ratio on a false certificate
+is at least $B/2$. Choose rational $B$ with $B/2\ge\max(2,M/r)$.
+The decoder survival factor is charged identically and independently
+in both tests. It is also charged on certificates whose decoded
+outcome is not used.
+
+A trial now consists of $n\ge1$ such certificates between distinct
+trial delimiters. Its mass settles only on a closing delimiter.
+The $U$ case has $n$ disjoint possibilities, one for retaining the
+decoded vertex from each possible position, each of mass proportional
+to $\prod_i U_i$. The $V$ case has just one possibility of mass
+proportional to $\prod_i V_i$, paying $b$. Here and below the index
+$i$ numbers certificates within the trial. All masses have the same
+factor, including all decoder survival probabilities.
+
+Here is an explicit finite-state implementation of those proportions.
+Initially choose the $U$ or $V$ case with equal probability.
+In the former, until a position has been marked, at each new
+certificate give probability $1/3$ to marking this position,
+$1/3$ to staying unmarked and $1/3$ to failure. Once marked, retain
+that vertex, and survive each further position with probability $1/3$
+before the ordinary checks. Unmarked paths fail at the end.
+In the $V$ case charge $1/3$ per position. The common additional
+factor is thus $3^{-n}/2$. The parser still reads a failed path
+up to the trial end. A syntactic error settles at the default.
+If a syntactically valid trial does not settle, reset and read the
+next trial. All stored marks, selected vertices and decoder states
+take only finitely many values with a bound depending on $l,m$.
+No trial length is counted.
+
+Provided the common factor is nonzero, the conditional mean at
+settlement is
+\begin{equation}\label{e:batch}
+                 \frac{\sum_{i=1}^n z_i+D b}{n+D},
+             \qquad D=\prod_{i=1}^n V_i/U_i .
+\end{equation}
+Suppose $h$ certificates are false. The valid certificates pay points
+of $K$. For $h>0$ the remaining portion of the mean is
+\[
+             b+\frac{\sum_{i\ {\rm false}}(z_i-b)}{h+D}.
+\]
+It belongs to $H$ and its distance to $b$ is at most $hM/(h+D)\le r$,
+since $D\ge(B/2)^h\ge hM/r$. Hence \eqref{e:batch} belongs to $K$.
+This holds also when $h=0$ by convexity. A zero common factor permits
+no settlement. A partial trial pays only the default on its outstanding
+mass at any finite cutoff. Thus every word has mean in $K$, even
+if different trials and different certificates in them were used.
+
+Conversely, repeat a correct certificate paying $z$ at all $n$ positions.
+Then \eqref{e:batch} equals $(nz+b)/(n+1)$. Repeat this trial until
+settlement. Each trial has positive settling probability. By taking
+first many repetitions for a fixed $n$ and then large $n$, the payoffs
+of single finite words approach $z$. The same means are achieved
+for fixed $n$ by periodic infinite words. Density proves sufficiency.
+
+All lotteries on settlement can be taken upon entering the terminal
+state. To obtain a deterministic readout also at a finite cutoff,
+carry an independent default outcome drawn at initialization and
+use it in every live state. In the infinite game it is the default
+on nonabsorption. Use fixed-length binary codes for tokens. An
+incomplete token counts as a live path and an unused code as a
+syntax error. This changes the state bound only as a function of $m$.
+\end{proof}
+
+\section{Why a universal scalar apparatus does not give a universal plane}
+
+Douglas and Mghirbi \cite{DM} fix two stochastic matrices and the
+accepting set and obtain every possible scalar supremum by varying
+the rational prior. There is a quantitative obstruction to doing this
+for whole bodies. Its proof has no computability or rationality
+hypothesis on the apparatus.
+
+\begin{theorem}\label{t:fixed}
+Let $d\ge2$ and $0<\delta<\delta_d$. Suppose a list of $J$ nonempty
+bounded sets in $\R^s$ suffices, by taking affine images of their
+closed convex hulls, to approximate every full-dimensional rational
+polytope in the Euclidean unit ball of $\R^d$ to Hausdorff distance
+at most $\delta$. Then for some $c_d>0$ depending only on $d$,
+\[
+ \log J+d(s+1)\log(1+4/\delta)
+                  \ge c_d\,\delta^{-(d-1)/2}.
+\]
+In particular no fixed finite list suffices at all accuracies.
+\end{theorem}
+\begin{proof}
+On one closed convex hull $C$ quotient the space of affine maps
+$T:\R^s\to\R^d$ by those vanishing on $C$, with norm
+$\|T\|=\sup_{x\in C}\|T(x)\|_2$. Its dimension is at most $d(s+1)$.
+Hausdorff distance of images is at most the norm of the difference.
+All maps approximating one of our targets have norm at most two for
+$\delta<1$. A $\delta$-net of that ball has size at most
+$(1+4/\delta)^{d(s+1)}$ by packing disjoint balls of radius
+$\delta/2$. Thus all the targets can be covered by at most
+$J(1+4/\delta)^{d(s+1)}$ balls of Hausdorff radius $2\delta$.
+
+There exist at least $c'_d\delta^{-(d-1)/2}$ rational unit vectors
+$z_i$ pairwise at distance at least $4\sqrt{\delta}$. Indeed, on
+$[0,1]^{d-1}$ the rational parametrization
+\[
+          z(y)=\frac{(2y,1-\|y\|_2^2)}{1+\|y\|_2^2}
+\]
+has chordal distances
+$2\|y-y'\|_2/\sqrt{(1+\|y\|_2^2)(1+\|y'\|_2^2)}$.
+Use a rational grid of mesh between $2d\sqrt\delta$ and
+$4d\sqrt\delta$ for small enough $\delta$.
+For each subset of these vectors take its convex hull together
+with all $\pm e_j/4$. A vector present contributes support one
+in its own direction. If absent the support there is at most
+$\max(1/4,1-8\delta)$. Hence distinct targets have Hausdorff
+distance greater than $4\delta$. Each covering ball holds at
+most one target. Take logarithms.
+\end{proof}
+
+\begin{corollary}\label{c:apps}
+For fixed stochastic transition matrices on $n$ states one may take
+$s=n^2$ even when both the initial law and the terminal readings
+are allowed to vary arbitrarily over the reals whenever meaningful.
+For a fixed Bell scenario one may take $s$ the affine dimension of
+the table space, allowing any question distribution and arbitrary
+real payoffs. The obstruction applies separately in every model.
+\end{corollary}
+\begin{proof}
+Use the closure of the convex hull of the transition products
+$M_w$ over all words. The map $M\mapsto p^{\mathsf T} M R$ for the
+initial law $p$ and terminal vectors in the rows of $R$ is linear.
+For a correlation table the expected vector is already linear.
+Pass to affine coordinates. Full-dimensional rational polytopes
+are realizable in each variable scenario by finite local choices,
+or in the blind model by Theorem~\ref{t:menu}. A rational affine
+rescaling places the test family inside any prescribed polytope
+with interior, or inside a probability simplex in relative coordinates.
+\end{proof}
+
+The same proof works when a common fixed device is interrogated
+nonlinearly after computing a finite feature vector, provided the
+final readings are affine in that vector. For example, recording
+all monomials of bounded degree gives a finite value of $s$.
+Unbounded word length does not overcome a fixed affine observation
+space. Varying the rational transition entries in
+Theorem~\ref{t:menu} changes that underlying set of products.
+
+\paragraph{Finite checks.}
+\path{public_outcomes_check.py} enumerates the marking paths, checks
+the dilution estimate for mixtures of true and false certificates,
+and tests separation of rational spherical codes.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{DM} S. Douglas and N. Mghirbi,
+\href{https://github.com/Apsiape/pfa-values/tree/8119f8d10add100b9bf8b7f75fc83e3f157f179c/paper}
+{\emph{The values of rational probabilistic finite automata are the
+left-c.e.\ reals}}, version 2.0.0, November 2026.
+See Sections 4--7 and \path{fixed-apparatus.tex}, in particular
+the fixed PFA theorem and its formula for five joint readings.
+\bibitem{Blind} Jason Gray mathematics programme, \emph{Payoff regions
+of finite blind games}, \path{blind-play.tex}.
+\end{thebibliography}
+\end{document}

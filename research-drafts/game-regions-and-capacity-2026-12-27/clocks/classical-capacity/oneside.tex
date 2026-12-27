@@ -1,0 +1,591 @@
+\section{Only one receiver sees interference}\label{sec:one}
+
+\begin{theorem}\label{thm:one}
+For any local score of Section~\ref{sec:channel} there is an
+effective deterministic table with
+\[
+      O_1=f(\text{first input}),\qquad
+      O_2=g(\text{first input},\text{second input})
+\]
+and sum capacity $C_0+\lambda\omega$ for all three criteria.
+Here $f$ is a coordinate projection, $C_0$ is the logarithm
+of a positive integer and $\lambda>0$ is computable.
+The full conclusion of Theorem~\ref{thm:range} holds with this
+restriction on the table.
+\end{theorem}
+
+With only one crossing link, the second receiver can sometimes
+learn something about the selector from a list of selected data.
+Paying for the locations of a fraction $\epsilon$ of wrong choices
+by $h(\epsilon)$ bits per choice would defeat the linear bound.
+We use public letters to predict the hidden choices, as suggested
+by the tests in \cite[Sections 3--4]{peng}. We then compare noisy
+laws and intersect independent unions of masks to obtain a bound
+linear in the available loss. The noise is introduced only in the
+proof.
+
+\subsection{Alphabet and table}\label{sec:one-table}
+
+Keep the records $F$, the computed claims $B$ and score numerator
+$j(F)$, labels
+$u_i,v_i$, $N=nd$ and the two-chain ideals of
+Section~\ref{sec:channel}. Use $h$ large enough for the following
+numbering and again set $p=2h$. Make a pair of cells at each
+index $i=(v,s)$. Number all triples $(u,c,c')$ of a table label
+and two bits injectively by integers $t=t(u,c,c')$ in $[1,h/3)$.
+For a digit $(b,c,c')$ and label $u$ the two masks are
+\begin{equation}\label{eq:pair}
+        I((b,c),t),\qquad I((1-b,c'),h-t).
+\end{equation}
+Their total size is $2h$. The size in either cell identifies its
+component of the pair, label, both orientation bits and the digit,
+and hence the entire mask in that cell. The first sender supplies
+arrays $X,Y$ with $\ell$ bits per slot. The second uses row digits
+$S$ with labels $u_i$ and column digits $T$ with labels $v_i$
+to form masks $I,J$. Each selects $m_0 n$ slots, $m_0=2hd$.
+
+\paragraph{Public and hidden choices.}
+The second sender supplies public letters $G,H$ at each vertex,
+where $H$ is one bit. The components of $G$ are
+\begin{itemize}
+\item two three-bit shares $G_i^0,G_i^1$ per generator, with
+$S_i=G_i^0\oplus G_i^1$,
+\item the root bit $K$,
+\item a key $D_0$ in a cyclic group identifying the pairs of
+a proper colour and a vertex colour, of order $(2L+1)|\mathcal A|$.
+\end{itemize}
+The hidden fields of this sender are two three-bit shares
+$\xi_i^0,\xi_i^1$ per generator with $T_i=\xi_i^0\oplus\xi_i^1$,
+all nonempty prefix identifier bits, and all prefix colour pairs
+including the root, translated by the local key $D_0$. Together
+with $G$ these give $F,T$. To each of these $k$ fields associate,
+respectively, its corresponding public share, $K$ or $D_0$.
+For each field give the first sender a separate group of slots
+indexed by the field's alphabet, holding bit arrays $U,V$. The
+mask $C$ picks one slot per group by the hidden value and $D$
+picks one by the associated public value. Repeated uses of the
+same public letter have separate groups.
+
+\paragraph{Payment and outputs.}
+Choose the integer $M$ below, put $\sigma=\log(M+1)$ and
+$\lambda=R\log(1+1/M)$. The first sender supplies a declaration
+$A$ of the fixed-point bitmap, a bit $E$ and a list $W$ of
+letters. For each $j=1,\ldots,R$ and each of two copies indexed
+by $0,1$ use separate letters of sizes $M$ and $M+1$. Select from
+copy $H$ the size $M$ letter when $j\le j(F)$ and the size $M+1$
+letter otherwise. The selected list $W_*$ has log alphabet size
+$R\sigma-\lambda r(F)$ at this use. Put
+\[
+   N_0=(X_I,U_C,W_*),\qquad L_0=(X,U,W,E),\qquad
+   \mathcal S=(V_D,Y_J).
+\]
+The second sender supplies a pad $Z$ in a product group $\mathcal Z$.
+Use one binary factor per bit of $(X_I,U_C,A,E\one_{A\ne B})$ and
+$R$ cyclic factors of order $M(M+1)$ for $W_*$. Embed each letter
+of size $m$ as a multiple of $M(M+1)/m$ in its factor, numbering
+from zero. With this embedding the outputs are
+\begin{equation}\label{eq:one-table}
+  O_1=L_0,\qquad
+  O_2=\big(G,H,\mathcal S,\ Z+(N_0,A,E\one_{A\ne B})\big).
+\end{equation}
+Selected arrays are lists in fixed order, concatenated by index.
+The two cells of a pair together contribute a fixed length and are contiguous.
+There are no mask entries in the lists. All letters are inputs
+or deterministic functions of inputs.
+
+Let $\mathcal G$ be the alphabet of $G$. For explicit bounds take
+a power of two $Q$ and integers $\ell,M$ as follows. Here $l$
+again counts the total length of query words.
+\begin{equation}\label{eq:parameters}
+ Q\ge 1000(1+p+d+k+R+|\mathcal G|+L+l),\qquad
+             \ell=Q^{70},\qquad M=Q^{130}.
+\end{equation}
+For definiteness take the least such power. These generous bounds
+let us keep track of which constants can be chosen before the
+length of a slot.
+
+\subsection{The entropy account}\label{sec:one-account}
+On blocks of $n$ uses consider arbitrary independent input laws.
+Write $\partial(Z_1\mid Z_2)$ for the log alphabet size of $Z_1$
+minus $H(Z_1\mid Z_2)$, using the product of the specified
+coordinate alphabets. Entropy deficits are nonnegative and
+increase when adding coordinates. All expectations of entropies
+of first-sender arrays use \emph{fixed} second inputs inside
+the expectation, with the original first-sender law. An entropy
+of the mixed side output is written explicitly without this
+expectation. In particular put
+\begin{align*}
+ \Gamma={}&\partial(L_0)-\E\partial(N_0)+\partial(G,H)\\
+     &+ n(k+m_0\ell)-H(\mathcal S\mid G,H)
+       +\E H(\mathcal S,A,E\one_{A\ne B}\mid N_0).
+\end{align*}
+The first difference is nonnegative as $N_0$ takes a sublist of
+$L_0$. Put $\mathcal L_0$ for the alphabet of $L_0$ per use. Then
+\begin{align}
+ \mathcal I_1+\mathcal I_2
+    &\le nC_0-\Gamma+\lambda\E\sum_v r(F_v),\label{eq:one-rate}\\
+ C_0&=\log|\mathcal L_0|+\log(2|\mathcal G|)
+                 +\log|\mathcal Z|-R\sigma .\nonumber
+\end{align}
+Indeed the first information is $H(L_0)$. Bound the second output
+entropy by $H(G,H)+H(\mathcal S\mid G,H)+n\log|\mathcal Z|$.
+Given the full second input, the output reveals exactly
+$(\mathcal S,N_0,A,E\one_{A\ne B})$. The log alphabet size of
+$N_0$ at fixed selections is $n(k+m_0\ell+R\sigma)-\lambda\sum_v r(F_v)$.
+The quotient defining $2^{C_0}$ is an integer since the cyclic
+pad factors contain $(M+1)^R$.
+
+Also
+\begin{equation}\label{eq:one-flag}
+           \E\#\{v:A_v\ne B_v\}\le\Gamma .
+\end{equation}
+The first difference includes $\partial(E\mid X,U,W)$.
+Condition the last term further on $X,U,W$. Given $A$ and the
+masked bits of $E$, appending one bit at each agreement suffices
+to complete $E$. This proves the bound without assuming that
+$A$ and $E$ are independent.
+
+\subsection{Predicting the hidden choices}\label{sec:predict}
+
+Throughout put $D_*=\ell(1+\sigma)\Gamma$. We first show
+\begin{equation}\label{eq:one-raw}
+                 \partial(X,W\mid U)\le Q^3 D_* .
+\end{equation}
+Enlarge $U_C$ in $N_0$ to $U$ and drop $E$ from $L_0$. The
+resulting difference of deficits still costs at most $\Gamma$.
+Expand the conditional deficit of $X,W$ given $U$ as a sum of
+chain deficits in a fixed coordinate order. In a sublist, the
+conditioning past only gets smaller. Hence the difference bounds
+from below the sum of the original chain deficits weighted by the
+omission probabilities. At any vertex with $(G,H)$ marginal within
+$1/8$ in total variation of uniform each $X$ slot is omitted with
+probability at least $1/8$. In fact two of the eight digits force
+its entire chain to be omitted. Each $W$ letter is omitted for
+one of the two values of $H$. There are at most $32\Gamma$
+exceptional vertices by Pinsker and subadditivity. Thus the cost
+is at most $8\Gamma+32(2pd\ell+4R\sigma)\Gamma$, giving
+\eqref{eq:one-raw}. This also bounds $I(X,W;U)$.
+
+\paragraph{Freezing the indices of a sublist.}
+Separate $V_D$ into three parts. The first is indexed by all
+public shares of superscript zero, the second by all of superscript
+one, and the third by $K,D_0$. For a given part freeze its
+indexing public word. The remaining public letters including $H$
+have total conditional entropy deficit at most $\Gamma$ on average.
+For fixed frozen data, couple a group of $g$ copies of the remaining
+letters, where $g\le2|\mathcal G|$ is their one-use alphabet
+size. Use a fresh random permutation of the entire alphabet at
+each vertex for the provisional letters. Couple each to its own
+conditional law given its past as in Section~\ref{sec:recover}.
+Complete the second inputs conditionally. Make two such groups
+independently given the frozen data.
+
+If a group has no change at a vertex, every digit occurs at each
+index there, since at least one share is free. Both $H$ values
+also occur. Thus the intersection of the selected $X_I,W_*$
+positions across the group is empty there regardless of the
+hidden choices. If the conditional chain deficit at the vertex
+is $\Delta_v$ for these frozen data, a group suffers some change
+with probability at most $g\sqrt{\Delta_v}$. Both groups do with
+probability at most $g^2\Delta_v$. Summing and averaging uses
+$\E\sum_v\Delta_v\le\Gamma$.
+
+For the fixed part of $V_D$, the last term in $\Gamma$ bounds
+its conditional entropy given $U,X_I,W_*$ in each copy on average.
+Use the one-direction intersection inequality in the proof
+of \eqref{eq:meet} with $U$ as additional side information.
+The target part is the same in all copies. Each intersection
+costs at most $\partial(X,W\mid U)$ beyond the two conditional
+entropies, since the two differences are disjoint sublists.
+The residual positions after all intersections cost at most
+$g^2(2pd\ell+4R\sigma)\Gamma$ bits in expectation. Adding the
+three bounds gives
+\[
+  \E H(V_D\mid U)
+   \le 3\big[2g_{\max}(\Gamma+Q^3D_*)+
+          g_{\max}^2(2pd\ell+4R\sigma)\Gamma\big]\le Q^6D_*,
+   \qquad g_{\max}=2|\mathcal G|.
+\]
+
+\paragraph{Recovering the fields.}
+For fixed masks the chain rule gives
+\begin{align*}
+ H(V_D\mid U_C)&\le H(V_D\mid U_C,X_I,W_*)+
+                      H(V_D\mid U)+I(U;X,W).
+\end{align*}
+Indeed add $U$ to $V_D$ in $I(V_D;X_I,W_*\mid U_C)$ and use
+that $U_C$ is a function of $U$. Thus $\E H(V_D\mid U_C)\le Q^7D_*$.
+Because $D$ is public, $\E H(V_D)=H(V_D\mid G,H)\ge nk-\Gamma$
+by the mixed side bound. The two lists have $nk$ bits each, so
+\[
+ \E\delta(U_C,V_D)\le Q^8D_*,\qquad
+ \E\partial(U_C)\le Q^8D_*,\qquad
+ \partial(U)\le Q^9D_*.
+\]
+For the last step use
+$\partial(U)-\E\partial(U_C)\le\partial(L_0)-\E\partial(N_0)$,
+by conditioning the remaining selected letters on all of $U$.
+In particular $\partial(X,U,W)\le Q^{10}D_*$.
+
+Sample the other second-input letters twice independently given
+$G$, including resampling $H$. Both experiments use the same
+$V_D$. The triangle inequality and the same-array lower bound
+from Section~\ref{sec:recover} give
+\[
+ \E|C\triangle C'|\le 2\E\delta(U_C,V_D)+2\partial(U)
+                   \le Q^{10}D_* .
+\]
+For each $G$ choose a hidden tuple by averaging over the second
+sample. It predicts all hidden fields as a function of $G$,
+with at most $Q^{10}D_*$ erroneous vertices in expectation.
+Write $\widehat I,\widehat J,\widehat C$ for its implied masks.
+No global bound on the deficit of $V$ is needed.
+
+\paragraph{Removing the extra letters.}
+In $\E H(Y_J\mid X_I,U_C,W_*)\le\Gamma$ replace $I,J,C$ by
+their predictions. For fixed masks, adjoining all changed
+entries costs at most $Q^3\ell$ bits per changed vertex. Enlarge
+$W_*$ to the full copy indexed by $H$, including both sizes.
+This gives a bound $Q^{14}\ell D_*$. Now freeze $G$ and use
+two independent groups of two copies, with complementary
+provisional $H$ bits at each vertex. The target $Y_{\widehat J}$
+and side information $X_{\widehat I},U_{\widehat C}$ are common
+to all four. Intersect the four $W$ sublists. Each intersection
+costs at most $\partial(X,U,W)$ and surviving letters cost at
+most $16R\sigma\Gamma$ on average by the same conditional
+Pinsker argument. Restore the masks at the original cost.
+Consequently
+\begin{equation}\label{eq:one-aux}
+ \E H(Y_J\mid X_I,U_C)\le Q^{16}\ell D_*,
+ \qquad \E I(Y_J;U\mid V_D)\le Q^{17}\ell D_*.
+\end{equation}
+For the second claim disclose $U_C$ at cost $H(U_C\mid V_D)$,
+then remove $V_D$ from the conditioning at cost $H(V_D\mid U_C)$.
+Finally
+\[
+ I(Y_J;U\mid U_C)\le I(X;U)+H(Y_J\mid X_I,U_C).
+\]
+
+\subsection{Rounding with a residual entropy deficit}\label{sec:coarse}
+Measure all primary array entropies and distances conditionally
+on $U$ from now on. For a set $A'$ of $Y$ slots put
+\[
+ f_Y(A')=\ell |A'|-H(Y_{A'}\mid U),\qquad
+ D_Y=f_Y(\text{all slots}),\quad
+ M_0=\E f_Y(J),\quad T_*=\frac{M_0}{\ell}+Q^{18}D_* .
+\]
+The increasing function $f_Y$ is supermodular by entropy
+submodularity. It is important that $M_0$ uses the actual fixed
+masks. The mixed output bound alone does not give this estimate.
+
+Divide conditional distances and deficits by $\ell$, so each
+slot costs one. The mean distance of $X_I,Y_J$ in these units
+is at most $T_*$ by \eqref{eq:one-aux}, equality of their sizes
+and
+\[
+ \delta_U(X_I,Y_J)=2H(Y_J\mid X_I,U)+H(X_I\mid U)-H(Y_J\mid U).
+\]
+The normalized $X$ deficit is at most $T_*$. The public digits
+$S$ have total deficit at most $\Gamma$, since the map from
+the shares onto the digits has constant fibre size. Use two
+independent groups of eight copies cycling through all digits
+at each index, as in \eqref{eq:DY}. The expected number of missed
+slots is at most $2p\cdot 8^2\Gamma$. The sixteen masks cost at
+most $16T_*$ in distance. Thus
+\[
+         D_Y/\ell\le(17+128p)T_*,\qquad
+   \big(\partial(X\mid U)+D_Y\big)/\ell\le Q^2 T_* .
+\]
+
+\paragraph{Synthesizing sets of individual cells.}
+We adapt Section~\ref{sec:recover} to the paired cells. For any
+prescribed subset of the $2N$ cells, use an array of $8$ rows
+and $12$ columns of provisional digits at each index. Take the
+union over rows of the intersections over columns. Each digit
+will occupy twelve positions. Randomize the rows and permute
+positions within rows uniformly, freshly at every index.
+\begin{itemize}
+\item For neither cell, put every digit in every row, doubling
+each digit in four rows and doubling four digits per row.
+\item For the first alone, devote two rows to $b=1$, one for
+each $c$, balancing $c'$ in each row. In each other row put
+the four $b=1$ digits once and the four $b=0$ digits twice.
+For the second alone exchange $b$ with $1-b$ and $c$ with $c'$.
+\item For both, take both pairs of devoted rows and put every
+digit into each of the four remaining rows, doubling each digit
+in two rows and four digits per row.
+\end{itemize}
+The doublings can alternate between two halves of the alphabet.
+The devoted rows retain the prescribed full chains, and a row
+with every digit has empty intersection. For the single-component
+choice the opposite component also has empty intersection in
+the devoted rows. These facts are independent of the labels.
+Each position has uniform marginal. Couple the 96 copies to the
+actual law, then take the majority of three independent repetitions
+as before. The expected cost of correcting the row mask is at
+most $2p\cdot3\cdot96^2\Gamma$.
+
+\paragraph{One permutation.}
+In normalized units the mean distance between the synthesized
+results before correction is at most
+$\big[6(96+88Q^2)+3Q^2\big]T_*$ by \eqref{eq:meet}. The $88$
+counts eleven intersections in each of eight rows. With the
+correction, the distance from each whole-cell set to a minimizing
+column ideal is at most $Q^4T_*$. We give the substitutions for
+the remaining estimates of Section~\ref{sec:recover}. Two ideals
+for complementary inputs fail to be complementary in at most
+$(4Q^4+3Q^2)T_*\le Q^5 T_*$ cells by the intersection and union
+bounds. Passing to full cells costs at most $pQ^5T_*$, so the
+distance bound becomes $Q^7T_*$. The complement, cardinality,
+union and intersection errors in number of cells are each at most
+$Q^8T_*$, since the last three cost at most
+$(3Q^7+3Q^2)T_*/p$. Boolean rounding therefore gives a permutation
+within $231Q^8T_*$ cells of this map on every subset. Its normalized
+distance for all whole-cell sets is at most $Q^{11}T_*$.
+
+Apply the positive and negative cardinality comparisons leading
+to \eqref{eq:tags}. The expected number of unequal matched sizes
+is at most $2(1+Q^{11}+2Q^2)T_*\le Q^{12}T_*$. Restore component
+and generator types by removing matches of unequal type and
+completing within types in fixed order. All removed matches
+already had unequal sizes. Extend this fixed cell permutation $P$
+to slots by preserving within-cell positions. By \eqref{eq:pair},
+equal sizes determine equal masks. Hence
+\begin{equation}\label{eq:coarse}
+ \E|J\triangle P I|\le pQ^{12}T_* ,
+ \qquad
+ \E\#\{\text{unequal matched labels}\}\le Q^{12}T_* .
+\end{equation}
+The two components need not use the same permutation of vertices.
+We use only the first component to recover each generator.
+
+\subsection{The cost of mixing hidden lists}\label{sec:mix}
+
+The remaining problem is that $T_*$ itself contains $M_0/\ell$.
+We compare a smoothed observation with a random omission of
+chains, then use supermodularity to recover the original lists.
+All sets chosen from the laws, including $P$, are fixed before
+sampling either input. Conditional distances already average over $U$.
+Set
+\[
+     a=Q^{17},\quad \eta=Q^{-52},\quad s=Q^{18},\quad
+     \epsilon=2^{-s},\quad \tau=8^{-2a}.
+\]
+
+\paragraph{Revealing a fixed set of pairs.}
+Let $\mathcal B$ be any fixed set of column cells made of whole
+pairs, counted in cells. Write $J_b$ for the portion in those
+cells and $J_g$ for the rest. Treat the list as the concatenation
+of these two sublists by a fixed reordering. This uses the fixed
+number of selected bits per pair. Write $\widetilde Y_{J_g}$ for
+the selected bits flipped independently with probability $\epsilon$.
+We claim, with the expectation using fixed masks, that
+\begin{equation}\label{eq:smooth}
+ \E\partial(Y_{J_b},\widetilde Y_{J_g}\mid U)
+      \le p|\mathcal B|+Q^{32}\ell D_* .
+\end{equation}
+
+First consider the mixed side output. Given $G,H,V_D$ its $Y$
+list has deficit at most $\Gamma$ by the joint side bound.
+Disclosing $J_b$ costs at most $p|\mathcal B|$ further bits.
+Smoothing the other portion cannot increase deficit, by
+concavity under random bit flips. Replace this portion by the
+smoothed prediction from $\widehat J$, with the bad list retained.
+For any two coupled binary lists the difference in entropies
+after smoothing is at most
+$\log((1-\epsilon)/\epsilon)\le s$ times their expected Hamming
+distance. Indeed use the log likelihood of one smoothed output
+for both laws. Cross entropy bounds entropy from above, and a
+change of one bit changes the log likelihood by at most this
+quantity, first for each product kernel and hence for the mixture.
+Couple the flips identically and interchange the two laws.
+This works conditionally as well, here also conditioning on $Y_{J_b}$.
+The cost is at most $s p d\ell Q^{10} D_*$ by the prediction bound.
+
+Now $G,H,J_b$ determine every index used in the two lists and
+in $V_D$. The conditional entropy given these data and $V_D$
+is the average, over second inputs, of the first-sender entropies
+given $V_D$ at fixed masks. In that average restore the true
+good masks at the same cost. Replacing $V_D$ by $U$ reduces
+entropy by at most $\E I(Y_J;U\mid V_D)$ by data processing.
+This proves \eqref{eq:smooth}, since
+\[
+ \Gamma+2s p d\ell Q^{10}D_*+Q^{17}\ell D_*
+                   \le Q^{32}\ell D_* .
+\]
+
+\paragraph{A random upper bound for the row mask.}
+At each row index randomly omit one of its four chains with
+probability $1/8$ each, otherwise omit none. Use independent
+choices across indices. Couple this random set with $S$ in
+sequence. When the conditional law of the next digit is within
+$1/8$ of uniform, each of the four events forcing an entire
+chain empty has probability at least $1/8$. These events are
+disjoint. Assign mass $1/8$ from each to the respective omission
+and the rest to no omission. At other histories draw the omission
+independently. The omission law given the entire coupled past
+is always the same. The digit law has its own conditional
+distribution at each step. Complete the second input given
+these digits. The expected number of exceptional indices is
+at most $32\Gamma$ by Pinsker. The random set covers $I$ at
+every other index.
+
+Apply $P$ to this upper set and call the resulting column set
+$\mathcal Q$. Number the column slots by $j$ and put
+$\rho_j=\Pr\{j\in J\setminus\mathcal Q\}$. By \eqref{eq:coarse}
+\begin{equation}\label{eq:rho}
+          \sum_j\rho_j\le pQ^{12}T_*+64p\Gamma\le Q^{14}T_* .
+\end{equation}
+Choose $\mathcal B$ to consist of the column pairs with some
+$\rho_j>\eta$. Thus $p|\mathcal B|\le 2p Q^{14}T_*/\eta$.
+In particular this is a fixed choice allowed in \eqref{eq:smooth}.
+
+\paragraph{Two independent unions.}
+Let $U_a$ be the union of $a$ independent copies of $J_g$,
+independent of $J$, and let $U'_a$ be a second independent
+such union. In this paragraph the subscripted sets are unrelated
+to the data array $U$. Then
+\begin{equation}\label{eq:unions}
+ M_0\le \E f_Y\big(J_b\cup(J_g\cap U_a\cap U'_a)\big)+2D_Y/a .
+\end{equation}
+To see this, let $W_i$ be all slots of $\mathcal B$ together with
+the first $i$ copies. Supermodularity gives
+\[
+ f_Y(J)-f_Y(J\cap W_i)\le f_Y(W_i\cup J)-f_Y(W_i).
+\]
+The left side decreases in $i$. In expectation the right sides
+telescope for $i=0,\ldots,a-1$ to at most $D_Y$. Thus intersecting
+with $W_a$ costs at most $D_Y/a$ on average. Intersecting with the
+independent version costs at most the same, since the loss from
+deleting a fixed set from a smaller set can only decrease by
+supermodularity and monotonicity.
+
+For each copy take the coupled upper set constructed above.
+Let $\mathcal Q_*$ be the union of the $2a$ copies of $\mathcal Q$.
+A good slot belonging to both actual unions and missing from
+$\mathcal Q_*$ requires a failure in each independent group,
+of probability at most $a^2\rho_j^2$. By \eqref{eq:rho} this costs
+at most $\ell a^2\eta Q^{14}T_*$ bits in expectation. Thus
+\begin{equation}\label{eq:envelope}
+ M_0\le \E f_Y\big(J_b\cup(J_g\cap\mathcal Q_*)\big)
+        +2D_Y/a+\ell a^2\eta Q^{14}T_* .
+\end{equation}
+
+\paragraph{Comparing omissions with smoothing.}
+The set $\mathcal Q_*$ is independent of $J$. Its groups,
+the images under $P$ of the original pairs, are independent
+of one another. In each group it omits a given one of four
+chains with probability $\tau$, and otherwise keeps all chains
+if none of these four events occurs. The groups need not
+coincide with column pairs.
+
+Fix $J$ and condition on $U$, the bad list and the observations
+in all other groups. Write $d_0$ for the deficit of the selected
+good bits in the current group with this conditioning. The sum
+of the four losses of deficit on omitting each of the chains
+separately is at least $d_0$. Each such loss equals the deficit
+of the omitted bits conditional on all the other bits, and the
+chain rule only uses preceding bits. Hence the expected remaining
+deficit under this omission is at most $(1-\tau)d_0$.
+
+The smoothed group retains at least this much deficit for every
+conditional law. For a binary bias $x\in[-1,1]$ set
+\[
+ g(x)=1-h((1+x)/2)=
+    \frac1{\ln 2}\sum_{i\ge1}\frac{x^{2i}}{2i(2i-1)} .
+\]
+Here $h$ denotes binary entropy. The coefficients sum to one.
+For $t\in[0,1]$, $g(tx)\ge g(t)g(x)$ by nonnegative covariance
+of the two decreasing sequences $t^{2i},x^{2i}$ under these
+weights. Taking $t=1-2\epsilon$ shows that smoothing a bit retains
+at least a fraction $1-h(\epsilon)$ of its deficit. Condition
+on the other bits and process one bit at a time. The total group
+deficit is the unchanged nonnegative deficit of the remaining
+bits plus this conditional deficit. Thus the retained fraction
+after at most $2p\ell$ flips is at least
+\[
+  (1-h(\epsilon))^{2p\ell}\ge1-\tau ,
+\]
+since $h(2^{-s})\le 2^{1-s/2}$ and $s\ge4+2\log(p\ell)+12a$.
+
+Replace the omissions group by group by smoothing, each time
+conditioning on all other processed groups and their omission
+flags, $U$ and the bad list. The flags are independent of the
+data, so the compared quantities are the averages of the
+deficits for the retained coordinates. In each replacement the
+deficit of the conditioning data stays unchanged. The preceding
+comparison and \eqref{eq:smooth} therefore give
+\[
+     \E f_Y\big(J_b\cup(J_g\cap\mathcal Q_*)\big)
+        \le \E\partial(Y_{J_b},\widetilde Y_{J_g}\mid U)
+        \le p|\mathcal B|+Q^{32}\ell D_* .
+\]
+Combining with \eqref{eq:envelope} now yields
+\begin{align*}
+ M_0 &\le
+ \left(\frac{2pQ^{14}}{\eta\ell}+\frac{2Q^2}{a}
+                 +a^2\eta Q^{14}\right)\ell T_* +Q^{32}\ell D_*\\
+     &\le \ell T_*/Q+Q^{32}\ell D_* .
+\end{align*}
+Since $\ell T_*=M_0+Q^{18}\ell D_*$, this gives
+$M_0\le Q^{33}\ell D_*$. This is the required bound for the
+fixed-mask entropy deficit.
+
+\subsection{The price and the code}\label{sec:one-code}
+
+The expected number of table errors in the first components is
+at most $Q^{12}T_*\le Q^{46}D_*$ by \eqref{eq:coarse}.
+The word $A$ is independent of $K$, and $n-H(K)\le\Gamma$
+by the public deficit. Apply the path count in
+Section~\ref{sec:close} using \eqref{eq:one-flag}. This gives
+\[
+ \E\sum_v r(F_v)\le n\omega+
+    5l Q^{46}D_*+(21L+1)\Gamma
+    \le n\omega+Q^{118}(1+\sigma)\Gamma .
+\]
+Since $1+\sigma\le Q^2$ and $\lambda\le 2R/M\le2 Q^{-129}$,
+\eqref{eq:one-rate} gives the block upper bound
+\[
+             \mathcal I_1+\mathcal I_2
+                   \le n(C_0+\lambda\omega)-\Gamma/2 .
+\]
+
+For the reverse bound take a fixed coloured action. The entire
+projection $L_0$ is the first message, with $A$ fixed to the
+truth. Use all public $G,H$ words as part of the second message.
+Use the proper colours and true labels as in
+Section~\ref{sec:close}, copying the public identifier bits
+along the actual prefix permutations. Choose the hidden digit
+shares at $(\pi_s(v),s)$ equal to the two public shares at
+$(v,s)$. Then $I$ and $J$ match exactly across the action.
+Fill $Y$ from $X$ by that fixed permutation on both components.
+The second receiver knows the resulting reordering of the
+selected lists, since the public letters and the fixed code
+determine $F,T$.
+
+There is also a fixed slot permutation giving $V$ from $U$ so
+that $V_D$ supplies $U_C$. In each share group the map from a
+hidden slot to the corresponding public slot permutes vertices
+by the inverse generator. In a prefix identifier group use the
+prefix permutation on vertices. In a colour group subtract the
+fixed colour pair at the specified endpoint from the translated
+key, leaving the public key at the same vertex. All three maps
+preserve the group name and are bijective without knowing the
+realized public data.
+
+Consequently receiver two can subtract the entire binary part
+of the additive disturbance, including $A$ and a zero masked
+bit. Use all binary pads as messages. In each cyclic factor use
+one pad per coset of the indicated subgroup. Both encoders can
+use the fixed action and its colours in their code design, and
+the scores are fixed independently of the public identifiers.
+Thus the coset counts are fixed, and receiver two decodes every
+coset without knowing the first message. The two rates sum to
+$C_0+\lambda\bar r$ for the given score mean $\bar r$. The first
+rate is the full ceiling $\log|\mathcal L_0|$. Taking the supremum
+proves the transfer for zero, maximal and average error.
+
+Finally the proof of Theorem~\ref{thm:range} needs only computability
+of the offset and strict positivity of the scale. Apply it with
+this transfer. Grouping preserves the first projection, proving
+Theorem~\ref{thm:one}.

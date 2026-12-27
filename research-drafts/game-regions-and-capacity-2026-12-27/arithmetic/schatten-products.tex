@@ -1,0 +1,507 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.95in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\setlength{\emergencystretch}{1.5em}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\E}{\mathbb E}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\gain}{\mathcal G}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle #1|}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\supp}{\operatorname{supp}}
+
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\e}{\mathrm e}
+\newcommand{\Err}{\mathcal E}
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\ct}{\mathcal T}
+
+\title{Amplification of Schatten dimension obstructions\\
+\large From almost isometric embedding to growing distortion}
+\author{Jason Gray mathematics programme}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For $1\le p<\infty$ with $p\ne2$, every fixed
+distortion requires incomputably large matrix
+sizes for general $n$-point subsets of Schatten
+$p$. The same holds for any computable distortion
+$(\log n)^{o(1)}$. With an effective growth
+condition the necessary matrix size eventually
+exceeds every computable function. The sources can
+be real positive matrices with aspect ratio at most
+a fixed power of $\log n$. For computable $p$,
+even distinguishing almost isometric embeddability
+of a rational metric from failure of embedding at
+the larger distortion is undecidable.
+Our amplification lemma takes tensor powers of
+a linear separation inequality and only needs
+metric information on lines in prescribed directions.
+\end{abstract}
+
+\section{How much distortion is needed?}
+
+As in \cite{Small}, write $S_p^d$ for complex
+$d$ by $d$ matrices in the Schatten norm
+$\|X\|_p=(\Tr|X|^p)^{1/p}$ and $S_p$ for the
+corresponding space of operators on a separable
+infinite-dimensional Hilbert space. Write
+$d_p(n,D)$ for the least $d$ such that every
+$n$-point subset of $S_p$ embeds in $S_p^d$ at
+distortion at most $D$. A distortion bound means
+all distances are in their original range up to
+a common scale and a multiplicative factor between
+$1$ and $D$. For $D>1$ the number is finite by
+the compactness argument in \cite{Small}.
+
+\begin{theorem}\label{t:large}
+Fix $1\le p<\infty$, $p\ne2$. Let $D(n)\ge1$
+be a computable function with
+\begin{equation}\label{e:growth}
+          \log D(n)=o(\log\log n) .
+\end{equation}
+Then $d_p(n,D(n))$ has no computable upper bound.
+If \eqref{e:growth} holds with a computable modulus,
+then for every total computable function
+$f:\mathbb N\to\mathbb N$, for all sufficiently
+large $n$,
+\[
+                       d_p(n,D(n))>f(n).
+\]
+The same assertions hold when the sources are
+restricted to real positive semidefinite matrices
+of finite size and aspect ratio at most
+$(\log n)^{50}$.
+\end{theorem}
+
+Here if $D(n)=1$ we allow infinite value. A
+computable modulus gives, on input $j\ge1$, a
+threshold beyond which $D(n)^j\le\log n$.
+The theorem covers every fixed distortion, by
+enlarging it to an integer. It also applies for
+example to $D(n)=\exp(\sqrt{\log\log n})$ at
+large $n$.
+In the opposite direction every $n$-point metric
+embeds at distortion $O(\log n)$ in Euclidean
+dimension $O(\log n)$ by Bourgain's theorem and
+the Johnson--Lindenstrauss lemma \cite{B,JL}.
+One may then use the first row of a matrix for
+an isometric embedding in any $S_p$. The behavior
+at intermediate fixed powers of the logarithm
+is left open.
+
+\begin{theorem}\label{t:decision}
+Suppose additionally $p$ is computable. For every
+computable $D(n)\ge2$ satisfying \eqref{e:growth},
+it is undecidable on explicit rational metrics
+with $n$ points whether
+\begin{enumerate}
+\item the metric embeds at distortion at most $1+1/n$
+in some finite-dimensional $S_p^d$, or
+\item no such embedding exists at distortion $D(n)$
+in any finite dimension.
+\end{enumerate}
+One of these two cases is promised. The inputs can
+be restricted to aspect ratio at most $(\log n)^{50}$.
+\end{theorem}
+
+We prove a general amplification principle first.
+The dimension-independent small gap is the input
+from \cite{Small}. In particular all applications
+of undecidability in the present paper use
+\cite[Corollary 4.18]{CM} through the tracial
+three-colouring reduction there.
+
+
+\section{Tensoring an obstruction}
+
+Take a finite list of nonzero vectors $v_i$ in
+a finite-dimensional real space $E$, spanning $E$.
+For fixed $1\le p<\infty$ let
+\[
+        F_L(i)=\|L v_i\|_p^p,\qquad
+              L:E\to S_p^d\text{ real linear}.
+\]
+No norm on $E$ is needed.
+
+\begin{lemma}\label{l:tensor}
+Suppose there is a random real linear map
+$M:E^{\otimes m}\to S_p^d$ for which
+\begin{equation}\label{e:averaged}
+    1\le \E\|M(v_{i_1}\otimes\cdots\otimes v_{i_m})\|_p^p
+                              \le K^p
+\end{equation}
+for all ordered choices of indices. If $a^m>K$,
+there is a real linear $L:E\to S_p^{qd}$, with
+$q$ the list length, such that
+\[
+                   1\le\|Lv_i\|_p\le a\quad\text{for all }i.
+\]
+\end{lemma}
+\begin{proof}
+Take the convex cone generated by the vectors
+$F_L$ for maps of target size $d$. It is closed,
+since the slice normalized by $\sum_i F_L(i)=1$
+before taking convex hull is compact by spanning,
+and so is its convex hull. If the cone meets the
+box $[1,a^p]^q$, conic Carath\'eodory gives at
+most $q$ summands, and using these on separate
+diagonal blocks with coefficients raised to
+the power $1/p$ proves the conclusion.
+
+Otherwise strict separation gives real $c_i$
+with $\sum_i c_i F_L(i)\le0$ for every $L$ and
+$\sum_{c_i>0} c_i>a^p\sum_{c_i<0}|c_i|$.
+Both signs occur since every vector on the
+list is nonzero. Normalizing the positive and
+negative parts to probabilities $\mu,\nu$
+gives
+\[
+              \E_\nu F_L\ge a^p\,\E_\mu F_L.
+\]
+For any realization of $M$ fix all but one slot.
+The remaining map is linear into $S_p^d$, so
+we may apply this inequality in that slot.
+Changing the slots successively from independent
+$\mu$ to independent $\nu$ multiplies the lower
+bound by $a^{pm}$. After averaging over $M$
+we contradict \eqref{e:averaged}.
+\end{proof}
+
+The next step makes the hypothesis a finite collection
+of distance conditions. It is important that we need
+no knowledge of the norm of a general tensor.
+
+\section{Linearization on a grid}\label{s:grid}
+
+Use the grid
+\[
+       \mathcal G_R=[-1,1]^R\cap (h\Z)^R,\qquad h=R^{-40}.
+\]
+Let $\mathcal U\subset\{-1,0,1\}^R$ contain
+the coordinate unit vectors. Assign each direction
+$u$ a number $\lambda_u\in[R^{-1},R]$.
+
+\begin{lemma}\label{l:grid}
+For all sufficiently large $R$, suppose a map
+$F:\mathcal G_R\to Y$ into a finite-dimensional
+normed space satisfies
+\begin{equation}\label{e:line}
+    |t|\lambda_u\le\|F(x+tu)-F(x)\|
+                       \le K |t|\lambda_u
+\end{equation}
+for $u\in\mathcal U$ and any two such grid points,
+where $1\le K\le R$. There is a random linear map
+$M:\R^R\to Y$ with
+\[
+   1\le \E\|M(u/\lambda_u)\|^p\le (8K)^p
+                   \quad(u\in\mathcal U,\ 1\le p<\infty).
+\]
+\end{lemma}
+\begin{proof}
+Translate to make $F(0)=0$. Extend by rounding each
+coordinate to a nearest grid coordinate, using a
+consistent choice at ties, and call this function
+$f$. Extend by zero outside the cube. Coordinate
+paths on the grid and \eqref{e:line} give
+$\|f\|_\infty\le R^3$ and
+\[
+       \|f(x)-f(y)\|\le R^3(\|x-y\|_\infty+h)
+\]
+on the cube. Convolve with a product of fixed smooth
+nonnegative one-variable mollifiers of mass one
+scaled to support $[-b,b]$, $b=R^{-9}$, to get
+$G$. On the cube of radius $3/4$,
+$\|G-f\|\le R^3(b+h)$.
+Second derivatives in any direction of
+$\mathcal U$ have norm at most $C R^5 b^{-2}$
+by differentiating the kernel twice.
+
+Let $Q=[-1/2,1/2]^R$. If $s=R^{-30}$, then
+$s$ is a multiple of $h$ and rounding commutes
+with translation by $su$ in the interior.
+Averaging the upper bound in \eqref{e:line}
+and comparing the secant with the derivative gives
+for $x\in Q$
+\[
+       \|G'(x)u\|\le K\lambda_u+C s R^5 b^{-2}
+                                           \le 2 K\lambda_u .
+\]
+For the lower estimate instead take $t=R^{-2}$
+and $x$ in the concentric cube $Q'$ of side
+$1-2t$. Using the approximation by $f$ and
+the lower bound in \eqref{e:line},
+\[
+     \int_0^1 \|G'(x+\theta tu)u\|\,d\theta
+       \ge t^{-1}\|G(x+tu)-G(x)\|
+       \ge\lambda_u-2R^3(b+h)/t\ge\tfrac12\lambda_u .
+\]
+Each translate of $Q'$ here lies in $Q$ and
+$|Q'|\ge1/2$. Integrating, we get
+$\int_Q\|G'(x)u\|\,dx\ge\lambda_u/4$.
+Take $M=4G'(x)$ for uniform $x\in Q$ and apply
+Jensen's inequality.
+\end{proof}
+
+
+\section{Amplification of partial distances}
+
+Consider $r+1$ named points with a list of
+prescribed distances $b_{ij}\in[1/4,4]$,
+containing all distances from point $0$. Take
+each prescribed pair in one order only and use
+$i>0$ for pairs $i,0$. Set $e_0=0$ and $e_i$
+equal to the coordinate vectors of $\R^r$ for
+$i>0$. For $r\ge4$, $m\ge1$ and $R=r^m$,
+use the directions
+\begin{equation}\label{e:tensors}
+ u=(e_{i_1}-e_{j_1})\otimes\cdots\otimes(e_{i_m}-e_{j_m}),
+         \qquad \lambda_u=b_{i_1j_1}\cdots b_{i_m j_m}
+\end{equation}
+over prescribed pairs. They are distinct, since
+two nonzero pure tensors that are equal must have
+proportional corresponding factors and the pair
+list has no repetitions up to reversal. The
+conditions of Section~\ref{s:grid} on the directions
+and lengths hold.
+
+\begin{theorem}\label{t:amplify}
+For $R$ sufficiently large, suppose any map of
+the grid to $S_p^d$ satisfies the two bounds
+\eqref{e:line} on the directions \eqref{e:tensors},
+with $1\le K\le R$. Then for every $a>1$ with
+$a^m>8K$, the original points can be placed in
+$S_p^{qd}$ with each prescribed distance between
+$b_{ij}$ and $a b_{ij}$, where $q$ is the number
+of prescribed distances.
+\end{theorem}
+\begin{proof}
+Use Lemma~\ref{l:grid} followed by
+Lemma~\ref{l:tensor} on the spanning list
+$v_{ij}=(e_i-e_j)/b_{ij}$. The map of the
+original points is $i\mapsto L e_i$.
+\end{proof}
+
+\paragraph{Realizing the lines.}
+Conversely suppose the original distances admit
+arbitrarily accurate realizations by real matrices
+in Schatten $p$, allowing arbitrary finite size.
+Translate the image of point zero to zero and
+extend $e_i\mapsto X_i$ linearly. Take the
+$m$-fold tensor power $U$ of this linear map,
+using the ordinary tensor product of matrices.
+Since singular values of a tensor product are all
+products of singular values, for any fixed $m$
+we can arrange
+\[
+       \tfrac34\lambda_u\le\|U(u)\|_p\le\tfrac54\lambda_u .
+\]
+We shall only need real symmetric source matrices,
+as provided in \cite{Small}, so all matrices in
+the grid image are real symmetric. The diameter
+of the image is at most $3R^2$ by the coordinate
+bounds.
+
+For any $n\ge|\mathcal G_R|$ add copies of the
+origin to make $n$ names, and add to every image
+a separate diagonal block in direct sum, using
+a different coordinate of this block for each
+name. The value on the designated coordinate is
+$2^{-1/p}R^{-43}$ and zero elsewhere. This
+ensures separation at least $R^{-43}$. Every
+grid distance in the prescribed directions
+increases by at most $R^{-43}$, while
+$|t|\lambda_u\ge R^{-41}$ for distinct grid
+points. Translate all matrices by a sufficiently
+large common scalar identity to make them
+positive. The resulting set has aspect ratio
+at most $4R^{45}$ and its line distances are
+between $\tfrac12|t|\lambda_u$ and
+$2|t|\lambda_u$. This construction is existential.
+We will not require an algorithm to find the
+original matrices or the grid distances off those
+lines.
+
+\section{The matrix size}
+
+Recall the following input from \cite[Sections 2--6]{Small}.
+For our fixed $p$, there exist rational constants
+$1<a<2$ and $\gamma>0$ and a computable conversion
+of a Turing machine $e$ to an edge list and the
+\emph{indices} of a list of prescribed distances
+$b_{ij}\in[1/4,4]$, including all distances from
+zero. Its length $q$ and number of points $r+1$
+are computable. The lengths themselves belong to
+a fixed finite set depending only on $p$, and are
+computable when $p$ is. We use two properties.
+\begin{enumerate}
+\item If $e$ halts, the prescribed distances
+admit arbitrarily accurate realizations by
+real symmetric matrices of finite size.
+\item If the distances can be realized in $S_p^d$
+between $b_{ij}$ and $a b_{ij}$, the edge list
+admits a tracial three-colouring of error at
+most $\gamma/2$ in size at most $d$. This implies
+that $e$ halts.
+\end{enumerate}
+The existence of such a colouring in bounded
+size is decidable by real closed fields.
+The lower bound on $r$ needed below can always
+be met by adding isolated vertices before forming
+the list. The stated interval of lengths follows
+from the prescriptions in \cite{Small}.
+
+
+\begin{proof}[Proof of Theorem~\ref{t:large}]
+For fixed $r\ge4$ and large $n$ choose $m$
+maximal with
+\[
+                 R^2=r^{2m}\le\lfloor\log_2 n\rfloor .
+\]
+Then $|\mathcal G_R|=(2R^{40}+1)^R\le n$
+and $4R^{45}\le(\log n)^{50}$ for sufficiently
+large $n$. By \eqref{e:growth} we also have
+\begin{equation}\label{e:margin}
+                       1024D(n)<a^m
+\end{equation}
+eventually for each fixed $r$. A working $n$
+can be found computably, since only strict
+upper estimates of $D(n)$ are required.
+When a modulus is given, a threshold valid
+for all larger $n$ is computable in $r$.
+Indeed $m\ge(\log\log n)/(3\log r)$ for all
+sufficiently large $n$ with a computable
+threshold, and one may take integer
+$j>6\log r/\log a$ in the modulus. All constants
+in the grid lemma are absolute and can be fixed
+once.
+
+If a halting instance's $n$-point construction
+admits a distortion $D(n)$ embedding into $S_p^d$,
+the line bounds after common scaling hold with
+$K=4D(n)$. Theorem~\ref{t:amplify} gives a
+colouring of size at most $qd$ as above.
+A computable upper bound on the required $d$
+would therefore decide the halting problem.
+Given $e$, find a working $n$ and use the
+bounded colouring test with $q$ times this
+upper bound. A nonhalting instance cannot
+pass the test. This proves the first claim.
+
+For eventual domination assume a modulus is
+available. Given a computable $f$, enlarge it
+to be positive and nondecreasing. Choose a
+strictly increasing computable $g(k)$ so the
+above argument works for all $n\ge g(k)$ and
+all descriptions of length at most $k$. Such
+a $g$ exists by taking maxima of the thresholds.
+For each $k$, on the finitely many machines
+apply the bounded colouring test at size
+$q f(g(k+1))$, with the respective $q$.
+All accepted machines halt. Simulate them
+to completion and let $t(k)$ be the largest
+running time or zero if none. Then $t(k)$ is
+total computable. For every sufficiently large
+$k$, some halting machine of length at most $k$
+runs for more than $t(k)$ steps, by computing
+$t(k)$ and delaying, with $k$ hardwired using
+$O(\log k)$ bits. Therefore some halting machine
+of length at most $k$ fails its test. Its
+$n$-point construction for every
+$g(k)\le n<g(k+1)$ cannot embed in size
+$f(n)\le f(g(k+1))$ as claimed.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:decision}]
+For each input machine find a working $n$ as
+above. Index $n$ names by the grid and any
+extra padding names. Since $p$ is computable
+we can find positive rational values
+$\lambda'_u\in[\lambda_u/2,2\lambda_u]$.
+Enumerate the finite list of all rational
+metrics on the $n$ names with the following
+restrictions.
+\begin{itemize}
+\item Distinct-point distances lie in
+$[R^{-43},5R^2]$, on the mesh of multiples
+of $\xi=R^{-43}/(2n)$.
+\item On each prescribed grid line the distance
+for a pair separated by $tu$ is between
+$|t|\lambda'_u/8$ and $8|t|\lambda'_u$.
+\end{itemize}
+These metrics meet the aspect bound for large
+$n$. If the machine halts, round the constructed
+distances up to multiples of $\xi$. The result
+is a metric by subadditivity of upward rounding.
+It appears on the list and has distortion at
+most $1+1/n$ into finite Schatten matrices
+by the minimum distance of the construction.
+For a nonhalting instance, any listed metric
+with a $D(n)$ embedding would give, after
+scaling, \eqref{e:line} with $K=256D(n)$.
+For this last use enlarge $1024$ in
+\eqref{e:margin} to $4096$ when selecting $n$,
+so this is impossible by Theorem~\ref{t:amplify}.
+A purported algorithm can therefore be run in
+parallel on the list, accepting on the first
+yes and rejecting if all answer no. The promise
+suffices even if the algorithm can fail to halt
+off promise. This would decide halting.
+\end{proof}
+
+\paragraph{Checks.}
+The companion \path{check_schatten_products.py}
+checks finite tensor directions, a separated norm
+inequality under slot replacement, and finite
+grid size and secant estimates by rational arithmetic.
+The dimension assertions are proved above for
+arbitrary sizes.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Small} Companion \path{schatten-size.tex},
+\emph{No computable dimension reduction in Schatten metrics}.
+\bibitem{CM} E. Culf and K. Mastel,
+\emph{RE-completeness of entangled constraint satisfaction
+problems}, \href{https://arxiv.org/abs/2410.21223v2}
+{arXiv:2410.21223v2}.
+\bibitem{B} J. Bourgain,
+\emph{On Lipschitz embedding of finite metric spaces
+in Hilbert space}, Israel J. Math. \textbf{52}
+(1985), 46--52.
+\bibitem{JL} W. Johnson and J. Lindenstrauss,
+\emph{Extensions of Lipschitz mappings into a
+Hilbert space}, Contemp. Math. \textbf{26}
+(1984), 189--206.
+\end{thebibliography}
+\end{document}

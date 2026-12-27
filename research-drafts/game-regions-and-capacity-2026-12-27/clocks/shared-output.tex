@@ -1,0 +1,567 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.95in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,allcolors=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle #1|}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cp}{\mathrm{cp}}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\ppt}{\mathrm{PPT}}
+\newcommand{\ea}{\mathrm{EA}}
+\setlength{\emergencystretch}{1em}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\Alg}{\mathcal A}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cY}{\mathcal Y}
+\title{One common output, many receivers and exact quantum information profiles\\[3pt]
+\large Overlapping matrix algebras, extendible channels and linear ranks}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\vspace{-2em}
+\begin{abstract}
+One channel has many outputs and a second channel has one.
+Each side of a joint code, taken alone, is maximally mixed
+and independent of the quantum input. Combining the common
+output with any chosen subset of the other outputs recovers
+exactly a prescribed algebra of quantum observables. These
+algebras need not commute across subsets. Their mutual
+information with a reference can follow any binary linear
+rank function up to a common factor. In particular any $k$
+out of $L$ outputs together with the common output can recover
+$kq$ qubits perfectly, even with both individual ordinary
+classical capacities tending to zero. We also give pairs in
+which the first channel has a symmetric extension to
+exponentially many copies of its output. Both capacities
+again tend to zero, while one joint use sends $q$ qubits
+perfectly.
+\end{abstract}
+
+\section{A family of overlapping factors}
+
+All logarithms are binary. All codes use one application of
+each of two finite channels. The sender encodes locally and
+the receiver decodes jointly from the indicated registers,
+with no prior shared entanglement between them.
+Write $C$ for unassisted classical capacity allowing
+arbitrary encodings and decodings on tensor powers with
+error tending to zero. A channel is $L$-extendible here
+if it admits a channel to $L$ outputs invariant under
+permutations, each single-output marginal being the
+original channel.
+
+Use the binary label space $V=\F_2^{2a}$ for Pauli
+operators on a quantum input $K$ of $a$ qubits. Its
+standard symplectic form is $[u,v]=u^{\mathsf T}J_a v$,
+where $J_a$ exchanges the two halves of the coordinates.
+Use Hermitian representatives $W_v$, so
+$W_u W_v=(-1)^{[u,v]}W_v W_u$ and the product is a
+scalar multiple of $W_{u+v}$. For $F\le V$ put
+\[
+                      \Alg(F)=\Span_\C\{W_v:v\in F\}.
+\]
+This is a unital $*$-algebra even for degenerate $F$.
+For nondegenerate $F$ of dimension $2q$ it is the full
+operator algebra on a $q$-qubit tensor factor, acting
+trivially on the complement. This follows by taking
+a symplectic basis of $F$ and extending it, or by
+identifying the eigenspaces of one commuting half by
+the flips of the other. Let $\cE_F$ be the trace-preserving
+projection onto $\Alg(F)$. Equivalently it is the average
+of conjugations by the Paulis of $F^\perp$, by character
+orthogonality for the symplectic form.
+
+\begin{theorem}\label{t:general}
+Let $b=2^h$ for sufficiently large $h$ divisible by $20$.
+Take integers $q,L$ with
+\[
+    1\le q\le b/3,\qquad
+    1\le L,\qquad \log L\le b-2q-20\log b .
+\]
+Let $F_i\le V$ for $1\le i\le L$ be nondegenerate
+$2q$-dimensional subspaces spanning $V$. Put
+$F_D=\sum_{i\in D}F_i$ for $D\subseteq[L]$.
+There are two channels delivering $X_1\cdots X_L$ and $Y$
+respectively, and a common encoding of $K$ into their inputs,
+such that the following hold.
+\begin{enumerate}
+\item On the encoding, $X_1\cdots X_L$ alone and $Y$
+alone are each maximally mixed independently of $K$,
+including for inputs entangled with a reference.
+\item Denote the encoded channel to $X_DY$ by $\cN_D$.
+Then $\cN_D=\cN_D\circ\cE_{F_D}$, and a decoder
+$\cD_D$ satisfies
+$\cD_D\circ\cN_D=\cE_{F_D}$.
+For an input maximally entangled with a reference $T$,
+\begin{equation}\label{e:rank}
+                       I(T:X_DY)=\dim F_D .
+\end{equation}
+\item Without restricting the inputs to the encoding,
+write $\cX$ for the first channel, $\cX_i$ for its
+marginal at $X_i$, and $\cY$ for the second. Then
+\begin{align*}
+     C(\cX_i)&=O(e_b),&
+     C(\cX)&=O(L e_b),&
+     C(\cY)&=O(L b^{177/10}2^{-(b-2q)}),
+     & e_b&=b^{-1/50}\log b .
+\end{align*}
+All implied constants are absolute. Each $X_i$ has
+$b+q+O(\log b)$ qubits, and all input, output and
+environment qubit counts are $O(L b^{187/10})$.
+\end{enumerate}
+\end{theorem}
+
+The construction uses the graph factors and Bell codes
+of \cite{Wang,V}, the conditional entropy estimate of
+\cite{Perfect}, and commutation cancellation as in
+\cite{Sym}. The new point is that one auxiliary system
+can cancel an arbitrary pattern of cross commutators
+between quantum factors. We will use that cancellation
+both for the entropy estimate and for the exact
+description of all the decoders.
+
+\section{Building the channels}
+
+Put $m=2q$. Choose symplectic isomorphisms
+$B_i:\F_2^m\to F_i$.
+An auxiliary register $R$ of $mL$ qubits admits binary
+label maps $T_i:\F_2^m\to\F_2^{2mL}$ satisfying
+\begin{equation}\label{e:comm}
+ [T_i u,T_j v]=
+ \begin{cases}
+  0 & i=j,\\
+  [B_i J_q u,B_j J_q v] & i\ne j .
+ \end{cases}
+\end{equation}
+Indeed the prescribed form on the direct sum of $L$
+copies of $\F_2^m$ is alternating. Write its matrix
+as $H+H^{\mathsf T}$ using the strictly upper triangular
+part. The map $x\mapsto(x,Hx)$ into a standard
+symplectic space has this pullback and is injective.
+Take its restrictions as the $T_i$. In particular each
+$T_i$ gives $m$ independent commuting Hermitian Pauli
+generators on $R$. Choose representatives for these
+generators, and use their products for other labels
+within the image. Let $Y_i'$ denote the $m$-bit outcome
+of this measurement when used. We will never require
+these $L$ measurements on $R$ to be jointly implementable.
+
+\paragraph{Independent controls.}
+Use $L$ separate copies of the smaller-scale input of
+\cite[Section~2]{Perfect}, with its $b^{177/10}$ targets
+of $b$ qubits each and $\lceil b^{47/10}\rceil$ control
+qubits in each copy. Call these copies blocks. Before
+introducing $K$, consider the selection at a single
+block $i$ with its own uniform target index and
+its usual control displacement. Add $E Y_i'$ to the
+dual displacement label of the target, where
+$E:\F_2^m\to\F_2^{2b}$ fills the last $m$ positions
+and sets the rest to zero. The extra control parities
+on a target observable of label $u$ are thus those
+at label $T_i E^{\mathsf T}u$ of $R$.
+This single-block selection takes $R$ and all the
+blocks as input, discards unused blocks, and sends
+the selected target and index.
+
+For clarity, this gives one common set of Pauli graph
+coordinates for the entire system of blocks and $R$.
+Each physical target contributes the pullback of its
+Paulis, that is, the target label together with the
+original control parities and the extra $R$ parity just
+specified. The extra control contributes an isotropic
+label space within each graph by \eqref{e:comm}.
+The graph blocks and the original control spaces,
+including $R$, are a vector space direct sum since
+the physical target labels recover all graph inputs.
+The cross pairings are independent of the choices of
+alternating forms on individual physical targets.
+These are precisely the facts needed in
+\cite[Section~5]{V}. Let $V_z$ denote the Pauli at
+dual label $z$ in those coordinates, meaning that
+its commutation sign against a graph-coordinate label
+$v$ is $(-1)^{v^{\mathsf T}z}$.
+
+\paragraph{Channel $\cY$.}
+Use the noise and flag channel of \cite[Section~5]{V}
+on a copy of all the blocks and $R$ with the indicated
+graph coordinates, $L b^{177/10}$ targets and
+$r=b-2q$. It acts by conjugated Paulis with random
+dual labels. Every control component is uniform,
+independently. Each target component is
+\[
+                  (u,\pi(su))
+\]
+in $\F_{2^{b+r}}\oplus\F_2^{b-r}$ with independent
+uniform $s,u$ and a fixed binary linear surjection
+$\pi$ from the field to $b-r$ bits. Only the seeds
+$s$ are revealed, for all targets. The alternating
+forms can be chosen by the proof of
+\cite[Lemma~5.2]{V} to give entropy deficit at most
+$O(n L b^{177/10}2^{-r})$ on every input to $n$ uses.
+The proof uses exactly the graph properties above.
+In particular it permits exponentially many blocks.
+Fix the resulting forms on the corresponding targets
+of both channels.
+
+\paragraph{Joint outputs of $\cX$.}
+Include $K$ and $R$ as inputs alongside all the blocks.
+Run the original selections on the independent blocks
+without the extra control, keeping their target and
+flag outputs and the registers $K,R$. It remains to
+describe a \emph{single} postprocessing channel on
+the selected targets and $K,R$ at each fixed list
+of flags.
+
+For an individual index $i$ the desired marginal
+postprocessing acts as follows.
+Measure $R$ as specified for $i$ and apply the extra
+displacement $E Y_i'$ to the selected target of
+block $i$. Take the factor $B_i$ out of $K$ (discard
+its complement). Apply a uniform secret key
+$z\in\F_2^m$ by displacing the selected target by
+dual label $Ez$ and the extracted $q$ qubits by
+Pauli $W_z$. Here the physical target displacement
+for a dual label $w$ is the Pauli of label
+$J_{\rm target}^{-1}w$ in its chosen alternating
+coordinates, as in \cite{V}. Output both registers
+with the block's target flag.
+
+On pulling back a product observable with labels $u$
+on this target and $v$ on the $q$ qubits, averaging
+the key kills it unless
+\begin{equation}\label{e:key}
+                        v=J_q E^{\mathsf T}u .
+\end{equation}
+For a surviving pair its pullback is a product of the
+target Pauli and the Paulis on $R,K$ with labels
+$T_i E^{\mathsf T}u$ and $B_i v$ respectively, up to
+the chosen phases. The isomorphism for the factor can
+always be chosen to identify its Paulis up to signs.
+For distinct $i,j$ the commutation exponent of the
+two $R$ labels is equal to that of the two $K$ labels
+by \eqref{e:comm} and \eqref{e:key}.
+The two exponents cancel, and the physical targets
+are disjoint.
+
+Consequently the individual adjoint ranges commute
+elementwise for different indices. Define the joint
+adjoint on product observables by multiplying the
+individual pullbacks. It is unital and completely
+positive, since it is the tensor product of adjoint
+channels followed by the $*$-homomorphism multiplying
+the commuting generated algebras, all finite dimensional.
+This constructs the required postprocessing, without
+copying $K$ or separately performing the incompatible
+measurements on $R$. Restore the classical index of
+each target in its own output $X_i$.
+
+\section{Decoding and secrecy}
+
+Use a maximally entangled vector between the two copies
+of the blocks and $R$. This vector is prepared by the
+sender independently of the input on $K$, whose state
+may include a reference. Send these systems through
+$\cX,\cY$. The decoding of one factor uses only $X_i$
+and $Y$.
+
+Indeed, use the description of the individual marginal
+at $i$. Conditional on its classical key $z$, the
+displacement $Ez$ on the selected target is equivalent
+to applying $V_{z^*}$ before the selection including
+$R$, where $z^*$ has $Ez$ at every target of block $i$
+and zero elsewhere. This follows by pulling back the
+target Paulis, which see exactly the commutation sign
+of $Ez$. It is an equality of channels even with a
+reference. At the same time the extracted factor of
+$K$ was encrypted by $W_z$. The Bell readout of
+\cite[Lemma~5.1]{V} only uses the selected target
+block of the dual label, so it determines $z$ exactly.
+Explicitly it restores the discarded systems in the
+maximally mixed state, undoes the controlled selection
+and measures in the Pauli-labeled Bell basis with $Y$.
+At the selected block the label is $(u,z+\pi(su))$.
+The observed seed $s$ therefore suffices. The receiver
+inverts $W_z$ and obtains the factor $B_i$ perfectly,
+including any entanglement it has with other systems.
+
+The marginal $Y$ is independent of $K$ and is maximally
+mixed by its construction on a maximally mixed input.
+For the marginal on all $X_i$, first note the following
+postprocessing fact at fixed flags. Whenever the selected
+targets are jointly maximally mixed and independent of
+$K,R$ and a reference, the target and encrypted outputs
+are jointly maximally mixed and independent of the
+reference. Indeed a product of Pauli observables with
+any nonidentity target factor has zero expectation even
+with a reference test, by the pullback formula. With
+all target labels zero, \eqref{e:key} kills every product
+except the identity. This proves the fact. The encoding
+gives just such an input after the independent selections
+when the second channel is traced out. The independent
+uniform flags give the asserted secrecy.
+
+\begin{lemma}\label{l:recover}
+For every $D\subseteq[L]$ the encoded channel $\cN_D$
+obeys the two identities of Theorem~\ref{t:general},
+Part~2.
+\end{lemma}
+\begin{proof}
+The range of $\cN_D^\dagger$ is contained in
+$\Alg(F_D)$. To see this expand an output test at each
+list of flags in target and encrypted Pauli products
+and arbitrary operators on $Y$. The pullback on $K$
+is a linear combination of products of labels $B_i v$
+for $i\in D$, by construction of the joint adjoint.
+All other operations and the fixed entangled input
+involve only the remaining registers. This proves
+$\cN_D=\cN_D\circ\cE_{F_D}$ since $\cE_{F_D}$ is the
+self-adjoint projection onto this range algebra.
+
+For the reverse direction let $V$ be a Stinespring
+isometry of $\cN_D$, writing its output as receiver
+times environment. For each $i\in D$ the perfect
+individual decoder gives a contraction $H$ on the
+receiver with
+\[
+             V^\dagger(H\otimes I)V=W
+\]
+for every unitary $W$ in $\Alg(F_i)$, with $H$
+depending on $W$. Indeed apply the adjoint of that
+decoder to the corresponding unitary of the extracted
+factor. Since $W$ is unitary, equality of vector norms
+forces
+\[
+       (H\otimes I)V=VW,\qquad
+       (H^\dagger\otimes I)V=VW^\dagger .
+\]
+The set of receiver matrices admitting both such
+intertwining equations for some matrix $W$ is a
+unital $*$-subalgebra. Multiplying the equations
+shows that $H\mapsto W$ is a $*$-homomorphism.
+Its image contains the algebra generated by all
+$\Alg(F_i)$ for $i\in D$, which is $\Alg(F_D)$
+by addition of labels. The image is contained there
+by the first part of the proof.
+
+A surjective unital $*$-homomorphism of finite-dimensional
+matrix algebras admits a unital completely positive
+section. Indeed the kernel is a direct summand. Invert
+on the other summand and on the kernel summand use any
+state of the image times the identity of that summand.
+Composing this section with $\cE_{F_D}$ gives a decoder
+adjoint on all $K$ observables with the desired
+compression. Thus $\cD_D\circ\cN_D=\cE_{F_D}$.
+\end{proof}
+
+The identities imply equality of mutual information
+with a reference after $\cN_D$ and after $\cE_{F_D}$
+by data processing in both directions. On a maximally
+entangled input with reference $T$, the latter channel
+produces a uniform mixture of $|F_D^\perp|$ orthogonal
+Bell vectors. Its two marginals are maximally mixed,
+so the information equals
+$2a-\log |F_D^\perp|=\dim F_D$, including in the
+degenerate case.
+
+\section{Entropy estimates on arbitrary inputs}
+
+We now verify the capacity bounds without any restriction
+to the code. For $n$ uses of the full first channel
+consider the intermediate state after the $nL$ independent
+selections but before postprocessing. The common memory
+of $K,R$ at all uses has at most
+\[
+                     n(a+mL)\le 3nqL\le nbL
+\]
+qubits since the $F_i$ span. Apply
+\cite[Lemma~2.1]{Perfect} on these $nL$ selections with
+this memory. Its estimate is uniform in the individual
+alternating forms, which may vary by block. The entropy
+deficit of the selected targets and flags conditional
+on the whole memory is $O(n L e_b)$. This is the relative
+entropy from the intermediate state to the product
+of the maximally mixed targets and flags with the actual
+memory marginal. The postprocessing fact in Section~3
+takes this reference state to the maximally mixed output,
+also for $n$ uses, as follows either by tensoring the
+Pauli argument or by independence from arbitrary references.
+Data processing therefore gives the same bound on the
+full output deficit.
+
+To obtain a bound for a single port, discard the other
+blocks of the input and take only factor $B_i$ of $K$.
+Measure $R$ first for $Y_i'$ before the independent
+selection. These operations are allowed in computing
+the marginal by the construction above. The $q$-qubit
+factor and the $m$-bit outcome occupy at most $b$ qubits
+per use. Repeat the conditional entropy comparison now
+on $n$ selections with only these memories. On a uniform
+independent target the single postprocessing is again
+maximally mixed, since the key uniformly randomizes the
+extracted factor. This gives deficit $O(n e_b)$. The
+bound for the second channel was proved in Section~2.
+The Holevo bound at every length proves all the capacity
+bounds of Theorem~\ref{t:general}. The dimensions follow
+from the selection sizes, $mL$ extra controls and at
+most $a\le qL$ input qubits, and the Choi rank bound on
+the environment. This finishes the proof of the theorem.
+
+\section{Ranks, thresholds and symmetric extensions}
+
+\begin{corollary}\label{c:rank}
+Suppose $L\le 2^q$ in addition to the parameter conditions
+of Theorem~\ref{t:general}. Given any spanning list of
+nonzero vectors $u_1,\ldots,u_L$ in $\F_{2^q}^p$, we can
+take $a=pq$ and obtain the exact information profile
+\begin{equation}\label{e:linear}
+   I(T:X_DY)=2q\,\dim_{\F_{2^q}}\Span\{u_i:i\in D\}.
+\end{equation}
+In particular every rank function of a loopless binary
+representable matroid can be used with sufficiently large
+parameters.
+\end{corollary}
+\begin{proof}
+Write $E=\F_{2^q}$ and identify $V$ with $E^p\oplus E^p$
+under the binary alternating form
+\[
+       [(x,y),(x',y')]=\lambda(x^{\mathsf T}y'
+                                         +y^{\mathsf T}x')
+\]
+for a nonzero binary linear functional $\lambda$ on $E$.
+This is nondegenerate by invertibility of multiplication
+by any nonzero element. Choose an invertible matrix
+$A$ on $E^p$ with $u_i^{\mathsf T}Au_i\ne0$ for every $i$.
+For a uniform invertible $A$ the failure probability
+for a fixed $i$ is
+$(|E|^{p-1}-1)/(|E|^p-1)<1/|E|$, so a union bound
+suffices. Put
+\[
+                  F_i=E u_i\oplus E A u_i .
+\]
+Each restriction is symplectic since
+$u_i^{\mathsf T}Au_i\ne0$. The dimensions of sums
+are exactly as required. Binary representations keep
+their ranks under field extension by the minor test.
+\end{proof}
+
+\begin{corollary}\label{c:threshold}
+With the same parameters, for any $1\le p\le L$ there
+is a perfect code of $pq$ qubits decodable from $Y$
+and any $p$ of the outputs $X_i$. For every $D$ the
+information in \eqref{e:linear} equals
+$2q\min(p,|D|)$. If $L=o(b^{1/50}/\log b)$, both
+$C(\cX)$ and $C(\cY)$ tend to zero. In particular
+one may take $q=\lfloor b/3\rfloor$ and
+$L=\lfloor b^{1/100}\rfloor$.
+\end{corollary}
+\begin{proof}
+Use $L$ distinct field elements $x_i$ and the vectors
+$(1,x_i,\ldots,x_i^{p-1})$. Every $p$ columns are
+independent by Vandermonde's determinant. When $F_D=V$,
+the decoder of Lemma~\ref{l:recover} is the identity
+on the input after the channel. The capacity claims
+follow from the parameters.
+\end{proof}
+
+These statements do not give independent copies of a
+quantum state. The same register $Y$ is used in each
+decoding. For $|D|<p$ the available information can
+already be positive, as quantified by the formula.
+
+\begin{corollary}\label{c:symmetric}
+Fix $0<\delta<1$ and take
+\[
+         L=\lfloor 2^{(1-\delta)b}\rfloor,\qquad
+         q=\lfloor\delta b/4\rfloor.
+\]
+There are channels $\cN,\cY$ with
+$C(\cN)+C(\cY)\to0$ such that $\cN$ is $L$-extendible
+and one use of $\cN\otimes\cY$ sends $q$ qubits
+perfectly. The output of $\cN$ has
+$b+q+\log L+O(\log b)$ qubits.
+\end{corollary}
+\begin{proof}
+Use Theorem~\ref{t:general} directly with $a=q$ and
+$F_i=V$ for every $i$. No upper bound $L\le 2^q$
+is needed for this choice. The theorem's inequality
+$\log L\le b-2q-20\log b$ holds for large $b$.
+Attach the original port number to each $X_i$ and
+randomly permute these tagged outputs. This gives a
+symmetric extension of the single-output marginal
+$\cN$. Its tag is independent of the input. On $n$
+uses condition on all tags. The single-port entropy
+estimate of Section~4 works unchanged for any fixed
+sequence of ports, since each still needs at most $b$
+qubits of memory per use. Thus the marginal capacity
+is $O(e_b)$, and $C(\cY)\to0$ by the noise bound.
+Given any one tagged output and $Y$, use the decoder
+for that tag. This works for all tags on one and
+the same encoding.
+\end{proof}
+
+\paragraph{Size of the common output.}
+For any code with the secrecy of Part~1 and maximally
+mixed marginals there, the profile of Part~2 forces
+\[
+                            \log\dim Y\ge Lq .
+\]
+In fact $I(X_i:Y\mid T)=I(T:X_i\mid Y)+I(X_i:Y)$
+since $I(T:X_i)=0$, and $I(T:X_i\mid Y)=2q$ since
+$I(T:Y)=0$. On the other hand
+\[
+     \sum_i I(X_i:Y\mid T)
+        \le I(X_1\cdots X_L:Y\mid T)\le2\log\dim Y .
+\]
+The first inequality follows by the entropy chain rule
+and strong subadditivity, using that $T X_1\cdots X_L$
+is a product. Thus for the specified profile and these
+marginals the size in qubits must grow at least linearly
+in $L$. The construction has linear dependence on $L$
+with additional polynomial factors in $b$.
+
+\paragraph{Checks.}
+The file \path{shared_output_check.py} checks the
+alternating extension, label cancellation, ranks of sums
+and the information profile on finite examples. Entropy
+bounds for arbitrary inputs and all block lengths use
+the proofs above.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Wang} J. Wang,
+\emph{Entanglement cost is extensively nonadditive},
+\href{https://hexagonmath.org/pdf/2612.01377v1}
+{hexagon:2612.01377v1}, Appendix~A.
+\bibitem{V}
+\emph{Vanishing classical capacities and perfect joint
+communication}, companion \path{vanishing.tex}.
+\bibitem{Perfect}
+\emph{Perfect quantum transmission through channels
+with vanishing classical capacities},
+companion \path{perfect-quantum.tex}.
+\bibitem{Sym}
+\emph{An antidegradable channel can unlock perfect
+quantum transmission at vanishing classical capacities},
+companion \path{symmetric-channel.tex}.
+\end{thebibliography}
+\end{document}

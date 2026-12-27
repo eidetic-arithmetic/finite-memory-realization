@@ -1,0 +1,949 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.95in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\setlength{\emergencystretch}{1.5em}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\E}{\mathbb E}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\gain}{\mathcal G}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle #1|}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\supp}{\operatorname{supp}}
+
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\e}{\mathrm e}
+\newcommand{\Err}{\mathcal E}
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\ct}{\mathcal T}
+\newcommand{\N}{\mathbb N}
+\newcommand{\K}{\mathsf K}
+\newcommand{\ot}{\mathbin{\overline\otimes}}
+\title{Sorting projection data without listing the rows\\
+\large Polynomial size and inverse polynomial gap for
+succinct tracial constraints}
+\author{Jason Gray mathematics programme}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A circuit generating a random edge of a graph may
+use exponentially many vertex labels. We give a
+polynomial-size test of the tracial three-colouring
+problem on such a graph, losing only polynomial
+factors and a fixed power in the error. In particular
+a single inverse polynomial gap suffices for
+RE-hardness of approximating synchronous game
+values with an explicit polynomial number of
+questions and constant answer size. The test
+uses a permutation network and comparisons at
+dyadic row separations. A noncommutative
+monotonicity estimate recovers one measurement
+for each label even when the repeated occurrences
+have very different frequencies.
+\end{abstract}
+
+\section{The compression statement}
+
+Let $C$ be a Boolean circuit with two outputs
+of the same bit length. On uniform input bits
+write $u,v$ for the two resulting labels. We use
+the colouring error
+\[
+     \Delta(C)=\inf \E_{uv}\sum_{a=1}^3
+                              \tau(P_{u,a}P_{v,a}),
+\]
+where the infimum is over all matrix sizes and
+partitions of the identity into three projections
+at each label. Throughout $\tau$ is normalized
+trace, $\|X\|_2^2=\tau(X^*X)$ and
+$\|X\|_1=\tau(|X|)$. Partitions in this paper
+are orthogonal projection partitions. A finite
+projection test consists of a list of such
+partitions and forbidden pairs of outcomes,
+including repeated entries if needed.
+Its loss is the average of $\tau(PQ)$ on the
+forbidden pairs. These quantities are nonnegative
+since $\tau(PQ)=\|PQ\|_2^2$ for projections.
+
+\begin{theorem}\label{t:main}
+There is a polynomial-time transformation from
+$C$ to a projection test of at most three
+outcomes per question with infimum loss $\eta$
+such that for some fixed polynomial $p$ and
+absolute $c>0$,
+\[
+      \Delta(C)=0\ \Longrightarrow\ \eta=0,\qquad
+      \Delta(C)\le p(|C|)\eta^c .
+\]
+\end{theorem}
+
+By Culf and Mastel
+\cite[Definition 4.11, Corollary 4.16]{CM}
+there is a fixed rational $\gamma>0$ and a
+polynomial-time map from programs to succinct
+three-colouring instances with $\Delta=0$ on
+halting and $\Delta\ge\gamma$ otherwise.
+Here we use their assignment algebra for
+$\Gamma=\{\ne_{\mathbb Z_3}\}$. Its order-three
+unitary generators give the three projections
+by spectral decomposition. Random constraint
+sampling is polynomial time, so its random bits
+can be padded and its sampler unrolled to
+a Boolean circuit. Tracial direct sums do not
+lower the infimum. Thus the theorem yields
+a polynomial-time reduction to explicitly listed
+projection tests with inverse polynomial gap.
+The output can be padded by unused questions to
+have length at least the input length.
+
+\section{A sorting estimate for projections}
+
+We begin with the estimate allowing the use
+of just polynomially many comparisons. There
+are $N=2^n$ rows indexed by $i=0,\ldots,N-1$.
+In each row let $F_i(q,a)$ be a partition with
+ordered labels $q$ of $k$ bits and one of three
+colours $a$. All rows act on the same finite
+dimensional space, with no commutation required
+between rows. Set
+\[
+       F_i(q)=\sum_a F_i(q,a),\quad
+       D_q=\sum_i F_i(q),\quad
+       D_{qa}=\sum_i F_i(q,a).
+\]
+The desired counts $N_q\ge0$ sum to $N$.
+Define a defect
+\begin{align}
+ \eps={}& N^{-1}\sum_q\|D_q-N_q I\|_1\notag\\
+ &+N^{-1}\sum_{r=0}^{n-1}\sum_{i:\ i+2^r<N}
+       \sum_{(q,a),(q',a')\text{ bad}}
+        \tau(F_i(q,a)F_{i+2^r}(q',a')) .
+                          \label{e:def}
+\end{align}
+A pair is bad when $q>q'$ or
+$q=q'$ and $a\ne a'$. We use integral $N_q$
+below. A sum with denominator $N_q$ always
+omits the zero counts.
+
+
+\begin{lemma}\label{l:sort}
+There exist partitions $P_{q,1},P_{q,2},P_{q,3}$
+in the same matrix algebra such that
+\[
+          N^{-1}\sum_{q,a}
+             \|D_{qa}-N_q P_{q,a}\|_1
+              \le C(1+n+k)^C\eps^{1/4}.
+\]
+\end{lemma}
+
+\paragraph{From dyadic to arbitrary displacements.}
+For a partition $A_i(l)$ with at most $2^h$
+ordered values put
+\[
+       V(i,j)=\sum_{l>m}\tau(A_i(l)A_j(m))
+                  \qquad (i<j).
+\]
+If the sum of these violations over all positive
+dyadic displacements is at most $N\eps$, then
+for each fixed $d>0$,
+\begin{equation}\label{e:arb}
+       \sum_{i:\ i+d<N} V(i,i+d)
+                       \le C n (1+h)^2 N\eps .
+\end{equation}
+Indeed along the path from $i$ to $i+d$ adding
+the occupied bits of $d$ in a fixed order, start
+the vector of matrices with components $A_i(l)$.
+For later rows $j$ consider its part below the
+label $l$, with components $A_i(l)A_j(<l)$.
+Its squared norm in the direct sum of trace
+$2$-norms is $V(i,j)$. At a step $p\to p'$
+the norm increases by at most
+\[
+  \left(\sum_l\|A_i(l)A_p(\ge l)A_{p'}(<l)\|_2^2
+                                   \right)^{1/2},
+\]
+by splitting $I$ at $l$ in row $p$. Put
+$X=\sum_{a>b} A_p(a)A_{p'}(b)$, with
+$\|X\|_2^2=V(p,p')$ by orthogonality at both
+ends. The increase is bounded by
+\[
+             \left\|\sum_l A_i(l)A_p(\ge l)\right\|_{\op}
+                              \|X\|_2
+                   \le (h+1)\sqrt{V(p,p')}.
+\]
+For the first inequality insert $X$ between
+$A_p(\ge l)$ and $A_{p'}(<l)$, then drop the
+last projection and use orthogonality on the
+left. For the second, split the ordered pairs
+of labels at the first differing bit, keeping
+equality separately. At any fixed bit one gets
+a sum of products of projections disjoint on
+each side, indexed by common prefixes, of
+operator norm at most one. The equality term
+has the same bound. Cauchy--Schwarz on the path
+and summation over starting positions give
+\eqref{e:arb}, since each path increment at a
+fixed bit uses each corresponding dyadic pair
+at most once.
+
+Apply this first to $F_i(q)$ and then to
+$F_i(q,a)$ ordered lexicographically with
+colours increasing or decreasing inside each
+label. Each bad pair is an inversion in at
+least one of the last two orders. In particular
+for every fixed positive displacement the total
+bad overlap is bounded by $p_0 N\eps$, where
+$p_0=C(1+n+k)^C$ in this section.
+
+
+\begin{proof}[Proof of Lemma~\ref{l:sort}]
+It suffices to consider $0<\eps\le1$, allowing
+arbitrarily small positive upper bounds when
+\eqref{e:def} vanishes, then using compactness.
+For $N_q>0$ let $R_q$ be the spectral projection
+of $D_q$ on $[0,2N_q]$. Put $R_q=0$ at zero
+counts. Write
+\[
+       B_i(q,a)=R_q F_i(q,a),\qquad
+       B_i(q)=R_q F_i(q).
+\]
+We have
+\begin{align}
+ \sum_{i,a} B_i(q,a) B_i(q,a)^*
+       &=R_q D_q R_q\le 2N_q I,\notag\\
+ \sum_{i,q,a}\|B_i(q,a)-F_i(q,a)\|_2^2
+       &=\sum_q \tau((I-R_q)D_q)\le2N\eps .
+                                  \label{e:clip}
+\end{align}
+The same holds with the colours summed inside
+each matrix. These are consequences of the
+scalar spectral bound on $D_q$ outside the
+cutoff.
+
+Consider the total overlap
+\[
+      U=\sum_q\frac1{N_q}
+           \sum_{i,j,\ a\ne b}
+         \|B_i(q,a)^* B_j(q,b)\|_2^2 .
+\]
+We show $U\le p_0 N\sqrt\eps$, increasing
+the polynomial $p_0$ as necessary. The part
+$i=j$ is $O(N\eps)$ by \eqref{e:clip},
+using $N_q\ge1$ and orthogonality. Use symmetry
+to assume $i<j$. Divide into shells
+$d\le j-i<2d$, $d$ a power of two, and fix
+$A=\eps^{-1/2}$. For labels with $d\le A N_q$
+use $1/N_q\le A/d$. On each positive displacement
+the sum of squared overlaps in this display
+without the weights is at most $p_0 N\eps$
+by \eqref{e:arb} on the two colour orders
+and the clipping error \eqref{e:clip}.
+This proves the required estimate for these
+labels on summing over shells.
+
+For $d>A N_q$ we even bound all colour
+pairs. By orthogonality their sum of squares
+is $\|B_i(q)^*B_j(q)\|_2^2$.
+Insert
+\[
+ I= F_l(<q)+F_l(q)+F_l(>q)
+\]
+between these factors and average over
+$i<l<j$, at least $d/2$ choices. The middle
+term after averaging has squared norm at most
+\[
+             (4N_q/d)^2\|B_i(q)\|_2^2
+\]
+because $R_q\sum_{i<l<j}F_l(q)R_q\le 2N_q I$.
+Thus its weighted sum over the shell is at
+most $16N/A$ by counting the possible $j$
+and using $\sum_{q,i}\|B_i(q)\|_2^2\le N$.
+
+
+For the first term apply Jensen to the average
+of the squared norms and sum over $j$ first,
+extending to all rows. By \eqref{e:clip} this
+costs at most
+\[
+    \frac4d\sum_{i,q}\sum_{i<l<i+2d}
+                         \|B_i(q)^* F_l(<q)\|_2^2 ,
+\]
+with valid rows understood. The factor $N_q$
+from summing over $j$ has cancelled the
+denominator. Replace $B_i$ by $F_i$ using
+the two-term squared norm inequality and
+\eqref{e:clip}, then apply \eqref{e:arb}
+at each displacement. The answer is
+at most $p_0N\eps$. For the last term sum
+over $i$ first and use $F_l(>q)B_j(q)$
+with $l<j$. This uses the same inversion
+estimate. Combining the three terms by the
+squared norm inequality and summing the $n$
+shells proves the bound for $U$.
+
+For each $N_q>0$ set
+\[
+      M_a=R_q D_{qa}R_q/N_q,\qquad M=\sum_a M_a.
+\]
+These positive matrices have operator norms
+at most two. With weights $N_q/N$ the mean
+of $\sum_{a\ne b}\tau(M_a M_b)$ equals $U/N$,
+and that of $\|M-I\|_1$ is at most $3\eps$
+by \eqref{e:clip}. Thus the mean squared
+$2$-norms of the defects
+$M_a M_b$ for $a\ne b$, $M-I$ and $M_a^2-M_a$
+are bounded by $p_0\sqrt\eps$. Indeed
+$\|M_a M_b\|_2^2\le4\tau(M_a M_b)$, and
+$M_a^2-M_a=M_a(M-I)-\sum_{b\ne a} M_a M_b$.
+Round at $1/2$, then repair to a partition
+as in \cite[Section 5]{Clock}. This costs at
+most a fixed multiple of the sum of these
+defects in $2$-norm, since three outcomes
+suffice and rounding at $1/2$ costs at most
+twice the idempotence defect.
+Cauchy--Schwarz now gives the desired mean
+$1$-norm estimate for $R_q D_{qa}R_q$.
+Finally
+\[
+  \sum_{q,a}\|D_{qa}-R_q D_{qa}R_q\|_1
+       \le 2\sum_{q,a}\sqrt{\tau(D_{qa})
+                         \tau((I-R_q)D_{qa})}
+       \le 2N\sqrt{2\eps}
+\]
+by factoring through square roots and using
+\eqref{e:clip}. Assign arbitrary partitions to
+absent labels. This completes the proof.
+\end{proof}
+
+
+\section{Access to a table of exponentially many rows}
+
+We give the implementation and quantitative
+details. In this section a test is first described
+by polynomial equations on projections. Each
+equation will have a bounded number of terms,
+bounded degree and coefficients from a fixed
+finite set of rationals. The size $s$ includes
+the equation list and the input circuit.
+The notation $O_{\rm poly}(\delta)$ means
+bounded by $p(s)\delta$ for some fixed polynomial
+$p$. We take the $2$-norm errors in all
+equations to be at most $\delta$.
+We need the following robust elementary facts.
+
+\begin{lemma}\label{l:pauli}
+Suppose $X_j,Z_j$ are $n$ pairs of signs
+(selfadjoint unitaries) commuting between pairs
+and anticommuting within each pair to
+$2$-norm errors at most $\delta$. In checking
+additional polynomial relations on projections
+of the complexity just specified, we can take
+the $X_j,Z_j$ to be the standard bit flips and
+signs on $n$ bits tensored with an identity,
+at cost $O_{\rm poly}(\delta)$ in all errors,
+allowing a change of dimension. This applies
+when $O_{\rm poly}(\delta)$ is sufficiently small,
+with a fixed polynomial threshold.
+A list of approximately commuting projections
+can also be rounded to a commuting list in
+the same dimension, at cost polynomial in
+the length times the pairwise $2$-norm error.
+\end{lemma}
+\begin{proof}
+For the first assertion use the finite group
+of signed products $\pm X^u Z^v$ in the ideal
+bit model. Use the given matrices to define
+$f(g)$ by the indicated ordered words.
+Then $f(g)f(h)$ differs from $f(gh)$ by at most
+$C n^2\delta$ in $2$-norm by interchanges
+of adjacent signs. For the second assertion
+use the commuting group on the signs $2P-I$,
+and the same argument without minus signs.
+
+
+Embed by the isometry
+\[
+      Jx=|G|^{-1/2}\sum_{g\in G}|g\rangle f(g)x
+\]
+where $G$ is the group just used. Right
+translations $U_h|g\rangle=|gh^{-1}\rangle$
+satisfy
+$\|U_h J-J f(h)\|_2\le C n^2\delta$,
+using Hilbert--Schmidt norms divided by the
+square root of the original dimension throughout
+this argument. The projection $JJ^*$ is therefore
+within $O(n^2\delta)$ of its average under
+conjugation by all $U_h$. Round the average
+at $1/2$ to a projection $Q$, still within
+this distance by the triangle inequality and
+the idempotence defect. The range of $Q$ is
+invariant. In the signed group case the
+central negative sign acts there as minus
+identity, since it does on the original range.
+
+
+The new dimension differs by at most
+$O(n^4\delta^2)$ of the old, by the projection
+trace inequality
+$|\tau(P)-\tau(P')|\le\|P-P'\|_2^2$.
+Thus renormalization costs a bounded factor.
+Compress each additional projection $P$ as
+$QJPJ^*Q$ and round at $1/2$. Its idempotence
+defect and the change in rounding are
+$O(n^2\delta)$ since $Q$ is close to $JJ^*$.
+Each generator, signed translations included,
+now agrees with $J f(h)J^*$ or $JPJ^*$ up to
+$O(n^2\delta)$ on the enlarged space, extending
+the new operators by zero and using $Q$ as the
+new identity. Telescoping products gives the
+same bound up to constants for each old
+relation. In this representation the commuting
+$Z_j$ give a joint partition into bit strings.
+The products of the $X_j$ identify the ranges
+with the all-zero range, giving the claimed
+tensor form.
+
+In the abelian case we need the original
+dimension. Add or remove joint eigenvectors
+of the translations so the rank of $Q$ agrees
+with the original dimension. This changes it by
+$O(n^2\delta)$ in $2$-norm. The map $QJ$ now
+lies within this order of a unitary onto the new
+range by singular values, since
+$\|J^*QJ-I\|_2=O(n^2\delta)$. Transport back
+along that unitary. Larger errors in the
+abelian assertion can be absorbed by using any
+commuting family.
+\end{proof}
+
+Use $n$ pairs as above for the row index. A
+projection required to commute with every $Z_j$
+can be made block diagonal in the row index
+at cost $O_{\rm poly}(\delta)$ by deleting
+off-block entries and rounding at $1/2$.
+Indeed the squared norm deleted is at most the
+sum of squared commutator errors since two
+distinct rows differ on some bit. The
+idempotence defect then bounds the rounding
+error. All subsequent estimates on block
+diagonal operators use the average squared
+$2$-norm on the rows. Such a projection will
+represent a column of bits, each bit still a
+projection on the common multiplicity space.
+
+
+\paragraph{Column operations.}
+We list how tests are expressed by bounded
+degree, bounded length equations. Intermediate
+columns are new projections required to be
+block diagonal. Signs stand for twice a projection
+minus the identity.
+\begin{enumerate}
+\item A Boolean computation on commuting columns
+uses a projection per wire, with the usual
+equations for AND and NOT. Require pairwise
+commutation among the columns involved. In
+soundness estimates they can be rounded jointly
+by Lemma~\ref{l:pauli} within rows, still at
+cost $O_{\rm poly}(\delta)$ in the averaged
+$2$-norm. Inside a row this follows with the
+maximum pairwise error there, whose root mean
+square is bounded by the square root of the
+sum of the corresponding global squared errors.
+Include any constant and index bits as exact
+scalar inputs on each row. The rounded output
+agrees with the desired function of the rounded
+inputs except on a joint spectral set of mean
+trace $O_{\rm poly}(\delta^2)$. Indeed on a
+joint eigenvector with all gate equations
+satisfied the output is correct. Sum the
+squared gate errors to bound the exceptional
+trace. This permits unrestricted polynomial
+depth without a loss exponential in the depth.
+\item A permutation of rows by flipping a bit
+is conjugation by $X_j$. Adding $2^r$ modulo
+$N$ is also available at polynomial cost.
+For $j=n-1,\ldots,r$ in descending order flip
+bit $j$ conditional on all bits $r,\ldots,j-1$
+being one, numbering from the low bit.
+For the controlling index mask $A$ use part 1,
+and conjugate by $I-A+X_j A$, writing one new
+column for each step. In the ideal permutation
+the mask commutes with $X_j$. Replacing actual
+masks and flips by the ideal ones incurs
+$O_{\rm poly}(\delta)$ by bounded degree.
+Errors from repeated conjugations then just
+add because the ideal conjugations are isometric.
+Reverse shifts use the inverse order. A cyclic
+shift followed by an index mask implements any
+comparison with row $i+2^r$ omitting the wrap.
+\item Column lists of bits and three colours
+use the three colour projections individually,
+required to partition the identity. Equivalently
+we can use one-hot bits with the three sum and
+orthogonality tests. Within one such list require
+all bits to commute. A commuting rounding gives
+a joint partition by bit and colour strings.
+Correct invalid one-hot patterns arbitrarily,
+since their mean trace is $O_{\rm poly}(\delta^2)$
+by the sum test.
+\end{enumerate}
+
+
+The roundings here may be local to a given
+test. The following observation reconciles them.
+Two partitions $A_l,B_l$ indexed by bit strings
+satisfy
+\begin{equation}\label{e:joint}
+    \sum_l\|A_l-B_l\|_2^2
+       \le2\sum_j \|A^{(j)}-B^{(j)}\|_2^2
+\end{equation}
+where the superscript is the yes projection
+of that bit. Indeed on expanding both sides,
+the left is twice the sum of $\tau(A_l B_{l'})$
+over unequal pairs and the right counts each
+such pair with multiplicity twice its Hamming distance.
+In addition
+\[
+      \sum_l\|A_l-B_l\|_1
+            \le\left(2\sum_l\|A_l-B_l\|_2^2\right)^{1/2}
+\]
+by Cauchy--Schwarz since the sum of the normalized
+ranks of the differences is at most two.
+Thus two rowwise roundings of close bit columns
+give $O_{\rm poly}(\delta)$ mean total trace
+norm error on the full joint data. The same
+bounds apply after any permutation of rows.
+For any specified set of pairs of labels, the
+total overlap on these pairs changes by at most
+the sum of the total trace norm errors on the
+two partitions. To see this replace one partition
+at a time and sum the allowed entries on the
+opposite side into a projection.
+
+\section{Permutation witnesses and comparisons}
+
+Take rows numbered by all random tapes of the
+edge sampler, with one extra bit selecting either
+endpoint. A row's label is this endpoint, in
+binary. Use the Boolean computation tests to
+evaluate the label columns. Supply three colour
+columns and at each row test a partition.
+Require commutation of these colours and their
+own label columns. Test that the row and its
+partner with endpoint bit flipped have orthogonal
+projections in each common colour, using the
+flip conjugations of Section 3. In an approximate
+model the three-colour partitions $P_{i,a}$ after
+rounding obey
+\begin{equation}\label{e:edge}
+       \E_i\sum_a\tau(P_{i,a}P_{\bar i,a})
+                                  \le O_{\rm poly}(\delta^2)
+\end{equation}
+for the paired rows $i,\bar i$. Indeed the
+squared norms of the products give these
+overlaps. The initial packed label-colour
+partition at row $i$ can be taken to be exactly
+$\mathbf1_{q=q_i} P_{i,a}$ with $q_i$ its
+deterministic label. The computed label bits
+differ from these by $O_{\rm poly}(\delta)$
+in averaged $2$-norm by the Boolean argument.
+
+
+\paragraph{Routing.}
+Use $2n-1$ layers of pair switches, on the
+pairs differing at bit
+$0,1,\ldots,n-1,n-2,\ldots,0$ in that order.
+They can realize any permutation of the rows.
+Indeed a permutation gives a bipartite graph
+between the input and output pairs at the low
+bit, one edge for each row. Each vertex has
+degree two. Colour the edges alternately on
+its cycles, using the colour as intermediate
+low bit. The first and last layer can set and
+read that bit and each colour routes by induction
+on the other bits. One layer suffices when
+$n=1$.
+
+At a layer let primes indicate output columns
+and bars conjugation by the corresponding bit
+flip. Introduce one switch column $B$, requiring
+$B=\bar B$, and for each input bit or colour $A$
+require
+\begin{equation}\label{e:switch}
+               [B,A]=0,\qquad
+               A'=B A+(I-B)\bar A .
+\end{equation}
+Require the joint label-colour conditions
+at every layer. At no point must the colours
+in different rows commute.
+
+In any approximate model choose one joint
+rounding per layer, with the initial one as
+above. If $F_i(q,a)$ and $F'_i(q,a)$ are the
+corresponding input and output of one layer,
+then
+\begin{equation}\label{e:route}
+       \frac1N\sum_{q,a}
+       \left\|\sum_i F_i(q,a)-\sum_i F'_i(q,a)\right\|_1
+                                \le O_{\rm poly}(\delta).
+\end{equation}
+Here is why coherent switches cannot disturb
+the counts in this estimate. First choose
+identical switch projections in both rows of
+each pair by using the one in the lower row.
+The change has $O_{\rm poly}(\delta)$ averaged
+$2$-norm. For this comparison only, round each
+row's input joint bits and colours within the
+two ranges of that switch. Deleting the blocks
+between these ranges has the required error
+by the commutator test. Rounding at $1/2$,
+then using the commuting rounding in each range
+and correcting invalid colours, costs
+$O_{\rm poly}(\delta)$ as in Section 3.
+All estimates use the relative dimension
+weights of the two ranges in the row norm,
+so a range of small trace produces no loss.
+
+Use these auxiliary input partitions for an
+exact switch with the indicated projection.
+That is, keep both rows on its range and swap
+the two on its complementary range. These
+output partitions have the exact same total
+matrix for each label and colour as their
+inputs. By \eqref{e:switch} their individual
+bit and colour projections differ from the
+chosen output rounding by $O_{\rm poly}(\delta)$
+in averaged $2$-norm. Apply \eqref{e:joint} and
+the following trace norm estimate to both
+changes of partitions. This proves
+\eqref{e:route}. Thus between the initial and
+final layers the same inequality holds by
+summing, incurring only a polynomial factor.
+
+
+\paragraph{Comparison.}
+For each $0\le r<n$ use the final columns
+and the copy obtained by the permutation reading
+row $i+2^r$ modulo $N$ at $i$. Compare the two
+labels by a Boolean circuit to produce the
+greater-than and equality bits, both masked
+to zero if the pair wraps. Require the former
+to vanish. Require the equality bit times the
+difference of the two affirmative colour bits
+to vanish for each colour. Impose commutation
+among the two sets of label bits and comparison
+wires, and between each such projection and
+each colour on either side. These are again
+polynomially many bounded equations.
+
+To check these tests locally, jointly round
+the commuting label and comparison wires.
+Compute the exact masked comparison on the
+rounded labels. The change stays within
+$O_{\rm poly}(\delta)$ by the Boolean argument.
+Round the two sets of colours independently
+inside the resulting joint spectral blocks.
+Indeed deleting off-block entries here costs
+$O_{\rm poly}(\delta)$ by the individual
+commutation estimates and the same differing-bit
+bound as in Section 3. Inside each block then
+repair the three outcomes to a partition by
+rounding, compression and rounding again.
+This preserves $O_{\rm poly}(\delta)$ error
+in averaged $2$-norm by using the dimension
+weights of the blocks. We can now evaluate the
+bad overlap on these local roundings. It is
+the mean trace of the masked greater-than bit
+plus, on the masked equality blocks, half
+the sum of the squared $2$-norms of the
+differences of corresponding colours. This
+identity uses only that each colour list sums
+to the identity, even for noncommuting lists.
+Both contributions are $O_{\rm poly}(\delta^2)$
+by the tests. By \eqref{e:joint} and the
+trace comparison following it the mean bad
+overlap on the previously fixed final partitions
+is therefore $O_{\rm poly}(\delta)$ for this
+dyadic displacement.
+
+\paragraph{Recovering a colouring.}
+Use the actual multiplicities $N_q$ of the
+labels in the initial rows. By \eqref{e:route}
+and the comparisons the defect \eqref{e:def}
+of the final rows is $O_{\rm poly}(\delta)$.
+Apply Lemma~\ref{l:sort} and \eqref{e:route}
+once more to obtain a three-colour partition
+$P_{q,a}$ per vertex with
+\[
+       \frac1N\sum_{q,a}
+       \left\|\sum_{i:q_i=q} P_{i,a}-N_qP_{q,a}\right\|_1
+                   \le O_{\rm poly}(\delta^{1/4}).
+\]
+Pairing with $I-P_{q,a}$ and summing gives
+\[
+       \E_i\sum_a\|P_{i,a}-P_{q_i,a}\|_2^2
+                   \le O_{\rm poly}(\delta^{1/4})
+\]
+by the formula for the sum of squared differences
+between two partitions. Substitute into
+\eqref{e:edge} using the squared three-term
+inequality on the products. This proves
+$\Delta(C)\le O_{\rm poly}(\delta^{1/4})$.
+
+Conversely any colouring of the original labels
+gives a model of all tests using a row factor and
+that colouring on the other factor. Sort the
+rows by label, routing them by the permitted
+permutation. Use deterministic labels, switch
+bits and comparison wires. Equal labels have
+the same measurement, and the only defects are
+in the original edge tests, whose sum of squared
+$2$-norms is the colouring error. Thus the
+polynomial tests have defect infimum zero if
+$\Delta(C)=0$.
+
+
+\section{Conversion and consequences}
+
+\begin{proof}[Completion of Theorem~\ref{t:main}]
+The number of bit pairs and columns is polynomial
+in $|C|$. There are $2n-1$ switch layers and
+$n$ comparisons of polynomial size. Commutations,
+label computations, masks and all other
+conditions are bounded-length equations, with
+a fixed finite coefficient set, on projections
+by substitution of $2P-I$ for signs. The
+description is computable in polynomial time.
+
+Convert by the projection construction of
+\cite[Lemmas 4 and 5]{D}. For precision about
+the error dependence, use the version in
+\cite[Section 5]{Clock}, including explicit
+conflicts imposing the support of the two
+graph projections of every symbol. For a
+list of $s$ equations of bounded length the
+number of added symbols, multiplier triangles
+and rows is $O(s)$ after including unused
+generators in $s$. There is no need for words
+of length growing with $s$. The affine row
+lengths after clearing denominators are
+bounded by a constant. Therefore a constant
+number of auxiliary Pauli pairs suffices to
+impose the rows via signed sums and the
+extra support projections of \cite[Lemma 5]{D}.
+Use separate three-outcome questions for
+the named projections, with one outcome
+forced zero. Longer partitions and commuting
+products use binary subdivisions there.
+The sizes of all these local lists are bounded
+and the total size is polynomial.
+
+Suppose the resulting tracial loss is $l$.
+Each forbidden product has $2$-norm at most
+$\sqrt{m l}$ where $m$ is the number of
+forbidden pairs. Any containments or
+identifications imposed through orthogonality
+to the other outcomes have errors of this order
+by summing the at most three products. The
+conversion then gives the original variables
+with $2$-norm equation errors $O(\sqrt{ml})$.
+Here is the uniformity in this use of the
+conversion. In the signed-sum argument the
+$2^k$ cells, products and interchanges for one
+row use only a constant number $k$ of bits.
+The approximate affine equations follow
+separately, each with a fixed error factor.
+The single common three-corner partition can
+be adjusted to equal ranks by the common
+identity symbol alone. After polar rounding of
+each off-diagonal block the multiplication
+estimates involve one triangle at a time.
+Identify the three placements by the identity
+triples, and evaluate each input word by its
+own bounded number of prefixes. This proves
+the asserted order independently of how many
+rows share a variable. The estimates are precisely
+those of \cite[Section 5]{Clock} without the
+payment variable. Equation errors in the matrix
+of adjusted size use its normalized trace.
+
+Conversely, exact relations in a tracial
+ultraproduct give exact converted tests there
+after finite amplification, by the same
+projection construction. Thus arbitrarily
+small equation errors suffice for zero infimum
+loss. Indeed take the ultraproduct and lift
+the final three-outcome partitions individually,
+rounding the first outcome, compressing and
+rounding the second in its complement and using
+the remainder for the third.
+Combining with Section 4 gives the result,
+for example with $c=1/8$. If any smallness
+condition used in the Pauli argument fails,
+the same bound holds by increasing the polynomial
+since $\Delta(C)\le1$.
+\end{proof}
+
+
+\begin{corollary}
+An inverse polynomial gap between zero and
+positive tracial three-colouring error on an
+explicit graph suffices for RE-hardness under
+polynomial-time reductions. The same holds
+for distinguishing value one from value at
+most one minus an inverse polynomial for
+explicit synchronous three-answer games with
+uniform independent questions, even allowing
+unrestricted finite tensor strategies.
+\end{corollary}
+\begin{proof}
+Turn the projection test into a synchronous
+game with the indicated three answers and
+uniform independent questions. Pad smaller
+measurements by zero outcomes, enforced by
+forbidden pairs. One may require agreement
+alone at identical questions by replacing each
+forbidden self-pair with conflicts against all
+answers of a fresh dummy question. Take the
+union of the forbidden pairs and their reversals.
+Only polynomial factors change in the tracial
+loss since each pair has probability at least
+the inverse squared question count, and the
+multiplicities are polynomial. This proves the
+claim for synchronous strategies, by the usual
+tracial description \cite[Section 2]{D}.
+If fewer than two questions occur, pad by
+dummy questions.
+
+For explicit graphs apply Harris
+\cite[Section 3, Theorems 4.4, 5.11 and 5.13]{H}.
+The associated graph has polynomial size and
+is given by explicit finite gluings. His
+first theorem transfers zero synchronous
+loss to zero infimum error on the uniform
+edge distribution. The converse bounds
+synchronous loss by a polynomial in the
+number of questions and two to the power
+of the answer count, times the square root
+of the graph error. The answer count is
+three here.
+
+For arbitrary tensor strategies a direct
+rounding also suffices. Use a pure state
+and dilate to projective measurements on both
+sides, padding and taking Schmidt coordinates.
+For each question write $A_i$ for Alice's
+projection at outcome $i$, $B_i$ for the
+transpose of Bob's, and $S$ for the nonnegative
+diagonal state matrix with $\Tr S^2=1$.
+Here $\Tr$ and Hilbert--Schmidt norm use
+ordinary trace. A game with $m$ questions
+and loss $l$ has
+\[
+    \|A_i S-S B_i\|_{\HS}\le m\sqrt l,\qquad
+    \|[A_i,S]\|_{\HS}\le\sqrt2\,m\sqrt l .
+\]
+Indeed disagreement on the event $i$ for
+equal questions is bounded by the first
+squared tolerance. Use the scalar inequality
+$|yu-xv|^2+|xu-yv|^2\ge(x-y)^2 |u|^2$
+for $x,y\ge0$ on entries and their adjoints.
+On a forbidden pair $i,j$,
+$\|A_i S B_j\|_{\HS}\le m\sqrt l$ by its
+probability, whence
+$\|A_i A_j S\|_{\HS}\le2m\sqrt l$.
+
+
+Compress to the spectral projections
+$P_t=\mathbf1_{\{S^2\ge t\}}$ with probability
+weight $\Tr(P_t)\,dt$. In the range with its
+normalized trace each idempotence, orthogonality
+or forbidden product defect has mean squared
+$2$-norm at most a polynomial in $m$ times
+$\sqrt l$. Indeed interposed projections cost
+commutators, and
+\[
+    \int\|[P_t,A_i]\|_{\HS}^2\,dt
+       \le 2\|[S,A_i]\|_{\HS},\qquad
+    \int\|X P_t\|_{\HS}^2\,dt=\|XS\|_{\HS}^2
+\]
+by spectral expansion and Cauchy--Schwarz.
+Round each three-outcome measurement as
+above. The averaged squared errors have the
+same order, by the fixed-size rounding bound.
+Some threshold gives a matrix tracial strategy
+of loss at most a polynomial in $m$ times
+$\sqrt l$. Pure projective strategies suffice
+because one pure component has loss no larger
+than the original one and simultaneous local
+dilations are available for finitely many
+measurements by extending isometries.
+In reverse use maximally entangled strategies
+on any matrix tracial model, transposing
+measurements on one side. This proves the
+remaining claim.
+\end{proof}
+
+The gap obtained here depends on the size
+of the instance. The conversion does not
+address constant-gap hardness for the explicit
+problem.
+
+\paragraph{Checks.}
+The companion \path{check_sorting.py} checks
+dyadic displacements, the routing of small
+permutations and exact noncommuting projections
+in the overlap calculation. The polynomial
+bounds and computational hardness are theoretical.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{CM} E. Culf and K. Mastel,
+\emph{RE-completeness of entangled constraint
+satisfaction problems},
+\href{https://arxiv.org/abs/2410.21223v2}
+{arXiv:2410.21223v2}.
+\bibitem{D} A. Duman,
+\emph{Forced probabilities and computability
+on faces of synchronous quantum correlations},
+\href{https://hexagonmath.org/pdf/2612.04832v2}
+{Hexagon 2612.04832v2} (2026).
+\bibitem{H} S. J. Harris,
+\emph{Approximate quantum $3$-colorings of
+graphs and the quantum Max $3$-Cut problem},
+\href{https://arxiv.org/abs/2412.19405v1}
+{arXiv:2412.19405v1}.
+\bibitem{Clock} Companion \path{clock-payoffs.tex},
+Section 5, conversion with linear error estimates.
+\end{thebibliography}
+\end{document}

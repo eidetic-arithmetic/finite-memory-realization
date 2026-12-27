@@ -1,0 +1,115 @@
+\section{The exact incidence boundary}\label{sec:graph}
+
+Draw an arrow from sender $i$ to receiver $j$ if changing just
+that input can change that output on some letter. Specify a finite
+bipartite graph and a partition into nonempty sets $G_i$ of
+intended receivers as in Section~\ref{sec:model}. Call $i$ viable
+if it has an arrow to every member of $G_i$. A crossing arrow
+goes to a receiver of another sender.
+
+\begin{theorem}\label{thm:graph}
+Fix the graph and intended receivers. The following dichotomy
+holds, whether the arrows specify allowed dependencies or exact
+dependencies.
+\begin{enumerate}
+\item If a viable sender has an arrow to a receiver of another
+viable sender, the class realizes every left c.e.\ $z\in[0,1]$
+up to a computable integer translation, simultaneously for zero,
+vanishing maximal and vanishing average error.
+\item Otherwise the three sum capacities agree, with a uniformly
+computable formula.
+\end{enumerate}
+In particular the smallest example has two senders, two receivers,
+both direct arrows and just one crossing arrow.
+\end{theorem}
+
+\begin{proof}
+First suppose the crossing arrow exists, from $i$ to $j'\in G_j$.
+Use the table of Theorem~\ref{thm:one} on $i,j$, sending the
+first output to all of $G_i$ and the second to $j'$. Give any
+remaining receivers of $j$ its entire second input. Use constant
+outputs elsewhere. The chosen two receivers give the converse,
+and the codes above give the lower bound.
+
+Here are details for exact dependencies. Give each viable sender
+one further private input bit, repeated to all its intended
+receivers. Give every sender a separate dummy bit. At a receiver
+of a viable sender, append one bit equal to its intended private
+bit plus, modulo two, the dummy bits of all senders with crossing
+arrows to it. At every other receiver output the sum of the
+dummy bits on all incident arrows. Thus every required arrow
+is genuine. A nonviable sender has rate zero. Its missing
+receiver guesses an independent message and has success probability
+at most the reciprocal of its message count. Each viable sender
+gains at most one bit per use from the extra output, even when
+correlated with the original input. Indeed bound its block mutual
+information at the chosen receiver by the information from the
+original output and the number of appended bits. For $i,j$
+the former terms are bounded together by the original block sum
+bound, since the original outputs ignore the additional fields
+and the two inputs remain independent. For other viable senders
+the former terms vanish. Setting every dummy bit to zero and
+using all the private bits attains this integer increase with
+zero error.
+
+Now assume there is no such crossing. For any sufficiently reliable
+code every nonviable sender has just one message by the guessing
+bound. Its chosen input may vary with time. Write $S$ for the
+combined letter of these senders and $V$ for the set of viable
+senders. Each $j\in G_i$, $i\in V$, then sees a deterministic
+function $Y_j$ of $X_i,S$. The answer is
+\begin{equation}\label{eq:states}
+  \max_{P_S,\,(P_{X_i\mid S})_{i\in V}}\,
+       \sum_{i\in V}\min_{j\in G_i} H(Y_j\mid S).
+\end{equation}
+The parameter $S$ describes a fixed schedule of singleton
+codewords. It introduces no channel state. For the upper bound
+use Fano and entropy subadditivity, averaging the time marginals
+of each $X_i$ at occurrences of the same letter $S$ and using
+concavity. This works unchanged if some permitted dependencies
+are absent. For the lower bound approximate the maximizing
+distributions by types. Fix the common schedule. Independently
+for each $i$, restrict to the prescribed conditional input type
+given that schedule. Permutations of coordinates within each
+schedule letter act transitively on each induced conditional
+output type class. The greedy argument of
+Corollary~\ref{cor:counts} therefore gives zero-error rates up
+to the indicated minima in the limit.
+
+Finally optimize on rational grids for the finitely many
+simplexes. If the grid errors are at most $\rho$ in total
+variation, the joint errors for $(S,Y_j)$ are at most $2\rho$
+by coupling first $S$ and then the inputs. Use the entropy
+modulus in Proposition~\ref{prop:one} twice on
+$H(S,Y_j)-H(S)$ and sum over senders. This gives computable
+upper and lower bounds converging uniformly for the given
+alphabets.
+\end{proof}
+
+\subsection{When a projection loses no relevant information}
+
+There is a further computable case even at three arrows.
+For a two-user table $O_1=f(X)$, $O_2=g(X,Y)$ suppose that
+$f(x)=f(x')$ implies $g(x,y)=g(x',y)$ for every $y$.
+In particular this holds for injective $f$. This reduces to the
+clean link case of \cite[Proposition 2]{nair}, highlighted in
+\cite[Section 1.3]{peng}. Here is the direct argument for our
+deterministic model. Put $A=f(X)$,
+$B=g(X,Y)$. The average-error sum capacity is
+\[
+                \max_{P_A P_Y}\{H(B)+H(A\mid Y,B)\},
+\]
+where $A$ ranges over the image of $f$. Indeed on any block
+\[
+ H(A^n)+I(Y^n;B^n)
+       =H(B^n)+H(A^n\mid Y^n,B^n),
+\]
+by independence and determinism given $A^n,Y^n$. Both terms
+on the right are subadditive across coordinates. Any one-use
+distribution in the maximum lifts by choosing a preimage for
+each $A$. Proposition~\ref{prop:block} proves equality, and the
+same finite grid argument gives computability. Thus the ability
+to vary the interference while keeping one's own observation
+fixed is necessary here for noncomputable Shannon sum capacity.
+The graph dichotomy concerns which architectures permit an
+example, with no bound on the sizes of their finite alphabets.

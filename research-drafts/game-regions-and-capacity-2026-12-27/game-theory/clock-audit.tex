@@ -1,0 +1,623 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.96in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,allcolors=blue!55!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\aff}{\operatorname{aff}}
+\newcommand{\relint}{\operatorname{relint}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\ten}{\mathrm{ten}}
+\newcommand{\com}{\mathrm{com}}
+\newcommand{\dis}{\operatorname{dis}}
+\newcommand{\dist}{\operatorname{dist}}
+\setlength{\emergencystretch}{1.8em}
+\title{A fixed noncomputable game\\ \large A proof audit and a necessary condition on the reward}
+\author{Jason Gray mathematics programme}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We check the delayed-payment proof in the two companion papers
+against the source theorems. One symmetric deterministic binary game on independent
+uniform questions has tensor value of halting degree. Its value is unattained by
+normal spatial strategies. The dimension and pure-state entropy needed for
+vanishing error eventually exceed every computable budget. A general variation
+bound rules out using the uncorrected reward even with arbitrarily large fixed
+quadratic penalties. We give a second derivation of the weighted estimate and
+identify which of these conclusions already follow from public work of
+15 December 2026.
+\end{abstract}
+
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\ph}{\varphi}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\Id}{\mathbf1}
+\newcommand{\K}{\mathsf K}
+\section{The finding}
+
+\begin{theorem}\label{t:game}
+Theorem 1.1 of \cite{Game} holds, with tensor strategies meaning vector or
+density-operator strategies. The same construction with a reader for a given
+noncomputable c.e.\ set gives its degree, nonattainment and a strict commuting
+gap. The eventual lower bounds for the original game use a particular
+enumeration of the entire blank-input halting problem.
+\end{theorem}
+
+In one game the finite question sets, law and predicate are all fixed
+before the requested accuracy, with unrestricted measurements and dimension.
+A synchronous predicate tests equality on identical questions. Agreement of
+near optimizers is a conclusion. The clock produces an existence proof with
+finite construction instructions. It does not print a small numerical table.
+We checked the argument beginning at revision \texttt{ae811a065} of
+27 December and the subsequent attribution at \texttt{d4f197408}.
+The inverse and sign relations implicit in the word construction, the
+convention on states and the scope of the arbitrary-degree corollary are
+made explicit in the accompanying text.
+
+\paragraph{Priority.}
+The result about a single value has a direct earlier source.
+Theorem 1.1 of \cite{Values} gives \emph{every} left-c.e.\ real in $[0,1]$
+as an individual value, with this precise symmetric binary uniform rule
+and the equality test for positive values. The text following it singles out
+degree $\mathbf0'$. Proposition 10.1 treats all c.e.\ degrees and
+Proposition 12.1, including its disagreement estimate, gives normal spatial
+nonattainment for nonalgebraic values. The strict commuting gap for
+noncomputable values follows from the two semicomputability directions.
+Theorem 10.2 gives eventual domination for dimension, in fact a Busy Beaver
+comparison for random left-c.e.\ values. The entropy assertion for an example
+follows by the last truncation estimate below. These conclusions carry no
+claim of priority here. Theorem 1.1 of \cite{Four} even prescribes the four
+\emph{scalar} maxima for local, tensor, commuting and nonsignalling play,
+with more answers allowed.
+
+There is also overlap in the methods. Sections on weighted readout,
+Bell conversion and normalization in \cite{Values} already give
+quadratic control, a centered recursion and exact discretization.
+The route checked here uses individually computed tolerances, a delay
+before each payment on a single deterministic computation, and a backward
+equation for the discounted stream. Its value need only be a rational
+affine image of a sparse sum. We distinguish this proof from the
+prefix construction of \cite{Values}. We make no assertion of priority
+for any subroutine. Duman's Theorem 1 in \cite{Reader} optimizes on
+a fixed face, and Theorem 17 of \cite{Law} varies the product law.
+The last paragraph of that proof specifies its uniform scope.
+
+\section{Which rewards can a quadratic penalty protect?}\label{s:necessary}
+
+Use ordinary matrix trace $\Tr$, Hilbert--Schmidt norm $\|\cdot\|_2$,
+positive weight $S$ with $\Tr S^2=1$, and $\ph(X)=\Tr(S^2 X)$.
+A list of contractions $X_i$ has polynomial defects $B_j$ including
+adjoints. Put
+\[
+ d(S)^2=\sum_j\|B_j S\|_2^2+\sum_i\|[S,X_i]\|_2^2 .
+\]
+Write $\tau$ for normalized trace, $S_0=I/\sqrt{\Tr I}$,
+$d_0=d(S_0)$. The reward is the expectation of a bounded self-adjoint
+operator $A$ fixed by the tuple. The following test uses no clock.
+
+\begin{proposition}\label{p:tilt}
+Suppose $\ph(A)\le y+C d(S)^2$ for every $S$, with
+$\|A\|\le M$, $m$ generators, and $C\ge0$ independent of dimension.
+Then
+\[
+ \tau\big((A-\tau(A)I)^2\big)
+          \le C'(y-\tau(A)+2C d_0^2)
+\]
+for a constant depending only on $C,M,m$.
+In particular if tracial witnesses have $d_0\to0$ and
+$\tau(A)\to y$, then $\|A-yI\|_{2,\tau}\to0$.
+\end{proposition}
+\begin{proof}
+Let $B=A-\tau(A)I$, $v=\tau(B^2)$. Use
+$S=S_0(I+tB)/\sqrt{1+t^2v}$ and choose a fixed $t>0$ with
+$2Mt\le1/4$ and $4Cmt\le1/2$. After multiplying by
+$1+t^2v$, the gain over $\tau(A)$ is
+$2tv+t^2\tau(B^3)\ge(7/4)tv$. The defect part of the
+multiplied penalty is at most $(1+2Mt)^2 C d_0^2$, the
+commutators cost at most $4Cmt^2v$. Thus
+\[
+ \tfrac54tv\le (1+t^2v)(y-\tau(A))+\tfrac{25}{16}C d_0^2
+              \le(1+t^2v)(y-\tau(A)+2C d_0^2).
+\]
+Now $1+t^2v\le17/16$.
+\end{proof}
+
+The raw reward $O$ of \cite{Clock} is a projection, with tracial
+approximations of trace tending to $0<y<1$. Its variance tends to
+$y(1-y)>0$. No fixed penalty of the indicated kind works for it,
+even after adjoining more equations for which these tracial
+approximations still exist. The correction must change the
+\emph{operator} seen by an arbitrary state while keeping the right trace.
+
+\section{Where the machine obtains its accuracies}\label{s:reader}
+
+\paragraph{The external gap used.}
+Apply Culf--Mastel \cite[Definitions 3.3 and 4.11, Corollaries 4.16
+and 4.18, Theorem 8.7]{CM} to the assignment algebra for three-colour
+disequality. We use their RE-completeness theorem as a theorem.
+For a computable list of finite nonempty edge multisets the infimum of
+\[
+             \EE_{vw}\sum_{a=1}^3\tau(P_{va}P_{wa})
+\]
+over finite matrices is zero on halting and bigger than a fixed rational
+$\gamma>0$ on nonhalting. At each vertex the three projections partition
+the unit. Indeed resolve each order-three unitary spectrally and use
+$\tau((PQ)^*PQ)=\tau(PQ)$. No commutation between vertices is added.
+Passing to finite tracial direct sums cannot lower the infimum.
+Repeated constraints in the uniform list count with multiplicities.
+A loop rules out zero infimum. If needed replace such an instance by
+$K_4$ and decrease $\gamma$ below $1/9$, since
+$\sum_a\tau((\sum_v P_{va})^2)\ge16/3$ there, equal to four plus
+twelve times the error on the left side of this comparison.
+
+\paragraph{A common corner.}
+Here are the checks on \cite[Lemma 3, pp.~7--9]{Reader}.
+The digit string with digits $0,\ldots,6$ in base 16 lists the operations
+of moving an address, adding the current projection, testing a sum,
+clearing and restarting. Its positive code $\theta_e$ is dyadic.
+Leading zeros arrange $M\theta_e,L\theta_e\le1$ for $M$ times and
+$L$ addresses. In that lemma's notation take the trace of
+$U^*DU=D+\theta_e I-H$ with $0\le H\le R$ and then take the trace
+of $V^*BV=B+\theta_e I-K$ against $R$, using $VR=RV$, $0\le K\le E$.
+Thus $\tau(Q)\ge\theta_e^2$ for $Q=RE=ER$. Each exact suffix
+has residual at most $6/15<1/2$, so it selects one digit on $R$.
+At time $t$ with address $i$ the translated reader projection restricted
+on the right to $R$ is $V^i S_{\rm read}V^{-i}R$. It preserves $R$
+and the translated projection also commutes with $E$ because
+$U,S_{\rm read}$ do. Compression to $Q$ therefore gives a single
+projection for every visit to that address. The accumulator stays
+between zero and $Q$ after compression, tests each required sum and
+forces forbidden pairs orthogonal. Conversely the cyclic registers of
+dimensions $M,L$ use the accumulator only on address-register index zero.
+This last restriction avoids imposing constraints on cyclic shifts of
+the game. At code zero both shifts can be the identity and only the
+zero-digit projection needs to be nonzero.
+
+Replace the parameter by a commuting positive contraction $T$.
+On halting, colourings with vanishing error give an exact solution in
+a tracial matrix ultraproduct, hence an exact reader there after
+amplification. Spectral rounding, clipping and polar decomposition lift
+the finitely many variables to their correct types. This gives
+arbitrarily accurate matrix readers at exactly $T=\theta_e I$.
+
+\paragraph{The quantifiers in the converse.}
+The exact extraction just checked holds in \emph{every} faithful tracial
+von Neumann algebra. Use the algorithm of \cite[Lemma 2.1]{Fixed}
+with $q=\theta_e^2$. Symmetrize output polynomials for the corner
+$Q$ and colours $F_{va}$ and take $C\ge1$ bounding their norms by
+coefficient sums. Ask that $\tau(Q)>3q/4$ and the average
+$\sum_a\Re\tau(F_{va}F_{wa})$ over edges be below
+$(\gamma/3)\tau(Q)$. Require the $2$-norm errors of idempotence,
+$QF=F$, same-vertex orthogonality and $\sum_a F_{va}=Q$ below
+$\lambda$. These tests are strict on exact solutions.
+Round $Q$ at $1/2$ at cost $2\lambda$. For $a=1,2$ compress to
+the remaining corner and round there, at total change $c_a\lambda$
+where
+\[
+ h_a=2(1+2C+\sum_{b<a}(1+C c_b)),\qquad
+ c_a=h_a+2(1+(2C+1)h_a),\qquad c_3=3+c_1+c_2.
+\]
+Indeed compression costs $h_a\lambda$ by bounding removed left and
+right factors separately, after which the square defect increases
+by at most $(2C+1)h_a\lambda$. The last colour takes the remainder.
+With $2\lambda\le q/4$ and
+$((1+C)\sum c_a+\gamma)\lambda<\gamma q/12$ the normalized
+corner error is below $\gamma/2$.
+
+At stage $r$ use bounded moments through length $2r$, adjoints,
+cyclicity, positive moment and contraction localizing matrices and
+positivity localizers on positive variables. Impose the equations,
+including all type equations and $T=\theta_e I$, to normalized $2$-norm
+$1/r$. Decide by real quantifier elimination if the strict tests
+hold throughout. Unboundedly many failed levels yield a diagonal
+limit retaining a closed failure. The tracial GNS representation has
+contractions by localization, a faithful trace on its von Neumann
+closure by the commuting right action, and the prescribed exact types.
+This contradicts exact extraction. Thus a computable tolerance
+$\eta_e\in(0,1)$ works for \emph{compressed} variables too, retaining
+contraction bounds and positivity. First searching only over matrix
+sizes for a universal rejection would give no such argument.
+No stage waits to learn if program $e$ halts.
+
+\section{Weighted soundness without a trace assumption}
+
+Set $\delta=d(S)$ with harmless constant changes under fixed repairs.
+All estimates below are independent of dimension. Constants in the
+local test depending on $e$ must be computable \emph{before} the
+discount base $b$ is chosen.
+
+\paragraph{Localizing the error.}
+Take $a_e=\eta_e/8$, $F=f(T)$ with the piecewise linear cutoff one
+within $a_e$ of $\theta_e$ and zero outside $2a_e$. Put
+$H=FS$, $D=(HH^*)^{1/2}$ and $u=\Tr D^2$. Entrywise in an eigenbasis
+the Hilbert--Schmidt commutator bound for a Lipschitz function costs
+its Lipschitz constant. Apply it to $[XS,F]$ using
+$[T,XS]=[T,X]S+X[T,S]$, and to $[S,F]$. This gives
+$\|[X,H]\|_2+\|[X,H^*]\|_2=O(\delta/a_e)$, using adjoints as well.
+Taking absolute value of the Hermitian dilation of $H$ gives this
+bound for $[X,D]$. Also $\|B_j D\|_2=\|B_j FS\|_2=O(\delta/a_e)$
+by moving $F$ past $S$. The order $FS$ ensures that the left support
+is inside the chosen spectral window of $T$.
+
+For $u>0$ cut at $P_z=\Id_{D^2\ge z}$, $z>0$, with probability density
+$\Tr(P_z)/u$. Integration in the eigenbasis of $D$ gives
+\[
+ \int\|[P_z,X]\|_2^2\,dz
+   =\sum_{i,j}|d_i^2-d_j^2|\,|X_{ij}|^2
+   \le 2\sqrt u\|[D,X]\|_2,\qquad
+ \int\|B_jP_z\|_2^2\,dz=\|B_jD\|_2^2.
+\]
+The inequality uses $|d_i-d_j|(d_i+d_j)$ and contraction on both
+sides. Move the inserted projections out of each compressed word.
+In normalized corner norms the root mean square of the list of
+errors is bounded by $K(w+\sqrt w)$,
+$w=\delta/(a_e\sqrt u)$, with $K\ge1$ computable from word lengths
+and absolute coefficient sums. The code error in operator norm is
+at most $2a_e$. Thus on nonhalting
+\[
+ \ph(\Id_{|T-\theta_e I|\le a_e})\le u\le C_e\delta^2,\qquad
+ C_e=a_e^{-2}(4K/\eta_e)^4 .
+\]
+Otherwise some cut passes all tests simultaneously. If $u=0$
+the conclusion is immediate. This argument controls the probability
+of a false signal quadratically even though an individual compression
+has a square-root error.
+
+\paragraph{Distribution and delay.}
+A single finite program computes $\theta_e,a_e,C_e$ in order and leaves
+at least $m_e$ steps between test $t_e$ and payment $s_e$, where
+\[
+  2^{-m_e}(1+C_e+a_e^{-2})\le2^{-e}.
+\]
+Use a separate preceding preparation step. The times increase strictly,
+the intervals are disjoint, and program constants so far are
+independent of $b$. Let $v_{s_e}=\Id_{e\in\K}$, $\K$ the halting set,
+with other $v_t=0$. These bits enter only the proof.
+
+Use exactly the two stack equations and update words of
+\cite[Section 3]{Game}. For transitions put $W_j=V_jP_j$ with
+unitaries $V_j$ and a domain partition $P_1,\ldots,P_b$.
+An approximate partition can first be repaired in fixed length by
+compression and rounding, as for colours above. In the norm
+$\|XS\|_2$ products of fixed length preserve first-order errors,
+since one can move $S$ through each right factor with cost $O(\delta)$.
+For a self-adjoint change its commutator costs at most twice its
+weighted norm. Define
+\[
+ \cP X=b^{-1}\sum_j W_jXW_j^*,\quad E_t=\cP^t(I-\cP I),
+ \qquad |X|_t=\|XS E_t^{1/2}\|_2 .
+\]
+Then $0\le\cP I\le I$ and $\Tr\cP X=\Tr X/b$. Hence
+$\sum E_t=I$, $\sum|X|_t^2=\|XS\|_2^2$. No range agreement or
+orthogonality of these effects is required. For bounded $D_t$,
+\[
+ b|D_t|_{t+1}^2=\sum_j\|D_tS W_jE_t^{1/2}\|_2^2,\qquad
+ \sum_{j,t}\|D_t[S,W_j]E_t^{1/2}\|_2^2=O(\delta^2).
+\]
+
+For clarity, let $d_t$ be the sum of squared register errors at
+time $t$ against the ideal scalar configuration. For a stack
+$cZ=\sum iJ_i+R$, $0\le R\le I/2$, a wrong top digit $i$ is separated
+by at least $1/2$ from $cz_t$ throughout $[i,i+1/2]$. Left multiplication
+by $J_i$, static commutation and the other static defects therefore
+bound $|J_i|_t$ by a constant times $\sqrt{d_t+u_t}$, where $u_t$
+is the squared static error list. Recover the correct digit by
+the sum and the remainder by the stack equation. Replacing factors
+from the right by scalars bounds the squared update error by
+$C_0(d_t+u_t)$ independently of $b$. Initial conditions hold on
+each range complement, so $d_0=O(\delta^2)$ after commuting $S$.
+Moving $S$ in the preceding display, using the transition equation
+and the update, gives
+\[
+ d_{t+1}\le(3C_0/b)(d_t+u_t)+r_t,\qquad
+ \sum_t(u_t+r_t)=O(\delta^2)
+\]
+using $\sum W_j^*W_j=I$. Now choose $b>\max(7,6C_0)$.
+The whole squared error list is summable with sum $O(\delta^2)$.
+
+For the signal projection $A$ use $TA\Phi=A\Phi B$ at the test
+flag $\Phi$, with $B$ the dyadic register. Thus
+$|(T-\theta_e I)A|_{t_e}=O(\delta)$. For the window $J$ above,
+$\|JAS E_{t_e}^{1/2}\|_2\le\|JS\|_2+\|[A,S]\|_2$. On its complement
+divide by $a_e$. Therefore on nonhalting
+$p_{t_e}=|A|_{t_e}^2\le C(1+C_e+a_e^{-2})\delta^2$.
+Until payment, $(AW_j-W_jA)(I-\Theta)=0$ with ideal preparation
+flag $\Theta=0$. The same three-term bound gives
+$p_{t+1}\le(3/b)p_t+r'_t$ with $\sum r'_t=O(\delta^2)$ over
+these intervals. Since $3/b<1/2$, the delays and disjointness give
+$\sum_{e\notin\K}p_{s_e}=O(\delta^2)$. Finally $O=A\Psi$ for
+the payment flag $\Psi$ to the same accuracy, with $O$ an actual
+projection. Hence
+\[
+ \sum_{v_t=0}|O|_t^2=O(\delta^2),\qquad
+ m=\sum_{v_t=1}|I-O|_t^2,\qquad
+ \ph(O)\le\ph(R_*)-m+O(\delta^2),\quad R_*=\sum v_tE_t .
+\]
+Indeed $|O|_t^2+|I-O|_t^2=\ph(E_t)$, with no commutation needed.
+
+\paragraph{The backward equation.}
+Write $h_t=\sum_{i\ge0}b^{-i}v_{t+i}$, $y=(1-b^{-1})h_0$,
+$g_t=h_{t+1}-h_0$, $G_*=\sum g_t E_t$, $\cD=\cP-b^{-1}{\rm Id}$.
+Then
+\[
+           \cD G_*=R_*-yI .
+\]
+The coefficients are $g_{t-1}-g_t/b=v_t-y$ for $t>0$ and
+$-g_0/b=v_0-y$ at the root. In finite dimension the trace tail
+gives norm convergence. Use variables $0\le H,H_0\le2I$ with
+\begin{gather*}
+ H=O+b^{-1}\sum W_j^*HW_j,\qquad (H_0-H)(I-W_jW_j^*)=0,\\
+ H_0W_j=W_jH_0,\qquad G=b(H-O)-H_0,\qquad [G,P_j]=0.
+\end{gather*}
+These equations contain no unknown coefficients. Here is a norm
+estimate on the entire time sequence. In the Hilbert direct sum
+over times with seminorms $|\cdot|_t$, the operation
+$X_{t+1}\mapsto b^{-1}\sum W_j^*X_{t+1}W_j$ has norm bound
+$b^{-1/2}$ plus additive $O(\delta)$ on uniformly bounded sequences.
+Indeed the $W_j^*$ have orthogonal ranges. Drop the left contractions
+after squaring, move $S$ on the right and use the transport identity.
+Consequently
+\[
+ (1-b^{-1/2})\Big(\sum |H-h_t I|_t^2\Big)^{1/2}
+       \le \sqrt m+O(\delta).
+\]
+The copy equation at time zero and forward transport, now with
+identity update, give the same order for the errors of $H_0$ against
+$h_0$. Hence $\sum |G-g_t I|_t^2=O(m+\delta^2)$.
+Multiply the block row of these errors $(G-g_t I)S E_t^{1/2}$
+by the column of $E_t^{1/2}$. The column is an isometry. The resulting
+operator $GS-SG_*$ has Hilbert--Schmidt norm $O(\sqrt m+\delta)$.
+Taking adjoints and using $[S,G]$ gives
+$\|(G-G_*)S\|_2=O(\sqrt m+\delta)$.
+
+For self-adjoint $X$, expand
+$b\ph(\cD X)=\sum\Tr(W_j^*[S^2,W_j]X)$, using the domain partition.
+Splitting $[S^2,W_j]$ at the two factors of $S$ and commuting once
+more when necessary gives
+\[
+ |\ph(\cD X)|\le C\delta\|XS\|_2+C\delta^2\|X\|.
+\]
+Apply this to $G-G_*$. The product $C\delta\sqrt m$ consumes at
+most $m/2+C^2\delta^2/2$, proving
+\[
+                \ph(O-\cD G)\le y-m/2+O(\delta^2).
+\]
+The estimate is valid even if many true payments are deliberately
+missed. For scalar $S$ the correction has trace zero.
+
+\section{From the operator to a single finite predicate}\label{s:predicate}
+
+There are three points at which first-order errors could still
+enter the value.
+
+\paragraph{Representing the correction.}
+For $P,Q$ projections with $\|(P-Q)S\|_2,\|[S,P]\|_2,\|[S,Q]\|_2
+=O(\delta)$, the absolute diagonal blocks of $P-Q$ relative to $P$
+sum to $(P-Q)^2$. An off-diagonal $B=PB(I-P)$ with
+$\|BS\|_2+\|SB\|_2=O(\delta)$ has expectation $O(\delta^2)$
+by moving $P$ past $S$ in $\Tr(SBS)$ on each side.
+Thus the two projections have expectations differing quadratically.
+
+Require $B_j=\sum c_i L_{ji}=P_jGP_j$ and $N_{ji}=V_jL_{ji}V_j^*$
+using projections and fixed rational coefficients. For the tracial
+witnesses this representation is available after amplification.
+For $z\in[0,1]$ rational use the shift $U$ on a denominator,
+$D[k]=\{kz\}$ and $A[k]=\lfloor(k+1)z\rfloor-\lfloor kz\rfloor$.
+Then $zI=A+U^*DU-D$. The difference of the projections
+\[
+ \tfrac12\begin{pmatrix} I\pm D&\sqrt{I-D^2}\\
+                  \sqrt{I-D^2}&I\mp D\end{pmatrix}
+\]
+is $\operatorname{diag}(D,-D)$. Subtract it from its conjugate by
+$\operatorname{diag}(U,I)$ in the indicated direction and add the
+swapped copy. Scaling a fixed bounded interval and taking direct sums
+now approximates arbitrary diagonal entries by the same coefficient list.
+
+The preceding comparison replaces $N_{ji}$ in expectation.
+The conjugation difference of $B_j-P_jGP_j$ costs $O(\delta^2)$
+by the commutator expansion with $V_j$. The off-diagonal blocks
+of $G$ have expectation $O(\delta^2)$ by $[G,P_j]$. Thus
+\[
+ \ph(O)-b^{-1}\sum_{j,i}c_i\ph(N_{ji}-L_{ji})
+       =\ph(O-\cD G)+O(\delta^2).
+\]
+For existence take words of length $\ell$ in $b$ letters.
+$P_j$ selects last letter $j$ and $V_j$ rotates the last letter to
+the front after subtracting $j$ modulo $b$. Put time equal to the
+number of initial zeros, including time $\ell$ on the all-zero word.
+All but that word advance by one step. Put the true signal after each
+preparation, use the appropriate finite reader only at positive tests
+and the idle solution elsewhere, and take $H=h_t I$ at time $t$,
+$H_0=h_0 I$. Use common auxiliary multiples with errors $1/\ell$.
+The exceptional mass is $b^{-\ell}$ and the correction vanishes
+in trace by exact conjugation. Hence the reward tends to $y$.
+These witnesses may depend on true halting bits.
+
+\paragraph{Word equations and reading projections.}
+Write projections as $(I+u)/2$ for signs and positive contractions as
+$(2I+u+u^*)/4$. Use the multiplication construction of Douglas and
+Mghirbi as in \cite[Lemma 4]{Reader}. Give each product a name.
+Require all inverse and sign products as well. For example, omitting
+the inverse equations would allow the formal word $u^{-1}u$ to
+evaluate to $-I$ with $u=I$ and the separate inverse letter $-I$.
+On three corners use, for each pair, $E=e_i+e_j$, $D=e_i-e_j$,
+$T=2P-E$ and $(3T+4D)/5=2F-E$, with $P,F$ explicitly supported
+by conflicts. Squaring gives $T^2\simeq E$ and $TD+DT\simeq0$,
+where $\simeq$ costs $O(\delta)$ in weighted norm for a fixed
+list of almost commuting-with-$S$ words. The off-diagonal block is
+approximately unitary between the corners. Pad to equal ranks with
+zero weight and use the polar unitary. The scalar inequality
+$(s-1)^2\le(s^2-1)^2$ on singular values works on both sides,
+so both weighted errors and the commutator stay small.
+The $(1,3)$ block of idempotence for
+$(I+T_{12}(u)+T_{23}(v)+T_{13}(w))/3$ enforces $uv=w$.
+The unit triangle and placement triangles identify all placements.
+Rounding signs by $\min(|z-1|,|z+1|)\le|z^2-1|$ on the unit circle
+then recovers all original types and equations on the three diagonal copies.
+
+For a rewarded projection $L$ on a pair of corners read both joint
+yes and joint no of the graphs of $I$ and $2L-I$ in that pair.
+Use actual four-cell partitions with the prescribed marginals.
+The two projections are close in weighted norm to
+$\frac12\left(\begin{smallmatrix}L&\pm L\\\pm L&L\end{smallmatrix}\right)$.
+Their expectations therefore have quadratic errors. Summing the
+two cancels off-diagonal terms, and half the sum over all pairs
+counts each corner once. Replacing state masses by equal weights
+is unnecessary. Conversely the exact construction works in the
+tracial ultraproduct of the witnesses and the new projections
+lift by spectral rounding.
+
+\paragraph{Two players and copies.}
+After pure decomposition and local dilation, use Schmidt bases with
+$P_i$ on the left and $Q_i$ the transposed right projections. Then
+$D_i=\|P_iS-SQ_i\|_2^2$ is disagreement and each commutator with $S$
+has squared norm at most $2D_i$. This follows entrywise by minimizing
+$|yu-xv|^2+|xu-yv|^2$ over $v$, giving at least
+$(x-y)^2|u|^2$ for $x,y\ge0$. Let $D=\sum D_i$.
+Test a real affine row $r$ by the cross inner product of $r(P)S$
+with $S r(Q)$. Twice its real part equals the sum of squared row
+norms less a difference norm squared bounded by $\|\mathrm{coeff}(r)\|_2^2D$.
+For a conflict use the symmetrized yes--yes probability.
+Twice that score differs from the sum of the two within-side
+real inner products by at most $D$ by polarization.
+For projections $A,B$ on either side, the diagonal contribution to
+$\Re\ph(AB)$ is $\|ABS\|_2^2$, and the remaining block costs at most
+$C\sqrt D(\|ABS\|_2+\sqrt D)$ by moving $B$ past $S$ as above.
+At least half the squared error survives up to $O(D)$, in either
+order. Thus the total test score dominates a positive multiple of
+both lists of squared errors less $C'D$. Penalize it by a fixed
+integer and then penalize $D$ by a sufficiently large fixed integer.
+The symmetric rational Bell score $f$ satisfies $f\le y-D$ and
+approaches $y$ on tracial synchronous strategies.
+
+Expand $f=c+\sum l_i(a_i+b_i)+\sum m_{ij}c_{ij}$ in the means
+and product means of signs, with $m$ symmetric. Take an integer
+$M$ greater than all absolute coefficients with
+$2(M-m_{ii})\ge1+4\sum_{j\ne i}|m_{ij}|$.
+Use the four rules of \cite[Section 6]{Game} on $N$ copies of
+each of $n$ questions plus a dummy. Between copies of the same
+base require equality, elsewhere test the required product sign
+or single sign on regular graphs of respective degrees
+$N|m_{ij}|/M$ and $N|l_i|/M$, accepting off the graphs.
+Choose $N$ clearing the denominators. Take reverse graphs by
+transposition. Write $W$ for the win rate and $B_0$ for the
+constant contribution of the rules after multiplication by
+$2M(n+1)^2$. Then exactly
+\begin{align*}
+ &2M(n+1)^2 W-B_0+c-\sum_i(M-m_{ii})-M\\
+ &\hspace{8mm}= f(\bar p)-2\sum_i(M-m_{ii})\bar D_i
+               -2M\bar D_{\rm dummy}+\mathcal E,\\
+ &\hspace{8mm}|\mathcal E|\le4\sum_i\bar D_i\sum_{j\ne i}|m_{ij}|.
+\end{align*}
+Bars average measurements independently within each base. Regularity
+cancels the centered linear terms. The two vector variances are at most
+$4\bar D_i,4\bar D_j$ since $\bar c_{ii}$ is the inner product of
+the two mean vectors in the realification. Cauchy--Schwarz gives
+$2(\bar D_i+\bar D_j)$ per edge average. This proves the error
+bound. The affine score has supremum $y$ by identical copies.
+Any optimizer in the closure has zero disagreement on \emph{all}
+pairs of copies of each base.
+
+\section{What can be recovered}\label{s:recover}
+
+The positive rational affine transform hides no digits. In
+$y=\sum_{e\in\K}w_e$, $w_e=(1-1/b)b^{-s_e}$, the tail after $e$
+is at most $w_e/(b-1)$. One can recover the bits successively.
+Conversely $\K$ computes the real. Testing the program waiting for
+entry into any prescribed c.e.\ set instead gives its degree.
+
+Each fixed finite maximum is a computable algebraic number by real
+quantifier elimination. A normal spatial strategy has the same
+supremum by finite-rank approximation. If it attained a noncomputable
+supremum, a pure component would attain it. After local dilation,
+$P_i S=S Q_i$ and its adjoint imply commutation with $S^2$.
+Every positive eigenvalue has finite multiplicity, so the table
+is a mixture of finite tables on these blocks. Attainment would
+force finite attainment. The normality hypothesis has content.
+For example take block diagonal measurements on sums of approximating
+spaces and a weak-star cluster point of the corresponding vector
+states on the tensor product operator algebra. This can give a
+singular state attaining the limit. In the commuting model, bounded
+moment matrices with cross commutation and no cyclicity give decreasing
+computable upper bounds exact in the limit by GNS. Thus equality with
+a noncomputable left-c.e.\ value is impossible.
+
+Finally let $f$ be any nondecreasing positive computable integer
+budget. Write $A$ for the slope from winning probabilities to the
+scale of $y$. Choose increasing computable $g(j)$ with
+$A2^{-g(j)}<w_j/4$. Compute the finite maximum at size $f(g(j+1))$
+in that scale and enumerate true weights until their partial sum
+exceeds it. This terminates by nonattainment. Let $T(j)$ bound the
+number of simulated steps of any tested program at that time.
+For $2^r\le j<2^{r+1}$ a program containing $r$ in $O(\log(r+2))$
+bits can compute the maximum of $T$ on this entire interval, run
+longer and halt. With the length enumeration its index is polynomial
+in $r$, eventually below $2^r$. Its missing weight is at least
+$w_j$. Thus every precision $g(j)\le k<g(j+1)$ eventually defeats
+$f(k)$.
+
+A pure strategy of entanglement entropy $H$ in nats loses Schmidt
+mass at most $H/\log d$ beyond the first $d$ coefficients.
+Trace distance after normalization bounds the score change by the
+square root of this mass. A computable entropy bound even on an
+infinite subsequence at precision $k$ would therefore give a
+computable dimension bound there at precision $k-1$, using e.g.\
+$d=2^{2\cdot4^k(\lceil H\rceil+1)}$ with an integer upper bound
+for the infimum in place of $\lceil H\rceil$. Any majorant computes
+the value by dimension search and hence computes $\K$. This concludes
+the proof of Theorem~\ref{t:game}. For the difference between degree
+and eventual domination see \cite{Rates}.
+
+\paragraph{Independent finite checks.}
+\path{clock_audit_check.py} uses exact rational computations including
+a clock whose time effects fail to commute, a periodic payment,
+the root boundary, localization by cuts, a state tilt and a
+counterexample to dropping inverse relations. These tests supplement
+the dimension-free arguments above.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{Game} \path{../separable/one-game.tex}, Sections 2--7.
+\bibitem{Clock} \path{../arithmetic/clock-payoffs.tex}, Sections 2--5.
+\bibitem{Fixed} \path{../separable/fixed-points.tex}, Lemma 2.1.
+See also \path{../arithmetic/schatten-audit.tex}, the external gap.
+\bibitem{Rates} \path{affordable-accuracy.tex}, Sections 1--2.
+\bibitem{CM} E. Culf and K. Mastel,
+\href{https://arxiv.org/abs/2410.21223v2}{RE-completeness of entangled
+constraint satisfaction problems}, arXiv:2410.21223v2.
+\bibitem{Reader} A. Duman,
+\href{https://hexagonmath.org/pdf/2612.04832v2}{Forced probabilities and
+computability on faces of synchronous quantum correlations},
+Hexagon 2612.04832v2.
+\bibitem{Law} A. Duman,
+\href{https://hexagonmath.org/pdf/2612.04833v2}{Exact complexity of
+quantum correlation membership on one rational quadratic curve},
+Hexagon 2612.04833v2.
+\bibitem{Values} \emph{The values of finite nonlocal games with independent
+uniform questions and binary answers}, public repository
+\texttt{devinokeefe/information-theory}, 15 December 2026,
+\href{https://github.com/devinokeefe/information-theory/commit/1aec2545366ec3b8e649400b77f8d8216b22c91b}{revision 1aec2545}.
+See in particular
+\href{https://github.com/devinokeefe/information-theory/blob/1aec2545366ec3b8e649400b77f8d8216b22c91b/papers/values-of-nonlocal-games/src/results.tex\#L51-L79}{the statement},
+\href{https://github.com/devinokeefe/information-theory/blob/1aec2545366ec3b8e649400b77f8d8216b22c91b/papers/values-of-nonlocal-games/src/consequences.tex\#L17-L105}{degrees and rates},
+and
+\href{https://github.com/devinokeefe/information-theory/blob/1aec2545366ec3b8e649400b77f8d8216b22c91b/papers/values-of-nonlocal-games/src/consequences.tex\#L502-L525}{nonattainment}.
+\bibitem{Four} \emph{Joint values of nonlocal games}, same repository and date,
+\href{https://github.com/devinokeefe/information-theory/blob/f027426738a75b87ba94372480d203f7fc124bed/papers/joint-values-of-nonlocal-games/src/results.tex\#L68-L80}{revision f0274267, Theorem 1.1}.
+\end{thebibliography}
+\end{document}

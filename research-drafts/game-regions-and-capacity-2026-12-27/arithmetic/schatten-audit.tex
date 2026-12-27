@@ -1,0 +1,1912 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\F}{\mathcal F}
+\newcommand{\dist}{\operatorname{dist}}
+\setlength{\emergencystretch}{2em}
+\title{How many rows do Schatten distances require?\\
+\large An audit of the colouring reduction and tensor amplification}
+\author{Jason Gray mathematics programme}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We reconstruct the reduction from tracial three-colouring to matrix size
+in Schatten metrics and check its subsequent tensor amplification. Both
+proofs survive. A quantitative transfer for bounded-outcome measurements
+recovers weighted pair statistics in expectation. We distinguish eventual
+domination from the absence of a computable bound and determine the least Turing degree of a majorant
+even for noncomputable exponents. The same hard configurations work
+simultaneously on compact exponent sets avoiding two. Below two,
+a weighted Gaussian argument gives side $O(\log n)$ at distortion
+$O_p((\log n)^{1-p/4}\sqrt{\log\log n})$. We check the two later
+fixed-cardinality constructions and give a separate proof of an
+exponential lower bound using three shifts and a dilation.
+We also specify every distance on one fixed rational quadratic
+curve of bounded-aspect metrics. Exact realization by finite nuclear
+norm matrices at rational parameters is recursively enumerable complete.
+Approximation at every accuracy on that curve is $\Pi^0_2$-complete.
+For aspect at most $(\log(2n))^{50}$ we locate a sharp transition:
+some fixed distortion admits a computable side bound for a bounded
+computable sequence $p(n)\ge1$ exactly when
+$|p(n)-2|\log\log(2n)$ stays bounded.
+\end{abstract}
+
+\section{The question and the audit}
+Use complex square matrices, unnormalized trace $\Tr$ and
+$\|A\|_p^p=\Tr |A|^p$ for $1\le p<\infty$. Write $\tr_d=\Tr/d$.
+The least \emph{side length} which receives every $n$-point subset of
+$S_p$ at distortion at most $D$ is $d_p(n,D)$. After rescaling, output
+distances must lie between the input distances and $D$ times those
+distances. We allow arbitrary maps of points. Even when the required
+side is huge, the translated image spans at most $n-1$ real dimensions.
+
+\begin{theorem}[Audited conclusions]\label{th:audit}
+For each fixed $1\le p<\infty$, $p\ne2$, and every fixed $D>1$,
+$d_p(n,D)$ is finite and eventually exceeds every total computable
+function of $n$. The lower bound holds for real positive semidefinite
+matrix sources of aspect ratio at most $(\log n)^{50}$. At some $D_p>1$
+the aspect ratio can be bounded independently of $n$, and for $p=1$ at
+that distortion one can use a common multiple of projections.
+
+The first lower bound holds for $D(n)\ge1$ if for each $j\ge1$ a
+computable threshold in $j$ ensures $D(n)^j\le\log n$ thereafter.
+Without this modulus, computable $D(n)=(\log n)^{o(1)}$ still precludes
+a computable upper bound. Allow $+\infty$ at distortion one.
+\end{theorem}
+
+Our starting texts are \path{schatten-size.tex} at \texttt{d2626d51f7}
+and \path{schatten-products.tex} at \texttt{68fe7ee702}. The respective
+source blobs at \texttt{212d5d9145} still begin \texttt{c45bc22422}
+and \texttt{5290f0f19e}. We found no missing analytic or computability
+hypothesis in either main theorem. The hard set is existential, so the
+proof need never print the unknown distances of a successful strategy.
+The distortion excess in the first paper depends on $p$. The second
+paper is essential to the claim about every fixed distortion.
+
+\paragraph{The external gap.}
+Use Culf--Mastel \cite[Definitions 3.3 and 4.11, Corollaries 4.16
+and 4.18, Theorem 8.7]{CM}, specifically the assignment algebra for
+disequality on three letters. There is a total computable conversion of
+machines $e$ into nonempty finite edge lists with a fixed rational
+$\gamma>0$. A measurement at a vertex $v$ is a triple of orthogonal
+projections $P_{va}$ summing to $I$, with zero projections allowed.
+For the uniform edge list set
+\[
+  L(P)=\E_{vw}\sum_{a=1}^3\tr_d(P_{va}P_{wa}).
+\]
+The infimum over finite matrices is zero on halting and exceeds $\gamma$
+on nonhalting. Indeed the order-three generators amount by spectral
+resolution to precisely these measurements. The squared tracial norm
+of a forbidden word $PQ$ is $\tr_d(QPQ)=\tr_d(PQ)$.
+No cross-vertex commutation is imposed. Finite-dimensional tracial
+states give convex combinations of matrix traces, preserving the
+infimum. Expand the sampler as in Corollary 4.18, retaining repetitions.
+Use the graph edges of Section 8.1 of that paper. If identification of
+variables produces a loop, it forces positive error and therefore rules
+out the zero-infimum case. Replace such an output by $K_4$.
+Indeed for $S_a=\sum_vP_{va}$ on $K_4$,
+$4+12 L=\sum_a\tr_d S_a^2\ge16/3$. Take $\gamma<1/9$ and below
+the external gap. We use the RE-completeness theorem as stated, without
+re-proving its verifier.
+
+\section{What the distances force}\label{sec:transfer}
+Allow any finite collection of measurements with at most $b$ outcomes
+each, and forbidden pairs of distinct labels. Include all pairs of
+different outcomes at a question. Use separate labels at different
+questions. Put $w_i\in[0,1]$ with $\sum_{i\text{ at }v}w_i=1$.
+The template has names $0,T,X_i,Y_i$. Prescribe the following powers
+of distances, where the origin has been translated to zero:
+\begin{align*}
+ \|T\|_p^p&=1,\quad
+ \|X_i\|_p^p=\|T-Y_i\|_p^p=w_i,\quad
+ \|Y_i\|_p^p=\|T-X_i\|_p^p=1-w_i,\\
+ \|X_i-Y_i\|_p^p&=1,\qquad
+ \|X_i-X_j\|_p^p=w_i+w_j\quad(i,j\text{ forbidden}).
+\end{align*}
+For $p>1$ add a midpoint $H$ at distance $1/2$ from
+$0,T,X_i,Y_i$. For $W=X_i,Y_i$ add a name $\bar W$ at distances
+$s_W,2s_W$ from $0,W$, with $s_W$ the prescribed norm of $W$.
+Prescribe $\|X_i-\bar Y_i\|_p^p=1$ and
+$\|X_i-\bar X_j\|_p^p=w_i+w_j$ for forbidden pairs.
+Extra names from the original can be retained.
+
+\begin{lemma}[Measurement recovery]\label{lem:recover}
+If all prescribed distances have absolute errors at most $\delta\le1$
+in side $d$, there are a common density $\sigma$ and projections $Q_i$
+on that space, after one left unitary, with
+\begin{align}
+ \|X_i-\sigma^{1/p}Q_i\|_p+\|Y_i-\sigma^{1/p}(I-Q_i)\|_p
+       +\|[Q_i,\sqrt{\sigma}]\|_2&\le C\delta^c,\label{eq:recovered}\\
+ |\Tr\sigma Q_i-w_i|+\|(\textstyle\sum_{j\text{ at }v}Q_j-I)
+                   \sqrt{\sigma}\|_2&\le C\delta^c,\notag\\
+ \|Q_iQ_j\sqrt{\sigma}\|_2&\le C\delta^c
+                  \quad(i,j\text{ forbidden}).\notag
+\end{align}
+There is a distribution on exact measurements $P$ in positive sides
+$k\le d$, using the same side for every question in a sample, with
+\begin{equation}\label{eq:stats}
+ \big|\E\tr_k(P_iP_j)-\Tr\sigma Q_iQ_j\big|\le C\delta^c
+ \quad\text{for all pairs},\qquad
+ \E\tr_k(P_iP_j)\le C\delta^c\quad\text{if forbidden}.
+\end{equation}
+Constants depend only on $p,b$. For $p>1$ they can be taken uniform
+on compact subintervals of $(1,2)$ or $(2,\infty)$.
+\end{lemma}
+
+\begin{proof}
+Call a quantity small if bounded by $C\delta^c$ for some $C,c>0$.
+Only boundedly many additions and positive powers will be used. Work
+at small $\delta$, since an increase of $C$ handles the rest. Use polar
+decomposition to make $T$ positive. Set $\sigma=T^p/\Tr T^p$.
+
+\paragraph{Disjointness for $p>1$.}
+Let $X,Y$ be bounded in $S_p$ and suppose the absolute gap between
+$\frac12(\|X+Y\|_p^p+\|X-Y\|_p^p)$ and $\|X\|_p^p+\|Y\|_p^p$
+is small. Set $A=X^*X$, $B=Y^*Y$, $r=p/2$. The first expression is
+at most $\Tr(A+B)^r$ for $r<1$ and at least that for $r>1$ by trace
+concavity or convexity. In two eigenbases put
+$w_{hl}=|\langle u_h,v_l\rangle|^2$ with eigenvalues $a_h,b_l$.
+For $r\ge2$, expanding $\Tr(A+B)^r$ as
+$\Tr A(A+B)^{r-1}+\Tr B(A+B)^{r-1}$, scalar Jensen and the tangent
+at the corresponding eigenvalue give excess over $\Tr(A^r+B^r)$ at least
+\[
+ (r-1)\sum_{hl}w_{hl}(a_h^{r-1}b_l+a_h b_l^{r-1})
+ \ \ge\ 2(r-1)\Tr A^{r/2}B^{r/2}.
+\]
+For $0<r<2$, $r\ne1$, integrate $F_t(x)=x/(t+x)$ for $r<1$,
+or $x/t-F_t(x)$ for $r>1$, against $t^{r-1}dt$.
+Each integral is a positive multiple of $x^r$ by substitution.
+Thus the signed gap (sum of powers minus power of sum below one,
+opposite above one) is a positive multiple of
+\[
+ \int_0^\infty t^{r-1}\Tr\big(F_t(A)+F_t(B)-F_t(A+B)\big)\,dt .
+\]
+For $R=(t+A)^{-1}$ the part with numerator $A$ is
+\[
+ \Tr ARB^{1/2}(I+B^{1/2}RB^{1/2})^{-1}B^{1/2}R
+ \ \ge\ \sum_{hl}w_{hl}\frac{t a_h}{(t+a_h)^2}
+                              \frac{b_l}{t+b_l},
+\]
+by the resolvent identity and $R\le I/t$. Add the interchanged term.
+For $m=\min(a_h,b_l)>0$ use the smaller eigenvalue in the first factor
+on $[m,2m]$, giving at least $2/27$ before weighting. This controls
+$\sum w_{hl}\min(a_h^r,b_l^r)$. Cauchy--Schwarz against the corresponding
+sum of maxima gives small $\Tr A^{r/2}B^{r/2}$. For uniformity as
+$r\uparrow2$ also use $t\ge M=\max(a_h,b_l)>0$, where the displayed
+product is at least $a_h b_l/(8t^2)$. Integration gives
+$a_h b_l M^{r-2}/(8(2-r))\ge m^r/(8(2-r))$ for $1<r<2$.
+The normalization for $r>1$ is the reciprocal of
+$\int_0^\infty t^{r-2}/(1+t)\,dt$, comparable to $2-r$ near two.
+
+For positive $C,D$ one has
+$\|\sqrt C-\sqrt D\|_2^2\le\|C-D\|_1$ by testing against the sign
+of $\sqrt C-\sqrt D$ and using diagonal entries in its eigenbasis.
+Consequently small affinity $\Tr\sqrt C\sqrt D$ implies separation,
+meaning small $\Tr (I-Q)C+\Tr QD$ with $Q=\id_{C-D>0}$.
+The converse follows by inserting $Q+(I-Q)$ and Hilbert--Schmidt
+Cauchy--Schwarz. Apply this to $|X|^p,|Y|^p$ and also to the adjoints.
+Discarding a projection $E$ of small $\Tr E|X|^p$ costs little:
+\[
+ \|XE\|_p^p\le\Tr E|X|^p\ (p\ge2),\qquad
+ \|XE\|_p\le\|X\|_p^{1-p/2}(\Tr E|X|^p)^{1/2}\ (p<2).
+\]
+These follow by Jensen in the compression eigenbasis and by factoring
+$|X|=|X|^{1-p/2}|X|^{p/2}$, respectively. Compress on both sides
+to obtain close matrices with exactly disjoint left and right supports.
+
+On bounded balls $X\mapsto |X|^p$ is H\"older into $S_1$ for $p>1$.
+Indeed for unit $X=U|X|$ the norming element $J_X=U|X|^{p-1}$ is unit
+in $S_{p'}$. Testing $(J_X+J_Y)/2$ on $X$ and using power-type
+uniform convexity gives a power bound on $\|J_X-J_Y\|_{p'}$.
+Use $|X|^p=J_X^*X$ and H\"older. To rescale, equalize the two radii
+to the larger first at cost at most their difference, treating zero
+separately. The uniform convexity constants on compact exponent intervals
+follow from the trace Clarkson inequalities for exponents $\ge2$ and
+Ball--Carlen--Lieb \cite{BCL} below two. Thus
+$\||X+Y|^p-|X|^p-|Y|^p\|_1$ is small by the disjoint compressions.
+
+\paragraph{A single density.}
+For $p>1$, uniform convexity puts each $\bar W$ close to $-W$
+and $H$ close to both $T/2$ and $(X_i+Y_i)/2$.
+Indeed vectors of norms at most $s+\delta$ with sum of norm
+at least $2s-\delta$ differ by $O((s+\delta)(\delta/(s+\delta))^{1/q})$
+for $q=\max(2,p)$, by the ball modulus. This treats small weights too.
+Disjointness applies to $X_i,Y_i$ and every forbidden pair $X_i,X_j$.
+Hence $A_i=|X_i|^p$, $B_i=|Y_i|^p$ add to $\sigma$ up to small
+trace norm error and are separated. So are $A_i,A_j$ for forbidden pairs.
+
+For $p=1$, if $W=X_i$ or $Y_i$, both $W$ and $T-W$ have small
+$\|V\|_1-\Re\Tr V$ since the sum of these two deficits is small.
+For $V=U|V|$ this controls $\|(U-I)|V|^{1/2}\|_2^2$ and thus
+$\|V-|V|\|_1$. Separation now follows from the prescribed differences
+by testing with the positive spectral projection of the difference of
+absolute values. To justify addition, let $D=|X_i|+|T-X_i|$,
+$E=|Y_i|+|T-Y_i|$. Both are close to $\sigma$.
+For a separator $Q$ of $A_i,B_i$,
+\begin{align*}
+ \Tr Q(D-A_i)+\Tr(I-Q)(E-B_i)
+  &=\Tr D-\Tr(A_i+B_i)+\Tr(I-Q)(E-D)\\
+  &\quad+\Tr(I-Q)A_i+\Tr QB_i
+\end{align*}
+is small. For bounded-trace positive $C$,
+$\|C-QCQ\|_1\le 2\sqrt{\Tr C\,\Tr(I-Q)C}$ by factoring through
+$\sqrt C$. Thus $D-A_i$ and $B_i$ concentrate on $I-Q$, where
+their compressions are close, proving the same addition statement.
+
+Choose one separator $Q_i$ for $A_i,B_i$. Then $\sigma$ is close in
+trace norm to $Q_i A_i Q_i+(I-Q_i)B_i(I-Q_i)$. The square-root bound
+implies both $\|Q_i\sqrt\sigma-\sqrt{A_i}\|_2$ and
+$\|[Q_i,\sqrt\sigma]\|_2$ are small. For $p>1$ the discarded-column
+bounds applied to $X_i(I-Q_i),Y_iQ_i$ and the recovered sum prove
+\eqref{eq:recovered}. For $p=1$ use positivity, concentration and
+$A_i+B_i$ close to $\sigma$. For a forbidden pair the affinity bound
+gives small $\Tr\sigma Q_iQ_j$. Commuting $Q_j$ through $\sigma$
+costs at most $2\|[Q_j,\sqrt\sigma]\|_2$ in trace norm, so
+$\Tr\sigma Q_jQ_iQ_j$ is small as well. Expand the completeness square
+at each question, using $\Tr\sigma Q_i$ close to $w_i$ and the bounded
+number of terms.
+
+\paragraph{Cut and round.}
+Set $F_t=\id_{\sigma\ge t}$, $k=\Tr F_t$ and sample $t>0$ with
+probability $k\,dt$. Write $|Z|_t=\|Z\|_2/\sqrt k$ at positive rank.
+In an eigenbasis with eigenvalues $\lambda_h$,
+\[
+ \int\|[Q_i,F_t]\|_2^2dt
+ =\sum_{hl}|\lambda_h-\lambda_l||Q_{i,hl}|^2
+ \le 2\|[Q_i,\sqrt\sigma]\|_2 .
+\]
+The factor two follows from Cauchy--Schwarz and $\Tr\sigma=1$.
+Also $\int\|UF_t\|_2^2dt=\|U\sqrt\sigma\|_2^2$. For $C_i=F_tQ_iF_t$,
+\[
+ |C_iC_j-F_tQ_iQ_jF_t|_t
+   \le |(I-F_t)Q_jF_t|_t\le |[Q_j,F_t]|_t .
+\]
+This controls idempotence by taking $i=j$. All idempotence,
+forbidden-product and completeness defects are small in root mean
+square of $|\cdot|_t$. There is no reciprocal minimum-rank loss.
+
+At each question round in order in the complement of prior choices,
+at spectral threshold $1/2$, taking the remainder last. If $P$ is the
+sum of prior choices, compression costs at most $2|PC_i|_t$,
+small by induction and within-question conflicts. Idempotence defect
+changes by at most three times this cost. Rounding a positive contraction
+costs at most twice its defect, by the scalar inequality. Completeness
+controls the final outcome. Thus each change is small in root mean
+square, with at most $b$ steps. For arbitrary pairs replace the rounded
+product first by $C_i C_j$ and then by $F_t Q_iQ_jF_t$ under the
+normalized trace, using $|\tr_k Z|\le |Z|_t$ on the corner.
+Integrating gives \eqref{eq:stats} since $\int F_t\,dt=\sigma$.
+\end{proof}
+
+\paragraph{The reverse construction.}
+For tracial measurements take $T=d^{-1/p}I$, $X_i=TP_i$,
+$Y_i=T-X_i$, $w_i=\tr_d P_i$, with genuine negatives and midpoint
+when used. Forbidden overlaps tending to zero suffice. In normalized
+Hilbert--Schmidt norm $(P\pm Q)^2$ is close to $P+Q$, itself close to
+idempotent, because $\|PQ\|_2^2/d=\tr_d(PQ)$. Telescope powers and
+approximate $x^{p/2}$ uniformly on $[0,4]$ by polynomials vanishing
+at zero to get the required distances. Realification doubles dimensions
+and traces, leaving the normalized calculation unchanged. Translate
+by $T$ for positivity when negatives occur. A finite list can have
+coincident names. To separate them or pad to any larger length $n$,
+append a diagonal block with a different unit vector at each name,
+scaled by $2^{-1/p}\tau$. Every distance increases by at most $\tau$,
+and becomes at least $\tau$. For $p=1$ first repeat the projections in
+direct sum to enlarge $d$, then give each name a disjoint block of
+$\lfloor d\tau/2\rfloor$ ones at the original scale $1/d$. This
+retains the common projection scale and gives separation $\ge\tau/2$
+for sufficiently large $d$.
+
+\section{Amplification and the quantifiers}\label{sec:amplify}
+In a halting instance, average the colouring over colour permutations
+by direct sum. All weights are now $1/3$, and each edge overlap can
+be made arbitrarily small because the list is fixed and finite. On
+the target side \eqref{eq:stats} bounds the \emph{expectation of the
+average} loss by $3C\delta^c$, independently of list length. Thus a
+single cut suffices for loss $\le\gamma/2$ once $\delta$ is small.
+There is no assertion of simultaneously small error on every edge.
+Choose rational $1<a<2$ so that distances in $[b_{ij},a b_{ij}]$
+work for all prescribed lengths $b_{ij}\in[1/4,4]$. A sufficiently
+small fixed padding scale and distortion excess work directly by
+absolute tolerance, giving the bounded-aspect assertion.
+
+\paragraph{Tensor separation.}
+Take $r+1$ names, adjoining isolated vertices if necessary so $r\ge4$,
+and $q$ prescribed pairs including all those from zero. Set $e_0=0$
+and $v_{ij}=(e_i-e_j)/b_{ij}$ in $\R^r$. For maps $L:\R^r\to S_p^d$
+the cone generated by $(\|Lv_{ij}\|_p^p)_{ij}$ is closed. Indeed the
+normalized slice with coordinate sum one comes from a compact set of
+maps by spanning, followed by a compact convex hull. Intersection with
+$[1,a^p]^q$ gives one realization in side $qd$ by conic Carath\'eodory
+and block sum. Otherwise separation gives coefficients $c$ nonpositive
+on the cone and $\sum c_+>a^p\sum c_-$. Both parts are nonzero since
+the directions are nonzero. Their normalized laws $\mu,\nu$ satisfy
+$\E_\nu\|Lv\|_p^p\ge a^p\E_\mu\|Lv\|_p^p$. Apply this successively
+in each slot of any linear map on the $m$-fold tensor product with
+target side $d$. Thus even a random such map with all expected powers
+on pure listed tensors in $[1,K_0^p]$ forces intersection if $a^m>K_0$.
+The side cost $q$ is paid just once.
+
+\paragraph{The nonlinear step.}
+Put $R=r^m$, $h=R^{-40}$, and use the grid of mesh $h$ in $[-1,1]^R$.
+The pure tensors of listed vectors are $u/\lambda$ with
+$u\in\{0,\pm1\}^R$, $\lambda=\prod b_{ij}\in[1/R,R]$.
+The underlying pairs are oriented once and include the positive axes.
+Suppose a map on this grid has distances on these lines between
+$|t|\lambda$ and $K|t|\lambda$ for displacement $tu$, $K\le R$.
+Translate to zero, extend by nearest grid rounding with translation
+invariant tie breaking inside the cube and zero outside. The resulting
+$f$ is bounded by $R^3$ and varies within the cube by at most
+$R^3(\|x-y\|_\infty+h)$, by coordinate paths. Convolve with a smooth
+product probability kernel of coordinate radius $b=R^{-9}$.
+The result $G$ differs from $f$ by at most $R^3(b+h)$ on the cube
+of radius $3/4$. Twice differentiating the kernel gives
+$\|\partial_u^2G\|_\infty\le C R^5 b^{-2}$ since at most $R^2$
+terms occur. On $Q=[-1/2,1/2]^R$ the secant at $s=R^{-30}$ gives
+$\|\partial_uG\|\le K\lambda+O(R^{-7})\le2K\lambda$.
+At $t=R^{-2}$ on the concentric cube of side $1-2t$ the secant norm
+is at least $\lambda-2R^3(b+h)/t\ge\lambda/2$. Both steps are mesh
+multiples. The smaller cube has volume at least $1/2$ for large $R$,
+and all translates along these latter segments stay in $Q$.
+Integrating the fundamental theorem of calculus gives
+$\int_Q\|\partial_uG\|\ge\lambda/4$. Therefore $4G'(x)$ at uniform
+$x\in Q$ works with $K_0=8K$ by Jensen.
+
+Conversely, send $e_i$ to the source points relative to zero and take
+the tensor power of this linear map. Singular value multiplication
+gives line factors in $[3/4,5/4]$ by taking the initial error sufficiently
+small for this $m$. No bound on that initial side is needed. The
+diameter is at most $3R^2$ by the axes. Pad to $n$ with separation
+$R^{-43}$ and translate to positivity. Prescribed nonzero line lengths
+are at least $R^{-41}$ before the factor, so factors $[1/2,2]$ suffice.
+Any distortion $D(n)$ embedding gives $K=4D(n)$ after rescaling.
+The aspect ratio is at most $4R^{45}$.
+
+\paragraph{Every sufficiently large cardinality.}
+For fixed $r$ take $m$ maximal with $R^2\le\lfloor\log_2 n\rfloor$.
+Then $(2R^{40}+1)^R\le n$, the asserted aspect bound holds, and
+$a^m>4096D(n)$ eventually. This also ensures $K\le R$.
+Indeed $m\ge(\log\log n)/(3\log r)$ beyond a computable threshold,
+so use $j>6\log r/\log a$ in the modulus. With only computability
+and the little-oh condition one can still find one working $n$ for
+each machine by dovetailing strict comparisons. A computable side bound
+would decide halting by testing for loss $\le\gamma/2$ in some side
+at most $q$ times the bound. This is a finite disjunction of real
+closed field sentences in real and imaginary entries, with rational
+data, independent of $p$.
+
+With a modulus take a strictly increasing computable $g(k)$ above
+all working thresholds for descriptions of length $\le k$. For a
+proposed total computable $f$ take its positive running maximum.
+Test the finite list at respective sides $q f(g(k+1))$.
+Every accepted machine halts. Run them to completion, recording the
+largest time $t(k)$, or zero if none. This is total computable.
+For every large $k$ a program of length $O(1)+O(\log k)\le k$ can
+compute $t(k)$ and delay longer before halting. It must have failed
+the test. Its construction works against $f(n)$ for \emph{each}
+$g(k)\le n<g(k+1)$. The same proof with direct padding and $q=1$
+as side multiplier proves the small-distortion assertion.
+Only rational slack constants are hardwired, even for noncomputable $p$.
+
+\paragraph{Promise problems.}
+For the small gap round up to a fixed fine rational grid, which preserves
+triangles by subadditivity. The positive separation bounds relative
+error. Enumerate all metric completions on this grid within a small
+absolute tolerance of fixed rational approximants to the finitely many
+prescriptions. For suitable rationals $1<D_1<D_2$, on halting some
+completion embeds at $D_1$, while on nonhalting none embeds at $D_2$.
+For the amplified version with computable $p,D(n)$, $D(n)\ge2$,
+round up at mesh $R^{-43}/(2n)$, using range $[R^{-43},5R^2]$.
+Approximate $\lambda$ within a factor two and admit line factors
+$[1/8,8]$ relative to this approximation. The rounded witness gives
+distortion $\le1+1/n$. Conversely $K=256D(n)$ suffices, covered by
+the margin above. In both problems run the finitely many tests in
+parallel. Accept on any yes and reject only on unanimous no. Off-promise
+divergence cannot prevent the correct answer. This is a list reduction.
+
+\paragraph{Finiteness and oracle cost.}\label{sec:oracle}
+Fix $p<\infty$. For $n\ge2$ normalize the diameter to one. For any
+$\eta>0$ there is a finite side approximating all such lists additively
+to $\eta$ by total boundedness of the distance cube and truncation of
+finitely many representative tuples. For computable $p$ and rational
+$\eta$ such a side can be obtained with the halting oracle. Enumerate
+normalized rational finite matrix tuples (normalize after choosing the
+entries), dense in the required distance lists. Keep a finite net by
+asking whether another enumerated list is strictly farther than
+$\eta/2$ in sup norm from those already kept. This is semidecidable,
+and packing gives termination.
+
+For a multiplicative target $D>1$ choose rationals $1<D'<D$ and
+$0<\rho<1$ with $(D'+\rho)/(1-\rho)<D$. Use induction on $n$.
+Among $1+\binom n2$ disjoint intervals $[s,Bs)$ with successive
+endpoints from $1,B^{-1},B^{-2},\ldots$ one is empty. Take
+$B>10(D'+1)/\rho$. Join pairs at distance $<s$. By the triangle
+inequality and the gap this is an equivalence relation. Distinct
+classes have separation at least $Bs$ and there are at least two.
+Approximate the representative distances with additive error
+$\eta<\rho B s_{\min}/4$ using the preceding bound for all cardinalities
+up to $n$. Center each class embedding at its representative on a
+separate block with factors $[1,D']$, by induction on smaller sizes.
+Cross distances change from the originals by at most
+$\eta+2s+2D's<\rho Bs$. This proves finiteness and gives an oracle
+majorant for computable $p$ with rational distortion input. Conversely
+any majorant at fixed $D>1$ computes halting by the preceding bounded
+test (enlarge $D$ to an integer first). Thus the least Turing degree
+of a majorant is exactly that of the halting set for computable $p$.
+This completes Theorem~\ref{th:audit}. At $p=2$ use the Euclidean
+span and at $p=\infty$ use diagonal distance coordinates, both exactly.
+
+\section{Uniformity in the exponent}\label{sec:uniform}
+The hard configuration can be chosen \emph{before} choosing the
+exponent, even if the exponent changes with cardinality.
+
+\begin{lemma}[Changing the exponent]\label{lem:mazur}
+Write $M_{p,q}(U|A|)=U|A|^{p/q}$ in polar decomposition. On the unit
+ball of $S_p$,
+\[
+ \left|\|M_{p,q}(A)-M_{p,q}(B)\|_q-\|A-B\|_p\right|
+ \le C_J |1/p-1/q|,\qquad p,q\in J\Subset(1,\infty).
+\]
+For $1\le p\le3/2$, $q=1$, the left side is at most $C(p-1)$ with
+an absolute constant. Both comparisons also hold for the inverse
+maps on the corresponding unit balls.
+\end{lemma}
+\begin{proof}
+For $A=U|A|$, $B=V|B|$ take the analytic difference
+$H(z)=U|A|^{pz}-V|B|^{pz}$ on $0<\Re z<1$, using zero on kernels.
+Its norm in $S_{1/\Re z}$ is at most two. At a real point $t$ choose
+a norming functional with matrix $W|D|^{1-t}$, $\Tr|D|=1$, using
+a unitary $W$. Then $\Tr |D|^{1-z} W^* H(z)$ is bounded by two on
+the strip by H\"older. The Cauchy estimate bounds its variation by
+$C_J|1/p-1/q|$ between the two real points. Norming at either end
+proves the claim in the interior.
+
+At the endpoint take $H=(A^*A+B^*B)^{1/2}$, so
+$\Tr H^p\le2$ by trace subadditivity as in Section~\ref{sec:transfer}.
+For $X=A,B,A-B$, factor to get
+\[
+ \|M_{p,1}(X)-XH^{p-1}\|_1
+ \le\|X\|_p^{p/2}
+    \big\||X|^{1-p/2}(|X|^{p-1}-H^{p-1})\big\|_2 .
+\]
+The square of the last norm is the sum over eigenbases of $|X|,H$
+with overlap weights, of $a^{2-p}(a^{p-1}-h^{p-1})^2$.
+For $h\ge a$ this is at most $C(p-1)^2h^p$, since
+$x^{2-p}\log^2 x$ is bounded uniformly on $0<x\le1$, $p\le3/2$.
+For $h<a$ with $h$ arbitrarily small the analogous estimate by
+$a^p$ alone would be false. Here $|X|^2\le2H^2$ supplies the
+missing control. For $0<h<a$ bound the summand by
+$C(p-1)^2 a^2 h^{p-2}$, using
+$\log^2(a/h)\le C(a/h)^{2-p}$. For a unit eigenvector of $H$
+at $h$, the weighted sum of $a^2$ is at most $2h^2$, including
+at zero. This proves the bound $O(p-1)$ on the trace norm.
+Subtract the three linear approximants and use
+$\|M_{p,1}(A-B)\|_1=\|A-B\|_p^p$ and
+$\sup_{0\le t\le2}|t^p-t|=O(p-1)$. The inverse assertions follow
+by bijectivity.
+\end{proof}
+
+\begin{theorem}[Simultaneous witnesses and bounds]\label{th:uniform}
+Let $J$ be a compact subset of $[1,\infty)\setminus\{2\}$.
+Under the effective growth hypothesis of Theorem~\ref{th:audit},
+for each computable $f$ and every sufficiently large $n$ one list
+of $n$ real positive semidefinite matrices defeats side $f(n)$ at
+distortion $D(n)$ simultaneously for every $p\in J$, with the same
+$(\log n)^{50}$ aspect bound in each metric. Conversely for every
+finite $P\ge1$ there is a single halting-oracle majorant for
+$d_p(n,1+\eps)$ for $1\le p\le P$, with integer $n$ and rational
+$\eps>0$ as inputs. For any fixed $p\ne2$ the least degree of a
+majorant at any fixed finite $D>1$ is therefore $\mathbf 0'$,
+whether or not either parameter is computable.
+\end{theorem}
+\begin{proof}
+Use all the names for $p>1$ also at one, where the extra distances
+may be ignored by the decoder. On compact intervals away from one
+and two Lemma~\ref{lem:recover} is uniform. For $p$ sufficiently
+near one, a putative small-error realization, translated at zero,
+lies in the ball of radius two. Divide by two, apply
+Lemma~\ref{lem:mazur} with $q=1$, and multiply back by two.
+The finite menu of lengths in the three-colour construction is
+continuous at one. Thus one rational $a>1$ works everywhere on $J$.
+
+Take the same real symmetrized projections with arbitrarily small
+conflicts for all exponents. In normalized trace the template errors
+are uniformly small by polynomial approximation for the compact
+family $x^{p/2}$ on $[0,4]$ and uniform continuity of the roots.
+Use the grid with \emph{unscaled} matrices and normalized trace
+on the tensor product. The side $d_0$ of the tensor matrices can be
+enlarged by repetitions. Append a block with $2^n$ diagonal positions
+indexed by bit strings, using the projection on bit $i$ at name $i$,
+times $R^{-43}$. Repeat that block so the differing rank lies between
+$d_0/2$ and $d_0$, possible by first enlarging $d_0$. With all trace
+norms computed using $\Tr/d_0$ the padding lengths are between
+$R^{-43}/2$ and $R^{-43}$ simultaneously. A common translation makes
+the list positive. This normalizing convention changes each metric
+by just one factor. Every side test, $g$ and the delayed program in
+Section~\ref{sec:amplify} now work independently of $p$. The larger
+constant in the aspect estimate is absorbed for large $n$.
+
+For the upper bound enlarge $P$ to an integer. Consider the space of
+pairs consisting of an exponent in $[1,P]$ and a distance list on a
+unit ball in that exponent. A dense enumeration uses rational exponents
+and rational matrices scaled into the unit ball. The same oracle packing
+argument gives a finite additive net in this product. Uniform transfer
+of its representatives to the desired exponent in the same sides
+follows from Lemma~\ref{lem:mazur}. Specifically choose a small rational
+$\rho>0$ so exponents within $2\rho$ of one can be compared via one,
+then use the interior estimate on $[1+\rho,P]$. The estimates provide
+computable choices by the elementary bounds in the proof, or by fixing
+integer upper bounds on the absolute constants and using the Cauchy
+radius $\frac12\min(1/P,\rho/(1+\rho))$. Translate diameter-one
+tuples at a point and use the cluster induction of
+Section~\ref{sec:amplify}. The last assertion uses a fixed rational
+distortion below $D$ for the upper bound and an integer above it for
+the lower bound.
+\end{proof}
+
+There is also an exact statement for variable computable distortions.
+For computable $p$ and computable real $D(n)>1$, the predicate
+$d_p(n,D(n))>d$ is computably enumerable. A witness may be sought
+among rational finite tuples by strict failure and density. After
+centering the image at one point and fixing the lower distance factor
+to one, all candidates lie in a computably bounded box. Minimize the
+maximum violation of the closed distance inequalities there by finite
+nets. Strictly positive minimum is semidecidable. Consequently the
+side function itself has degree at most $\mathbf 0'$. If
+$\liminf_{n\to\infty}\log D(n)/\log\log n=0$, its degree is exactly
+$\mathbf 0'$, since the strict working-size search of
+Section~\ref{sec:amplify} still terminates for each input. This
+liminf condition alone cannot imply eventual domination, as shown by
+alternating distortion two with distortion $n^2$ on even and odd sizes
+above two (use the general $O(\log n)$ Hilbert embedding).
+
+\section{A smaller computable range}\label{sec:upper}
+Here we improve on the general $O(\log n)$ upper bound quoted in the
+amplification paper. Write $L=\log(2n)$, $L_2=\log(2L)$.
+
+\begin{theorem}\label{th:upper}
+Every $n$-point subset of $S_p$ embeds into $S_p^{\lceil C L\rceil}$
+at distortion at most
+\[
+ \begin{cases}
+ C_p L^{\,1-p/4}\sqrt{L_2}, &1\le p<2,\\
+ C_p \sqrt{L}\,L_2, &2<p<\infty .
+ \end{cases}
+\]
+In particular the nuclear norm admits a computable side bound at
+distortion $O((\log n)^{3/4}\sqrt{\log\log n})$.
+\end{theorem}
+
+The second estimate is Naor--Ren \cite[Theorem 1.1 and Section 1.4]{NR}
+followed by Johnson--Lindenstrauss and the isometric first-row
+inclusion. Their extension to Schatten classes uses a Lipschitz map
+of the unit ball into Hilbert space with uniformly continuous inverse.
+For the first estimate that direction of Lipschitz continuity fails for
+the usual Mazur map. We give a weighted Gaussian argument for it.
+We use Naor--Ren \cite[Theorem 2.4, (2.13)]{NR} in the following form.
+If on every $m$-point subset and at every scale $\Delta>0$ there is
+a Hilbert-valued map of Lipschitz constant $O((\log(2m))^\theta)$
+separating every pair of distance at least $\Delta$ by at least
+$\Delta$, with fixed $1/2<\theta\le1$, then the entire space embeds
+in Hilbert space at distortion $O_\theta(L^\theta\sqrt{L_2})$,
+with the corresponding constant in the hypothesis. Scales exceeding
+the diameter impose no constraints.
+
+\begin{lemma}[A weighted Gaussian estimate]\label{lem:chain}
+Let $U$ be a metric space of at most $n$ points, $\pi$ nonnegative
+vertex weights, $g_x=\langle G,\Phi(x)\rangle$ with $G$ standard
+Gaussian on the real span of the indicated Hilbert vectors. Put
+$k=\lceil\sqrt{2\log(2n)}\rceil$. Suppose
+$\|\Phi(x)-\Phi(y)\|\le H$ whenever $d(x,y)\le ks$.
+For each realization form any sign-invariant subgraph of pairs
+$d(x,y)\le s$, $|g_x-g_y|>t>0$. One can delete vertices meeting
+all its edges with expected deleted weight at most
+$6H\pi(U)/t$.
+\end{lemma}
+\begin{proof}
+In a fixed edge order greedily match the lesser remaining endpoint
+weight, subtracting it at both ends. The saturated vertices cover
+every edge and have total weight at most twice the mass matched.
+Orient matched edges downwards in $g$, with masses $a_{xy}$.
+Since negating $G$ reverses directions and preserves all masses,
+the expected outgoing and incoming masses coincide at each $x$,
+say $b_x\le\pi_x$. For $0\le l\le k$ let
+\[
+ Z_{x,l}=\max_{d(x,z)\le ls}(g_x-g_z),\qquad m_{x,l}=\E Z_{x,l}.
+\]
+Each maximum is an $H$-Lipschitz function of $G$, so
+$\E|Z_{x,l}-m_{x,l}|\le H$ by Gaussian Poincar\'e. Also
+$m_{x,0}=0$ and $m_{x,k}\le H\sqrt{2\log n}$ by exponential moments.
+On each oriented edge $Z_{x,l+1}\ge t+Z_{y,l}$. Multiply by $a_{xy}$,
+sum and average. Replacing both random maxima by their means costs
+at most $2H\pi(U)$ by the pointwise capacities, despite dependence.
+Thus
+\[
+ t\,\E\sum a_{xy}\le 2H\pi(U)+\sum_x b_x(m_{x,l+1}-m_{x,l}).
+\]
+Sum over $l<k$ and divide by $k$ to finish.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:upper} for $p<2$]
+Write $\alpha=p/2$. It suffices to construct the one-scale map on
+an arbitrary set $X$ of $n$ points. Take
+\[
+ D=A L^{1-\alpha/2},\qquad r=\Delta/D,\qquad B=C_0 Lr ,
+\]
+where $C_0$ is a large absolute constant and $A$ will depend on $p$.
+Partition into clusters of diameter at most $B$ by choosing a
+uniform radius in $[B/4,B/2]$ and assigning each point to the first
+center covering it in a uniform permutation of $X$. Each $r$-ball
+is entirely in its point's cluster with probability $\ge0.99$.
+Indeed the first center within the radius plus $r$ must lie in the
+boundary annulus of width $2r$ for failure. The $i$th nearest center
+can be that first center with probability at most $1/i$ conditional
+on a radius including it, and the annulus condition costs at most
+$8r/B$. Summing gives failure probability at most
+$8r(1+\log n)/B$, at most $0.01$ for sufficiently large $C_0$.
+
+Fix any probability on pairs with $d(x,y)\ge\Delta$ and let $\pi$
+be its average endpoint law. Conditional on the partition, in each
+cluster $U$ with base point $u$ take
+$\Phi(x)=B M_{p,2}((x-u)/B)$.
+Ricard's theorem \cite{Ric} applied in both directions gives
+\[
+ c_p d(x,y)\le\|\Phi(x)-\Phi(y)\|_2
+              \le C_p B^{1-\alpha}d(x,y)^\alpha .
+\]
+Use the Gaussian process of Lemma~\ref{lem:chain}. Fix a small
+$\zeta>0$. Declare a pair bad if
+$|g_x-g_y|>D d(x,y)+\zeta\Delta$.
+For $j=0$ take distances at most $r$ and for $j\ge1$ distances
+in $(2^{j-1}r,2^jr]$. Apply the lemma to bad pairs in that class with
+\[
+ s=2^jr,\quad t=\min(\zeta,1/2)2^j\Delta,\quad
+ H=C_p B^{1-\alpha}(ks)^\alpha.
+\]
+The expected weight of the union of all deletions in $U$ is at most
+\[
+ C_{p,\zeta}\pi(U)\frac{L^{1-\alpha} L^{\alpha/2}}{D}
+                \sum_{j\ge0}2^{-j(1-\alpha)}
+ \le C'_{p,\zeta}\pi(U)/A .
+\]
+On the remaining set $V$ the function
+$h(x)=\min_{y\in V}(g_y+D d(x,y))$ on $U$ is $D$-Lipschitz and
+satisfies $g_x-\zeta\Delta\le h(x)\le g_x$ on $V$.
+Take $h=0$ if $V$ is empty.
+
+Use a separate Euclidean plane for each cluster, with map on it
+\[
+ f(x)=\Delta\min(1,d(x,X\setminus U)/r)
+       \big(\cos(h(x)/\Delta),\sin(h(x)/\Delta)\big)
+\]
+and all other coordinates zero, using infinite distance to the empty
+set. Each realization is $2D$-Lipschitz, including across clusters
+by the cutoff. For padded endpoints in different clusters the squared
+distance is $2\Delta^2$. In the same cluster, before deleting or
+altering $g$, the expected squared chord at padded endpoints is
+\[
+ 2\Delta^2\big(1-\exp(-\|\Phi(x)-\Phi(y)\|^2/(2\Delta^2))\big)
+ \ge c'_p\Delta^2
+\]
+for each tested pair. This expectation is conditional only on the
+partition. On surviving endpoints changing the phases costs at most
+$8\zeta\Delta^2$ in squared distance. On deleted pairs charge
+$4\Delta^2$ times their probability, which after averaging over the
+pair law and Gaussians is at most $2C'_{p,\zeta}/A$ for the probability
+factor. First choose $\zeta$ small then $A$ large. Padded pairs alone
+therefore give expected average squared distance at least
+$c''_p\Delta^2$.
+
+Finally the probability on pairs was arbitrary. The squared-distance
+vectors of anchored $2D$-Lipschitz maps into $\R^{2n}$ form a compact
+set. Finite-dimensional minimax on its convex hull gives a combination
+with this lower bound on every tested pair simultaneously. Realize
+it by orthogonal sum with square-root weights and rescale. This proves
+the hereditary hypothesis with $\theta=1-\alpha/2$. Apply (2.13),
+then Johnson--Lindenstrauss at constant distortion and the first-row
+inclusion as above.
+\end{proof}
+\section{The two later manuscripts}\label{sec:later}
+
+While this audit was in progress, \texttt{ca436809e} added
+\path{../separable/fixed-points.tex} and \path{single-metric.tex}.
+They pursue a different limit. In the first the number of points stays
+fixed and the finite source can vary with the accuracy. In the second
+even the source stays fixed, in the hyperfinite $\mathrm{II}_1$ factor.
+The latter ambient space must be specified. For example, a single finite
+matrix configuration gives a constant bound by its own side length.
+
+\begin{theorem}[Uniform fixed cardinality]\label{th:fixed}
+There is an absolute $N$ such that for every compact
+$J\subset[1,\infty)\setminus\{2\}$ and every total computable $f$,
+for every sufficiently large $k$ a single list of $N$ real positive
+matrices defeats side $f(k)$ at distortion $1+2^{-k}$ simultaneously
+for all $p\in J$. One may bound its aspect ratio independently of $k$.
+For $J=\{1\}$ one may use scaled projections.
+\end{theorem}
+
+We give the details of the dependence on the two later papers. First
+we check their way of reading an address and the effectiveness of the
+cutoff, then give an independent transfer of the statistics they need.
+No assertion about the rate of convergence of a mere compactness
+argument on matrix limits is used.
+
+\paragraph{The finite reader.}
+The fixed system in \path{fixed-points.tex}, Proposition 3.1, adapts
+Duman's instruction reader and affine-row encoding \cite{Du}. We
+checked the displayed equations there, using the following details.
+A base-16 word with digits $0,\ldots,6$, ending in restart, has every
+suffix at most $6/15<1/2$. Leading zeros permit a positive code
+$\theta<1/\max(M,L)$ for word length $M$ and address count $L$.
+The two trace tests $s,t$ read $\tau_1(\Theta)/3,\tau_1(\Theta^2)/3$.
+Their combination $3t-6\theta s+\theta^2$ vanishes only at scalar
+$\Theta=\theta I$ by faithfulness. A rational scalar $x=\theta,\theta^2$
+is realized by a denominator cycle with potential $\{jx\}$ and carry
+$\lfloor(j+1)x\rfloor-\lfloor jx\rfloor$.
+
+With this scalar fixed, the address and time return projections
+$E,R$ satisfy $\tau(E)\ge\theta$ and $\tau(ER)\ge\theta\tau(E)$.
+These follow by tracing the address increment and the time increment
+compressed by $E$, since the respective compensators are bounded by
+$E,R$ and $E$ commutes with time shift. On the restart space the digit
+intervals $[d/16,(d+1/2)/16]$ are disjoint, so the successive
+conjugates of the cursor read the prescribed suffixes. The translated
+answer at step $j$ on $R$ equals $V^{i_j}SV^{-i_j}R$, with address
+$i_j$, by the update and commuting shifts. It reduces $R$ because
+$S,V$ preserve $R$, and reduces $E$ by the original time commutations.
+In $ER$ the accumulator is positive and bounded by the corner unit.
+Adding a partition and testing for that unit imposes completeness.
+Adding two projections before clearing gives their sum at most the
+unit, hence orthogonality. The reverse finite model uses cyclic time
+and address, with potentials $((j-1)\bmod M)\theta$ and
+$((l-1)\bmod L)\theta$. The negative address sign in the initial
+diagonal $F_{(-l)\bmod L}$ cancels the conjugation sign at address zero.
+
+For clarity, the polynomial conversion used twice in this argument
+can be checked at the operator level. Replace positive contractions
+by $(2I+u+u^*)/4$, projections by $(I+u)/2$ for involutory $u$,
+and introduce unitaries for successive products. With $e_i$ three
+orthogonal corners summing to one, put $E'=e_i+e_j$, $D'=e_i-e_j$,
+$T=2P-E'$, $(3T+4D')/5=2W-E'$ for projections $P,W$.
+On the complementary corner $Wx=3Px/5$, which by taking inner
+products and squared norms implies $Wx=Px=0$. Squaring on $E'$
+forces $\{T,D'\}=0$. Thus $T$ exchanges the corners unitarily.
+The projection equation for $(I+T_{12}(u)+T_{23}(v)+T_{13}(w))/3$
+identifies the $13$ block with the product of the $12$ and $23$ blocks.
+Identity products align all copies. The graph projections for $1$
+and a sign $2P-I$ commute, and their intersection reads one third
+of the corner trace of $P$. This verifies the factor three.
+
+To impose a rational affine row, clear denominators and put its terms
+on a diagonal $D_0$ of a binary register, separating signs by the first
+bit. Use commuting pairs of registers, with anticommuting Pauli signs
+within each bit, commuting with the input. The magic square argument
+below enforces these sign relations by partitions. In the resulting
+matrix coordinates the entry between the uniform vector and its
+first-bit sign twist is the row divided by the register size. Write
+$P_+,P_-$ for the two vector projections. Vanishing of that entry is
+equivalent to existence of $G\ge P_-$ commuting with $D_0$ and
+orthogonal to $P_+$. Take the span of $D_0P_-$ and $(I-D_0)P_-$.
+Padding each sign list with an identity and a zero gives a spectral
+gap at least the reciprocal register size on the nonzero spectrum of
+the sum of the two range operators times their adjoints. Hence the
+support can also be computed by continuous functional calculus.
+All commuting projection products used here can be named by their
+joint partition. These checks use the local equations, independently
+of broader complexity claims in the cited preprints.
+
+\paragraph{Why the cutoff is effective.}
+Write $A=\frac13\E_{vw}\sum_a P_{va}P_{wa}P_{va}$. An exact equation
+$A+H=cI+U^*DU-D$ with $0\le H,D\le I$ forces loss at most $3c$.
+Conversely if $\mu=\tau(A)<c$, take $H=(c-\mu)I$ and order the
+eigenvalues of $A-\mu I$ by always taking a term of opposite weak sign
+to the current sum. Partial sums remain in $[-\mu,1-\mu]$. Shift the
+pre-step sums by $\mu$ for $D$ and cycle forward. This is how an
+unattained infimum gives an \emph{exact} finite input to the reader.
+The choices $c=\gamma/16,\gamma/24$ in the two texts both leave room.
+
+After the two conversions in the fixed system, the decoded corner
+has trace at least $\theta^2/9$. The decoded words and this lower
+bound are computable. The zero-loss implication holds in \emph{all}
+faithful tracial models. Thus finite moment tests can compute slack:
+impose cyclicity, projection identities, adjoint symmetry, moment
+bounds one, positivity of the moment matrix up to order $l$ and all
+scalar hypotheses with tolerance $1/l$. Test by real quantifier
+elimination that every such list satisfies strict decoded inequalities
+with a chosen margin. Failure at every level gives a diagonal limit
+with a fixed closed failure. Its GNS generators are projections acting
+contractively, the right actions commute with the left and the unit
+is cyclic on the right, so the normal vector trace on the left closure
+is faithful. This contradicts the exact implication. Here testing only
+matrix-limit models would leave an effectiveness gap.
+
+For a corner trace bound $q$, demand trace $>3q/4$, unnormalized
+averaged numerator $<\gamma\tau(Q)/3$, and all decoded projection,
+containment, orthogonality and sum defects below $\lambda$ in tracial
+$2$-norm. With word norms bounded by coefficient sum $C\ge1$,
+round the corner at cost $2\lambda$. Prior colour costs $c_b\lambda$
+give compression cost at most $h_a\lambda$ with
+$h_a=2(1+2C+\sum_{b<a}(1+Cc_b))$. Rounding then permits
+$c_a=h_a+2(1+(2C+1)h_a)$ and $c_{\rm last}=3+\sum_{b<{\rm last}}c_b$.
+These follow by telescoping the squares. Choosing $2\lambda\le q/4$
+and $((1+C)\sum c_a+\gamma)\lambda<\gamma q/12$ suffices for
+loss below $\gamma/2$ after renormalizing. One nonzero matrix summand
+has at most that loss. This verifies the side convention in the metric
+application of Lemma 2.1 of \path{fixed-points.tex}.
+
+\paragraph{The single-instance upgrade.}
+We also checked the device that makes the source independent of the
+program. For $y=\sum_{j\in K}4^{-j-1}$ with $K$ the halting set,
+test the lower cut $r<y$ by waiting for a finite sum above $r$.
+In \path{single-metric.tex} the clock substitutions
+$1^j00\mapsto0\,1^j0$ and $1^j01\mapsto1^{j+1}0$ are between
+equal-length cylinders. The domains and images partition up to null
+sets. For speed $2^{-j}$, the sector has trace $2^{-j-1}$ by the
+halving symmetry. The restart relation $U^*DU=(D+2^{-j})(I-R)$,
+$DR=R$, on that sector gives restart mass $1/(2^j+1)$ by tracing.
+Successive conjugates of $R$ are the spectral cells at $t2^{-j}$
+starting with the first conjugate at time zero, up to $t<2^j$.
+Disjoint digit intervals in the two stacks make each prefix deterministic.
+An unconditional enumeration of thresholds reaches $r$ at a computable
+$t(r)$, regardless of the tested program's halting. If $Y=zI$ and
+$z>r$, the skip inequality forces activation there. Hence for
+$2^j>t(r)$ the inner colouring has trace at least
+$2^{-j-1}\theta_r^2/(3(2^j+1))$ before the outer conversion, with
+another factor $1/3$ after it.
+
+Conversely take $Y=yI$ and use a separate matrix register at each
+speed to run one cycle, activating just the true lower cuts. The
+registers need commute with the speed, not with its implementing
+shift. To represent $z=y,y^2$ by projection traces, write
+$z=\sum 2^{-j-1}a_j$. The bounded tails
+$c_j=-\sum_{k>j}2^{j-k}(a_k-z)$ satisfy
+$c_j-2c_{j-1}=a_j-z$, $c_{-1}=0$.
+Swapping $1^j0b$ with $1^{j+1}0$ separately for each parity of
+$j$ and $b=0,1$ gives disjoint swaps in each of four families.
+The potential difference is $c_j$ on the first cylinder and $-c_j$
+on the second, by using the negative and positive parts respectively.
+The four differences therefore sum to the required discrepancy.
+Truncating the tails costs $O(2^{-m/2})$ in trace $2$-norm after
+$m$ levels. All finite choices are computable from $y$, since both
+$y$ and $y^2$ are irrational and activated finite games can be solved
+by search. These arguments establish the hyperfinite witness and the
+two scalar readings used below.
+
+\begin{proof}[Proof of Theorem~\ref{th:fixed}]
+Use the single hyperfinite list of named projections just described.
+Let $b_i$ be three times the two indicated outcome probabilities
+($i=1,2$). In the model they equal $y,y^2$. In every perfect model
+they give the first two normalized moments of $Y$ in the recovered
+corner. Thus $b_2-b_1^2\le0$, $b_1\ge r+h$ force a scalar $Y$
+strictly above $r$ for rational $h>0$. The preceding all-trace
+argument computes a positive tolerance for these constraints and the
+total loss, sufficient to extract a matrix colouring for the cut at $r$.
+
+We need only moments of degree at most two in the projection labels.
+Use Lemma~\ref{lem:recover} with the exact one-label weights of the
+source. A projection occurring in several partitions may be duplicated,
+forbidding opposite membership between copies (or use one binary
+question for each projection and forbid each incompatible pair).
+In the latter description also impose that marginal sums on the
+intended partitions equal one. The squared completeness defect is
+one minus that sum plus twice the sum of the pair overlaps.
+The law in \eqref{eq:stats} is a finite tracial mixture since the
+spectral cuts take just finitely many values. Its largest summand
+side is at most the target side. It preserves the required marginals
+and small total loss. Apply the variance test to the mixture
+\emph{before} selecting any matrix summand. Thus we need no assertion
+that an individual cut preserves the two scalar readings.
+
+Here the tolerance required of the distances for any given rational
+output tolerance can be made computable uniformly in $p\in J$.
+Enclose $J$ in rational compact intervals separated from two. Near
+one, first use the power estimate at one, then Lemma~\ref{lem:mazur}
+on a bounded ball and uniform continuity of $u^{1/p}$ for
+$0\le u\le2$ to find a rational neighborhood of one where it applies.
+For example the derivative in $1/p$ is $u^{1/p}\log u$, uniformly
+bounded there with the continuous value zero at $u=0$.
+On the remaining intervals use the estimates in Section~\ref{sec:transfer}.
+To spell out effectiveness when their left endpoint approaches one,
+the unit-ball convexity lower bounds at separation $t\le2$ can be
+taken as $(s-1)t^2/8$ for $1<s\le2$ and $(t/2)^s/s$ for $s\ge2$
+by the same trace inequalities. Use these for both $s=p,p'$.
+For the resolvent normalization below $r=1$ bound the scalar integral
+by $1/r+1/(1-r)$, and above by $1/(r-1)+1/(2-r)$, using the tail
+estimate near two. All other costs in that proof use sums, products,
+bounded powers or roots with bounded indices on the resulting rational
+intervals. Thus successive rational majorization suffices. No oracle
+for the compact set is required once an enclosing region is fixed.
+
+Take $h=4^{-l}$ and compute the minimum tolerance over the grid of
+step $h$ in $[0,1]$. Hence one can compute strictly increasing $g(l)$
+so that accuracy $1+2^{-k}$ for $k\ge g(l)$ suffices simultaneously
+for all $r\le y-h$ on the grid. In forming the source at $k$, approximate
+the fixed projections by finite ones with additive distance errors
+below $2^{-k}$ uniformly on $J$. Indeed take conditional expectations
+in increasing matrix subalgebras, then round at $1/2$, using convergence
+in trace $2$-norm. On bounded operator balls this implies uniform
+convergence in $L_p$ for bounded $p$ by monotonicity below two and
+$\tau|A|^p\le\|A\|_{\op}^{p-2}\tau|A|^2$ above two. Realify,
+use normalized traces, include the extra names for all exponents and
+translate to positivity. Identify exact coincidences in the fixed
+list before approximation, restoring duplicate labels by repetition.
+All distinct distances in the limiting list are bounded below by the
+positive minimum in normalized $L_1$, so the aspect is bounded.
+Use only the projection names at $p=1$ if desired. To equalize the
+two cardinalities one can add a fixed number of separated projections
+using a new tensor factor, for example independent diagonal bit
+projections, each at normalized trace distance $1/2$ from every old
+projection. All constants from these steps can be absorbed into $g$.
+
+For side bound $d$ let $a(l,d)$ be the largest grid point passing
+the bounded colouring test in side at most $d$, or zero. Always
+$a(l,d)<y$. An embedding in side $d$ at any $p\in J$ at the indicated
+accuracy forces $y-a(l,d)\le 2\cdot4^{-l}$. For nondecreasing computable
+$f$ enumerate observed halts until their partial sum exceeds
+$a(l,f(g(l+1)))$, recording the total simulation time $T(l)$.
+It is computable. For $2^m\le l<2^{m+1}$ a program hardwiring $m$
+and delaying past the maximum of $T$ on that interval has length
+$O(\log(m+2))$. In length order its index $j$ is polynomial in $m$,
+so $j\le l-2$ eventually. Its missing digit contributes
+$4^{-j-1}>2\cdot4^{-l}$. This excludes the embedding for all
+$g(l)\le k<g(l+1)$ at once. The same argument for the limiting
+list itself proves the lower bound in the hyperfinite setting.
+\end{proof}
+
+The bounded-test computation recovers $y$ from any majorant for the
+limiting list. For computable $p$, word moments computable from $y$
+give all distances by polynomial approximation, and the distances
+give a majorant by strict search at finer accuracy. This verifies the
+degree statement for the single metric. The fixed distance-power body
+in \path{fixed-points.tex} has the same degree by the additive net
+and cluster argument. Its volume suffices as well: the singleton and
+two-element cut vectors span the ambient space by subtraction, giving
+a rational inner ball. A missing point at distance $a$ from an inner
+polytope yields, by homothety towards that point with factor
+$a/(2\,\mathrm{diameter\ bound})$, a disjoint ball of effectively
+positive volume. Increasing rational inner polytopes are obtained by
+moving enumerated approximants slightly towards the known interior
+before rounding. This gives a stopping test from volume, and conversely
+inner and outer homotheties from Hausdorff accuracy compute volume.
+
+\section{An independent fixed-cardinality check}\label{sec:rays}
+Here is a second, elementary route to the quantitative question on
+page 4 of Regev--Vidick \cite{RV}. It uses neither the undecidability
+theorem nor the instruction reader. It gives the weaker but explicit
+form $d_p(N,1+\delta)\ge\exp(c_p\delta^{-a_p})$ for small $\delta$
+and some $a_p,c_p>0$. We include it to isolate the issue of existence
+of finite approximants. Slofstra \cite[Corollary 1.4]{Slo} points out
+that commuting value one alone does not give that existence. Compare
+also Ercan's much sharper game exponents using Houghton groups
+\cite{Er}. Our three shifts use a common dilation to give a short
+recurrence in place of an isoperimetric estimate.
+
+\begin{lemma}\label{lem:rays}
+There is a fixed finite list of signed unitary word equations with
+arbitrarily accurate matrix models in normalized Hilbert--Schmidt norm
+$|A|_d=(\tr_d A^*A)^{1/2}$. Every model of error at most $\eta$ in
+each equation has $d\ge\exp(c\eta^{-1/4})$ for small $\eta$.
+\end{lemma}
+\begin{proof}
+Write $S.X=SXS^*$. Use unitaries $S_1,S_2,S_3,U,X$, with $X^2=I$,
+and write $Z=S_1^{-1}.X$. Require
+\begin{gather*}
+ U.X=X,\qquad US_iU^{-1}=S_i^2,\qquad
+ (S_i^{-1}S_j).X=X,\qquad [S_i^{-1}S_j,S_k]=0
+                  \quad(i,j,k\text{ distinct}),\\
+ S_2.Z=Z,\qquad ZX=-XZ .
+\end{gather*}
+Here a zero commutator means equality of the two products.
+For approximate equations round $X$ to a reflection by nearest
+sign on its spectrum, costing at most $|X^2-I|_d$. Fixed word
+errors increase by at most a constant factor.
+
+Let $E(n)$ be the diameter of $\{S_i^n.X:1\le i\le3\}$ in $|\cdot|_d$.
+Conjugate by $U$ to get $E(2l)\le E(l)+C(l+1)\eta$ by telescoping
+powers. For $2l+1$ compare indices $i,j$. Replace both inner
+$2l$ translates by $S_k^{2l}.X$ with $k$ the third index.
+Commuting $S_i^{-1}S_j$ through this power and using the relation
+on $X$ gives
+\[
+ E(2l+1)\le 2E(2l)+C(l+1)\eta .
+\]
+Consequently $E(n)\le C'(n+1)^2\eta$ by induction (start at $0,1$).
+Conjugating the anticommutation by $S_2^n$ keeps $Z$ within $O(n\eta)$
+of itself. Thus $Z$ anticommutes with $S_1^n.X$ up to
+$O((n+1)^2\eta)$. Translating by $S_1^{i+1}$ proves the same bound
+for any two different members of the first $m$ translates under
+$S_1$, with $n+1$ replaced by $m$. This step uses the fixed negative
+point. Control at equal exponents alone would not suffice.
+
+For completeness let $G$ be the finite signed Clifford group on $m$
+generators, written as signed ordered square-free words with the sign
+from inversions. The corresponding matrix products $V_g$ have uniform
+multiplication defect $\rho\le C m^4\eta$ by at most $m^2$ swaps.
+The isometry $Wv=|G|^{-1/2}\sum_g e_g\otimes V_g^*v$ satisfies
+$\|(\lambda(h)\otimes I)W-WV_h\|_2\le\rho\sqrt d$
+for the left regular action, by the multiplication bound.
+The central minus sign acts exactly by $-1$ on the range.
+Average the translates of $WW^*$ to get an invariant positive
+contraction of trace $d$ within $2\rho\sqrt d$ in ordinary
+Hilbert--Schmidt norm of $WW^*$. Call the average $H$. Its range
+lies in the negative central-character space since every translate
+has this property. Also $\Tr(WW^*H)\ge(1-2\rho)d>d/2$ if
+$\rho<1/4$, by Hilbert--Schmidt duality. Thus its spectral space
+above $1/2$ is nonzero and has dimension at most $2d$. In this space the
+commuting involutions $\mathrm i x_{2j-1}x_{2j}$ have every joint
+sign pattern, since $x_{2j-1}$ flips just that sign. Thus
+$2d\ge2^{\lfloor m/2\rfloor}$. Take $m=\lfloor c_0\eta^{-1/4}\rfloor$
+for small $c_0$.
+
+For existence use the nonnegative dyadic rationals as a common ray
+and three separate copies of the strictly negative dyadics.
+Each $S_i$ adds one on its full line and fixes the other two negative
+rays. The dilation $U$ doubles every coordinate. The permutation
+$S_i^{-1}S_j$ is supported on the two indicated negative rays, so
+commutes with $S_k$. The point $-1$ on line one is fixed by $S_2$.
+The generated permutation group is amenable. Indeed the subgroup
+generated by all dilation conjugates of the shifts is an increasing
+union over meshes $2^{-l}$. At fixed mesh the shifts are translations
+by integral mesh steps on the appropriate line. Decompose into cells
+of length one mesh, with offsets unchanged. On the countable cell
+indices these permutations are eventually translations on each ray.
+The translation vector has locally finite kernel (finitely supported
+permutations), and abelian image. The remaining quotient is cyclic.
+Here we use the elementary closure properties of amenability and
+the F{\o}lner criterion \cite{Pat}.
+
+Take a finite left F{\o}lner set $F$ for all letters and their inverses.
+Use a basis indexed by $h\in F$ with a common Clifford space on
+each fiber. Implement each letter other than $X$ by left permutation
+where defined and complete the partial bijection arbitrarily. Use
+at $h$ the reflection with label $h^{-1}(0)$ for $X$, taking a
+finite family of mutually anticommuting reflections for the finitely
+many labels (signed regular matrices suffice). A conjugate by $g$
+then uses label $h^{-1}g(0)$ wherever its path stays inside $F$.
+Distinct labels anticommute. All equations therefore hold on every
+starting fiber where all respective paths stay inside. If each letter
+loses at most a fraction $\beta$ of $F$, the union of exceptions
+has fraction at most $C\beta$ by the finite total word length and
+injectivity of each partial path. Each defect is at most
+$2\sqrt{C\beta}$ in normalized norm. This proves attainability.
+\end{proof}
+
+\paragraph{A finite measurement implementation.}
+We give the quantitative conversion to avoid assuming stability of a
+group presentation under a change of generators. Use four coordinate
+projections $E_i$ partitioning $I$. For each symbol (including $1$,
+inverses and partial products) on each of $12,23,13$, and also for
+the identity on $14$, introduce a split of $E_i+E_j$ into two graph
+projections. Use the sign $G_{ij}$ of this split, extended by zero.
+Require it to anticommute with $E_i-E_j$ on that corner.
+
+Here and below all requirements use only finite partitions and
+forbidden pairs. A split on a corner is completed by the outside
+outcomes. To identify a projection with a sum of cells require it
+orthogonal to all omitted cells and its complement orthogonal to every
+included cell. If each forbidden product has normalized $2$-norm
+$\le e$, these identities hold to $O(e)$ in the same norm by inserting
+the partition on the right. For anticommutation use the magic square
+inside the corner. Its rows and columns are joint sign partitions
+with row products $+1$ and column products $+1,+1,-1$. Identify the
+two readings of each cell as just described. If the upper left block
+is $\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)$,
+then $abcd=-acbd$, hence $bc=-cb$. Take $b,c$ the two desired signs.
+Conversely take $a,d$ an anticommuting Pauli pair on an extra qubit
+commuting with $b,c$ and complete the square by row and column
+products. All these derivations have error $O(e)$ by bounded word
+length, since contractions multiply without increasing the norm.
+For example the joint sign sums for each context square to the same
+corner up to $O(e)$, so multiplication by $a,d$ cancels them there.
+
+Consequently $V_{ij}=E_jG_{ij}E_i$ has
+$V_{ij}^*V_{ij}=E_i+O(e)$ and $V_{ij}V_{ij}^*=E_j+O(e)$
+in normalized $2$-norm: the diagonal blocks are small by
+anticommutation, the outside blocks by the split. All four ranks
+are therefore $d/4+O(ed)$. Trim to the minimum rank, changing each
+corner by $O(\sqrt e)$ in normalized norm. The compressed off-diagonal
+blocks are within $O(\sqrt e)$ of unitaries between trimmed corners,
+by singular value decomposition and $1-s\le1-s^2$ on $[0,1]$.
+The new normalization costs only a constant factor.
+
+To impose $V_{23}(v)V_{12}(u)=\pm V_{13}(w)$, take a partition
+$R_s$ over the four sign rows $s=(1,a,b,ab)$ for $a,b=\pm1$.
+Require each row orthogonal to the wrong graph half for sign
+$s_i s_j$ on each of $12,23,13$, reversing the sign on $13$ for
+a negative product. Then $B_{ij}=\sum_s s_i s_j R_s$ agrees on the
+\emph{input corner} $E_i+E_j$ with the corresponding graph sign
+(up to the specified reversal), to $O(e)$ by summing forbidden
+products. It may act elsewhere. Since $B_{23}B_{12}=B_{13}$, apply
+this equality on the trimmed first corner and use the two successive
+unitaries to get the required product to $O(\sqrt e)$. The identity
+triple aligns the three coordinate systems. More precisely, identify
+corner two by $V_{12}(1)$ and three by $V_{13}(1)$ after rounding.
+Then $V_{23}(1)$ is within $O(\sqrt e)$ of identity in these coordinates.
+Triples with one identity identify the three copies of every symbol
+to this precision. Equations for inverses and successive products,
+using reversed word order for the directed convention, give the
+original signed relations with error $O(\sqrt e)$.
+
+Conversely use four equal copies, the usual graph halves of each
+unitary, and for a triangle the four orthogonal ranges of
+\[
+ \xi\longmapsto \tfrac12(\xi,a V_{12}(u)\xi,
+                  b V_{23}(v)V_{12}(u)\xi,ab\,\xi).
+\]
+They fill the four corners, and only the last tested edge can incur
+error, bounded by the product defect. This proves arbitrarily good
+finite measurement approximations. Apply the reverse construction and
+Lemma~\ref{lem:recover} with padding scale $\delta$. There are a fixed
+number of forbidden pairs, so some cut bounds their total squared
+error by $C_p\delta^{c_p}$. This gives $e=O_p(\delta^{c_p/2})$,
+then $\eta=O_p(\delta^{c_p/4})$ in the trimmed corner. Thus
+Lemma~\ref{lem:rays} gives the claimed exponential bound with
+$a_p=c_p/16$. This proof is independent of the stronger
+computability result of Section~\ref{sec:later}.
+
+\section{Specifying every distance on one curve}\label{sec:curve}
+The list reduction in Section~\ref{sec:amplify} leaves many distances
+unknown. We now remove the list in a different regime, with a fixed
+number of points and variable accuracy. The key is to let a question
+have no active answer away from the corner which encodes the game.
+This lets us correct the distances between two whole questions at a time.
+
+\begin{theorem}[One rational curve]\label{th:curve}
+There is a fixed $N$ and a symmetric hollow $N$ by $N$ matrix
+$D(t)$ of rational polynomials of degree at most two, a metric of
+uniformly bounded aspect ratio for $0<t<1$, such that the set of rational $t$ in this interval for which
+$D(t)$ embeds isometrically into some finite $S_1^d$ is recursively
+enumerable complete under computable many-one reductions.
+In fact from a machine one can compute such a rational $t$ and
+rational $\eps>0$. On halting there is an isometry by real positive
+semidefinite matrices. On nonhalting no finite side gives distortion at most $1+\eps$.
+
+For every fixed computable $1<p<\infty$, $p\ne2$, the same reduction
+works for a curve of \emph{powered} distances with computable real
+coefficients of degree at most two. For rational $p$ the coefficients can be
+taken real algebraic and the same completeness classification holds.
+\end{theorem}
+
+Compare Duman's quadratic family for synchronous correlations
+\cite{Curve}. Pair traces alone do not specify Schatten distances.
+Even for rank-one projections the normalized trace of their difference
+in absolute value involves a sine rather than its square. We therefore
+compensate the full vector of pair distances after taking powers.
+
+\paragraph{Setup.}
+Use Corollary 3.2 of \path{fixed-points.tex}, whose inputs were checked
+in Section~\ref{sec:later}. In its fixed game take separate answer
+labels $i$ grouped into questions $v$, with forbidden pairs between
+questions. To duplicate a projection use binary questions or repeated
+occurrences and forbid each yes outcome against all outcomes of the
+other question except its designated one, in both directions.
+This enforces equality by containment. In particular read the two
+distinguished projections in their own binary questions. For a code
+$\theta$ their two specified yes marginals are $\theta/3,\theta^2/3$.
+On halting there is a perfect finite matrix model at these marginals.
+In all faithful tracial models perfect play at these marginals
+recovers a three-colouring by computable words in a positive corner
+with computable trace lower bound and error at most $3\gamma/16$.
+For convenience introduce a binary question for each ordinary
+outcome, tied to that outcome by the two containment tests. Route
+all cross-question conflicts through the corresponding binary yes
+labels. Thus between two different questions there are either no
+tests, a binary copy test, or binary conflicts. In the latter two
+cases the two complete measurements commute in any perfect model.
+Copies in different contexts can be tied through their binary
+questions. Extra zero outcomes can be omitted or prohibited by
+requiring a binary copy to be disjoint from another identical copy.
+All such tests involve only ordinary outcomes, never the extra
+outcomes added below. The code can be made arbitrarily small by padding. Only the two
+specified marginals need be known.
+
+\paragraph{Two selectors.}
+Use projections $C,D$, the ordinary answer projections $P_i$,
+and an additional outcome $B_v$ at each question. Require the enlarged
+questions to be partitions and the old conflicts to be orthogonal.
+Require $C,D$ to commute with each other and every answer. Include
+names for
+\[
+             C B_v\quad\text{and}\quad C P_i
+                   \quad(i\text{ one of the two distinguished yes labels}).
+\]
+Crucially we include no name for $CD$. We require
+\begin{equation}\label{eq:select}
+ \tau(CD)=\beta,\qquad \tau(D\,C B_v)=0,\qquad
+ \tau(D\,C P_i)=\beta w_i
+                 \quad(w_i=\theta/3,\theta^2/3)
+\end{equation}
+for a small fixed rational $\beta>0$. Only the last condition is
+restricted to the distinguished labels. In the $CD$ corner the
+extra outcomes vanish by faithfulness, so the original game is
+recovered with the two required marginals. A polynomial in a
+corner is always evaluated with the corner unit as its constant one.
+
+Each projection here gets the full set of names from
+Section~\ref{sec:transfer}, in normalized tracial notation with $T=I$.
+Take $p$-th powers of the \emph{entire} distance table, retaining
+duplicate names provisionally. For $c,d\in\{0,1\}$, let $F_{cd}(P)$
+denote this vector with $C=cI,D=dI$ and
+$B_v=I-\sum_{i\text{ at }v}P_i$. In defining such a block we require
+only the enlarged partitions and old conflicts, not \eqref{eq:select}.
+Write $F_{cd}^0$ for the block with no active answers, $F_{cd}^i$
+for the block with just answer $i$ set to $I$, and
+$L^i_{cd}=F_{cd}^i-F_{cd}^0$.
+
+\paragraph{A reference with known entries.}
+Take formal weights $w_i$ summing to one per question. Use the stated
+weights and their complements on the two binary questions and, for
+example, uniform weights elsewhere. Define the signed reference
+\[
+              R(\theta)=F_{11}^0+\sum_i w_i L^i_{11}.
+\]
+It is a vector of quadratic polynomials. It need not itself be a
+metric. Our final vector is
+\begin{equation}\label{eq:reference}
+         (1-\beta)B+\beta R(\theta)
+\end{equation}
+for a fixed strictly positive mixture $B$ of genuine blocks with $cd=0$ specified below.
+All linear identities of the one-label templates hold. On any pair
+of commuting projections $P,Q$ the component for their difference
+is $\tau(P)+\tau(Q)-2\tau(PQ)$ and that for $P,I-Q$ is its complement
+to one. These identities hold for the selectors against the answers,
+for the named products against their factors, and within each
+partition and on all conflicts in the signed reference too. Thus
+the linear readings in \eqref{eq:select} are exactly as claimed.
+For instance the reference reading of $D\,CB_v$ is
+$1-\sum_{i\text{ at }v}w_i=0$, and every unmarked block contributes
+zero. We justify below why an arbitrary realization must honor the
+commutations and product names.
+
+\begin{lemma}[Compensation]\label{lem:compensation}
+There is a fixed finite menu of blocks with $cd=0$ such that, for any
+perfect matrix model $P$ of the original game with the two marginals
+prescribed on the whole of that model,
+$F_{11}(P)-R(\theta)$ is a linear combination of menu vectors with
+coefficient sum zero and uniformly bounded absolute coefficients.
+For $p=1$ their affine hull can be chosen rational.
+\end{lemma}
+\begin{proof}
+Include the empty and all single-answer blocks for each of $10,01,00$.
+Put $z_i=\tau(P_i)$. First,
+\[
+ \sum_i(z_i-w_i)L^i_{11}
+ =\sum_i(z_i-w_i)(L^i_{10}+L^i_{01}-L^i_{00}).
+\]
+Indeed only pairs involving the selector $D$ or one of its associated
+names can depend on $d$. Of these only pairs against a name involving
+$c$ can have mixed dependence on $c,d$. The selector $C$ itself
+gives no single-answer increment. A name for $CB_v$ gives the same
+increment for all answers at $v$, which cancels because the two
+weight lists sum to one. A name for a distinguished $CP_i$ cancels
+because $z_i=w_i$. This works for negative and complementary names
+as well, by evaluating the four binary choices.
+
+It remains to represent
+$F_{11}(P)-F_{11}^0-\sum_i z_i L^i_{11}$.
+Each entry sees at most two questions. A single question has
+orthogonal outcomes and hence zero remainder. For two questions
+use the interaction vector obtained by inclusion-exclusion:
+\[
+ I_{vw}(P)=F_{10}(P|_{v,w})-F_{10}(P|_v)-F_{10}(P|_w)+F_{10}^0 ,
+\]
+where restrictions turn every other question off, giving its extra
+outcome the identity. Each displayed block satisfies every old conflict.
+The interaction is unchanged at $11$ since no affected pair includes
+the selector $D$. Summing over unordered pairs of questions gives
+precisely the remainder, entry by entry. In particular we retain the
+\emph{entire} two-question measurement, including all its outcomes.
+Splitting a nonlinear distance into interactions of individual
+projections without this precaution would be invalid.
+
+For each question pair choose a finite basis of its interaction span
+from allowed complete pairs of measurements in finite matrices.
+The coefficients of all interactions in this basis are bounded by
+a constant, by finite dimensionality and bounded entries. Add the
+four blocks for each basis vector to the menu. In a constrained pair
+commutativity allows just the permitted deterministic assignments.
+For a free pair one can take algebraic matrices: for fixed ranks
+approximate unitaries conjugating coordinate partitions by algebraic
+unitaries, and use that linear subspaces in finite dimension are
+closed. This already proves the required bounded representation.
+The choices are fixed for each $p$, with no uniform algorithm in $p$
+asserted.
+
+\paragraph{Rationality at one.}
+We check that the interaction span for a free pair has a rational
+basis at $p=1$. The one-question vectors are convex combinations of
+the empty and singleton vectors. For two complete measurements
+$(P_i)_{i=1}^m,(Q_j)_{j=1}^n$, subtract the classical combination of
+deterministic pairs with weights $\tau(P_iQ_j)$. It has the same
+marginals. All residual entries are copies of the two arrays
+\[
+ S_{ij}=\tau|P_i-Q_j|-\tau(P_i+Q_j-2P_iQ_j),\qquad
+ T_{ij}=\tau|P_i+Q_j-I|-\tau(I-P_i-Q_j+2P_iQ_j)
+\]
+or zero. Indeed the extra outcomes vanish in the full pair and at
+$10$ every named product is either zero or its original projection.
+Complementing one argument swaps $S,T$. Thus this placement of the
+arrays in the table is rational linear. The same residual is obtained
+by subtracting the classical combination of interactions, since the
+one-question terms cancel.
+
+If a question is unary the residual vanishes. Otherwise write
+$H=S+T$, $J=S-T$. On a binary side, the two slices of $H$ agree
+and those of $J$ are opposite. We prove that these rational constraints
+describe the full linear span. For any two rows and two columns use
+rank-one bases in dimension two at angle $u$, zero elsewhere.
+The entries of $S,T$ on the diagonal of that rectangle are
+$\sin u-\sin^2u,\cos u-\cos^2u$, respectively, interchanged off the
+diagonal. With $\sin u=3/5,\cos u=4/5$ their sum and difference
+are nonzero. Interchanging the columns and adding or subtracting
+isolates the constant rectangle for $H$ and the alternating rectangle
+for $J$. The vectors $e_i+e_j$ span the full coordinate space in
+length at least three and the constant line in length two. This
+settles $H$. The alternating rectangles span the tensor product of
+the two zero-sum spaces.
+
+To fill the remaining parts of $J$, when $n\ge3$ take a binary row
+partition into the line of $(1,1,1)$ and its orthogonal complement
+in dimension three, and the three coordinate columns. Unused outcomes
+are zero. The two rows of $J$ on these columns are opposite nonzero
+constants. Indeed for two rank-one lines at angle $u$ the deviations
+are $2/3$ times the preceding two scalar expressions, here with
+$\cos u=1/\sqrt3$ and $\sin u=\sqrt{2/3}$. Their difference is
+nonzero since $(\sin u-\cos u)(1-\sin u-\cos u)\ne0$.
+Subtract the row swap to cancel $H$, then average column permutations.
+This gives each row difference times the constant column vector.
+Transpose when $m\ge3$. If both sizes are at least three, two
+mutually unbiased bases of size three (coordinate and Fourier)
+give a nonzero constant $J$ on a three-by-three block. Average all
+permutations and subtract the already available $H$ part. This
+supplies the last constant component. Thus the span is rational.
+
+In particular the affine hull of the menu is rational. For the four
+blocks of any basis vector, its isolated restrictions are classical
+mixtures, and its joint block is their affine combination plus the
+interaction. Conversely each interaction is a difference combination
+of menu vectors. Together with the rational empty and singleton
+vectors these descriptions prove the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:curve}]
+At one choose a rational vector $B$ in the relative interior of the
+menu hull. It admits a representation giving every menu vector positive
+weight, by moving a little beyond $B$ on the line from the barycenter
+and mixing back. Such rational vectors exist by the rational affine
+hull. One can use the explicit spanning families above and real
+quantifier elimination to search for a rational vector with strictly
+positive weights. For other $p$ use the barycenter of an algebraic
+matrix menu. The entries of $B$ are then computable for computable
+$p$ and algebraic for rational $p$.
+
+Choose rational $\beta>0$ so small that $\beta$ times the coefficient
+bound in Lemma~\ref{lem:compensation} is smaller than $(1-\beta)$
+times the smallest menu weight. When the program halts use the
+perfect model in a block of weight $\beta$. Subtract $\beta$ times
+the signed correction of the lemma from the other block weights.
+They remain positive with total $1-\beta$, and the full table is
+exactly \eqref{eq:reference}. Realify if needed. A block of side $d$
+and weight $\lambda$ is scaled by $(\lambda/d)^{1/p}$, so arbitrary
+real weights are permitted in a single finite target. Translate all
+names by the identity in each block before scaling for positivity
+if necessary.
+
+\paragraph{Why the output is always a metric.}
+There are halting codes tending to zero. For rational $p$ all
+nonnegativity, coincidence and triangle tests on the roots of
+\eqref{eq:reference} are semialgebraic in $\theta$. More generally
+each nonzero polynomial component is positive for small positive
+$\theta$ and its root is a power of $\theta$ times a real analytic
+function at zero. Any finite sum of these terms has an eventual
+sign: group the powers modulo integers and use the least surviving
+exponent of the finitely many series. Hence all triangle inequalities
+hold throughout a small positive interval. Identify identically
+coincident names, keeping the fixed labels for the tests.
+In fact the remaining distances are bounded away from zero.
+If an entry of $B$ vanishes, the two names agree for every empty
+and single-answer block at $10,01,00$. Each individual name depends
+on at most one selector. Agreement at those three vertices therefore
+forces agreement at $11$ for the same answer assignment. So this
+entry of $R$ vanishes identically too. On the other entries we may
+decrease $\beta$ beforehand so $(1-\beta)B$ dominates the absolute
+signed term by a factor of two throughout $0\le\theta\le1$.
+The same argument ensures the single-label template weights lie
+in $[0,1]$, since they do so along the halting codes. Fix rational
+$\theta_0>0$ in this interval, use $\theta=\theta_0 t$, and pad
+each code below $\theta_0$. All choices here are fixed finite data.
+
+\paragraph{Decoding arbitrary matrix images.}
+Rescale any image to give the pair $0,T$ distance one.
+Every distance then lies within factors $(1+\eps)^{\pm1}$, so
+the absolute error is at most $\eps$ times the diameter.
+We justify the quantitative passage to a tracial mixture, since
+\eqref{eq:stats} by itself does not recover a noncommuting distance.
+Apply the one-label part of Lemma~\ref{lem:recover} separately to
+the projections (each with its complement), with the same
+$\sigma$ and no cross-label assumptions. The necessary one-label
+identities in the template hold by linearity in the weights, even
+before a realization is known. Restore repeated names by repetition.
+If the absolute distance errors are $\delta$, take
+$\xi=C\delta^c$ bounding the commutators with $\sqrt\sigma$.
+The following spectral partition is the method of Lemma 4.1 in
+\path{fixed-points.tex}. Partition the positive spectrum of
+$\sqrt\sigma$ into log intervals of length $h=\sqrt\xi$ with uniform
+shift modulo $h$, and zero separately. Let $A_i$ be $Q_i$ with
+off-cell blocks removed. Separation probability for $x,y$ is
+at most $4|x-y|/(h(x+y))$ with $0/0=0$. Consequently
+\[
+ \E\|(Q_i-A_i)\sqrt\sigma\|_2^2
+ \le (4/h)\sum_{xy}y|x-y||(Q_i)_{xy}|^2
+ \le 4\xi/h .
+\]
+Choose a shift controlling the sum over this fixed list. Round each
+$A_i$ to $P_i$ at $1/2$. Its squared error is bounded in operator
+order by $A_i-A_i^2$, the cell diagonal of $(Q_i-A_i)^2$.
+In particular the weighted Hilbert--Schmidt norm error after
+rounding is $O((\xi/h)^{1/2})=O(\xi^{1/4})$ for this fixed list.
+For a self-adjoint contraction $B'$,
+$\|\sigma^{1/p}B'\|_p\le\|\sqrt\sigma B'\|_2$ below two by H\"older,
+and $\|\sigma^{1/p}B'\|_p^p\le\|\sqrt\sigma B'\|_2^2$ above two
+by Jensen on a basis diagonalizing $B'\sigma^{2/p}B'$ (include
+missing weight at zero). Replace $\sigma$ on each cell by the
+squared lower endpoint and normalize. The ratios on nonzero cells
+are within $e^{\pm2h}$. All point errors remain bounded by a positive
+power of $\delta$ times a fixed constant, by \eqref{eq:recovered}
+and the recovered midpoint and negatives. The cells with their
+new trace masses thus realize all supplied powers up to such error
+in a finite tracial mixture with no larger summand. At error zero
+use the spectral spaces of $\sigma$ directly.
+
+For two projections $P,Q$ write $Z=(P-Q)^2$. Then
+$(P+Q-I)^2=I-Z$, and the sum of the two measured powers is
+$\tau(Z^{p/2}+(I-Z)^{p/2})$. For $r=p/2\ne1$ the function
+$x^r+(1-x)^r-1$ has constant strict sign on $(0,1)$ and vanishes
+at the endpoints. Its absolute value controls both $x(1-x)$ and
+$|x^r-x|$ up to a fixed factor by the endpoint limits.
+Thus a prescribed sum one to small error forces small
+$\|[P,Q]\|_{2,\tau}^2=\tau(Z(I-Z))$ and reads
+$\tau(PQ)$ from the two marginals and the difference power
+to small error. We apply this only to pairs required to commute.
+For a named intersection $H=CP$ the readings give
+$\tau(H)=\tau(HC)=\tau(HP)=\tau(CP)$ up to small errors.
+At equality, faithfulness forces $H\le C,P$ and hence $H=CP$.
+The same readings impose every partition by expanding its squared
+defect, every stated orthogonality, and \eqref{eq:select}.
+
+All the required exact trace relations can therefore be written
+with rational data: partition and conflict defects, squared
+commutators, the three trace differences identifying each product,
+and \eqref{eq:select}. No noncommuting entry needs to be decoded.
+In every faithful tracial model of these equations we recover the game
+on $CD$, hence the colouring in a further corner of trace at least
+$\beta\theta^2/9$. The moment search of Section~\ref{sec:later}
+computes a slack for these rational conditions giving a matrix
+colouring of error at most $\gamma/2$ in no larger side.
+The preceding power bounds have fixed constants and positive
+exponents, so a rational distortion excess $\eps>0$ guaranteeing
+that slack is computable from the code, using an upper bound on
+the diameter of the fixed curve. Nonhalting excludes such a
+colouring. Finally for rational $p$ fixed-side isometry is a real
+closed field test by singular value decomposition with nonnegative
+rational powers. Searching sides gives recursive enumerability.
+\end{proof}
+
+\begin{corollary}[Rational witnesses at every accuracy]\label{cor:rational}
+For every total computable $f$ and all sufficiently large $k$,
+some rational $t$ of binary description length at most $k$ on the
+single nuclear-norm curve gives a metric isometrically realizable
+in finite side, but requiring side $>f(k)$ at distortion $1+2^{-k}$.
+One can also require the entire rational distance table to use at most
+$k$ bits. The analogous assertion for the powered curve at fixed
+computable $p$ holds for the parameter length.
+\end{corollary}
+\begin{proof}
+In the reduction of Theorem~\ref{th:curve}, a distortion excess
+at most the computed tolerance yields a colouring in no larger side,
+including for a halting program. Take a strictly increasing computable
+$g(l)$ so that for all programs of length at most $l$, the parameter
+and, at one, the entire table have the stipulated length bounds at
+$g(l)$, and $2^{-g(l)}$ is inside all their tolerances.
+Make $f$ nondecreasing. Test their colourings up to $f(g(l+1))$
+and run the accepted programs as in Section~\ref{sec:amplify}.
+The short delayed program halts but is rejected, providing one
+rational parameter for the whole interval $g(l)\le k<g(l+1)$.
+The parameter is existential. A computable choice of realizable
+parameters would permit strict search at any positive excess.
+\end{proof}
+
+\begin{theorem}[Exact realization and closure on the same curve]\label{th:closure}
+On the curve of Theorem~\ref{th:curve}, isometry into the full
+Schatten space of compact operators is equivalent to isometry in
+finite side. For fixed computable $p\ne2$, the rational parameters
+admitting finite images at every distortion $1+2^{-k}$ form a
+$\Pi^0_2$-complete set under many-one reductions. In particular,
+at $p=1$ the exact and closure problems on the very same rational
+distance tables are respectively $\Sigma^0_1$- and $\Pi^0_2$-complete.
+\end{theorem}
+
+\begin{proof}
+For exact realization, take an image by compact operators and
+translate at zero. After adding an infinite zero summand one can
+extend the polar partial isometry to a unitary so $T\ge0$.
+Truncate all names along an increasing spectral basis of $T$,
+including the kernel. These compressions converge in $S_p$.
+Apply the one-label recovery argument with the compressed $T$.
+On any fixed positive eigenspace of $T$ the off-block parts of
+every recovered projection tend to zero in Hilbert--Schmidt norm.
+Indeed the corresponding eigenvalue of $T^{p/2}$ is isolated,
+and the square-root density in the truncation is precisely the
+compressed $T^{p/2}$ times a scalar tending to one. Use the
+commutator estimate and the spectral gap to the other eigenvalues.
+The diagonal compressions thus converge along a subsequence to
+projections, by finite dimensionality and asymptotic idempotence.
+Take a diagonal subsequence over all positive eigenspaces and names.
+
+By \eqref{eq:recovered} each original projection name is exactly
+$T$ times the resulting block projection, as is seen on every
+positive row block and on kernel rows where the product is zero.
+Complementary names, midpoint and negatives follow in the same
+way. The powered table is therefore a countable convex combination
+of finite block tables, with weights $\lambda^p\dim E_\lambda$
+for the positive spectral spaces of $T$. Such a barycenter in
+finite-dimensional space belongs to the actual convex hull.
+Indeed a proper supporting hyperplane of the closed hull through
+the barycenter would have to contain every positive-weight term.
+Working in the affine span of those terms rules this out. A small
+relative simplex around an interior point can be approximated by
+vertices in the convex hull while still containing the point.
+Use the resulting finite combination and block scaling.
+
+For closure the external input is Duman \cite[Section 5, pp.~10--14]{Curve}:
+solvability of explicit projection games in tracial matrix limits
+is $\Pi^0_2$-hard. We use the game reduction there, prior to
+conversion into a correlation table. This extra hardness assertion
+is not needed in Theorem~\ref{th:curve}. Feed the game directly to
+Proposition 3.1 of \path{fixed-points.tex}, omitting the preliminary
+colouring conversion. This uses the identical fixed reader and the
+same two marginals. Its operations preserve tracial ultraproducts
+of finite models, including passage to a positive corner by lifting
+its projection at threshold $1/2$ and compressing the approximants.
+On the lifted corner the trace normalization stays bounded. The
+additional binary copies preserve this class as well.
+
+A matrix-limit solution gives a marked model in that class.
+Lemma~\ref{lem:compensation} applies unchanged. Indeed constrained
+pairs still commute, so are classical on that pair, and the free
+pair interactions are limits of the finite ones in a fixed closed
+bounded coefficient box. For the last assertion lift each of the two
+partitions separately and round to an exact partition as in
+Section~\ref{sec:transfer}. Continuous functions on the uniformly
+bounded spectra have convergent traces by polynomial approximation.
+Weighted finite direct sums give convex combinations, which obey
+the same coefficient bounds. Thus the corrected table is the limit
+of finite tables, by lifting the marked block and using the same
+finite unmarked blocks. The lifts need only converge in distances.
+Conversely the spectral partition for approximating images gives
+finite tracial mixtures with errors tending to zero. Their tracial
+ultraproduct satisfies all the selector equations, and the positive
+$CD$ corner gives the reader model and hence the input game.
+The tracial ultraproduct here quotients bounded sequences by
+vanishing trace $2$-norm along the ultrafilter, so these exact
+equations follow from the preceding squared defect estimates.
+
+Finally the upper bound is universal quantification over precisions
+followed by search for a strict approximation by rational finite
+matrices. The distances are computable, and density and the positive
+minimum separation identify this test with arbitrarily small
+distortion. This proves completeness.
+\end{proof}
+
+
+\section{A sharp transition for bounded aspect ratios}\label{sec:threshold}
+
+Here is a regime in which we can locate the boundary, including
+sequences of exponents converging to two. Use $d_p(n,D;A)$ for the
+same worst side with the ratio of largest to smallest nonzero
+distance at most $A$. Write $\eta=|p-2|$.
+
+\begin{theorem}\label{th:threshold}
+Let $p(n),A(n),D(n)$ be computable reals uniformly in $n\ge2$,
+with $1\le p(n)\le P<\infty$, $1\le A(n)\le(\log(2n))^{50}$
+and $D(n)\ge1$. The following are equivalent.
+\begin{enumerate}
+\item There is a constant $C>0$ such that
+$d_{p(n)}(n,(2D(n))^C;A(n))$ has a computable majorant.
+\item $\sup_n |p(n)-2|\log A(n)/\log(2D(n))<\infty$.
+\end{enumerate}
+In the bounded case side $n$ suffices for a suitable $C$.
+In the unbounded case every majorant, for every $C>0$, computes
+the halting set. If the ratio tends to infinity with a computable
+modulus, the required sides eventually exceed every computable
+function. In particular, at $A=(\log(2n))^{50}$, \emph{some fixed
+distortion} admits computable side exactly when
+$|p(n)-2|\log\log(2n)$ is bounded. For $p(n)\to2$ with this
+product tending to zero, every fixed distortion greater than one
+works eventually.
+\end{theorem}
+
+The power $C$ in the first assertion matters. At a fixed $p\ne2$
+this locates the boundary up to powers of the distortion, without
+specifying a critical exponent for individual powers of $\log n$.
+The positive assertion uses the aspect bound.
+
+\begin{lemma}[Relative comparison with Hilbert space]\label{lem:relative}
+For $|p-2|\le1/4$ a set of aspect at most $A$ has Hilbert distortion
+at most $e^{C_0|p-2|}A^{|p-2|/2}$ for an absolute $C_0$.
+\end{lemma}
+\begin{proof}
+Translate to include zero and normalize the diameter to one.
+For $X,Y$ in the unit ball put $u=\|X-Y\|_p$ and
+$B_p=\Re\Tr (J_p(X)-J_p(Y))^*(X-Y)$, with
+$J_p(U|X|)=U|X|^{p-1}$. We claim
+\[
+ e^{-C_1\eta}\min(u^2,u^p)\le B_p
+       \le e^{C_1\eta}\max(u^2,u^p).
+\]
+For $s\ge2$ Clarkson gives
+\[
+ B_s\ge \frac{2^{2-s}}{s(1-2^{1-s})}\|X-Y\|_s^s.
+\]
+Indeed on the segment from $Y$ to $X$ the function $\|\cdot\|_s^s/s$
+has right-half minus left-half secant slope at least
+$(2^{2-s}/s)\ell^{s-1}\|X-Y\|_s^s$ on any interval of length $\ell$.
+Sum the gains from the whole secant slope to the two endpoint
+derivatives on the nested dyadic intervals. Each end contributes
+half this bound at each level. The coefficient equals one at two.
+
+For $3/2<s\le2$ on the unit ball, Ball--Carlen--Lieb \cite{BCL}
+gives the lower bound $(s-1)\|X-Y\|_s^2$ for the pairing of the
+difference of the gradients $j$ of $\|\cdot\|_s^2/2$ with $X-Y$,
+by midpoint strong convexity. Write $a=\|X\|_s\ge b=\|Y\|_s>0$.
+Since $J_s(X)=a^{s-2}j(X)$, replacing the common factor $a^{s-2}$
+on $j(Y)$ by $b^{s-2}$ loses at most
+\[
+ (b^{s-2}-a^{s-2})b(a-b)
+ \le a^{s-2}(2-s)(a-b)^2
+\]
+by concavity of $x^{2-s}$. This gives
+$B_s\ge(2s-3)\|X-Y\|_s^2$, including $b=0$ directly.
+Both lower estimates have constants $e^{-O(|s-2|)}$ for the range
+of $p$ and its conjugate here. Apply the conjugate lower estimate
+to $J_p(X),J_p(Y)$, whose pairing is again $B_p$, and use
+$B_p\le u\|J_p(X)-J_p(Y)\|_{p'}$ to obtain the claimed upper estimate. Explicitly, with
+$v=\|J_p(X)-J_p(Y)\|_{p'}>0$ this gives
+$\min(v,v^{p'-1})\le e^{C_1\eta}u$. Thus
+$v\le e^{C_3\eta}\max(u,u^{p-1})$, as needed.
+
+The squared Hilbert distance of $M_{p,2}(X),M_{p,2}(Y)$ is within
+factors $e^{\pm C_2\eta}$ of $B_p$. Pass to self-adjoint dilations
+with off-diagonal blocks $X,X^*$ and $Y,Y^*$, which doubles both
+quantities, and expand in their two eigenbases. With
+$f_s(x)=\operatorname{sign}(x)|x|^s$ it suffices to compare
+\[
+ \frac{(f_{p/2}(x)-f_{p/2}(y))^2}
+ {(x-y)(f_{p-1}(x)-f_{p-1}(y))}
+\]
+to one. Normalize $x=1$, $-1\le y\le1$ by homogeneity, interchange
+and common sign. The positive ratio has bounded logarithmic
+derivative in $p$ on this compact range. At $y=1$ cancel the two
+factors by divided differences, and at zero use continuity of
+$|y|^s\log|y|$ with value zero. The ratio is one at two.
+This proves the lemma since $1/A\le u\le1$ for distinct points.
+Finite-rank truncation and passage to the limiting Gram matrix
+suffice for arbitrary finite subsets of $S_p$.
+\end{proof}
+
+
+\begin{lemma}[Linear loss at two]\label{lem:linear}
+For the three-colour construction include also the distances between
+the negatives and both orders of the mixed signs on each tested pair.
+For $1\le p\le P$, $p\ne2$, prescribed lengths with factors
+$[1,\exp(c_P|p-2|)]$ suffice to recover a colouring of loss
+$\le\gamma/2$ in no larger side, with $c_P>0$ independent of the game.
+\end{lemma}
+\begin{proof}
+Away from two this is Section~\ref{sec:uniform}. Near two use
+absolute errors $\delta\le b\eta$ with a small $b>0$ and
+$0<\eta\le1/4$. For any two names $W,V$ subject to disjointness
+(including a complementary pair) put
+\[
+ x=(W-\bar W)/2,\quad y=(V-\bar V)/2,\quad
+ z=(W+\bar W-V-\bar V)/2 .
+\]
+Then $\|x\|_p^p,\|y\|_p^p$ have errors $O(\delta)$ and
+$\|z\|_p=O(\delta^{1/\max(p,2)})$ by the antipodal estimates.
+Each pair of powers at $x+y\pm z$ and $x-y\pm z$ has average
+$w_W+w_V+O(\delta)$ by the added distances. For $p>2$ convexity
+therefore bounds the excess in the disjointness argument for $x,y$
+by $O(\delta)$. For $p<2$ Clarkson bounds the deficit by
+$O(\delta+\delta^{p/2})$, since the average at $v\pm z$ is at
+most $\|v\|_p^p+\|z\|_p^p$. In either case the signed gap divided
+by $\eta$ goes to zero uniformly as $b\downarrow0$:
+$\eta^{p/2-1}$ stays bounded for $p=2-\eta$.
+
+In the resolvent argument of Section~\ref{sec:transfer} the
+normalizing coefficient for $r=p/2$ is comparable to $|r-1|$
+as $r\to1$ from either side, by splitting the scalar integrals
+at one. The bound on the weighted sum of minima thus goes to zero
+uniformly. All remaining disjointness and rounding estimates have
+uniform constants and powers bounded away from zero here.
+Indeed $W-x,V-y$ tend uniformly to zero by the antipodal bounds,
+and the H\"older estimate into trace norm transfers the conclusions
+for $x,y$ to $W,V$. The ordinary midpoint estimate for the sum
+need only tend to zero, with no further division by $\eta$.
+Consequently the expected colouring loss tends uniformly to zero,
+which proves the assertion by choosing $b$ small.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:threshold}]
+For bounded ratio use Lemma~\ref{lem:relative} near two. Elsewhere
+the equilateral embedding has distortion at most $A$ and
+$|p-2|\ge1/4$. Realize the Hilbert spans in the first row in side
+$n$. This proves the upper assertions, including the limit one.
+
+For the other direction take a positive rational $c\le c_P$ so
+small that $\exp(c|p-2|)\le2$ throughout. Use the symmetric list
+of Lemma~\ref{lem:linear} in Section~\ref{sec:amplify}. All extra
+prescriptions are realized to arbitrary accuracy on halting,
+and $r,q$ are computable independently of $p$. Increase $r$ by
+isolated vertices up to a fixed minimum for the grid estimates.
+Round $C$ up to an integer. For each machine search for $n,m$
+with $R=r^m$ satisfying
+\[
+  R^{100}<A(n),\qquad
+  \exp(cm|p(n)-2|)>4096(2D(n))^C .
+\]
+These are strict computable tests run in parallel. They succeed
+for unbounded ratio, since for large $A$ the largest admissible
+$m$ in the first inequality is at least $(\log A)/(200\log r)$.
+Also $R^2<\log(2n)$, leaving room for the grid for large $R$,
+and the actual aspect bound $4R^{45}$ is smaller than $A(n)$.
+The second inequality ensures $K\le R$. The same bounded colouring
+test from a majorant now decides halting. No computable evaluation
+of a successful source configuration is involved.
+
+For effective divergence the lower estimate on $m$ supplies
+computable thresholds for every description length. The delayed
+program argument applies without any change to the tested sides:
+the instance and the colouring test do not involve the exponent.
+At each $n$ in the resulting interval take any admissible $m$ and
+the corresponding source construction. This proves eventual
+domination.
+\end{proof}
+
+
+\section{Priority, scope and remaining gap}\label{sec:priority}
+Naor--Pisier--Schechtman \cite[Theorems 1 and 3]{NPS} give diagonal
+examples requiring linear subspace dimension at least $n^{c/D^2}$
+even in a quotient-of-subset formulation. The invariant there is
+stronger in the class of allowed targets and different from matrix side.
+In particular those diagonal sources themselves have small explicit
+matrix realizations by the classical cut-cone bound.
+Regev--Vidick \cite[Theorem 1, Proposition 4 and Lemma 19]{RV}
+give exponential matrix side for $2m+2$ explicit points at inverse
+polynomial distortion excess, recover complementary projections from
+a common state, and give polynomial side at fixed excess for their
+own configuration. The present nuclear-norm mechanism has a direct
+antecedent in their Proposition 4. Their page 4 separates the
+larger-distortion question from the fixed-cardinality question.
+The two limits here answer these in the worst-case finite matrix
+sense. They do not yield a computable sequence of finite inputs
+defeating every computable size bound: the side of such an input
+would itself be a computable bound.
+
+Goldbring--Hart \cite[Theorem 4.1 and Remark 4.2]{GH} already rule
+out computable matrix bounds for approximating tracial moment lists
+even at degree four, varying the list length and accuracy. The specific
+advance checked here is the conversion to ordinary pair distances with
+a fixed distortion gap and eventual domination. The reader in the later
+work draws on Duman \cite{Du} and the block multiplication device
+credited there to Douglas--Mghirbi \cite{DM}. Duman's forced probability
+by itself supplies no effective modulus of extraction. For version
+clarity, the accessible external reader text checked here was v1.
+The two local sequels cite v2. Section~\ref{sec:later} uses the
+equations printed locally and does not require identification of the
+two versions. The independent construction in Section~\ref{sec:rays}
+does not use either version.
+
+Duman \cite{Curve} previously put full synchronous correlation data
+on a rational quadratic curve. Theorem~\ref{th:curve} concerns
+complete ordinary metric data. Its two selectors keep the marked
+corner recoverable while permitting independent corrections for
+the noncommuting distances. The gap in that theorem depends on the
+input. With a fixed $N$ and fixed positive excess above one,
+finiteness of the worst side at half that excess already gives a
+constant side for a promise test at rational $p$.
+
+For the upper bound, compare the projection and chaining method for
+negative type metrics in Arora--Lee--Naor \cite{ALN}. We use a local
+H\"older map and a weighted deletion argument, without assuming a
+negative type identity for the nuclear norm. The gluing estimate and
+the entire $p>2$ upper bound are from \cite{NR}. We found no earlier
+statement of the full noncomputable metric result in the literature
+searched. This priority judgment is separate from the proofs.
+
+\paragraph{Where the argument stops.}
+Theorem~\ref{th:threshold} treats restricted aspect ratios and
+allows a power of the requested distortion. For fixed $p\ne2$ and
+unrestricted aspect the lower range includes all effective subpowers
+of $\log n$. Theorem~\ref{th:upper} gives a computable range with
+leading logarithmic exponent $1-p/4$ below two and $1/2$ above two.
+We do not determine the critical power. There is a concrete obstruction
+to reading a positive universal lower power off the present tensor
+grid. Its cardinality is at least exponential in $r^m$, so even with
+optimal use of the mesh the attainable $\log D/\log\log n$ from a
+factor $a^m$ is at most $\log a/\log r$ asymptotically. The graph
+parameter $r$ is unbounded. The fixed reader removes growth of $r$
+only by letting the guaranteed gap $a-1$ shrink. Neither substitution
+gives a positive uniform exponent. A proof for that regime would
+need to control how much information must be retained in the
+linearization, or use another amplification.
+
+\paragraph{Verification record.}\begingroup\raggedright
+We ran \path{check_schatten_size.py}, \path{check_schatten_products.py},
+\path{../separable/fixed_points_check.py} and \path{check_single_metric.py}.
+The new \path{schatten_audit_check.py} tests 1,542 dyadic ray cases,
+32 signed triangle configurations (including noncommuting labels),
+729 weighted matching cases and 24 spectral compression examples.
+It checks the residual ranks for 16 pairs of arities and 2,208
+distance corrections for two noncommuting binary measurements,
+including the failure of the cancellation if the marked marginal
+is varied.
+These exact diagnostics exercise the finite identities only.
+The audit concerns the metric assertions and their dependencies.
+The additional binary Bell functional and entanglement claims in
+the related literature are outside its conclusions.
+\par\endgroup
+
+\begin{thebibliography}{99}
+\bibitem{BCL} K. Ball, E. Carlen and E. Lieb, Sharp uniform convexity and
+smoothness inequalities for trace norms, Invent. Math. 115 (1994), 463--482.
+\bibitem{CM} E. Culf and K. Mastel, RE-completeness of entangled constraint
+satisfaction problems, \href{https://arxiv.org/abs/2410.21223v2}{arXiv:2410.21223v2}.
+\bibitem{NR} A. Naor and K. Ren, Euclidean embedding, randomized clustering,
+and Lipschitz extension for finite and doubling subsets of $L_p$ when
+$p>2$, \href{https://arxiv.org/abs/2502.10543v3}{arXiv:2502.10543v3}.
+\bibitem{Ric} E. Ricard, H\"older estimates for the noncommutative Mazur maps,
+\href{https://arxiv.org/abs/1407.8334}{arXiv:1407.8334}.
+\bibitem{JL} W. Johnson and J. Lindenstrauss, Extensions of Lipschitz
+mappings into a Hilbert space, Contemp. Math. 26 (1984), 189--206.
+\bibitem{NPS} A. Naor, G. Pisier and G. Schechtman, Impossibility of
+dimension reduction in the nuclear norm,
+\href{https://arxiv.org/abs/1710.08896}{arXiv:1710.08896}.
+\bibitem{RV} O. Regev and T. Vidick, Bounds on dimension reduction in
+the nuclear norm, \href{https://arxiv.org/abs/1901.09480}{arXiv:1901.09480}.
+\bibitem{GH} I. Goldbring and B. Hart, The universal theory of the
+hyperfinite $\mathrm{II}_1$ factor is not computable,
+\href{https://arxiv.org/abs/2006.05629}{arXiv:2006.05629}.
+\bibitem{Du} A. Duman, Forced probabilities and computability on faces
+of synchronous quantum correlations,
+\href{https://hexagonmath.org/pdf/2612.04832v1}{Hexagon 2612.04832v1}.
+\bibitem{Curve} A. Duman, Exact complexity of quantum correlation membership
+on one rational quadratic curve,
+\href{https://hexagonmath.org/pdf/2612.04833v1}{Hexagon 2612.04833v1}.
+\bibitem{DM} S. Douglas and N. Mghirbi, A trace costs one quantifier:
+the exact complexity of perfect play in nonlocal games,
+\href{https://arxiv.org/abs/2611.10481}{arXiv:2611.10481}.
+\bibitem{Er} E. Ercan, A fixed nonlocal game with sharp entanglement
+exponent one, \href{https://hexagonmath.org/pdf/2612.05407v1}{Hexagon 2612.05407v1}.
+\bibitem{Slo} W. Slofstra, A group with at least subexponential hyperlinear
+profile, \href{https://arxiv.org/abs/1806.05267}{arXiv:1806.05267}.
+\bibitem{Pat} A. L. T. Paterson, Amenability, AMS, 1988.
+\bibitem{ALN} S. Arora, J. R. Lee and A. Naor, Euclidean distortion
+and the sparsest cut, \href{https://arxiv.org/abs/math/0508154}{arXiv:math/0508154}.
+\end{thebibliography}
+\end{document}

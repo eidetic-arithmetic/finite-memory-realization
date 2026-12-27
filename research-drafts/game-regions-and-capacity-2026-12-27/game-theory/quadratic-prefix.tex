@@ -1,0 +1,677 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,allcolors=blue!55!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\ph}{\varphi}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\fl}{\operatorname{fl}}
+\newcommand{\poly}{\mathrm{poly}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\eqn}{\simeq_n}
+\newcommand{\teqn}{\doteq_n}
+\setlength{\emergencystretch}{2em}
+\title{Quadratic identities on a common prefix clock\\
+\large Polynomial prices and positive square roots of payoffs}
+\author{Jason Gray mathematics programme}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A list of signed projection scores can carry the moments of an arbitrary
+compact set up to any fixed degree. We give simultaneous support bounds
+for matrices and tracial algebras with an error quadratic in the weighted
+defects of one finite system. At an exact witness the scores are scalar.
+The proof differentiates a weighted rank identity and cancels its linear
+term by transporting a bounded quadratic expression along the same digit
+links. As an application, the squares of the scores give prescribed
+payoff regions even when the underlying coordinates can vanish.
+\end{abstract}
+
+\section{The weighted statement}
+
+Work in a matrix algebra or a finite von Neumann algebra with faithful
+normal tracial state $\tau$. For bounded $S\ge0$, $\tau(S^2)=1$, put
+$\ph(X)=\tau(S^2X)$ and $\|X\|_\ph=\|XS\|_2$, using $\tau$ for the
+$2$-norm. A system has named projections, positive contractions and
+unitaries, with rational word polynomial equations. A realization
+has error at most $\delta$ if every equation defect and its adjoint
+have $\ph$-norm at most $\delta$, and $\|[S,X]\|_2\le\delta$ for every
+generator $X$. For a real polynomial $p$ on $\R^d$ write $p(R)$ for
+its evaluation on self-adjoint operators, averaging over all orders
+of the factors in each monomial. In particular $xy$ uses
+$X\circ Y=(XY+YX)/2$.
+
+\begin{theorem}\label{t:main}
+Fix $d\ge1$, a degree bound $D\ge1$ and two enumeration routines
+with binary literal input of length $h$. On the inputs in question
+they give compact $E\subseteq F\subseteq[0,1]^d$ with $F$ nonempty.
+The first lists a dense family of uniformly computable points of $E$,
+possibly empty. The second enumerates the complement of $F$ by
+relatively open rational boxes. Neither set needs to be convex.
+
+There is one system with a vector $R$ of rational linear combinations
+of named projections and the identity. It includes $[R_i,X]=0$
+for every generator. For every real $p$ of degree at most $D$ with
+sum of absolute coefficients at most one, simultaneously,
+\begin{equation}\label{e:main}
+                 \ph(p(R))\le \max_{x\in U}p(x)+C(h+1)\delta^2 ,
+\end{equation}
+where $U=E$ in matrices and $U=F$ in general. Omit an empty target.
+For each $x\in U$ there is an exact tracial witness with $R_i=x_iI$
+for all $i$, in a tracial ultraproduct of matrices for $E$ and a
+finite von Neumann algebra for $F$.
+
+Word lengths are bounded independently of $h$. The constant $C(h+1)$,
+the total number of symbols and terms, the sums of absolute coefficients
+and a common denominator for the system and scores are bounded by
+polynomials in $h+1$ for the fixed data.
+\end{theorem}
+
+\begin{corollary}\label{c:square}
+For targets $K\subseteq L\subseteq[0,1]^d$ with the information
+specified for $E,F$ in Theorem~\ref{t:main}, the same conclusions on
+size, centrality and type of scores hold with
+\[
+       \sum_i\theta_i\ph(R_i^2)\le h_U(\theta)+C(h+1)\delta^2,
+       \qquad \|\theta\|_1=1 ,
+\]
+where $h_U(\theta)=\max_{x\in U}\theta\cdot x$, $U=K$ in matrices
+when nonempty and $U=L$ in general. Each $x\in U$ has a simultaneous
+tracial witness with $R_i=\sqrt{x_i}I$.
+\end{corollary}
+\begin{proof}
+Take the coordinatewise square roots of both sets and use degree two.
+Square roots of computable points are uniformly computable in the box.
+The upper set is pulled back by coordinatewise squaring, so its open
+complement can be enumerated by rational boxes. Apply \eqref{e:main}
+to $p(t)=\sum_i\theta_i t_i^2$.
+\end{proof}
+
+For simultaneous \emph{linear} prices on convex sets see also the
+clipping proof in \cite[Section 3]{Support}. The companion
+\path{positive-square.tex} realizes these new square readings by
+nonnegative event scores. This extra sign condition permits contact
+with the boundary of a prescribed payoff polytope.
+
+The distinction between $\ph(R_i^2)$ and $\ph(R_i)^2$ matters here.
+Even an exact mixture of scalar witnesses reads the second moment
+in the first expression. An estimate on the mean alone can lose the
+entire variance when the price of a square is negative.
+
+Here is the central step of the proof. A track can record a number
+and another track can record its square. The backward equations for
+their remaining digits have errors of order $\delta$. To compare the
+readings to order $\delta^2$, we first identify the contribution of
+each backward error to a signed score. Varying the weight extracts
+the same contributions multiplied by the gradient of a quadratic
+identity. A second telescope recovers exactly this gradient term from
+the prefixes. In that telescope we clip only a scalar function of
+the old digits, keeping all products with the backward operators.
+
+\section{A clock with scalar readings}\label{s:clock}
+
+We use the notation and the weighted estimates of
+\cite[Sections 1--5, through the projection readouts]{Joint}. We
+first construct a clock for a pair of compact sets as in the theorem,
+leaving the degree bound aside. The auxiliary dimension used later
+can replace $d$ throughout this construction. Put $q=d+1$,
+$\gamma=1/(4d)$ and
+\[
+ J(x)_i=1/4+\gamma x_i\quad(i\le d),\qquad
+ J(x)_q=3/4-\gamma\sum_{i=1}^d x_i,\qquad
+ \sum_i J(x)_i=c=(d+3)/4 .
+\]
+Write $a=2^B$, $m=4$, $\lambda=m/a$, with $B$ fixed sufficiently
+large. Use the joint digits $d_n\in\{0,\ldots,a-1\}^q$ and
+$x_n=\sum_{j=0}^n a^{-j-1}d_j$, $x_{-1}=0$. Strengthen the two
+prefix tests of \cite[Section 1]{Joint} to
+\begin{align*}
+ A:\ &0<J(v)-x_n<2a^{-n-1}\one\ \text{for some }v\in E,\\
+ D_{\rm bad}:\ &\text{no }v\in F\text{ satisfies }
+                 0\le J(v)-x_n\le 2a^{-n-1}\one .
+\end{align*}
+The first search uses strict inequalities on the dense list. The
+second covers a rational compact polytope by the open complement.
+These tests are disjoint. As in \cite{Joint}, accept only the first
+success of a dovetail on arbitrary input data. The routines see $q$
+interleaved binary fractions. The number of bits per fraction gives
+$a^{-n-1}$ without knowledge of $B$. Expansions that are not ultimately
+zero, using the tail of $a-1$ at terminating values, give strict
+passing prefixes for each $v\in E$, and avoid $D_{\rm bad}$ for each
+$v\in F$. All lifted coordinates are interior to $[0,1]$.
+
+\paragraph{Weighted estimates used below.}
+Write $O_{h,n}(u)$ for $P(h+1)2^{bn}u$ with $P$ polynomial and $b$
+independent of $B$ and the literal. The polynomial may depend on $B$.
+Write $O_h$ when there is no $n$ factor. As in \cite{Joint}, $X\eqn Y$
+means $\|(X-Y)S\|_2=O_{h,n}(\delta)$ for operators bounded in norm by
+a polynomial in $h+1$, with commutators with $S$ of $2$-norm
+$O_{h,n}(\delta)$. Write $X\teqn Y$ if also
+$|\ph(X-Y)|=O_{h,n}(\delta^2)$. Use these comparisons entrywise on
+fixed lists. The constants may increase through finitely many
+estimates. All the geometric sums below converge for sufficiently
+large fixed $B$.
+
+Here are the specific parts of the clock that we use.
+\begin{itemize}
+\item The level projections $e_n$ are the spectral cuts of the clock
+$R_{\rm clk}$ near $2^{-n}$. The projection $P_n$ is the rounded
+compression to $e_n$ of the zero-address projection $P$. In $P_n$,
+the rounded bits of the entire prefix are projections commuting
+pairwise up to $\eqn$. Use their ordered outcome products $K_u$ and
+$\VV_n f=\sum_u f(u)K_u^*K_u$. On passing strings use membership
+in $A$ for matrices and exclusion from $D_{\rm bad}$ in general.
+The estimates of \cite[Section 2]{Joint} give
+\begin{equation}\label{e:bad}
+ \sum_{u\ {\rm failing}}\|K_u S\|_2^2=O_{h,n}(\delta^2),\qquad
+ \|(\VV_n f)S\|_2^2\le\sum_u f(u)^2\|K_u S\|_2^2 .
+\end{equation}
+Also $\ph(\VV_n f)=\sum_u f(u)\|K_u S\|_2^2$. For uniformly bounded
+real functions, reordering the bits, adding ignored bits and changing
+bits and corners by $\eqn$ preserve $\VV_n f$ up to $\teqn$.
+These are the estimates of \cite[Lemma 2.1]{Left}. The new tests only
+change which strings fail. The same three-case verifier, inverse gap
+and specialization argument apply to these fixed routines.
+
+\item Let $X_n$ be the vector of linear combinations of the rounded
+bits for the \emph{old} prefix $x_{n-1}$ at level $n$, so $X_0=0$.
+Use $D_n$ for the current digit combinations $D_n^{\rm val}$ of
+\cite[Section 3]{Joint}. Thus $X_n\teqn\VV_n x_{n-1}$ and
+$D_n\teqn\VV_n d_n$. Put $b_n=a^{-n-1}$ and $X'_n=X_n+b_nD_n$.
+The links are $\LL Y=\sum_{k=1}^m L_k^*Y L_k$ for the clock unitaries
+$L_k$. For bounded $f$ depending on the digits through $n$,
+\begin{equation}\label{e:links}
+ \LL(\VV_{n+1} f)\teqn\VV_n f,\qquad
+ P'_k:=L_k^*P_{n+1}L_k\eqn J_kP_n .
+\end{equation}
+The $J_k$ form a partition commuting with the anchor and the bits
+to this precision. In particular $P'_kP'_l\eqn0$ for $k\ne l$.
+A bit $B'$ at level $n+1$ from any position through $n$ satisfies
+$L_k^*B'L_k\eqn P'_k B_0\eqn B_0P'_k$ for the corresponding bit
+$B_0$ at level $n$. These are the individual link comparisons
+preceding the bounded function estimate in \cite[Section 2]{Joint}.
+
+\item For each track use the rank projection $F_i$, backward effect
+$H_i$ and rank splits $T_{i,b,v}$ of \cite[Section 3]{Joint}. Write
+$H_n=H(n)$ for the vector of compressions $P_n H_i P_n$.
+Add for each $i$ a positive contraction equal to $H_i$ on the anchor,
+commuting with $P,R_{\rm clk}$, the $x$ shift and the bit arrays.
+More precisely its compression by $P$ is required to equal $H_i$.
+It follows that $H_n$ commutes up to $\eqn$ with all prefix bits in
+$P_n$. Indeed the array translates use at most $n$ shifts. Compression
+and rounding preserve the estimates by the level lemma of
+\cite[Lemma 3.1]{Left}. The witnesses extend $H_i$ by its scalar on
+each entire level. Define
+\begin{equation}\label{e:rho}
+ \rho_n=aH_n-D_n-\LL H_{n+1}\eqn 0 .
+\end{equation}
+For a unitary $V$ set $\fl_V(Y)=\ph(VYV^*-Y)$ and
+$\Lambda(Y)=\sum_k\fl_{L_k^*}(Y)$. With $c_b=2^{B-b}$ for $b\le B$,
+$c_{B+1}=1$ and
+$\Psi_{i,n}=\sum_{b,v}c_b\fl_{V_{i,b,v}}(T_{i,b,v}(n))$, the rank
+equations in \cite[Section 3]{Joint} give
+\begin{equation}\label{e:rank}
+ a\ph(F(n))=\ph(D_n)+m\ph(F(n+1))+\Psi_n+\Lambda(F(n+1))
+                                      +O_{h,n}(\delta^2).
+\end{equation}
+The $V_{i,b,v}$ take the indicated split pieces to $F_{i,b}$.
+\end{itemize}
+
+Let $P^{(0)}$ be the named root anchor, $P^+$ the remaining anchor
+and $\ell=2T_0$ the number of root copies. Require as before that the
+$Z_jP^{(0)}Z_j^*$ partition $I$, using a binary tree for the sums.
+Include all pairwise orthogonalities explicitly. By projection
+comparison at each node \cite[item 3 of the literal cost proof]{Exact}
+and $P^{(0)}\simeq_0 P_0$,
+\begin{equation}\label{e:root}
+  \sum_{j=1}^\ell\ph(Z_j P_0 Z_j^*)=1+O_h(\delta^2),\qquad
+  (Z_jP_0Z_j^*)(Z_lP_0Z_l^*)\simeq_0 0\quad(j\ne l).
+\end{equation}
+
+\paragraph{The operator in the score.}
+For $A=F,H$ let $A^{(0)},A^+$ denote the root and nonroot
+compressions, naming the compressed projections for $F$. Set
+$\Delta_V Y=VYV^*-Y$ and $\mathcal D Y=\LL Y-mY$. Use the vector
+of operators with indices on each track
+\begin{equation}\label{e:raw}
+\begin{split}
+ M^{\rm raw}={}&\ell F^{(0)}+\sum_j\Delta_{Z_j}H^{(0)}
+   -\frac{\ell}{a}\sum_{b,v}c_b\Delta_{V_{b,v}}(K\circ T_{b,v})\\
+   &-\frac{\ell}{a\lambda}\mathcal D\big(K\circ(F^+-H^+)\big).
+\end{split}
+\end{equation}
+Here $K$ is the discount clock, intended to equal $\lambda^n$ on
+level $n$. The symbol $M$ below denotes the score, distinct from the
+unary-length register of \cite{Joint}. For each difference $\Delta_V Y$
+use the projection equations $Y=\sum_t b_t B_t$, $B'_t=VB_tV^*$ of
+\cite[Section 5, Projection readouts]{Joint}, replacing that difference
+by $\sum_t b_t(B'_t-B_t)$. The resulting vector $M$ is linear in
+projections. Impose
+\begin{equation}\label{e:center}
+ M=\sum_j Z_jH^{(0)}Z_j^*,\qquad [M_i,A]=0
+                      \quad\text{for every generator }A .
+\end{equation}
+
+We verify these equations at the operator level. In the tracial
+limits of the finite truncations of \cite[Section 5, All coordinates
+of a point]{Joint}, all earlier equations hold and $M=M^{\rm raw}$.
+In those limits $K$ is scalar on each level, the levels exhaust
+the identity and $V_{b,v}$ preserves them. Put $D=\sum_{b\le B}c_b T_b$,
+the current digit on the anchor. The rank splits, backward equation
+and level change along the links give respectively
+\begin{align*}
+ \sum_{b,v}c_b\Delta_{V_{b,v}}(K\circ T_{b,v})&=K(aF-D-\LL F^+),\\
+ aH&=D+\LL H^+,\\
+ \LL(K(F^+-H^+))&=\lambda K\LL(F^+-H^+).
+\end{align*}
+In the first line each $F_b$ occurs with total weight $a$, and
+$T_{B+1}=\LL F^+$. The last line uses the level change only on the
+nonroot anchor. With $a\lambda=m$, the last two terms of \eqref{e:raw}
+sum to $-\ell K(F-H)+\ell K(F^+-H^+)$, which is
+$-\ell(F^{(0)}-H^{(0)})$. This proves the first equation of
+\eqref{e:center}. In a witness for $v$ the root backward scalar tends
+to $J(v)$, so the root partition gives $M_i=J(v)_iI$. The commutation
+equations follow. The lower witnesses are tracial matrix ultraproducts.
+In the upper construction the level tests use tracial algebras and
+the clock uses a matrix factor. The tracial ultraproduct with its
+von Neumann closure gives the required finite von Neumann algebra.
+All scalar decompositions in \eqref{e:raw} concern the clock factor.
+
+\section{Weighted comparisons and a differentiated identity}
+
+\begin{lemma}\label{l:small}
+Call $Y$ small at level $n$ if $Y\eqn0$. For operators with the
+bounds in $\eqn$ the following rules hold.
+\begin{enumerate}
+\item A product of fixed length with two small factors has expectation
+$O_{h,n}(\delta^2)$. A product with one small factor can be cyclically
+permuted in expectation up to $O_{h,n}(\delta^2)$.
+\item For projections $P_1\eqn P_2$ and $[P_1,A]\eqn0$ one has
+$\ph((P_1-P_2)A)=O_{h,n}(\delta^2)$.
+\item If $Y,Z$ are supported on projections $P_1,P_2$ with
+$P_1P_2\eqn0$, then $YZ\teqn0$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Moving $S$ past a factor costs its commutator. Thus a product with a
+small factor has both left and right weighted norms $O_{h,n}(\delta)$.
+Split a product with two errors between them and use Cauchy--Schwarz.
+For a cyclic move with $Y$ small use $\tau([S^2,A]Y)$ and expand
+$[S^2,A]=S[S,A]+[S,A]S$. For the second assertion put $E=P_1-P_2$.
+Its diagonal blocks in $P_1$ are the corresponding blocks of $E^2$
+with signs $+,-$. Each off-diagonal block times $A$ can be cycled
+to put $P_1 A(I-P_1)$ or its reverse next to $E$, giving two small
+factors. For the last assertion $YZ$ is small. Cycling the outer
+$P_2$ past the weight places $P_2P_1$ next to the product, giving a
+second small factor in addition to the inner $P_1P_2$.
+\end{proof}
+
+For a named unitary the flux estimate
+\begin{equation}\label{e:flux}
+ |\fl_V(Y)|\le C\delta\|YS\|_2+C\delta^2\|Y\|_{\op}
+                     \qquad(Y=Y^*)
+\end{equation}
+follows by expanding $[S^2,V]$ as in \cite[Section 4]{Joint}.
+Put $T=\sum_j Z_j H_0 Z_j^*$ with $H_0$ compressed to the analysis
+projection $P_0$. By \eqref{e:center}, $M\simeq_0 T$.
+
+\begin{lemma}\label{l:rank}
+For the score of \eqref{e:center},
+\begin{equation}\label{e:linear}
+ \ph(M)=\ph(T)-\frac{\ell}{a}\sum_{n\ge0}\lambda^n\ph(\rho_n)
+               +O_h(\delta^2).
+\end{equation}
+For a real quadratic or affine polynomial $p$ of bounded coefficient
+mass,
+\begin{equation}\label{e:linearized}
+ \ph(p(M))=\ph(p(T))-\frac{\ell}{a}\sum_{n\ge0}\lambda^n
+        \ph\big(\nabla p(M)\circ\rho_n\big)+O_h(\delta^2).
+\end{equation}
+Here $U\circ V$ for vectors denotes the sum of coordinate Jordan
+products.
+\end{lemma}
+\begin{proof}
+Multiply \eqref{e:rank} by $\lambda^n/a$ and sum. The rank terms
+telescope. Projection comparison identifies the left root with
+$F^{(0)}$ in expectation to quadratic precision. The discount estimate
+of \cite[Section 4, finite raw score]{Joint} gives
+\[
+ K\circ Y\simeq_0 \sum_{n\ge0}\lambda^n Y(n)
+\]
+for the ordinary anchor operators of \eqref{e:raw}, omitting level
+zero on a nonroot compression. Inside the fluxes this replacement
+costs $O_h(\delta^2)$ by \eqref{e:flux}. The same bound applies to
+projection readout, using \eqref{e:flux} for the decomposition of $Y$
+and projection comparison for $B'_t$. Consequently the terms $\Psi_n$
+and $\Lambda(F(n+1))$ cancel, leaving
+\[
+ \ph(M)=\sum_j\fl_{Z_j}(H_0)+\frac{\ell}{a}\sum_n\lambda^n
+          \{\ph(D_n)+\Lambda(H_{n+1})\}+O_h(\delta^2).
+\]
+Here $H^{(0)}\simeq_0 H_0$ was replaced only inside fluxes. Substitute
+\eqref{e:rho} and use $m/a=\lambda$ to telescope $H_n$. This gives
+\eqref{e:linear}.
+
+We record a general rule for differentiating such bounds. Suppose
+$Y=Y^*$ is independent of the weight, $[S,Y]$ has $2$-norm
+$O_h(\delta)$, and $\ph(Y)=O_h(\delta^2)$ holds for all weights with
+their respective errors. Let $A=A^*$ be a fixed-degree word polynomial
+in the coordinates of $M$ with bounded coefficient mass. Then
+\begin{equation}\label{e:diff}
+                     \ph(A\circ Y)=O_h(\delta^2).
+\end{equation}
+Indeed $[A,X]\simeq_0 0$ for every generator by \eqref{e:center}.
+Use $S_t=(I+tA)S(I+tA)$ for $t=0,1,2,3,4$. Each generator commutator
+with $S_t$ and each defect multiplied by $S_t$ has $2$-norm
+$O_h(\delta)$, by expanding commutators or moving $S$ through $I+tA$.
+The same holds for adjoints. The estimate for $Y$ is homogeneous of
+degree two in the weight by normalization, including the zero weight.
+The five values bound the linear coefficient of the quartic
+$\tau(S_t^2Y)$ by $O_h(\delta^2)$. This coefficient equals
+$4\ph(A\circ Y)$ up to a term bounded by
+$\|[S,A]\|_2\|[S,Y]\|_2$, using $2SAS-S^2A-AS^2=-[S,[S,A]]$.
+
+Apply \eqref{e:diff} to each coordinate of
+$Y=M-T+(\ell/a)\sum_n\lambda^n\rho_n$. All cuts, compressions and
+bit roundings here depend only on the operators, with fixed rounding
+conventions. The series converges in operator norm and its commutator
+estimate follows by summation. Use $A=\partial_i p(M)$. Since
+$M-T\simeq_0 0$, the quadratic remainder in
+$p(M)-p(T)-\nabla p(M)\circ(M-T)$ has expectation $O_h(\delta^2)$.
+This proves \eqref{e:linearized}.
+\end{proof}
+
+
+\section{Transporting a quadratic identity}\label{s:transport}
+
+Fix the model and its nonempty target $U$. Let $p$ be a real
+polynomial of degree at most two, of bounded coefficient mass, with
+\begin{equation}\label{e:zero}
+                         p=0\quad\text{on }J(U).
+\end{equation}
+We prove $\ph(p(M))=O_h(\delta^2)$. Write $Q$ for the homogeneous
+quadratic part of $p$. Scalar constants in a polynomial evaluated
+\emph{in a corner} use that corner's identity. In a gradient times
+a supported vector we may use the full identity for the constant
+part of the gradient.
+
+\paragraph{The score as seen at level $n$.}
+Put $V_n=X_n+a^{-n}H_n$. We claim
+\begin{equation}\label{e:forward}
+                  V_n\eqn P_n M P_n .
+\end{equation}
+The score commutes with $P_n$ up to $\eqn$. For the spectral cut
+$e_n$, use the tapered indicator of \cite[Lemma 3.1]{Left} and
+the Lipschitz commutator estimate on $MS$, using
+$[R_{\rm clk},M]S$ and $[R_{\rm clk},S]$. Its Lipschitz constant
+is $O(2^n)$, and replacing the taper by the sharp cut costs
+$O_{h,n}(\delta)$ by moving $S$ past $M$. Compression and rounding
+give the assertion for $P_n$.
+
+Write $\mathcal E_n=V_n-P_n M P_n$. At the root, compress $M\simeq_0 T$
+by one of the conjugate root projections in \eqref{e:root}.
+All other summands vanish to precision $\simeq_0$. Conjugating
+back and using $[M,Z_j]\simeq_0 0$ gives $\mathcal E_0\simeq_0 0$.
+For the next level $\LL X_{n+1}\eqn X'_n$, and
+$\LL(P_{n+1} M P_{n+1})\eqn P_n M P_n$ by \eqref{e:links} and
+centrality. Therefore
+\[
+  \LL\mathcal E_{n+1}\eqn\mathcal E_n-b_n\rho_n\eqn\mathcal E_n .
+\]
+This recursion has a uniform forward estimate. Compress to $P'_1$
+from \eqref{e:links}. The first summand is exactly $L_1^*\mathcal E_{n+1}L_1$,
+and every other one is small by the pairwise products of the
+supports. Moving $S$ past $P'_1$ and $L_1$ gives
+$\|\mathcal E_{n+1}S\|_2\le\|\mathcal E_n S\|_2+O_{h,n}(\delta)$.
+All the commutators of $\mathcal E_n$ with $S$ were already bounded directly
+from its definition. Summation proves \eqref{e:forward} without a
+factor $a$ in the recursion.
+
+\paragraph{A bounded quantity at each level.}
+Choose $C_*$ larger than $|p(0)|$ and three times a Lipschitz
+constant for $p$ in sup norm on the box. Write $[t]_*$
+for clipping to $[-C_*,C_*]$. Define
+\begin{equation}\label{e:potential}
+ \begin{split}
+   c_n(u)&=[a^n p(x_{n-1})]_*,\\
+   A_n&=\VV_n c_n+\nabla p(X_n)\circ H_n+a^{-n}Q(H_n).
+ \end{split}
+\end{equation}
+The $A_n$ are uniformly bounded and supported on $P_n$, with
+$\|[S,A_n]\|_2=O_{h,n}(\delta)$ by the column estimate of
+\cite[Lemma 2.1]{Left}. In particular $A_0=p(H_0)$ in the root
+corner. On a passing prefix through $n$, both $c_n$ and $c_{n+1}$
+use their unclipped values. Indeed the same lift point is within
+$2a^{-n-1}$ of $x_n$ and within $2a^{-n}$ of $x_{n-1}$.
+Thus on these strings
+\begin{equation}\label{e:scalar}
+ a c_n-c_{n+1}
+       =-\nabla p(x_{n-1})\cdot d_n-b_nQ(d_n).
+\end{equation}
+The difference of the two sides is bounded on \emph{all} strings
+by a constant depending on $a$ and the coefficient bound for $p$,
+independently of $n$. This is
+where clipping is used. Applying \eqref{e:bad} to that difference
+costs $O_{h,n}(\delta)$ in norm and $O_{h,n}(\delta^2)$ in
+expectation. In particular no growing $a^n$ multiplies an error.
+
+\begin{lemma}\label{l:local}
+We have the two comparisons
+\begin{align}
+ aA_n-\LL A_{n+1}&\eqn 0 , \label{e:normlocal}\\
+ \ph(aA_n-\LL A_{n+1})
+     &=\ph(\nabla p(M)\circ\rho_n)+O_{h,n}(\delta^2).
+                                      \label{e:tracelocal}
+\end{align}
+\end{lemma}
+\begin{proof}
+We first record the three transports used in expanding
+\eqref{e:potential}.
+
+For the prefix term \eqref{e:links} and \eqref{e:scalar} give
+\begin{equation}\label{e:trans1}
+ a\VV_n c_n-\LL(\VV_{n+1}c_{n+1})
+       \teqn -\nabla p(X_n)\circ D_n-b_n Q(D_n).
+\end{equation}
+Here the column evaluation of a product of two bit coordinates
+agrees to this precision with the Jordan product of their projections.
+In fact, omit other bits, order the two bits to obtain $B_1B_2B_1$
+for the joint affirmative event, and use
+$B_1B_2(I-B_1)\eqn0$. The latter off-diagonal block has quadratic
+expectation by cycling its outer projection as in
+Lemma~\ref{l:small}. A repeated coordinate uses just one bit.
+The same proof permits changing a current bit to the current
+register by the column comparison. The number of terms is polynomial
+in $B(n+1)$ of fixed degree.
+
+Next,
+\begin{equation}\label{e:trans2}
+ \LL\big(\nabla p(X_{n+1})\circ H_{n+1}\big)
+           \teqn \nabla p(X'_n)\circ \LL H_{n+1}.
+\end{equation}
+For one link put $H'=L_k^*H_{i,n+1}L_k$, supported on $P'_k$,
+where $H_{i,n+1}$ denotes a component. Let $B'$ be a transported
+bit from the old prefix there, and $B_0$ the corresponding bit
+at level $n$, including a current register when appropriate.
+Then $B'\eqn B_0P'_k\eqn P'_k B_0$ and $[B',H']\eqn0$.
+Complete $B'$ by the spectral rounding of
+$(I-P'_k)B_0(I-P'_k)$ at $1/2$ on the complementary block.
+The resulting projection $\widetilde B$ is close to $B_0$ in
+$\eqn$, since the discarded off-diagonal blocks are small and
+the compression is idempotent to that precision. For the rounding
+use $|\mathbf1_{t\ge1/2}-t|\le 2|t-t^2|$ on $[0,1]$.
+Now $\widetilde B H'=B'H'$ and
+$[\widetilde B,H']\eqn0$. Lemma~\ref{l:small} gives the required
+quadratic comparison with $B_0H'$. Taking adjoints gives the
+other order. The constant part of the gradient is immediate.
+
+Finally
+\begin{equation}\label{e:trans3}
+                     \LL Q(H_{n+1})\teqn Q(\LL H_{n+1}).
+\end{equation}
+Only products from distinct links arise in the difference, and
+Lemma~\ref{l:small} applies to their supports $P'_k,P'_l$.
+
+Substituting \eqref{e:trans1}--\eqref{e:trans3} and writing
+$W=\LL H_{n+1}$ gives
+\begin{align*}
+ aA_n-\LL A_{n+1}\ \teqn {}&
+ -\nabla p(X_n)\circ D_n-b_n Q(D_n)\\
+ &+a\nabla p(X_n)\circ H_n+a^{1-n}Q(H_n)\\
+ &-\nabla p(X_n+b_nD_n)\circ W-b_n Q(W)\\
+ ={}&\nabla p(V_n)\circ\rho_n-b_n Q(\rho_n).
+\end{align*}
+The last equality is the quadratic expansion with
+$V_n=X_n+b_n aH_n$ and $\rho_n=aH_n-D_n-W$. It uses only bilinearity
+and symmetry of the polarized $Q$. In particular no commutations
+are required in that equality.
+
+Since $\rho_n\eqn0$ this gives \eqref{e:normlocal}. In expectation
+$Q(\rho_n)$ costs quadratically, and \eqref{e:forward} permits
+replacing $V_n$ in the gradient by $P_n M P_n$ to the same accuracy.
+To replace this by $M$, its off-diagonal blocks in $P_n$ are small,
+giving two small factors with $\rho_n$. Its block on $I-P_n$
+annihilates $aH_n-D_n$, and its products with the components of $W$
+have quadratic expectation by Lemma~\ref{l:small}, since
+$(I-P_n)P'_k\eqn0$. This proves \eqref{e:tracelocal}.
+\end{proof}
+
+\paragraph{Cancellation of the first variation.}
+Equation~\eqref{e:normlocal} and the link commutators give
+\[
+         \|A_n S\|_2\le (m/a)\|A_{n+1}S\|_2+O_{h,n}(\delta).
+\]
+The $A_n$ are bounded, so iteration gives $\|A_n S\|_2=O_{h,n}(\delta)$
+for sufficiently large fixed $B$. Consequently
+$\Lambda(A_{n+1})=O_{h,n}(\delta^2)$ by \eqref{e:flux}.
+Multiply \eqref{e:tracelocal} by $\lambda^n/a$, sum and use
+$\ph(\LL A_{n+1})=m\ph(A_{n+1})+\Lambda(A_{n+1})$. The result is
+\[
+ \ph(A_0)=\frac1a\sum_{n\ge0}\lambda^n
+                  \ph(\nabla p(M)\circ\rho_n)+O_h(\delta^2).
+\]
+Since $A_0$ is small, each $\fl_{Z_j}(A_0)$ is $O_h(\delta^2)$.
+The constant term of $p$ uses \eqref{e:root}. Cross terms in
+$p(T)$ from different root copies have quadratic expectation by
+Lemma~\ref{l:small}. Hence
+\[
+ \ph(p(T))=\sum_j\ph(Z_j A_0 Z_j^*)+O_h(\delta^2)
+          =\ell\ph(A_0)+O_h(\delta^2).
+\]
+The sum cancels the entire correction in \eqref{e:linearized}.
+We have proved
+\begin{equation}\label{e:identity}
+   p|_{J(U)}=0,\quad\deg p\le2
+      \quad\Longrightarrow\quad
+                     |\ph(p(M))|=O_h(\delta^2).
+\end{equation}
+All bounds are uniform on bounded coefficient sets. The finitely
+many exponents in $O_{h,n}$ come from fixed powers of the address
+length $T_0 2^n$, of $h+qB(n+1)+1$, and the displayed norm and
+trace comparisons. In the forward recursion the coefficient on the
+old error is one. In the backward recursion the coefficient is $m/a$.
+Thus the exponents needed before geometric summation are independent
+of $B$.
+
+
+\section{Every fixed degree}
+
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+First extract signed linear prices from the clock just proved.
+For $\beta\ge0$ with $\sum_i\beta_i=1$, the positive price argument
+of \cite[Section 4 and Section 5, Projection readouts]{Joint} gives
+\begin{equation}\label{e:positive}
+            \beta\cdot\ph(M)\le h_{J(U)}(\beta)+O_h(\delta^2).
+\end{equation}
+Its only geometric input is that a passing prefix $x_n$ satisfies
+$\beta\cdot x_n\le h_{J(U)}(\beta)$. This holds for the strengthened
+tests, without convexity. The simultaneous projection readouts and
+all rank estimates are unchanged. By \eqref{e:identity} applied to
+$\sum_i y_i-c$, the sum of the readings has expectation
+$c+O_h(\delta^2)$. For $W_i=(M_i-I/4)/\gamma$, $1\le i\le d$, take
+$t=\max(0,-\min_i\theta_i)$ and apply \eqref{e:positive} by homogeneity
+to $(\theta,0)+t\one$. For $\|\theta\|_1\le1$ this yields
+\begin{equation}\label{e:signed}
+              \theta\cdot\ph(W)\le h_U(\theta)+O_h(\delta^2).
+\end{equation}
+
+Now use that construction on the enlarged sets of all monomial
+vectors $(x^\alpha)_{1\le|\alpha|\le D}$. Their dimension is fixed.
+The lower enumeration is obtained by evaluating monomials. Membership
+in the upper set requires the first-degree entries to be in $F$ and
+all other entries to agree with their indicated monomials. These tests
+give an effectively closed set in the enlarged box. The witnesses of
+Section~\ref{s:clock} are scalar on the full vector. Denote the
+unlifted scores of \eqref{e:signed} by $W_\alpha$ and put
+$R_i=W_{\mathbf e_i}$ for the coordinate multiindices $\mathbf e_i$.
+For $2\le|\alpha|\le D$, choose $\alpha=\mathbf e_i+\beta$.
+Impose also the equations
+\[
+                  Y_\alpha=W_\alpha-R_i\circ W_\beta=0 .
+\]
+These hold on the scalar witnesses. They give
+$Y_\alpha\simeq_0 0$ on approximate models. The stronger conclusion
+$\ph(Y_\alpha)=O_h(\delta^2)$ follows from \eqref{e:identity} since
+$Y_\alpha$ is a quadratic expression in the lifted scores that
+vanishes on the lifted sets. The weight variation \eqref{e:diff}
+now gives
+\begin{equation}\label{e:multiplied}
+      \ph(A\circ Y_\alpha)=O_h(\delta^2)
+\end{equation}
+for every self-adjoint word polynomial of bounded coefficient mass
+and fixed degree in the enlarged readings.
+
+For clarity, any word of bounded length in these self-adjoint
+readings can be reordered inside the \emph{real part} of its weighted
+expectation to quadratic precision. An adjacent interchange inserts
+the small skew-adjoint commutator $C$ of two letters. By
+Lemma~\ref{l:small}, cycle the other letters around it, leaving
+$\operatorname{Re}\ph(CB)$ for their product $B$. Here $B-B^*$
+is small by the same pairwise commutation in norm. Replace $B$ by
+its self-adjoint part, take adjoints and cycle once more. The result
+is its own negative up to $O_h(\delta^2)$. Likewise an occurrence of
+$Y_\alpha$ in a word can be cycled to one end and the remaining
+product replaced by its self-adjoint part, at quadratic cost. Then
+\eqref{e:multiplied} applies. Repeated substitution gives
+$\ph(W_\alpha)=\ph((x^\alpha)(R))+O_h(\delta^2)$ with the stated
+symmetrization. Applying \eqref{e:signed} to the nonconstant
+coefficients of $p$ and adding its constant proves \eqref{e:main}.
+
+Finally the clock and its projection decompositions have the literal
+cost of \cite[items 1--4 of the literal cost proof]{Exact} and
+\cite[Sections 2--5]{Joint}. The common denominator divides a fixed
+integer times a fixed power of $T_0$. The added extensions of the
+$H_i$, pairwise root orthogonalities, centrality equations, root score
+equations and monomial equations use fixed-degree operations on
+polynomially many terms. They preserve the claimed size and common
+denominator bounds. The additional equations $[R_i,X]=0$ can be
+included explicitly since $R_i$ is an affine function of one
+coordinate of $M$. This proves the theorem.
+\end{proof}
+
+\paragraph{Exact checks.}
+The companion \path{quadratic_prefix_check.py} checks the operator
+cancellation in the tracial witness, the change of weight, the
+clipped prefix identity on the parabola and the polarized local
+recursion using rational matrices. The infinite-level and weighted
+error estimates are proved above.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Joint} Companion \path{joint-prefix.tex},
+\emph{Two convex regions on a common Bell section}.
+\bibitem{Left} Companion \path{../arithmetic/left-values.tex},
+\emph{Which reals occur as quantum Bell values?}
+\bibitem{Exact} Companion \path{../separable/Exact-Games.md},
+\emph{Polynomial cost of a supplied literal}.
+\bibitem{Support} Companion \path{../arithmetic/support.tex},
+\emph{All local support functions of quantum correlation sets}.
+\end{thebibliography}
+\end{document}

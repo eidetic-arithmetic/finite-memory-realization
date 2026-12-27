@@ -1,0 +1,546 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,allcolors=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\K}{\mathcal K}
+\newcommand{\eps}{\varepsilon}
+\setlength{\emergencystretch}{2em}
+\title{Affordable accuracy in one game}
+\author{Jason Gray mathematics programme}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a game with computable finite-resource optima, the least resource
+for precision $2^{-k}$ dominates every computable function eventually
+exactly when the value fails to be regainingly approximable. This
+also characterizes eventual domination for pure-state entanglement
+entropy in a two-player game. For any finite simplicial complex we
+construct a blind binary absorbing game and a two-player quantum game
+whose simultaneously affordable payoff sublists are exactly its faces.
+The tensor dimension and commuting hierarchy can follow independently
+prescribed complexes in the same game. One marker construction controls
+all positive aggregates over all sublists.
+\end{abstract}
+
+\section{Value and rate}
+
+A left computably enumerable real $u$ is \emph{regainingly
+approximable} if there is a computable nondecreasing rational sequence
+$b_n$ converging to $u$ with $u-b_n<2^{-n}$ for infinitely many $n$.
+We use the definition of Hertling, H\"olzl and Janicki \cite{Regain}.
+For a right computably enumerable real use the same definition on $-u$.
+Call a resource requirement $D(k)$ \emph{affordable along an infinite
+subsequence} if $D(k)\le f(k)$ for infinitely many $k$ for some total
+computable integer-valued function $f$. We use \emph{affordable} in
+this sense throughout. The alternative is that for every total
+computable $f$ there is $k_0$ with $D(k)>f(k)$ for all $k\ge k_0$.
+
+\begin{theorem}\label{thm:rate}
+Let $a(d)$ be a uniformly computable nondecreasing sequence of real
+algebraic finite-resource suprema with limit $u$. If $u$ is
+noncomputable, the least resource at additive error $2^{-k}$ has
+Turing degree $u$, and every total integer-valued majorant of this
+resource function computes $u$. The resource function is affordable
+exactly when $u$ is regainingly approximable. The affordability
+assertion also holds for computable $u$. For a uniformly computable
+nonincreasing sequence of algebraic upper certificates tending to
+$u$, the same conclusions hold using the upper error and applying
+the regaining approximation criterion to $-u$.
+\end{theorem}
+
+\begin{proof}
+Use the strict convention
+\[
+              D(k)=\min\{d:u-a(d)<2^{-k}\}.
+\]
+For noncomputable $u$ the cutoff $u-2^{-k}$ is unequal to every
+$a(d)$. Then a resource size admits a strategy with error at most
+$2^{-k}$ precisely when its supremum exceeds that cutoff, whether or
+not the finite-resource supremum is attained. An oracle for $u$
+decides each comparison by refining approximations and computes
+$D(k)$ by search. From any majorant $f$ the numbers $a(f(k))$
+approximate $u$ within $2^{-k}$. In particular the two degrees agree.
+The algebraicity assumption suffices here. The same proof only needs
+uniform computability of the finite-resource suprema and inequality
+to the cutoff.
+
+If $D(k)\le f(k)$ infinitely often, replace $f$ by its positive
+nondecreasing envelope. At input $n$ take a rational approximation
+from below to $a(f(n+1))$ with error at most $2^{-n-2}$, and use the
+running maximum of these approximations. It converges to $u$, since
+it approaches $u$ along the successful indices. At $n=k-1$ for any
+successful $k$ its error is less than $2^{-n-1}+2^{-n-2}<2^{-n}$.
+Thus $u$ is regainingly approximable.
+
+Conversely, if $b_n$ is a regaining approximation to noncomputable
+$u$, then every rational $b_n$ is strictly below $u$. Uniformly
+search for a $d$ with $a(d)>b_n$, dovetailing strict comparisons if
+necessary. This gives a total computable bound at the infinitely
+many successful $n$. For computable $u$ one can search directly for
+$a(d)>u-2^{-n}$ at every $n$, and computable reals have computable
+rational approximations from below with the requested error at every
+index. This handles the computable case. Using attainable error at
+most $2^{-k}$ instead of the strict convention makes no difference
+to affordability, since its resource lies between the strict resources
+at $k-1$ and $k+1$ (when those indices are nonnegative). The upper
+certificate assertions follow by negating the whole sequence.
+\end{proof}
+
+For a fixed finite rational Bell experiment, the finite-dimensional
+supremum of a rational linear payoff is computable and algebraic
+uniformly in the two local dimension bounds, by real quantifier
+elimination on states and effects. The finite time-homogeneous
+classical and quantum memory suprema for a blind rational absorbing
+referee have the same property, by the resolvent argument in
+\cite[Section~5, Proposition~5.1]{Blind}. On the commuting side we
+use the usual decreasing moment upper bounds for projection
+measurements. At each level their rational semialgebraic feasible
+set is compact using the modulus-one bound on word moments. The
+projections obey partition and cross-commutation relations in the
+admitted words, and the normalized moment matrix is positive.
+A diagonal limit and the cyclic representation give exactly the
+commuting correlation set at the intersection. In that representation
+left multiplication by a projection is contractive, as its square
+norm plus the square norm for its complement equals the original
+square norm. The increasing words therefore give bounded measurement
+operators. Compactness allows projection onto the payoffs before
+taking the intersection. Thus the hierarchy has computable algebraic
+support bounds at rational prices, converging from above. See also
+\cite[proof of Theorem~1.1, commuting moment bounds]{Regions}.
+
+\begin{proposition}\label{prop:entropy}
+For a fixed rational scalar Bell payoff, the least local dimension
+and the infimum of the entanglement entropy over pure strategies
+attaining accuracy $2^{-k}$ are affordable simultaneously. In
+particular Theorem~\ref{thm:rate} gives the same criterion for both.
+Every total computable or oracle majorant of the entropy requirement
+yields one for dimension by a computable transformation and a shift
+of one precision index. A majorant for dimension yields an entropy
+majorant. For noncomputable $u$ each such entropy majorant computes
+$u$, and an oracle for $u$ computes an entropy majorant.
+\end{proposition}
+
+\begin{proof}
+Let $D(k)$ use the strict convention and let $H(k)$ be the infimum
+of pure-state entropy at strict error $2^{-k}$. A finite-dimensional
+strategy attaining that error can use a pure state. Indeed, for fixed
+measurements a pure component of a mixed state achieves at least
+its score. Hence $H(k)\le\log D(k)$.
+
+In the other direction let $p_1\ge p_2\ge\cdots$ be the Schmidt
+probabilities of a pure state, finite or countable. For $j>d$ we
+have $p_j\le1/d$, so the probability discarded by keeping the first
+$d$ terms is at most $H/\log d$, where $H=-\sum_j p_j\log p_j$.
+The trace distance between the normalized truncation and the
+original pure state is the square root of the discarded probability.
+Compressing the local effects yields the same expectations on the
+truncated state. Thus the score change is at most $C\sqrt{H/\log d}$
+for an explicit rational constant $C\ge1$ from the payoff coefficients.
+For instance one may take twice their absolute sum, enlarged to one,
+using the norm bound on the Bell operator. Choose a witness with
+entropy less than $H(k)+1$ and take
+\[
+              d=2^{\lceil 2 C^2 4^k(H(k)+1)\rceil+1}.
+\]
+Then the truncation costs at most $2^{-k}$, using $\log2>1/2$, and
+$D(k-1)\le d$ for $k\ge1$. If one knows a real-valued majorant for
+$H(k)$, replace it by a computable integer overestimate relative to
+that oracle. These inequalities carry computable bounds on infinite
+subsequences in both directions, with the displayed index shift,
+and carry all-index majorants as asserted. They use no attainment
+of the entropy infimum.
+\end{proof}
+
+\section{Regaining approximation is a property of a real}
+
+We record explicitly that regaining approximation is a finer
+condition than Turing degree. Let $\K\subseteq\NN$ be the halting
+set on empty input for a universal binary language with binary
+literals, indexed by length and then lexicographically. Include
+infinitely many nonhalting programs. Fix a computable enumeration of
+$\K$ by dovetailing, with finitely many new indices at each stage.
+For a set of indices $B$ write
+\[
+                     u_B=\sum_{n\in B} w_n,\qquad w_n=4^{-n-1}.
+\]
+These weights satisfy $\sum_{n>j}w_n=w_j/3$. Thus $u_B$ and $B$
+have the same degree, by subtracting previously recovered digits
+and distinguishing the intervals of remaining values with error
+less than $w_j/6$.
+
+The standard sum $u_\K$ is not regainingly approximable. We give an
+argument in a form also used below. Suppose a computable rational
+nondecreasing approximation $b_k\to u_\K$ is given. For every $j$
+choose a computable strictly increasing $g(j)$ with $2^{-g(j)}<w_j$.
+By enumerating halts, find a stage when the verified partial sum
+exceeds $b_{g(j+1)}$. This search terminates because that rational
+number is strictly below the noncomputable sum. Its stopping stage
+has a computable bound $T(j)$ on the number of steps simulated for
+any one program. For $2^r\le j<2^{r+1}$ a program with the binary
+literal $r$ computes the maximum of $T$ on this interval, runs
+longer than that maximum and halts. It has length $O(\log(r+2))$,
+hence index at most $j$ for sufficiently large $r$. Its weight is
+missing at the stopping stage for $j$. Therefore
+\[
+             u_\K-b_{g(j+1)}>w_j>2^{-g(j)} .
+\]
+For every sufficiently large $k$ take $g(j)\le k<g(j+1)$ and use
+monotonicity of $b_k$. Then $u_\K-b_k>2^{-k}$.
+
+For contrast, the following enumeration gives a regainingly
+approximable real of the same degree. Construct a c.e. set $B$ with
+one movable numerical marker for each currently marked index.
+At stage $s$, process the new halts of $\K$ before an installation.
+When $n$ enters $\K$, enumerate into $B$ any current marker for
+$n$ and all markers for larger indices, and remove them. Record
+$n$ as resolved. Then install a marker for the least unresolved
+index without one, choosing its number larger than $s$ and all
+numbers previously assigned. Each nonhalting index eventually has
+a permanent marker, since only finitely many smaller indices can
+enter $\K$, and installations below a given index eventually finish.
+A $B$ oracle decides whether $n$ halts by simulating the construction
+until $n$ enters $\K$ or $n$ has a current marker outside $B$.
+In the second case it can never enter $\K$, since any removal of
+its marker would put that number into $B$. This algorithm terminates
+on nonhalting indices by permanence. Since $B$ is c.e., its degree
+is exactly that of $\K$.
+
+At the final installation stage $s$ of a nonhalting index $n$, no
+later index below $n$ enters $\K$, as that would remove its marker.
+There are no markers for indices above $n$ at this installation.
+Indeed the marked unresolved indices always form an initial segment
+of the unresolved indices, since removals clear the entire suffix.
+All markers introduced later have number greater than $s$. It follows
+that the approximation to $B$ at stage $s$ has settled every number
+at most $s$. There are infinitely many such stages, one for each
+nonhalting index. The stage-$s$ rational partial sum for $u_B$ then
+has error at most $w_s/3<2^{-s}$. Thus $u_B$ is regainingly approximable
+and has the same degree as $u_\K$. This distinction concerns the real
+value itself, even when its degree is the halting degree.
+
+\section{Assigning fast subsequences to faces}
+
+Let $\mathcal F$ be a simplicial complex on a finite set of test
+labels $[m]$. We allow missing vertices. It contains the empty face,
+and every face is contained in one of its finitely many maximal
+faces $F_1,\ldots,F_J$. When only the empty face is allowed, the list
+has its single entry $\varnothing$. We colour entries as they are enumerated,
+partitioning the halting set into c.e. colour classes
+$C_1,\ldots,C_J$.
+
+Take a list of priorities $0,1,\ldots$ with colours taken cyclically
+from $[J]$. A priority has at most one active marker. At stage $s$,
+install a marker of threshold $s$ for the least priority with no
+marker. Then process the newly enumerated indices $n\in\K$ in a
+fixed order. Assign $n$ the colour of the least active priority
+whose threshold is at least $n$. If there is no such priority,
+assign a fixed default colour. Remove all later active markers
+that cover $n$ and have a colour different from the assigned colour.
+Here \emph{cover} means having threshold at least $n$. The case
+with no covering marker has no removals. The assignment of a
+processed index is permanent.
+
+\begin{lemma}\label{lem:markers}
+Every priority eventually has a permanent marker. If a permanent
+marker of colour $j$ is installed at stage $s$, all indices $n\le s$
+enumerated after stage $s$ are assigned colour $j$. For each colour
+there are infinitely many such stages.
+\end{lemma}
+
+\begin{proof}
+Induct on the priority. Earlier markers eventually settle. After
+that, a removal of the given priority can only be caused by an entry
+covered by one of those finitely many settled earlier markers. Their
+thresholds are bounded, and each index is processed just once. Thus
+there are finitely many removals of the given priority. Once earlier
+priorities are active, the least missing rule installs this priority
+whenever it is missing. This gives eventual permanence. If $n\le s$
+is processed later, the permanent marker covers it. If the assigned
+colour were different, a strictly earlier covering marker would have
+assigned it, and the permanent marker would have been removed. This
+proves the second assertion. Each colour occurs at infinitely many
+priorities and distinct installations use distinct stages.
+\end{proof}
+
+Use the colour classes to define $m$ left-c.e. reals
+\[
+           t_i=\sum_{j:\,i\notin F_j}\sum_{n\in C_j}w_n,
+           \qquad w_n=4^{-n-1}.
+\]
+Write $t_{i,s}$ for the rational value from the entries processed by
+stage $s$. Each $t_i$ is in $[0,1/3]$.
+
+If $I\subseteq F_j$, the same permanent stages of colour $j$ satisfy
+\begin{equation}\label{eq:fast}
+                 0\le t_i-t_{i,s}\le w_s/3\qquad(i\in I).
+\end{equation}
+Indeed all later entries at most $s$ have colour $j$ and contribute
+nothing to those coordinates. The display then follows by the
+geometric tail bound. If $I$ is not a face, every colour omits at
+least one member of $I$. Every enumerated halting index therefore
+contributes to at least one of the selected coordinates. In particular
+for positive rational prices $p_i$ on $I$, their sum
+$\sum_{i\in I}p_i t_i$ has the halting degree. To see the harder
+reduction, use its oracle to find an enumeration stage when the
+remaining mass is less than $(\min_{i\in I}p_i) w_n/2$. All halting
+entries at most $n$ have been seen by then, since each missing one
+would contribute at least $(\min_{i\in I}p_i)w_n$. The converse uses
+$\K$ to identify the finitely many relevant indices in any prescribed
+prefix and runs the enumeration to determine their colours. The
+same argument applies to fixed computable positive prices by
+approximating the finite weighted sums in the strict searches.
+
+\section{The independent complexes}
+
+For a nonempty sublist $I$, joint play at error $2^{-k}$ means that
+one strategy puts every coordinate in $I$ within $2^{-k}$ of its
+own upper endpoint. For an aggregate take any fixed strictly
+positive prices on $I$, with all other prices zero. Affordability
+means one computable resource bound at infinitely many precision
+indices for that objective, as in Section~1. On the commuting
+side the resource is the order of a decreasing moment hierarchy.
+A joint certificate at that order means that every selected
+coordinate upper bound is within $2^{-k}$ of its true endpoint.
+The empty sublist is automatically affordable. An aggregate
+certificate uses the hierarchy's upper bound for the aggregate.
+
+\begin{theorem}\label{thm:complexes}
+For each finite simplicial complex $\mathcal F_*$ on $[m]$, there
+is a single finite rational blind absorbing game with one player,
+two actions and nonnegative payoffs such that the affordable
+sublists are exactly $\mathcal F_*$. This holds for both
+classical and quantum time-homogeneous memory. It holds for joint
+play and for every strictly positive aggregate over a sublist.
+
+Given any two such complexes $\mathcal F_*,\mathcal F_{\rm co}$,
+there is a single symmetric two-player game with independent
+uniform questions and $m$ deterministic win predicates. Its
+affordable sublists in tensor local dimension are exactly
+$\mathcal F_*$, including for pure-state entanglement entropy.
+Its affordable sublists for commuting hierarchy order are exactly
+$\mathcal F_{\rm co}$. These conclusions hold for joint play or
+joint certificates, respectively, and for every strictly positive
+aggregate over a sublist. On every other sublist the resource
+eventually exceeds every total computable function of precision.
+\end{theorem}
+
+\begin{proof}[Realizing the boxes]
+Use the coloured reals $t_i$ from $\mathcal F_*$ and an independent
+construction of coloured reals $t'_i$ from $\mathcal F_{\rm co}$.
+Put $r=1/4$, $a=3/8$, $b=7/8$, $\kappa=1/8$, and set
+\[
+ u_i=a+\kappa t_i,\qquad v_i=b-\kappa t'_i,
+ \qquad
+ K=\prod_i[r,u_i],\quad L=\prod_i[r,v_i],\quad P=\prod_i[r,a].
+\]
+These are full-dimensional with $P\subseteq K\subseteq L\subset(0,1)^m$.
+The increases of $u_{i,s}=a+\kappa t_{i,s}$ give an effective dense
+rational enumeration of $K$. The decreases of
+$v_{i,s}=b-\kappa t'_{i,s}$ give a negative presentation of $L$ by
+coordinate boxes. Apply \cite[Theorem~1.1]{Blind} to $K$ and
+\cite[Theorems~1.1--1.2 with the binary vertices of the cube]{Regions}
+to $(P,K,L)$. The blind realization can use nonnegative terminal
+vectors as well. In the construction of \cite[Section~3]{Blind}
+choose default vector with all entries $5/16$, lift directions
+$(1/8)I$, and first alternative probability $1/2$. All box coordinates are strictly
+within $1/8$ of their default coordinate, and the first alternative
+pays the default plus signs scaled by $1/4$. Both signs give positive
+payoffs below one. The other outcomes pay the default.
+
+In this blind construction the closed region is approached by deterministic
+ultimately periodic words, which finite classical and quantum
+controllers can generate. In the tensor model its closed region is
+approached by finite-dimensional strategies by definition. In the
+commuting model the moment upper bounds decrease to the support
+values of $L$. Thus the relevant scalar suprema have the approximation
+properties of Section~1, and each box has one corner simultaneously
+maximizing all coordinates.
+\end{proof}
+
+\begin{proof}[Lower-resource rates]
+Consider either blind memory model or tensor local dimension.
+For a sublist $I$ let $a_I(d)$ be the finite-resource supremum of
+its unweighted sum, so $a_I(d)\uparrow \sum_{i\in I}u_i$. Fix a good
+nonempty $I$. At every stage $s$ compute a size $d_s$ for which
+\[
+                    a_I(d_s)>\sum_{i\in I}u_{i,s}-2^{-s-1} .
+\]
+The strict search terminates, since the right side is strictly below
+the limit. At a permanent stage from \eqref{eq:fast}, a strategy
+exceeding this threshold has sum of coordinate shortfalls less than
+$|I|\kappa w_s/3+2^{-s-1}<2^{-s}$ for all sufficiently large $s$.
+Every individual shortfall is nonnegative, since every attainable
+vector lies in the box. This proves joint affordability. It also
+proves affordability for any fixed positive price vector after a
+constant precision shift, summing the shortfalls with its coefficients.
+For tensor entropy the scalar strategy can be chosen pure for its
+fixed local measurements. Its other coordinates still lie in $K$,
+so the sum bound gives the same joint conclusion and entropy at most
+$\log d_s$.
+
+For a bad sublist, write $U_I=\sum_{i\in I}u_i$. The halting degree
+argument in Section~3 gives $a_I(d)<U_I$ at every finite $d$. Let
+$f$ be any total computable positive nondecreasing resource bound,
+and choose increasing computable $g(j)$ with $2^{-g(j)}<\kappa w_j$.
+For each $j$ search for a stage at which $\sum_{i\in I}u_{i,s}$
+exceeds $a_I(f(g(j+1)))$. The search terminates and gives a computable
+step bound $T(j)$ for all simulated programs at that stage. The
+short-program argument of Section~2 gives, for large $j$, a halting
+program of index at most $j$ with runtime exceeding $T(j)$. Its
+contribution to the sum of selected coordinates is at least
+$\kappa w_j$. Consequently
+\[
+                      U_I-a_I(f(g(j+1)))>\kappa w_j>2^{-g(j)}.
+\]
+The interval $g(j)\le k<g(j+1)$ now rules out size $f(k)$ throughout,
+by monotonicity. This proves eventual domination for the unweighted
+aggregate. For any fixed strictly positive prices, including real
+ones, the weighted shortfall is between the least and the largest
+selected price times the unweighted shortfall, since each shortfall
+is nonnegative. With a constant shift of precision the same eventual
+domination holds. Joint accuracy would imply weighted aggregate
+accuracy up to a constant shift, so it too has eventual domination.
+For tensor entropy apply Proposition~\ref{prop:entropy} to the
+unweighted aggregate. Its proof uses only the finite norm of the
+linear objective, so the same comparisons and shifts apply to the
+other prices and to joint accuracy. This proves the lower-resource
+assertions.
+\end{proof}
+
+\paragraph{A uniform strict upper gap.}
+For commuting certificates an aggregate upper bound can trade off
+coordinate errors at finite orders. The positive-price comparison
+for attainable vectors therefore needs a different argument in this
+model.
+
+\begin{lemma}\label{lem:uniform}
+Let $Q$ be a nonempty compact rational semialgebraic set in
+$\RR^I$ and let $v\in Q$ be a noncomputable vector with a computable
+sequence of rational coordinatewise upper approximants $v_s\downarrow v$.
+Let $\Delta_\eps=\{p: \sum_{i\in I}p_i=1,\ p_i\ge\eps\}$ be nonempty
+with $\eps>0$ rational. There exists a stage $s$ such that
+\begin{equation}\label{eq:uniform}
+                \max_{x\in Q}p\cdot x>p\cdot v_s
+                        \qquad\text{for all }p\in\Delta_\eps.
+\end{equation}
+A stage satisfying the display can be found effectively from the
+rational description of $Q$, the sequence and $\eps$.
+\end{lemma}
+
+\begin{proof}
+Form the compact rational semialgebraic set $M\subseteq Q$ of points
+maximizing at some price in $\Delta_\eps$. Its definition uses a
+quantifier for the price and the inequality against every point of
+$Q$. Compactness follows from the closed maximum relation and the
+compactness of the price set. If $x\in M$ and $y\in Q$ satisfy
+$x\le y$ coordinatewise, then $x=y$, since the price supporting
+$x$ is strictly positive.
+
+If $v\in M$, the nested computably compact sets
+\[
+                  M_s=\{x\in M:x_i\le v_{s,i}\ (i\in I)\}
+\]
+would intersect in the singleton $\{v\}$. Indeed every point of the
+intersection is at most $v$, so equality follows from strict
+positivity. Search for a stage at which the diameter of $M_s$ is
+within a prescribed rational tolerance. This test is decidable by
+quantifier elimination, and success follows by compactness. Then
+find a rational box of that tolerance intersecting $M_s$ by the
+same method. This would compute $v$, a contradiction. Thus $v$ is
+not a maximizer at any permitted price. Since $v\in Q$, the
+continuous gap $\max_{x\in Q}p\cdot x-p\cdot v$ is positive on the
+compact price set, and has positive minimum. The upper approximants
+converge uniformly in this pairing, giving \eqref{eq:uniform}.
+Decide the displayed universal assertion for each stage by real
+quantifier elimination and stop at success.
+\end{proof}
+
+\begin{proof}[Commuting rates in Theorem~\ref{thm:complexes}]
+At order $d$ let $Q_{d,I}$ be the projection of the moment payoff
+region onto $I$. It is a compact rational semialgebraic set, uniformly
+in the order and with the true upper corner $v_I=(v_i)_{i\in I}$ in
+it. Write $B_{d,i}$ for the coordinate maximum at that order. If $I$
+is good for $\mathcal F_{\rm co}$, find at each stage $s$ an order
+$d_s$ with $B_{d_s,i}<v_{i,s}+2^{-s-1}$ for all $i\in I$. This is
+possible because the right sides are strictly above the limiting
+upper endpoints. At the successful permanent stages
+$0\le v_{i,s}-v_i\le\kappa w_s/3$ on every selected coordinate,
+by \eqref{eq:fast}. Thus these orders supply joint certificates
+and the weighted upper errors at every simplex price on $I$ are
+bounded by $2^{-s-1}+\kappa w_s/3<2^{-s}$. Rescaling a fixed positive
+price costs only a constant precision shift.
+
+Suppose $I$ is bad. Its upper vector $v_I$ is noncomputable because
+its unweighted sum, after negating and shifting, has the halting
+degree by Section~3. For a fixed rational $\eps>0$ with
+$\Delta_\eps\ne\varnothing$, use Lemma~\ref{lem:uniform} on the
+sets $Q_{d,I}$. Let $f$ be a positive computable nondecreasing order
+bound and choose increasing computable $g(j)$ with
+$2^{-g(j)}<\eps\kappa w_j$. At each $j$ find a stage $s$ with
+\eqref{eq:uniform} for $Q=Q_{f(g(j+1)),I}$ and the stage estimates
+$v_{I,s}$. This gives a total computable step bound $T(j)$ on the
+simulated programs processed by the construction of that estimate.
+The short-program argument supplies, for all large $j$, a halting
+program of index at most $j$ whose entry is missing at this stage.
+Since $I$ is bad, it contributes at least $\kappa w_j$ to some
+selected coordinate of the upper estimate's remaining error. Every
+price in $\Delta_\eps$ assigns that coordinate weight at least
+$\eps$. Thus at the order $d=f(g(j+1))$, uniformly over that price set,
+\[
+             \max_{x\in Q_{d,I}}p\cdot x-p\cdot v_I
+                  >p\cdot(v_{I,s}-v_I)
+                  \ge\eps\kappa w_j>2^{-g(j)}.
+\]
+The intervals $g(j)\le k<g(j+1)$ and monotonicity of the hierarchy
+now rule out order $f(k)$ at every sufficiently large $k$. Every
+real normalized strictly positive price on $I$ belongs to some
+$\Delta_\eps$, so this statement requires no computable price oracle.
+Joint upper certificates would supply an aggregate certificate by
+summing their coordinate bounds, and therefore have the same
+obstruction. This completes the proof of Theorem~\ref{thm:complexes}.
+\end{proof}
+
+For rational positive aggregates on a bad sublist, the value has
+exactly the halting degree by the weighted entry argument in
+Section~3. Theorem~\ref{thm:rate} then identifies the degree of least
+resource for these aggregates as well. The complex describes the
+stronger eventual rate property, and the preceding examples show
+why the degree alone cannot replace it.
+
+\paragraph{Earlier dimension results.}
+For a fixed Bell game the degree equality for dimension is
+\cite[Proposition 10.1]{Single}. That paper's Theorem 10.2 also
+gives Busy Beaver comparisons for a random left-c.e.\ value, hence
+eventual domination. The criterion here separates different reals
+in a single degree and permits independent prescriptions of common
+success stages for whole sublists.
+
+\paragraph{Exact checks.}
+The companion \path{affordable_accuracy_check.py} checks the marker
+coverage invariant, the shared tail bounds for good sublists, the
+contribution from every missing entry for bad sublists, and the
+precision shifts in the two resource comparisons on rational data.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Regain} P. Hertling, R. H\"olzl and P. Janicki,
+\emph{Regainingly approximable numbers and sets},
+\href{https://arxiv.org/abs/2301.03285}{arXiv:2301.03285}.
+\bibitem{Blind} Companion \path{blind-play.tex},
+\emph{Payoff regions of finite blind games}.
+\bibitem{Regions} Companion \path{payoff-regions.tex},
+\emph{What payoffs can the same two players realize?}
+\bibitem{Single}
+\href{https://github.com/devinokeefe/information-theory/blob/1aec2545366ec3b8e649400b77f8d8216b22c91b/papers/values-of-nonlocal-games/src/consequences.tex}
+{\emph{The values of finite nonlocal games with independent uniform
+questions and binary answers}}, Section 10, 15 December 2026.
+\end{thebibliography}
+\end{document}

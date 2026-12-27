@@ -1,0 +1,896 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.95in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,allcolors=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle #1|}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cp}{\mathrm{cp}}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\ppt}{\mathrm{PPT}}
+\newcommand{\ea}{\mathrm{EA}}
+\setlength{\emergencystretch}{1em}
+\newcommand{\Es}{E_{\rm sq}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\Gain}{\mathcal G}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\Ltwo}{\mathrm{L}^2}
+\newcommand{\tv}{\operatorname{TV}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\bb}{\mathbf}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\wh}{\widehat}
+\newcommand{\del}{\partial}
+\newcommand{\Sop}{S}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\Capacity}{\mathcal C}
+\newcommand{\trm}{\operatorname{Tr}}
+\newcommand{\bv}{\mathbf v}
+\newcommand{\bq}{\mathbf q}
+\newcommand{\cov}{\operatorname{Cov}}
+\newcommand{\off}{\operatorname{off}}
+\newcommand{\Bool}{\{0,1\}}
+\title{No algorithm for the sum capacity of deterministic\\
+memoryless multicast networks\\[4pt]
+\large Five independent senders and ten receivers}
+\author{Jason Gray mathematics programme}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\vspace{-2em}
+\begin{abstract}
+A finite table specifies one deterministic channel use
+with five classical inputs and ten classical outputs.
+There are five independent messages. Each receiver
+wants just one message, and each sender knows just
+one. No algorithm approximates the Shannon sum capacity
+to within one bit per use on all such tables.
+The proof uses no entanglement, feedback, state or
+intermediate relays. We encode a finite permutation
+test by interference. A classical entropy inequality
+recovers a matching of signs from arbitrary codewords.
+It uses independent erasures on both sides of the
+matching, a binary noise inequality and a fourth-order
+term in pairwise mutual information. A second test
+checks labels along the recovered edges without
+revealing the labels to the matching rule.
+\end{abstract}
+
+\section{A fixed network shape}
+
+A channel use is a map of finite sets
+\[
+    W:\prod_{i=0}^4\mathcal X_i
+                \longrightarrow
+       \prod_{i=0}^4\prod_{j=1}^{m_i}\mathcal Y_{ij},
+          \qquad (m_0,m_1,m_2,m_3,m_4)=(3,2,2,2,1).
+\]
+There are five independent uniform messages.
+At block length $n$ sender $i$ encodes its message
+into a word from $\mathcal X_i^n$. Apply $W$
+coordinate by coordinate. Receiver $(i,j)$ observes
+only the output word for its own coordinate and
+estimates message $i$. The communication is entirely
+classical. There is no feedback, common message
+between senders or external assistance.
+The rate of a message is the logarithm of its
+alphabet size divided by $n$, counted only once.
+All logarithms and entropies are in bits except
+where $\ln$ is displayed. The sum capacity $C(W)$
+is the supremum of asymptotic sums of rates with
+the probability of any error tending to zero.
+Randomized codes using randomness independent
+of the messages may be fixed at no loss for this
+criterion.
+
+\begin{theorem}\label{t:main}
+There is no algorithm taking such a finite
+deterministic table and returning a rational
+number within one of $C(W)$. The alphabet sizes
+are part of the input. Even the strict threshold
+problem $C(W)>q$, with rational $q$, is complete
+for the computably enumerable sets.
+\end{theorem}
+
+This is a uniform impossibility for a fixed pattern
+of disjoint multicast groups. We make no claim
+of a noncomputable value for one individual table.
+The construction starts with the finite action
+problem used by Xiao \cite{X} to prove a uniform
+impossibility for unassisted quantum capacity.
+We use the ideas there of letting a block supply
+the vertices, encoding paths by tables, looking
+at entropy as the sampling density varies, and
+hiding the root identifiers from the matching.
+Our coding objective is different. Multicast
+gives two positive entropy constraints and
+interference gives three upper bounds on noise
+entropies. Both sign strings can therefore be
+made almost uniform. This lets us recover the
+matching by an elementary argument for ordinary
+binary noise, using the same noise strength for
+both strings. Once this is done we can price
+the whole table mismatch directly.
+
+\paragraph{Finite permutation tests.}
+A test has $d$ generators, words $w_1,\ldots,w_L$
+in these generators and their inverses, and a
+finite rational distribution of Boolean challenges
+on $L$ bits. On a finite nonempty set with a
+permutation $\pi_s$ for each generator $s$, write
+$\pi_{ws}=\pi_w\circ\pi_s$, using inverse permutations
+for inverse letters. At a uniform root $v$ read the
+bits $1_{\pi_{w_i}(v)=v}$. The rejection probability
+is the chance the independent random challenge
+rejects those bits.
+
+We use the following external input,
+\cite[Proposition 2]{X}, from the subgroup tests of
+Bowen, Chapman, Lubotzky and Vidick and the tailored
+games of Bowen, Chapman and Vidick. From a program
+one can compute a test and a rational $g>0$ such that
+\begin{enumerate}
+\item if the program halts some finite action passes
+every challenge of positive weight at every root,
+\item otherwise every finite action has rejection
+probability at least $g$.
+\end{enumerate}
+We may take $0<g\le1$, $L\ge1$ and $d\ge2$ even,
+adding unused words or generators. We will obtain a
+computable upper bound $C_0$ attained as a capacity in
+the first case and a computable positive gap below
+$C_0$ in the second.
+
+\section{A classical matching estimate}\label{s:match}
+
+Write $h$ for binary entropy, $\gamma=1/2$,
+$p=(1-\gamma)/2=1/4$ and
+\[
+                  c=1-h((1+\gamma^2)/2)=1-h(5/8).
+\]
+For random sign strings $X,Y$ of equal length $N$
+take $A,B$ obtained respectively by flipping every
+bit independently with probability $p$, using
+independent noise for the two strings. Take independent
+random sets $S,T$ by including each index with
+probabilities $s,t$, independently of all the data.
+Set
+\[
+      D(s,t)=N(s+t)-H(A_S,B_T\mid S,T).
+\]
+The subscripts select only the indicated entries.
+If $X$ is uniform and $Y$ is a permutation of its
+coordinates, then $D(s,t)=cNst$. Indeed the
+pairs on matched coordinates are independent
+and each pair has mutual information $c$.
+We prove a converse with auxiliary information
+whose rate can be made arbitrarily small.
+
+
+\begin{lemma}\label{l:match}
+Let $0<\delta\le 6^{-5}$ and assume
+\begin{equation}\label{e:input}
+ H(X),H(Y)\ge (1-\delta)N,\qquad
+                  D(1/2,1/2)\ge(c/4-\delta)N .
+\end{equation}
+Put $r=\delta^{1/5}$. Draw $s,t$ independently
+uniform on $[r,2r]$, then the sets as above.
+For the record $Z=(S,T,A_S,B_T)$ there is a
+signed permutation $(\pi_Z,\sigma_Z)$, determined
+by $Z$, with
+\[
+     \frac1N\EE\#\{i:X_i\ne\sigma_Z(i)Y_{\pi_Z(i)}\}
+                                     \le C\delta^{1/10}.
+\]
+The constant is absolute. For any additional
+variables $F,U$ jointly distributed with $X,Y$
+before the independent noise and sampling,
+\begin{equation}\label{e:leak}
+                H(U\mid F,Z)\ge H(U\mid F)-4rN .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The entropy loss in \eqref{e:leak} is at most
+$\EE(|S|+|T|)$. The sampled densities need not
+be included in $Z$, since the conditional laws
+of the data given a fixed record do not depend
+on them.
+
+\paragraph{Near bilinearity.}
+The function $D$ is a polynomial, separately
+convex by submodularity of entropy. More
+explicitly, differentiating a mask probability
+gives the difference between forcing an entry
+present and forcing it absent. Thus
+\begin{align}
+ \EE\sum_{i\ne j} I_z(A_i:A_j)&=(1-s)^2D_{ss}(s,t),
+                                                     \label{e:same}\\
+ \EE\sum_{i,j} I_z(A_i:B_j)&=(1-s)(1-t)D_{st}(s,t),
+                                                     \label{e:other}
+\end{align}
+at fixed $s,t$, where $I_z$ uses the conditional
+law given $Z=z$. The prefactors are the chances
+that both indicated entries are unread. An already
+read entry has zero conditional information.
+There is a corresponding formula with $B,B$.
+
+We have $D(1,0),D(0,1)\le\delta N$, since
+independent flips cannot decrease entropy. Also
+\[
+    H(X\mid B)\ge H(X)-I(Y:B)\ge (h(p)-\delta)N .
+\]
+To handle $D(1,1)$ use the binary noise inequality
+of Wyner and Ziv \cite{WZ}. Here is a short derivation.
+The map $f$ given by
+\[
+      f(h((1+x)/2))=h((1+\gamma x)/2),\qquad 0\le x\le1,
+\]
+is increasing, convex and 1-Lipschitz. The derivative, taken with
+respect to the entropy argument, equals
+$\gamma\operatorname{arctanh}(\gamma x)/\operatorname{arctanh}(x)$.
+It is bounded by one and
+decreasing in $x$, by the power series with decreasing
+ratios of coefficients. Equivalently this derivative is a
+weighted mean of $\gamma^{2j+2}$ with weights
+proportional to $x^{2j+1}/(2j+1)$, shifting to
+larger indices as $x$ increases. By the chain rule,
+conditioning further on previous raw bits and using
+independent noise, then Jensen,
+\[
+       H(A\mid B)\ge\sum_i H(A_i\mid B,X_{<i})
+           \ge N f(H(X\mid B)/N)\ge N(1-c-\delta).
+\]
+Hence $D(1,1)\le(c+2\delta)N$.
+By separate convexity
+$R(s,t)=cst+2\delta-D(s,t)/N$ is separately
+concave and nonnegative, with $R(1/2,1/2)\le3\delta$.
+A nonnegative concave function on the unit interval
+is at most twice its midpoint value. Applying this
+twice gives
+\begin{equation}\label{e:bilin}
+                 |D(s,t)/N-cst|\le12\delta .
+\end{equation}
+
+
+\paragraph{The Gram estimate.}
+Average \eqref{e:same} and \eqref{e:other} over
+the chosen densities. All three second derivatives
+are nonnegative. In the first bound estimate
+$D_s(2r,t)$ from above and $D_s(r,t)$ from below
+by outward secants of length $r$. In the second
+integrate the mixed derivative over the square by
+its four corner values. By \eqref{e:bilin},
+\begin{align}
+ \EE\sum_{i\ne j}\big(I_z(A_i:A_j)+I_z(B_i:B_j)\big)
+                      &\le O(\delta/r^2)N, \label{e:within}\\
+ \EE\sum_{i,j} I_z(A_i:B_j)
+                      &\ge (1-2r)^2(c-O(\delta/r^2))N.
+                                                     \label{e:cross}
+\end{align}
+The expectations now include the random densities.
+
+Conditional on $Z=z$, let $\widetilde X,\widetilde Y$
+be $X,Y$ with coordinates in $S,T$ respectively set
+to zero. Denote their covariance matrices by $G,H$
+and their cross covariance by $L$, all in this
+conditional law. Write $a_i,b_j$ for the conditional
+means of these modified entries. The noise on every
+unread entry remains independent, so the off-diagonal
+conditional covariances within $A,B$ are $\gamma^2$
+times the corresponding entries within $G,H$.
+By Pinsker's inequality and \eqref{e:within},
+\[
+    \EE(\|\off G\|_F^2+\|\off H\|_F^2)=O(\delta/r^2)N,
+\]
+where $\off$ deletes the diagonal and $F$ denotes
+Frobenius norm. Also
+\[
+                 \EE\Big(\sum_i a_i^2+\sum_j b_j^2\Big)
+                                    =O(\delta+r)N
+\]
+by Pinsker on each original sign against the
+uniform bit, subadditivity and \eqref{e:leak}.
+
+For nonnegative weights $u_i$ use the centered
+variables as vectors $v_i,w_j$ in conditional $L^2$.
+Pair $\sum_i u_i v_i v_i^*$ with $\sum_j w_j w_j^*$
+by trace Cauchy--Schwarz to obtain
+\[
+     \sum_{ij}u_i L_{ij}^2
+              \le\Big(\sum_{ik}u_i u_k G_{ik}^2\Big)^{1/2}
+                     \|H\|_F .
+\]
+Taking first weights one and then $|a_i|$, also
+interchanging sides, gives
+\begin{align}
+     \EE\sum_{ij}L_{ij}^2&\le(1+O(\delta/r^2))N,\label{e:gram}\\
+     \EE\sum_{ij}(|a_i|+|b_j|)L_{ij}^2
+                               &\le O(\sqrt{r+\delta/r^2})N .
+                                                      \label{e:weighted}
+\end{align}
+Here we used Cauchy--Schwarz on the expectation
+and the bound of one on each diagonal.
+
+\paragraph{The fourth order term.}
+We claim uniformly for every pair, writing $l=L_{ij}$,
+\begin{equation}\label{e:strict}
+    I_z(A_i:B_j)\le c l^2-c_1 l^2(1-l^2)
+                         +C_1 (|a_i|+|b_j|)l^2,
+               \qquad c_1=\gamma^8/(12\ln2).
+\end{equation}
+If either entry is read both sides vanish.
+Otherwise the four probabilities for signs $x,y$ are
+\[
+           q_{xy}+h_{xy},\qquad
+ q_{xy}=(1+x\gamma a_i)(1+y\gamma b_j)/4,\qquad
+ h_{xy}=xy\gamma^2 l/4 .
+\]
+Both $q_{xy}$ and $q_{xy}+h_{xy}$ are at least
+$1/16$, the latter by the independent flip noise.
+
+Taylor's formula for relative entropy gives
+\[
+     I_z(A_i:B_j)=\frac1{\ln2}\sum_{x,y}h_{xy}^2
+                         \int_0^1\frac{1-v}{q_{xy}+v h_{xy}}\,dv .
+\]
+Replacing $q_{xy}$ by $1/4$ costs at most
+$C_1(|a_i|+|b_j|)l^2$ by the denominator bounds.
+The result after replacement is
+\[
+  1-h((1+\gamma^2 l)/2)
+       =\frac1{\ln2}\sum_{m\ge1}
+                       \frac{\gamma^{4m}l^{2m}}{2m(2m-1)} .
+\]
+At $l=1$ the sum is $c$. Keeping the loss in
+the term $m=2$ when bounding $l^{2m}$ by $l^2$
+proves \eqref{e:strict}.
+
+Since $r=\delta^{1/5}$, combining
+\eqref{e:cross}--\eqref{e:strict} yields
+\[
+    \EE\sum_{ij}L_{ij}^2\ge (1-O(\sqrt r))N,\qquad
+    \EE\sum_{ij}L_{ij}^2(1-L_{ij}^2)\le O(\sqrt r)N .
+\]
+Keep the edges with $|L_{ij}|>9/10$. Their
+expected number is at least $(1-O(\sqrt r))N$.
+Two such edges at the same row force $|H_{jk}|\ge
+2(9/10)^2-1$ between the two distinct columns.
+Indeed, after choosing signs the sum of the two
+column vectors has inner product greater than
+$18/10$ with a row vector of norm at most one.
+
+The analogous implication holds at a column.
+Delete every index incident to an off-diagonal
+entry of magnitude above $1/2$ in $G$ or $H$
+on its respective side. Their expected number
+is $O(\delta/r^2)N$ by \eqref{e:within} and
+the covariance bound. The expected \emph{number
+of lost edges} is $O(\sqrt\delta/r)N$ by the
+weighted Gram estimate with the two deletion
+indicators. Thus the remaining edges are a matching
+missing at most $O(\sqrt r)N$ indices in expectation.
+
+Use the sign of $l$ on each such edge. The
+mismatch probability there is at most
+$(1-|l|+|a_i b_j|)/2\le 1-l^2$ by
+$l^2\le (1-a_i^2)(1-b_j^2)$. The expected sum
+of these errors is $O(\sqrt r)N$ by the second
+moment-loss bound above and $|l|>9/10$.
+Complete the matching arbitrarily in index order
+with positive signs. All choices are functions
+of the record. This proves the lemma.
+\end{proof}
+
+\paragraph{Numerical slack.}
+We record generous constants so the size of the
+eventual capacity gap can be set explicitly.
+Divide the estimates by $N$. The within-family
+information sum is at most $96r^3$, and the
+cross sum is at least $c-4r-48r^3$. Thus the
+sum for the two squared off-diagonal norms
+is at most $4000r^3$, and that for the squared
+biases is at most $20r$. The right sides in
+\eqref{e:gram}, \eqref{e:weighted} can be
+taken as $1+4000r^3\le20$ and $600\sqrt r$.
+In \eqref{e:strict} take $C_1=100$, using
+$|q_{xy}-1/4|\le(|a_i|+|b_j|)/4$.
+As $c>1/32$ and $c_1>10^{-4}$, the lower bound
+on the sum for $L^2$ entrywise is then
+$1-10^7\sqrt r$, and the upper bound for
+$l^2(1-l^2)$ is $10^9\sqrt r$.
+The deletion indicators cost at most
+$2\sqrt{20000r^3\cdot20}/(9/10)^2$ in lost
+edges by the same Gram bound. Thus
+$C=10^{12}$ suffices in Lemma~\ref{l:match}.
+
+\section{Local data and three noise alphabets}
+
+We describe one use. The number of vertices of
+a finite action will be the number of channel uses
+in a block. Denote it by $n$ and put $N=nd$.
+Each $X$ or $Y$ string in Lemma~\ref{l:match}
+has one sign per vertex and generator.
+
+\paragraph{The source alphabet.}
+Choose an integer $k$ with $L2^{-k}<g/4$.
+At each vertex $v$ put a colour
+\[
+                  C_{w,v}\in\Bool^k\times[2L+1]
+\]
+for every prefix $w$ of every tested word, including
+the empty prefix. The first component of the root
+colour $C_{\emptyset,v}$ is $K_v$.
+Restrict the source alphabet to assignments for
+which all positive-weight challenges accept at
+that vertex when the bits are
+$1_{C_{w_i,v}=C_{\emptyset,v}}$.
+
+Let $F_v$ be the entire assignment of colours at
+$v$, using a fixed injective encoding into $b$ bits
+with $b\ge k$. Add arbitrary row and column signs
+$X_{v,s},Y_{v,s}$ for each generator. Together
+these data form a source letter. If there are no
+letters then the perfect case is impossible, as will
+follow below. Such instances can be replaced by
+a fixed zero-capacity table with a higher threshold.
+
+As in \cite[Section 3.1]{X} use a row and a column
+table at each index $(v,s)$. Each starts with the
+generator name $s$. Append the following entries
+in a fixed order for each prefix extension with
+that generator or its inverse:
+\[
+\begin{array}{c|cc}
+  &\text{row}&\text{column}\\ \hline
+  w\to ws & C_{ws,v}& C_{w,v}\\
+  w\to ws^{-1} & C_{w,v}& C_{ws^{-1},v}.
+\end{array}
+\]
+Give all possible tables distinct dyadic numbers in
+$(0,1)$ on a common grid of spacing $\Delta>0$,
+chosen effectively. Write $u_i,v_i$ for the
+numbers of the row and column tables at index $i$,
+respectively, with $v_i$ a scalar distinct in
+notation from the vertex $v$.
+
+In describing the noise first use fresh independent
+uniform coins in each use, independent of the source.
+All probabilities below are implemented by finite
+uniform draws. We later make those draws the input of
+a fifth sender. The noise vectors have binary encodings
+of fixed lengths $b_j$, enlarged as needed by zero
+padding. We specify reference entropies
+$h_j$ per use, all integers.
+
+\paragraph{Noise 1.}
+Output $F_v$. Take $b_1=b$ and $h_1=k$.
+
+
+\paragraph{Noise 2.}
+At every index generate the independent flips and
+masks of Lemma~\ref{l:match} at $s=t=1/2$.
+Output both mask flags and the two observed signs
+with a fixed fill for a missing observation.
+Additionally output five fresh fair bits per index.
+If all five are zero, output five independent uniform
+symbols from $[5]$ and three from $[3]$, otherwise
+use fixed fills. These last registers are used just
+to adjust the entropy to an integer per use. All
+additional randomness is independent of the other
+data. At block length $n$ the total entropy is
+\begin{align*}
+  H(N_2^n)
+     &=3N-D(1/2,1/2)
+                   +N\left(5+\frac{5\log5+3\log3}{32}\right)\\
+     &=n h_2+cN/4-D(1/2,1/2),\qquad h_2=17d/2 .
+\end{align*}
+Indeed $c=-2+(5\log5+3\log3)/8$,
+and $d$ is even.
+
+\paragraph{Noise 3.}
+Output $F_v$ and perform the following sampling
+with fresh coins. Select row sign $X_i$ with
+probability $u_i$, and column sign $Y_i$ with
+probability $v_i$, independently given the source.
+For each probability $z$ in this list, independently
+select an extra fair bit with probability
+$1-z+z^2/2$. All selections use uniform variables
+of a common power-of-two size large enough for
+the probabilities. Reveal the uniform selection
+variables, the selected signs and selected fair bits,
+with fixed fills for omissions. Do not reveal the
+unselected fair bits. Write $b_*$ for the number of
+uniform selection bits per use, before any signs
+and extra fair bits. Set
+\[
+                         h_3=k+b_*+2d.
+\]
+
+Writing $F=(F_v)_v$, let $I,J$ be the selected
+sets of rows and columns. Then
+\begin{equation}\label{e:tag}
+\begin{split}
+ H(N_3^n)={}&H(F)+nb_*+H(X_I,Y_J\mid F,I,J)\\
+        &+\EE\sum_i\big(2-u_i-v_i+(u_i^2+v_i^2)/2\big).
+\end{split}
+\end{equation}
+The selection variables give no further information
+about the signs given $F,I,J$. The last sum will
+charge the squared differences of matched table
+numbers.
+
+\paragraph{A perfect input distribution.}
+Suppose a perfect action exists on $n$ points.
+Use independent uniform $k$-bit strings for $K_v$.
+For the second components of the root colours choose
+a deterministic proper colouring of the undirected
+graph joining $v$ to $\pi_{w_i}(v)$ whenever these
+vertices are distinct. Its degree is at most $2L$,
+so $2L+1$ colours suffice. Set
+\[
+     C_{w,v}=C_{\emptyset,\pi_w(v)}
+\]
+for every prefix. These are valid assignments at
+each vertex since every fixed point is correctly
+reported, and they give $H(F)=H(K)=nk$ for
+$K=(K_v)_v$. Choose $X$ uniformly independent
+of $F$. Match $(v,s)$ to $(\pi_s(v),s)$ and set
+the matched $Y$ sign equal to its row sign.
+Write $\pi$ for this bijection of the index sets.
+All matched tables agree, including for inverse
+extensions, by their definition.
+
+In particular $H(X,F)=H(Y,F)=n(k+d)$, and
+$H(N_j^n)=n h_j$ for all three noises.
+The second noise uses the identity $D=cNst$.
+For the third, the entropy of the observed signs
+given $F,I,J$ is the expected number of distinct
+row bits needed, namely
+\[
+                     \EE\sum_i (u_i+v_{\pi(i)}-u_i v_{\pi(i)}) .
+\]
+Combined with the last sum of \eqref{e:tag}, each
+matched pair contributes $2+(u_i-v_{\pi(i)})^2/2=2$.
+All uniform coins here and below refer to
+single-use draws repeated independently.
+
+\section{Decoding the finite action}
+
+\begin{lemma}\label{l:decode}
+Suppose at some $n$ an arbitrary law on source
+words and independent uniform coins gives
+\begin{align}
+ H(K)&\ge n(k-\eta),&
+ H(X,F),H(Y,F)&\ge n(k+d-\eta),\label{e:pos}\\
+ H(N_j^n)&\le n(h_j+\eta) &&(j=1,2,3).\label{e:neg}
+\end{align}
+For $0<\eta\le6^{-5}/2$ there is a finite action
+with rejection probability at most
+\begin{equation}\label{e:rej}
+ L2^{-k}+
+ C\big(1+d\Delta^{-2}\sum_{i=1}^L |w_i|+Ld\big)\eta^{1/20}
+\end{equation}
+with $C=10^9$ independent of the test and $n$.
+\end{lemma}
+\begin{proof}
+Since $K$ is read from $F$, we have
+$|H(F)-nk|\le n\eta$ by Noise 1. Thus
+\[
+           H(X\mid F), H(Y\mid F)\ge N-2n\eta .
+\]
+Noise 2 gives $D(1/2,1/2)\ge cN/4-n\eta$.
+Use Lemma~\ref{l:match} with $\delta=2\eta$.
+
+Take its auxiliary experiment independent of
+the Noise 3 coins. With $r=(2\eta)^{1/5}$,
+the leakage bound gives
+\begin{align}
+   H(X\mid F,Z)&\ge N-2n\eta-4rN,\\
+   H(K\mid Z)&\ge n(k-\eta)-4rN .\label{e:k}
+\end{align}
+Write $\pi=\pi_Z$ and $\sigma=\sigma_Z$. The
+error pattern $E_i=1_{X_i\ne\sigma(i)Y_{\pi(i)}}$
+has entropy $H(E)\le O(\eta^{1/20})N$ by
+subadditivity, concavity and $h(x)\le C\sqrt x$.
+
+\paragraph{Matching the labels.}
+The observed signs $X_I,Y_J$, together with $E,Z$
+and the masks, determine $X_{I\cup\pi^{-1}J}$.
+Conditional on $F,Z$ the masks are independent
+of $X$. Omitting entries can cost at most their
+number in entropy. Therefore
+\begin{align*}
+  H(X_I,Y_J\mid F,I,J)
+     &\ge H(X_{I\cup\pi^{-1}J}\mid F,Z,I,J)-H(E)\\
+     &\ge\EE|I\cup\pi^{-1}J|-O(\eta^{1/20})N\\
+     &=\EE\sum_i(u_i+v_{\pi(i)}-u_i v_{\pi(i)})
+                          -O(\eta^{1/20})N .
+\end{align*}
+The last line uses independent selections
+given $F,Z$, including on matches within a
+single channel use. Insert this in \eqref{e:tag}
+and compare with \eqref{e:neg} to obtain
+\[
+                  \EE\sum_i(u_i-v_{\pi(i)})^2
+                                            \le O(\eta^{1/20})N .
+\]
+Hence the expected fraction of matched pairs
+with different tables is at most
+$O(\Delta^{-2}\eta^{1/20})$.
+
+
+\paragraph{Closing words.}
+Delete matches between different generator types,
+and for each type complete the remaining matches in
+index order. All deleted edges already had unequal
+tables. Consequently the resulting $d$ permutations
+on the vertices depend only on $Z$ and the total
+number of table errors has not increased. At a
+uniform independent root, applying any successive
+letters of a word gives uniform vertices conditional
+on the data and $Z$. Thus by a union bound the
+probability of passing a bad edge on any queried
+path, read from the right, is at most
+\[
+               O\Big(d\Delta^{-2}\eta^{1/20}\sum_i |w_i|\Big).
+\]
+For an inverse step test the forward edge from the
+resulting vertex. Whenever all edges on a path are
+good, its colour at the original root equals the
+root colour of the final vertex by the two table
+rules.
+
+For completeness, a dependence on $Z$ has to be
+accounted for when two different vertices have the
+same identifier. At fixed $Z=z$ and a fixed word,
+consider the directed non-loop edges of its word
+permutation. In a chain rule expansion for $H(K\mid Z=z)$
+write $a_j$ for $k$ minus the conditional entropy at
+vertex $j$. For a non-loop edge $i\to j$,
+\[
+            2k-H(K_i,K_j\mid Z=z)\le a_i+a_j
+\]
+by removing conditioning. Each vertex has at most
+two incidences in this sum. By Pinsker and
+\eqref{e:k}, the probability of a non-loop with
+equal identifiers, averaged over the record and
+uniform root, is at most
+$2^{-k}+O(\sqrt{\eta+4rd})$.
+For a loop all root colours match on a good path.
+Outside the union of the exceptional events for
+the $L$ words, every fixed-point query is therefore
+answered correctly by the allowed source letter.
+All challenges of positive weight then accept.
+This gives \eqref{e:rej} in expectation over the
+record, hence for some finite action. For the
+stated constant use $h(x)\le2\sqrt{x}$ and
+the numerical slack in Section 2. Then
+$H(E)/N\le4\cdot10^6\eta^{1/20}$, the mean
+squared mismatch of table numbers is at most
+$10^8\eta^{1/20}$, and the excess in the
+identifier coincidence estimate is at most
+$10d\eta^{1/20}$.
+\end{proof}
+
+
+\section{The deterministic channel}
+
+We specify all five inputs and their receiver groups.
+Use bitwise addition $\oplus$. The three noise
+functions in Section 3 now take their coins directly
+from the last sender. Let $\mathcal U$ be the finite
+product alphabet for all those uniform draws within
+one use, including independent fair bits for the
+binary flips and for padding. Put $a=\log|\mathcal U|$.
+
+\begin{enumerate}
+\item Sender 0 supplies a source letter
+$(F_v,X_v,Y_v)$ and $d$ arbitrary extra bits $D_v$.
+The three outputs in its group are respectively
+\[
+           (F_v,X_v),\qquad(F_v,Y_v),\qquad(K_v,D_v).
+\]
+The other groups ignore the extra bits.
+\item For $j=1,2,3$, sender $j$ supplies a bit string
+$U_j$ of length $b_j$. The two outputs in its group
+are
+\[
+       U_j\oplus N_j,\qquad
+                     \text{the first } b_j-h_j \text{ bits of }U_j.
+\]
+Padding permits $b_j>h_j$ throughout.
+\item Sender 4 supplies the coin letter in $\mathcal U$.
+Its receiver sees that letter exactly.
+\end{enumerate}
+
+This is a
+memoryless table. In particular no true random
+coin is used by the channel. The last output in
+each group gives the individual ceiling
+\begin{equation}\label{e:ceil}
+         k+d,\quad b_1-h_1,\quad b_2-h_2,\quad b_3-h_3,\quad a
+\end{equation}
+respectively by alphabet size. Let $C_0$ be their sum.
+
+\begin{proposition}\label{p:yes}
+If the test has a perfect finite action then
+$C(W)=C_0$.
+\end{proposition}
+
+\begin{proof}
+Use the perfect input law of Section 3 on $n$
+letters, with independent uniform extra bits
+and all other inputs independent and uniform
+on the corresponding word spaces. The mutual
+information from each sender's input to each
+receiver in its group equals $n$ times its
+ceiling. For the additive outputs this holds
+since their marginal words are uniform and
+their entropies conditional on their own inputs
+are $n h_j$.
+
+For any block input law independent across
+senders, the minimum over intended receivers
+of the mutual information divided by the
+block length is an achievable rate for each
+sender, simultaneously up to closure. Indeed
+treat a block as one use of a larger channel.
+Choose independent random codebooks on repeated
+blocks with independent symbols of the chosen
+laws. At any one receiver, averaging over the
+other codebooks and messages gives the ordinary
+memoryless transition from the intended sender.
+At every strictly smaller positive rate the
+expected error tends to zero by the classical
+random coding theorem. Singleton codebooks can
+be used for zero rates. Sum the finitely many
+errors and fix all codebooks. This proves
+achievability, including for the sender supplying
+randomness. The upper bound follows from
+\eqref{e:ceil}.
+\end{proof}
+
+\begin{proposition}\label{p:no}
+If every finite action has rejection probability
+at least $g$ then $C(W)\le C_0-\kappa$ for some
+computable $\kappa>0$ depending on the test and $g$.
+\end{proposition}
+\begin{proof}
+For any $n$ and any input law independent across
+senders, put $R_i$ equal to the least receiver
+mutual information for sender $i$, divided by $n$.
+All are bounded by \eqref{e:ceil}. Conversely
+the sum capacity is bounded by the supremum of
+these sums by Fano's inequality, since each input
+is a function of its own independent message.
+Suppose that $\sum_i R_i>C_0-\varepsilon$ for a
+small $0<\varepsilon<1/16$. Then each $R_i$ is
+within $\varepsilon$ of its ceiling.
+
+The three positive bounds \eqref{e:pos} hold
+with $\eta=\varepsilon$ by the first group,
+since the extra bits contribute at most $nd$.
+Each additive receiver has output entropy at
+most $n b_j$. Its conditional entropy given its
+own sender's word is the noise entropy by
+independence. Hence \eqref{e:neg} holds with
+$\eta=\varepsilon$ for the \emph{actual} coins.
+
+The last receiver forces entropy at least
+$n(a-\varepsilon)$ on the coin word. We can
+couple this word to independent uniform coin
+letters with expected number of changes at most
+$n\sqrt\varepsilon$. Indeed generate the actual
+word by its successive conditional distributions,
+coupling each to a uniform letter given the
+entire past on both sides. The sum of the mean
+relative entropies of the conditional laws from
+uniform is at most $n\varepsilon$ by the chain
+rule. Apply Pinsker and Cauchy--Schwarz.
+This coupling may be chosen independent of the
+source. Each noise word then changes on at most
+the changed coordinates. Describing the error
+mask and all replacement letters costs at most
+\[
+                  n(h(\sqrt\varepsilon)+b_j\sqrt\varepsilon)
+\]
+in entropy. Thus for uniform coins
+\eqref{e:pos}--\eqref{e:neg} hold with
+$\eta=(4+\max_j b_j)\varepsilon^{1/4}$.
+
+Take $\varepsilon$ small enough so Lemma~\ref{l:decode}
+applies and the right side of \eqref{e:rej} is
+less than $g$. This is a contradiction. The
+choice is effective. Taking a sufficiently small
+dyadic $\varepsilon$ gives the stated $\kappa$.
+\end{proof}
+
+
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+Propositions~\ref{p:yes} and \ref{p:no} give a
+reduction from halting to $C(W)>q$ by taking
+a rational threshold strictly between $C_0-\kappa$
+and $C_0$, using computability of $\log|\mathcal U|$.
+For a test with empty source alphabet use the zero
+table with threshold one. The strict threshold
+problem is computably enumerable by the block
+mutual information characterization just proved.
+Enumerate block lengths and rational product laws
+across senders, permitting arbitrary dependence
+within each sender's word. Mutual informations are
+computable on those laws and continuous on all
+finite distributions.
+
+Finally for any positive integer $m$ the table
+$W^{\otimes m}$, with $m$ simultaneous letters of
+each input and output, has the same network shape
+and sum capacity $m C(W)$. A length-$n$ code for
+this table is precisely a length-$mn$ code with
+grouped coordinates for $W$. Conversely any fixed
+block can be repeated an integral number of times
+to make its length divisible by $m$ without changing
+its normalized mutual informations. Take $m$ so that
+$m\kappa>4$. A one-bit approximation for this larger
+finite table would distinguish the two cases.
+\end{proof}
+
+\paragraph{Checks.}
+The companion \path{multicast_check.py} enumerates
+384 masked noisy laws for three matched pairs,
+including every permutation. It verifies the
+entropy identities and the integer adjustment
+exactly using formal logarithms of primes.
+It also checks the squared prices on a dyadic grid
+and all positive and inverse extension incidences
+through length four on two permutations of three
+vertices.
+
+\paragraph{Earlier results.}
+X.~Peng, \href{https://hexagonmath.org/2612.02428v1}{2612.02428v1}, Theorem~1.1(3) and Corollary~1.2,
+already obtains the one-bit impossibility for deterministic
+one-sided interference. The earlier manuscript
+\href{https://github.com/devinokeefe/information-theory/tree/main/papers/interference-channel}{\emph{A two-user interference channel with noncomputable capacity}}
+in \texttt{devinokeefe/information-theory} obtains a fixed
+unassisted example. Both give the present impossibility
+by adjoining trivial senders and repeating outputs.
+The point of the proof here is the recovery of a matching
+by independent erasures and an information inequality.
+
+\begin{thebibliography}{9}
+\bibitem{X} M.~Xiao,
+The uncomputability of quantum capacity,
+\href{https://arxiv.org/abs/2612.19998v1}{arXiv:2612.19998v1}.
+\bibitem{WZ} A.~D.~Wyner and J.~Ziv,
+A theorem on the entropy of certain binary sequences
+and applications. I,
+\emph{IEEE Transactions on Information Theory}
+19 (1973), 769--772.
+\end{thebibliography}
+\end{document}

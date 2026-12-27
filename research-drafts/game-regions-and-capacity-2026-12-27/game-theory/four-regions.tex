@@ -1,0 +1,557 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.96in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,allcolors=blue!55!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\aff}{\operatorname{aff}}
+\newcommand{\relint}{\operatorname{relint}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\ten}{\mathrm{ten}}
+\newcommand{\com}{\mathrm{com}}
+\newcommand{\dis}{\operatorname{dis}}
+\newcommand{\dist}{\operatorname{dist}}
+\setlength{\emergencystretch}{1.8em}
+\title{Four regions of a single game\\
+\large Exact laws, deterministic payments and contact with the outer faces}
+\author{Jason Gray mathematics programme}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prescribe the entire sets of attainable vectors for classical,
+tensor, commuting and nonsignalling play. The only conditions are nesting,
+a common affine hull, rational polyhedrality at the two ends, enumeration
+from within for the tensor closure and effective closedness for commuting
+play. The referee draws two independent uniform questions, uses symmetric
+rules, and can always pay just a vertex of the last polytope. In
+particular we prescribe three full-dimensional sets of probability laws
+on one finite list of outcomes, including laws with zero probabilities,
+with the full simplex for nonsignalling play. We also give necessary and
+sufficient conditions on the payments allowed at identical questions.
+The essential analytic input is a way of paying a nonnegative coordinate
+even on its zero face.
+\end{abstract}
+
+\section{A common experiment}
+
+Two players receive questions $x,y$ and return answers $a,b$ from finite
+lists. A deterministic table pays a vector $f(x,y,a,b)$ with rational
+coordinates. Its image in a model of play is the set of expected vectors
+for that model. All the coordinates use the \emph{same} strategy. In
+particular the model does not give a separate pair of players to each
+coordinate. Use the following four closed sets of conditional tables.
+\begin{itemize}
+\item Local play uses private responses and shared randomness.
+\item Tensor play here means the closure of finite-dimensional tensor
+play with arbitrary joint states and local measurements.
+\item Commuting play uses commuting measurements between players on
+an arbitrary Hilbert space with a vector state.
+\item Nonsignalling play allows any conditional probability table
+whose two single-player marginals each depend only on the corresponding
+player's question.
+\end{itemize}
+The images in this order will be denoted by $P,K,L,N$. The question
+law is rational. In the constructions both question lists and both answer
+lists agree, the questions are independent uniform draws, and the table
+is invariant under exchange of the two question-answer pairs.
+
+In a rational bounding box, a compact convex set is \emph{lower} if
+it has a computably enumerable dense set of rational points. It is
+\emph{upper} if its complement in the box is effectively open, given by
+a computably enumerable union of relatively open rational boxes. All
+closures and affine hulls in this paper are in finite-dimensional
+real vector spaces.
+
+\begin{theorem}\label{t:four}
+The possible quadruples are exactly the nonempty compact convex sets
+\begin{equation}\label{e:chain}
+ P\subseteq K\subseteq L\subseteq N,\qquad \aff P=\aff N,
+\end{equation}
+where $P,N$ are rational polytopes, $K$ is lower and $L$ is upper.
+They can always be realized by a symmetric deterministic rule on
+independent uniform questions paying \emph{only vertices of $N$}.
+Every point in each model has a synchronous witness there, including
+limits for tensor play. In the first three models every nonconstant
+supporting price forces synchrony with a linear estimate.
+\end{theorem}
+
+Here synchronous means that equal questions always elicit equal
+answers. Put $\dis(p)=\sum_x\Pr_p[a\ne b\mid x,x]$.
+In rational affine coordinates on the common hull, the linear
+estimate for an image $C=P,K,L$ is
+\begin{equation}\label{e:margin}
+ h_C(\theta)-\theta\cdot f[p]\ \ge\ \gamma\dis(p),
+ \qquad h_C(\theta)=\max_{u\in C}\theta\cdot u,
+ \qquad \|\theta\|_1=1 ,
+\end{equation}
+with one $\gamma>0$. We give no such assertion for the fourth model.
+For any realization satisfying \eqref{e:margin}, normal spatial play
+attains precisely the finite-dimensional points of $K$. In the relative
+interior this follows by convexity and density. On a supporting face the
+strategy must be synchronous, and the finite Schmidt blocks give the
+assertion by \cite[Corollary on normal strategies in Section~5]{Three}.
+
+\begin{corollary}\label{c:laws}
+Let $N$ be the probability simplex on a fixed finite alphabet. Any
+$P,K,L$ as in Theorem~\ref{t:four} with full relative dimension can
+be the laws of one deterministic public report on this alphabet.
+For $N=[0,1]^d$ one can instead use $d$ deterministic win tests with
+the same questions and answers. In both cases the entire outer body
+is possible for nonsignalling play.
+\end{corollary}
+
+The win tests in the cube need not all declare equality a win on the
+diagonal. The exact limitation is as follows. Let $T\subset N$ be a
+finite rational list containing the vertices of $N$. Give two nonempty
+sublists $A,B\subseteq T$. At equal questions allow a payment only in
+$A$ when answers agree, and only in $B$ when they disagree.
+
+\begin{theorem}\label{t:diag}
+Subject to the requirements of Theorem~\ref{t:four} on the sets, there
+is such a rule with payments in $T$, independent uniform questions, and
+synchronous witnesses for all points in the first three models if and
+only if
+\begin{enumerate}
+\item every vertex of $N$ belongs to $A\cup B$,
+\item every face of $N$ meeting $L$ meets $A$.
+\end{enumerate}
+The rule can be symmetric and satisfy \eqref{e:margin}. If synchronous
+witnesses are also required for $N$, the condition is exactly that all
+vertices of $N$ belong to $A$.
+\end{theorem}
+
+\begin{proof}[Necessity in both theorems]
+For the first three sets use \cite[Section~1]{Three}. In particular
+deterministic local tables affinely span all nonsignalling tables.
+The latter form a rational polytope, proving the remaining requirements
+in \eqref{e:chain}. If the mean of payments in $N$ belongs to a face,
+every payment used with positive probability belongs to that face.
+Every diagonal question pair occurs with positive probability. Apply
+this observation to a vertex of $N$ and then to a synchronous witness
+at a point of $L$ in the face. Tensor closure causes no difficulty
+since the conditions are closed conditions on finite tables.
+\end{proof}
+
+Thus a fixed pair of diagonal colours can cover at most two vertices
+of $N$. Even if $B$ is unrestricted, a prescribed common reward
+$t_+\in T$ for agreement requires every face touching $L$ to contain
+$t_+$. This is equivalent to $L\subseteq\lambda t_++(1-\lambda)N$
+for some $\lambda>0$. Use the finite facet inequalities and compactness
+to choose $\lambda$. Theorem~\ref{t:four} follows from the sufficiency
+in Theorem~\ref{t:diag} by taking $A=B=T$ the vertex list.
+
+This is an inverse theorem for the entire image of a fixed rule. For
+the earlier classification of four \emph{scalar maxima} see
+\cite[Theorem~1.1]{JointValues}. Our predecessor \cite{Three} prescribes
+three entire regions with payments strictly inside a larger polytope
+before conversion to a deterministic rule. Signed perturbations in that
+proof can cross an outer face. The rest of this paper addresses that
+problem. As in \cite{Three}, the choices of finitely many nonempty
+regions need not be uniform from their presentations.
+
+\section{Arithmetic and three tests}
+
+We recall the precise ingredients. Constants in a polynomial bound
+may depend on the fixed dimension and the fixed enumeration routines.
+
+\begin{lemma}\label{l:positive}
+Take compact convex $E\subseteq F\subseteq[0,1]^d$, with $F$ nonempty
+and upper, $E$ lower or empty. Let the data specifying the instance for
+fixed routines have bit length $h$. On a common finite question list
+there are symmetric rational functionals $Y$ (a $d$-vector) and $Z$
+(a scalar), with \emph{nonnegative coefficients on every cell}, such that
+\begin{equation}\label{e:score}
+ \theta\cdot Y[p]\le h_U(\theta)+Z[p]\qquad(\|\theta\|_1\le1).
+\end{equation}
+Here $U=E$ in tensor play, omitting the estimate if empty, and $U=F$
+in commuting play. Each $u\in U$ occurs with $Y=u,\ Z=0$ on a synchronous
+table in that model. Question and answer counts and total coefficient
+mass are bounded by polynomials in $h+1$.
+\end{lemma}
+\begin{proof}
+Apply \cite[Corollary~1.2]{Square} to the two sets. It gives linear
+signatures with the indicated centrality equations, whose \emph{squares}
+have all the required support bounds up to quadratic error in the
+weighted defects. At the simultaneous tracial witnesses they have
+values $\sqrt{u_i}I$, with matrix ultraproducts for the tensor target.
+Apply \cite[Theorem~4.1]{Positive} to these signatures, using a common
+integer multiplier on the nonnegative loss to absorb the polynomial
+constants. Partitions in a tracial matrix ultraproduct lift to
+sequences of partitions, giving synchronous tensor limits. All the
+polynomial bounds survive. If answer alphabets vary with the question,
+use a common alphabet and send additional symbols to a fixed allowed
+symbol. This only incurs a polynomial factor in coefficient mass.
+\end{proof}
+
+We need free games with a perfect witness in one model and arbitrarily
+small value in the preceding one. Here free means independent questions.
+For each $\eta>0$ fix symmetric predicates $G_1,G_2,G_3$ on independent
+uniform questions, as follows:
+\[
+\begin{array}{c|c|c}
+ & \text{perfect synchronous strategy} & \text{value at most }\eta\\ \hline
+ G_1&\text{finite tensor}&\text{local}\\
+ G_2&\text{commuting}&\text{tensor}\\
+ G_3&\text{nonsignalling}&\text{commuting}.
+\end{array}
+\]
+For the first two use \cite[Section~2]{Three}. We need two versions
+of the last, one in which equality of answers is required at equal
+questions and one in which a perfect nonsignalling strategy always
+\emph{disagrees} there.
+
+\begin{lemma}\label{l:third}
+Both versions exist on the same finite alphabets. In the second
+version every equal-question win has distinct answers.
+\end{lemma}
+\begin{proof}
+For $s$ a power of two, draw $x,y$ independently uniformly in
+$\mathbb F_s^2$. Require
+\[
+              a+b=x_1y_2+x_2y_1,\qquad a,b\in\mathbb F_s .
+\]
+Uniform conditional play on the solutions has uniform marginals and
+is perfect synchronous. For any nontrivial additive character $\chi$,
+the matrix $\chi(x_1y_2+x_2y_1)$ has orthogonal rows of squared norm
+$s^2$. The expectation of $\chi(a+b)$ is an inner product of vectors
+of norm at most one indexed by $x,y$ in a commuting strategy. Indeed
+the two character observables are self-adjoint contractions and commute
+between sides. Summing the inner products against the matrix, dividing
+by $s^4$, and using its norm $s$ gives a bound $1/s$. The character
+expansion of the win indicator gives value at most
+$1/s+(s-1)/s^2$. For the second version change the right side on the
+diagonal to a fixed nonzero element. This preserves symmetry and
+uniform conditional marginals and increases the upper bound by at most
+$1/s^2$. Take $s$ large.
+\end{proof}
+
+\paragraph{Two estimates.}
+Use the selective play and matched label lemmas of \cite[Section~2]{Three}.
+The former says that a game of value at most $\eta$ in one of the
+first three models has probability of joint participation and success
+at most $\sqrt\eta\,m$, where $m$ is the mean of the two participation
+probabilities. We use it only on independent questions. Private unused
+question coordinates can be averaged out.
+
+Here is the latter in the needed form. In tensor or commuting play let
+the $q$ common questions be uniform and independent. Each answer
+supplies a label and possibly further data. For a label $j$ keep any
+one local report in a finite common alphabet, forgetting all further
+data. Write $u_{xy}^{ab}$ for the probability of matching on $j$
+and giving kept reports $a,b$ at $x,y$, and $w$ for the mean probability
+of matching on $j$. Put
+\[
+ \Delta=\sum_{x,y}\Pr[\text{exactly one }j\mid x,y],\quad
+ D=\sum_x\Pr[\text{both }j,\ \text{full answers differ}\mid x,x].
+\]
+There is a \emph{single} strategy $p'$ for the kept reports in the
+same model with
+\begin{equation}\label{e:match}
+   \max_{x,y,a,b}|u_{xy}^{ab}-w p'(a,b\mid x,y)|
+               \le32(\Delta+\sqrt{\Delta D}).
+\end{equation}
+The cited proof for binary reports applies without a factor for the
+alphabet size. Indeed it conditions a projective strategy on the two
+label projections at one reference question, then completes other
+labels to a fixed default report. Neither operation depends on which
+cell is estimated. For each particular report the event that its
+projection disagrees with the opposite projection at equal questions
+has probability at most $\Delta+D$. This is the only use of the report
+alphabet in the bound. Thus the associated binary event estimates
+hold for that same completed strategy. This detail matters since
+\eqref{e:score} uses whole partitions.
+
+\section{Placing the tests on faces}
+
+Work in rational coordinates on the common affine hull. The case of
+dimension zero is immediate, so take dimension $d\ge1$. Choose a rational
+$b\in\operatorname{int}P$ and a rational $r>0$ with
+$b+[-r,r]^d\subset P$. Fix $M>0$ with $\|v-b\|_\infty\le M$ throughout
+$N$. Choose the tests so that $M\sqrt\eta<r/4$.
+
+\subsection{Coordinates pointing into a simplex}
+
+Triangulate $N$ by rational full-dimensional simplices. In each
+simplex choose any of its vertices as pivot $v_0$, and number the
+others $v_1,\ldots,v_d$. Use all choices of pivot. For
+$\eps=2^{-k}$ take origins and charts
+\[
+ o=v_0+\eps\sum_{i=1}^d l_i(v_i-v_0),\quad
+ l_i\in\mathbb Z_{\ge0},\quad 1-\eps\sum_i l_i\ge\frac1{d+1},\qquad
+ T_o(u)=o+\eps V_o u,\quad V_o e_i=v_i-v_0 .
+\]
+Regard the simplex and pivot as part of the index. For large $k$ each
+chart $C_o=T_o([0,1]^d)$ lies in the simplex. These charts cover $N$.
+Indeed choose a largest barycentric coordinate as pivot and round all
+others down to multiples of $\eps$. The chart interiors cover the
+complement in $N$ of a finite union of hyperplanes, which may depend
+on $k$. Consequently the covered points are dense in both $K$ and $L$
+by full dimension. Keep just the charts whose interiors meet $L$. Put
+\[
+ E_o=T_o^{-1}\bigl(\cl(K\cap\operatorname{int}C_o)\bigr),\qquad
+ F_o=T_o^{-1}(L\cap C_o).
+\]
+A lower enumeration for $E_o$ is obtained by filtering on the open
+chart, and the complement of $F_o$ is obtained by pulling back the
+open complement under a rational affine map. These are fixed routines
+with $O(k+1)$ bits of input. Choice of which charts meet $L$ or $K$
+in their interiors is a finite existential choice.
+
+For all sufficiently large $k$ the minimal face of $N$ containing each
+kept $o$ meets $A$. Indeed the finitely many faces disjoint from $L$
+have positive distance from $L$, whereas every kept origin is
+$O(\eps)$ from $L$. An important reason for this choice of charts is
+the following fact. If $z_i\ge0$ and
+$\eps\sum_i z_i <1/(d+1)$, then
+\begin{equation}\label{e:in}
+       o+\eps V_o z\in N,\qquad
+       \text{its minimal face in }N\text{ contains }o .
+\end{equation}
+Only the pivot coefficient can decrease, and it stays strictly positive.
+Every vertex of the simplex used by $o$ with positive coefficient still
+occurs. This proves the face assertion even at a common face of several
+simplices.
+
+\subsection{Labels and a rational table}
+
+Use three types of answer labels.
+\begin{enumerate}
+\item Each vertex of $P$ has its own label with no further report.
+\item Each vertex $v$ of $N$ has a separate label with a report for
+$G_3$. Use the first version if $v\in A$ and the second if $v\notin A$,
+in which case $v\in B$.
+\item Each chart has a label with a report for $G_1$ if $E_o\ne\varnothing$
+and for $G_2$ otherwise, and also a report for Lemma~\ref{l:positive}
+at $E_o,F_o$.
+\end{enumerate}
+Use a common question set $Q$, a product of the three fixed question
+sets and one index set long enough for the largest list in
+Lemma~\ref{l:positive}. Thus $q=|Q|$ grows at most polynomially with
+$k+1$, regardless of the number of labels. Evaluate each $G_i$ on its
+own coordinate. For each chart inject its list of questions into $Q$
+in any fixed way, using the same injection on both sides. Read $Y_j,Z_j$
+on that restriction of the matched report table $u_j$. A strategy on
+the list extends to all other indices by a common fixed report. Include
+any unused report symbols by a fixed local map to the corresponding
+alphabet on a question. Hence even arbitrary strategies induce legitimate
+measurements at every question.
+
+Write $v_j$ for the vector from $b$ to the indicated vertex or origin.
+For each label let $m_j$ be the mean marginal probability of that label.
+Use $w_j,\Delta_j,D_j$ from \eqref{e:match}, defined for all labels
+including vertices, and $t_j$ for the probability of matching the
+label \emph{and} winning its test when there is one. Then
+\begin{equation}\label{e:weights}
+ \sum_j m_j=1,\quad 0\le t_j\le w_j\le m_j,\quad
+ \Delta_j=2q^2(m_j-w_j),\quad
+ D_j\le q^2 w_j,\quad
+ \dis(p)\le\sum_j(\Delta_j+D_j).
+\end{equation}
+For a chart write $V_j$ for its matrix of edge vectors. Choose rational
+$c>0$ with $cr/2\ge\max_j\sup_{\|\theta\|_1=1}\|V_j^{\mathsf T}\theta\|_1$,
+using all simplices and pivots, independently of $k$. Let $H\ge1$ be
+a polynomially bounded integer specified below. Pay the following
+vector in expectation:
+\begin{align}
+ b&+\sum_{P\text{ vertices}} w_j v_j
+     +\sum_{N\text{ vertices}}t_j v_j \nonumber\\
+  &+\sum_{\text{charts}}\left[
+    t_j v_j+\eps\big(V_jY_j[u_j]- c v_j Z_j[u_j]- H v_jD_j\big)\right].
+                                                        \label{e:rule}
+\end{align}
+All terms are linear in the table, with constants by normalization.
+For a per-cell payment multiply coefficients on individual conditional
+probabilities by $q^2$. The table is symmetric.
+
+\begin{lemma}\label{l:cell}
+For large $k$ all cell payments belong to $N$. On the question diagonal
+the minimal face of each payment meets $A$ for matching answers and
+$B$ for unequal answers.
+\end{lemma}
+\begin{proof}
+Unmatched labels pay $b$ in the interior. A matched $P$ label pays its
+vertex, whose minimal face meets $A$. These answers agree. A matched
+$N$ label pays $b$ or the indicated vertex. Its diagonal on wins has
+the required equality or inequality by the choice of $G_3$.
+
+Only one chart can contribute on a given cell. On a lost test the
+payment is within $\eps\poly(k+1)$ of $b$, hence interior. On a win
+the payment has the form
+\[
+   o+\eps V_o y-s(o-b)
+   =s b+(1-s)\left(o+\frac{\eps}{1-s}V_o y\right),
+   \qquad 0\le y_i\le\poly(k+1),\quad 0\le s\le\eps\poly(k+1).
+\]
+Nonnegativity here is precisely the content of Lemma~\ref{l:positive},
+and the bounds include the factor $q^2$. For large $k$, $s<1/2$ and
+\eqref{e:in} applies inside the parentheses. If $s>0$ the payment is
+interior. On a diagonal cell with unequal answers the $D_j$ term
+guarantees $s>0$. If $s=0$ the minimal face contains $o$ and therefore
+meets $A$ by the origin choice. This proves the assertion.
+\end{proof}
+
+\section{Four simultaneous support bounds}
+
+First obtain the lower inclusions. A fixed $P$ label realizes its
+vertex. For every available chart use a fixed label and independent
+strategies for its test and for the prescribed point of $E_o$ or $F_o$.
+Availability means that the test has perfect synchronous play in that
+model. For $K$ use the charts with nonempty $E_o$, and for $L$ use
+all the charts. Products on separate spaces give legitimate strategies,
+including in the commuting model. In \eqref{e:rule} we have $t_j=1$
+on this label and $D_j=Z_j=0$. Hence we obtain a dense subset of each
+target by the chart construction. Compactness and convexity of the
+synchronous images finish these inclusions. For $N$ use the perfect
+nonsignalling strategy for each $G_3$ label. If all vertices belong to
+$A$ these strategies are synchronous. Lemma~\ref{l:cell} alone gives
+the upper inclusion for $N$, even allowing signalling.
+
+Fix one of the first three models with target $C$. Take
+$\|\theta\|_1=1$ and $h=h_{C-b}(\theta)\ge r$. For each label bound
+its contribution to the price of the offset from $b$ in
+\eqref{e:rule}. A $P$ label contributes at most $h w_j$ with $D_j=0$.
+A label whose test has value at most $\eta$ contributes at most
+\[
+             M\sqrt\eta\,m_j+\eps\poly(k+1)m_j .
+\]
+Indeed the first term uses selective play. Every entry of $u_j$ and
+$D_j$ is bounded by $q^2 m_j$. These unavailable labels include all
+$G_3$ labels, and all chart labels in local play. For an available
+chart with $\theta\cdot v_j<r/2$ we similarly have a bound
+$r m_j/2+\eps\poly(k+1)m_j$. In all these crude cases except the
+separately treated $P$ labels we are below $h m_j$ by at least
+$r m_j/4$ for large $k$.
+
+On an available chart with $\theta\cdot v_j\ge r/2$, the model is
+tensor or commuting. For an ordinary strategy $p'$ for the chart,
+put $U=E_o$ or $F_o$ as appropriate. Then
+\begin{align*}
+ \theta\cdot V_j Y_j[p']-c(\theta\cdot v_j) Z_j[p']
+ &\le h_U(V_j^{\mathsf T}\theta)
+ \le \frac{h-\theta\cdot v_j}{\eps}.
+\end{align*}
+The first inequality follows by homogeneity from \eqref{e:score} and
+the choice of $c$. The second follows from $T_o(U)\subseteq C$.
+Apply \eqref{e:match} to this functional of $u_j$. Its coefficient mass
+is polynomial independently of $H$. Using $t_j\le w_j$, we bound
+the contribution by
+\[
+ h w_j+\eps J(k)(\Delta_j+\sqrt{\Delta_jD_j})
+                  -\eps H rD_j/2
+\]
+for a polynomially bounded $J(k)\ge1$ independent of price and label.
+Choose $H$ the least positive integer with
+$Hr/2\ge 1+J(k)^2/4$. Use
+$J(k)\sqrt{\Delta_jD_j}\le\Delta_j+J(k)^2D_j/4$.
+Finally choose $k$ large enough for all the preceding requirements
+and $\eps(J(k)+1)\le r/(4q^2)$. The result is at most
+\[
+             h m_j-\frac{r}{4q^2}\Delta_j-\eps D_j .
+\]
+By \eqref{e:weights}, $\Delta_j+D_j\le3q^2m_j$ in the crude cases.
+Summing now gives \eqref{e:margin} with
+$\gamma=\min\{\eps,r/(12q^2)\}$ for the rational table. In particular
+all three upper inclusions follow by support separation.
+
+\section{One deterministic payment}
+
+To complete Theorem~\ref{t:diag}, for each rational payment $z$ choose
+a rational lottery on $T$ with mean $z$. On a diagonal cell choose
+one allowed colour $t$ in its minimal face by Lemma~\ref{l:cell}.
+Give $t$ positive mass. Indeed $z$ is in the relative interior of that
+face, so for a sufficiently small rational $\alpha>0$,
+$(z-\alpha t)/(1-\alpha)$ is still in it. A rational point in a
+rational polytope has a rational vertex decomposition. Choose the
+lotteries identically on transposed cells.
+
+Use \cite[Section~4]{Three} with each lottery restricted to its
+\emph{own} positive support. More explicitly, colour a cyclic group of
+a common sufficiently large order $n$ with these exact frequencies,
+invariantly under negation, with zero assigned the chosen colour on
+each diagonal cell. Every nonconstant normalized Fourier coefficient
+of every colour indicator can be made at most $\zeta$ in modulus
+by the colouring lemma there. A colour outside a support has identically
+zero indicator on that cell. Add independent uniform letters $s,t$ in
+this group to the questions. The payment is the colour at $t-s$.
+This is symmetric and has precisely the required diagonal restrictions.
+
+Let $\bar p$ be obtained by independently averaging the local
+measurements over the extra letters in any of the first three models.
+The Fourier estimate of \cite[Section~4]{Three} bounds the price error
+against the rational rule at $\bar p$ by
+\[
+ \frac{\zeta m}{q}\left(\sum_{z\in T}\|z\|_\infty\right)\dis(\bar p)
+\]
+for $m$ answers. The argument uses only centered indicator kernels,
+so the bound holds for the varying supports just chosen. Take $\zeta$
+small enough to spend at most half the margin. The new disagreement
+sum is at most $n^2\dis(\bar p)$, so \eqref{e:margin} still holds with
+$\gamma/(2n^2)$. For nonsignalling play use the fact that every payment
+belongs to $N$. In all four models ignoring the letters preserves
+the old expectations exactly and preserves synchrony whenever present.
+This proves the two theorems.
+
+\section{A limitation for a larger prescribed alphabet}
+
+The vertex choice in Theorem~\ref{t:four} uses the last polytope
+itself. If the allowed payments are taken from a different fixed list
+in the ambient space, even the affine hull matters. Write
+$W=\operatorname{span}(P-P)$.
+
+\begin{proposition}\label{p:rectangle}
+Let a rule with payments in a finite list $T$ have local image $P$.
+For every question pair of positive probability all answer rectangles
+satisfy
+\[
+     f_{ab}-f_{a'b}-f_{ab'}+f_{a'b'}\ \in W
+\]
+at that pair. If $W\cap(T-T-T+T)=\{0\}$, the image in every model is
+$P$, even with arbitrary choices of the question distribution.
+\end{proposition}
+\begin{proof}
+Use four pure local strategies, changing one answer at the specified
+question on each side. The double difference of expected vectors is
+the indicated difference times the probability of the question pair.
+If every such difference vanishes, the payment at each used pair is
+a sum of a function of the first answer and one of the second. Thus
+only the one-player marginals matter on nonsignalling tables. They
+can be implemented independently.
+\end{proof}
+
+For instance take a deterministic public report on three outcomes
+and the line through the uniform law with direction $(1,2,-3)$.
+A nonzero integral difference on that line has positive part of mass
+at least three, whereas each rectangle has positive mass at most two.
+Nested intervals with a strict enlargement on this line cannot be
+prescribed as regions of laws on those three outcomes. The corollary
+on full-dimensional laws avoids this obstruction.
+
+\begin{thebibliography}{9}
+\bibitem{Three} Jason Gray mathematics programme,
+\emph{What payoffs can the same two players realize?}
+\href{./payoff-regions.tex}{payoff-regions.tex}.
+\bibitem{Square} Same programme,
+\emph{Quadratic identities on a common prefix clock},
+\href{./quadratic-prefix.tex}{quadratic-prefix.tex}.
+\bibitem{Positive} Same programme,
+\emph{Reading a central square by agreement probabilities},
+\href{./positive-square.tex}{positive-square.tex}.
+\bibitem{JointValues}
+\href{https://github.com/devinokeefe/information-theory/blob/f027426738a75b87ba94372480d203f7fc124bed/papers/joint-values-of-nonlocal-games/src/results.tex\#L68-L80}
+{\emph{Joint values of nonlocal games}}, Theorem~1.1, public source
+at revision \texttt{f027426738a7}.
+\end{thebibliography}
+\end{document}

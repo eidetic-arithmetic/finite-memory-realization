@@ -1,0 +1,916 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.95in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,allcolors=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle #1|}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cp}{\mathrm{cp}}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\ppt}{\mathrm{PPT}}
+\newcommand{\ea}{\mathrm{EA}}
+\setlength{\emergencystretch}{1em}
+\newcommand{\Es}{E_{\rm sq}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\Gain}{\mathcal G}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\Ltwo}{\mathrm{L}^2}
+\newcommand{\tv}{\operatorname{TV}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\bb}{\mathbf}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\wh}{\widehat}
+\newcommand{\del}{\partial}
+\newcommand{\Sop}{S}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\Capacity}{\mathcal C}
+\newcommand{\trm}{\operatorname{Tr}}
+\newcommand{\bv}{\mathbf v}
+\newcommand{\bq}{\mathbf q}
+\newcommand{\cov}{\operatorname{Cov}}
+\newcommand{\off}{\operatorname{off}}
+\newcommand{\Bool}{\{0,1\}}
+\newcommand{\dist}{\operatorname{dist}}
+\title{All convex profiles of local scores on finite actions\\
+\large A linear bound for errors in the verification of infinite digit strings}
+\author{Jason Gray mathematics programme}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\vspace{-2em}
+\begin{abstract}
+We show how to read an arbitrary compact convex
+body with a computable dense sequence from local
+statistics of finite permutations. One bit pays
+for each coordinate and one further bit records
+all errors. The distance to the body is at most
+a constant times the error frequency. Every
+point is approached as the errors vanish.
+The number of tests and all constants have
+polynomial bounds for uniform families.
+We use compression of tailored games, a sorting
+argument preserving signed permutation witnesses,
+and discounted sums of local counts. A companion
+paper applies the result to the zero-error and
+Shannon regions of interference channels.
+\end{abstract}
+
+\section{Reading several scores at once}
+
+A finite action here consists of permutations
+with given names on a finite nonempty set
+$\Omega$, with a fixed number of bits of colour
+at each point. We put the uniform law on
+$\Omega$. A local bit is any Boolean function
+of finitely many readings at a point. Each
+reading asks for a colour bit at the endpoint
+of a word in the names and their inverses,
+or whether a word fixes the point. This permits
+testing equality of two endpoints by following
+one word and the inverse of the other.
+
+\begin{theorem}\label{t:main}
+Fix $d\ge1$ and a nonempty compact convex
+$K\subset[0,1]^d$ with a computable dense
+sequence of points. There are finitely many
+permutation names, colour bits, local bits
+$Z=(Z_1,\ldots,Z_d),B$ and positive integers
+$C,M$ with
+\begin{equation}\label{e:distance}
+           \dist_\infty(C\EE Z,K)\le M\EE B
+\end{equation}
+in every finite action. Each $x\in K$ is a
+limit of $C\EE Z$ with $\EE B\to0$.
+\end{theorem}
+
+\paragraph{Uniform form.}
+The proof works with an additional string $p$
+in the input of a fixed dense-sequence algorithm,
+with the conclusions required only for strings
+on which it describes such a body. More generally
+one need only have a fixed semidecision procedure
+for intersection of $K$ with rational open cubes.
+If $|p|\le h$, the two integers and the total
+description length of the local bits by Boolean
+circuits and written-out words can be bounded
+by fixed polynomials in $1+h$. One may specify
+$C$ to be any sufficiently large polynomial
+majorant of the space bound in Section 5,
+independently of which string of length at most
+$h$ is used. The coefficients in these bounds
+can depend on the fixed program and on $d$.
+
+Conversely, if \eqref{e:distance} and the
+approximation conclusion hold, $K$ has a
+computable dense sequence. Indeed, intersection
+with a rational open cube is semidecidable by
+enumerating finite actions for which even the
+closed cube of radius $M\EE B$ about $C\EE Z$
+lies inside the test cube. Each successful
+search can be continued with a strictly
+interior closed rational subcube meeting $K$
+in its interior, of arbitrarily small prescribed
+diameter. Iteration gives a computable point
+of $K$ and dovetailing gives density.
+
+The starting point is the finite-action score
+of \cite[Section 2]{OK}, which attains one
+specific noncomputable linear combination of
+sofic values with a linear error penalty. The
+method there discounts tests by the running
+time of an interpreter. Here the discounts must
+be tied to the number of digits certified, even
+when the semidecision could run arbitrarily
+long. We first compile finite permutation
+tests of polynomial size with polynomial losses.
+Then we allow the point itself to propose an
+entire prefix and link successive prefixes by
+counting injections. The payments use a separate
+integer recurrence, related to the weighted
+clock for projections in \cite{Support}.
+The two rates of decrease are independent,
+so an error on a long computation has only
+a bounded effect on the root payment.
+
+\section{Polynomial lists of permutation checks}
+
+A check on a finite action is a Boolean
+requirement on local readings. We permit
+fresh names and colours. A list of checks
+fails at a point if any requirement there fails.
+\begin{lemma}\label{l:short}
+Given a fixed c.e.\ language, there is a
+polynomial-time procedure on a binary string
+$u$ producing a list of checks such that
+\begin{enumerate}
+\item if $u$ belongs to the language, some
+finite action has no failures,
+\item otherwise the fraction of failures is
+at least the reciprocal of a fixed polynomial
+in $1+|u|$ in every finite action.
+\end{enumerate}
+The checks have only finitely many patterns up
+to renaming permutation and colour variables.
+\end{lemma}
+\begin{proof}
+We explain the changes needed to preserve
+the basis in the circuit construction of
+\cite[Section 4]{Three}. The external input
+is the tailored game theorem of Bowen, Chapman
+and Vidick \cite[Theorem 2.31 and Remark 5.8]{BCV}.
+Encode the computation semideciding $u$ as
+a machine with $u$ written in its description.
+
+This gives uniform polynomial-size circuits
+for a sampler on a uniform bit tape, the two
+answer lengths per question and the following
+test. Some answer bits are readable. The
+questions and the readable answers determine
+a list of parity constraints on the two whole
+answers. Require every constraint. This is
+the canonical format of
+\cite[Definitions 2.43--2.48]{BCV}. Use the
+canonical format checks with a contradictory
+row for rejection on malformed output.
+The sampler lengths are bounded by its running
+time. Pad questions with their lengths included,
+pad each kind of answer separately, and ignore
+unused answer bits. Use the same question name
+on either side for identical questions.
+A diagonal question pair takes the two answer
+blocks in the predicate as usual, with a
+synchronous measurement giving equal answers.
+
+In the positive case there is a perfect strategy
+on one common finite basis with the bit signs
+of each question commuting signed permutation
+involutions, diagonal for readable bits.
+Here the sign of bit $b$ is $(-1)^b$.
+For each supported pair the two lists commute
+and every simultaneous eigenvalue assignment
+passes. The latter follows from perfection
+and faithfulness of normalized trace on the
+commuting algebra. In the negative case every
+finite synchronous tracial strategy has success
+at most $1/2$.
+
+\paragraph{Realizing the columns.}
+Use signed permutations on the unknown basis
+$\Omega$. One is specified by a permutation
+$P$ and a colour bit at each point giving
+the sign of the map from that point to its
+image. Diagonal signs need only the colour.
+The basic checks are involutions, commutations,
+anticommutations, products, conjugations,
+prescribed scalar signs and controlled choices
+between two words. For a controlled choice a
+diagonal sign on the input selects one of
+two images with their signs, and we require
+the result to equal a specified signed permutation.
+
+All words have bounded length by introducing
+intermediate variables. For instance the
+matrix equation for a choice with diagonal
+yes projection $D$ is $U=V D+W(I-D)$.
+Boolean gates on diagonal bits use only colour
+checks. Require involutions for all signs
+serving as bits.
+
+Use one row for each random tape and side,
+with partner row obtained by flipping the
+side bit. Write $r$ for the number of address
+bits. Use the $r$ Pauli pairs of
+\cite[Section 4]{Three}, with the $Z$ signs
+diagonal and $X$ signs signed permutations.
+Each column is a sign commuting with the
+$Z$ signs. Impose the sampler computations
+from the address by diagonal gates, and
+supply a sign column per answer bit, diagonal
+for the readable bits. Obtain partner columns
+by conjugating by the side flip. Require
+commutations within the local computation
+on columns for the two questions, both answer
+lists and the check wires. The address flips
+are external to these commutations.
+
+Evaluate the format and constraint circuit
+on the diagonal data. For each parity row,
+compute its product of answer signs, including
+its prescribed scalar sign. A coefficient bit
+specifies a choice between the corresponding
+answer sign and identity. Require product one.
+All partial products are signed permutations
+in an honest model, since the coefficient bits
+are diagonal and commute with the answer signs.
+All signs in this Boolean computation commute
+in an honest row. In particular we never need
+to compute an AND of two arbitrary permutation
+observables. The commutation requirements
+apply within a row, without any requirement
+that answers at unrelated rows commute.
+
+For each answer bit individually apply the
+routing and comparison equations of
+\cite[Section 4]{Sort} and
+\cite[Section 4]{Three}, taking the question
+as the sorting label. Require all labels
+and switch bits diagonal. A switch acts on
+two rows differing in one address bit, is the
+same on both rows, and commutes with the
+inputs. It passes a column or its address-flipped
+copy to the next layer by a controlled choice.
+There are $2r-1$ layers as in those papers.
+After routing, compare the labels at all
+nonwrapping forward displacements $2^i$,
+$0\le i<r$. Obtain the shifted columns
+by the controlled address flips there.
+Require order and on equal labels equality
+of the carried bit. These use diagonal masks
+commuting with the two compared signs, without
+commutation between these two signs.
+A conditional equality is also a controlled
+choice. In an honest model take the ordinary
+tensor product of the address cube and the
+given basis. Use the actual answer at each row
+and route the rows in sorted order by a
+deterministic permutation. This verifies all
+checks, since the switching decisions are then
+scalar on each row.
+
+\paragraph{Why small failure gives a good strategy.}
+If a fraction $f$ fails, the norm of the
+difference of the two sides of each matrix
+check in normalized Hilbert--Schmidt norm is
+at most $2\sqrt f$: every passing column of
+the matrix difference vanishes and the two
+images of a basis vector have norm one each.
+One may first repair each almost involutive
+signed permutation to a sign by retaining
+its valid one- and two-cycles and putting
+identity elsewhere, with norm cost at most
+$2\sqrt f$. The remaining bounded-length
+equations have errors $O(\sqrt f)$ by
+telescoping. The equivalent equations for
+projections follow by the affine sign change.
+
+We spell out the application of the soundness
+argument of \cite[Section 4]{Three} to these
+equations. All polynomial factors below are
+in $1+|u|$.
+Repair the address factor by its Lemma 3.1
+and compress columns to their row diagonals.
+Repair the commuting computation separately
+at each pair of rows, using the original
+answer columns for both rows of the pair.
+The mean square changes of the bit projections
+are $O(f)$ times a polynomial, as only
+polynomially many columns are involved.
+In the repaired commuting algebra every
+failed wire equation contributes at least
+one on a bad joint eigenspace. The wire
+relations for controlled choices and products
+have precisely this property, as for Boolean
+gates. Thus the normalized trace probability
+of a rejected joint answer, averaged over
+the random tape, is $O(f)$ times a polynomial.
+This also covers replacing the computed
+questions by their true values.
+
+The routing part of the same proof now applies
+unchanged. Writing $P_i^{(j)}$ for the repaired
+bit projections on row $i$ and $q_i$ for its
+true question, its bit comparison estimate gives
+projections $R_{q,j}$ with
+\[
+       \EE_i\sum_j\|P_i^{(j)}-R_{q_i,j}\|_2^2
+                        \le \operatorname{poly}(1+|u|)\, f^{1/8}.
+\]
+Indeed those equations were imposed on each
+bit and used no information about how acceptance
+was computed. The hypotheses include the
+commutations with switch and comparison masks,
+and commutations of labels and the one carried
+bit at each stage. They are among the checks
+just described. No diagonal structure is
+needed after the initial conversion to norm
+estimates.
+
+Choose one occurrence of each question
+minimizing the sum of squared discrepancies
+of its bits and use that entire measurement.
+The loss is at most a polynomial times
+$f^{1/16}$ by the joint answer estimate of
+\cite[Section 3]{Three}. Explicitly, for
+partitions $P,Q$ by bit strings the squared
+sum of the trace norms $\|P_a-Q_a\|_1$ is
+at most four times the sum of the squared
+bit discrepancies in trace $2$-norm. This
+bounds the change in tracial prediction on
+the supported pairs, since each answer of
+one endpoint is paired with a subprojection
+of identity at the other. One gets a synchronous
+tracial strategy, hence the required inverse
+polynomial lower bound on $f$ in the negative
+case. Errors outside the small range of the
+address repair already give such a bound.
+\end{proof}
+
+\section{A fixed set of local rules}
+
+We give implementation details to keep track
+of how the sizes of successive tests enter the
+error bound. A fixed rule means a Boolean
+test on finitely many readings independent
+of the size of the action and of the level
+to be checked. The extra program parameter
+$p$ is fixed throughout an individual action.
+
+Use a base $a=8$. A prefix of length $n+1$
+is a list $u=(d_0,\ldots,d_n)$ with
+$d_i\in\{0,\ldots,a-1\}^d$. Put
+\[
+               x_n(u)=\sum_{i=0}^n a^{-i-1}d_i,\qquad x_{-1}=0 .
+\]
+Apply Lemma~\ref{l:short} to the language of
+$(p,u)$ for which the open cube about $x_n(u)$
+of radius $2 a^{-n-1}$ in maximum norm meets
+$K$. Denote this condition by passing.
+The decision to generate the list of checks
+is always a polynomial-time computation, whether
+or not the semidecision terminates.
+
+\begin{lemma}\label{l:run}
+There are local rules with distinguished points
+called roots and the following properties.
+A well-formed root carries a level $n\ge0$
+and a prefix $u$ of length $n+1$. If there
+are $E_0$ points failing any rule, then
+\begin{enumerate}
+\item all but $O(E_0)$ roots have well-formed
+lists, and the level-zero test and last digit
+are local on well-formed roots,
+\item for each $n$, the number of well-formed
+roots at level $n$ whose prefix does not pass
+is at most $\operatorname{poly}(1+n+h) E_0$,
+\item for any passing $u$ one can realize
+arbitrarily many copies of a finite nonempty
+group of such roots, all at its level with
+that prefix, all rules satisfied, using at
+most $\operatorname{poly}(1+n+h)$ vertices per root.
+\end{enumerate}
+The rules allow additional fixed lists of
+permutations between roots with comparisons of
+levels and of prefixes, including deletion of
+the last digit, with cost $O(E_0)$ for false
+comparisons. The rules and constants have
+polynomial bounds in $1+h$, allowing polynomially
+many such additional names.
+\end{lemma}
+
+\begin{proof}
+We use the counters by bead lists of
+\cite[Section 2.3]{OK} and describe how the
+whole family of tests is made local.
+
+\paragraph{Lists.}
+There are record points and auxiliary points,
+with unused points allowed. A record can carry
+a nonempty list on a finite alphabet. Use a
+permutation $G$ for this list type, requiring
+$Gx$ at a record $x$ to be a first bead, and
+$G$ of each nonfinal bead to be a nonfirst
+bead of that type. The bead colours include
+first and final flags and one symbol.
+
+The chain ends at a final bead or a violation.
+Before then it cannot repeat by injectivity.
+Different records have disjoint such chains,
+and distinct list types use disjoint beads.
+Thus the number of records with invalid lists
+is at most the number of violations. Represent
+a counter $j$ by $j+1$ beads, so zero and
+the first symbol are locally readable.
+
+For any required comparison of two lists at
+$x,Px$ on a specified set of sources, where
+$P$ is a fixed permutation word, use a new
+permutation of beads. Match the first beads
+and require this matching to intertwine the
+successor maps while preserving final flags.
+Use an activity bit so these tests on matched
+beads start with the designated source bead and
+continue at every nonfinal active source bead.
+For comparing symbols require equality as well.
+For a unit change of length skip the first
+bead on the longer side, requiring it nonfinal.
+This permits comparing a list to a suffix
+obtained by dropping its first symbol. At a
+valid comparison the requested bijection of
+lists extends jointly over all sources by
+injectivity of $P$. With valid lists on both
+ends, an incorrect comparison forces a failure
+on the source or its own source beads.
+We may compare two list types at a single
+point using $P=\id$.
+Thus marking records with any failed check
+or false comparison, invalid lists, or any
+of the specified neighbours having invalid
+lists, costs a constant times $E_0$ by a
+single expansion over the finitely many names.
+We count violations by points, whether one
+or many tests fail there.
+
+\paragraph{The machine.}
+Run a one-tape deterministic machine starting
+with the digit string in reverse order. In
+particular its first digit is $d_n$. The
+parameter $p$ may be inserted by a preliminary
+chain of at most $O(1+h)$ machine states.
+The machine generates the list of checks of
+Lemma~\ref{l:short} for this input.
+
+In addition to ordinary work symbols a tape
+square holds a fixed number of permutation
+and bit registers. In the intended interpretation
+all roots with this input execute the same
+computation, and a permutation register at a
+given square is a permutation of this group
+of roots. A bit register is one bit per root.
+The machine may issue an instruction to fill a
+register with free data, to copy a register to
+a neighbouring square, or to check a relation
+of a fixed pattern among registers at the head.
+It can also clear a register to identity or zero.
+All other registers are preserved. No transition
+depends on the contents of these registers.
+
+Assign each name of the generated list its own
+square, with free data written once. To check
+each rule copy the bounded number of relevant
+registers to a common working square and check
+the local bit there. A copy at arbitrary distance
+uses successive copies through an extra track,
+without changing the stored originals. All
+required choices of addresses are computed by
+the ordinary machine on its deterministic tape.
+A single tape with finitely many tracks suffices:
+one can mark the source and destination of a
+copy and sweep between them with one register
+on the extra track. The number of sweeps and
+the maximum used address are polynomial in
+$1+n+h$ by the list construction. Require the
+machine to end at the leftmost square, in a
+special halting state. In particular its run
+time $T(p,u)$, ignoring any failures of the
+register checks, is bounded by a polynomial
+$P(1+n+h)$.
+
+\paragraph{The space-time diagram.}
+One record represents one square $(t,j)$
+with $0\le j\le n+t$ at time $t$, for a
+single root. Use counters $t,j,l$ with intended
+$l=n+t-j$, and the full reversed prefix at
+every record. Use a time permutation $D$
+and a rightward permutation $H$.
+
+All adjacent records below must preserve the
+full prefix. A root is a record testing $t=j=0$.
+For a well-formed root all its lists are valid
+and $n$ is the prefix length minus one.
+At roots require $l=n$ by list comparison.
+Use these additional checks.
+\begin{enumerate}
+\item If $l>0$ require $H$ to preserve $t$,
+increase $j$ and decrease $l$ by one. If
+$j>0$ require the corresponding predecessor
+under $H$. A terminal bit is constant along
+these horizontal edges. At $j=0$ it holds
+exactly in the final state of the head.
+\item At nonterminal records $D$ increases $t,l$
+by one and preserves $j$. Require $HD=DH$
+there when $l>0$. At $j=0$, $t>0$ require
+a nonterminal time predecessor with the
+specified counter changes.
+\item At time zero use an extra suffix list,
+equal at the root to the full reversed prefix
+and dropping its first digit at every horizontal
+step. Thus the initial work symbols of the
+whole input tape, including end markers, are
+locally prescribed. Require the initial head,
+state and blank registers. On every nonterminal
+row check the deterministic update using the
+usual local rule on a square and its two
+neighbours. At the right end take an external
+blank neighbour, and check also the new final
+square at $HDx$ from the former final square $x$.
+The machine has no need to reach farther in
+one step. Use a fixed left boundary at $j=0$.
+\end{enumerate}
+At the level of honest diagrams the demanded
+$H,D$ edges are partial injections, hence
+extend to permutations.
+
+Each permutation register is a further
+permutation of records required to preserve
+the three counters and the full prefix.
+Each bit register is a colour. A copy of
+register $G$ to register $G'$ along an edge
+$L$ of the update requires
+$G'Lx=LGx$ at its source. Here $L$ is $D$,
+or its composition with a single horizontal
+step or inverse, including the new-square
+rule. The instruction is determined in a
+bounded neighbourhood. A bit copy just
+requires equality of the corresponding colours.
+Local checks on registers use exactly the
+words of the indicated fixed patterns, with
+the permutation registers acting at this
+square. This describes finitely many local
+rules, with the program parameter contributing
+at most polynomial size. In a correct diagram
+all permutation registers act within the
+corresponding coordinate and input, so these
+requirements are realizable whenever the
+list has an exact model on the roots. Each
+root then uses at most a polynomial number
+of records and beads by the time and counter
+bounds.
+
+\paragraph{Soundness on imperfect diagrams.}
+For clarity we detail the error count. Let
+$\mathcal M$ be the marked records described
+in the list construction, including all record
+rule failures. Any violation at a record of
+a demand to point to another record is included.
+For a well-formed root $x$ use
+\[
+                 \phi_{tj}(x)=H^j D^t x .
+\]
+At fixed $n$, except for $O((P+n+1)^2|\mathcal M|)$
+roots, all of the indicated coordinates
+$0\le t\le T(p,u)$, $0\le j\le n+t$ are
+unmarked records with the prescribed counters,
+prefix and ordinary tape. Indeed each coordinate
+map is injective on the entire space.
+If none of these points is marked, induction
+along the initial row and then on time gives
+the assertion by the update checks, using
+the commuting squares for the vertical edges.
+
+Call the remaining roots good. At each
+coordinate restrict a permutation register
+to edges between the corresponding images
+of good roots with the same prefix and
+complete it arbitrarily on each such group.
+Only polynomially many times $|\mathcal M|$
+edges are lost, \emph{summed over the groups
+of this length}. Indeed for a point $y$
+reached by the register from a good coordinate,
+its counters and prefix match. Trace $H^{-1}$
+for $j$ steps and then $D^{-1}$ for $t$.
+Unless this path encounters a mark it reaches
+a well-formed root of the same prefix, and
+$y$ is its indicated coordinate. Each inverse
+path position is an injective map of the
+source, so the cost of hitting marks or
+excluded roots has the asserted bound. The
+maps and the number of possible positions
+depend only on the coordinate and the register,
+not on a choice among exponentially many
+prefixes.
+
+We may thus read bit columns and actual
+permutations on each group of good roots.
+Each pointwise copy equality fails on at most
+a polynomial times $|\mathcal M|$ points across
+the groups. For permutation copies both the
+source and image of a retained edge follow
+the same deterministic update instruction,
+so the intertwining check gives precisely
+equality on these roots. For an instruction
+checking a word, the same loss estimate
+holds by summing over its steps, since every
+partial product of the completed permutations
+is a permutation and inverse errors have the
+same count. Free writes define the original
+assignments of the names. Restoring their
+values through every copy costs at most
+the sum of the errors on its copy path, by
+the Hamming triangle inequality. All paths,
+checks and stages used here are polynomial
+in number per input, and the bounds may be
+summed using the maximum polynomial over
+the inputs times the total errors. No factor
+counts the number of inputs.
+
+Consequently in these groups the total number
+of points failing the checks of
+Lemma~\ref{l:short} is at most
+$\operatorname{poly}(1+n+h)E_0$.
+Its gap applied separately on each nonpassing
+input proves the second assertion, including
+the originally excluded roots. The permitted
+extra comparisons between roots are list
+comparisons as in the first paragraph.
+\end{proof}
+
+\section{Charging a whole digit sequence}
+
+We impose the following additional rules.
+Constants denoted by $P_h(n)$ can be enlarged
+from line to line and are polynomial in
+$1+h+n$. We write $E_0$ for the number of
+points failing \emph{any} rule including the
+new ones.
+
+\paragraph{Root counts.}
+Require level-zero roots to have $C$ slots
+in total per root, collectively in bijection
+with all vertices. For each $n>0$ require
+level-$n$ roots to have two slots each,
+collectively in bijection with all level-$(n-1)$
+roots. Each such edge must delete the last
+digit from the source prefix when moving
+to the target.
+
+Here and below a bijection of two bounded
+lists of slots at each vertex can be required
+by local rules. For each possible pair of
+slot names use a fresh permutation. Each
+active slot on either side declares its
+partner slot name, with reciprocal checks
+at the image or inverse image, including
+activity and both prescribed types. In exact
+models these partial bijections extend to
+permutations separately. In counting errors,
+an unmatched demand at an otherwise valid
+vertex costs a violation there or at the
+corresponding endpoint. Invalid lists cost
+only a polynomial times $E_0$ by the marking
+argument. The links to the preceding level
+use a single family of names at all positive
+levels, with the counter comparison enforced
+by comparing the lengths of the prefix lists.
+
+Let $R_n$ be the number of well-formed level-$n$
+roots and write $\sum_n^* f$ for the sum of $f$
+over those roots. Then
+\begin{equation}\label{e:link}
+ \left|C R_0-|\Omega|\right|\le P_h(0) E_0,
+ \qquad
+ \left|\sum_n^* f(u)-2\sum_{n+1}^* f(u^-)\right|
+                         \le P_h(n)E_0
+\end{equation}
+for any function of prefixes of length $n+1$
+bounded in absolute value by one. Here $u^-$
+drops the last digit. Indeed all matched
+terms cancel exactly. The bound follows by
+counting bad or incorrect edges in both
+directions. Each vertex has only polynomially
+many slots and incident comparison requests.
+
+\paragraph{Payments.}
+Give each root one payment bit per coordinate,
+writing $Z_{n,i}$ for the number of ones on
+well-formed level-$n$ roots. For each coordinate
+match the following two sides by the same
+slot convention:
+\begin{itemize}
+\item $a$ slots for each one bit at a root,
+\item $d_{n,i}$ slots for the last digit at a
+level-$n$ root and two additional slots for
+a one bit at a positive-level root.
+\end{itemize}
+An edge to a digit slot preserves level. An
+edge to an additional slot increases it by
+one. No prefix agreement is needed on these
+edges. Thus
+\begin{equation}\label{e:payment}
+              a Z_{n,i}=\sum_n^* d_{n,i}
+                   +2Z_{n+1,i}+O(P_h(n) E_0).
+\end{equation}
+The local output $Z_i$ reads the payment bit
+only at roots testing level zero and is zero
+elsewhere. The local error bit $B$ records
+any failure.
+
+\paragraph{Uniform bound for every supporting direction.}
+Take any price vector $v$ with $\|v\|_1\le1$
+and put $y=\max_{x\in K} v\cdot x$.
+Following the signed clipping in
+\cite[Section 3]{Support}, define
+\[
+          w_n=[a^n(y-v\cdot x_{n-1})]_{[-2,2]} .
+\]
+Here the brackets clip to the displayed interval,
+and $w_0=y$. On a passing prefix through
+digit $n$ we have
+\[
+                        v\cdot d_n+w_{n+1}\le a w_n .
+\]
+Indeed the next unclipped value is at least
+$-2$ by the open cube test, and equals $a$
+times the previous unclipped value minus
+$v\cdot d_n$. The previous value cannot be
+below $-2$, since $|v\cdot d_n|\le a-1$.
+If it is above $2$, the stated inequality
+follows directly from this last digit bound.
+Otherwise clipping the next value only
+decreases it.
+
+By Lemma~\ref{l:run} a nonpassing prefix costs
+a total error of at most $O(P_h(n)E_0)$ in
+the sum of this inequality. Use
+\eqref{e:link} to transport $w_{n+1}$,
+which depends only on the digits through $n$.
+Combining with \eqref{e:payment} for
+$Z_n=(Z_{n,i})_i$ gives
+\[
+     v\cdot Z_n-\sum_n^* w_n
+           \le\frac2a\left(v\cdot Z_{n+1}
+                    -\sum_{n+1}^* w_{n+1}\right)
+                           + O(P_h(n) E_0).
+\]
+
+Iteration sums the polynomial losses against
+$(2/a)^n$ to a polynomial in $1+h$. The end
+term vanishes by boundedness at fixed $\Omega$.
+The discrepancy from reading level zero at
+invalid lists is $O(E_0)$. Hence
+\[
+          C v\cdot\EE Z\le y+M\EE B
+\]
+with a common positive integer $M$ polynomial
+in $1+h$, allowing polynomial dependence on
+$C$. Separation from the sum of $K$ and
+the maximum-norm ball of radius $M\EE B$
+proves \eqref{e:distance}.
+
+\section{Finite models and polynomial bounds}
+
+\begin{proof}[Completion of Theorem~\ref{t:main}]
+For $x\in K$ choose base-$a$ expansions of all
+its coordinates, with all digits $a-1$ for
+the endpoint one. Every prefix passes.
+For a cutoff $L$ take $R_n=R_0/2^n$ roots
+for $0\le n\le L$ using just these respective
+prefixes. By taking $R_0$ sufficiently divisible
+one can use disjoint copies of the exact models
+of Lemma~\ref{l:run} at every level. On level
+$n$ set the fraction of ones in the payment
+bits of coordinate $i$ equal to
+\[
+                  \sum_{j=n}^L a^{n-1-j}d_{j,i}.
+\]
+These fractions lie in $[0,1]$, and divisibility
+may ensure all the counts are integers. Different
+bits need no relation to each other. Thus
+\eqref{e:payment} holds with zero error and
+all the payment matchings exist.
+
+If $P(1+n+h)$ bounds the number of points per
+root in Lemma~\ref{l:run}, take
+\[
+                  C\ge\sum_{n\ge0}2^{-n}P(1+n+h).
+\]
+This is a polynomial requirement independent
+of $L$. Pad to $C R_0$ vertices, using extra
+unused points if needed. Match all level-zero
+slots to the whole space, and all positive-level
+slots to the preceding levels as required.
+Only roots at the top level have incoming
+requests with no source at the next level.
+Permit their coverage condition to fail,
+using an unpaired target symbol counted as
+failure only there. All other partial matchings
+extend independently. Inactive comparison
+flags cause no additional violations. Thus
+$\EE B\le2^{-L}/C$ and $C\EE Z=x_L\to x$.
+
+A polynomial choice of $C$ uses only
+polynomially many additional slot names.
+The address rules and gate checks have
+bounded word lengths, and polynomially many
+readings suffice even if the extra parameter
+string is written into the machine by separate
+states. All Boolean conditions on a state,
+a counter flag or a digit have polynomial
+circuits by explicit case lists. Each comparison
+uses fixed-length words and a bounded number of
+flags. All counting estimates thus have the
+uniformity claimed.
+\end{proof}
+
+\begin{corollary}
+Every Lipschitz convex function on a rational
+box which is uniformly left computably enumerable
+on rational points is a supremum of mean local
+scores on finite actions, with rational coefficients
+affine in the box parameter.
+\end{corollary}
+\begin{proof}
+Use the coefficient body of bounded affine
+minorants in \cite[Section 2]{Support}. The
+construction there gives a computable dense
+sequence of rational strict minorants and the
+original function as the maximum over the
+body. Apply a common rational affine change
+of coordinates to fit the unit cube.
+
+Now use Theorem~\ref{t:main} and subtract from
+each price a penalty of $M B$ times a fixed
+rational upper bound on the $\ell_1$ norm of
+the coefficient direction over the box. The
+distance estimate gives the upper bound and
+the approximating actions give equality.
+\end{proof}
+
+\paragraph{Checks.}
+The companion \path{local_profile_check.py}
+tests the slot identities, signed clipping,
+and local basis calculations on finite examples.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{OK}
+\emph{A two-user interference channel with
+noncomputable capacity}, 15 December 2026,
+\href{https://github.com/devinokeefe/information-theory/tree/main/papers/interference-channel}{devinokeefe/information-theory}.
+\bibitem{BCV} L.~Bowen, M.~Chapman and T.~Vidick,
+\emph{The Aldous--Lyons conjecture II},
+\href{https://arxiv.org/abs/2501.00173}{arXiv:2501.00173}.
+\bibitem{Three} Companion
+\path{../separable/three-tests.tex},
+\emph{A single test for three possibilities}.
+\bibitem{Sort} Companion
+\path{../arithmetic/sorting.tex}.
+\bibitem{Support} Companion
+\path{../arithmetic/support.tex},
+\emph{All local support functions of quantum correlation sets}.
+\end{thebibliography}
+\end{document}

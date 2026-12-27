@@ -1,0 +1,1398 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.95in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,allcolors=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle #1|}
+\newcommand{\eps}{\varepsilon}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\Pa}{A_{\rm pair}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\cost}{\mathcal E}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Csum}{C_{\rm sum}}
+\newcommand{\loss}{\mathcal L}
+\newcommand{\KL}{\mathcal K}
+\newcommand{\Ev}{\mathcal E}
+\title{Noncomputability of the sum capacity with shared Bell pairs\\[2pt]
+\large A deterministic memoryless interference channel}
+\author{Jason Gray mathematics programme}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a finite deterministic channel with three
+senders and three receivers, assisted by an
+arbitrary supply of Bell pairs between the
+senders, the sum capacity can have the Turing
+degree of the halting set. This is the supremum
+of the ordinary sum of rates over all codes,
+with no lower bounds imposed on individual
+rates. Two users send labels noiselessly and
+each supplies one more bit. The third bit
+is passed or erased by a fixed predicate.
+We convert a trace optimization to this
+unconstrained sum using a score in which
+each projection expectation is read three
+times. This cancels first-order errors in the
+selection of labels. A clipping estimate
+makes determinization compatible with the
+entropy bounds. For general alphabet sizes
+the possible fractional parts of these sum
+capacities are exactly the left computably
+enumerable reals in the unit interval below one.
+For arbitrary shared entanglement the same
+predicates have a different boundary. At the
+full rates of the first two users we obtain
+the same third rate. Giving up $\delta$ bits
+each increases it by a sharp multiple of
+$\sqrt{\delta/\log_2(1/\delta)}$. The same
+constant gives a universal asymptotic lower bound
+for every deterministic predicate with an interior
+rate at this corner. Every left computably enumerable
+interior rate can be prescribed with equality in
+the asymptotic.
+\end{abstract}
+
+\section{Resources and results}
+
+In the three-user interference model each
+sender has an independent uniform classical
+message and each receiver sees only its own
+output. The channel is classical and
+memoryless. At block length $n$ each sender
+makes a local measurement depending on its
+message, producing its entire input block.
+Allow any finite number of Bell pairs between
+any pairs of senders, depending on $n$.
+One Bell pair is the state
+$(\ket{00}+\ket{11})/\sqrt2$. Shared randomness
+independent of the messages is allowed.
+There is no communication between the senders
+after distribution of the Bell pairs, no
+feedback and no receiver assistance. Arbitrary
+joint operations on each sender's own shares
+are allowed, including local preprocessing.
+These conventions fix the resource. In
+particular there is no free communication to
+convert the Bell pairs to an arbitrary shared
+state. Our upper bounds use this distinction.
+
+A rate triple in bits per use is achievable
+if approached from below up to vanishing
+errors with probability of any decoding
+mistake tending to zero. We use ordinary
+average error. Write $\Csum$ for the supremum
+of the sum of rates. Use logarithms to base
+two except for $\ln$. A real is left c.e.\
+if it is the limit of a computable increasing
+sequence of rationals, allowing repetitions.
+
+\begin{theorem}\label{t:main}
+For any left c.e.\ $y\in[0,1)$ there is a
+single fixed finite deterministic channel
+with the following properties.
+The first two inputs are $(x,a)$ and $(z,b)$
+with labels on the same power-of-two alphabet
+and with bits $a,b$. The third input $s$
+is one bit. The output is
+\[
+      \begin{cases}
+           (x,z,s)&\text{if }V(x,z,a,b)=1,\\
+           (x,z,\bot)&\text{otherwise}
+      \end{cases}
+\]
+for a deterministic predicate $V$ symmetric
+under exchange of the first two senders.
+There are an integer $h>0$ and a positive $L$ with
+$2^h L$ integral such that
+\[
+                          \Csum=L+y/2^h .
+\]
+In particular every computably enumerable
+Turing degree occurs. The equality still
+holds if arbitrary finite maximally entangled
+pairs are allowed, or if Bell pairs only
+between the first two senders are allowed.
+\end{theorem}
+
+\begin{corollary}\label{c:all}
+Among finite deterministic three-user
+interference channels with the assistance
+above the possible fractional parts of
+$\Csum$ are exactly the left c.e.\ reals
+in $[0,1)$.
+\end{corollary}
+
+The channel form is from \cite{I}, which
+allows arbitrary shared states and identifies
+the rate on the third link when both other
+links are at their maxima. For a sum objective
+the first two senders can give up rate and
+choose the labels in a way that helps the
+third sender. This tradeoff can itself
+produce a strict capacity gain with general
+entanglement \cite{Match}. We use the
+conditional entropy converse of \cite{Match}.
+The main step below is to design $V$ so that
+any improvement of its mean score has to be
+paid in at least the same amount of entropy.
+We do not identify the sum capacity of these
+predicates with arbitrary shared states. Instead
+we obtain a sharp difference between the two
+resource models.
+
+\begin{theorem}\label{t:edge}
+Allow arbitrary initial finite-dimensional
+shared entanglement between the senders, with
+local operations and the same communication
+restrictions. For a deterministic predicate
+as in Theorem~\ref{t:main} write $m$ for the
+label alphabet size. Let $f(\delta)$ be the
+supremal third rate with each of the first two
+rates at least $\log m-\delta$. Write
+$\omega=f(0)$. Whenever $0<\omega<1$,
+\begin{equation}\label{e:sharp}
+ \liminf_{\delta\downarrow0}
+     \frac{f(\delta)-\omega}{\sqrt{\delta/\log(1/\delta)}}
+                 \ \ge\ 2\sqrt{\omega(1-\omega)} .
+\end{equation}
+This inequality requires neither symmetry
+nor binary answers on the first two links.
+For the predicates we construct for
+Theorem~\ref{t:main} one has
+$\omega=L-2\log m+y/2^h\in(0,1)$,
+and the limit exists with equality in
+\eqref{e:sharp}.
+\end{theorem}
+
+In particular these channels have strictly
+larger sum capacity with arbitrary entanglement.
+The constant in \eqref{e:sharp} agrees with
+the matching-bit example of \cite[Section 4]{Match},
+where $\omega=1/2$. The proof below also gives
+sharp examples with noncomputable $\omega$.
+In Section 9 we sharpen both existence statements
+simultaneously. We may prescribe $\omega$ to be
+any left c.e.\ number in $(0,1)$ and get exactly
+$\Csum=2\log m+\omega$ with Bell pairs.
+It uses a separation by ratios of Schmidt
+coefficients which grow with the requested
+accuracy.
+
+\section{A converse in normalized trace}
+
+Let the label alphabet have size $m$.
+A single-use experiment consists of two
+lists of positive matrices $C_{x,a},D_{z,b}$
+of common size with
+\[
+    A_x=C_{x,0}+C_{x,1},\quad B_z=D_{z,0}+D_{z,1},
+     \qquad \sum_x A_x=\sum_z B_z=m I .
+\]
+Use normalized trace $\tau$ and normalized
+Schatten norms throughout. Define
+\begin{align}
+  p(V)&=\frac1{m^2}\sum_{x,z,a,b}
+                 V(x,z,a,b)\,\tau(C_{x,a}D_{z,b}),\notag\\
+  \Delta&=\frac1m\sum_x\tau(A_x\log A_x)
+                 +\frac1m\sum_z\tau(B_z\log B_z).
+                                      \label{e:delta}
+\end{align}
+Use the continuous value zero for $t\log t$
+at zero. Thus $\Delta\ge0$ by convexity.
+
+\begin{lemma}\label{l:code}
+For this channel,
+\[
+       \Csum\le 2\log m+\sup (p(V)-\Delta)
+\]
+over all finite experiments. For a parallel
+product of $k$ such channels with separate
+third bits and separate erasure flags, the
+sum of the corresponding upper bounds applies
+to the product, allowing joint codes.
+Conversely, the rate $2\log m+p(V)$ is
+approachable for any experiment with
+$A_x=B_z=I$. These lower bounds add on
+parallel products.
+\end{lemma}
+\begin{proof}
+Fix shared randomness for success, and
+trace out the third sender. The first two
+senders have a maximally entangled state
+of some dimension $r$ with local mixed
+ancillas in product, which can be absorbed
+in their measurements. This reduction is for
+the first two messages and the distribution
+of flags. The third message is independent
+of those flags by no-signalling, irrespective
+of the third sender's correlations. Therefore
+its mutual information with its own output
+is at most the expected number of unerased
+bits, by conditioning on the flags.
+
+For the first message $M$ and received labels
+$X^n$, use the other sender's share $B$ of
+the maximally entangled state before that
+sender measures. As in \cite[Section 2]{Match},
+\[
+       I(M:X^n)\le I(M:X^n B)=I(M:X^n\mid B)
+           \le H(X^n\mid B)\le\sum_i H(X_i\mid B).
+\]
+The equality uses independence before
+communication. The following inequalities
+use nonnegativity for a classical register
+given quantum side information and strong
+subadditivity. Similarly bound the second
+message. At each coordinate average the
+two measurements over their independent
+messages, retaining only the label and bit
+at that coordinate. Multiply Alice's effects
+and the transposes of Bob's effects by $m$
+to give $C,D$. The probability of a pass
+is $p(V)$ and
+\[
+              H(X_i\mid B)=\log m-
+                              m^{-1}\sum_x\tau(A_x\log A_x)
+\]
+because the unnormalized blocks are
+$A_x^\top/(m r)$ and their sum is $I/r$.
+The same holds for Bob. Summing and applying
+Fano's inequality proves the upper bound.
+For parallel products simply index all
+physical coordinates in these estimates.
+
+For the lower bound use the labels themselves
+as independent uniform input messages. For
+label $x$ or $z$ perform the binary measurement
+$C_{x,a}$ or $D_{z,b}^\top$ respectively
+on a fresh maximally entangled pair at
+each coordinate. Then erasures are independent
+of the third message and independent across
+coordinates with pass probability $p(V)$.
+The ordinary binary erasure code achieves
+the result. To realize the required dimension
+$r$ using Bell pairs alone, group a standard
+basis in dimension $2^s$ into subspaces of
+size $r$ and one remainder. Measure the
+group index locally on both sides, obtaining
+identical indices. The remainder has probability
+less than $r/2^s$. Thus one can approximate any
+of these experiments arbitrarily accurately.
+Independent parallel codes give the last
+assertion.
+\end{proof}
+
+\section{A calibrated polynomial score}
+
+We state the exact interface used from the
+companion constructions. Fix $y$ as in the
+theorem.
+
+\begin{lemma}\label{l:input}
+There exist a power of two $n$, dyadic rational
+coefficients $c_i$, finitely many real affine
+rows $r(P)=a_0 I+\sum_i a_i P_i$ with integer
+coefficients, and conflicts $(i,j)$, on a
+list $P_1,\ldots,P_n$ of projections, such
+that for all finite matrix assignments
+\begin{align}
+  \sum_i c_i\tau(P_i)&\le y+C\mathcal E(P),\label{e:input}\\
+  \mathcal E(P)&=\sum_r\|r(P)\|_2^2+
+                   \sum_{(i,j)}\tau(P_iP_j).\notag
+\end{align}
+There are finite matrix assignments tending
+to equality with $\mathcal E(P)\to0$.
+Moreover for $S\ge0$ with $\Tr S^2=1$,
+\begin{align}
+  \sum_i c_i\Tr(S^2 P_i)&\le y+C\mathcal E_S(P),\notag\\
+  \mathcal E_S(P)&=\sum_i\|[S,P_i]\|_{\HS}^2+
+    \sum_r\|r(P)S\|_{\HS}^2+
+    \sum_{(i,j)}\big(\|P_iP_j S\|_{\HS}^2
+                  +\|P_jP_i S\|_{\HS}^2\big).\label{e:w}
+\end{align}
+Here $\Tr$ is ordinary trace, $\HS$ the
+corresponding Hilbert--Schmidt norm.
+\end{lemma}
+
+\begin{proof}
+For $y=0$ the zero score suffices. For $y>0$
+use the weighted polynomial system through
+Section 5 of \cite{Left}. For rational $y$ take
+its expansion not eventually zero as in Section 6
+there, so each required prefix passes the strict
+comparison. Its reward, a linear combination of
+projection expectations, is bounded by $y$
+plus a fixed constant times the squared defects
+(including commutator errors),
+and tracial matrix witnesses approach $y$ as
+the defects tend to zero. The reward coefficients
+may be taken dyadic. In the notation of that
+paper $a$ is a power of two, $\lambda=4/a$,
+$\ell=2T_0$ integral, and every coefficient of
+the correction in the display labeled
+$\mathcal G$ in Section 5 is dyadic. To turn each
+difference of expectations into a projection
+formula one uses \cite[Lemma on scalar decompositions,
+Section 4]{One}, whose coefficients are integers
+when the bound on the interval is an integer.
+
+
+Apply \cite[Section 5.1]{One} up to the affine
+projection equations, including conflicts
+in both orders as necessary. The input errors
+are controlled linearly by the new errors in
+weighted $2$-norm, and the new projection reward
+has quadratic expectation error. That construction
+reads each old projection by half the sum of
+six projection expectations, preserving dyadic
+coefficients. Specialize the bound to the
+normalized trace for \eqref{e:input}. The
+reverse direction there
+gives the limiting matrix witnesses. Clear
+row denominators, absorb constants into $C$
+and add unused variables for padding. For the
+conflicts use $\|P_iP_j\|_2^2=\tau(P_iP_j)$.
+
+\end{proof}
+
+Let $\widehat C_i,\widehat D_i$ denote the
+average yes matrices on every copy of base label
+$i$, in notation to be made precise below.
+We will use the score
+\begin{align}
+   \mathcal B(C,D)={}&
+       \sum_i c_i\tau\big(\widehat C_i+
+                 \widehat D_i-\widehat C_i\widehat D_i\big)
+                           -k\mathcal L(C,D),\label{e:B}\\
+   \mathcal L(C,D)={}&
+       \sum_r\tau(r(\widehat C)r(\widehat D))
+       +\tfrac12\sum_{(i,j)}\tau(\widehat C_i\widehat D_j
+                          +\widehat C_j\widehat D_i).\notag
+\end{align}
+Here $k$ will be a sufficiently large integer.
+We use all three terms in the first line to
+read each projection. Their sum keeps the
+correct value on matching projections and
+cancels the leading change inside their ranges.
+
+
+\section{Recovering projections despite label selection}
+
+Make $r$ copies of each of the $n$ base labels
+and use $m=nr$. Write $x=(i,u)$, $z=(j,v)$
+with $u,v$ in $\Z/r\Z$. All copy averages
+are uniform and independent unless specified.
+Use bars for these averages, for example
+\[
+    \bar C_{ia}=\EE_u C_{iu,a},\qquad
+    \widehat C_i=\bar C_{i1},\qquad
+    \bar A_i=\EE_u A_{iu}\le nI ,
+\]
+and similarly for $D,B$. Put
+\[
+  d=\frac1{n^2}\sum_i\sum_{a\ne b}
+                 \tau(\bar C_{ia}\bar D_{ib}),\qquad
+  \eta=d+\Delta.
+\]
+Here $d$ counts disagreement when the base
+labels match, with no requirement on the
+copies. All constants below can depend on the
+fixed system of Lemma~\ref{l:input}. None depend
+on the matrix dimension or the number of copies.
+
+\begin{lemma}\label{l:recover}
+For some fixed integer $k$ and a fixed constant
+$C'$ the score in \eqref{e:B} satisfies
+\[
+                         \mathcal B(C,D)\le y+C'\eta .
+\]
+With $d=\Delta=0$ there are experiments constant
+on all copies of a label with score tending
+to $y$, for every $r$.
+\end{lemma}
+\begin{proof}
+Use the function $g(t)=t\ln t-t+1$ on
+$[0,\infty)$, with the continuous extension.
+Then
+\begin{align}
+  g(t)&\ge(\sqrt t-1)^2,\notag\\
+  (\ln2)\Delta&=\EE_x\tau g(A_x)+\EE_z\tau g(B_z).
+                                                \label{e:g}
+\end{align}
+In particular at each fixed base label the
+mean squared distance from $\sqrt A$ or
+$\sqrt B$ to $I$ in trace $2$-norm is
+$O_n(\Delta)$.
+
+Choose binary effects $E_{x,a},F_{z,b}$
+summing to $I$ at each label, with
+\[
+    C_{x,a}=\sqrt{A_x} E_{x,a}\sqrt{A_x},\qquad
+    D_{z,b}=\sqrt{B_z} F_{z,b}\sqrt{B_z}.
+\]
+For instance invert on the supports and fill
+in on the kernels. Write
+$X_{x,a}=\sqrt{A_x}\sqrt{E_{x,a}}$ and
+$Y_{z,b}=\sqrt{B_z}\sqrt{F_{z,b}}$. Suppress
+the indices in products. Then
+$\tau(CD)=\|X^*Y\|_2^2$. For each choice
+of $i,j,a,b$,
+\begin{equation}\label{e:pair}
+  \EE_{u,v}\|X^*Y-\sqrt E\sqrt F\|_2^2
+                         =O_n(\Delta).
+\end{equation}
+Indeed, after removing the exterior contractions,
+split $\sqrt A\sqrt B-I$ as
+$(\sqrt A-I)\sqrt B+(\sqrt B-I)$. For the
+first term take the $v$ average of the squared
+norm and use $\bar B_j\le nI$. Then apply
+\eqref{e:g}.
+
+For $i=j$ this bounds the disagreement of
+the normalized binary effects by $O_n(\eta)$,
+by the squared triangle inequality. Thus
+for $U=\bar E_{i1}, V=\bar F_{i1}$,
+\[
+    O_n(\eta)\ \ge\ \tau(U(I-V)+(I-U)V)
+      = \|U-V\|_2^2+\tau(U-U^2)+\tau(V-V^2).
+\]
+Choose $P_i=1_{[1/2,1]}(U)$ and set
+$P_{i1}=P_i$, $P_{i0}=I-P_i$. The expression
+on the right for $(U,P_i)$ is at most
+$2\tau(U-U^2)$ by scalar calculus. It is
+$O_n(\eta)$ also for $(V,P_i)$ by the triangle
+inequality. Since $\sqrt E\ge E$ this gives
+\begin{equation}\label{e:factor}
+  \EE_u\|\sqrt{E_{iu,a}}-P_{ia}\|_2^2
+          +\EE_u\|X_{iu,a}-P_{ia}\|_2^2=O_n(\eta),
+\end{equation}
+using \eqref{e:g} for the second term. The
+same holds on the other side. These bounds
+are on the individual factors even though
+$\|A_x\|_{\op}$ itself need not be bounded
+uniformly in $r$.
+
+For $P=P_{ia}$ we now have
+\begin{equation}\label{e:mean}
+        \tau((I-P)\bar C_{ia})
+            +\|\bar C_{ia}-P\|_2^2=O_n(\eta).
+\end{equation}
+The first term is the mean of $\|(I-P)X\|_2^2$.
+For the second expand
+$XX^*-P=(X-P)X^*+P(X-P)^*$, and use
+\[
+  \|\EE_u (X-P)X^*\|_2^2
+     \le \|\EE_u XX^*\|_{\op}\,\EE_u\|X-P\|_2^2 .
+\]
+This follows by multiplying the two block
+rows, the second adjointed, with entries
+divided by $\sqrt r$. Use $\bar C_{ia}\le nI$.
+The bounds for $\bar D$ follow in the same way.
+
+Expand the reward in \eqref{e:B} about $P_i$.
+Each linear term has the form
+$\tau((I-P_i)(\widehat C_i-P_i))$ or its
+counterpart with $\widehat D_i$ and hence
+is $O_n(\eta)$ by \eqref{e:mean}. Each product
+of two errors costs $O_n(\eta)$ by trace
+Cauchy--Schwarz. For every fixed affine row
+the same expansion and the squared two-term
+inequality give
+\[
+  \tau(r(\widehat C)r(\widehat D))\ge
+          \tfrac12\|r(P)\|_2^2-O(\eta).
+\]
+For conflicts one also has
+\[
+      \tau(\widehat C_i\widehat D_j)\ge
+                   \tfrac12\tau(P_iP_j)-O_n(\eta).
+\]
+Indeed \eqref{e:pair} and \eqref{e:factor} imply
+$\EE_{u,v}\|X_{iu,1}^*Y_{jv,1}-P_iP_j\|_2^2
+=O_n(\eta)$ using contractivity of $\sqrt E$
+and $\sqrt F$. Choose $k\ge2C$ in the score,
+where $C$ is from \eqref{e:input}, and combine.
+Finally take the two lists of binary measurements
+equal to the projections and complements of the
+approximating witnesses of Lemma~\ref{l:input},
+repeating each list on every copy.
+\end{proof}
+
+\section{Determinization with no loss at the top}
+
+Write
+\[
+       \mathcal B(C,D)=\sum_{i,j,a,b}
+                   l_{ijab}\,\tau(\bar C_{ia}\bar D_{jb}).
+\]
+Take symmetric dyadic coefficients, using
+$\sum_{ia}\bar C_{ia}=\sum_{jb}\bar D_{jb}=nI$
+to represent each absent label by uniform
+averaging of the sum over its two answers. This is
+where it helps to pad $n$ to a power of two.
+Choose an integer $K>\max |l_{ijab}|$ and set
+$H_{ijab}=K-l_{ijab}$. For a sufficiently small
+$\lambda=2^{-s}$ take $r$ a power of two large
+enough that all $r\lambda H_{ijab}$ are integers
+in $[1,r]$.
+
+Define $V$ by erasing always on $i=j$, $a\ne b$.
+On any other type $(i,j,a,b)$ erase exactly when
+\[
+                 (u+v)\bmod r< r\lambda H_{ijab}.
+\]
+This is symmetric and regular in each coordinate.
+Write $V_0$ for the fractional rule erasing
+with probability $\lambda H_{ijab}$ on those
+other types, still erasing always on disagreement
+at matching labels. Thus
+\begin{align}
+ p(V_0)
+   &= 1-d-\frac\lambda{n^2}
+          \sum_{\rm other}H_{ijab}
+                         \tau(\bar C_{ia}\bar D_{jb})\notag\\
+   &\le 1-\lambda K+\frac{\lambda}{n^2}
+             \mathcal B(C,D)-d+\lambda(\max H_{ijab})d .
+                                                       \label{e:frac}
+\end{align}
+Equality holds here when $d=0$.
+
+\begin{lemma}\label{l:clip}
+For each $Z\ge e^2$ there is a constant
+$C_Z$ independent of $r,\lambda$ and the matrix
+dimension such that
+\[
+  |p(V)-p(V_0)|\le C_Z\lambda\eta+
+                                   \frac{C_0}{\ln Z}\Delta
+\]
+with an absolute $C_0$.
+\end{lemma}
+\begin{proof}
+For a fixed label $x$ write
+$Q=1_{[0,Z]}(A_x)$ and clip each $C=C_{x,a}$
+to $C'=QCQ$. Use the same clipping on the
+other side by $B_z$. For an individual $C$,
+\[
+ \|(I-Q) C Q\|_1\le
+        \sqrt{\tau((I-Q)C)\,Z\tau(I-Q)} .
+\]
+In fact the off-diagonal block of the positive
+matrix factors through the square roots of
+the diagonal blocks with a contraction between
+them. This follows by writing $C$ as
+$\sqrt C\sqrt C$ and using polar decomposition.
+The block on $Q$ has norm at most $Z$, and
+the contraction from $Q$ to $I-Q$ has squared
+trace $2$-norm at most $\tau(I-Q)$. Use trace
+Cauchy--Schwarz. Since $Z\tau(I-Q)\le\tau((I-Q)A_x)$
+we get
+\[
+   \sum_a\|C_{x,a}-C'_{x,a}\|_1
+       \le 5\tau((I-Q)A_x)
+       \le \frac{10}{\ln Z}\tau g(A_x).
+\]
+When clipping one side at a time the other
+side has total mean at most $I$, including
+after clipping since $\sum_a C'_{x,a}=Q A_x Q\le A_x$.
+Consequently for any predicate with entries
+in $[0,1]$ the change of $p$ is bounded by the
+sum of these mean trace norm costs for the two
+parties. Indeed, at each fixed input and answer
+on the side being changed, the corresponding
+weighted mean on the opposite side lies between
+zero and $I$. This proves the term with $C_0$
+for both replacements by \eqref{e:g}.
+
+At each fixed base label and answer the clipped
+matrices satisfy
+\[
+            \EE_u\|C'_{iu,a}-P_{ia}\|_2^2=O_{n,Z}(\eta)
+\]
+and similarly for $D'$. To see this use
+$C'=QXX^*Q$. The mean squared distance
+between $QX$ and $P_{ia}$ is $O_n(\eta)$ by
+\eqref{e:factor} and the tail estimate just
+proved. Now $\|QX\|_{\op}\le\sqrt Z$.
+
+On each of the other types, compare the uniform
+mean of $\tau(C'D')$ over erased copy pairs to
+its uniform mean over all pairs. The former
+has uniform marginals by regularity. Thus in
+expanding about $P_{ia},P_{jb}$ the constant
+and both linear terms cancel. Each mean of
+the remaining product of deviations is
+$O_{n,Z}(\eta)$ by Cauchy--Schwarz and the same
+uniform marginals. The difference in $p$ on this
+type carries weight $\lambda H_{ijab}/n^2$.
+Sum over the types.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+First take $Z$ large with $C_0/\ln Z<1/4$.
+Then take $\lambda$ small enough, using
+Lemmas~\ref{l:recover} and \ref{l:clip} and
+\eqref{e:frac}, to get
+\[
+        p(V)-\Delta\le 1-\lambda K+\frac\lambda{n^2}y
+                                          -\tfrac12\eta .
+\]
+Choose $r$ for integrality afterwards.
+Experiments constant across copies with
+$d=\Delta=0$ from Lemma~\ref{l:recover} approach
+the bound with no loss. Apply Lemma~\ref{l:code}
+and take
+\[
+               L=2\log m+1-\lambda K,\qquad
+               h=s+2\log n.
+\]
+Increase $s$ beforehand if necessary to ensure
+$L>0$. Both $m,n$ are powers of two. Every
+computably enumerable Turing degree is realized
+by taking $y=\sum_{j\in W}4^{-j-1}$ for a
+computably enumerable set $W$ in that degree.
+The digits here can be read from arbitrarily
+accurate approximations by the uniform gap
+after each fixed prefix.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{c:all}]
+Group $2^h$ parallel copies as a single larger
+three-user channel. The product bounds of
+Lemma~\ref{l:code} give sum capacity exactly
+$2^h L+y$.
+
+For the reverse inclusion, follow the block
+argument of \cite[Section 4]{I}. For any fixed
+finite channel the sum capacity equals the
+supremum of
+\[
+                   \frac1b\sum_{i=1}^3 I(U_i:Y_i)
+\]
+over block lengths $b$, arbitrary independent
+uniform finite input messages $U_i$, Bell-pair
+supplies and local encoders producing the block
+outputs $Y_i$ through the channel. Shared
+randomness is unnecessary by fixing a seed for
+success. Fano gives the upper bound. For the
+lower bound use fresh resources for repeated
+blocks and independent classical random codebooks
+on the message alphabets. For each receiver,
+averaging over the other codebooks and messages
+leaves an ordinary memoryless channel on block
+symbols. The classical random coding theorem
+gives vanishing average error below each
+positive mutual information, using singleton
+codebooks as needed. Fix the codebooks for the
+sum of the errors. Enumeration of algebraic
+measurements suffices by real closed fields
+and continuity. The mutual informations are
+computable for these measurements, giving left
+c.e.\ sum capacity. Subtract its integer part,
+which is a fixed integer for each channel.
+\end{proof}
+
+
+\section{The gain available to every predicate}
+
+For the rest of the paper allow arbitrary
+shared states. Use Theorem 2.1 of \cite{Match}.
+An experiment consists of a finite bipartite
+pure state and one local measurement on each
+side with outcomes $(x,a),(z,b)$, including
+the labels in the measurements. Then the
+region is the closure of the boxes whose
+three sides have lengths
+\[
+          H(X\mid B),\qquad H(Z\mid A),\qquad
+          p=\Pr(V=1).
+\]
+Here each conditioning register is the other
+half of the state before measurement. By
+\cite{I} the value $\omega$ is the ordinary
+tensor game supremum for independent uniform
+labels given as questions. This also follows
+from the normalization estimate below. These
+facts use the same resource conventions as in
+Theorem~\ref{t:edge}.
+
+Take any finite strategy for this ordinary
+game with success $w\in(0,1)$, using local
+effects $E_{x,a},F_{z,b}$ and a pure state.
+Apply on Alice's side the isometry
+\[
+    \xi\longmapsto m^{-1/2}\sum_{x,a}
+                 \ket{x,a}\otimes\sqrt{E_{x,a}}\,\xi
+\]
+and similarly on Bob's side. Write $\phi$
+for the resulting state and $W$ for the
+projection selecting the passing joint outcomes
+on the two new registers. With $t>0$ small,
+use the shared vector
+\[
+  \phi_t=\frac{(I+t(W-wI))\phi}
+                  {\sqrt{1+t^2 w(1-w)}}
+\]
+and read the two registers. Its pass
+probability is
+\[
+                  w+2t w(1-w)+O(t^2).
+\]
+
+To bound the loss of the first rate, pinch
+Alice's side of this new vector state by
+the two projections onto the isometry range
+and its orthogonal complement. The latter
+has mass $\alpha\le t^2 w(1-w)$. After
+reading just the label $X$, let $\rho_{XB}$
+denote the original unpinched output and
+$\sigma_{XB}$ the pinched one. The latter
+is a mixture of a uniform product on the
+first branch and a state $\theta_{XB}$ of
+weight $\alpha$ on the second. In particular
+\[
+      \sigma_{XB}\le (I/m)\otimes
+                        (\rho_B+m\alpha\theta_B),
+\]
+since the pinching preserves the marginal
+and $\theta_{XB}\le I\otimes\theta_B$ for
+classical $X$. Data processing from the pure
+and pinched vector states gives
+$D(\rho_{XB}\Vert\sigma_{XB})\le h_2(\alpha)$
+where $h_2$ is binary entropy. By operator
+monotonicity of the logarithm and the
+minimizing property of the marginal in
+relative entropy,
+\[
+      \log m-H(X\mid B)\le h_2(\alpha)+
+                                       \log(1+m\alpha).
+\]
+Use restriction to supports or continuity
+at zero. The same bound holds on the other
+side. All constants are independent of the
+dimension.
+
+Let $\delta\downarrow0$, take
+$w=\omega+O(\delta)$ by approximation,
+and put
+\[
+         t=(1-\eps)\sqrt{\frac{\delta}
+                    {\omega(1-\omega)\log(1/\delta)}}
+\]
+for fixed $0<\eps<1$. Both losses are at
+most $\delta$ for all sufficiently small
+$\delta$. Letting $\eps$ decrease to zero
+proves \eqref{e:sharp}.
+
+\section{Which Schmidt coefficients can give a leading term?}
+
+We give a normalized expansion for an arbitrary
+experiment. All logarithms in the estimates
+of this section are to base two. Use ordinary
+trace and the Hilbert--Schmidt norm, indicated
+by $\Tr$ and $\|\cdot\|_{\HS}$. Write $S>0$
+for the diagonal matrix of Schmidt coefficients
+on the joint support, with $\Tr S^2=1$. Use
+the same labels $C_{x,a},D_{z,b},A_x,B_z$
+as in Section 2, scaling the effects by $m$
+and transposing the second side. This time put
+\[
+      U_x=(S A_x S)^{1/2}=S+H_x,\qquad
+      V_z=(S B_z S)^{1/2}=S+J_z.
+\]
+The notation $V_z$ here denotes a matrix,
+distinct from the predicate $V$. Then
+$\EE_x U_x^2=\EE_z V_z^2=S^2$. Suppose both
+rate losses are at most $\delta$. The entropy
+formula for a direct sum of positive blocks gives
+\begin{equation}\label{e:ent}
+  \EE_x\Tr U_x^2(\log U_x^2-\log S^2)\le\delta,
+  \qquad
+  \EE_z\Tr V_z^2(\log V_z^2-\log S^2)\le\delta.
+\end{equation}
+
+\begin{lemma}\label{l:far}
+Let $L_0=\log(1/\delta)$ and set
+$M=\delta^{-1/2}/L_0$. Write $H_x^>$ for
+the entries of $H_x$ in positions $(i,j)$
+where $s_i>M s_j$, zero elsewhere, with
+$s_i$ the diagonal of $S$. Uniformly in
+the dimension,
+\[
+ \EE_x\|H_x\|_{\HS}^2=O(\delta),\qquad
+ \EE_x\|H_x^>\|_{\HS}^2\le
+                             (1+o(1))\delta/L_0
+\]
+as $\delta\downarrow0$. The same holds
+for the other side.
+\end{lemma}
+\begin{proof}
+Fix $x$ and use eigenvectors $v_a$ of $U_x$
+with eigenvalues $t_a$, and $e_j$ of $S$.
+The mean over $x$ of
+\[
+       \sum_{a,j}|\langle v_a,e_j\rangle|^2
+          \frac{t_a^2\ln(t_a^2/s_j^2)-t_a^2+s_j^2}{\ln2}
+\]
+is the first left side in \eqref{e:ent}.
+The numerator is at least $(t_a-s_j)^2$
+by \eqref{e:g}, giving the first assertion.
+Group columns with $d\le s_j<2d$, $d$ dyadic.
+Split each output $H_x e_j$ by the spectral
+projections of $U_x$ at $t_a\ge 2M'd$ and
+$t_a<2M'd$, where $M'=M/L_0$. For the high part the
+mean squared Hilbert--Schmidt norm is at
+most $\delta/(2\log M'-1/\ln 2)$ by the
+same display, using $t_a/s_j\ge M'$ there. Projecting each column onto
+$s_i>M s_j$ only decreases this bound.
+
+For precision we estimate the low part after
+the column projections. The low-part matrix on these columns has
+operator norm at most $2(M'+1)d$, by its
+form $1_{\{U_x<2M'd\}}(U_x-S)1_{\{d\le S<2d\}}$.
+The final column projections may be enlarged
+to $1_{\{S>Md\}}$. Hence the sum of squares
+over these columns is bounded by
+\[
+     4(M'+1)^2 d^2
+              \sum_{i,a:\ s_i>Md,\ t_a<2M'd}
+                         |\langle e_i,v_a\rangle|^2 .
+\]
+Summing in $d$, the coefficient for any
+fixed pair is at most
+$O((M'/M)^2)(s_i-t_a)^2$ by the geometric
+sum and $t_a<2M's_i/M$. Its average therefore
+contributes $O(\delta/L_0^2)$. The triangle
+inequality in mean square completes the proof,
+since $2\log M'=L_0-O(\log L_0)$.
+\end{proof}
+
+
+Use projections $P_{xa},Q_{zb}$ forming
+measurements for each fixed label, with zero
+padding on $S,U,V,H,J$ if needed, so that
+\begin{align}
+  T_{xz}&= U_x S^{-1} V_z,\notag\\
+  p&=\EE_{x,z}\sum_{a,b}V(x,z,a,b)
+                    \|P_{xa}T_{xz} Q_{zb}\|_{\HS}^2 .
+                                                     \label{e:T}
+\end{align}
+Use inverse zero on the padding. To see the
+formula, first factor
+$C_{x,a}=\sqrt{A_x}E_{x,a}\sqrt{A_x}$ and
+$D_{z,b}=\sqrt{B_z}F_{z,b}\sqrt{B_z}$ as
+before. Up to the label factors the probability
+is
+$\|\sqrt E\sqrt A S\sqrt B\sqrt F\|_{\HS}^2$.
+Take polar decompositions
+$\sqrt A S=W U_x$ and $S\sqrt B=V_z Z$
+with unitaries $W,Z$. This gives rotated
+effects $W^*E W,Z F Z^*$ on the two sides
+of $T_{xz}$. Dilate these to projective
+measurements simultaneously, separately
+for each label on a common extension.
+For instance each POVM is a compression of
+a projective measurement by the isometry
+with components given by the square roots
+of the effects, followed by identification
+of the original space with its range. Only
+one effect from either side enters a squared
+norm after using idempotence.
+
+Write $q$ for the same expression as $p$ with
+$T_{xz}$ replaced by $S$, hence the ordinary
+game score. For orientation note that
+\[
+         T_{xz}-S=H_xS^{-1}V_z+J_z,\qquad
+        \EE_{x,z}\|T_{xz}-S\|_{\HS}^2=O(\delta),
+\]
+since $\EE_z V_z^2=S^2$. This already proves
+$p=q+O(\sqrt\delta)$, identifying $f(0)$
+without any dimension bounds.
+
+\begin{lemma}\label{l:first}
+Define
+\[
+      K_{xz}=\sum_{a,b}V(x,z,a,b)P_{xa}S Q_{zb},
+      \quad
+      \Gamma=\sum_{x,a}\|[P_{xa},S]\|_{\HS}^2
+                      +\sum_{z,b}\|[Q_{zb},S]\|_{\HS}^2 .
+\]
+For fixed alphabets and $\delta\downarrow0$
+one has
+\begin{align}
+ p\le q
+   &+2\Re\EE_{x,z}\Tr K_{xz}^*(H_x+J_z)
+                 +O(\sqrt{\Gamma\delta})\notag\\
+   &+\left(2\sqrt{q(1-q)}+o(1)\right)\sqrt{\delta/L_0}.
+                                                   \label{e:first}
+\end{align}
+All estimates are dimension independent.
+\end{lemma}
+\begin{proof}
+Subtract the constant $q$ from the predicate
+entries. This leaves $p-q$ unchanged since
+$\EE_{x,z}\|T_{xz}\|_{\HS}^2=1$. The corresponding
+matrix becomes $N_{xz}=K_{xz}-qS$ and has
+\[
+              \EE_{x,z}\|N_{xz}\|_{\HS}^2=q(1-q)
+\]
+by orthogonality and the Boolean predicate.
+The quadratic terms in $T_{xz}-S$ cost $O(\delta)$.
+The linear term pairs $N_{xz}$ against
+\[
+     H_x+J_z+(H_x-H_x^>)S^{-1}J_z
+                      +H_x^>S^{-1} V_z-H_x^>.
+\]
+For the first two summands we can restore
+$K_{xz}$ at cost $O(\delta)$ since, for
+example, $2\EE_x\Tr(S H_x)=-\EE_x\Tr H_x^2$.
+For the summand with $H_x^> S^{-1}V_z$ use
+\[
+       \EE_{x,z}\|H_x^> S^{-1}V_z\|_{\HS}^2
+                         =\EE_x\|H_x^>\|_{\HS}^2 .
+\]
+Cauchy--Schwarz and Lemma~\ref{l:far} give
+exactly the final term of \eqref{e:first},
+including the factor two.
+
+For the summand with $H_x-H_x^>$ commute
+$S$ in $N_{xz}^*$ to the right, writing
+$N_{xz}^*=W_{xz} S+O_{\HS}(\sqrt\Gamma)$
+with $W_{xz}$ bounded in operator norm
+by a constant depending only on the alphabets.
+The error costs $O(\sqrt{\Gamma\delta})$,
+since $\|S^{-1}J_z\|_{\op}\le\sqrt m+1$
+by $V_z^2\le m S^2$ on the original support.
+For the term with $H_x-H_x^>$ use
+\[
+ \|S(H_x-H_x^>)S^{-1}\|_{\HS}
+                         \le M\|H_x\|_{\HS}.
+\]
+Its cost is $O(M\delta)=O(\sqrt\delta/L_0)$.
+Finally in the term with $-H_x^>$ alone,
+commute $S$ in $N_{xz}^*$ to the left
+with the same error.
+The relevant entries $(j,i)$ of $S W_{xz}$
+then have $s_j<s_i/M$ and together have
+Hilbert--Schmidt norm at most
+$M^{-1}\|W_{xz} S\|_{\HS}$. This gives
+$O(\sqrt\delta/M)$, completing the estimate.
+\end{proof}
+
+
+\section{Sharpness at the calibrated predicates}
+
+Use the predicate from Section 5 with $k$
+increased if needed before choosing $K$,
+and $\lambda$ taken sufficiently small before
+fixing $r$. We establish a uniform estimate
+at the normalized game $q$. Use independent
+uniform representative copies for each base
+label on each side. Write $P_i,Q_j$ for
+the resulting yes projections and put
+\[
+     D=\frac1{n^2}\sum_i\EE\|P_i S-S Q_i\|_{\HS}^2,
+     \qquad
+     F=\EE(\mathcal E_S(P)+\mathcal E_S(Q)).
+\]
+The first quantity is exactly the total
+disagreement on matching base labels in
+the normalized game. We keep explicit track
+of which estimates may depend on the final
+number $r$ of copies.
+
+\begin{lemma}\label{l:stability}
+For some fixed $\gamma>0$ and
+$\omega_0=1-\lambda K+\lambda y/n^2$,
+\begin{align}
+   q&\le\omega_0-\gamma(D+F),\label{e:qbound}\\
+   \Gamma&=O_m(D),\qquad
+   |\Re\EE_{x,z}\Tr K_{xz}^*(H_x+J_z)|
+        =O_m\big(\sqrt{(D+F)\delta}+\delta\big).
+                                                     \label{e:cancel}
+\end{align}
+The constants in the second line may depend
+on the whole fixed predicate.
+\end{lemma}
+\begin{proof}
+For two projections $P,Q$ the disagreement
+on $S$ is $\|PS-SQ\|_{\HS}^2$. Also
+\[
+       \|[P,S]\|_{\HS}^2,\ \|[Q,S]\|_{\HS}^2
+                 \ \le\ 2\|PS-SQ\|_{\HS}^2
+\]
+by the entrywise comparison of
+\cite[Section 5.2]{One}. This proves the
+commutator bound, and shows that in a fixed
+class any two copies on either side differ,
+after multiplication on either side by $S$,
+by $O_m(\sqrt D)$ in Hilbert--Schmidt norm.
+Indeed compare both to one common opposite
+copy and use adjoints.
+
+\paragraph{The normalized score.}
+In this paragraph use constants independent
+of $r$. Evaluate the expression \eqref{e:B}
+in the normalized game, with $P_i$ on the
+first and $Q_i$ on the second side and averaging
+over representatives. Thus a product contributes
+$\Tr P_i S Q_j S$ and each marginal uses $S^2$.
+Call this value $\mathcal B_q$. For each choice
+of representatives the reward expression for
+variable $i$ equals
+\[
+       \tfrac12\big(\Tr S^2(P_i+Q_i)+
+                                \|P_i S-S Q_i\|_{\HS}^2\big).
+\]
+By \eqref{e:w} the whole reward is therefore
+at most $y+O(F+D)$. The row and conflict
+penalty satisfies
+\[
+               \mathcal L_q\ge c F-C D
+\]
+for fixed $c>0,C<\infty$. This is the projection
+comparison in \cite[Section 5.2]{One}, averaged
+over the representatives. Explicitly, twice
+a row score equals the sum of the squared norms
+of $r(P)S,Sr(Q)$ minus the squared norm of their
+difference, which costs $O(D)$ on average.
+For a conflict, the score is the average of
+$\|P_i S Q_j\|_{\HS}^2$ and $\|P_j S Q_i\|_{\HS}^2$.
+By replacing $S Q_j$ with $P_j S$, or $P_i S$
+with $S Q_i$, and using both orders, these
+bound all four required conflict squares up
+to a constant and $O(D)$ on average. The
+commutator contributions to $F$ are $O(D)$
+by the same entrywise comparison. Take $k$
+large enough for
+$\mathcal B_q\le y-F+C'D$ with $C'$ independent
+of $r$.
+
+The fractional rule obeys \eqref{e:frac} with
+$d$ replaced by $D$ and score $\mathcal B_q$.
+For the deterministic rule the change is
+$O(\lambda D)$, still independently of $r$.
+In fact the normalized edge averages are
+inner products of $P_{xa}S$ and $S Q_{zb}$.
+The mean squared deviation of each from its
+class mean is $O(D)$ by comparing to an
+independent opposite copy at the same base
+label, including for complements. Regularity
+cancels the linear terms as before. Taking
+$\lambda$ small proves \eqref{e:qbound}.
+
+\paragraph{The first variation.}
+Now all constants may depend on the fixed
+alphabet. For each entry $P_{xa}S Q_{zb}$
+in $K_{xz}$ we may replace either projection
+by any representative in its class, for the
+same answer, at Hilbert--Schmidt cost
+$O_m(\sqrt D)$. In pairing with $H_x,J_z$
+this costs $O_m(\sqrt{D\delta})$. Thus the
+regular edge means in this pairing can be
+replaced by the fractional means. Indeed for
+$H_x$ replace just the projection on the other
+side and use the exact row degree. Use column
+degrees for $J_z$. The matching-label
+disagreement terms, including the corrections
+from the fractional coefficients, contribute
+$O_m(\sqrt{D\delta})$ since for them
+$\|P_{xa} S Q_{zb}\|_{\HS}=O_m(\sqrt D)$.
+The constant contribution is $O(\delta)$ as
+in Lemma~\ref{l:first}. It remains to bound
+the contribution from the coefficients
+$l_{ijab}$ alone.
+
+We may average over independent representatives
+after replacing both sides. In the $H_x$
+pairing use the class means $\bar H_i$.
+A dummy constant label in a row, or in a
+marginal term, stands for summing both
+answers at a uniformly random base label.
+It therefore contributes $I$ in place of
+its projection and $\EE_x H_x$ instead of
+a class mean on the first side. For the
+reward of variable $i$ the derivative from
+the first marginal and the product accordingly
+pairs
+\[
+                  P_i S-P_i S Q_i
+                      \quad\text{with }\bar H_i .
+\]
+This difference has norm $O_m(\sqrt D)$.
+The second marginal pairs $S Q_i$ with
+$\EE_x H_x$ and contributes $O(\delta)$
+in real part by
+$S\EE_x H_x+(\EE_x H_x)S=-\EE_x H_x^2$.
+These statements use the marginal expansion
+with uniform dummy label fixed in Section 5.
+For a row, summing over the second label
+and answer leaves terms of the form
+$P_i S r(Q)$, or $S r(Q)$, whose mean squared
+norms are bounded by $F$. Conflict terms have
+the form $P_i S Q_j$, with squared norms
+$O(D+F)$ on average by the same replacement
+used for the normalized score. All these
+pairings have the required bound by
+Cauchy--Schwarz. The $J_z$ terms follow by
+exchange of the two sides. This proves
+\eqref{e:cancel}.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{t:edge}]
+The tracial witnesses approach $\omega_0$
+in ordinary games. Hence $\omega=\omega_0$
+by \eqref{e:qbound}. It is strictly between
+zero and one, taking $K$ larger than one
+and $\lambda$ sufficiently small. Combine
+\eqref{e:first} and \eqref{e:cancel}, absorbing
+the terms in $\sqrt{(D+F)\delta}$ by
+$\gamma(D+F)$ at cost $O_m(\delta)$.
+For sequences with $p\ge\omega-o(1)$ the
+bound $p=q+O(\sqrt\delta)$ forces $q\to\omega$.
+Consequently
+\[
+          p\le \omega+
+        (2\sqrt{\omega(1-\omega)}+o(1))
+                                  \sqrt{\delta/L_0}.
+\]
+In taking the closure of the boxes we may
+first use $\delta+\delta^2$ and approximate
+the third rate within $\delta^2$, neither
+affecting the asymptotic. This proves equality
+in the limit.
+\end{proof}
+
+
+\section{An arbitrary height with sharp growth}
+
+\begin{theorem}\label{t:any}
+For every left c.e.\ $y$ strictly between zero
+and one there is a predicate channel of exactly
+the form in Theorem~\ref{t:main}, with $m$ a
+power of two, for which
+\[
+          \Csum=2\log m+y,\qquad
+          f(0)=y,\qquad
+          \lim_{\delta\downarrow0}
+        \frac{f(\delta)-y}{\sqrt{\delta/\log(1/\delta)}}
+                              =2\sqrt{y(1-y)} .
+\]
+As before $\Csum$ uses Bell pairs and $f$
+allows arbitrary shared states.
+\end{theorem}
+
+Here the same prescribed number enters all
+three conclusions without changing the one-bit
+third input or using a parallel product.
+
+\begin{lemma}\label{l:base}
+Let $G(x,z)$ have entries in $[0,1]$ and
+all row and column means equal to $\alpha$.
+For any experiment of Section 2,
+\[
+    \EE_{x,z} G(x,z)\,\tau(A_x B_z)
+                          \le\alpha+(\ln 2)\Delta .
+\]
+\end{lemma}
+\begin{proof}
+In this proof write $H_x=A_x-I$, $J_z=B_z-I$.
+The left side minus $\alpha$ equals
+$\EE_{x,z}(G(x,z)-1/2)\tau(H_x J_z)$ since
+the two linear terms vanish and both deviations
+have mean zero. For self-adjoint matrices
+$|\tau(H J)|\le\tau(|H|\,|J|)$ by expanding
+in their separate eigenbases. We obtain
+an upper bound
+\[
+                       \tfrac12
+           \big\|\EE_x |H_x|\big\|_2
+           \big\|\EE_z |J_z|\big\|_2 .
+\]
+Factor $|H_x|=|\sqrt{A_x}-I|(\sqrt{A_x}+I)$.
+The block-row Cauchy--Schwarz estimate from
+Section 4 gives
+\[
+ \big\|\EE_x|H_x|\big\|_2^2\le
+      4\,\EE_x\tau g(A_x)
+\]
+since $(\sqrt{A_x}+I)^2\le2(A_x+I)$.
+Apply the same argument on the opposite side
+and use the arithmetic-geometric mean inequality
+and \eqref{e:g}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:any}]
+Put
+\[
+         k_h=\lfloor2^h y\rfloor,\qquad
+         y_h=2^h y-k_h .
+\]
+We shall use a sufficiently large integer $h$,
+without needing to compute the floor from
+a left name of $y$.
+
+\paragraph{Polynomial control.}
+Use Lemma~\ref{l:input} for $y_h$ with
+number of labels, number of terms, coefficient
+magnitudes and constant $C$ all polynomially
+bounded in $h+1$. Here we permit dyadic row
+coefficients in place of integer ones.
+We specify the dependence on the companion
+result \cite[Section 2]{Scale}. Use its proof
+through the affine projection equations for
+the targets $(y_h,1)$, coding $h$ in unary
+and $k_h$ in binary. The test for the lower
+cut of $y_h$ compares $(k_h+0.z)/2^h$ with
+$y$ from below, and the upper cut of one
+is empty. These are fixed disjoint c.e.\ tests
+on the coded data. The uniform estimates there
+give the stated polynomial bounds before any
+denominator clearing. The reward remains
+dyadic by the coefficients in Lemma~\ref{l:input}
+and the rescaling by four and subtraction of
+one in \cite{Scale}. The constant can be
+implemented by a new projection $P$ with row
+$P-I$, since its expectation error from one
+is exactly $\|(P-I)S\|_{\HS}^2$. For each
+row separately multiply by its common
+denominator $d$ divided by
+$2^{\lfloor\log d\rfloor}$. This preserves
+the bounds up to a factor of two and makes
+the coefficients dyadic. We may take $n$
+a power of two at least $h$ by padding.
+
+Consequently the choices $k$ in the score,
+$K$ in Section 5, and the constants controlling
+the errors multiplied by $\lambda$ in Sections
+4, 5 and the normalized score estimate
+\eqref{e:qbound} can all be taken polynomial
+in $h+1$ for fixed clipping level $Z$.
+Indeed the factor comparisons cost fixed
+powers of $n$ from a single class mean and
+from the $n^2$ normalization of disagreement.
+The row and conflict comparisons use only
+sums and squared two-term estimates, including
+the sums of absolute row coefficients. The
+graph estimates use the same comparisons,
+a fixed power of $Z$, the maximum weight
+and the number of types. None uses iteration
+over the list. The constants in
+\eqref{e:cancel} need not be polynomial,
+since those estimates are used only at the
+end for the chosen channel.
+
+\paragraph{A regular initial rule.}
+Take
+\[
+        \lambda=n^2 2^{-h},\qquad
+        \alpha=k_h 2^{-h}+\lambda K .
+\]
+Thus $\alpha\to y$ and $\lambda$ times
+any of the preceding polynomial bounds
+tends to zero. Choose a positive dyadic
+$b_0<y/2$. Index the $n$ base labels by binary
+strings and write $\oplus$ for their
+coordinatewise sum modulo two. Choose dyadics
+$g_w\in[b_0,1]$ on the strings with $g_0=1$
+and $n^{-1}\sum_w g_w=\alpha$. This is possible
+for large $h$ since $1+(n-1)b_0\le n\alpha\le n$.
+Start with $g_0=1$ and all others $b_0$ and
+fill the remaining amount one entry at a time.
+
+Take $r$ a sufficiently large power of two
+to make $r g_w$ and $r\lambda H_{ijab}$
+integers for every index. The rule
+$G$ passes on
+\[
+                 (u+v)\bmod r<r g_{i\oplus j}.
+\]
+It is symmetric with every row and column
+mean $\alpha$. It passes on all pairs at
+matching base labels. Starting from $G$,
+erase on matching-label disagreement and
+on the other types erase on the same graphs
+as in Section 5. These graphs lie inside
+the passing set since $\lambda\max H<b_0$.
+
+\paragraph{The two resources.}
+For the Bell-pair estimate replace one in the
+initial term of \eqref{e:frac} by the score of
+$G$, bounded by Lemma~\ref{l:base}. All
+disagreement terms are unchanged. The clipping
+estimate applies to the same graph differences
+as before. Now choose $Z$ with
+$C_0/\ln Z<(1-\ln 2)/4$ and then $h$ large.
+The remaining positive errors in $\Delta+d$
+are arbitrarily small fixed multiples of this
+quantity by polynomial control. Thus
+\[
+          p(V)-\Delta\le
+                 \alpha-\lambda K+\lambda y_h/n^2=y .
+\]
+The tracial witnesses attain the bound in the
+limit because $A_x=B_z=I$ makes the initial
+score precisely $\alpha$.
+
+In the normalized game $q$, the initial score
+is also exactly $\alpha$, and \eqref{e:qbound}
+holds with $\omega_0=y$. In the first variation
+the contribution from $G$ is precisely that
+of a constant $\alpha$ because summing over
+both answers gives $S$ and the row and column
+means are constant. Therefore \eqref{e:cancel}
+holds as before. Applying the last argument of
+Section 8 proves the assertions for arbitrary
+shared states.
+\end{proof}
+
+The companion \texttt{sum\_capacity\_check.py}
+checks the derivative cancellation, clipping,
+regular predicate, tilt and Schmidt expansion
+on exact finite examples.
+
+\begin{thebibliography}{9}
+\bibitem{I}
+\emph{A fixed deterministic interference channel with
+a noncomputable capacity region}.
+Companion manuscript, \texttt{clocks/interference.tex}.
+\bibitem{Match}
+\emph{The capacity region of a three-bit interference channel}.
+Companion manuscript, \texttt{clocks/matching.tex}.
+\bibitem{Left}
+\emph{Which reals occur as quantum Bell values?}
+Companion manuscript, \texttt{arithmetic/left-values.tex}.
+\bibitem{One}
+\emph{One finite game with a noncomputable quantum value}.
+Companion manuscript, \texttt{separable/one-game.tex}.
+\bibitem{Scale}
+\emph{Prescribing the exact value of a binary game}.
+Companion manuscript, \texttt{arithmetic/scaling.tex}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,136 @@
+\section{Two permutations and one Boolean test}\label{sec:boolean}
+
+To give a concrete instance of the one-sided table we first
+sharpen the finite-action input. Here a Boolean test is a single
+Boolean function of finitely many fixed-point queries with no
+colours and no random challenge. Its sofic value is the supremum
+of its mean over finite nonempty actions, as in
+\cite[Definition 1.4]{bclv}. For varying tests see also
+\cite[Theorem 8]{ltv}. The three-generator construction of
+\cite[Section 2.1 and Corollary 2.2]{okeefe} uses disjoint
+intervals beginning at marked vertices and loses a factor in
+the value. We make the data permutation itself identify the
+base, and use every position of an interval to pay the score.
+
+\begin{lemma}\label{lem:two}
+Every rational local score with values in $[0,1]$ on coloured
+finite permutation actions effectively has the same supremal
+mean as one Boolean test on two permutations. Finite attainment
+of the value is preserved in both directions.
+\end{lemma}
+\begin{proof}
+Take $d$ names and $q$ bits to specify a colour, mapping unused
+codes to a fixed colour. Choose a common denominator $m$ of the
+scores with $m\ge1+2(d+q)$. Use permutations $R_0,A_0$. Call $v$
+a base if
+\[
+       A_0v=v,\qquad A_0R_0^iv\ne R_0^i v\quad(1\le i<m).
+\]
+The first $m$ positions of the $R_0$-orbit starting at each base
+are distinct and the resulting intervals are disjoint. Otherwise
+a positive displacement less than $m$ takes a base to a base.
+
+At a base simulate the $j$th name by
+\[
+            P_j=R_0^{-(2j-1)} A_0^2 R_0^{2j-1}
+                 \qquad(1\le j\le d)
+\]
+and read colour bit $i$ by testing whether $P_{d+i}$ moves the
+point. Require every vertex after each simulated generator step
+of every query path to be a base. This includes steps by inverse
+names and does not concern the intermediate positions of the
+simulation itself. If the paths pass, let $a(v)$ be $m$ times
+the simulated score at $v$. Otherwise put $a(v)=0$. At $x$
+accept exactly when $x=R_0^k v$ for a base $v$ and $0\le k<a(v)$.
+Try $v=R_0^{-k}x$ for the $m$ possible offsets. All queries
+used here are equalities of endpoints of finite words at $x$,
+and hence are fixed-point queries.
+
+On the base set complete the restrictions of $P_j$ to edges
+with both ends in that set to permutations. Retain the simulated
+colours. Every passing path survives, also for inverse steps.
+Thus the total acceptance count is at most $m$ times the sum of
+the original scores in this action. If there are no bases it is
+zero. Disjointness gives the upper bound.
+
+Conversely take two copies of a coloured action and give each
+point $m$ positions cyclically rotated by $R_0$. Make $A_0$ fix
+position zero only. On positions $2j-1,2j$ let it take the
+first to the second at the same point and the second back to the
+first applying the old permutation $j$. For a colour pair use
+the same construction, interchanging the copies on return
+exactly for bit one. On any unused position exchange the two
+copies. This is a permutation and its square does precisely the
+required work. Every base earns its old score as the mean over
+its interval. This proves equality and the finite-attainment
+assertion, including the trivial case of value zero.
+\end{proof}
+
+\begin{theorem}\label{thm:boolean}
+The values of single Boolean tests on two permutations are
+exactly the left c.e.\ reals in $[0,1]$, with no change of
+coordinates. The construction is effective for indices whose
+limits lie in any specified closed rational subinterval of $(0,1)$.
+With just one permutation even coloured rational local scores
+have uniformly computable rational values.
+\end{theorem}
+
+\begin{proof}
+The values are left c.e.\ by enumeration. Two values $x,y$ may
+be combined to obtain $xy$ or $1-(1-x)(1-y)$. Use disjoint
+names in the two tests. For the product, restrict the second
+test to the set where the first passes. Require that it passes
+and that all vertices visited in its query paths, including
+the start, belong to that set. Completing the partial restrictions
+of the second names as in Lemma~\ref{lem:two} bounds its conditional
+success by $y$. For the second operation accept all points where
+the first passes, and apply the restricted test on the complement.
+If the first passing fraction is $p\le x$ the result is at most
+$p+(1-p)y\le x+(1-x)y$. Products of finite actions with the names
+acting on their own factors give both lower bounds. Apply
+Lemma~\ref{lem:two} to return to two names.
+
+Consequently $F_{a,b}(x)=1-(1-x^a)^b$ is available for all
+positive integers $a,b$. Fix a target $z$ with
+$0<r\le z\le s<1$ for given rationals $r,s$.
+For a program description $i$ write $u_i+v_i y_i$ for the value
+in Theorem~\ref{thm:localvalue}, so $0<u_i<u_i+v_i<1$.
+Compute $a,b$ with
+\[
+       F_{a,b}(u_i)<r,\qquad F_{a,b}(u_i+v_i)>s.
+\]
+Such integers exist. For a large fixed $t$ and
+$b=\lceil t/(u_i+v_i)^a\rceil$ the second expression is at least
+$1-\exp(-t)$, whereas the first is at most $b u_i^a\to0$.
+Rational comparisons suffice in the search. Use the specialization
+argument of Theorem~\ref{thm:range} for the program enumerating
+\[
+            y_i=\frac{(1-(1-z)^{1/b})^{1/a}-u_i}{v_i}
+\]
+from below. The inverse is computable and increasing and the
+answer lies strictly between zero and one. Applying the two
+Boolean operations and Lemma~\ref{lem:two} now gives exactly $z$.
+The endpoints are constant tests.
+
+For one permutation it suffices to optimize over cycles.
+Suppose all the queried shifts have absolute value at most $r_0$.
+Check cycles of length at most $2r_0$ by enumeration. On larger
+cycles two queried endpoints coincide exactly when their shifts
+agree. The score is then a function of a window of $2r_0+1$
+colours. Give each such window its score as the weight of an
+edge from its length-$2r_0$ prefix to its length-$2r_0$ suffix.
+The maximum mean over closed walks is the largest mean of a
+simple cycle by decomposition. A realizing colour sequence can
+be repeated on a cycle longer than $2r_0$. This also handles
+$r_0=0$, using one vertex and loops.
+\end{proof}
+
+There is an obstruction to a uniform construction that also
+includes zero. Positivity of a nonnegative local score's value
+is decidable. A positive point needs only the vertices visited
+in its finitely many queries. Restrict the required edges and
+complete to permutations on just those vertices, preserving
+all answers. This gives a computable size bound. A uniform
+construction on all indices including zero could therefore
+distinguish zero from a positive limit enumerated only after a
+program halts.

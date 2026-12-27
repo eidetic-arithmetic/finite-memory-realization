@@ -1,0 +1,474 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.95in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor}
+\usepackage[colorlinks=true,allcolors=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\ph}{\varphi}
+\newcommand{\tr}{\tau}
+\newcommand{\Real}{\operatorname{Re}}
+\newcommand{\E}{\mathcal E}
+\newcommand{\C}{\mathbb C}
+\title{Reading a central square by agreement probabilities}
+\author{Jason Gray mathematics programme}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+An approximately central rational linear combination of projections
+has a square whose weighted expectation can be read to quadratic
+precision by a positive combination of agreement probabilities.
+The conversion adds a polynomial number of questions and expresses
+its errors by a nonnegative sum of forbidden-event probabilities.
+It works in the finite tensor and commuting models.
+\end{abstract}
+
+\section{Weighted agreement}
+
+We use the weighted polynomial models of \cite[Section~2]{Joint}.
+Let $\tr$ be a faithful normal tracial state on a matrix algebra
+or a finite von Neumann algebra, $S\geq0$ bounded with $\tr(S^2)=1$,
+and $\ph(X)=\tr(S^2X)$. The weighted norm of $X$ is $\|XS\|_2$.
+The parameter $h$ bounds the data by polynomials in $h+1$.
+A polynomial system has polynomially many rows and letters,
+bounded word length, polynomial coefficient mass, and rational
+rows with polynomially bounded common denominators per row.
+Its letter types are projections, positive contractions, and
+unitaries. The defect parameter $\delta$ bounds each row and its
+adjoint in weighted norm and each letter commutator with $S$
+in $2$-norm.
+
+Write $O_h(\delta^j)$ for a bound by a polynomial in $h+1$ times
+$\delta^j$. Below $X\simeq Y$ means that both $X-Y$ and its
+adjoint have weighted norm $O_h(\delta)$. The operators compared
+have polynomial operator norms and commutators with $S$ of
+$2$-norm $O_h(\delta)$. This precision is stable under sums of
+polynomial size and products of bounded length, since
+$XAS=XSA+X[A,S]$. Products also telescope for logarithmic
+word lengths when the letters are unitary. The estimates
+are independent of $\|S\|_\infty$.
+
+If $X\simeq0$, cyclically swapping $X$ with $A$ under $\ph$ costs
+\begin{equation}\label{eq:swap}
+ |\ph(XA)-\ph(AX)|
+ \leq \|[A,S]\|_2\bigl(\|XS\|_2+\|X^*S\|_2\bigr)
+ =O_h(\delta^2).
+\end{equation}
+Indeed $[A,S^2]=[A,S]S+S[A,S]$. If $X\simeq0$ and
+$Y\simeq0$, then
+$|\ph(AXYC)|\leq\|SAX\|_2\|YCS\|_2=O_h(\delta^2)$
+for bounded multipliers $A,C$ of the same type.
+
+\begin{lemma}[Weighted comparison of projections]\label{lem:comparison}
+If $P,Q$ are projections with $P\simeq Q$ and $B$ is a
+bounded multiplier with $[P,B]\simeq0$, then
+$\ph(B(P-Q))=O_h(\delta^2)$.
+\end{lemma}
+
+\begin{proof}
+Put $X=P-Q$ and $P^\perp=I-P$.
+The diagonal blocks of $X$ are $PX^2P$ and
+$-P^\perp X^2P^\perp$, so they contribute $O_h(\delta^2)$.
+In $\ph(BPXP^\perp)$ swap $P^\perp$ to the front using
+\eqref{eq:swap} with $BPX\simeq0$. The result is the
+expectation of $(P^\perp BP)X$, where
+$P^\perp BP=P^\perp[B,P]\simeq0$. For the other off-diagonal
+block move $P$ to the front and use $PBP^\perp\simeq0$.
+\end{proof}
+
+Let $N$ be a power of two and index by $\Gamma=(\mathbb Z/2)^j$,
+where $|\Gamma|=N$. Let $u_i$ be self-adjoint unitaries,
+$P_i=(I+u_i)/2$, and $\mu=N^{-1}\sum_i u_i$.
+For a projection partition $(e_s)_{s\in\Gamma}$ put
+$\E(X)=\sum_s e_sXe_s$.
+For each $r$ take a genuine projection partition
+$(C_{rw})_w$ together with one remainder cell. Put
+$A_r=\sum_w C_{rw}$ and $U_r=2A_r-I$.
+For each $i$ take a second genuine partition $(T_{iw})_w$
+with a remainder. Also take genuine projection partitions
+$(f_s^r)_s$. Assume the following weighted relations.
+\begin{equation}\label{eq:analytic}
+\begin{gathered}
+ C_{rw}\simeq T_{w+r,w},\qquad \sum_w T_{iw}\simeq P_i,\qquad
+ f_s^r\simeq U_r e_s U_r,\qquad D_r:=\E(U_r)\simeq\mu,\\
+ [\mu,e_s]\simeq0,\qquad[\mu,P_i]\simeq0,\qquad
+ [\mu,C_{rw}]\simeq0 .
+\end{gathered}
+\end{equation}
+All these operators have the commutator control with $S$
+specified above. In particular $[\mu,T_{iw}]\simeq0$ and
+$[\mu,U_r]\simeq0$.
+
+\begin{lemma}[Quadratic agreement estimate]\label{lem:agreement}
+Under \eqref{eq:analytic},
+\[
+ \frac1N\sum_{r,s}\Real\ph(e_sf_s^r)=\ph(\mu^2)+O_h(\delta^2).
+\]
+\end{lemma}
+
+\begin{proof}
+Fix $r$, suppress it from the indices, and put
+$g_s=Ue_sU$, $H_s=f_s-g_s$,
+$F=\sum_s f_sg_s$, and $K=(F-F^*)/2$.
+Since both families are partitions, $Fg_s=f_sF$ and
+$F+F^*=2I-\sum_t H_t^2$. Thus
+\[
+ [K,g_s]=H_s+H_s(F-I)+\tfrac12[\textstyle\sum_tH_t^2,g_s].
+\]
+Here $F-I\simeq0$ and $K\simeq0$.
+The last two terms cost $O_h(\delta^2)$ after multiplying
+by $e_s$ and taking expectations. Apply \eqref{eq:swap}
+to move $e_s$ in $\ph(e_s K g_s)$ to the end and to move
+$K$ in $\ph(e_s g_s K)$ to the front. This gives
+\[
+ \sum_s\ph(e_s H_s)
+ =\ph\bigl(K\textstyle\sum_s[g_s,e_s]\bigr)+O_h(\delta^2)
+ =\ph(K[U,D])+O_h(\delta^2).
+\]
+Since $D\simeq\mu$ and $[U,\mu]\simeq0$, this is
+$O_h(\delta^2)$. Consequently
+$\sum_s\ph(e_sf_s)=\ph(DU)+O_h(\delta^2)$.
+
+Put $B=\E(\mu)$ and $X_r=D_r-B$. Then $B\simeq\mu$ and
+$X_r\simeq0$. Also $B$ and $X_r$ are diagonal for the
+partition $e_s$. For any such diagonal $X$ and any
+$Y$ with $\E(Y)=0$, $\ph(XY)=O_h(\delta^2)$ if either
+$X\simeq0$ or $Y\simeq0$. In fact,
+write $XY=\sum_s e_sXe_sY$ and move the first $e_s$
+in each summand to the end using \eqref{eq:swap}.
+This yields zero because $e_sYe_s=0$.
+Apply this to $X_r$ and $Y=U_r-D_r$, then use
+$X_r(D_r-B)=X_r^2$ to obtain
+\begin{equation}\label{eq:fixed}
+ \ph(D_r U_r)=\ph(BU_r+X_r B)+O_h(\delta^2).
+\end{equation}
+
+The two disjoint families in \eqref{eq:analytic} give
+$\bar U=N^{-1}\sum_r U_r\simeq \mu$ by summation.
+For the required stronger expectation estimate, first compare
+$C_{rw}$ with $T_{w+r,w}$ by Lemma~\ref{lem:comparison},
+then compare the projections $\sum_w T_{iw}$ with $P_i$.
+In both cases the multiplier is $B\simeq\mu$ and
+its commutators with all these projections are small.
+After summation,
+\begin{equation}\label{eq:averaged}
+ \ph(B(\bar U-\mu))=O_h(\delta^2).
+\end{equation}
+Since $\bar X=\E(\bar U-\mu)$ and $\bar U-\mu\simeq0$,
+the off-diagonal estimate also gives
+$\ph(B\bar X)=\ph(B(\bar U-\mu))+O_h(\delta^2)$.
+The real part is invariant under reversing two
+self-adjoint factors, so $\Real\ph(\bar X B)=O_h(\delta^2)$.
+Finally $\mu-B\simeq0$ is off-diagonal, hence
+$\ph(B(\mu-B))=O_h(\delta^2)$ and
+$\ph((\mu-B)^2)=O_h(\delta^2)$.
+It follows that $\Real\ph(B\mu)=\ph(\mu^2)+O_h(\delta^2)$.
+Average \eqref{eq:fixed} and use \eqref{eq:averaged}.
+\end{proof}
+
+\section{Polynomial constraints and exact witnesses}\label{sec:constraints}
+
+Let $M$ be a rational real linear combination of the base
+projections and the identity, with polynomial coefficient mass
+and polynomial common denominator $d_0$. Assume the base
+system includes $[M,P]=0$ for the projections occurring in
+its signature. The stronger condition of centrality on
+all base letters also suffices.
+Write $M=d_0^{-1}\sum_j b_jP_j$ with integer $b_j$,
+allowing $P_j=I$. Expand
+\[
+ 2d_0 M=\sum_j b_j(2P_j-I)+\Bigl(\sum_j b_j\Bigr)I.
+\]
+This is a sum of a polynomial number of signed involutions,
+counted with multiplicity, and their count is even.
+Pad by pairs $I,-I$ to a power of two $N\geq2$.
+With $C=N/(2d_0)$ this makes $M=C\mu$.
+
+Adjoin projection letters $e_s,f_s^r,C_{rw},T_{iw}$, including
+a remainder in each row and column family. Specify that these
+families are partitions. In the polynomial system impose
+\eqref{eq:analytic} as equations, with $A_r,U_r,D_r$ denoting
+the displayed expressions. All expanded words have bounded length,
+and their counts, coefficient masses, and row denominators
+are polynomial. The compilation below makes the
+corresponding physical questions genuine projection partitions.
+
+An exact tracial witness of the base system extends as follows.
+Amplify by $M_N(\C)$, use $E_w$ for the coordinate projections,
+and $e_s$ for the rank-one Walsh projections of the added
+factor. Set
+\[
+ C_{rw}=E_wP_{w+r},\qquad T_{iw}=E_wP_i,\qquad
+ U_r=\sum_w E_w u_{w+r},\qquad f_s^r=U_r e_s U_r.
+\]
+Complete the orthogonal row and column families by their complements.
+Walsh and coordinate bases satisfy $e_s E_w e_s=e_s/N$.
+Consequently $\E(U_r)=\mu$. The new commutation equations
+follow from centrality among the base signature projections
+and from the tensor factor. This extension works whether or not
+$M$ is scalar. Independent added factors give simultaneous
+extensions for a polynomial list of signatures.
+
+\section{Conversion to nonnegative loss events}\label{sec:loss}
+
+Use the three-corner construction in \cite[Section~5, affine
+equations on projections]{Joint} and \cite[Sections~5--6]{One},
+with the finite von Neumann algebra version in
+\cite[Section~3]{Two}. It takes polynomial constraints to affine
+rows on projections and forbidden pairs of projections.
+Its weighted recovery takes one side of an affine assignment
+and produces exact-type letters with base polynomial defects
+$O_h(\delta)$ in the same weighted state in the padded algebra.
+The recovered letters are represented as diagonal copies on three
+identified corners.
+
+For each new projection letter $L$ in \S\ref{sec:constraints},
+include the six affirmative joint cells $J_{ab}^{\pm}(L)$
+of that conversion on the pairs of corners $1\leq a<b\leq3$.
+On the corresponding two corners their comparison projections
+in the recovered model are
+$\tfrac12\left(\begin{smallmatrix}L&\pm L\\ \pm L&L\end{smallmatrix}\right)$.
+This comparison holds to $O_h(\delta)$ in weighted norm.
+Add a physical question for each partition in
+\S\ref{sec:constraints}. Link its actual cell $H(L)$ to
+the recovered letter by the affine row
+\begin{equation}\label{eq:physical}
+ H(L)-\tfrac12\sum_{a<b}\bigl(J_{ab}^+(L)+J_{ab}^-(L)\bigr)=0 .
+\end{equation}
+This row holds exactly in the exact lift. In weighted recovery
+it gives $H(L)\simeq L$ on the padded algebra because the
+comparison cells sum to the three diagonal copies.
+When adding zero-weight blocks in three-corner recovery,
+extend a genuine physical partition by assigning one cell its
+whole added complement. This preserves every weighted estimate
+and keeps the partition exact. Consequently \eqref{eq:analytic}
+holds to the stated precision with the physical cells in place
+of recovered auxiliary letters. The $P_i$ remain the recovered
+base projections or their complements.
+
+\paragraph{Removing affine rows.}
+Apply Duman's affine row gadget \cite[Lemma~5]{Duman}, in the
+weighted form of \cite[Section~2]{Sum}, including to
+\eqref{eq:physical}. A binary projection can be identified
+with a cell or a sum of cells of a genuine question by
+forbidding the selected cells against its no answer and
+the remaining cells against its yes answer. Resolution of
+the identity in each partition writes the difference as a
+signed sum of forbidden products. A joint four-cell question
+linked to two binary signs makes their projections commute
+and identifies their doubly affirmative product to the same
+weighted precision. More generally genuine joint questions
+enforce commuting signs and fixed products by listing the
+allowed sign assignments and linking each marginal.
+
+For one affine row, clear denominators and repeat unsigned
+terms on the positive and negative lists. Pad the lists with
+zero to equal power-of-two size and index their union by
+$w\in(\mathbb Z/2)^l$, positive on $w_1=0$. Call the unsigned
+terms $B_w$, allowing $I,0$.
+Introduce $l$ Pauli pairs $X_j,Z_j$ commuting between
+pairs and with all $B_w$, and anticommuting within each pair.
+The commutations use joint questions. For each anticommutation
+use the square whose top left entries are
+$\left(\begin{smallmatrix}a&X_j\\ Z_j&d\end{smallmatrix}\right)$.
+Require commuting signs with product $I$ on each row and
+on the first two columns, and product $-I$ on the last
+column. Comparing the two expressions for the lower right
+entry gives $aZ_jX_jd\simeq-aX_jZ_jd$, as required.
+In the exact extension use an extra Pauli pair $a,d$
+commuting with $X_j,Z_j$ and fill in all remaining
+entries by the indicated products.
+
+Let $E_w$ be the joint $Z$ cells and $P_+,P_-$ the joint
+$X$ cells for all plus, and minus only at the first
+coordinate. Name a projection $D$ for $\sum_w E_w B_w$.
+This uses a question with cells $(w,b)$, the given $Z$
+marginals, and conflicts of $(w,1)$ against $I-B_w$
+and $(w,0)$ against $B_w$. These conflicts imply that
+the cell $(w,1)$ equals $E_w B_w$ to first order by resolving
+the $w$ marginal. Link $D$ to the sum for $b=1$.
+Require a projection $G$ to contain $P_-$,
+be orthogonal to $P_+$, and commute with $D$.
+These conditions give $P_+DP_-\simeq0$.
+For the ordered products $X^u$ one has
+\[
+ X^u E_v\simeq E_{u+v}X^u,\qquad
+ P_+\simeq 2^{-l}\sum_u X^u,\qquad
+ P_-\simeq 2^{-l}\sum_u(-1)^{u_1}X^u .
+\]
+Indeed $E_v$ is close to the product of its $l$ binary
+$Z$ marginals, since these marginals are close to sums of a
+genuine partition. The same applies to the $X$ cells.
+Insert $E_v$ on both sides of $P_+DP_-$, expand the products,
+and move the $X$ words past the $E$ cells and the $B_w$.
+Only $u=v+w$ on each side of $E_w B_w$ survives, giving
+\[
+ 0\simeq E_vP_+DP_-E_v
+   \simeq 2^{-2l}(-1)^{v_1}E_v\sum_w(-1)^{w_1}B_w .
+\]
+Multiplying by $2^{2l}(-1)^{v_1}$ and summing over $v$
+recovers the row. In the exact extension of a valid row,
+the Pauli implementation makes $P_+DP_-=0$.
+Choose $G$ as the support of
+$DP_-D+(I-D)P_-(I-D)$. Its range contains that of $P_-$
+and is orthogonal to that of $P_+$, and $G$ commutes with
+$D$.
+
+Each row requires polynomially many questions and conflicts
+in $2^l$, $l$, and the number of original terms.
+The cleared integer coefficient mass is polynomial in $h+1$,
+so $2^l$ is polynomial. The ordered sign products have
+length $O(l)$, norm one, and commutator with $S$ bounded
+by the sum over their letters. Moving them into place takes
+$O(l^2)$ swaps. The Fourier expansions have polynomially
+many summands and $2^{2l}$ is polynomial. Multiplying $l$
+projection factors in a joint cell likewise uses contractions,
+with commutators growing at most linearly in the word length.
+The polynomial constraints were compiled to affine rows by
+naming bounded-length products. Each row gadget is recovered
+directly from its own conflicts, so the cumulative precision
+and the question, answer and conflict counts are polynomial.
+
+\paragraph{Loss and agreement on a table.}
+Use the same questions on both sides. Let $Z$ be the sum
+of the probabilities of every forbidden pair in both question
+orders and of all unequal answers at equal questions.
+This is a symmetric rational score with nonnegative
+coefficients. In particular $Z\geq0$ on nonsignalling tables.
+
+For a weighted table let $A_x,B_x$ denote the two side
+projections for a cell $x$ (including its question in
+the label). Write $p(x,y)=\tr(SA_xSB_y)$ for the event
+probability for the two indicated questions.
+For each question $q$, its disagreement probability equals
+$\tfrac12\sum_{x\text{ at }q}\|A_xS-SB_x\|_2^2$.
+For each cell both commutator norms
+$\|[S,A_x]\|_2$, $\|[S,B_x]\|_2$ are bounded by
+$\sqrt{2}\|A_xS-SB_x\|_2$. In the joint spectral decomposition
+of left and right multiplication by $S$, use
+$|u a-t b|^2+|t a-u b|^2\geq(t-u)^2|a|^2$
+for $t,u\geq0$, together with adjoints.
+For a forbidden pair $x,y$, $p(x,y)=\|A_x S B_y\|_2^2$,
+and hence
+\[
+ \|A_x A_y S\|_2\leq \sqrt{p(x,y)}+\|A_y S-SB_y\|_2 .
+\]
+The reversed order and the other side use the same estimates.
+Thus $\delta=\sqrt Z$ controls the input to row recovery
+and gives polynomially controlled base defects.
+Finite tensor strategies have this form after pure-state
+decomposition and projective dilation, with the transpose
+convention on the second side. For commuting strategies
+the weighted tables are dense by
+\cite[Definition~3.1 and Theorem~3.2]{Lin} as in
+\cite[Section~3]{Two}. Projective dilations of these tables
+can be taken on separate matrix factors for the two sides.
+In detail, from one partition of effects $(H_a)_a$ the
+column $(H_a^{1/2})_a$ defines an isometry over the algebra.
+Extend it to a unitary on an amplification using equivalence
+of the two complements, and conjugate the coordinate
+partition. Do this for each question using the same initial
+coordinate on its side. The two sides have separate factors
+and the weight sits on both initial coordinates.
+
+With $a_x=A_x S$ and $b_x=S B_x$, real $L^2$ polarization gives
+\begin{align*}
+ &\tfrac12\{p(x,y)+p(y,x)\}
+  -\tfrac12\bigl\{\Real\ph(A_x A_y)+\Real\ph(B_x B_y)\bigr\}\\
+ &\hspace{4em}=-\tfrac12\Real\langle a_x-b_x,a_y-b_y\rangle .
+\end{align*}
+The right side costs $O(Z)$, also for the actual cells of the
+$e,f^r$ questions. Let $M_A,M_B$ be the signatures of the
+corresponding weighted recovered models. Lemma~\ref{lem:agreement}
+gives
+\begin{equation}\label{eq:score}
+ \begin{split}
+ Y&=\frac{C^2}{2N}\sum_{r,s}
+     \bigl(p(s,s\mid e,f^r)+p(s,s\mid f^r,e)\bigr),\\
+ Y&=\tfrac12\{\ph_A(M_A^2)+\ph_B(M_B^2)\}+O_h(Z).
+ \end{split}
+\end{equation}
+Here each $\ph$ is the lifted weighted state for its own recovery.
+The first line has nonnegative rational coefficients and uses
+the genuine physical questions.
+
+\section{The support bound and its witnesses}
+
+\begin{theorem}\label{thm:positive}
+Suppose a weighted polynomial system as above has
+$d$ central linear signatures $M_i$ as in \S\ref{sec:constraints}.
+Suppose in one of the two weighted models that, for all
+$\|\theta\|_1\leq1$,
+\begin{equation}\label{eq:support}
+ \sum_i\theta_i\ph(M_i^2)
+ \leq h_K(\theta)+O_h(\delta^2)
+\end{equation}
+for a nonempty compact convex set $K$, with a uniform
+polynomial error bound. There are symmetric rational
+scores $(Y_i)_i,Z$ on one finite question list, all with
+nonnegative cell coefficients, such that on the corresponding
+tensor closure or commuting correlation set
+\[
+ \theta\cdot Y\leq h_K(\theta)+O_h(Z)
+ \qquad(\|\theta\|_1\leq1).
+\]
+The question and answer counts and coefficient masses are
+polynomial. For each exact tracial base witness the
+extension gives $Z=0$ and $Y_i=\tr(M_i^2)$ simultaneously.
+If a sequence of tracial matrix assignments has vanishing
+base defects and convergent $\tr(M_i^2)$ for all $i$,
+its limiting vector occurs with $Z=0$ in the tensor closure.
+\end{theorem}
+
+\begin{proof}
+Take all introduced constraints together and include their
+forbidden events in $Z$. Apply \eqref{eq:score} on each side
+and then \eqref{eq:support} to that side's recovered model.
+The common estimate passes to mixtures and limits because
+the score inequalities are affine. The construction also
+applies if the hypothesis holds for both models with
+different sets $K$.
+
+For a tracial exact base witness, use the amplifications of
+\S\ref{sec:constraints}, the exact three-corner lift and
+the exact row gadgets. The synchronous left and right actions
+of its projections give zero loss. Equation~\eqref{eq:score}
+then reads the original trace squares.
+For matrix sequences take a tracial matrix ultraproduct, apply
+the exact constructions there, and lift each genuine partition
+to matrix partitions by rounding successive self-adjoint lifts
+on the remaining complement, using the last complement as
+the final cell. This preserves the projection images and gives
+finite tracial tables with vanishing losses and convergent
+joint scores. In particular scalar signatures $M_i=m_i I$
+yield $Y_i=m_i^2$ on these zero-loss witnesses.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{Joint} Jason Gray mathematics programme,
+\emph{Two convex regions on a common Bell section},
+\href{./joint-prefix.tex}{joint-prefix.tex}.
+
+\bibitem{One} Jason Gray mathematics programme,
+\emph{One finite game with a noncomputable quantum value},
+\href{../separable/one-game.tex}{one-game.tex}.
+
+\bibitem{Two} Jason Gray mathematics programme,
+\emph{Two independent values of one game},
+\href{../separable/two-values.tex}{two-values.tex}.
+
+\bibitem{Duman} A. Duman,
+\href{https://hexagonmath.org/pdf/2612.04832v2}{Forced probabilities and
+computability on faces of synchronous quantum correlations},
+Hexagon 2612.04832v2.
+
+\bibitem{Sum} Jason Gray mathematics programme,
+\emph{A fixed deterministic interference channel with
+noncomputable entangled sum capacity},
+\href{../incidence/arbitrary-sum.tex}{arbitrary-sum.tex}.
+
+\bibitem{Lin} J. Lin, \emph{Tracially embeddable strategies},
+\href{https://arxiv.org/abs/2304.01940v3}{arXiv:2304.01940v3}.
+\end{thebibliography}
+\end{document}

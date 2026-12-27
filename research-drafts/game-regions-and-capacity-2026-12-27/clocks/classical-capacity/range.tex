@@ -1,0 +1,113 @@
+\section{The capacity range}\label{sec:range}
+
+The concurrent companions \cite[Theorem 1.1]{localprofile}
+and \cite[Theorem 1.2 and Section 6]{sumprofile} give convex
+profiles of local scores and of two-user interference channels.
+They also obtain the scalar fractional parts below, and prescribe
+sum and equal-rate fractional parts jointly for general two-sided
+tables. The scalar proof here uses the short lists and prefix
+recurrence above. Section~\ref{sec:one} will preserve the range
+with only one crossing link.
+
+\begin{theorem}\label{thm:range}
+For every left c.e.\ $z\in[0,1]$ one can construct a single finite
+deterministic table with two senders and two receivers and an
+integer $k$ for which
+\[
+                C_{\rm zero}=C_{\rm max}=C_{\rm av}=k+z.
+\]
+The construction is uniform in an index for $z$.
+Conversely every sum capacity in the model of
+Section~\ref{sec:model} is left c.e.\ for each of these criteria.
+Thus after subtracting an integer, the possible values in $[0,1]$
+are exactly the left c.e.\ reals there.
+\end{theorem}
+
+\begin{proof}
+For a program description $i$ use Theorem~\ref{thm:localvalue}
+and then Theorem~\ref{thm:channel}. Whenever the program enumerates
+$y_i\in[0,1]$ from below, the resulting capacity is
+\begin{equation}\label{eq:affine}
+     C_i=\beta_i+\alpha_i y_i,\qquad
+     \beta_i=C_0+\lambda\frac L{L+3},\qquad
+     \alpha_i=\frac{2\lambda}{(K+1)(L+3)}>0.
+\end{equation}
+The table and names for both computable coefficients are obtained
+by total algorithms on descriptions. In particular they do not
+involve running $i$.
+
+For clarity, the fixed example already follows here. Fix an
+effective enumeration of machines on blank input, and use the
+program enumerating
+\[
+          y_*=\sum_{\substack{j\ge0\\
+                         \text{machine }j\text{ halts}}}4^{-j-1}
+\]
+by dovetailing. In the tail beginning at $j$ the possibilities
+for a zero and a one at $j$ are separated by at least
+$\frac23 4^{-j-1}$. From approximations to $y_*$ one can therefore
+decide halting successively. Conversely the halting set computes
+the sum by the geometric tail bound. This fixes one table of
+halting degree by \eqref{eq:affine}. All its entries are obtained
+by finite computations. No bit of the halting set is supplied
+as data to the channel.
+
+We strengthen the affine normalization to the asserted integer
+translation. Given any description $i$, search for positive
+integers $m,k$ with
+\[
+          m\beta_i< k < k+1 < m(\beta_i+\alpha_i).
+\]
+Strict comparisons of computable reals are semidecidable.
+Dovetailing succeeds because the interval length is unbounded
+as $m$ increases. Fix a deterministic such search. From $i$ and
+the given index for $z$ write a program enumerating
+\[
+                  \frac{k+z-m\beta_i}{m\alpha_i}
+\]
+from below. This lies strictly between zero and one. One may take
+successive rational lower estimates of the expression with $z$
+replaced by its increasing estimates, keeping the running maximum
+with zero. The effective recursion theorem gives an index $i$
+enumerating exactly this real for its own description. Explicitly,
+let $s(p,x)$ specialize a two-input program $p$ at its first
+argument $x$. Write a two-input program $p$ which on $(x,t)$
+runs the indicated enumerator for description $s(x,x)$ up to
+output stage $t$. Then $i=s(p,p)$ has the required property.
+There is no recursive evaluation of the real in the coefficient
+calculation.
+
+Group $m$ independent letters of the resulting table into one
+letter with coordinatewise outputs. Any block code for this table
+flattens to a code of $m$ times the length, and repeating a code
+$m$ times permits grouping with at most $m$ times the error.
+This gives exact multiplication by $m$ for all three criteria.
+The new capacity is $k+z$.
+
+For the converse use Proposition~\ref{prop:block} for average
+error. In a deterministic table each message tuple succeeds or
+fails with certainty, so vanishing maximal error is eventually
+zero error. For zero error enumerate finite codes, check every
+tuple and take running lower estimates of the normalized logarithm
+of the product of the message counts. Repetition proves the
+supremum formula and hence left enumerability.
+\end{proof}
+
+\begin{corollary}\label{cor:counts}
+Two senders and two receivers are minimal for noncomputable
+sum capacity in this model, under each of the three error
+criteria.
+\end{corollary}
+\begin{proof}
+There must be at least one receiver per sender. Theorem~\ref{thm:range}
+gives the example. Proposition~\ref{prop:one} covers the remaining
+case for average error. Its one-sender formula is also attained
+as a zero-error limit. On an input type class of size $B$ each
+output word in the induced type class of receiver $j$, of size
+$B_j$, has exactly $B/B_j$ preimages by symmetry under permutations
+of coordinates. Greedily choose words and remove all inputs colliding
+at any receiver with each chosen word. This gives at least
+$1/\sum_j B_j^{-1}$ words. Approximating the optimizing law by
+types and using the multinomial estimates gives the minimum output
+entropy. The same argument applies separately without interference.
+\end{proof}

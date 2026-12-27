@@ -1,0 +1,437 @@
+\section{Short lists with an inverse polynomial gap}\label{sec:short}
+
+The challenge of Xiao used in Corollary~\ref{cor:uniform} can be
+very long. To pay for a sequence of increasingly precise tests in
+one finite action, we need a different dependence on the input
+length. We adapt the sorting and rounding of \cite{sort} to signed
+permutations, with classical addresses and a separate operator
+for each answer bit. The only external existence input here is
+the tailored game theorem \cite{bcv}. The measurements in the
+proof establish a combinatorial statement about ordinary finite
+sets. Neither encoder has access to any such system.
+
+
+A model consists of a nonempty finite set, a list of permutations of the set,
+and a list of Boolean functions on the set, called colours. A local test
+at a point can read colours at the ends of fixed words and compare the
+endpoints of two such words. Failure density means the probability of
+failure at a uniform point. A list has bounded patterns if all its tests
+come from a fixed finite set of templates by naming the permutations and
+colours. We allow some scalar input bits, equivalently colours fixed to
+these bits at all points.
+
+\begin{theorem}\label{t:local}
+Let $A$ be any computably enumerable set of binary strings.
+From $1^b$ one can generate in polynomial time a list of local
+tests of bounded patterns with $b$ scalar input bits. One can compute
+in the same time a polynomially bounded size parameter $s\ge100$.
+For each string $u$ of length $b$ the following hold.
+\begin{enumerate}
+\item If $u\in A$, some finite model passes every test everywhere.
+\item If $u\notin A$, in every finite model at least one test has
+failure density greater than $s^{-32}$.
+\end{enumerate}
+\end{theorem}
+
+\paragraph{Input from tailored games.}
+Use Bowen, Chapman and Vidick \cite[Theorem 2.31, its proof and Remark 5.8]{bcv}
+on the program with literal $u$ which waits for $u$ to be enumerated in $A$.
+Their sampler, answer length calculator and controlled linear
+constraint processor all run in polynomial time in the program size.
+In particular the processor itself has that bound, as is needed here.
+Unroll their generator and these algorithms into Boolean circuits
+at each length, retaining $u$ as input, and pad the number of coins.
+For uniform random tape $t$ the sampler gives two questions $q_{t,0},q_{t,1}$.
+Use injective fixed-length encodings of the questions and pad the readable
+and remaining answer portions separately to polynomial lengths, for a
+total of $k$ bits. Use the lengths of the decoded strings and
+truncate the readable blocks to these lengths before processing.
+Use only the question itself for the label, including its length.
+The constraint circuit uses $u,t$ and both answers'
+readable portions. It outputs the coefficients of polynomially many
+affine equations over $\F_2$ on the two full answers, using the two blocks of the first answer,
+then the two of the second, then the constant. An empty list
+requires nothing. Pad by zero
+equations, ignore padding bits, and interpret a malformed list or an
+error in decoding any of the four answer lengths by the
+equation $0=1$, as in \cite[Definition 2.48]{bcv}. For a loop the
+decision on equal answers suffices, and equality of the two answers
+may be added as linear constraints. Thus all circuits, lengths and
+numbers of variables below can be fixed using $b$ alone.
+
+In a synchronous strategy, each question $q$ has a projective
+measurement $(P_{q,a})_a$ on one common finite dimensional space.
+The probability of $(a,a')$ on questions $(q,q')$ is
+$\tr(P_{q,a}P_{q',a'})$ with $\tr$ denoting normalized trace throughout this section. In the negative
+case every such strategy wins with probability at most $1/2$.
+Dropping the padding gives an ordinary strategy, so this bound
+applies to the padded version too. In the positive case a perfect
+strategy exists in which the observables for the individual answer
+bits are signed permutation involutions on one common basis,
+diagonal for readable bits and commuting within and across both
+questions of each edge. Here an eigenvalue $(-1)^a$ denotes bit $a$.
+The unused bits can be set to zero. These are precisely the properties
+of the perfect ZPC strategy in \cite[Definitions 2.18, 2.27]{bcv}.
+
+\subsection{Constructing the list}
+A signed permutation $U$ is specified by an ordinary permutation
+$\pi$ and a sign colour $\sigma$, by $Ue_v=(-1)^{\sigma(v)}e_{\pi v}$.
+Equality of two bounded products of such operators at $e_v$ is a
+bounded local test. So is the condition
+\[
+              F=U D+V(I-D)
+\]
+on this vector for a diagonal colour projection $D$. It compares $F$
+with $U$ or $V$ according to $D(v)$. The variable $F$ itself is always
+a signed permutation. All long products are checked by naming partial
+products with a separate test per step. All Boolean circuits are checked
+by one colour per wire and one test per gate, using AND and NOT.
+Reuse each colour input on every wire that reads it. In particular
+the readable input sign for the second question is the actual sign
+at the partner point.
+
+Use $N=2^m$ rows indexed by $i=(t,e)$, where the low bit $e$ indicates
+an endpoint of the edge. Rows are represented by $m$ address colours
+$c$ on the model, viewed as an element of $\F_2^m$. Use ordinary
+permutations $X_j$ and impose
+\[
+ c(X_j v)=c(v)+e_j,\qquad X_j^2=I,\qquad X_jX_l=X_lX_j.
+\]
+All colour string comparisons are tested bit by bit. Require each
+permutation intended to act within a row to preserve all address
+colours, on both sides, even for auxiliary operators used only
+on side zero. The partner row is accessed by $X_{\rm side}$, the flip of
+the endpoint bit. Reading a partner permutation on the present row
+means conjugating by this flip.
+
+\begin{enumerate}
+\item At each row compute the question label by the sampler circuit.
+Supply $k$ signed permutations acting within rows as answer bits,
+diagonal signs of colours for the readable bits. On the side $e=0$
+access the two lists (the second by the partner flip) and the two
+readable colour lists. Evaluate the constraint circuit by colours.
+Require the answer operators to square to $I$ and to commute pairwise
+across the combined list. Require all processor wire projections to
+commute with these operators. The latter test just checks constancy
+of the colour under the underlying permutation.
+
+For each affine equation use a factor $F$ per coefficient colour $D$,
+imposing
+\[
+              F=I-D+U D
+\]
+where $U$ is the appropriate answer operator or $-I$ for the constant.
+Require the product of its factors to be $I$. Factors and partial
+products act within rows. Only the decision tests at an edge, including their algebraic
+checks, need to run on side zero alone. The processor includes its own copy of the sampler. Scalar
+inputs use the tape bits other than the side bit, and the fixed
+string. They are constant on a row after address repair.
+\item Route the list of question labels together with their answer
+operators through the pair switches of \cite[Section 4]{sort}.
+The successive layers use pairs differing at the bit
+\[
+                   0,1,\ldots,m-1,m-2,\ldots,0.
+\]
+The switch colour must agree between the two rows of a pair. An output
+label bit takes the input in the same row or the partner row according
+to this colour. For a signed answer operator, let $\bar U=X_j U X_j$
+use the bit of the layer. Require the output signed permutation to
+equal $U$ or $\bar U$ on the basis vector according to the same colour.
+Every layer uses fresh label colours and signed answer operators
+acting within rows. No global consistency of the switches over
+different basis points is assumed.
+\item At the output compare row $i$ to row $i+d$ for each
+$d=2^r$, $0\le r<m$, omitting wraparound. Require the labels to be
+nondecreasing. On equality require agreement of every signed answer
+operator with its shifted copy at the point. Use separate Boolean
+circuits for the comparisons and the wrap masks for each $r$.
+The comparison with a shifted copy of $U$ uses $T_r^{-1} U T_r$
+where $T_r$ should add $2^r$ modulo $N$ in the address, leaving
+the remaining coordinate unchanged. Impose this addition by going
+through $j=m-1,\ldots,r$ in descending order, flipping bit $j$
+by $X_j$ conditional on bits $r,\ldots,j-1$ all being one.
+Name the conditional flips by ordinary permutations with pointwise
+branch tests and the masks by separate Boolean circuits. Require
+$T_r$ to be the product of these flips in the stated order, using
+partial products. These masks are computed from the address of the
+point on which the particular flip acts.
+\end{enumerate}
+
+These are polynomially many tests of bounded patterns. Let $s\ge100$
+bound the total expanded length, counting all primitive uses of
+colours and permutations, the numbers of all tests and symbols,
+and $m+3$. Count both lists at an edge and include the lengths
+of the program encodings. This bound is polynomial in $b+1$.
+Fix the verifier and polynomial clocks in \cite[Remark 5.8]{bcv}
+once for all. Compilation is then uniform also in a program for
+$A$, with a polynomial bound in $b+1$ and its description length.
+In particular generating the list never waits for a string to
+enter $A$.
+
+\paragraph{Completeness.}
+Take the product of the row set with the common basis of the perfect
+strategy, with literal address flips. Use the strategy's signed
+operators in every occurrence of their question. In a given edge,
+each processor wire is a Boolean function of commuting diagonal
+readable bits and scalar data. Its projection commutes with all
+answer operators. Thus the prescribed factors are signed permutations.
+On a joint eigenspace of the two lists of answer operators, the
+processor selects the prescribed equations. If this space is nonzero,
+the corresponding answer pair has positive probability on this
+sampled edge. Thus all its equations hold, and each product is $I$.
+The pointwise tests are therefore exact.
+
+Sort the rows in order of their labels using switches constant
+on the second coordinate. The network realizes every permutation.
+Indeed a desired permutation defines a bipartite multigraph between
+input and output low-bit pairs, with one edge per row. Its degree
+is two, so alternating colours on cycles assign the two intermediate
+low bits. The outer two switch layers set and read this bit, and
+induction routes each half, starting from one switch when $m=1$.
+Repeated labels carry identical signed operators. This gives a
+perfect finite model.
+
+\subsection{Repairing the rows}
+Let $\eta$ be the greatest individual failure density and $\rho$
+the sum of all failure densities, so $\rho\le s\eta$.
+We use normalized Hamming distance for permutations. A change in an
+operator or a colour on an $\alpha$ fraction of points changes the
+failure density of a test by at most $\alpha$ per syntactic occurrence,
+by telescoping and uniformity under fixed permutations. This includes
+inverses. We can use both branches when counting occurrences of a
+conditional test.
+
+Take $N$ disjoint copies if necessary to make the total size of the
+set $\Omega$ equal to $N D$ for an integer $D$. This changes none
+of the test densities. Let $\Omega_a=c^{-1}(a)$ and let $Y_h$ be the
+ordered product of flips for $h\in\F_2^m$. For each $h,j$,
+\[
+ \Pr_v[c(Y_h v)\ne c(v)+h]\le\rho,\qquad
+ \Ham(X_jY_h,Y_{h+e_j})\le\rho.
+\]
+Indeed the first path uses each coordinate flip at most once.
+The second inserts one flip into ordered position and possibly
+cancels a square, using each relevant test at most once.
+
+For a base address $a$ let $L_a$ be the mean over uniform $b$ of
+the number of points $v\in\Omega_a$ with $c(Y_{a+b}v)\ne b$.
+Let $K_a$ be the analogous mean of the sum over $j$ of the counts
+where $X_jY_{a+b}v\ne Y_{a+b+e_j}v$.
+Averaging over $a$ gives
+\[
+      \E_a L_a\le D\rho,\qquad \E_a K_a\le m D\rho,
+\]
+since in the sums over $v$ and $b$ the variable $h=c(v)+b$
+is uniform independently of $v$. For each $a,b$ the correct
+images in row $b$ number at most $|\Omega_b|$, by injectivity.
+Thus $(|\Omega_a|-D)_+\le L_a$, and
+$\E_a\big||\Omega_a|-D\big|\le 2D\rho$.
+Choose $a$ with
+\[
+ L_a+K_a+\big||\Omega_a|-D\big|\le (m+3)D\rho.
+\]
+Choose a set $W$ of $D$ symbols containing as many elements
+of $\Omega_a$ as possible, padding by new symbols if needed.
+On $(b,v)\in\F_2^m\times W$, for $v\in\Omega_a$ and
+$c(Y_{a+b}v)=b$, assign the point $Y_{a+b}v$.
+These assignments are injective, so complete to a bijection
+with $\Omega$. At most $(m+3)\rho$ of slots required completion.
+In these new coordinates replace the address by $b$ and
+each $X_j$ by the literal flip of $b_j$. The latter changes
+at most $3(m+3)\rho$ of points by the $K_a$ estimate, allowing
+for the two slots at the ends of the flip. Each permutation required
+to preserve the row now crosses rows on at most
+$\rho+2(m+3)\rho$ of points. Complete its restrictions within
+rows to bijections there, keeping all signs. The sum of failure
+densities after these repairs is at most
+\[
+              \rho_1=(1+3s^2)\rho\le 4s^2\rho.
+\]
+
+The shift $T_r$ now differs from literal addition of $2^r$
+on the row coordinate by Hamming distance at most $s\rho_1$.
+In fact each conditional flip is correct except on the union
+of the bad mask gates and its branch failure. Errors add under
+composition and along the partial product checks. In descending
+order, the lower bits needed by each carry are still unchanged.
+Replace all $T_r$ by literal shifts. All remaining test failures
+together have density sum at most
+\[
+          \lambda=(1+s^2)\rho_1\le 8s^4\rho\le 8s^5\eta.
+\]
+We henceforth use the repaired coordinates $(i,w)$.
+
+\subsection{Consistency across occurrences}
+We record a dimension-free counting observation for the comparisons.
+Suppose the rows of an array have entries $(q_i,d_i)$ where labels
+$q_i$ are drawn from a totally ordered alphabet and the $d_i$ are any data. An ordered pair $i<j$
+is good when $q_i<q_j$ or both entries are identical. This relation
+is transitive. If there are $H$ bad pairs at positive dyadic
+displacements, removing at most $8H$ entries leaves all pairs good.
+
+Indeed take a maximal matching of bad pairs of all displacements.
+For each match $i<j$ pick a uniformly random integer $l\in[i,j]$.
+Walk from $i$ to $l$ adding the powers of two in $l-i$ in
+increasing order, and walk from $j$ to $l$ subtracting those
+in $j-l$ in increasing order. This makes an increasing path
+from $i$ to $j$ upon reversing the second walk. Each path must
+use a bad dyadic edge. For a fixed edge $[p,p+d]$ with $d=2^r$,
+its use by the first walk requires
+\[
+       p-d+1\le i\le p,\qquad l\equiv p\pmod d,\qquad j-i\ge d.
+\]
+There are at most $d$ such starts because the matches are disjoint,
+and the congruence has probability at most $2/d$ in each interval
+of sufficient length. The second walk contributes at most two
+further expected uses, since $p+d\le j\le p+2d-1$ and
+$l\equiv p\pmod d$. Hence the matching has size at most $4H$.
+Deleting both ends of each match proves the observation.
+
+Apply it at each $w\in W$ to the final routed labels, using for
+$d_i$ the vector of the $k$ signed targets on $w$. A target is
+the pair consisting of the image in $W$ and the sign of the
+corresponding signed permutation on $e_w$. The expected $H/N$
+over $w$ is at most $\lambda$, since each bad comparison requires
+a failed comparison gate or test at its starting point and
+the circuits for different displacements are separate.
+
+Fix the switch at each pair to the value in the lower row.
+For a fixed $w$ this is an actual permutation of the rows through
+the layers, applied to both labels and signed targets. Conjugation
+by a literal bit flip reads exactly the partner's signed target
+on the same $w$. At each layer disagreement with the prescribed
+routing is confined to failed tests, allowing two rows for a
+failed switch agreement. Previously wrong entries are simply
+permuted. The initial sampler label is correct wherever all its gates
+pass. Thus on average at most $3\lambda$ of the final entries
+differ from the exact routing of the true labels and the initial
+signed targets. Discard these too. Pulling back by the exact routing
+shows that, except on a fraction at most $12\lambda$ of $(i,w)$,
+all occurrences with the same true label $q_i$ at a given $w$
+have identical initial signed targets. In particular if $i$ is
+uniform and $j$ is independently uniform among occurrences with
+label $q_i$, the two initial vectors disagree on a uniform $w$
+with probability at most $24\lambda$. Both marginals on rows
+are uniform. The exact row routing here is only used in the proof
+and can depend arbitrarily on $w$.
+
+\subsection{Rounding on each edge}
+Write $\|\cdot\|_2$ for normalized Hilbert--Schmidt norm and
+$\|\cdot\|_1$ for normalized trace norm. We give the rounding
+estimate used below, a version of \cite[Section 3]{sort}.
+
+\begin{lemma}\label{l:round}
+For $h$ unitaries $U_a$ in dimension $D$ satisfying
+\[
+ \|U_a^2-I\|_2\le x,\qquad \|U_aU_b-U_bU_a\|_2\le x,
+\]
+there are pairwise commuting unitary involutions in the same
+dimension at distance at most $20h^2 x$ from the respective $U_a$.
+\end{lemma}
+\begin{proof}
+Let $G=\F_2^h$ and let $f(g)$ be the ordered products.
+By adjacent swaps and cancellations,
+$\|f(g)f(l)-f(g+l)\|_2\le z=2h^2x$.
+Embed by
+\[
+         J\xi=|G|^{-1/2}\sum_{g\in G}|g\rangle f(g)\xi .
+\]
+Use Hilbert--Schmidt norms divided by $\sqrt D$ on all spaces.
+Translations $R_l$ on the first factor satisfy
+$\|R_lJ-J f(l)\|_2\le z$. Hence $P=JJ^*$ differs from its average
+$C$ under conjugation by translations by at most $2z$.
+Choose the projection $Q$ onto $D$ top eigenvectors of $C$,
+using joint eigenvectors with all translations, which commute.
+Among projections of rank $D$ this minimizes distance to $C$
+by maximizing $\operatorname{Tr}(CQ)$. Thus $\|Q-P\|_2\le4z$.
+There is an isometry $J'$ onto $Q$ with
+$\|J'-J\|_2\le\|Q-P\|_2$, by the singular values of $QJ$,
+since $1-a\le1-a^2$ on $[0,1]$. Transporting $R_l$ from the
+range of $Q$ by $J'$ gives an exact representation differing
+from $f(l)$ by at most $9z$. Apply this to the generators.
+\end{proof}
+
+For a tape $t$ let $z_t$ be the sum of failure densities of all
+edge tests at $(t,0,w)$ with $w$ uniform, including the constraint
+circuit, operators, commutations and products. Then
+$\E_t z_t\le2\lambda$. A failed equality of signed permutations
+on a fraction $p$ of basis vectors contributes at most $2\sqrt p$
+in normalized Hilbert--Schmidt norm. The same estimate holds for
+the branch relation defining each factor, since each column of
+its right side is a signed basis vector.
+
+For this tape apply Lemma~\ref{l:round} simultaneously to both
+lists of answer operators and to all processor wire signs,
+using $I-2D$ for a colour projection $D$. Readable inputs are
+the corresponding answer signs. Wire signs commute with one
+another exactly before rounding. Keep scalar inputs fixed.
+The change per sign is at most $40s^2\sqrt{z_t}$.
+The new wire projections and answer operators have a joint
+spectral measurement. In its outcomes the circuit must compute
+correctly except on a normalized trace at most $4000s^5 z_t$.
+Indeed each rounded AND or NOT gate has projection equation
+error at most $(2+60s^2)\sqrt{z_t}$ by telescoping.
+For commuting projections its squared error is exactly its
+failure trace. Sum over at most $s$ gates.
+
+Each supplied factor differs from the exact factor computed
+on the rounded wires and answers by at most
+$(2+80s^2)\sqrt{z_t}$ in the same norm. The supplied factor
+is unitary by its type and the new one is unitary by commutation.
+Telescoping their products and using the partial product
+equations thus puts each new product within $100s^3\sqrt{z_t}$
+of the identity. Its negative eigenspace has normalized trace
+at most $2500s^6 z_t$. Summing over equations and allowing
+the bad gates, the joint edge measurement fails the game with
+probability at most $10^4 s^7 z_t$. In this estimate the two
+endpoints still use the shared occurrence of the tape.
+
+\subsection{One measurement per question}
+Write $A_{i,a}$ and $B_{i,a}$ for answer observable $a$ at
+occurrence $i$ before and after the joint edge rounding.
+For $i,j$ with the conditional sampling used above, each bit satisfies
+\[
+   \E\|A_{i,a}-A_{j,a}\|_2^2\le 96\lambda,\qquad
+   \E_i\|B_{i,a}-A_{i,a}\|_2^2\le 3200s^4\lambda.
+\]
+Using the two uniform marginals and the squared three-term
+inequality gives
+\[
+   \E_{i,j}\sum_{a=1}^k\|B_{i,a}-B_{j,a}\|_2^2
+       \le 2\cdot10^4 s^5\lambda.
+\]
+For each label $q$ choose one representative occurrence $j(q)$
+by averaging, preserving this bound with $j=j(q_i)$.
+Its rounded observables commute. Use their joint spectral
+measurement as the strategy at $q$. Unused labels may take
+arbitrary measurements.
+
+For the full joint measurements $(P_l)_l,(Q_l)_l$ of any two
+commuting lists of signs $(B_a)_a,(C_a)_a$, with no commutation
+assumed between lists,
+\[
+  \left(\sum_l\|P_l-Q_l\|_1\right)^2
+        \le 2\sum_l\|P_l-Q_l\|_2^2
+        \le \sum_a\|B_a-C_a\|_2^2 .
+\]
+The first estimate uses Cauchy--Schwarz and total normalized
+rank of the differences at most two. The second follows by
+summing $\tr(P_l Q_{l'})$ on unequal outcomes and charging
+each to a differing bit. In a game probability
+$\tr(P_l R_{l'})$, changing one measurement costs at most
+the total trace norm on the left before squaring, since for
+each answer the permitted outcomes of the other measurement
+sum to a projection. Replacing both endpoints therefore costs
+at most $400s^3\sqrt\lambda$ on the average by Cauchy--Schwarz.
+Before replacement the two lists commute on each edge and their
+trace law is exactly the joint spectral law used above.
+
+The resulting synchronous strategy has loss at most
+\[
+     2\cdot10^4s^7\lambda+400s^3\sqrt\lambda
+        \le s^{15}\sqrt\eta ,
+\]
+where we used $s\ge100$, $\lambda\le8s^5\eta$ and $\eta\le1$.
+If $\eta\le s^{-32}$, this loss is at most $1/s<1/2$.
+This contradicts the negative case of the tailored game and
+proves Theorem~\ref{t:local}.

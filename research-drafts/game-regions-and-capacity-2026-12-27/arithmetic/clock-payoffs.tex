@@ -1,0 +1,905 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.95in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\setlength{\emergencystretch}{1.5em}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\E}{\mathbb E}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\gain}{\mathcal G}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle #1|}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\supp}{\operatorname{supp}}
+
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\e}{\mathrm e}
+\newcommand{\Err}{\mathcal E}
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\ct}{\mathcal T}
+\newcommand{\N}{\mathbb N}
+\newcommand{\K}{\mathsf K}
+\newcommand{\ot}{\mathbin{\overline\otimes}}
+\title{One rational Bell functional with noncomputable synchronous value\\
+\large A geometric clock, deterministic computation and delayed payments}
+\author{Jason Gray mathematics programme}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We construct a single rational linear functional
+whose supremum over the synchronous finite-dimensional
+quantum correlations has the Turing degree of the
+halting set. It uses finitely many binary questions.
+There is no additional equality imposed on these
+correlations. The proof works with normalized matrix
+traces, hence with exact synchrony. A geometric
+clock makes errors along a deterministic computation
+summable in squared norm. For each test the machine
+itself computes an accuracy for verifying the test,
+and it delays payment long enough to absorb the
+cost of any incorrect decision. Finally we convert
+a finite list of polynomial relations to pair
+probabilities while retaining the squared order
+of every penalty and trace error.
+\end{abstract}
+
+\section{Statement}
+For an integer $n$ write $\mathcal S_n$ for the
+closure of the set of arrays
+\[
+                (\tau(P_iP_j))_{1\le i,j\le n}
+\]
+from projections in one finite matrix algebra
+with normalized trace $\tau$. These arrays specify
+the synchronous binary quantum correlations in
+the closure of the finite synchronous model.
+Indeed the diagonal gives the marginals and
+complements give every other entry. Finite tracial
+direct sums with arbitrary weights give the same
+closure by approximating their weights by matrix
+multiplicities. See \cite[Section 2]{D} for the
+tracial formulation.
+
+\begin{theorem}\label{t:value}
+There exist a fixed $n$ and rational coefficients
+$a_{ij}$ such that
+\[
+               \max_{p\in\mathcal S_n}\sum_{i,j} a_{ij}p_{ij}
+\]
+has precisely the Turing degree of the halting
+problem.
+\end{theorem}
+
+The optimization in this theorem takes place on
+the entire synchronous set. It has no promise of
+perfect play on any other tests. Arbitrary
+nonsynchronous strategies are outside the
+statement. This distinction matters in the proof,
+where normalized traces prevent first-order errors
+in the dimensions of approximately equal projections.
+
+
+We build on Duman \cite{D}, who encodes a sequence
+of games in finitely many variables and obtains
+noncomputable optima on a fixed exposed face. Our
+starting tests are the tracial three-colouring
+problems of Culf and Mastel \cite{CM}. To turn
+constraints into a single objective we will use
+a finite coefficient times the sum of their
+squared defects. In particular no limiting
+procedure on the coefficients is involved.
+
+\section{The test at one instant}
+
+All matrix $2$-norms in this paper use normalized
+trace, $\|X\|_2=\tau(X^*X)^{1/2}$. In a finite
+list of polynomial equations the variables may be
+specified as projections, positive contractions or
+unitaries. These type conditions are always exact
+unless explicitly relaxed. The coefficients are
+real rational. Use $\K\subset\N=\{0,1,\ldots\}$
+for the halting set. Let $G_e$ be the graph
+associated to program $e$ by \cite{CM} as
+detailed in \cite[Section 2]{size}. The
+infimum over finite matrix three-colourings
+of the averaged error
+\[
+          \E_{vw}\sum_{i=1}^3\tau(P_{v,i}P_{w,i})
+\]
+is zero for $e\in\K$ and is at least a fixed rational
+$\gamma\in(0,1)$ otherwise. At each vertex the
+three projections form a partition of the
+identity and the average is over an explicit
+nonempty edge list with multiplicities.
+
+\begin{lemma}\label{l:read}
+There is a fixed list of polynomial equations
+$\mathcal R(T,X)=0$ in a positive contraction
+$T$ and further variables $X$, including
+$[T,X_i]=0$. There are computable positive
+dyadics $\theta_e<1$ and computable positive
+rationals $\eta_e<1$ with these properties:
+\begin{enumerate}
+\item If $e\in\K$, there are matrix models with
+$T=\theta_e I$ and defects arbitrarily small
+in $2$-norm.
+\item In any finite matrix algebra if every
+defect in $\mathcal R$ and $\|T-\theta_e I\|_2$
+is at most $\eta_e$, then $e\in\K$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Take the reader of \cite[Lemma 3]{D} on the
+three-colouring partition and conflict game
+for $G_e$, replacing the code by $T$.
+In any faithful tracial von Neumann model
+with scalar $T=\theta_e I$, the polynomials
+there give a three-colouring in a corner of
+trace at least $\theta_e^2$. Specifically the
+corner is $ER$ and the answer projections are
+compressions of $U^{-t}SU^t$ at the computed
+visits. In reverse an exact solution in a tracial
+ultraproduct of matrices supplies an exact reader
+solution by the same finite amplifications.
+For $e\in\K$ take the tracial ultraproduct
+of colourings with errors tending to zero.
+Projection, positive contraction and unitary
+variables all lift in their types by spectral
+rounding, clipping and polar decomposition.
+Thus the first assertion follows.
+
+For the effective tolerance use the argument of
+\cite[Lemma 2.1]{fixed}. For clarity that lemma
+allows projections as generators. One may replace
+each unitary by two selfadjoint contractions, and
+consider arbitrary selfadjoint contractions for
+the projection and positive variables too, using
+the equations for their types, including
+positivity as a closed constraint. Moment tests
+use positive semidefinite matrices for $1-X_i^2$
+on the allowed words (and for $X_i$ for positive
+variables). Thus the limiting tracial representation
+has bounded generators of the required types.
+Test all equations including $T=\theta_e I$
+to trace $2$-norm accuracy $1/r$ at level $r$.
+The identical strict inequalities on the output
+corner and colouring polynomials, with the same
+rounding inside the corner, give some computably
+found tolerance ensuring a matrix colouring of
+error at most $\gamma/2$. This proves the second
+assertion. This argument also applies if the
+input matrices satisfying the tolerances are
+compressed contractions and the polynomial
+type equations are only approximately satisfied,
+with an additional decrease in $\eta_e$.
+\end{proof}
+
+
+The reader at parameter zero has an idle exact
+matrix model. In the notation of \cite[Lemma 3]{D}
+take both shifts equal to the identity and
+$P_0=I$ for digit zero, with all remaining
+variables zero.
+
+\begin{lemma}[Localization]\label{l:local}
+There are computable positive rational
+$h_e,C_e$ such that whenever $e\notin\K$ and
+the defects in $\mathcal R(T,X)$ are at most
+$\delta$,
+\[
+         \tau\big(\mathbf1_{\{|T-\theta_e I|\le h_e\}}\big)
+                            \le C_e\delta^2 .
+\]
+\end{lemma}
+\begin{proof}
+Use $h_e=\eta_e/8$ and a piecewise linear
+function equal to one on the indicated interval,
+zero outside the interval of radius $2h_e$,
+linear between. Apply it to $T$ to give $F$.
+For each variable $X_i$ and adjoint,
+\[
+       \|[F,X_i]\|_2\le \delta/h_e
+\]
+by the entrywise estimate in a basis for $T$.
+Put $P_s=\mathbf1_{\{F^2\ge s\}}$ for $0<s\le1$
+and $u=\tau(F^2)$. If $u>0$, use the probability
+measure $\tau(P_s)\,ds/u$, and the normalized
+trace of the corresponding corner. Then
+\[
+     \E_s\left(\|[P_s,X_i]\|_2^2/\tau(P_s)\right)
+                   \le 2\delta/(h_e\sqrt u).
+\]
+Indeed integrating before division by $u$ gives
+the sum of squared matrix entries weighted by
+$|f_j^2-f_k^2|$, where $f_j$ are the eigenvalues
+of $F$. Factor this difference, use Cauchy--Schwarz
+and the contraction norm bound. The norm in the
+numerator is taken on the original algebra.
+
+Compress the variables to $P_s$. For each
+equation, including type equations, the root
+mean square of the corner defect is at most
+\[
+           C\left(\delta/\sqrt u+
+                      \sqrt{\delta/(h_e\sqrt u)}\right)
+\]
+with a computable fixed constant $C$. Indeed,
+commuting the interposed projections to one side
+of a word costs at most the sum of the indicated
+commutator norms divided by $\sqrt{\tau(P_s)}$,
+and compressing the original defect costs at
+most its norm divided by this same denominator.
+The parameter stays within $2h_e$ of its target
+in operator norm for every such compression.
+If $u>C_e\delta^2$ for a sufficiently large
+computable rational $C_e$, the sum of expected
+squared defects is below $\eta_e^2$, so one
+compression meets the tolerances of
+Lemma~\ref{l:read}. This is impossible.
+\end{proof}
+
+
+\section{A deterministic computation with geometric weights}
+
+Use a fixed ordinary machine running the following
+program on blank input. For $e=0,1,\ldots$ it
+computes $\theta_e,h_e,C_e$ and a positive
+integer $m_e$ with
+\begin{equation}\label{e:wait}
+              2^{-m_e}(1+C_e+h_e^{-2})\le 2^{-e}.
+\end{equation}
+It writes the code $\theta_e$ to a numerical
+register $B$ as an exact dyadic. It then visits
+three distinguished states:
+\begin{enumerate}
+\item a preparation state at step $t_e-1$,
+\item a test state at step $t_e$,
+\item a payment state at step $v_e\ge t_e+m_e$.
+\end{enumerate}
+Each visit lasts one step. The visits for
+successive $e$ are disjoint and ordered.
+They all occur in finite computable time, since
+the search in Lemma~\ref{l:read} terminates
+without knowing if $e$ halts. All waiting can
+be implemented with ordinary tape instructions.
+Let the corresponding control projections be
+$\Theta,\Phi,\Psi$.
+
+Use the rational polynomial registers of
+\cite[Section 5.1]{D}, now with no numerical
+input. In brief, projections represent the
+finite control. Two stacks use digits in
+$\{1,\ldots,q\}$ and base $c>2q+1$ for codes
+$\sum_{j\ge1}d_j c^{-j}$. A code $S$ has
+an auxiliary partition $P_i$ and remainder
+$R$ with
+\[
+            c S=\sum_{i=1}^q iP_i+R,\qquad
+                      0\le R\le I/2.
+\]
+Use a scaled positive contraction for $R$.
+All simultaneous registers commute. These are
+static equations. Pop uses the remainder and
+push uses $(d I+S)/c$. The two stacks encode
+a two-sided tape. Branch indicators are products
+of top digit projections and control projections.
+A dyadic is written by successive updates
+$x\gets (x+d)/2$ with binary digits in reverse
+order, starting at zero. Thus with primary
+variables $Z=(Z_i)$ for control, stacks and
+numerical registers and auxiliary variables $Y$
+for top digits and remainders we have a fixed
+polynomial update $F(Z,Y)$ of the primary variables.
+The blank initial data $z_0$ are rational.
+Use $z_t,y_t$ for the deterministic primary and
+auxiliary values at time $t$.
+
+Fix an integer $b\ge4$, to be chosen sufficiently
+large once the computation has been specified.
+Use $b$ unitaries $V_a$ and $b$ projections
+$P_a'$ with $0\le a<b$. Write $W_a=V_a P_a'$
+and impose
+\begin{equation}\label{e:partial}
+       W_a W_a^*=S_*,\qquad
+             \sum_a P_a'=I
+\end{equation}
+with $S_*$ another projection.
+Thus the $W_a$ map disjoint domains onto one
+common range. We will explain the treatment of
+errors in these relations below. For now
+take them exact. Impose
+\begin{equation}\label{e:updates}
+      (Z_i-z_{i,0}I)(I-S_*)=0,\qquad
+                  Z_iW_a=W_a F_i(Z,Y).
+\end{equation}
+
+
+Include pairwise orthogonality within all
+partitions, including the $P_a'$, in the
+equation list. Let $\delta$ bound all equation
+errors in normalized $2$-norm, with
+\eqref{e:partial} still exact.
+
+\begin{lemma}\label{l:clock}
+For sufficiently large fixed $b$ there are
+positive matrices $E_t$ such that
+\[
+  \sum_{t\ge0} E_t=I,\quad
+  \tau(E_t)=(1-1/b)b^{-t},\quad
+  E_{t+1}=\frac1b\sum_a W_a E_t W_a^*
+\]
+and
+\[
+   \sum_{t\ge0}\sum_i
+       \|(Z_i-z_{i,t}I) E_t^{1/2}\|_2^2\le C\delta^2 .
+\]
+\end{lemma}
+\begin{proof}
+Use $E_0=I-S_*$ and the displayed recurrence.
+The positive map of that recurrence takes $I$
+to $S_*$ and multiplies traces by $1/b$, giving
+the assertions about the sum and traces by
+telescoping. No commutation with the $E_t$ or
+idempotence of these weights is asserted.
+
+For a matrix $B'$ put
+$|B'|_t=\|B' E_t^{1/2}\|_2$, so that
+$\sum_t |B'|_t^2=\|B'\|_2^2$. Denote the sum
+of squared primary errors at time $t$ by $d_t$.
+If $u_t$ denotes the sum of squared static
+defects in $|\cdot|_t$, we have
+\begin{equation}\label{e:poly}
+       \sum_i |F_i(Z,Y)-z_{i,t+1} I|_t^2
+                          \le C_0(d_t+u_t)
+\end{equation}
+with $C_0$ independent of $b,t$.
+
+First consider a stack at scalar value $s$.
+For a wrong digit $i$ the interval $[i,i+1/2]$
+is at distance at least $1/2$ from $cs$. Hence
+\[
+ \tfrac12|P_i|_t\le |(cs-i-R)P_i|_t
+                        \le C\sqrt{d_t+u_t}.
+\]
+For the last inequality multiply the stack
+equation on the left by $P_i$, using the
+orthogonality and commutation defects.
+Summing the partition gives the same error
+bound for the correct digit relative to one.
+The remainder is now also controlled by the
+stack equation. Finally telescope each monomial
+from the right, substituting scalar values and
+using the contraction bounds on preceding
+factors. This proves \eqref{e:poly}.
+
+The starting error $d_0$ is $O(\delta^2)$ by
+\eqref{e:updates}. Write $D_{ia}=Z_i W_a-W_aF_i$.
+By the recurrence, the two-term squared norm
+inequality and $\sum_a W_a^*W_a=I$,
+\[
+   d_{t+1}\le\frac2b\sum_{i,a}|D_{ia}|_t^2+
+                         \frac{2 C_0}b(d_t+u_t).
+\]
+Take $b>4 C_0$ and sum, obtaining the claim.
+\end{proof}
+
+\section{The payment inequality}
+
+Add a projection $A$ serving as a bit, a
+payment projection $O$ and the reader variables
+$T,X$. Impose all equations $\mathcal R(T,X)$
+and the following:
+\begin{equation}\label{e:bit}
+ (AW_a-W_a A)(I-\Theta)=0,\qquad
+         T A\Phi=A\Phi B,\qquad O=A\Psi .
+\end{equation}
+Thus after the preparation step the bit may
+be chosen afresh. At a test, when the bit
+is one, the reader must use the indicated code.
+Let
+\begin{equation}\label{e:value}
+       \omega=\sum_{e\in\K}(1-1/b)b^{-v_e}.
+\end{equation}
+In particular $\omega$ has degree $\K$, since
+the times are computable in increasing order
+and the full geometric tail beyond $v_e$
+is at most $1/(b-1)$ times the contribution
+of $e$ if present.
+
+\begin{lemma}\label{l:pay}
+With all polynomial defects bounded by $\delta$
+in trace $2$-norm and \eqref{e:partial} exact,
+\[
+                         \tau(O)\le\omega+C\delta^2 .
+\]
+Conversely there are matrix models with defects
+tending to zero and $\tau(O)\to\omega$.
+\end{lemma}
+\begin{proof}
+Use the notation from Lemma~\ref{l:clock}.
+At any test $t=t_e$ with $e\notin\K$,
+\begin{equation}\label{e:false}
+ a_t:=|A|_t^2\le
+             C(1+C_e+h_e^{-2})\delta^2.
+\end{equation}
+Indeed $|(T-\theta_e I)A|_t\le C\delta$.
+To see this insert $\Phi$ on the right, using
+$|I-\Phi|_t\le C\delta$, then apply
+\eqref{e:bit} and $|B-\theta_e I|_t\le C\delta$.
+The part of $A E_t^{1/2}$ in the indicated
+spectral window for $T$ has squared norm at
+most $C_e\delta^2$ by Lemma~\ref{l:local},
+since $A E_t A\le I$. Outside, use the
+distance $h_e$ from the code.
+
+
+Extend the notation $a_t$ to every step.
+At each step other than preparation, write
+$G_a=(AW_a-W_aA)(I-\Theta)$. Since the ideal
+$\Theta$ is zero at this step,
+\[
+               |AW_a-W_aA|_t\le |G_a|_t+2|\Theta|_t.
+\]
+Thus, by the recurrence and
+$\sum W_a^*W_a=I$,
+\[
+          a_{t+1}\le(2/b)a_t+u'_t,\qquad
+    u'_t=\frac4b\sum_a |G_a|_t^2+16|\Theta|_t^2.
+\]
+The sum of $u'_t$ over nonpreparation steps
+is $O(\delta^2)$ by Lemma~\ref{l:clock} and
+the defect bounds. Iterating over the disjoint
+intervals from tests through payments gives
+\[
+  \sum_{e\notin\K}a_{v_e}
+   \le \sum_{e\notin\K}(2/b)^{m_e}a_{t_e}
+                          +O(\delta^2)=O(\delta^2)
+\]
+by \eqref{e:false} and \eqref{e:wait}.
+
+Finally $\tau(O)=\sum_t |O|_t^2$. At payments
+for halting programs use the exact upper bound
+$|O|_{v_e}^2\le\tau(E_{v_e})$. At all other
+times use
+\[
+ |O|_t\le |O-A\Psi|_t+
+            |\Psi-\psi_t I|_t+\psi_t |A|_t ,
+\]
+where $\psi_t\in\{0,1\}$ is the deterministic
+payment flag. Squaring and summing the three
+contributions gives $O(\delta^2)$ on these
+times. This proves the upper bound.
+
+For the converse take the matrix basis of
+strings of length $l$ in $b$ letters, with
+the uniform trace. Use the last-letter projections
+for $P'_a$ and let $V_a$ move the last letter
+to the front, subtracting $a$ modulo $b$
+from that letter. The common range of the $W_a$
+is the first-letter-zero subspace. Put the
+configuration at time $t$ on the diagonal at
+strings with $t$ initial zeros before the first
+nonzero letter, and use time $l$ on the all-zero
+string. Under $W_a$ every nonzero string in
+its domain advances exactly one step. Set the
+bit to zero initially and after each preparation
+set it to the correct halting indicator for its
+test, retaining it until the next such assignment.
+Use $O=A\Psi$.
+At tests with bit one use parameter $\theta_e$
+and reader matrices with defects at most $1/l$,
+possible by Lemma~\ref{l:read}. Elsewhere use the
+idle reader at zero. These are diagonal in string
+indices with an extra matrix factor of common
+multiple size for the finitely many active
+tests. All shifts act trivially on that extra
+factor. The only propagation errors occur on
+the all-zero string, of mass $b^{-l}$, with
+operator norms bounded independently of $l$.
+Thus all defects tend to zero. The masses of
+the times less than $l$ are precisely
+$(1-1/b)b^{-t}$, giving the indicated limit.
+\end{proof}
+
+
+\section{Quadratic penalties survive the conversion}
+
+We convert the polynomial model to the pair
+probabilities in Theorem~\ref{t:value}.
+In this section $X\simeq Y$ means
+$\|X-Y\|_2\le C\delta$ for a fixed constant,
+uniformly in dimension. Every operator used in
+these comparisons has bounded operator norm,
+so products of a fixed number of factors preserve
+the estimates. For projections, a stronger trace
+consequence is crucial:
+\begin{equation}\label{e:rank}
+    |\tau(P)-\tau(Q)|\le\|P-Q\|_2^2 .
+\end{equation}
+Indeed $\tau(PQ)$ is at most either trace.
+
+We record the elementary repairs used below.
+\begin{enumerate}
+\item A fixed list of projections satisfying
+$P_iP_j\simeq0$ for $i\ne j$ and $\sum_i P_i\simeq I$
+can be changed by $O(\delta)$ in $2$-norm
+to an exact partition. After the earlier changes,
+compress the next projection to the remaining
+space and round at $1/2$. Compression changes it
+by $O(\delta)$ by the product estimates, so its
+idempotence defect after compression is
+$O(\delta)$ and rounding costs at most twice that
+defect. Use the remainder for the last projection.
+\item If these $k$ projections also have traces
+within $O(\delta^2)$ of $1/k$, after first
+amplifying by $I_k$ we may assume they have
+exactly equal ranks in the repaired partition.
+Indeed \eqref{e:rank} preserves the trace
+estimates through the first repair. Move the
+necessary basis vectors between ranges of the
+repaired projections, changing at most
+$O(\delta^2)$ of the normalized dimension.
+A lone projection can be adjusted to a nearby
+specified rank by the same operation.
+\item For an operator $X$ between two projections
+of equal rank with $X^*X$ within $O(\delta)$
+of the domain projection in $2$-norm, a unitary
+between their ranges exists within $O(\delta)$
+of $X$. This follows by singular values and
+$|s-1|\le |s^2-1|$ for $s\ge0$.
+\end{enumerate}
+
+\paragraph{Repair of the clock.}
+Allow \eqref{e:partial} to have errors of order
+$\delta$, including pairwise product errors in
+the domain partition. The projections
+$V_a P'_a V_a^*$ have traces within $O(\delta^2)$
+of $\tau(S_*)$ by \eqref{e:rank}. Repairing the
+partition first shows these traces are within
+$O(\delta^2)$ of $1/b$. With amplification,
+therefore, adjust $S_*$ and the partition to
+the required ranks. For each resulting pair of
+projections $P=V_a P'_a V_a^*$, $Q=S_*$ of
+equal rank, $P\simeq Q$. There is a unitary
+$U\simeq I$ mapping $P$ onto $Q$. Apply the third
+repair to $QP$ and $(I-Q)(I-P)$ on the two
+respective domains. Their sum is close to $I$.
+Replace $V_a$ by $UV_a$ for this pair. This makes
+\eqref{e:partial} exact with all other errors
+$O(\delta)$, without changing the trace of the
+payment projection. Lemma~\ref{l:pay} applies.
+
+
+\paragraph{The polynomial system as affine rows.}
+Use \cite[Lemma 4 and Corollary 12]{D}. We
+give the estimates to ensure no loss of exponent.
+A projection is $(I+u)/2$ with $u$ a unitary
+satisfying $u^2=1$. A positive contraction is
+$(2I+u+u^*)/4$ with $u$ unitary, since a
+selfadjoint contraction $x$ is the real part
+of $x+\ii\sqrt{1-x^2}$. Introduce symbols for
+letters, inverses, the identity and ordered
+products, with constraints $uv=w$ to evaluate
+all words. The original real linear equations in
+these symbols include the expansions of our
+polynomial equations.
+
+Use a partition $e_1,e_2,e_3$. For each symbol $u$
+and $i<j$ set $E=e_i+e_j$, $D=e_i-e_j$. Use
+two projections $P_{ij}(u),F_{ij}(u)$ and the
+row
+\[
+        T_{ij}(u)=2P_{ij}(u)-E,\qquad
+        (3T_{ij}(u)+4D)/5=2 F_{ij}(u)-E.
+\]
+Require both projections supported on $E$
+by explicit conflicts with the remaining
+$e_k$. For every multiplication triangle
+$uv=w$ require
+\begin{equation}\label{e:triangle}
+       (I+T_{12}(u)+T_{23}(v)+T_{13}(w))/3
+                    \quad\text{equal to a fresh projection}.
+\end{equation}
+Include the triangles $(1,1,1),(u,1,u),(1,u,u)$.
+Impose linear equations on the $T_{12}(u)$,
+using $T_{12}(1)$ for the identity. For the
+sign $u$ of the payment projection require
+a joint partition for $P_{12}(u),P_{12}(1)$
+with their affirmative-affirmative cell $J$,
+as in \cite[Corollary 12]{D}.
+
+In reverse, an exact model of the polynomial
+system gives exact equations on the threefold
+matrix amplification. Use $u$ in the $(i,j)$
+entry of $T_{ij}$, its adjoint in $(j,i)$,
+zero elsewhere. Both required projections then
+exist by squaring on $E$. The triangle matrix
+is a projection by the product relation.
+The payment cell is
+\begin{equation}\label{e:cell}
+         \frac12\begin{pmatrix}O&O\\ O&O\end{pmatrix}
+\end{equation}
+on the first two blocks, zero elsewhere.
+These operations apply also in a tracial
+ultraproduct.
+
+In the forward direction suppose the affine rows
+are valid up to $\simeq$, all projections are
+exact, and partition, conflict and joint cell
+relations hold up to $\simeq$, including the
+product errors within each partition. Repair
+the $e_i$ first. For $T=T_{ij}(u)$ the explicit
+conflicts give $T\simeq E T E$, $T^2\simeq E$.
+The same holds for $(3T+4D)/5$. Hence
+$TD+DT\simeq0$ and the diagonal blocks are
+small. With $X_{ij}(u)=e_i T e_j$,
+\[
+      X_{ij}X_{ij}^*\simeq e_i,\qquad
+      X_{ij}^* X_{ij}\simeq e_j .
+\]
+Thus the ranks of $e_i$ differ by at most
+$O(\delta^2)$ times dimension. For example
+a rectangular matrix has a kernel on the larger
+side of dimension at least the rank difference,
+on which the indicated defect has magnitude one.
+Apply the second repair, then replace each
+$X_{ij}(u)$ by a unitary between the respective
+corners, with $O(\delta)$ changes as above.
+
+
+Taking the $(1,3)$ block of the idempotence
+estimate from \eqref{e:triangle} yields
+$X_{12}(u)X_{23}(v)\simeq X_{13}(w)$. Identify
+the three corners via the repaired
+$X_{12}(1),X_{13}(1)$. The reference triangles
+now give $X_{23}(1)\simeq I$ in these coordinates,
+and identify the three placements of each symbol
+up to $\simeq$. Changing to the normalized trace
+of one block only costs a factor $\sqrt3$ in norm.
+Consequently all symbol products hold up to
+$\simeq$ in that block. Enforce inverse symbols
+exactly by taking adjoints. A sign with
+$u^2\simeq I$ is within $O(\delta)$ of an
+actual symmetry by spectral rounding to $\{\pm1\}$.
+By induction on word length all original operators
+can now be taken in their exact types with
+all polynomial defects $O(\delta)$. The joint
+cell $J$ is within $O(\delta)$ of the product
+of the two graph projections since its partition
+and the marginal sums hold to this accuracy.
+Thus it is within $O(\delta)$ of the projection
+\eqref{e:cell} for the recovered $O$. By
+\eqref{e:rank} the original trace of $J$ differs
+from one third of the recovered trace of $O$
+by $O(\delta^2)$.
+
+\paragraph{The affine rows as conflicts and partitions.}
+Use the construction of \cite[Lemma 5]{D}.
+We explain its linear error estimate on
+$2$-norms. All extra relations concern
+projections. Containment uses a conflict with
+a complement. Disjoint sums and complements
+use partitions. A commuting product of projections
+is the corresponding cell of a joint partition,
+with the two marginals fixed by disjoint sums.
+Indeed with $O(\delta)$ errors in these
+constraints, including products of different
+cells, multiplication of the marginal sums
+recovers that cell in both orders up to
+$\simeq$. This also handles commuting products
+of signs.
+
+Introduce $l$ pairs of signs $X_i,Z_i$ as
+auxiliary matrix units, commuting across pairs
+and with the original projections. Require
+anticommutation within each pair by the magic
+square there. In detail its upper left entries
+are $\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)$,
+with $b=X_i,c=Z_i$. Within rows and columns
+require commuting entries with row products
+$I$ and column products $I,I,-I$. Completing
+the rows and columns gives $abcd\simeq-acbd$,
+hence $bc\simeq-cb$. In the exact converse
+one uses independent copies of the two Pauli
+signs for $a,d$ and for $b,c$.
+
+
+For each affine row clear denominators and
+pad the lists of terms with zeros on both sides
+to length $2^{l-1}$, choosing $l$ large enough
+for all rows. Terms $B_w$, $w\in\{0,1\}^l$,
+are projections, identity or zero, with sign
+$(-1)^{w_1}$. Write $E_w$ for the joint $Z$-cells,
+so $Z_i$ has sign $(-1)^{w_i}$ there.
+Use the two joint $X$-cells $P_\pm$ with
+signs all positive for $+$ and negative only
+on the first bit for $-$. Form the projection
+$D=\sum_w E_w B_w$ by commuting products and
+disjoint sums. Require another projection $G$
+satisfying $G\ge P_-$, $GP_+=0$, $[G,D]=0$.
+Then $P_+ D P_-\simeq0$ by multiplying these
+relations.
+
+For the reverse implication to the original
+rows note that, with $d=2^l$ and
+$X^u=X_1^{u_1}\cdots X_l^{u_l}$,
+\[
+    X^u E_v\simeq E_{u+v}X^u,\quad
+    P_+\simeq d^{-1}\sum_u X^u,\quad
+    P_-\simeq d^{-1}\sum_u (-1)^{u_1}X^u
+\]
+using bitwise addition modulo two. These
+follow by expanding fixed products and using
+the signed commutations. Applying the expansions
+on both sides of $D$ gives
+\[
+  0\simeq E_v P_+ D P_- E_v
+    \simeq d^{-2} (-1)^{v_1} E_v
+                       \sum_w (-1)^{w_1} B_w .
+\]
+Indeed only $X^{w+v}$ on each side of $E_w B_w$
+contributes at this accuracy. Summing with signs
+over $v$ proves the affine row up to $\simeq$.
+The fixed $d$ can enter the constant freely.
+
+Conversely, for exact original rows use the
+indicated matrix amplifications. Now $D$
+is diagonal with blocks $B_w$, so $P_+ D P_-$
+vanishes by the signed sum. Take $G$ to be the
+support of
+$D P_- D+(I-D)P_-(I-D)$, as in \cite{D}.
+Its range is the closed span of the ranges of
+$DP_-$ and $(I-D)P_-$, proving all the required
+properties. This works in a tracial ultraproduct
+by spectral calculus \cite[Section 6.1]{D}.
+Original traces are preserved.
+
+
+\section{One linear functional}
+
+\begin{proof}[Proof of Theorem~\ref{t:value}]
+Use a binary question for each projection in
+the final list, naming it by its affirmative
+projection. Let $L$ be the sum of
+$\tau(P_iP_j)$ for all conflicts, including all
+distinct pairs of each partition, plus
+\[
+                \sum_{\mathcal P}
+           \tau\left[\left(\sum_{i\in\mathcal P}P_i-I\right)^2\right]
+\]
+where the square is inside the trace. Thus $L$
+is the restriction of a rational affine linear
+functional of the pair probabilities. Use one
+additional question $I_0$ for the identity and
+replace constant terms by its diagonal value,
+with a penalty for failure to be the identity,
+as specified below.
+
+First keep the constants. At every matrix tuple
+all errors in the final relations are bounded
+by $\delta=\sqrt L$ in normalized $2$-norm,
+since $\|P_iP_j\|_2^2=\tau(P_iP_j)$.
+By the conversion, including the clock repair,
+a polynomial model exists with errors at most
+$C\delta$ and payment trace within $C\delta^2$
+of $3\tau(J)$. Lemma~\ref{l:pay} gives
+\[
+                   3\tau(J)\le\omega+C'L .
+\]
+Conversely use the models with limiting payment
+$\omega$ from that lemma. Pass to a tracial
+ultraproduct and apply the exact conversions
+to get projections with $L=0$ and
+$3\tau(J)=\omega$. Lifting the finitely many
+projections individually gives arbitrarily
+accurate matrix models, since all required
+pair moments converge along the ultrafilter.
+Thus the supremum of $3\tau(J)-K L$ is exactly
+$\omega$ for a sufficiently large fixed integer
+$K$. Equivalently, if this expression has constant
+term $c$, add an integer $k>|c|$ and replace
+$c+k$ in the new expression by $(c+k)\tau(I_0)$.
+The extra projection is otherwise unconstrained,
+so this rational linear functional has maximum
+$\omega+k$ on $\mathcal S_n$. This is the required
+degree.
+\end{proof}
+
+\begin{corollary}\label{c:rate}
+The least matrix size giving a value within
+$2^{-s}$ of that maximum eventually exceeds
+every computable function of $s$. Every bound
+for this size computes the halting set. The
+same holds if arbitrary finite tracial mixtures
+are allowed and only the largest matrix summand
+is charged.
+\end{corollary}
+\begin{proof}
+In size at most $d$ the maximum minus the
+integer shift is an algebraic number $a(d)$
+computable by real quantifier elimination.
+A mixture cannot improve it. A bound gives
+arbitrary accuracy in $\omega$ by these maxima.
+For eventual domination fix a total computable
+$f$, increasing it to its running maximum and
+at least one. Index programs by binary length
+order. Take a strictly increasing computable
+$g(j)$ with
+\[
+            2^{-g(j)} < (1-1/b)b^{-v_j}.
+\]
+For each $j$, dovetail all programs to enumerate
+the increasing partial sums in \eqref{e:value}
+until exceeding $a(f(g(j+1)))$. This always
+stops since the latter number is computable
+and no larger than $\omega$, which is
+noncomputable. The number $T(j)$ of simulated
+steps is a computable function.
+
+
+For $2^m\le j<2^{m+1}$ there is a program of
+length $O(\log(m+2))$ which computes
+$\max_{2^m\le i<2^{m+1}}T(i)$ with $m$
+hardwired, runs longer than this maximum and
+then halts. For large $m$ its index is at most
+$j$ and its contribution is still missing
+when the partial sum passes $a(f(g(j+1)))$.
+Consequently the gap between this bounded-size
+maximum and $\omega$ exceeds $2^{-g(j)}$.
+For $g(j)\le s<g(j+1)$ size $f(s)$ is
+therefore insufficient, as claimed.
+\end{proof}
+
+\paragraph{Checks.}
+The companion \path{check_clock_payoffs.py}
+tests the contraction on geometric weights,
+the finite cyclic implementation, the signed
+row compression and the waiting estimates in
+rational arithmetic.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{CM} E. Culf and K. Mastel,
+\emph{RE-completeness of entangled constraint
+satisfaction problems},
+\href{https://arxiv.org/abs/2410.21223v2}
+{arXiv:2410.21223v2}.
+\bibitem{D} A. Duman,
+\emph{Forced probabilities and computability
+on faces of synchronous quantum correlations},
+\href{https://hexagonmath.org/pdf/2612.04832v2}
+{Hexagon 2612.04832v2} (2026).
+\bibitem{fixed} Companion \path{../separable/fixed-points.tex},
+effective extraction in a corner.
+\bibitem{size} Companion \path{schatten-size.tex},
+No computable dimension reduction in Schatten metrics.
+\end{thebibliography}
+\end{document}

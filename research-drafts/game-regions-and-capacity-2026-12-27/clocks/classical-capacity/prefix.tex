@@ -1,0 +1,165 @@
+\section{One local score for a prescribed real}\label{sec:prefix}
+
+The level sizes will decay as $2^{-n}$ to leave room for verification.
+We pay for a digit with a further factor $2^{-n}$. Thus we can
+afford a polynomial loss at level $n$ even when a single failed rule
+can invalidate many verifications. This separates the two rates
+of decay as in the tracial prefix argument of \cite{left}. Here
+they are implemented by two families of ordinary partial bijections.
+
+\begin{theorem}\label{thm:localvalue}
+Given a program enumerating a real $y\in[0,1]$ from below, one can
+construct a rational local score with supremal mean
+\[
+     \omega=\frac{L}{L+3}+\frac{2y}{(K+1)(L+3)}
+\]
+for positive integers $K,L$ computed from the program description.
+The construction is total on program descriptions, with the value
+assertion under the indicated promise.
+\end{theorem}
+
+\begin{proof}
+For a digit word $u=d_0\ldots d_n$ let
+$x(u)=\sum_{i=0}^n d_i4^{-i-1}$, and set $x(\varnothing)=0$.
+Apply Lemma~\ref{lem:grid} to the c.e.\ language
+\[
+        A=\{u\ne\varnothing:\ x(u)=0\ \text{or}\ x(u)<y\}.
+\]
+A positive comparison waits for a rational lower estimate greater
+than $x(u)$. The local fields and rules always have finite descriptions
+regardless of this waiting time. We add the following rules, using
+fresh ports and the record conventions of Section~\ref{sec:tapes}.
+
+\paragraph{Primary heads.}
+A primary of length at least two has two outgoing ports to
+primaries with its last digit deleted. All primaries have one of
+two target labels and must receive the port of that label.
+The length-one flag and last digit are checked on the record.
+Write $m(u)=|W_u|$, $H=\sum_u m(u)$ over nonempty words, and
+$H_1=\sum_{|u|=1}m(u)$. Counting the good heads by word gives
+\begin{equation}\label{eq:mass}
+  \sum_{u\ne\varnothing}\Big|m(u)-2\sum_{d=0}^3m(ud)\Big|
+       \le 4e,\qquad |2H_1-H|\le 4e .
+\end{equation}
+Indeed each of the two ports misses at most $e$ good heads on
+each side. Summing the signed discrepancies gives the second bound.
+
+\paragraph{Payment records.}
+A separate type of head carries a digit $d$ and a depth $r\ge0$
+represented by record length $r+1$. Check the depth-zero flag.
+Distinguish initial and later heads of this type. A port from
+primaries onto initial heads preserves length and copies the
+last digit. Every positive-depth payment head must send one
+of two ports, selected by its own label, to a later head of
+the same digit and one less depth. Each later head must receive
+both ports. Thus a pair of payments at depth $r+1$ produces a
+single payment at depth $r$. No matching of original words
+is required here.
+
+Let $t_{r,d}$ count all good payment heads at depth $r$ with
+digit $d$, and $i_{r,d}$ the initial ones. Write $m_{r,d}$ for
+the sum of $m(u)$ over words of length $r+1$ ending in $d$.
+The three ports give
+\[
+ \sum_{r,d}|i_{r,d}-m_{r,d}|\le2e,\qquad
+ \sum_{r,d}|2(t_{r,d}-i_{r,d})-t_{r+1,d}|\le4e .
+\]
+Consequently the summed absolute error in
+$t_{r,d}=m_{r,d}+t_{r+1,d}/2$ is at most $4e$.
+Pay the digit at every payment head flagged as depth zero,
+and zero elsewhere. Write $Z$ for the sum of all payments.
+Iteration, allowing $3e$ for defective heads, gives
+\begin{equation}\label{eq:discount}
+ Z\le \sum_{r,d}2^{-r}d\,m_{r,d}+15e .
+\end{equation}
+All the counts have finite support. In particular a payment of
+large depth needs no a priori upper bound on its counter.
+
+\paragraph{Space.}
+Take a positive integer
+\[
+       K\ \ge\ \sum_{n\ge0}2^{-n}(n+1)
+                \big(T(n+1)^2+3\big).
+\]
+Give each vertex other than a primary head, including every
+interior vertex of a primary record, one of $K$ labels independently
+of its other fields. For each label require a separate permutation sending
+each primary head to a vertex of that label. There is
+no reverse requirement. Distinctness and injectivity give
+\begin{equation}\label{eq:space}
+                         (K+1)H\le |\Omega|.
+\end{equation}
+The bound on $K$ is effective. For any polynomial with rational
+coefficients, expand it in the binomial basis and use
+$\sum_{n\ge0}2^{-n}\binom{n}{j}=2$.
+
+\paragraph{A finite penalty.}
+The remaining room in a prefix, expressed in units of its final
+place and clipped to $[0,1]$, is
+\[
+         p(u)=\min\{1,\max\{0,4^{|u|}(y-x(u))\}\}.
+\]
+It is used only for the estimate. We have $p(\varnothing)=y$ and
+\[
+         d+p(ud)\le 4p(u)+3\one_{\{x(ud)>y\}} .
+\]
+For an affordable extension the unclipped remainder is four
+times the old one minus $d$, and the left side never exceeds
+four. For an extension exceeding $y$ its remainder vanishes.
+Multiply by $2^{-|u|}m(ud)$ and sum, including the empty prefix.
+The sum of the terms involving $4p(u)$ is at most
+\[
+  4yH_1 + \sum_{u\ne\varnothing}2^{1-|u|}m(u)p(u)+8e
+\]
+by \eqref{eq:mass}. The middle sum cancels exactly with the new
+remainders on the left. The contribution of forbidden extensions
+is at most $3e\sum_{n\ge0}2^{-n}P(n+1)$ by Lemma~\ref{lem:grid}.
+Combining \eqref{eq:mass}--\eqref{eq:space} gives
+\[
+ Z\le \frac{2y|\Omega|}{K+1}
+      +\left(31+3\sum_{n\ge0}2^{-n}P(n+1)\right)e .
+\]
+Choose $L$ to be the next strictly larger integer than the
+parenthesis. If $z(v)$ is the local payment and $b(v)$ the bit
+of any local failure, use the score
+\begin{equation}\label{eq:rawscore}
+                 r(v)=\frac{L+z(v)-L b(v)}{L+3}\in[0,1].
+\end{equation}
+This proves the upper bound, including models with no good primaries.
+
+\paragraph{Finite actions attaining the limit.}
+If $y>0$ choose a base-four expansion with every finite prefix
+strictly below $y$. For a terminating expansion use the alternative
+ending in threes, including $0.333\ldots$ in base four for $y=1$.
+For $y=0$ use all zeros. Every prefix belongs to $A$.
+For $0\le n\le h$ take $M2^{-n}$ primaries carrying the prefix
+of length $n+1$. Choose $M$ divisible by $4^h$ and by $2^n$
+times the size of a perfect witness at each level $n$. This is
+possible for each finite $h$. Fill in the verification grids of
+Lemma~\ref{lem:grid}. Match the two primary ports to the two
+halves of the preceding level. Only the incoming requirements
+at the top level need fail. Complete the partial permutations
+arbitrarily, with unused comparisons inactive.
+
+For each level create its initial payments. Merge them in pairs
+down to depth zero within this level of origin, using the same
+last digit throughout. This gives $M4^{-n}$ payments of $d_n$
+at depth zero. The total record length for payments from level
+$n$ is at most $2(n+1)M2^{-n}$ by a geometric sum. Thus primary,
+grid and payment records together use at most $KM$ vertices.
+Pad to exactly $(K+1)\sum_{n=0}^h M2^{-n}$ vertices, and distribute
+the vertices other than primary heads equally among the $K$ labels to meet the
+space requirements. All checks except possibly those at the
+$M2^{-h}$ top heads pass. In particular no outgoing comparison
+on the records below them is compromised by a missing incoming
+port. Hence the mean of $z-Lb$ tends to
+\[
+   \lim_{h\to\infty}
+   \frac{\sum_{n=0}^h 4^{-n} d_n}
+        {(K+1)\sum_{n=0}^h 2^{-n}}
+       =\frac{2y}{K+1}.
+\]
+Equation~\eqref{eq:rawscore} gives the asserted value. All
+polynomial bounds, rules and coefficients were fixed from the
+syntax before choosing a single witness or expansion.
+\end{proof}
