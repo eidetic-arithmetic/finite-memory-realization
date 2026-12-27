@@ -1,0 +1,467 @@
+\section{One hidden bit at the interfering sender}\label{sec:fibre}
+
+\begin{theorem}\label{thm:fibre}
+In a two-user one-sided deterministic channel the smallest possible
+maximum fibre size of the first output map for a noncomputable
+average-error sum capacity is two. More precisely, for every
+rational local score as in Section~\ref{sec:channel} there is a
+finite deterministic table with
+\[
+  O_1(L,Y)=L,\qquad Y\in\bits,\qquad
+  C_{\rm zero}=C_{\rm max}=C_{\rm av}=C_{\rm base}+\lambda'\omega ,
+\]
+where $C_{\rm base}$ and $\lambda'>0$ are computable. Every
+fibre has size two. The table and coefficients can be obtained
+effectively from the score.
+\end{theorem}
+
+The clean-link formula of Section~\ref{sec:graph} covers fibre
+size one. Using Theorem~\ref{thm:boolean}, the new assertion also
+gives all left c.e.\ values up to positive computable affine
+normalization, including the halting degree on taking the score
+of Theorem~\ref{thm:instance}. The minimality assertion here
+concerns average error. We prove achievability even with zero
+error.
+
+The problem with just one hidden bit is to make its dependence on
+many visible letters testable. We give those letters prescribed
+biases. A Boolean function of very few of the resulting class
+bits can be fair only when it reads one of a prescribed list of
+tuples. The availability of these bits will vary with the second
+input. Near equality in several entropy inequalities at once
+forces the tuples, then their disjointness, and finally the
+permutation equations. A separate choice of probabilities makes
+the total reward depend on just the mean of the local score.
+
+Throughout this section $O(\cdot)$ has effective constants,
+independent of the block length and both input laws. We will use
+a small rational parameter $a$ and two small fixed relative price
+gaps. All constants in the recovery estimates can be taken
+independent of the gaps in $(0,1/10)$ and of sufficiently small
+$a$. How small $a$ must be may depend on the gaps. In particular
+no limiting choice of a channel parameter will be made after a
+block length has been specified.
+
+\subsection{Writing the constraints as triangles}\label{sec:triangles}
+
+Use three vertex sets $E_i$, indexed by $i\in\mathbb Z/3$.
+A symbol at $i$ denotes a bijection $E_i\to E_{i+1}$.
+One of the symbols at each position is an identity symbol.
+For each of a finite number $f$ of faces $b$ take a witness set
+$M_b$ and three bijections $p_{b,i}:M_b\to E_i$. A face asks
+for three particular symbols $e_{b,i}$, with the conditions
+\begin{equation}\label{eq:triangles}
+           e_{b,i}(p_{b,i}(u))=p_{b,i+1}(u)
+                    \qquad (u\in M_b).
+\end{equation}
+We allow the choice at position $i$ to depend on the label at
+the \emph{target} $p_{b,i+1}(u)$. We also allow tests of the
+label at a vertex of $E_i$ and of labels at the images of the
+symbols based there.
+
+Here are the faces and labels for a local score of denominator $P$.
+\begin{itemize}
+\item Take a distinguished face using the three identity symbols.
+Use its arrows to identify the three sorts. Represent the empty
+word by the identity. Require agreement of vertex labels along
+these arrows, keeping the three role names distinct.
+\item For each generator, named word prefix and formal inverse,
+use symbols at all three positions. For a name $A$ require $A_i$
+and its formal inverse at $j$ to be inverses for all $i\ne j$.
+This uses one face for each ordered pair with the remaining
+symbol the identity. The equations identify all three copies
+of each name since two positions have a common third position.
+Use faces with two factors and the inverse of their product
+to impose the prefix equations, including inverse letters.
+Thus a prefix $ws$ in the convention of Section~\ref{sec:channel}
+is obtained by applying $s$ first and $w$ second.
+\item A label stores the original colour, a proper colour for
+the nonloop comparison edges, the claimed fixed-point bitmap,
+and the score $j/P$ computed from the bitmap and the original
+colours at the named endpoints. Check this last computation by
+the label tests. Use at most twice the number of comparison
+words plus one proper colours, enough by the degree bound.
+For a negative fixed-point claim require the proper colours at
+the source and image to differ.
+\item For each word $A$ tested for a fixed point, use another
+face with identity symbols at positions 1 and 2. At position
+zero ask for $A_0$ if the label at the target claims a fixed
+point, and the identity symbol otherwise. The two other legs
+identify the target with the source. This checks exactly the
+positive claims, without assuming a bijection for the mixed
+choice.
+\end{itemize}
+The distinguished face reads the score at position zero.
+Lift a single proper colouring of the nonloop comparison graph
+to all three sorts. Thus any action of size $m$ gives a
+realization with $m$ sites of each of the $3+f$ sorts. For a face of three fixed symbols
+take the successive images of the first point, since the
+cyclic product is the identity. For the conditional face take
+the same point at all three positions.
+
+We record the error bound. Suppose all sort sizes differ from
+$m$ by $O(h)$ and the maps are partial injections with $O(h)$
+holes at either end. Suppose also that $O(h)$ label and face
+checks fail or are missing. Add or remove $O(h)$ sites per
+sort, retaining matches with surviving endpoints, and complete
+arbitrarily to bijections. This creates only $O(h)$ further
+errors because there are finitely many symbols and each arrow
+is injective. Identify the sorts by two identity arrows. The
+third then differs from the identity on $O(h)$ sites. Two
+permutations differing at $b$ points have inverses differing
+at $b$ points, and errors add under composition by bijections.
+The inverse tests and induction on prefixes therefore give the
+true word maps for the generators at position zero outside
+$O(h)$ errors. The labels agree outside $O(h)$ errors as well.
+For a conditional face first discard the errors on its two
+identity legs and the associated label checks. Its selector then
+uses the true root claim. A loop cannot have unequal proper
+colours. It follows that the sum of the distinguished reports
+is at most
+\begin{equation}\label{eq:triangles-bound}
+                            m\omega+O(h).
+\end{equation}
+For $m=0$ this holds just by counting the remaining sites.
+
+\subsection{Names, declarations and biases}\label{sec:names}
+
+A site has one of the roles $E_i,M_b$ just described, or a
+reference role $R$. Its \emph{basic label} is the role together
+with the vertex label if present. A declaration $d$ specifies
+a basic label and a multiset $T(d)$ of exactly $k$ ordinary
+names. Choose $k\ge3$ at least as large as the largest number
+of symbols at one position. The finite inventory is present at
+every physical site, whatever the declaration.
+\begin{itemize}
+\item At $E_i$ list one name $(e,c)$ for each outgoing symbol
+$e$, where $c$ is the proposed basic label at its image of type
+$E_{i+1}$. Use distinct symbols for the three positions.
+Allow only declarations satisfying the finite source and
+image label tests.
+\item At $M_b$ list three names $(b,i,c)$, called gates,
+one per position with $c$ the proposed label of its endpoint
+of type $E_i$. At the distinguished face read the claimed
+score from the position-zero label.
+\item At $R$ list $k$ names $(r,c)$, allowing any basic labels
+and repetitions. Use distinct filler names to bring each
+of the two preceding lists to length $k$, with separate
+fillers for each role and position.
+\end{itemize}
+Only basic labels of other sites occur in these lists. Add a
+special name $\iota_d$ for each possible declaration $d$, all
+different from the ordinary names. Put $D=k+1$. Call the
+multisets $\{\iota_d\}\cup T(d)$ authorized.
+
+\begin{lemma}\label{lem:bias}
+One can assign a rational probability $0<x_j<1$ of a common
+symbol to each name $j$ such that among at most $D$ independent
+bits of the indicated biases, allowing repeated names, a fair
+Boolean function exists exactly for authorized multisets.
+The only such functions are the all-common event and its
+complement.
+\end{lemma}
+\begin{proof}
+First give every bit the same common probability $x=2^{-1/D}$.
+An event on at most $D$ bits has probability a polynomial $P(x)$
+of degree at most $D$ with integer coefficients. The polynomial
+$2z^D-1$ is irreducible over the rationals by inversion and
+Eisenstein at two. Thus $P(x)=1/2$ forces $2P(z)-1$ to be
+proportional to $2z^D-1$, with factor $\pm1$ by evaluation at
+zero. The only probabilities are $z^D$ and $1-z^D$. By the
+degree they use $D$ bits, and by the value at one and positivity
+of every string at an interior bias they are the indicated events.
+All other functions remain excluded in a small neighbourhood
+by finiteness.
+
+Vary the ordinary probabilities independently near $x$ and set
+\[
+             x_{\iota_d}=\frac1{2\prod_{j\in T(d)}x_j},
+\]
+counting multiplicities. A product of $D$ probabilities can
+be identically $1/2$ as a Laurent monomial only if there is
+exactly one special name and the other names have precisely
+its prescribed multiplicities. Avoid the finitely many other
+equations by rational choice in the neighbourhood. Exhaustive
+testing of rational assignments terminates.
+\end{proof}
+
+\subsection{Packing boxes with a side bit}\label{sec:boxes}
+
+A product of biased letters can have a fair all-common bit even
+though no individual letter can be split in half. To realize
+the entropy bound with zero error we need to use this bit across
+several positions by local, individually injective operations.
+
+\begin{lemma}\label{lem:boxes}
+Let $U_i$ be a nonempty proper subset of $M_i$, for $1\le i\le D$.
+Write $m_i=|M_i|$, $u_i=|U_i|$. Suppose
+$\prod_i u_i/m_i\ge 1/2$. There are effectively constructible
+finite sets $Z_i$ and a family of tuples of injections
+$f_i:M_i\to Z_i$ such that each output point in $\prod_i Z_i$
+is covered exactly once from $\prod_i U_i$ and at most once
+from its complement in $\prod_i M_i$. At equality $1/2$ the map
+\[
+   \big((f_i)_i,(x_i)_i\big)\longmapsto
+   \big(\one_{\{\forall i\ x_i\in U_i\}},(f_i(x_i))_i\big)
+\]
+is a bijection onto $\bits\times\prod_i Z_i$. Any output size
+may be increased by an integer factor.
+\end{lemma}
+\begin{proof}
+Call the two kinds of coverage positive and negative. Each tuple
+specifies a box with these signs. For enlargement copy the whole
+construction into disjoint slices. Each prefix of the product
+still satisfies the density condition. In one dimension take
+two disjoint $u_1$-sets. Use a box on each with that set positive
+and $m_1-u_1\le u_1$ points of the other set negative.
+
+Suppose a packing exists in $k$ dimensions. Write
+$M=\prod_{i\le k}m_i$, $U=\prod_{i\le k}u_i$, $m=m_{k+1}$,
+$u=u_{k+1}$. At output volume $V$ we have $V/U$ boxes and
+$(V/U)(2U-M)$ points without negative coverage. We construct a
+slice with ordinary boxes as above and additional boxes of
+the same shape but entirely negative.
+
+Replace every point of axis $i$ by $m_i$ copies, with a further
+factor $u$ on the first axis. Take a copy of each ordinary box
+at each fixed vector of copy indices. This gives $g=(V/U)Mu$
+ordinary boxes. Over each point which lacked negative coverage,
+the product of the new copies partitions into $u$ boxes with
+side sizes $m_i$. Take any
+\[
+        h=(V/U)M(m-u)\le (V/U)(2U-M)u
+\]
+of the available boxes as entirely negative, with arbitrary
+injection orderings. The inequality is exactly the density
+condition for $k+1$ axes. This preserves both coverage requirements.
+
+Take one slice for every tuple of permutations of the enlarged
+output axes, applying the permutations to all its boxes. Take
+$u$ copies of this collection. The indices of the slices form
+$Z_{k+1}$. The action on tuples of injections of the prescribed
+sizes is transitive. Each tuple therefore has ordinary and
+entirely negative occurrences in ratio $g:h=u:(m-u)$, with the
+ordinary count divisible by $u$. Its occurrences are in distinct
+slices. Indeed two equal tuples within a slice would violate
+coverage, even in different kinds since $M>U$.
+
+For each tuple separately group these occurrences into packets
+of $u$ ordinary and $m-u$ entirely negative slices. Use the tuple
+as the first $k$ injections of the new box. Map $U_{k+1}$
+bijectively to the ordinary indices of this packet and the
+remaining inputs to its entirely negative indices. This preserves
+every sign in each slice and completes the induction. At density
+$1/2$ the counts of positive and negative signs agree, giving
+the bijection.
+\end{proof}
+
+\paragraph{A smaller choice of output sets.}
+There is a version using only cyclic shifts on extra coordinates.
+At the induction step first take disjoint copies along one old
+axis if necessary so that $u$ divides $(V/U)M$. Call the resulting
+axis sizes $z_i$ and update $V$ accordingly. Identify $M_i$ and
+the old output axes with the cyclic groups of sizes $m_i,z_i$.
+Replace each old axis by $\mathbb Z/z_i\times\mathbb Z/m_i$.
+For each old tuple use the injections
+\[
+                         x\longmapsto(f_i(x),x+c_i)
+\]
+for every vector of shifts $c_i$. Each old occurrence of a sign
+covers all copies of its point once, since that point fixes
+the preimage in this box, and the new coordinate fixes the shift.
+This gives $g=(V/U)M$ ordinary boxes. Each old point $y$ lacking
+a negative sign supplies an entirely negative box via
+$x\mapsto(y_i,x)$. Take $h=g(m-u)/u$ of them, possible by
+$h\le(V/U)(2U-M)$.
+
+Take one slice per tuple of permutations of the form
+\[
+            (y,r)\longmapsto(y+t_r,r+d),\qquad
+            t\in(\mathbb Z/z_i)^{m_i},\quad d\in\mathbb Z/m_i .
+\]
+They act freely and transitively on maps $x\mapsto(b(x),x+c)$
+with arbitrary $b$. Indeed to send $(b,c)$ to $(b',c')$ use
+$d=c'-c$ and $t_{x+c}=b'(x)-b(x)$. Both kinds of boxes use
+such maps. Thus each tuple occurs $g$ and $h$ times respectively
+in distinct slices. The packet construction applies. The new
+axis has size $\prod_{i\le k}m_i z_i^{m_i}$.
+
+In the channel we can use a common denominator $m$ for the
+probabilities. Then for each authorized multiset
+$\prod_{i\le D}u_i=m^D/2$. Start with the same size $m^D$
+on the first axis, a multiple of $2u_1$. The volume always
+stays a multiple of $m^D$, so the preparatory divisibility
+holds at every step. Writing $L_k$ for the logarithm of volume
+to base $m$ gives $L_1=D$ and
+$L_{k+1}=(m+1)L_k+2k$. Thus every name can use the same
+output size $m^{L_D}$ by copying. All these bounds are
+independent of the block length.
+
+\subsection{An input alphabet with prescribed flag frequencies}\label{sec:flags}
+
+Let $N_*$ be the number of names. Choose a rational $p>0$
+so small that, for $q=p^D$,
+\[
+           (2p)^{D+1}<q/8,\qquad 100N_*p<1.
+\]
+At a site give each name a binary flag. Exclude simultaneous
+ones for a gate $(b,i+1,c)$ and the name $(e,c)$, where $e$
+is the symbol asked for at position $i$ of face $b$, using
+the label $c$ for a conditional choice. Use the very same name
+for a given symbol and target label across all faces.
+
+For any set $J$ of names specify the probability that all its
+flags are one. It is zero if $J$ contains an excluded pair.
+Otherwise it is
+\begin{equation}\label{eq:flag-moments}
+ p^{|J|}f_{g(J)},\qquad
+ f_0=1,\qquad f_j=(1+qa)^{1-j}\quad(j\ge1),
+\end{equation}
+where $g(J)$ counts gates. Inclusion-exclusion defines a
+probability law for all sufficiently small rational $a>0$.
+In fact for a compatible exact pattern with $j$ ones the
+leading term is at least $3p^j/4$ for small $a$, and the
+absolute sum of the remaining terms is at most
+$p^j((1+p)^{N_*}-1)<p^j/8$. Incompatible patterns have
+probability zero. The same estimates with some flags unspecified
+show that each conditional probability of a further one, at a
+feasible history, is strictly below $2p$. The support and positive
+lower bounds for the atoms are uniform for small $a$.
+
+Choose an integer $K\ge4$ with $2/K<q/16$. In addition to the
+flags, use a selector $h\in[K]$ independent and uniform in the
+reference law. Write $Q$ for the joint reference law at one
+site. This is merely a way to choose a finite public alphabet
+$\mathcal G$. Repeat every joint letter with integer multiplicity
+proportional to its rational probability. The public letter
+$G$ includes its copy number. The uniform law on $\mathcal G$
+induces $Q$ on flags and selector. The channel never samples
+from this law.
+
+\subsection{The table with two letters over each output}\label{sec:bit-table}
+
+For each name $j$ choose positive integers $m_{j,0},m_{j,1}$
+of sum $m_j$ with $m_{j,0}/m_j=x_j$. To each declaration assign
+a positive rational $a_d=O(a)$ as specified below, and set
+$\alpha_d=\log(1+a_d)$. Choose $2^{B}$ to be twice the product
+of all numerators of the $1+a_d$ in lowest terms. Thus we can
+choose integer sizes $l_{d,A}$ by
+\[
+       (1-A)+\log l_{d,A}=B-A\alpha_d\qquad(A=0,1).
+\]
+All these log sizes are $O(1+\log(1/a))$ for $a$ the reciprocal
+of a sufficiently large integer, by the price choice below.
+
+The first input is $(L,Y)$, with $Y$ a single bit and $L$
+ranging over a product alphabet $\mathcal L$. Its coordinates are
+\begin{itemize}
+\item a letter $X_j$ per name, split into classes $D_j=0,1$
+of sizes $m_{j,0},m_{j,1}$,
+\item for each $h$, letters $U_{j,h,b}$ of size $m_{j,b}$
+for all $j,b$, letters $P_{j,h}$ of size $m_j$ for all $j$,
+a dummy bit $V_h$, and one letter of size $l_{d,A}$ for
+every $d,A$.
+\end{itemize}
+The second input includes a public letter $G$, hidden
+declaration $d$ and activation bit $A$. Make an available set
+$I$ of names. Each requires its own flag to be one. The
+additional requirements are as follows.
+\begin{itemize}
+\item A special name must be $\iota_d$, with $A=1$.
+\item The names $(r,c),(e,c),(b,i,c)$ require $c$ equal to
+the basic label in $d$. A gate also requires $A=0$.
+\item Fillers have no further restriction.
+\end{itemize}
+Form a list $N$. For each available $j$ take
+$(D_j,U_{j,h,D_j})$, and for each unavailable $j$ take
+$P_{j,h}$. Use the selector $h$ of $G$ throughout. Append
+as one last letter the entry for $h,d,A$ together with
+$V_h$ if $A=0$. For fixed second choices this is a map of
+$\mathcal L$ with equal fibre sizes. For instance each pair
+$(b,u)$ in the available case leaves $m_{j,b}$ choices of
+$X_j$ and takes one letter of that same size from the auxiliary
+data. Identify that pair alphabet with $[m_j]$, using the
+first $m_{j,0}$ points for class zero. Thus each name contributes
+exactly $\log m_j$ to the log range of the list, which is
+\[
+        B_0-A\alpha_d,\qquad B_0=B+\sum_j\log m_j .
+\]
+
+For each authorized multiset apply Lemma~\ref{lem:boxes} with
+one axis per occurrence and sizes $(m_j,m_{j,0})$ for an
+occurrence of name $j$. Its common product is $1/2$.
+Choose $z_j$ a multiple of $m_j$ and of all output sizes
+given for that name across this finite collection. Enlarge
+each packing accordingly. Choose $z_*$ divisible by all
+$l_{d,1}$ and $2l_{d,0}$. Set
+\[
+              \mathcal Z=[z_*]\times\prod_j[z_j].
+\]
+The second sender also supplies a tuple $\phi$ of injections
+of the respective letters of $N$ into these sets, the last
+letter going into $[z_*]$. All injections are allowed.
+The outputs are
+\begin{equation}\label{eq:bit-table}
+      O_1=L,\qquad O_2=(G,S,\phi(N)),\qquad
+      S=\begin{cases}Y&A=1,\\ V_h&A=0.\end{cases}
+\end{equation}
+
+\subsection{The entropy bound}\label{sec:bit-entropy}
+
+On blocks of length $n$ use independent input laws. Write
+$\mathsf P$ for the law of the public flags and selectors,
+and $A$ also for the set of activated sites. Names in sets
+of positions carry their physical site indices. Put $\partial(L)$
+equal to the log cardinality of the visible word alphabet
+minus its entropy. Define $\partial(N)$ similarly for the
+indicated range at fixed second choices. As in
+Section~\ref{sec:one-account}, inside an expectation take
+first-sender entropies with fixed second input and the original
+first-sender law. Set
+\[
+ \Gamma=\partial(L)-\E\partial(N)+n-H(S\mid G)+\E H(Y_A\mid N).
+\]
+All summands, taking the first difference as one, are
+nonnegative. Indeed the first difference is a loss of divergence
+from the uniform law by the equal fibre sizes. The mixed
+entropy $H(S\mid G)$ still contains all hidden choices.
+In particular $n-H(S)\le\Gamma$.
+For each fixed second input its output determines exactly
+$N,Y_A$, as the inactive side bits are already in $N$.
+Write $D_{\rm KL}$ for relative entropy in bits. Then
+\begin{align}
+ \mathcal I_1+\mathcal I_2
+ &\le n C_*+\E\sum_{t\in A}\alpha_{d_t}
+          -D_{\rm KL}(\mathsf P\Vert Q^n)-\Gamma,
+ \label{eq:bit-price}\\
+ C_*&=\log|\mathcal L|+\log|\mathcal G|+1+\log|\mathcal Z|-B_0.
+ \nonumber
+\end{align}
+Use $H(G,S,\phi(N))\le H(G)+H(S\mid G)+n\log|\mathcal Z|$
+and data processing when dropping the public copy numbers.
+
+Expose the flags and selectors one site at a time. Call a
+history bad if the next conditional law is more than $\delta$
+in total variation from $Q$. Let $\Delta$ be the sum of
+these bad-history probabilities. We will need $\delta>0$
+sufficiently small for finitely many one-site and bounded-site
+estimates. It can be fixed uniformly for all small $a$.
+Write
+\[
+                 \mathcal E=(1+\log(1/a))(\Gamma+\Delta).
+\]
+Then $\partial(L)=O(\mathcal E)$. Indeed for each fixed choice
+enlarge $N$ to the full coordinate subarray of $L$ consisting
+of $X_j$ with flagged names and all auxiliaries at the selected
+$h$. This reduces the difference of deficits. In a chain expansion
+of $\partial(L)$ any retained coordinate in the subarray has less
+conditioning past. The difference therefore bounds the sum
+of the original chain deficits weighted by their omission
+probabilities. At a site with bad-history probability at most
+$1/4$ each position is omitted with probability bounded below
+by a fixed positive constant, by \eqref{eq:flag-moments} and the uniform
+selector in $Q$. At most $4\Delta$ sites remain, each costing
+$O(1+\log(1/a))$ bits for the first visible letter. This proves
+the bound. In particular the array $X^*$ of all class bits and
+auxiliaries has divergence at most $\partial(L)$ from its
+independent reference law, by data processing.

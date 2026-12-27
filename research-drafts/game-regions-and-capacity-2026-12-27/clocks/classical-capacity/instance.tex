@@ -1,0 +1,351 @@
+\section{A fixed table with no verifier constants}\label{sec:instance}
+
+Here is a fully specified example. Its definition uses neither
+the clocks in Theorem~\ref{t:local} nor a Turing machine for a
+particular c.e.\ real. It combines every finite Boolean test in
+a single objective. This idea and the use of a permutation
+register to interpret words are due to \cite[Section 2]{okeefe}.
+We use a binary tree instead of a running-time enumeration.
+Every program gets a weight determined by its bit length. The
+entire score requires eleven permutations and an alphabet of
+$2697$ colours.
+
+\begin{theorem}\label{thm:instance}
+The table below has two senders, two receivers and only one
+crossing link. Its sum capacity is the same for zero, vanishing
+maximal and vanishing average error, and has the Turing degree
+of the halting set.
+\end{theorem}
+
+\subsection{All programs at once}\label{sec:allprograms}
+
+A binary string $w$ specifies a Boolean test on permutations
+$A_1,A_2$. Read complete triples of bits as integers, most
+significant bit first. Ignore any final incomplete triple.
+Start with a permutation $P$ equal to the identity and two bits
+$(t,r)=(1,0)$ at each point. Commands act in the following way.
+\begin{center}
+\begin{tabular}{cl}
+$0$ & Reset $P$ to the identity.\\
+$1,2,3,4$ & Left-compose $P$ by $A_1,A_1^{-1},A_2,A_2^{-1}$, respectively.\\
+$5,6$ & Conjoin $t$ with the test that $P$ fixes, respectively moves, the point.\\
+$7$ & Replace $(t,r)$ by $(1,r\lor t)$.
+\end{tabular}
+\end{center}
+Unmentioned fields persist. The answer is the final bit $r$.
+This gives every Boolean test in disjunctive normal form. Write
+$\theta_w$ for its supremal mean. Set
+\begin{equation}\label{eq:sum-programs}
+       \Theta=\sum_{w\in\bits^*} 8^{-|w|}\theta_w\le 4/3 .
+\end{equation}
+It is left c.e.\ by enumeration. A Cauchy oracle for $\Theta$
+computes all $\theta_w$ uniformly. Enumerate finite lower sums
+with simultaneous increasing rational lower bounds on their
+terms. When the upper estimate on $\Theta$ minus a lower sum
+is below $8^{-|w|}\epsilon$, the lower estimate for that program
+is within $\epsilon$. The perfect-or-gap tests of
+Section~\ref{sec:audit}, converted by Lemma~\ref{lem:two}, are
+among these programs with computable indices. Thus the oracle
+decides halting. Conversely a halting oracle decides strict
+rational lower comparisons with $\Theta$ by testing for a
+successful stage. This establishes the degree. The game theorem
+enters the degree proof only.
+
+\subsection{The local rule}\label{sec:instance-rule}
+
+In order, name the eleven permutations
+\[
+       g,\ A_1,\ A_2,\ P,\ D_0,D_1,D_2,D_3,\ F_0,F_1,\ S .
+\]
+The names are local to the score, distinct from all letters in
+the channel. The colours form the disjoint union of the following
+sets.
+\begin{itemize}
+\item One idle colour, counted as a head.
+\item Primary colours with three bits for head, digit and last
+digit $\beta$, an ordered pair of distinct labels $j_0,j_1\in
+\{0,1,2,3\}$, a parser state $c\in[7]$ and two bits $t,r$.
+\item Payment colours with three bits for head, initial and label.
+\end{itemize}
+There are $1+8\cdot12\cdot7\cdot4+8=2697$ choices. Use records
+along $g$ as in Section~\ref{sec:tapes}. At $x$ let \emph{last}
+mean that $gx$ is a head. A nonlast vertex must have its own
+type at $gx$. A primary record of $n+1$ vertices spells $n$ bits
+after its head. A payment record of that length has depth $n$.
+The following checks refer to the displayed fields whether or
+not the entire candidate record is correct.
+
+\paragraph{Program check.}
+At a primary head require $c=1,(t,r)=(1,0),Px=x$. At a nonlast
+primary vertex $x$ require the same $\beta$ at $gx$. At a last
+primary nonhead require the digit to be $\beta$. At every primary
+vertex both $A_1,A_2$ must preserve primary type, head and last
+flags and the digit at nonheads. Require $A_i gx=g A_i x$
+whenever $x$ is nonlast.
+
+At a nonlast primary $x$ process the digit $d$ at $gx$.
+For $z=2c(x)+d<8$, set $c(gx)=z$ with no command.
+Otherwise set $c(gx)=1$ and execute command $z-8$.
+Require the resulting bits at $gx$, testing $Px=x$ for commands
+5 and 6. Require $P(gx)=g(Px)$ except on reset, where it equals
+$gx$, or a composition command with letter $A$, where it equals
+$A g(Px)$. This transports a permutation through successive
+positions of the same word.
+
+\paragraph{Binary tree.}
+At every nonlast primary vertex $x$ and each $j$ require
+$y=D_jx$ to be primary with the same head flag and the same
+digit at nonheads. At a head require $j_{\beta(x)}(y)=j$.
+Require $y$ to be last exactly when $gx$ is last. If $y$ is
+nonlast require $D_jgx=gy$. Thus the image is a copy with the
+last digit removed. At every primary head $y$ and for each
+$b=0,1$ require $D_{j_b(y)}^{-1}y$ to be a nonlast primary head
+with $\beta=b$.
+
+\paragraph{Payment and space.}
+The initial bit is constant along each payment record, checked
+on nonlast steps. Use the bit at the current vertex to choose the check.
+At every initial payment vertex $x$ require
+$F_0x$ to be primary with the same head and last flags. At the
+last vertex require $r(F_0x)=1$. At every vertex
+of a noninitial payment record require $y=F_jx$ for each $j=0,1$ to be
+a nonlast payment vertex with the same head flag. At a head
+require the label of $y$ to be $j$. Require $gy$ to be last
+exactly when $x$ is last. For both kinds of records require
+$F_jgx=gF_jx$ on nonlast steps for each port in use. Thus an
+initial record requests an accepting primary at the same depth
+and a noninitial record requests two payments one level deeper.
+
+At each primary head $x$ which is last, require that none of
+$Sx,\ldots,S^{11}x$ is a primary head which is last. This is the
+only space check. Pay $z=1$ on a payment head which is last,
+and zero elsewhere. With $b$ the bit of any rule failure at
+the point, take the score
+\begin{equation}\label{eq:instance-score}
+                       (6+z-6b)/7 .
+\end{equation}
+
+\subsection{Proof of the value}\label{sec:instance-value}
+
+Write $e=\sum b$. As before at most $e$ heads have a defective
+record. Let $m_w$ count good primary heads of word $w$, $a_w$
+those among them with final answer one, and $t_n$ all good
+payment heads of depth $n$. Put $M_*=m_{\varnothing}$.
+Then $12M_*\le |\Omega|$ since each good empty primary head
+begins an interval of twelve positions of $S$ disjoint from
+all the others. As in \eqref{eq:mass},
+\[
+    \sum_{w\in\bits^*}\sum_{b'\in\bits}
+          |m_w-4m_{wb'}|\le8e .
+\]
+Here the sum runs over all words $w$ and both bits $b'$.
+Indeed each $wb'$ head has four requests to the shorter word,
+each $w$ head exactly one designated incoming port for that
+bit, and the two designations are distinct. Each permutation
+misses at most $e$ good heads on each side. If
+$D_n=\sum_{|w|=n}|m_w-4^{-n}M_*|$ and $E_n$ is the part of
+this last discrepancy sum over parent words of length $n$, then
+$D_0=0$ and $D_{n+1}\le D_n/2+E_n/4$. Consequently
+\begin{equation}\label{eq:profile-mass}
+                   \sum_n2^{-n} D_n\le \tfrac16\sum_n E_n
+                                           \le 4e/3 .
+\end{equation}
+
+On the good primary heads of each word restrict each $A_i$ to
+arrows whose targets are good and complete within that word.
+The omitted sources number $f_{i,w}$ with $\sum_w f_{i,w}\le e$,
+since a good source always points to a primary head spelling the
+same word. For any retained arrow the commutation checks copy
+this arrow at every position, and therefore also copy its
+inverse. During a run of the program on the completed permutations,
+the current register is a permutation at each step. At a use
+of $A_i^{\pm1}$ at most $f_{i,w}$ starting points can traverse a
+new edge, in either direction. Away from the union of these
+exceptions induction gives the true register on each position
+and the correct scalar computation. In particular, after $j$
+digits the actual $P$ sends $g^jx$ to $g^j$ of the computed
+target at the head level. Thus
+\[
+     a_w\le \theta_w m_w + |w|(f_{1,w}+f_{2,w}).
+\]
+Weighting by $2^{-|w|}$ costs at most $e$ in errors because
+$n2^{-n}\le1/2$.
+
+Initial requests inject into accepting heads except for at most
+$e$ requests. The two requests of noninitial heads inject jointly
+into the next level by their distinct target labels, except for
+at most $2e$ requests. Summing over depths,
+\[
+  \sum_{n\ge0}\left(t_n-\sum_{|w|=n}a_w-\tfrac12 t_{n+1}\right)_+
+          \le 2e .
+\]
+Iteration, the program bound and \eqref{eq:profile-mass} now give
+\[
+ \sum z\le e+t_0\le 3e+\sum_w 2^{-|w|}a_w
+     \le M_*\Theta+(3+1+4/3)e .
+\]
+Hence the mean of $z-6b$ is at most $\Theta/12$.
+
+Conversely truncate the tree at depth $h_*$. For each word of
+length $n\le h_*$ choose a finite action within $2^{-h_*}$ of
+its value and use copies on $M4^{-n}$ primaries of that word.
+Choose $M$ to be divisible by $4^{h_*}$ and by $8^n$ times each
+corresponding action size. Thus the number of accepting primaries
+of each word is divisible by $2^n$. Make one $g$-cycle per record.
+Use the actual program run and the literal point permutations at
+every position for $A_1,A_2,P$. At each level below the cutoff
+distribute $j_0$ equally and put $j_1=j_0+1\bmod 4$ for each
+word separately. For each child word and each $j$, match its
+heads bijectively to the designated quarter of the parent word.
+The two quarters used by the two children for any one $j$ are
+disjoint. Extend each match along the common part of the records.
+
+Supply one initial payment per accepting primary and merge in
+pairs down to depth zero within each word of origin. The receiving
+labels distinguish the two payment requests. The ranges of $F_0$
+for initial and noninitial sources have different types. All
+partial matchings on records extend to permutations, leaving
+only the top incoming obligations possibly unsatisfied.
+For every primary of length $n+1$ the total payment length
+charged to it on average is at most $2(n+1)$. Hence at most
+$3M\sum_{n\ge0}2^{-n}(n+1)=12M$ vertices are needed. Pad with
+idle heads to exactly $12M$ and arrange $S$ in cycles of length
+twelve with one empty primary head each. At most $M2^{-h_*}$
+points fail. A fraction $2^{-n}$ of the accepting count of each
+word is paid. Sending $h_*$ to infinity proves that the value
+of \eqref{eq:instance-score} is
+\[
+                     \omega_*=(6+\Theta/12)/7 .
+\]
+
+\subsection{Specifying the channel}\label{sec:instance-table}
+
+For reproducibility we fix the query lists, including a few
+redundancies. Here only, write paths in walking order, so $(a,b)$
+acts by $ba$. Read colours on the following paths.
+\begin{itemize}
+\item The empty path, $(g)$ and $(g,g)$.
+\item $(T)$ and $(T,g)$ for $T=A_1,A_2$ or any $D_j^{\pm1}$.
+\item $(F_j)$, $(F_j,g)$ and $(F_j,g,g)$ for $j=0,1$.
+\item $(S^j)$ and $(S^j,g)$ for $1\le j\le11$, expanding powers.
+\end{itemize}
+For the fixed-point list compare the following pairs, following
+the first path and then reversing and inverting the second.
+\begin{itemize}
+\item $(P)$ against the empty path.
+\item $(g,P)$ against $(g)$, $(P,g)$, and $(P,g,T)$ for
+$T=A_1,A_1^{-1},A_2,A_2^{-1}$.
+\item $(g,T)$ against $(T,g)$ for $T=A_1,A_2$, each $D_j$
+and each $F_j$.
+\end{itemize}
+This gives $51$ colour paths and $L=15$ fixed-point paths of
+combined length $l=248$. Reverse each list entry to return to
+the composition convention of Section~\ref{sec:channel}.
+On inconsistent answers evaluate the checks literally, failing
+a check if it calls for a field of the wrong type.
+
+Apply \eqref{eq:one-table} with $d=11$ and denominator $R=7$.
+The following numbering convention fixes all remaining choices
+up to labelling. List prefixes once, including the empty prefix.
+If $r_i$ is the number of distinct one-letter extensions by
+generator $i$ of either sign, its table has
+$(2(2L+1)\cdot2697)^{r_i}$ possible strings. Number those strings
+consecutively within each name by their base-$2(2L+1)\cdot2697$
+code, starting the whole list at one. Write $D$ for the total
+number of strings. Use $t(u,c,c')=4(u-1)+2c+c'+1$ and $h=12D+1$
+in \eqref{eq:pair}, and the least choices in \eqref{eq:parameters}.
+Thus the capacity of this one explicit table is
+\[
+ C_0+7\log(1+1/M)\,\omega_*
+       = C_0+\log(1+1/M)(6+\Theta/12)
+\]
+with $M=Q^{130}$ and $C_0$ from \eqref{eq:one-rate}.
+These constants are computable and the coefficient of $\Theta$
+is positive. This proves Theorem~\ref{thm:instance}.
+
+\paragraph{Numerical parameters and evaluation.}
+There are $99$ prefixes. The successive $r_i$ are
+$(26,6,6,8,5,5,5,5,5,5,22)$, with table radix $167214$.
+There are $219$ groups using $8\,277\,465$ bits in each of
+the two audit arrays. Thus $Q=2^{466}$, $\ell=2^{32620}$ and
+$M=2^{60580}$. Collecting factors, the exact answer in bits is
+\begin{equation}\label{eq:explicit-capacity}
+ 66h\ell+10\,398\,069+\log 83607
+            +(20+\Theta/12)\log(1+2^{-60580}).
+\end{equation}
+Indeed the binary array terms from $X$ and the pad give
+$3pd\ell$, the other binary terms give $8\,277\,769$, the
+key has $83607$ choices, and the factors from $W$ and the pad
+give $M^{21}(M+1)^{14}$ in the offset. The integer part of
+\eqref{eq:explicit-capacity} is $66h\ell+10\,398\,085$.
+
+The accompanying \path{instance/rule.py} fixes the order of the
+fields, paths and letters. The map in \path{instance/network.py}
+uses sparse sets of one-bit positions. For a given index, the
+two masks of \eqref{eq:pair} specify four chain prefix lengths.
+A selected slot's rank is the sum of preceding lengths plus
+its index within its chain, counting from zero. This evaluates
+the packed subwords without expanding the alphabets.
+
+\begin{corollary}\label{cor:incompressible}
+The first $n$ fractional bits of \eqref{eq:explicit-capacity}
+have prefix-free Kolmogorov complexity at least $n-O(1)$.
+In particular this fractional part is Martin-L\"of random.
+For each of the three criteria the first block length within
+$2^{-n}$ of capacity eventually exceeds every total computable
+function of $n$, using the block mutual-information formula for
+average error and zero-error codes for the other two.
+\end{corollary}
+\begin{proof}
+Fix a universal prefix-free machine $U$, and write $K_U$ for
+the length of a shortest program printing a given string.
+Let $\Omega_U=\sum_{p:\,U(p)\ {\rm halts}}2^{-|p|}$. This is
+a left c.e.\ real in $[0,1]$ by enumeration and prefix-freeness.
+By Theorem~\ref{thm:boolean} one fixed program word $w$ in
+\eqref{eq:sum-programs} has value $\Omega_U$. Consequently the
+capacity has the form
+\[
+                       C=\rho\Omega_U+\beta
+\]
+for a positive rational $\rho$ and a left c.e.\ $\beta$. Just
+choose $\rho$ smaller than
+$8^{-|w|}\log(1+2^{-60580})/12$ and keep the remaining
+nonnegative terms in $\beta$.
+
+From the first $n$ fractional bits and the fixed integer part,
+compute the truncation of $C$. Dovetail the lower estimates in
+this last sum, using actual halts for $\Omega_U$, until the
+sum exceeds the truncation. This terminates since $C$ is
+noncomputable, hence nondyadic. Choose a constant $c$ with
+$\rho 2^c>1$. For $n>c$ every halting program of length at most
+$n-c$ has then halted. Otherwise the remaining gap exceeds
+$2^{-n}$. Print the first binary string of length $n-c+1$ absent
+from their outputs. Such a string exists by counting, and has
+complexity greater than $n-c$. Applying this fixed procedure to
+a shortest description of the fractional prefix costs constant
+overhead. This proves the complexity bound.
+
+For clarity this bound gives the randomness assertion directly.
+For a uniformly enumerable sequence of open sets of measures
+at most $2^{-2j}$, enumerate disjoint binary cylinders covering
+each, subtracting the finitely many previous cylinders at each
+step. For a cylinder of length $m$ at level $j\ge1$ request a
+description of its prefix of length $m-j$. The total Kraft sum
+is at most $\sum_{j\ge1}2^{-j}\le1$. Such requests can be met
+effectively by splitting a longest free prefix of length at most
+the requested length, keeping the unused siblings. This maintains
+at most one free prefix of each length, so a request can always
+be met by the remaining mass bound. A point in every open set
+would therefore have unbounded complexity deficits. Passing to
+the even sublevels of any Martin-L\"of test proves the assertion.
+
+Finally, the best value up to any given finite block length is
+computable. For zero error enumerate the codebooks, whose sizes
+are bounded by the input word counts. For mutual information use
+the finite-simplex entropy modulus. If a computable length bound
+sufficed at infinitely many precisions, a computation from $n$
+would specify the relevant $n$-bit prefix up to a constant-size
+list at those precisions, by approximating that finite optimum
+to $2^{-n}$. A self-delimiting description of $n$ and the list
+index costs $O(\log(n+1))$, a contradiction.
+\end{proof}

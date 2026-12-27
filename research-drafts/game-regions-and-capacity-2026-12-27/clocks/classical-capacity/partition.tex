@@ -1,0 +1,353 @@
+\subsection{Recovering the faces}\label{sec:faces}
+
+Call the frequent sites left by parts 1 and 3 of
+Lemma~\ref{lem:verify-bits} candidates. Let $T$ denote all
+candidates, and let $n_0$ count the infrequent sites. Thus
+$n-|T|=n_0+O(\mathcal E)$. The special name in $B_t$
+specifies a unique declaration $d(t)$ for each candidate.
+Let $V_t^*$ be the event that all flags of $B_t$ are one,
+whether or not available. Put
+\[
+ L_1=\sum_{t\in T}\Pr(V_t^*,\,t\notin A),\qquad
+ H_0=n_0+\mathcal E+L_1 .
+\]
+The opposite discrepancies have total probability
+$O(\mathcal E)$ by part 2 of Lemma~\ref{lem:verify-bits}.
+We show how to recover a coloured action with an error bounded
+by $H_0$ and two further counting discrepancies.
+
+\paragraph{Compatible requests.}
+Every compatible pattern of flags on at most $2D$ sites has
+probability at least a fixed $\eta_0>0$ under $Q^n$, by the
+uniform atom bound. Choose $\delta<\eta_0/(8D)$ in addition
+to the preceding requirements. Except for $O(\Delta)$ sites,
+each site has bad-history probability at most $\eta_0/(8D)$.
+A sequential maximal coupling to $Q^n$ mismatches each of the
+other sites with probability at most $\delta+\eta_0/(8D)$.
+Thus any such pattern avoiding the exceptions has probability
+at least $\eta_0/2$ under the actual law. Each physical site
+is touched by a bounded number of candidate sets, by part 3
+and the fixed inventory.
+
+Discard candidates touching the exceptional sites. Also discard
+those for which either $\Pr(V_t^*,\,t\notin A)$ or
+$\Pr(t\in A,B_t\not\subseteq I)$ exceeds a fixed tolerance
+$\gamma<\min(q,\eta_0)/100$. This costs $O(H_0)$ sites.
+A remaining candidate's flags are compatible, since it
+activates with probability at least $q/4$ and seldom lacks a
+required position. For two candidates with jointly compatible
+flags the probability that both activate with all their
+positions available is at least $\eta_0/2-4\gamma>\eta_0/4$.
+Thus their requests cannot impose inconsistent basic labels
+at one physical site. By part 4 with $\eta=\eta_0/8$ discard
+$O(\mathcal E)$ more sites so that no two candidates with
+compatible flags share a position.
+
+\paragraph{Locating the special name.}
+If $\iota_{d(t)}$ in $B_t$ is at physical site $u$, successful
+activation of $t$ requires activation of $u$. Requests to
+missing sites cost $O(H_0)$ by bounded incidence. For distinct
+remaining $t,u$, equality $B_u=B_t$ would contradict the
+prohibition on sharing under compatible flags. Otherwise
+require all flags of $B_t$ to be one and one position of
+$B_u\setminus B_t$ to be zero. This is compatible and has
+probability at least $\eta_0/2$. Except for probability at
+most $3\gamma$, it gives successful activation of $t$, hence
+activation of $u$ with all of $B_u$ available, a contradiction.
+Discarding the requests to the missing sites therefore leaves
+$\iota_{d(t)}$ at $t$ itself. Whenever $t$ now activates
+successfully, its actual declaration is $d(t)$.
+
+\paragraph{Synchronizing the labels.}
+Reference rows, those with role $R$, are compatible with every
+row because they ask for no gate or symbol. Their requests for
+reference names are injective even as requests for physical
+sites. Different names at the same site require inconsistent
+basic labels, including for two positions within one row.
+The same name twice at a site would repeat a position, forbidden
+between compatible rows and impossible within a set $B_t$.
+If $r$ reference rows survive, put
+\[
+                           s=n/k-r\ge0 .
+\]
+They cover all but $ks$ physical sites. At a covered surviving
+site $u$ the reference request must use its true basic label,
+that of $d(u)$, by simultaneous success with $u$ or by its
+own success if it is $u$. Any other labelled request there
+must use the same label, by simultaneous success with the
+reference row. These are two pairwise tests. The source and
+target of the original request need never activate together.
+
+Let $e_i,m_b$ count the surviving sites of $E_i,M_b$, and write
+$e=\sum_i e_i$, $m=\sum_b m_b$. Then
+\begin{equation}\label{eq:role-count}
+ n-r-e-m=O(H_0),\qquad e_i\le e_{i+1}+O(H_0+s),\qquad
+                  m_b\le e_i+O(H_0+s)
+\end{equation}
+for all $b,i$. Indeed discard requests to missing or uncovered
+sites at cost $O(H_0+s)$ by bounded incidence. Each symbol
+and gate then gives a partial injection into the indicated
+sort. Two $E$ rows are compatible with one another, as are
+two $M$ rows, and distinct requests for the same map to the
+same target would use the very same named position. The
+identity symbols alone suffice for the inequalities among
+the $e_i$. Hence $e_i=e/3+O(H_0+s)$. Put
+\[
+           v=f e/3-m,\qquad h=H_0+s+v_+ .
+\]
+Here $v\ge-O(H_0+s)$ by \eqref{eq:role-count}. Each
+$m_b=e/3+O(h)$, by summing the deficits from $e/3$ and
+bounding their negative parts. All the injections thus
+have at most $O(h)$ holes on either side.
+
+\paragraph{Checking an equation by exclusion.}
+Consider a witness $t\in M_b$ with $w=p_{b,i}(t)\in E_i$,
+$x=p_{b,i+1}(t)$ and all needed maps and label agreements
+present. Suppose \eqref{eq:triangles} fails. Then the joint
+flags of $t,w$ are compatible. Indeed only the gate at $x$
+has an excluded partner among symbols based at $E_i$. The
+only excluded symbol there is specified by the label at $x$,
+and its request goes elsewhere under the failure. The other
+two gates are for different sorts. Simultaneous success of
+$t,w$ would now require an available gate at $w$ while $w$
+is activated, impossible by the table. This proves the equation.
+
+The local checks at the $E$ rows hold by the syntax of their
+declarations wherever the arrows and label agreements are
+present. Apply \eqref{eq:triangles-bound} with common size
+$e/3$ to obtain
+\begin{equation}\label{eq:reported}
+    \sum_{\text{surviving distinguished }t}j(t)/P
+                           \le(e/3)\omega+O(h).
+\end{equation}
+Rounding to an integer costs $O(h)$, since if the three
+integers $e_i$ are unequal their discrepancies already pay
+for the rounding.
+
+For the next calculation keep all surviving $E,R$ rows, and
+only the surviving $M$ rows with all three endpoints, their
+symbol maps, label agreements and face equations in order.
+This removes $O(h)$ candidate rows in total. All kept supports
+are disjoint as sets of named positions. Indeed even in an
+incompatible pair of types $E,M$ the ordinary names have
+different kinds, and the special names are at their own sites.
+Exclusions occur among the kept rows exactly between a face
+row and its three endpoint rows. At the site of each gate
+the excluded symbol is requested by the correct preceding
+endpoint by \eqref{eq:triangles}. No other $E$ row can
+request that position. Thus the set of neighbours of a face
+is precisely the set of its three gate sites, though the
+individual exclusions act cyclically around them.
+
+\subsection{A partition function that counts the prescribed score}
+\label{sec:bit-partition}
+
+Use $a_d=a$ for $E$ roles, $a_R$ for reference roles and
+$a_M$ for ordinary faces. For a distinguished witness claiming
+score $j/P$ use $a_M(j)$, with $a_M(0)=a_M$. All are positive
+and close to $a$ as specified below. On the original candidate
+set $T$ put
+\[
+       \mathcal Z_T=\E_{Q^n}
+          \prod_{t\in T}(1+a_{d(t)}\one_{V_t^*}),\qquad
+       \mathsf P_T=
+          \frac{Q^n\prod_{t\in T}(1+a_{d(t)}\one_{V_t^*})}{\mathcal Z_T}.
+\]
+Changing one public site changes the density ratio by a factor
+$1+O(a)$ since only a bounded number of factors touch that site.
+This remains true upon fixing earlier sites and integrating
+later ones against their product law. For small enough $a$
+each next conditional law under $\mathsf P_T$ is within
+$\delta/2$ of $Q$. Thus by the chain rule and Pinsker
+\begin{equation}\label{eq:tilt}
+           D_{\rm KL}(\mathsf P\Vert\mathsf P_T)\ge c\Delta
+\end{equation}
+for an effective $c>0$.
+
+First restrict the partition function to the kept rows.
+Expand the product over subsets of rows. Any selected set $U$
+of the kept $M$ rows has base factor
+$\prod_{t\in U}q a_{d(t)}$. This uses $D$ distinct positions
+per row and $q=p^D$. The $R$ rows contribute independently.
+Write $j_x$ for the number of gates of $U$ at a kept $E$ site
+$x$. Summing the possible $E$ rows contributes $1+qa$ at
+untouched sites and allows no selection at touched sites.
+The flag law \eqref{eq:flag-moments} contributes the further correction
+$(1+qa)^{1-j_x}$ at a touched site. Thus the combined factor is
+\[
+      (1+qa)^{e-|\{x:j_x>0\}|}
+         \prod_{x:j_x>0}(1+qa)^{1-j_x}
+                       =(1+qa)^{e-3|U|}.
+\]
+This calculation uses disjointness of the named positions,
+even when many gates occupy the same physical site.
+After summation over $U$ the log partition on kept rows is
+the sum of these per-row terms.
+\begin{equation}\label{eq:partition-rates}
+ b_E=\log(1+qa),\quad b_R=\log(1+qa_R),\quad
+ b_M(j)=\log\left(1+\frac{q a_M(j)}{(1+qa)^3}\right).
+\end{equation}
+Use $j=0$ on ordinary faces and write $b_M=b_M(0)$.
+
+Restore the removed candidate rows one by one. Always
+$Q^n(V_t^*)\le q$ by \eqref{eq:flag-moments}, even with repeated
+gate sites or exclusions. Any tilt using a subset of candidates
+changes this probability to at most $q(1+O(a))$. Indeed,
+conditional on all sites outside the at most $D$ physical
+sites of the event, the maximum to minimum density ratio
+on those sites is at most $(1+\max_d a_d)^{DN_*d_0}$
+by bounded multiplicity. The increase in log partition per
+row is at most $\log(1+q a_{d(t)})+O(a^2)$, at most its
+term in \eqref{eq:partition-rates} plus $O(a^2)$. Thus
+\begin{equation}\label{eq:partition-approx}
+                \log\mathcal Z_T\le
+                    \sum_{t\in T} b_{d(t)}+O(a^2 h).
+\end{equation}
+
+\subsection{Choosing the prices and proving the converse}\label{sec:bit-close}
+
+Choose rational gaps $0<\beta<\rho/2<1/20$, first $\rho$
+small, then $\beta$ sufficiently small relative to $\rho$.
+Let $a$ be the reciprocal of a sufficiently large integer.
+Set
+\begin{align}
+ a_R&=(1+\rho)a,\qquad a_M=(1+\beta)a,\nonumber\\
+ 1+\frac{q a_M(j)}{(1+qa)^3}
+   &=\left(1+\frac{q a_M}{(1+qa)^3}\right)(1+a^2)^j .
+ \label{eq:bit-prices}
+\end{align}
+In particular $b_M(j)=b_M+\lambda j/P$ with
+$\lambda=P\log(1+a^2)$. Put $u_R=b_R-b_E$, $u_M=b_M-b_E$.
+For small enough $a$ these are positive and comparable to
+$q\rho a,q\beta a$, respectively, with absolute comparison
+constants. Indeed $(1+qa)^{-3}=1-O(qa)$, so take $qa$
+sufficiently small relative to $\beta$. Also
+\[
+ a_M(j)=a_M+\left(\frac{(1+qa)^3}{q}+a_M\right)((1+a^2)^j-1).
+\]
+Thus the largest spread between activation prices $\alpha_d$
+is $O(\rho a)$ for sufficiently small $a$, and their minimum
+is $\alpha_*=\log(1+a)$. The $1+a_d$ have numerators and
+denominators polynomially bounded in $1/a$ once the gaps are
+fixed. This proves the asserted log size bound on the visible
+alphabet. The coefficient of $1+\log(1/a)$ can be chosen
+independently of the gaps for sufficiently small $a$, since
+the degrees of these polynomials are fixed.
+
+Put $m_*=n(1-1/k)/(3+f)$. From \eqref{eq:role-count} we have
+\[
+ \frac e3=m_*+\frac{s+v+O(H_0)}{3+f},\qquad
+ m=f m_*+\frac{fs-3v+O(H_0)}{3+f}.
+\]
+Using \eqref{eq:reported} and \eqref{eq:partition-approx} gives
+\begin{align}
+ \log\mathcal Z_T\le{}&
+       n b_E+(n/k)u_R+fm_*u_M+\lambda m_*\omega-n_0 b_E
+       \nonumber\\
+ &-u_R s-\frac{3u_M}{3+f}v_+
+       +O\big(u_R H_0+u_M(H_0+s)+a^2 h\big).
+       \label{eq:bit-upper}
+\end{align}
+In fact $|T|\le n-n_0$. Non-surviving candidate rows add at
+most $O(H_0)$ to the counts of roles. The negative part of
+$v$ is $O(H_0+s)$, and discrepancies in the score sum and
+the size used for its comparison are $O(h)$ multiplied by
+$\lambda=O(a^2)$.
+
+The actual reward in \eqref{eq:bit-price} satisfies
+\begin{align*}
+ \E\sum_{t\in A}\alpha_{d_t}
+ \le{}&\E_{\mathsf P}\sum_{t\in T}\alpha_{d(t)}\one_{V_t^*}
+    -\alpha_*L_1+(q/4)(\max_d\alpha_d)n_0\\
+    &\hspace{15mm}{}+O(a\mathcal E+\rho aH_0).
+\end{align*}
+Indeed the infrequent sites give the $n_0$ term. Frequent
+noncandidates and activations lacking required positions cost
+$O(a\mathcal E)$. For the other activations the declaration is
+forced by the special name, except at $O(H_0)$ sites, where
+one pays only the spread. The first term on the right minus
+$D_{\rm KL}(\mathsf P\Vert Q^n)$ equals
+$\log\mathcal Z_T-D_{\rm KL}(\mathsf P\Vert\mathsf P_T)$.
+
+For clarity we give the absorption order. In
+\eqref{eq:bit-price}, \eqref{eq:tilt} and \eqref{eq:bit-upper}
+the loss per infrequent site is at least $qa/3$ for small $a$
+and $\rho$, since $b_E=\log(1+qa)$. The loss per unit of $L_1$
+is at least $a$. Choose $\rho$ so the $O(\rho a)$ terms
+multiplying $n_0+L_1$, including those from $u_R,u_M$, cost
+less than a quarter of these losses. Choose $\beta$ so the
+coefficient in $O(u_M s)$ is below $u_R/2$. Choose $a$ small
+enough to absorb the $O(a^2h)$ terms by the remaining losses
+in $n_0,L_1,s,v_+$, and the $O(a\mathcal E)$ terms by
+$\Gamma+c\Delta$. This last choice uses
+$a(1+\log(1/a))\to0$. The constants are obtainable by the
+finite choices in Lemmas~\ref{lem:bias}, \ref{lem:localize}
+and~\ref{lem:verify-bits}, the bounded incidences and the
+displayed inequalities. In particular the history tolerance
+and the minimum compatible-pattern probability can be fixed
+from the limiting flag law with the uniform bounds following
+\eqref{eq:flag-moments}. None of these choices uses $\omega$.
+
+It follows for every block that
+\begin{equation}\label{eq:binary-fibre-transfer}
+ \frac{\mathcal I_1+\mathcal I_2}{n}
+ \le C_*+b_E+\frac{u_R}{k}+
+          \frac{1-1/k}{3+f}\big(fu_M+\lambda\omega\big).
+\end{equation}
+
+\subsection{Attaining the bound without error}\label{sec:bit-code}
+
+Take a finite action and its truthful triangular realization.
+Replicate the action so its size $m_*$ is a multiple of $k-1$.
+Give each of the $3+f$ roles this size, and add $n/k$ reference
+sites, with $n=k(3+f)m_* /(k-1)$. Match the $k$ reference
+requests at each reference site bijectively in total to all
+physical sites, using their true basic labels. Place the
+special name of each declaration at its own site. Place the
+ordinary names by the actual symbol and incidence maps,
+and fillers at their own sites. All supports have size $D$,
+are authorized and are disjoint, since each map is bijective
+and distinct maps and fillers use distinct names.
+
+Use the full visible word $L$ as first message. For $Y_t$ use
+the indicator that all the class bits at the positions of its
+support are common. For the second sender fix the truthful
+declarations and take all expanded public words. On a given
+word activate exactly the events $V_t^*$. A face cannot activate
+together with any endpoint since its preceding edge would
+give an excluded pair by \eqref{eq:triangles}. Hence every
+position in every active support is available.
+
+For each active support choose a box from Lemma~\ref{lem:boxes}
+independently as part of the second message, using its injections
+at the corresponding physical positions. Receiver two knows
+the supports and choices of active sites from the code and
+public word. Its bit $S_t$ for this support is exactly the
+side bit in the lemma. Thus it recovers the box, giving
+$2\prod_{j\in B_t}(z_j/m_j)$ choices. On each remaining name
+position use $z_j/m_j$ injections with disjoint images, regardless
+of availability.
+
+For the last letter at an active site use $z_*/l_{d,1}$ such
+injections. At an inactive site put $w=l_{d,0}$ and $l=z_*/w$,
+so $l\ge2$. Identify its output set with
+$\mathbb Z/l\times[w]$. For each $i\in\mathbb Z/l$ use
+\[
+                         (v,u)\longmapsto(i+v\bmod l,u).
+\]
+This is injective, and $S_t=v$ recovers $i$. Thus an inactive
+site gives $z_*/l_{d,0}$ choices. For the fixed public word
+the number of second messages is exactly
+\[
+              2^{n(1+\log|\mathcal Z|-B_0)}
+                     \prod_{t\in A}(1+a_{d(t)}).
+\]
+Use the disjoint union over all expanded public words.
+Uniform counting of these words induces $Q^n$, so summation
+replaces the product by $|\mathcal G|^n\mathcal Z_T$,
+now with $T$ all sites. The sum rate is exactly
+$C_*+n^{-1}\log\mathcal Z_T$. The partition calculation
+\eqref{eq:partition-rates} is exact on the entire action.
+This gives the right side of \eqref{eq:binary-fibre-transfer}
+with its actual mean in place of $\omega$. Taking the supremum
+proves Theorem~\ref{thm:fibre}.

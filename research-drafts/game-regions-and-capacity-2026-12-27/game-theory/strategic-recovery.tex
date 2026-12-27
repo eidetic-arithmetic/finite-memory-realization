@@ -1,0 +1,988 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.95in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,allcolors=blue!55!black]{hyperref}
+\hypersetup{pdftitle={Recovering an affine game from payoff arrays},pdfauthor={Jason Gray and Nick Etz}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\aff}{\operatorname{aff}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Acal}{\mathcal A}
+\newcommand{\Ccal}{\mathcal C}
+\setlength{\emergencystretch}{2em}
+\title{Recovering an affine game from payoff arrays}
+\author{Jason Gray and Nick Etz}
+\date{27 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Each player makes a list of strategies, and the referee records the
+payoff vector for every combination of list entries. We prove that the
+sets of attainable arrays, over all finite list sizes, determine a
+finite-dimensional compact convex game up to payoff-preserving affine
+isomorphism after identifying strategies that have identical payoffs
+against all opponents. One extra entry per player beyond the vertex
+lists of a known polytope game suffices, even against an unknown convex
+game. The inverse is linearly stable near any fixed game in its payoff
+metrics, with constants independent of the unknown strategy
+dimensions. Public randomization erases the dimensions even for scalar
+bilinear games. It leaves a unique minimal reduced representative
+even for compact convex bodies with jointly continuous payoffs.
+Extreme public arrays recover all the arrays attainable without
+a shared seed in every implementation. For polytopes a finite
+deletion procedure recovers the representative.
+Two committed repetitions recover the original array sets by measuring
+a second moment. A disk with a small cap removed gives the exact test
+size at which bounded lists first distinguish two planar games.
+\end{abstract}
+
+\section{One list for each player}\label{s:model}
+
+A game $G=(K_1,\ldots,K_n,F)$ has nonempty finite-dimensional compact
+convex strategy sets and a separately affine payoff map
+$F\colon\prod_i K_i\to\R^q$. We use $F$ for the entire report, even
+when its coordinates include the players' utilities. Normal-form
+mixed extensions are examples \cite{nash}. For $\mathbf m=(m_i)$ with
+$m_i\ge1$, put
+\begin{align*}
+ \Acal_{\mathbf m}(G)
+ &=\left\{\big(F(x_{1,a_1},\ldots,x_{n,a_n})\big)_{a_1,\ldots,a_n}
+       : x_{i,1},\ldots,x_{i,m_i}\in K_i \right\},\\
+ \Ccal_{\mathbf m}(G)&=\conv\Acal_{\mathbf m}(G).
+\end{align*}
+A list can contain repetitions. Cell positions and the payoff
+coordinates are public. The observer receives the set of tables and
+has no labels linking strategies across experiments. Within a table,
+player $i$ uses the same $x_{i,a_i}$ wherever the $i$-th cell index
+is $a_i$. Sampling a fresh choice for that player at each cell would
+change the experiment.
+
+A choice of one list per player gives an array in $\Acal_{\mathbf m}$.
+Selecting the lists with a common random variable, before the referee
+selects a cell, gives the mean array in $\Ccal_{\mathbf m}$. Equivalently,
+the parties can share a seed, receive their respective local indices,
+and implement their own index-to-strategy assignments. The support
+function of $\Ccal_{\mathbf m}$ is the maximum of an arbitrary
+signed weighted sum of cell reports, optimized over the lists. These
+are cooperative maxima of linear tests. They need no equilibrium
+selection, and their meaning differs from the payoff of any particular
+equilibrium. A fixed full-support distribution on the cells can be
+absorbed into the referee's coefficients. An observer who has all
+linear maxima knows $\Ccal_{\mathbf m}$ by finite-dimensional convex
+separation \cite{rockafellar}.
+
+\paragraph{Payoff reduction.}
+We identify $x_i,x_i'$ when $F(x_i,x_{-i})=F(x_i',x_{-i})$ for every
+$x_{-i}$. This identification uses the whole vector payoff. The
+following construction shows that the quotient is again a game of the
+same kind. For each $i$ take an affine basis of $K_i$ from its own
+points. A separately affine map has a unique separately affine
+extension to the product of the affine hulls, given by the tensor
+product of the affine coordinate formulas. In particular it is
+continuous. The map taking $x_i$ to its payoffs on all opponent basis
+profiles is affine. Equality under this map is equivalent to payoff
+equivalence, by the same coordinate formulas for the opponents. Its
+compact convex image can serve as the quotient. Replacing each $K_i$
+by this image changes none of the observations. A game is
+\emph{reduced} when these quotients are injective. Strategy bodies that
+reduce to points are permitted throughout. The empty opponent tuple
+has one possible value when $n=1$.
+
+Choose a norm $\|\cdot\|$ on the payoff space. For a reduced game,
+write $\|v\|_{G,i}$ for the norm on $\aff K_i-\aff K_i$ given by
+\begin{equation}\label{e:norm}
+ \|v\|_{G,i}=\max_{x_{-i}}\|D_iF(x_{-i})v\|.
+\end{equation}
+Here $D_iF(x_{-i})$ is the linear part in strategy $i$. If a nonzero
+$v$ were annihilated for every opponent profile, two points in a
+relative ball of $K_i$ differing by a small multiple of $v$ would be
+payoff equivalent. Thus \eqref{e:norm} is a norm, including its
+zero-dimensional interpretation. Write $d_{G,i}$ for its distance.
+Changing one strategy changes the payoff by at most that player's
+payoff distance. Changing all strategies costs at most the sum of
+those distances. We use the maximum of the cell payoff norms as the
+array norm, denoted by $\|\cdot\|_\infty$.
+
+\section{Exact recovery and finite vertex tests}\label{s:inverse}
+
+For two games $G=(K_i,F)$ and $H=(L_i,U)$ with the same number of
+players and the same payoff coordinates, a tuple of maps
+$f_i\colon K_i\to L_i$ preserves payoffs if $U(f_1(x_1),\ldots,f_n(x_n))
+=F(x)$ for every $x$. Write $f(x)$ for the product tuple. An
+isomorphism is such a tuple of affine bijections.
+
+\begin{lemma}\label{l:compact}
+For any $\eta\ge0$, every $G$ array can be matched to within $\eta$
+in $H$ at every list size if and only if there exist maps
+$f_i\colon K_i\to L_i$ with $\|U(f(x))-F(x)\|\le\eta$ for all $x$.
+\end{lemma}
+
+\begin{proof}
+Work in the compact product $\prod_i L_i^{K_i}$ with the pointwise
+topology. Each profile gives a closed constraint. A finite set of
+profiles is contained in the grid of its coordinate projections.
+The assumed array matching solves the constraints on that grid by
+assigning an image to each listed distinct point. Assign arbitrary
+values outside the grid. The finite intersection property now gives
+the desired maps. Conversely the maps can be applied to any lists.
+\end{proof}
+
+\begin{lemma}\label{l:self}
+Every payoff-preserving self-map of a reduced game is an
+automorphism. Its coordinate maps are isometries in the payoff
+metrics.
+\end{lemma}
+
+\begin{proof}
+For such a tuple $h$, matching against the opponents' images gives
+$d_{G,i}(x,x')\le d_{G,i}(h_i x,h_i x')$. A noncontracting self-map
+of a compact metric space has dense image. Indeed if a point $z$
+has positive distance $r$ from the image, the orbit
+$z,h_i z,h_i^2 z,\ldots$ is pairwise at distance at least $r$,
+contradicting compactness. The product of the opponents' images is
+now dense, so the supremum defining $d_{G,i}(h_i x,h_i x')$ can
+restrict to these images. Payoff preservation then gives equality
+of the two distances. Isometry makes the image compact and hence
+onto. Finally, for $x=\sum_j\lambda_j x_j$ a convex combination, test
+$h_i x$ and $\sum_j\lambda_j h_i x_j$ against images of the opponents.
+Separate affineness and payoff preservation give the same report on
+all such profiles. These images exhaust the opponents' strategies,
+so reduction makes the two points equal. This proves affineness.
+\end{proof}
+
+\begin{theorem}[Inverse theorem]\label{t:inverse}
+Two reduced games have $\Acal_{\mathbf m}(G)=\Acal_{\mathbf m}(H)$
+for all list sizes if and only if they are isomorphic.
+\end{theorem}
+
+\begin{proof}
+Lemma~\ref{l:compact} with $\eta=0$ gives maps $f$ and $g$ in both
+directions. Each coordinate of $f$ and $g$ is injective by payoff
+separation on its source. Their two compositions are automorphisms
+by Lemma~\ref{l:self}, so the coordinate maps are onto. As in the last
+part of that lemma, testing convex combinations against the full
+image of the opponents forces affineness. Isomorphisms preserve the
+arrays by applying their coordinate maps to the lists.
+\end{proof}
+
+An isomorphism preserves the deviation comparisons of the original
+normal-form game when the corresponding payoffs are utility
+coordinates. For instance it carries Nash equilibria bijectively
+between the reduced games. In an unreduced game, the possible lifts
+include all choices within each payoff-equivalence class. This
+conclusion uses the product structure of the isomorphism. An affine
+bijection between two sets of feasible payoff vectors alone has no
+such implication.
+
+For sets in the same array space let
+$e(A,B)=\sup_{a\in A}\dist(a,B)$ be the directed excess. Suppose
+$G$ is a reduced polytope game, meaning each $K_i$ is a polytope.
+Let $v_i$ be its vertex count, $p_{i,a}$ its indexed vertices, and
+$T_G\in\Acal_{\mathbf v}(G)$ its full vertex table.
+
+\begin{proposition}[One directed vertex test]\label{p:vertex}
+The supremal directed raw excess between $G$ and $H$ over all list
+sizes equals $\dist_\infty(T_G,\Acal_{\mathbf v}(H))$. The supremal
+directed public excess equals
+$\dist_\infty(T_G,\Ccal_{\mathbf v}(H))$.
+\end{proposition}
+
+\begin{proof}
+In either case the vertex table supplies the lower bound. Write each
+strategy in a list of $G$ as a convex combination of its vertices.
+For a raw vertex-table approximation in $H$, send the strategy to
+the same combination of the corresponding listed $H$ points. In
+each cell the error is the same convex combination of vertex-table
+errors on the product indices. For the public version apply this
+argument to every component of a convex combination of $H$ tables.
+The same interpolation acts linearly on tables, so the same bound
+holds for the mixture. Finally the directed excess for convexified
+arrays is bounded by the maximum over the raw arrays by convexity
+of distance to the target convex set.
+\end{proof}
+
+\begin{theorem}[A single finite shape against an unknown game]\label{t:oneextra}
+Let $G$ be a reduced polytope game. Equality of its raw arrays with
+those of an arbitrary reduced $H$ at the single shape $(v_i+1)_i$
+forces isomorphism. If both games are polytopes and the vertex counts
+of both are known, equality at the coordinatewise maximum of their
+vertex counts suffices.
+\end{theorem}
+
+\begin{proof}
+Equality at the larger shape implies equality at smaller shapes by
+copying entries and restricting. Realize $T_G$ in $H$ by anchors
+$a_{i,b}\in L_i$. Proposition~\ref{p:vertex} gives a forward map by
+vertex interpolation. For any profile $z\in\prod_i L_i$, append
+$z_i$ to the $i$-th list of anchors. Equality realizes this array
+in $G$ with old list entries $b_{i,a}$ and new entries $u_i$. The
+old entries alone realize $T_G$. Vertex interpolation now gives a
+self-map of $G$, taking $p_{i,a}$ to $b_{i,a}$, which is an
+automorphism by Lemma~\ref{l:self}. In this interpolation one can
+assign a vertex its own unit barycentric vector. Apply the inverse
+automorphism to the entire realization. The old entries become
+$p_{i,a}$, and the new $u_i$ is uniquely determined by the payoffs
+of $z_i$ against the opponent anchors. The vertex profiles separate
+points by affineness. Thus the new entries define maps $g_i(z_i)$
+independent of the rest of $z$. The cell with all entries new gives
+$F(g(z))=U(z)$. The proof of Theorem~\ref{t:inverse} applies to the two
+maps. If both vertex counts are known, Proposition~\ref{p:vertex}
+provides both maps directly from the asserted shape.
+\end{proof}
+
+\section{What survives public randomization}\label{s:public}
+
+\begin{proposition}[Randomized simulation]\label{p:pubsimulation}
+For two games, the following quantities are equal.
+\begin{enumerate}
+\item The supremum of $e(\Ccal_{\mathbf m}(G),\Ccal_{\mathbf m}(H))$
+      over all list sizes.
+\item The supremum over all list sizes and all coefficient arrays
+      of dual norm at most $1$ of the maximum score for $G$ minus
+      the maximum score for $H$.
+\item The smallest $\eta\ge0$ for which a probability measure on
+      $\prod_i L_i^{K_i}$ satisfies
+      \[
+      \left\|F(x)-\int U(h_1(x_1),\ldots,h_n(x_n))\,d\mu(h)\right\|
+      \le\eta \qquad(x\in\textstyle\prod_i K_i).
+      \]
+\end{enumerate}
+In the second statement the dual norm is the sum of the dual
+payoff norms of the cell coefficients. In the third statement each
+map is sampled once and applied throughout every tested array.
+\end{proposition}
+
+\begin{proof}
+For nonempty compact convex sets $A,B$, the inequality $e(A,B)\le\eta$
+is equivalent to inclusion in $B+\eta B_1$, where $B_1$ is the unit
+ball. Separation is equivalent to the asserted inequality of support
+functions. This gives the first equality. The product
+$\prod_i L_i^{K_i}$ is compact Hausdorff. Its Radon probability
+measures form a compact space in the weak topology of integrals of
+continuous functions, by the Riesz representation theorem and weak
+star compactness \cite{folland}. Evaluations at fixed profiles give
+continuous integrands. A finite set of the resulting closed
+constraints fits inside one finite grid. A convex combination of
+$H$ tables witnessing the approximation on that grid extends to a
+finitely supported probability measure on the product by making
+arbitrary assignments outside the grid. The finite intersection
+property proves existence at the supremal excess. Conversely any
+such probability measure, restricted to a finite grid, gives a mean
+in the compact convex hull of its $H$ arrays. The excess on that
+grid is at most $\eta$, also after convexifying $G$.
+\end{proof}
+
+The product space here is an indexing device with pointwise
+continuous evaluations. The proof makes no joint measurability or
+continuity assertion in the strategy argument of the sampled maps.
+Each finite experiment needs only finitely many assignments and
+can use a finite seed. On a finite menu this is the familiar use of a
+joint law of local responses to generate correlations
+\cite{bell,fine}. The next example uses explicit affine assignments
+and a finite seed on the entire strategy body.
+
+\begin{proposition}[Identical public observations in every dimension]\label{p:sign}
+For $d\ge1$ let each of two players choose a point of the unit
+$\ell^1$ ball in $\R^d$, with scalar payoff $F_d(x,y)=x\cdot y$.
+All these reduced games have the same public observations at every
+list size. For $d\ne d'$ they are nonisomorphic.
+\end{proposition}
+
+\begin{proof}
+The segment game embeds in every dimension along the first axis.
+In the other direction, let $\xi$ be a uniform sign vector in
+$\{-1,1\}^d$ and send $x$ and $y$ to $\xi\cdot x$ and
+$\xi\cdot y$ in the segment game. These lie in $[-1,1]$ and
+$\E[(\xi\cdot x)(\xi\cdot y)]=x\cdot y$. The same $\xi$ is used for
+every entry of the two lists, so this reproduces the whole array in
+mean. The strategies are separated by opponents' unit coordinate
+vectors. Their affine dimensions differ. Already in dimension two
+the raw observations differ, since the two coordinate vectors on
+both sides give a table of rank two, while segment tables have rank
+at most one.
+\end{proof}
+
+The example remains valid if, on each side, a convex subset of the
+$\ell^1$ ball contains the first coordinate segment and spans the
+space. In dimension two the triangle with vertices $-e_1,e_1,e_2$
+therefore also differs from the segment in raw observations alone.
+The example concerns mean payoffs under shared preprocessing. Taking
+the realized seed as part of the readout, or drawing a private seed
+independently for each player, does not give the same simulation.
+
+\subsection{A least member even for curved bodies}
+
+Call two games \emph{publicly equivalent} if their $\Ccal_{\mathbf m}$
+agree for all shapes. A restriction replaces each strategy set by a
+nonempty compact convex subset. It is proper if any subset is proper.
+Call a game minimal if no proper restriction is publicly equivalent to it.
+
+\begin{theorem}[What every implementation must allow]\label{t:least}
+Each class of publicly equivalent games contains a minimal reduced
+game $G_*$, unique up to isomorphism. At every shape,
+\begin{equation}\label{e:least}
+ \Acal_{\mathbf m}(G_*)=
+ \bigcap_{H\ {\rm publicly\ equivalent\ to}\ G_*}\Acal_{\mathbf m}(H).
+\end{equation}
+Thus a single game attains all the intersections. In every $H$ of
+the class, $G_*$ is isomorphic to the payoff reduction of a
+restriction of $H$. All these conclusions hold also for compact
+convex strategy sets in Hausdorff locally convex spaces with jointly
+continuous, separately affine finite-vector payoffs. In that version
+use continuous affine isomorphisms.
+\end{theorem}
+
+\begin{proof}
+In the extended setting, replace a strategy by its continuous payoff
+function of the opponents. Joint continuity and compactness of the
+opponent product give continuity into the uniform norm by a finite
+subcover. The quotient payoff is continuous, since the product of
+the surjections to the strategy images is a continuous map from
+a compact space onto a Hausdorff space, hence a quotient map.
+The payoff metric induces the topology on each reduced body.
+The proofs of Lemmas~\ref{l:compact} and~\ref{l:self} and
+Theorem~\ref{t:inverse} still apply. Payoff-preserving bijections
+are isometries by ranging over all opponent images.
+
+Order the publicly equivalent restrictions by inclusion. Every
+descending chain has a publicly equivalent intersection. Indeed, for
+each linear test, the nested compact sets of lists attaining its
+original maximum have nonempty intersection. Separation at every
+finite shape gives the assertion. Zorn's lemma supplies a minimal
+restriction. Its payoff reduction remains minimal, since a smaller
+publicly equivalent restriction would pull back to one before
+reduction.
+
+Let $G$ be minimal and reduced and $H$ any publicly equivalent game. For every
+finite shape take a countable dense subset of the extreme points
+of its common compact convex array set. List all the chosen arrays,
+reserving a separate block of indices on each player's list for
+each array.
+
+For the first $r$ blocks impose the specified arrays on the
+corresponding diagonal boxes of the larger public array. This gives
+a nonempty face. Each individual array is realized without a seed
+by extremality and compactness. Concatenate such lists to see
+feasibility. Projection onto any block takes values in that block's
+public set, so extremality there gives the face property. An extreme
+point of this face is extreme in the entire public set. In particular
+there are lists in $G$ realizing it. The resulting lists reproduce
+every designated block through $r$, with a single extreme completion
+of the entries between blocks.
+
+The strategies occurring in these lists generate increasingly good
+approximations to all the bodies of $G$ by convex combinations. More
+precisely, for every $\epsilon>0$, for all sufficiently large $r$
+the convex hulls of the lists are $\epsilon$-dense in their respective
+payoff metrics. If this failed, a subsequence
+would miss a fixed ball of positive radius on one body, by compactness
+of its possible centers. Pass to a diagonal subsequence converging at
+each index of the countable lists. The closed convex hulls of the
+limiting lists still miss the smaller open ball, since every finite
+convex combination is a limit of such combinations. But their product
+gives a restriction realizing every chosen extreme block. At each
+shape its compact public set therefore contains every extreme point
+and hence the whole public set. This contradicts minimality.
+
+At each finite stage $H$ also realizes that entire extreme completion
+without a seed. Replace each strategy of an arbitrary finite list in
+$G$ by a convex combination of the stage entries approximating it,
+and use the very same coefficients in $H$. Separate affineness
+matches every resulting payoff, including the cross-block entries.
+Compactness of $\Acal_{\mathbf m}(H)$ gives raw inclusion on passing
+to the limit. This proves \eqref{e:least} for any minimal reduced
+$G$. Two such games now have identical raw sets and are isomorphic
+by Theorem~\ref{t:inverse}. Applying existence inside each $H$
+proves the restriction claim.
+\end{proof}
+
+\begin{corollary}[Reconstruction from the public sets alone]\label{c:extract}
+At shape $\mathbf m$ the set in \eqref{e:least} is the closure
+of all arrays
+\begin{equation}\label{e:extract}
+ \left(\sum_{b_1,\ldots,b_n}
+          T_{b_1,\ldots,b_n}\prod_i M_i(a_i,b_i)\right)_{a_1,\ldots,a_n},
+ \qquad T\in\operatorname{ext}\Ccal_{\mathbf l},
+\end{equation}
+where $\mathbf l$ ranges over all finite shapes and $M_i$ are
+row-stochastic $m_i$ by $l_i$ matrices. Rational matrices suffice.
+A reduced game is minimal precisely when its raw sets equal these
+closures at every shape.
+\end{corollary}
+\begin{proof}
+Every implementation realizes $T$ and can mix its entries privately
+with the displayed coefficients. For the other inclusion use the
+finite extreme completions for $G_*$ in the proof above, then
+approximate the weights by rational ones. Finally a game whose raw
+sets equal these closures is isomorphic to $G_*$ if reduced.
+\end{proof}
+
+It matters that one first extends different diagonal experiments
+to a \emph{single} extreme table. An arbitrary public mixture of
+extreme tables could require a shared seed, as in
+Proposition~\ref{p:sign}. For a concrete limit on the information
+in public prices, take the segment and triangle of that example.
+On the triangle add a second payoff $\epsilon(x_2+y_2)$ for
+$\epsilon>0$. The old sign simulation in dimension one approximates
+the pair by $(x\cdot y,0)$ in mean to within $2\epsilon$ at every
+shape. Yet the perturbed triangle game is minimal. Indeed any
+publicly equivalent restriction must realize the second coordinate
+$2\epsilon$, requiring $e_2$ on both lists. The first-coordinate
+table of the two opposite signs has entries $1,-1,-1,1$ in row
+order, so a public mixture realizing it must realize these four
+extrema simultaneously in each component. On the triangle a dot
+product of $-1$ requires opposite first-axis endpoints, and the
+two diagonal ones then require both endpoints on both lists.
+The restriction thus contains the full triangle on both sides.
+Its first-coordinate identity matrix of size two stays a positive
+distance from the segment arrays by the rank obstruction.
+Consequently the operation \eqref{e:extract} can be discontinuous
+even with a uniform error bound on public sets at \emph{all} shapes.
+
+\subsection{A finite deletion procedure}
+
+For a rational vertex table the following reduction has a finite
+antecedent in valued constraint satisfaction
+\cite[Definitions 5--6 and Lemma 7]{kolmogorov}. Use the disjoint
+union of the vertex lists as domain, impose a hard unary membership
+constraint for each list, and include as costs each coordinate of
+the table and its negative, with infinite cost on mistyped tuples.
+A unary fractional polymorphism is then exactly a law on list
+self-maps $f$ with $\E[T\circ f]=T$. Both signs are needed for
+equality. The finite core lemma already permits restricting to
+the image of any map of positive weight, even with a random
+retraction fixing the core. We give the argument directly for real
+payoffs, relate it to extremality, and allow arbitrary convex
+restrictions in the minimality test.
+
+\begin{theorem}[The minimal public representative for polytope games]\label{t:core}
+Every reduced polytope game is publicly equivalent to a reduced
+polytope game $G_*$ whose full vertex table $T_{G_*}$ is extreme in
+$\Ccal_{\mathbf v(G_*)}(G_*)$. It can be obtained by repeatedly
+restricting to subsets of the vertices and applying payoff reduction.
+All reduced polytope games with this extremality property in one
+public equivalence class are isomorphic. A reduced polytope game has
+the property if and only if it has no publicly equivalent proper
+compact convex subgame obtained by restricting its strategy sets.
+\end{theorem}
+
+\begin{proof}
+Write $T=T_G$ on the vertex indices. In the space of this one shape,
+$\Ccal_{\mathbf v}(G)$ is the convex hull of the finitely many
+pullbacks $T\circ f$ by coordinatewise self-maps of the vertex
+indices. Indeed each list entry in a raw table is a mixture of
+vertices, and expanding the independent choices for the list entries
+gives precisely a convex combination of such pullbacks.
+
+Suppose $T$ is nonextreme. Express it as a finite genuine mixture
+$T=\E[T\circ f]$ containing a table different from $T$. Some map
+$f^0$ with positive probability fails to be a permutation on at least
+one coordinate. Otherwise every $T\circ f$ would have the same
+Euclidean norm as $T$ in the space of array entries. Equality of the
+mean with $T$ would then force equality of all the tables, by the
+variance identity. Write $S_i=\operatorname{im} f_i^0$.
+
+Draw $f_1,f_2,\ldots$ independently from the same mixture, and consider
+\[
+      T_k=T\circ f_k\circ\cdots\circ f_1 .
+\]
+Conditioning on the first $k$ maps gives
+$\E[T_{k+1}\mid f_1,\ldots,f_k]=T_k$. The squared Euclidean norms give
+\[
+  \E\|T_{k+1}-T_k\|_2^2=\E\|T_{k+1}\|_2^2-\E\|T_k\|_2^2 .
+\]
+The sum over $k$ is bounded, and the tables take values in a finite
+set. Every actual change has norm at least the least positive
+separation of this set, so the number of changes is almost surely
+finite. The map $f^0$ occurs infinitely often almost surely. On
+an occurrence after stabilization every coordinate of the
+composition takes values in its $S_i$. The limiting table is
+therefore a pullback of the restriction of $T$ to $\prod_i S_i$.
+Taking expectations shows that $T$ is already in the public array
+set of that restriction. Proposition~\ref{p:vertex} extends this
+to every size. Inclusion supplies the other direction. At least one
+vertex count decreases. Taking the payoff quotient does not increase
+any vertex count, so iteration terminates at an extreme table.
+
+Now suppose two games with extreme vertex tables have identical
+public observations. In the shape of either vertex table, equality
+of public sets and extremality imply that this table is a raw array
+of the other game. Indeed, any representation of an extreme point
+of a convex hull as a finite convex combination uses only that
+point. Proposition~\ref{p:vertex} gives mutual raw simulation at
+all shapes, and Theorem~\ref{t:inverse} gives isomorphism. Finally,
+if an extreme-table game had a publicly equivalent proper compact
+convex subgame, its own vertex table would be a raw array of the
+subgame by extremality. Vertex interpolation would give a self-map
+into the proper subgame, contradicting Lemma~\ref{l:self}. In the
+nonextreme case the first restriction was publicly equivalent
+before taking its payoff quotient and was proper.
+\end{proof}
+
+\begin{corollary}[Two classes with exact public recovery]\label{c:pubpositive}
+A reduced polytope game has an extreme vertex table in either
+of the following cases.
+\begin{enumerate}
+\item Every strategy body is a segment or a singleton.
+\item Every entry of its vertex table is extreme in the convex
+      hull of the single-cell payoff vectors.
+\end{enumerate}
+Public observations distinguish reduced games within the union of
+these two classes up to affine isomorphism.
+\end{corollary}
+
+\begin{proof}
+In the first case, a proper vertex restriction makes some segment
+player a singleton. Every array of that restriction is constant
+along the corresponding axis. The reduced original game has an
+array varying along that axis, so the public sets differ. The
+reduction step in Theorem~\ref{t:core} therefore cannot start. In
+the second case, every mixture expressing the full vertex table
+uses the same entry at each cell, by extremality in the single-cell
+convex set. Consequently the full table is itself extreme. The
+last statement now follows from uniqueness in Theorem~\ref{t:core}.
+\end{proof}
+
+The second case includes a game whose vertex profiles each return
+a single outcome, when the observable payoff is the entire outcome
+law. A scalar projection of those laws need not retain extremality.
+
+\section{Two committed repetitions}\label{s:repetitions}
+
+Give payoff arrays the Euclidean inner product in this section,
+and let $A=\Acal_{\mathbf m}(G)$ at a fixed shape. Besides the mean
+array, observe the single report which at a deterministic list
+choice $a\in A$ equals $\|a\|_2^2$, the sum of squared norms of
+its cell reports. With public randomization the lifted set is
+\[
+      W(A)=\conv\{(a,\|a\|_2^2):a\in A\}.
+\]
+This needs two executions when the payoff is itself an expectation.
+Commit to the same choice of lists before the executions. In each
+cell take the inner product of the two realized vector reports,
+using independent execution randomness conditional on the lists and
+the shared seed that selected them. Its conditional expectation is
+the squared norm of the corresponding mean payoff. Summing over
+cells gives the desired extra coordinate. One can also sample one
+cell with known positive probability and weight its inner product
+by the inverse of that probability. With deterministic payoffs the
+same conditional computation is immediate. The commitment excludes
+choosing different lists for the two executions. Conditional
+independence excludes substituting a square of one realized random
+payoff for the square of its conditional mean.
+
+\begin{proposition}[Recovery by quadratic prices]\label{p:quadratic}
+For every $a$ in the array space,
+\[
+      a\in A \quad\Longleftrightarrow\quad (a,\|a\|_2^2)\in W(A).
+\]
+For any target array $z$ the maximal lifted linear score with
+constant term is
+\begin{equation}\label{e:squared}
+  \max_{(a,t)\in W(A)}\big(2\langle z,a\rangle-t-\|z\|_2^2\big)
+          =-\dist_2(z,A)^2 .
+\end{equation}
+If the scores of two games at this shape differ by at most $\delta$
+for all target arrays, their raw array sets are at Euclidean
+Hausdorff distance at most $\sqrt{\delta}$. The same bound follows
+from the scores at targets in the union of the two raw sets.
+\end{proposition}
+
+\begin{proof}
+For a mixture with mean $a$, the difference between the mean squared
+norm and $\|a\|_2^2$ is its mean squared distance from $a$. Equality
+forces the mixture to be supported at $a$. For the score formula,
+a linear score has the same maximum on the lifted points and on
+their convex hull. On a lifted point the score is exactly
+$-\|z-a\|_2^2$. Evaluating the two scores at points of each set gives
+the Hausdorff bound in both directions.
+\end{proof}
+
+The exponent $1/2$ for tests at points of the union is sharp already
+for singleton arrays at distance $\sqrt{\delta}$. When scores at
+arbitrary unbounded targets are supplied, the bound remains valid.
+Equality of these lifted scores at all shapes gives exact recovery
+by Theorem~\ref{t:inverse}.
+
+\section{Linear stability in payoff metrics}\label{s:stable}
+
+We first pass from array errors to maps. For fixed list sizes
+$\mathbf m$, let $\rho_{G,i}(m_i)$ denote the least covering radius
+of $m_i$ points of $K_i$ in $d_{G,i}$. Compactness gives attaining
+centers. If the raw Hausdorff error at $\mathbf m$ is at most $\eps$,
+there are product maps in both directions with uniform payoff error
+at most
+\begin{equation}\label{e:nets}
+   \eta=\eps+\max\left\{\sum_i\rho_{G,i}(m_i),
+                                 \sum_i\rho_{H,i}(m_i)\right\}.
+\end{equation}
+Indeed realize an array on a net of the source and round each
+strategy to a source net point before mapping it to the corresponding
+target point. If the errors at every shape are at most $\eps$,
+Lemma~\ref{l:compact} instead gives $\eta=\eps$.
+Throughout this section a bound $O_G(s)$ means a constant times $s$
+with dependence only on the fixed known reduced game $G$ and the
+payoff norm. When needed, the threshold for $s$ can also depend on $G$.
+
+\begin{theorem}[Stable inverse]\label{t:stability}
+Fix a reduced game $G$. Suppose an arbitrary reduced $H$ admits
+product maps $f\colon G\to H$ and $g\colon H\to G$, both with
+uniform payoff error at most $\eta$. For sufficiently small $\eta$
+one can compose $g$ with an automorphism of $G$ so that for every $i$
+\begin{align*}
+ \sup_{x_i\in K_i} d_{G,i}(g_if_i x_i,x_i)&=O_G(\eta),\\
+ \sup_{z_i\in L_i} d_{H,i}(f_ig_i z_i,z_i)&=O_G(\eta),\\
+ \big|d_{H,i}(f_ix_i,f_ix_i')-d_{G,i}(x_i,x_i')\big|&=O_G(\eta)
+                  \qquad (x_i,x_i'\in K_i).
+\end{align*}
+There are affine maps $P_i\colon\aff L_i\to\aff K_i$ and
+$Q_i\colon\aff K_i\to\aff L_i$ that approximate $g_i$ and $f_i$,
+respectively, in their target payoff norms with error $O_G(\eta)$.
+The sets $P_i(L_i)$ and $K_i$ have Hausdorff distance $O_G(\eta)$.
+Each fiber of $P_i$ within $L_i$ has $d_{H,i}$-diameter $O_G(\eta)$.
+All constants are independent of $H$.
+\end{theorem}
+
+Here the affine maps describe the recovered strategy geometry in
+ambient affine hulls. The approximating product maps $f$ and $g$
+take values in the actual bodies. The fiber bound explains what an
+extra strategy direction in $H$ can still do. The theorem allows
+extra dimensions, including directions on which all reports
+change by only the observation error.
+
+\begin{lemma}[Approximate automorphisms of a fixed game]\label{l:approxauto}
+For a fixed reduced $G$, let $h_i\colon K_i\to K_i$ satisfy
+$\sup_x\|F(h(x))-F(x)\|\le e$. For sufficiently small $e$ there is
+$\sigma\in\Aut(G)$ such that
+$\max_i\sup_{x_i}d_{G,i}(h_i x_i,\sigma_i x_i)=O_G(e)$.
+\end{lemma}
+
+\begin{proof}
+There are three steps. First $h_i$ is noncontracting up to $2e$,
+by testing payoffs on the image of the opponents. Its image becomes
+dense in the limit $e\to0$. To see this uniformly over the maps,
+if $z$ is at distance $r>0$ from the image, then for $0\le j<k$
+\[
+  d_{G,i}(h_i^j z,h_i^k z)\ge r-2je .
+\]
+For any fixed $r>0$ compactness bounds the number of points at
+mutual distance at least $r/2$, whereas for small $e$ the first
+$\lfloor r/(4e)\rfloor+1$ iterates would have that separation. In
+dimension $d_i>0$ this gives an explicit preliminary bound of order
+$D_i^{d_i/(d_i+1)}e^{1/(d_i+1)}$ for the density radius, with a
+constant depending on $d_i$, where $D_i$ is the diameter. Indeed,
+disjoint balls of radius $r/4$ around the separated points fit in
+a ball of radius $D_i+r/4$, giving a count at most
+$(1+4D_i/r)^{d_i}$. A singleton has density radius zero.
+
+Second, $h_i$ is within $O_G(e)$ of an affine map. For each
+nonsingleton $K_j$ choose a relative inball of radius $r_j>0$
+centered at $c_j$ in its payoff norm. Once $h_j(K_j)$ is
+$\delta_j$-dense with $\delta_j\le r_j/2$, its closed convex hull
+contains $c_j+(1-\delta_j/r_j)(K_j-c_j)$. For a linear functional
+of dual norm one, the support loss of the image is at most
+$\delta_j$, while the indicated contraction loses at least that
+much because of the inball. Separation proves the containment.
+For a vector-valued affine test on $K_j$, its supremum norm on
+$K_j$ is at most three times its supremum norm on $h_j(K_j)$.
+Indeed the same supremum applies to the closed convex hull, and
+one can extrapolate from $c_j$ and the contracted copy by a factor
+at most two. For a singleton the factor is one.
+
+Now take $x_i=\sum_a\lambda_a x_{i,a}$, with convex coefficients.
+The payoffs of $h_i x_i$ and $\sum_a\lambda_a h_i x_{i,a}$ differ
+by at most $2e$ against opponents in the images of $h_j$, by the
+payoff error and separate affineness in $G$. The difference of
+these payoffs is separately affine in the opponents. Apply the
+preceding norm bound one body at a time to obtain
+\begin{equation}\label{e:jensen}
+ \left\|h_i x_i-\sum_a\lambda_a h_i x_{i,a}\right\|_{G,i}
+       \le 2\,3^{n-1}e.
+\end{equation}
+We use the following elementary interpolation fact also below.
+If a map on a compact convex $d$-dimensional body has norm defect
+at most $b$ on convex combinations, choose a maximum-volume
+inscribed simplex with vertices $p_0,\ldots,p_d$. The affine map
+through their values differs from the given map throughout the
+body by at most $(d+2)b$. In fact the affine coordinates $\mu_a$
+of any point $x$ have $|\mu_a|\le1$ by replacing vertex $a$ in the
+maximizing simplex. Split the relation
+$x+\sum_a\mu_a^-p_a=\sum_a\mu_a^+p_a$ and normalize each side by
+$\sum_a\mu_a^+\le(d+2)/2$. Comparing the map of the common convex
+combination on the two sides proves the bound. For a singleton a
+constant map suffices. Apply this fact to \eqref{e:jensen} to obtain
+a tuple of affine maps $A$ with $\|A-h\|_{\infty,G}=O_G(e)$, where
+$\|\cdot\|_{\infty,G}$ takes the maximum over $i$ and $x_i\in K_i$
+in the strategy payoff norms.
+
+Third, let $R(A)$ for a tuple of affine self-maps of the ambient
+affine spaces denote the maximum of its payoff residual on the
+body product and its maximal outer distance
+$\max_i\sup_{x_i\in K_i}\dist_{G,i}(A_i x_i,K_i)$. The payoff is
+extended as in Section~\ref{s:model}. The tuple just constructed
+has $R(A)=O_G(e)$ by the estimate on $A-h$ and the Lipschitz
+bound for the extended payoff on a fixed compact neighborhood of
+the bodies. We claim
+\begin{equation}\label{e:affrigid}
+        \dist_{\infty,G}(A,\Aut(G))=O_G(R(A))
+                   \qquad (R(A)\ \text{sufficiently small}).
+\end{equation}
+
+To prove the claim, the affine tuples with outer distance bounded
+by one form a bounded set in finite dimension, by evaluation at
+fixed affine bases. The zero set of $R$ is the compact group
+$\Aut(G)$ by Lemma~\ref{l:self}. Thus $R(A_k)\to0$ implies
+$d_k=\dist_{\infty,G}(A_k,\Aut(G))\to0$. If \eqref{e:affrigid}
+fails, choose such a sequence with $d_k>0$ and $R(A_k)=o(d_k)$.
+Compose on the left with the inverse of a closest automorphism.
+This leaves the distances and residuals unchanged, since the
+coordinate maps are affine isometries and their joint action
+preserves the payoff on the extended affine spaces. We can
+therefore assume $\|A_k-\mathrm{Id}\|_{\infty,G}=d_k$. Along a
+subsequence the affine vector fields
+$(A_k-\mathrm{Id})/d_k$ converge to an affine vector field $V$ of
+norm one. Dividing the payoff residual by $d_k$ shows that the
+Lie derivative $\sum_i D_iF(x_{-i})V_i(x_i)$ vanishes on the bodies.
+It is separately affine, so it vanishes on the whole product of
+affine hulls.
+
+For every supporting linear functional $\ell$ of $K_i$ at $x_i$,
+$\ell(V_i(x_i))\le0$ follows by dividing the outer error bound by
+$d_k$. The forward flow of $V_i$ stays in $K_i$. To verify this,
+use any Euclidean metric on the affine hull. If $z(t)$ follows
+the flow and $y$ is its Euclidean projection onto $K_i$ at time $t$,
+then $z(t)-y$ is an outward support normal at $y$ when $z(t)\ne y$.
+Writing $L$ for a Lipschitz constant of $V_i$, the upper right
+derivative of the squared distance to $K_i$ is at most
+\[
+   2(z(t)-y)\cdot V_i(z(t))\le 2L\|z(t)-y\|_2^2 .
+\]
+The derivative bound follows by retaining $y$ as a competitor at
+nearby future times. The squared distance is locally Lipschitz,
+so integration of this inequality from a zero initial distance
+proves the claim, including at boundary points. On a singleton
+the zero-dimensional vector field is zero. The vanishing Lie
+derivative makes the product flows payoff preserving. For
+$t\ge0$ they are therefore automorphisms by Lemma~\ref{l:self}.
+In the affine-map norm their time-$d_k$ maps are
+$\mathrm{Id}+d_k V+O_G(d_k^2)$, while
+$A_k=\mathrm{Id}+d_k V+o(d_k)$. This contradicts the definition of
+$d_k$. Hence \eqref{e:affrigid} holds, and the three steps give the
+lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:stability}]
+The composition $gf$ has payoff error at most $2\eta$ on $G$.
+Lemma~\ref{l:approxauto} gives an automorphism $\sigma$ within
+$O_G(\eta)$ of its coordinate maps. Replacing $g$ by $\sigma^{-1}g$
+leaves its payoff error at most $\eta$ and gives $gf$ within
+$O_G(\eta)$ of the identity. Either payoff comparison yields a
+noncontraction inequality up to $2\eta$. In particular,
+\begin{equation}\label{e:noncontract}
+ d_{H,i}(z_i,z_i')\le d_{G,i}(g_i z_i,g_i z_i')+2\eta .
+\end{equation}
+Apply this to $z_i$ and $f_i g_i z_i$ to get the other inverse
+estimate. Applying it to $f_i x_i,f_i x_i'$ and using the
+corresponding inequality for $f$ proves the distance comparison.
+
+For the affine maps, choose in $G$ a finite set of opponent
+profiles for each $i$ whose payoff signature $s_i^G$ separates
+strategies of player $i$. Opponent affine bases suffice. The norm
+of the difference of these signatures controls $d_{G,i}$ up to
+a constant of $G$, by norm equivalence in finite dimension. Use
+their images under $f$ to define the corresponding signature
+$s_i^H$ of $z_i$. The reverse payoff error and $gf$ close to the
+identity give $s_i^H(z_i)=s_i^G(g_i z_i)+O_G(\eta)$ in the signature
+space. Project $s_i^H$ to the affine image $s_i^G(\aff K_i)$ by a
+fixed bounded affine projection, then invert the signature on that
+image. This defines the affine $P_i$ within $O_G(\eta)$ of $g_i$.
+Its image is close to $K_i$ in both directions, using $gf$ close
+to the identity for one direction. Inequality
+\eqref{e:noncontract} gives the fiber bound. If desired, a further
+$O_G(\eta)$ contraction of $P_i$ toward a known inball center maps
+its whole image into $K_i$. Indeed $K_i+\delta B_1$ scales into
+$K_i$ about that center by factor $r/(r+\delta)$ for inradius $r$.
+A singleton is handled by the constant map.
+
+Finally $P_i f_i$ is uniformly within $O_G(\eta)$ of the identity.
+For $x_i=\sum_a\lambda_a x_{i,a}$, use the affine map $P_i$ and its
+closeness to $g_i$ to bound the $d_{G,i}$-distance between the two
+images under $g_i$ of $f_i x_i$ and $\sum_a\lambda_a f_i x_{i,a}$ by
+$O_G(\eta)$. Inequality \eqref{e:noncontract} gives the same bound
+in the $H$ payoff norm. Maximum-volume simplex interpolation on
+$K_i$ now yields the desired affine $Q_i$.
+\end{proof}
+
+\begin{corollary}[Linear stability from a single finite shape]\label{c:oneextra}
+For a fixed reduced polytope game $G$, a raw Hausdorff error at most
+$\eps$ at shape $(v_i+1)_i$ implies all conclusions of
+Theorem~\ref{t:stability} with $O_G(\eps)$ errors, when $\eps$ is
+sufficiently small.
+\end{corollary}
+
+\begin{proof}
+Use a matching $T_G$ in $H$ up to $\eps$ to choose the anchors
+$a_{i,b}$. Vertex interpolation gives the forward product map with
+payoff error at most $\eps$. For an arbitrary profile $z$ of $H$,
+append one entry in each coordinate as in Theorem~\ref{t:oneextra}.
+An $\eps$-realization in $G$ now has old entries $b_{i,a}$ whose old
+table is within $2\eps$ of $T_G$. Vertex interpolation extends
+$p_{i,a}\mapsto b_{i,a}$ to a self-map of $G$ of payoff error at most
+$2\eps$. Lemma~\ref{l:approxauto} supplies an automorphism taking
+$p_{i,a}$ to within $O_G(\eps)$ of each $b_{i,a}$. After applying
+its inverse to the table in $G$, the old entries are within
+$O_G(\eps)$ of the original vertices. The new entry $u_i$ has
+signature against the vertex opponents within $O_G(\eps)$ of the
+signature of $z_i$ against the $H$ anchors. Choose $g_i(z_i)$ to be
+any point minimizing this signature error over $K_i$, independently
+of the other new entries. Against all vertex opponents, the maximum
+signature distance in $G$ equals $d_{G,i}$, by separate affineness
+and convexity of the norm. Thus each $g_i(z_i)$ is within
+$O_G(\eps)$ of the $u_i$ for any realization of the full appended
+grid. The all-new cell gives the reverse payoff comparison with
+error $O_G(\eps)$. Apply Theorem~\ref{t:stability}.
+\end{proof}
+
+The linear order in these theorems is sharp for uniform payoff
+error. For a single player, take the payoff to be its strategy on
+$[0,1]$ and on $[0,1+\eps]$. The raw error at every shape is
+$\eps$, and every reverse map has payoff error at least $\eps$ on
+the endpoint. Extra directions may genuinely remain after a noisy
+experiment. For example give the first interval a second payoff
+coordinate identically zero and compare it with the identity
+payoff on $[0,1]\times[-\eps,\eps]$ using the maximum payoff norm.
+The raw errors are $\eps$ and collapsing the small coordinate has
+fibers of payoff diameter $2\eps$.
+
+\section{An exact size threshold in the plane}\label{s:cap}
+
+Let $B$ be the Euclidean unit disk in $\R^2$. For $0<\theta<\pi/2$
+put $B_\theta=B\cap\{x:x_1\le\cos\theta\}$. Let $G$ have bodies
+$(B,B)$ and $H_\theta$ have bodies $(B_\theta,B)$, both with the
+bilinear payoff $x\cdot y$. Every body spans the plane, so these
+games are reduced. The first body of $H_\theta$ has a boundary
+segment while $B$ is strictly convex, so the games are
+nonisomorphic.
+
+\begin{theorem}[Disk and cap]\label{t:cap}
+For any rectangular shape $(m_1,m_2)$ with $m_1\theta\le\pi$,
+$\Acal_{(m_1,m_2)}(G)=\Acal_{(m_1,m_2)}(H_\theta)$. The first
+balanced shape $(m,m)$ distinguishing the games has
+\[
+                 m=\left\lfloor\pi/\theta\right\rfloor+1.
+\]
+Moreover, for $m\ge5$, if $E_m(\theta)$ is the raw Hausdorff error
+at balanced shape and
+$\Delta_m(\theta)=[\cos(\pi/m)-\cos\theta]_+$, then there is an
+absolute constant $c>0$ such that
+\[
+             c\Delta_m(\theta)\le E_m(\theta)\le\Delta_m(\theta).
+\]
+\end{theorem}
+
+\begin{proof}
+The angles of the nonzero row strategies leave a circular gap of
+length at least $2\pi/m_1$. Rotate both lists so the midpoint of
+that gap points along the first coordinate. Every row direction
+then has angular distance at least $\pi/m_1$ from this axis. If
+$m_1\theta\le\pi$, all rotated rows lie in $B_\theta$ and the table
+is unchanged. Zero rows stay fixed throughout. For an arbitrary
+balanced size $m\ge5$, lower the
+first coordinate of each offending row to $\cos\theta$. This
+stays in $B$ and moves the row by at most $\Delta_m(\theta)$ in
+Euclidean norm. Its payoff changes by at most that much against
+each column. Inclusion in the other direction is immediate.
+
+For the exact lower bound take row and column lists both equal to
+the equally spaced unit vectors $u_a=(\cos(2\pi a/m),\sin(2\pi a/m))$
+for $0\le a<m$. When $m\theta>\pi$ we have $m\ge3$. In any exactly
+matching disk array, the diagonal payoff $1$ forces the row and
+column points at each index to coincide on the unit circle. The
+full table then forces the same Gram matrix. The lists span
+$\R^2$, so both must come from applying one orthogonal map to the
+$u_a$. Some image direction has first coordinate at least
+$\cos(\pi/m)>\cos\theta$, which is impossible for a row of
+$H_\theta$.
+
+For the quantitative lower bound, suppose this Gram table is
+approximated by a disk table of row vectors $x_a$ and column
+vectors $y_a$ with maximal error $e$. We may assume $e$ below a
+small absolute constant, since $\Delta_m(\theta)\le1$. Choose two
+indices whose angular separation is within $\pi/m$ of $\pi/2$.
+Let $B_0$ be the $2$ by $2$ matrix with the selected $u_a$ as
+columns, and $X_0,Y_0$ the analogous matrices for $x_a,y_a$. The
+ideal pair is uniformly well-conditioned for $m\ge5$.
+The matrix $X_0^TY_0=B_0^TB_0+O(e)$ has uniformly bounded inverse.
+As $X_0,Y_0$ have unit-bounded columns, their inverses are also
+uniformly bounded. Put $A=Y_0^{-T}B_0^T$. Using the matching cells
+against the selected columns gives $x_a=A u_a+O(e)$ for all $a$.
+Using the selected rows gives $y_a=A^{-T}u_a+O(e)$, since
+$X_0^T A^{-T}=X_0^TY_0B_0^{-1}=B_0^T+O(e)$. All these errors are
+uniform in $m$ and $\theta$.
+
+Let $M=A^T A$. The unit norm bounds on the approximating vectors
+give $u_a^T(M-I)u_a\le O(e)$ and $u_a^T(M^{-1}-I)u_a\le O(e)$.
+The matrix inequality $M+M^{-1}\succeq 2I$ follows by diagonalizing
+the positive definite matrix, so $|u_a^T(M-I)u_a|\le O(e)$.
+The quadratic expression of a symmetric matrix on the unit circle
+has the form $b_0+b_1\cos(2t)+b_2\sin(2t)$. At $m\ge5$ equally
+spaced angles these components are pairwise orthogonal in the
+average over the angles, and their squared averages are $1,1/2,1/2$.
+Thus $\|M-I\|_2=O(e)$. Polar decomposition yields an orthogonal
+$Q$ with $A=Q+O(e)$ and hence $x_a=Q u_a+O(e)$. Some $Q u_a$
+has first coordinate at least $\cos(\pi/m)$. The corresponding
+actual row must have first coordinate at most $\cos\theta$,
+which proves $\Delta_m(\theta)=O(e)$. This applies to every
+approximating $H_\theta$ table of the chosen Gram array.
+\end{proof}
+
+Consequently there is no uniform finite size that determines even
+reduced two-player planar games from raw arrays. For instance
+$\theta=\pi/m$ hides a cap of depth $1-\cos(\pi/m)$ at every shape
+with at most $m$ rows. The depth is of order $m^{-2}$. This is a
+finite-list obstruction with exact observations. The stability
+results near a fixed game use either all list sizes, finite nets
+with their explicit covering error, or the stronger vertex test for
+a known polytope.
+
+\section*{Acknowledgment and verification}
+OpenAI Codex assisted with proof development, drafting, and the
+companion checks. The companion script checks small finite instances
+of the signed simulation, the reduction to a vertex restriction,
+the committed second-moment test, and the disk-cap obstruction.
+The arguments in the text supply the claims for arbitrary games,
+dimensions and list sizes.
+
+\begin{thebibliography}{9}
+\bibitem{bell} J. S. Bell, On the Einstein Podolsky Rosen paradox,
+\emph{Physics Physique Fizika} \textbf{1} (1964), 195--200.
+\href{https://doi.org/10.1103/PhysicsPhysiqueFizika.1.195}{DOI}.
+\bibitem{fine} A. Fine, Hidden variables, joint probability, and the
+Bell inequalities, \emph{Physical Review Letters} \textbf{48}
+(1982), 291--295.
+\href{https://doi.org/10.1103/PhysRevLett.48.291}{DOI}.
+\bibitem{folland} G. B. Folland, \emph{Real Analysis. Modern
+Techniques and Their Applications}, 2nd ed., Wiley, 1999.
+\bibitem{kolmogorov} V. Kolmogorov, Testing the complexity of a
+valued CSP language, \emph{ICALP 2019}, LIPIcs \textbf{132}
+(2019), 77:1--77:12.
+\href{https://doi.org/10.4230/LIPIcs.ICALP.2019.77}{DOI}.
+\bibitem{nash} J. Nash, Non-cooperative games, \emph{Annals of
+Mathematics} \textbf{54} (1951), 286--295.
+\href{https://doi.org/10.2307/1969529}{DOI}.
+\bibitem{rockafellar} R. T. Rockafellar, \emph{Convex Analysis},
+Princeton University Press, 1970.
+\end{thebibliography}
+\end{document}

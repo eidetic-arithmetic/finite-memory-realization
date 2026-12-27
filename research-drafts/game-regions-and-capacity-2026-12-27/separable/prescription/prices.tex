@@ -1,0 +1,181 @@
+\section{How many answers does a ratio floor cost?}\label{s:cost}
+
+We give a transfer from a single perfect commuting game to a
+whole family of exact pairs, at cost at most one more letter.
+For this we need a rational tensor value on the top edge. Even
+a very small separation between the desired price and a given
+tensor value will suffice.
+
+\subsection{The exact price of selective play}\label{s:price}
+
+\begin{theorem}\label{t:price}
+Let $\pi$ be any question law and $u$ the finite tensor value
+of a game with rewards in $[0,1]$. For a partial tensor strategy
+write $W_e$ for the expected reward from both playing on cell
+$e$, and $H_e$ for the probability that at least one plays there.
+Then there are numbers $\eta_e\in[0,1]$ such that
+\[
+                  \E_\pi\eta=u,\qquad
+                  \E_\pi W\le\E_\pi(\eta H)
+\]
+for every partial strategy at once. The price $u$ is minimal.
+The same assertion holds with the commuting model throughout.
+For a symmetric game and law the prices can be symmetric.
+\end{theorem}
+\begin{proof}
+Full strategies force the indicated minimum. First impose the
+inequalities for only finitely many strategies $j$ and minimize
+$\E_\pi\eta$ on the cube. The constraints are feasible at one.
+By finite linear programming duality the minimum equals
+\[
+     \sup_{\lambda_j\ge0}\ \E_\pi\big[ W'-(H'-1)_+\big],
+       \qquad W'=\sum_j\lambda_j W_j,\quad
+                  H'=\sum_j\lambda_j H_j.
+\]
+Indeed minimizing the Lagrangian over each coordinate of the
+cube gives the displayed negative part.
+
+When $\sum\lambda_j>0$ take independent trials on the
+\emph{same} input pair. In each, use shared randomness to
+choose $j$ proportionally to $\lambda_j$ and play the
+associated partial strategy on a fresh factor. Each player
+submits the first answer they give, completing arbitrarily at
+a finite cutoff. No player needs to know the other's stopping
+time. The contribution from the first trial at which at least
+one plays, counting only simultaneous play on that very trial,
+tends to $W'_e/H'_e$ by the geometric series. Use zero when
+$H'_e=0$. Nonnegativity gives $\E_\pi(W'/H')\le u$.
+Pointwise
+$W'-(H'-1)_+\le W'/H'$ since $0\le W'\le H'$. This also
+handles the all-zero multipliers. The dual bound follows.
+Include the budget $\E_\pi\eta\le u$ and apply compactness of
+the cube to all the inequalities. Tensoring finitely many
+strategies and shared randomization are valid in both models.
+For a symmetric game average the prices with their transpose.
+\end{proof}
+
+\subsection{A rational value with one extra answer}\label{s:oneextra}
+
+\begin{theorem}\label{t:oneextra}
+From any deterministic $k$-answer game of pair $(u,1)$ and any
+rational $u<r<1$ one obtains a deterministic game of pair
+$(r,1)$ with $k+1$ answers. Its question law is the original
+one with independent uniform private labels. Symmetry and
+synchrony of the predicate, when present, are preserved.
+The tensor value is attained deterministically.
+\end{theorem}
+\begin{proof}
+Take the prices of Theorem~\ref{t:price}. On supported cells
+choose rational $t_e$ of mean $r$, equal to one where
+$\eta_e=1$ and satisfying $\eta_e<t_e<1$ elsewhere. Indeed
+$\eta+(1-\eta)(r-u)/(1-u)$ lies in the relative interior of
+these bounds on the rational affine space of the equalities.
+Use density of rational points there. Symmetry can be included.
+Put $t_e=1$ on any remaining cells.
+
+The extra letter means abstention. Two ordinary answers play
+the given game, mixed modes lose. Two abstentions are scored
+by a regular symmetric relation on the two private labels
+of density $t_e$. Its centered averaging operator will have
+norm below every positive slack $t_e-\eta_e$. Here is an
+explicit choice including the label diagonal. Clear denominators
+in an even $d$ and choose a symmetric subset $S_e$ of
+$\mathbb Z/d$ of size $d t_e$ containing zero as in
+Section~\ref{s:protect}. Identify the subsets on transposed
+cells for symmetric data. Take labels
+\[
+ (z,x)\in\mathbb Z/d\times(\mathbb Z/d)^{2m},
+ \qquad
+ z-z'+[x,x']\in S_e
+\]
+as the acceptance rule, using the standard alternating form
+$[x,x']=\sum_{i=1}^m(x_i x'_{m+i}-x_{m+i} x'_i)$.
+With uniform measures the centered averaging operator has
+norm at most $2^{-m}$. Indeed Fourier transformation in $z$
+kills the constant frequency after centering. On frequency
+$h\ne0$ it gives, up to a multiplier of modulus at most one,
+the normalized kernel $\exp(2\pi i h[x,x']/d)$. The product
+with its adjoint has kernel $\one_{h(x-x'')=0}$ in uniform
+measure, with row sum $(\gcd(h,d)/d)^{2m}\le 2^{-2m}$.
+When $t_e=1$ the centered operator vanishes.
+
+In a tensor strategy average the labels privately. This is a
+partial strategy of the old game. Let $p_e,q_e$ be the mean
+probabilities of participation on cell $e$. For that cell,
+the successful abstention contribution differs from
+$t_e(1-H_e)$ by at most
+\[
+                    2^{-m}\sqrt{p_e q_e}\le2^{-m}H_e .
+\]
+To see this expand both abstention effects as one minus a
+participation effect. The constant and the two linear terms
+vanish against the centered kernel by regularity. For the
+last term apply the operator bound to the vector-valued
+functions of a label obtained by applying the two participation
+effects to the state. Their squared $L^2$ norms are at most
+$p_e,q_e$, by contractivity. Fix $m$ with $2^{-m}$ below all
+positive slacks. Thus the total score is at most
+\[
+                  r-\E_\pi(\eta H)+\E_\pi W\le r .
+\]
+Always abstaining gives $r$, and playing throughout retains
+commuting value one. On an identical question and label,
+abstentions win together, which proves the synchrony assertion.
+\end{proof}
+
+\subsection{A scalar threshold for each alphabet}\label{s:scalar}
+
+Fix a class, either arbitrary rational question laws or
+symmetric deterministic games with rational i.i.d.\ questions.
+Use deterministic predicates in both. For $k\ge2$ let $T_k$
+consist of the $u$ such that $(u,1)$ occurs with at most $k$
+letters. Put
+\[
+  b_k=\inf T_k,\qquad a_k=\inf(T_k\cap\Q).
+\]
+Both infima include $u=1$. Define $d_k$ as the infimum of
+$\epsilon\in[0,1]$ such that a single predicate in the class
+with at most $k$ letters works for all admissible pairs with
+$u/v\ge\epsilon$, $v>0$.
+\begin{corollary}\label{c:cost}
+In either class
+\[
+ \frac{1}{\sqrt{k(2+1/k)(4+1/k)}}\le b_k\le a_k=d_k,\qquad
+                         a_{k+1}\le b_k .
+\]
+Thus a strict tensor gap below the desired floor in one
+perfect commuting game suffices with one extra answer.
+The three thresholds equal one at $k=2$, and $a_3<1$.
+For $\epsilon\downarrow0$ the least number of answers for
+a fixed predicate on the whole region is bounded below by
+$\Omega(\epsilon^{-2})$ and above by a fixed polynomial in
+$1/\epsilon$.
+\end{corollary}
+\begin{proof}
+Use Theorems~\ref{t:round} and~\ref{t:oneextra} for the first
+bound and the shift of index. If a predicate covers a floor
+$\epsilon<1$, it covers all rational $(r,1)$ with
+$\epsilon<r<1$, so $a_k\le\epsilon$. Conversely whenever
+$a_k<\epsilon\le1$ choose a rational reference pair $(a,1)$
+with $a<\epsilon$ in the defining set. Then $k\ge3$ by
+Proposition~\ref{p:binary}. Section~\ref{s:squares} applies
+with this reference game, using at most $k$ letters, for the
+entire floor. The required lower strategies can be arbitrary
+strategies, since the predicate need not be synchronous.
+Theorem~\ref{t:ternary} handles the diagonal and the assertion
+at three letters.
+
+For the polynomial bound Section~\ref{s:protect} gives a
+fixed $k_0$-answer game whose $m$-fold all-win test has at
+most $k_0^m$ answers and pair $(u_m,1)$ with
+$u_m\le\exp(-c_0m)$ for $c_0>0$. Thus $m=O(\log(1/\epsilon))$
+suffices for $b_{k_0^m}<\epsilon$. Use the extra letter
+and the preceding construction.
+\end{proof}
+
+The threshold identity concerns infima. At equality with a
+floor it makes no assertion that a limiting predicate exists.
+It also separates the question of finding a large perfect
+commuting gap from the cost of simultaneously realizing
+noncomputable probabilities. The latter costs at most one
+additional answer whenever the gap has strict slack.

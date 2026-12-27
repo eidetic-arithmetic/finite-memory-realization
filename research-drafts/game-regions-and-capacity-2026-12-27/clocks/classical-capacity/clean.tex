@@ -1,0 +1,318 @@
+\section{A clean first link at zero error}\label{sec:clean}
+
+Here the outputs are $X$ and $g(X,Y)$, and the two senders
+have independent messages. The same model applies after
+factoring through a sufficient first observation as in
+Section~\ref{sec:graph}. For zero error the task at length $n$
+is to maximize $|A||B|$ over codebooks $A,B$ such that
+the sets $\{g^n(a,b):a\in A\}$ for $b\in B$ are pairwise
+disjoint. The single-letter Shannon formula does not imply
+the same answer for this task.
+
+We give a computable zero-error region for a class of variable
+prefix observations. In general we show that even with a
+clean first link the zero-error sum contains the Shannon
+capacity problem of arbitrary finite graphs, with one table
+per graph.
+
+\subsection{How long a prefix is visible?}\label{sec:clean-prefix}
+
+Fix integers $m\ge2$, $D\ge1$ and an array
+$v(x,i)\in\{0,\ldots,D\}$ on nonempty finite alphabets
+$\mathcal X,\mathcal I$. The second input is $(i,z)$ with
+$z\in[m]^D$. The second receiver sees $i$ and the prefix of
+$z$ of length $v(x,i)$, including its length.
+
+\begin{theorem}\label{thm:prefix-clean}
+For any $s>0$, the support of the zero-error rate region
+in direction $(s,1)$ is $\log c_s$, where
+\begin{equation}\label{clean:prefix}
+ c_s=\max_{h,g}
+ \left(\sum_x m^{-h_x/s}\right)^s
+ \left(\sum_i m^{g_i}\right),\qquad
+ 0\le h_x,g_i\le D,\qquad g_i-h_x\le v(x,i).
+\end{equation}
+All variables in the maximum are integers. The zero-error
+sum is the logarithm of a positive rational. The whole region
+is uniformly computable.
+\end{theorem}
+
+\begin{proof}
+For nonempty $A\subseteq\mathcal X^n$ put
+$w_A(i^n)=\min_{a\in A}\sum_{t=1}^n v(a_t,i_t)$.
+The number of second messages with a fixed $i^n$ is at most
+$m^{w_A(i^n)}$, by fixing a first word attaining the minimum.
+We claim
+\begin{equation}\label{clean:tensor}
+               |A|^s\sum_{i^n}m^{w_A(i^n)}\le c_s^n .
+\end{equation}
+
+For every nonnegative nonzero function $f$ on $\mathcal X$,
+\[
+ \left(\sum_x f(x)\right)^s
+ \left(\sum_i\min_{x:f(x)>0}\frac{m^{v(x,i)}}{f(x)^s}\right)
+ \le c_s.
+\]
+Indeed scale $f$ to have maximum one. All the minima are at most
+$m^D$, so raising $f$ to at least $m^{-D/s}$ everywhere does not
+change them. Write $f(x)=m^{-h_x/s}$ and the minima as $m^{g_i}$.
+The resulting real variables satisfy the constraints in
+\eqref{clean:prefix}. The logarithm of the objective is convex
+by convexity of log sums of exponentials. Add a common uniform
+number in $[0,1)$ to every variable and round down. All the
+constraints are preserved since the differences are bounded by
+integers, and the rounded variables have the original expectations.
+Jensen's inequality gives the result.
+
+For induction in $n$ let $A_x$ be the suffix set following $x$.
+At first selector $i$ and suffix $i'$,
+\[
+ m^{w_A(i,i')}=\min_{x:A_x\ne\varnothing}
+           m^{v(x,i)}m^{w_{A_x}(i')}.
+\]
+Summing over $i'$ before taking the minimum can only increase
+the bound. By induction,
+\[
+ \sum_{i'}m^{w_A(i,i')}\le c_s^{n-1}
+    \min_{x:A_x\ne\varnothing}\frac{m^{v(x,i)}}{|A_x|^s}.
+\]
+Apply the function inequality with $f(x)=|A_x|$, starting
+the induction with the singleton empty word. This proves
+\eqref{clean:tensor}.
+
+For the lower bound fix optimal integers $h,g$. Use $nD$ sites
+in $n$ rows, ordered within each row by $1,\ldots,D$. For a
+first word $a$ let $T(a)$ be the sites of index greater than
+$h_{a_t}$ in each row $t$. For a selector word $i^n$ let
+$J(i^n)$ consist of the sites of index at most $g_{i_t}$.
+Write $N_l$ for the number of first words with $|T(a)|=l$.
+Choose $l$ maximizing $N_lm^{(l-nD)/s}$. Then
+\[
+    N_lm^{(l-nD)/s}\ge\frac1{nD+1}
+                       \left(\sum_xm^{-h_x/s}\right)^n.
+\]
+
+There exists a code $C\subseteq[m]^{nD}$ of size at least
+$m^{l-\lceil\sqrt n\rceil}$ whose projection onto $T(a)$ is
+injective for a $1-o(1)$ fraction of these $N_l$ first words.
+Factor $m$ into primes with multiplicity and use a product of
+linear codes on the corresponding fields. Take independent
+uniform generator matrices with
+$\max(0,l-\lceil\sqrt n\rceil)$ rows. For each fixed set of
+$l$ columns and each prime $p$, the probability of a nonzero
+input mapping to zero there is at most $p^{-\lceil\sqrt n\rceil}$
+by the union bound. Average and fix the matrices. Success on
+even one set ensures the claimed code size.
+
+Use the successful first words. For each selector word $i^n$,
+choose a largest fibre in $C$ upon fixing all positions outside
+$J=J(i^n)$. This fibre has size at least
+$m^{l-\lceil\sqrt n\rceil+|J|-nD}$. Use it for the second
+messages with this selector. In each row send positions
+$g_{i_t},g_{i_t}-1,\ldots,1$ in that order, padding with
+fixed letters. Since $v(a_t,i_t)\ge g_{i_t}-h_{a_t}$, the
+receiver sees every position of $T(a)\cap J$, and positions
+of $T(a)$ outside $J$ are fixed in the fibre. It need not
+know $a$. Any candidate in its fibre agreeing with the received
+symbols agrees with the true word on $T(a)$ and hence equals it.
+The second message count is at least
+\[
+        m^{l-\lceil\sqrt n\rceil-nD}\left(\sum_i m^{g_i}\right)^n.
+\]
+Thus $|A|^s|B|\ge(1-o(1))^s m^{-\lceil\sqrt n\rceil}
+c_s^n/(nD+1)^s$, as required.
+
+The individual maxima are $\log|\mathcal X|$ and
+$\log\max_x\sum_i m^{v(x,i)}$ by fixing the other message.
+These bounds also give a Lipschitz constant for the support
+on the segment of nonnegative unit-sum weights. The formula
+therefore computes the support uniformly by a finite mesh.
+The closed region is convex by time sharing and downward
+closed in the positive quadrant by taking subsets of the
+codes. For directions with a negative entry use the individual
+bounds and zero rates. The support thus gives the whole region
+to any Hausdorff accuracy by rational outer polygons, using
+the uniform bound on its radius.
+\end{proof}
+
+The average-error support at the same weights is
+\[
+     \max_{P_X P_I}\{sH(X)+H(I)+(\log m)\E v(X,I)\}.
+\]
+For the upper bound disclose the first word to receiver two
+and use subadditivity. For the lower bound take $z$ uniform
+and independent. The selector and prefix length are visible,
+and the observed letters are uniform independent of the
+length. Thus the second mutual information is the last two
+terms, and the proof of Proposition~\ref{prop:block} applies.
+
+\paragraph{A strict error gap.}
+For $D=1$ put $T_J=\{x:v(x,i)=1\text{ for all }i\in J\}$.
+Taking $g_i=\one_{i\in J}$ and the smallest feasible $h_x$
+gives
+\begin{equation}\label{clean:binary}
+ c_1=\frac1m\max_{J\subseteq\mathcal I}
+ (|\mathcal X|+(m-1)|T_J|)(|\mathcal I|+(m-1)|J|).
+\end{equation}
+Take $m=2$, $X\in\bits^k$, $i\in[k]$, $v(x,i)=x_i$.
+Then
+\[
+  c_1=\max_{0\le j\le k}2^{k-1}(1+2^{-j})(k+j)=k(2^k+1).
+\]
+For $k\ge3$ the function is convex on $[0,k]$ by two
+differentiations, so use the larger endpoint. Check $k=1,2$
+directly. For every $k\ge2$ uniform inputs give average-error
+sum at least $k+\log k+1/2$, strictly above $\log c_1$.
+For instance at $k=2$ these values are $3.5$ and $\log 10$.
+
+\subsection{One explicit table per graph}\label{sec:clean-exact}
+
+The input in this reduction is a finite adjacency matrix.
+See \cite[Remark 1 and Theorem 10]{boche} for the distinction
+from channels specified by computable real transition
+probabilities and for the connection with zero-one arbitrarily
+varying channels. See also the discussion after
+\cite[Theorem 1.4]{chen} on the limits of inferring capacity
+from finitely many code sizes. The table below has neither a
+state parameter nor an uncertain transition.
+Let $G$ be any nonempty finite simple graph on $r$ vertices.
+Write $\alpha_j=\alpha(G^{\boxtimes j})$ with $\alpha_0=1$, and
+$\Theta(G)=\sup_{j\ge1}\alpha_j^{1/j}$. Take $q\ge2$ partitions
+$p_x$ of $V(G)$, indexed by $x\in[q]$, such that two distinct vertices
+lie together in at least one partition class exactly when they are
+adjacent. We write $p_x(v)$ for the class of $v$. For example,
+use one partition per edge, grouping just its endpoints, and add
+discrete partitions if needed to reach two.
+
+Take $L\ge r(q-1)$ an integer. The first input is $x\in[q]$ and the
+first receiver gets $x$. The second input is either an active letter
+$v\in V(G)$ or a dummy letter $z\in[L]$, with disjoint alphabets.
+The second receiver gets
+\[
+  g(x,v)=(1,x,p_x(v)),\qquad g(x,z)=(0,z).
+\]
+The dummy letters are always distinguishable and convey no
+information about the first input.
+
+\begin{theorem}\label{thm:exact-selector}
+The largest zero-error message product for this table at length $n$ is
+\begin{equation}\label{eq:exact-selector}
+  M_n=q^n\sum_{s=0}^n\binom ns L^{n-s}\alpha_s.
+\end{equation}
+Thus the zero-error sum capacity is
+$\log_2 q+\log_2(L+\Theta(G))$. One fixed table suffices for each
+graph, independently of the requested precision.
+\end{theorem}
+
+\begin{proof}
+If the first codebook is all of $[q]^n$, the second sender can choose
+any set $S\subseteq[n]$ of active positions and any dummy letters off
+$S$. For each such choice the sender can use an independent set of
+size $\alpha_{|S|}$ on the active positions. Indeed, two distinct
+words there differ in some coordinate at which their letters are
+nonadjacent, hence give disjoint outputs even allowing two different
+first inputs. Distinct active sets or dummy letters are visibly
+different. This gives the lower bound in \eqref{eq:exact-selector}.
+
+Now let $A\subseteq[q]^n$ be any nonempty first codebook and put
+\[
+ d_A(S)=\max\{|T|:T\subseteq S,\ \pi_T A=[q]^T\},
+\]
+where $\pi_T$ denotes projection onto $T$. Fix the active set $S$
+and all dummy letters. Choose a maximizing $T$, and group second
+codewords by their letters on $S\setminus T$. In each group, the
+words on $T$ must form an independent set. Otherwise, for two
+distinct words agreeing or adjacent in every coordinate of $T$,
+choose a partition identifying the two letters at each such
+coordinate. These prescribed partition indices lift to a single
+word of $A$. Using that word for both messages gives identical
+second outputs, a contradiction. Each group therefore has at most
+$\alpha_{d_A(S)}$ words.
+
+For $b\ge0$ an integer define
+\[
+ F_b(A)=\sum_{S\subseteq[n]}L^{n-|S|}
+                 r^{|S|-d_A(S)}\alpha_{b+d_A(S)},\qquad
+ H_b(n)=\sum_{s=0}^n\binom ns L^{n-s}\alpha_{b+s}.
+\]
+The second codebook has size at most $F_0(A)$. We prove simultaneously
+for every $b$ by induction on $n$ that
+\begin{equation}\label{eq:exact-selector-induction}
+                  |A|F_b(A)\le q^n H_b(n).
+\end{equation}
+The base case $n=0$ is equality. For the step take the suffix sets
+$A_x=\{a:(x,a)\in A\}$, and let $U=\bigcup_x A_x$,
+$W=\bigcap_x A_x$. Counting the number of possible initial symbols
+of each suffix gives
+\[
+          |A|\le(q-1)|U|+|W|.
+\]
+For any set $S'$ of suffix positions,
+$d_A(S')=d_U(S')$ and $d_A(\{1\}\cup S')\ge d_U(S')$.
+If $W$ is nonempty then also
+$d_A(\{1\}\cup S')\ge1+d_W(S')$, as every suffix in $W$ admits
+all initial symbols. Since $\alpha_{j+1}\le r\alpha_j$ by grouping
+according to one letter, each summand in $F_b$ is nonincreasing in
+its projection parameter. Splitting according to the initial
+position gives
+\[
+ F_b(A)\le L F_b(U)+\min\{rF_b(U),F_{b+1}(W)\},
+\]
+where the second entry of the minimum is omitted when $W$ is empty.
+
+Set
+\[
+ t=\frac{|W|}{|U|},\qquad
+ h=\frac{H_{b+1}(n-1)}{H_b(n-1)},\qquad
+ u=\min\{r,h/t\}
+\]
+with $u=r$ at $t=0$. Induction gives
+\[
+ |A|F_b(A)\le q^{n-1} H_b(n-1)(q-1+t)(L+u).
+\]
+Here $tu\le h$ and $u-h\le(1-t)u\le(1-t)r$. Consequently
+\[
+ (q-1+t)(L+u)-q(L+h)
+ =-(1-t)L+(q-1)(u-h)+(tu-h)\le0.
+\]
+Since $H_b(n)=L H_b(n-1)+H_{b+1}(n-1)$, the induction is complete.
+Taking $b=0$ proves the claimed upper bound.
+
+Finally $\alpha_s\le\Theta(G)^s$ gives
+$H_0(n)\le(L+\Theta(G))^n$. For any fixed $j\ge1$, put
+$a=\alpha_j^{1/j}$. Supermultiplicativity gives
+$\alpha_s\ge\alpha_j^{\lfloor s/j\rfloor}\ge a^{s-(j-1)}$
+for all $s\ge0$, so $H_0(n)\ge a^{-(j-1)}(L+a)^n$.
+Taking $n$th roots and then the supremum over $j$ proves the
+capacity formula.
+\end{proof}
+
+In particular the transformation has the computable inverse
+$\Theta(G)=2^{C}/q-L$ on the resulting capacity $C$. Uniform upper
+approximations to clean-link zero-error sums would give uniform
+upper approximations to graph capacity. A fixed graph with
+noncomputable capacity would also give a fixed clean-link table
+with noncomputable zero-error sum. This implication alone does not
+establish that such a graph exists.
+
+The reduction retains the entire sequence of finite optima.
+One can recover the $\alpha_s$ successively by the triangular
+system \eqref{eq:exact-selector}. A positive length attains
+the limiting sum for this table if and only if $\alpha_1=\Theta(G)$.
+Indeed equality in the binomial upper bound with $L>0$ requires
+equality in every term, including the term at $s=1$.
+
+For $r\ge2$ the threshold $L\ge r(q-1)$ is best possible
+as a guarantee over these partition systems. Take $G$ complete,
+one partition with a single class and $q-1$ discrete partitions.
+Ignoring the active output's index except for whether it is
+the first, we obtain a prefix channel with $D=1$, $m=r$, $L$
+selectors of length zero and one active selector of length
+one except at that first index. The unused letters at the
+dummy selectors have no effect. Taking only the active selector
+in $J$ in \eqref{clean:binary} gives the lower bound
+\[
+ (q-1+1/r)(L+r)=q(L+1)+\frac{r-1}{r}\big(r(q-1)-L\big)
+\]
+on the exponential of the sum capacity, strictly above
+$q(L+\Theta(G))$ when the threshold fails.

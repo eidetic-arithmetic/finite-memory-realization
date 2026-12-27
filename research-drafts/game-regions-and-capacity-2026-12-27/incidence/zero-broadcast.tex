@@ -1,0 +1,626 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.94in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,allcolors=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\F}{\mathbb F}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\HH}{\mathcal H}
+\title{Exact zero-error sum capacities with two private receivers\\
+\large Linear independence by singular specialization and a choice of side information}
+\author{Jason Gray and Nick Etz mathematics programme}
+\hypersetup{pdfauthor={Jason Gray and Nick Etz}}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Every left computably enumerable number in
+$[0,1)$ is the fractional part of the sum
+capacity of some finite two-receiver broadcast
+channel under zero error. The same holds for
+the largest equal rate. We give a capacity
+estimate based on rotating an orthogonal basis
+and proving independence after specialization
+off the real line. A collection of possible
+output states tests the entropy of two arrays
+and the transport of several different masks
+by one permutation. The code meets the resulting
+bound even when the state changes independently
+from letter to letter.
+\end{abstract}
+
+\section{A two-receiver theorem}
+
+Use a single deterministic encoder for independent
+uniform messages $M,N$, with one receiver for
+each. The channel is classical and memoryless.
+There is no feedback or shared resource.
+A zero-error block code recovers each message
+exactly at the corresponding receiver for every
+pair and every output word in the support.
+Use the closure of the resulting rate pairs in
+bits per channel use. Write $S_0$ for the maximum
+sum and $R_0$ for the largest simultaneous equal
+rate. All logarithms are binary.
+
+\begin{theorem}\label{t:main}
+For every left c.e.\ $t\in[0,1)$ there is a
+finite dyadic broadcast channel with conditionally
+independent outputs for which
+\[
+                     S_0=2 R_0=N_0+t
+\]
+for an integer $N_0$ of either prescribed parity.
+Consequently the fractional parts that occur,
+for either number separately, are precisely
+the left c.e.\ numbers in $[0,1)$. In particular
+a single channel gives both optima the Turing
+degree of the halting set.
+\end{theorem}
+
+Here left c.e.\ means admitting a computable
+nondecreasing sequence of rational approximations
+converging to the number. The assertion concerns
+one table per number. For earlier uniform
+hardness for varying broadcast channels see
+Peng \cite{Peng} and \cite{Two}. For comparison,
+\cite{OK,Profile} study the two-sender interference
+problem. With one encoder, the six-receiver
+construction of \cite{Six} gives exact realizations
+also for vanishing error. The proof below uses
+the full zero-error requirement. In particular
+its upper bound uses output states that can
+be exponentially unlikely.
+
+\section{An exact cost for an unknown string}
+
+For one bit $s$ of payload and a finite binary
+vector $k$ the extra observation is
+\[
+                 \theta,\quad s+\theta\cdot k ,
+\]
+where $\theta$ is independent uniform of the
+same dimension as $k$ and operations are binary.
+Every such observation uses its own independent
+coefficient. We call $k$ the key. Different key
+lengths are handled by zero padding to a fixed
+length. The data bits and payloads at the
+encoder can be arbitrarily dependent.
+
+\begin{lemma}\label{l:cost}
+Suppose a message $M$ is recovered with zero
+error from $Y$ and $b$ such observations, with
+all inputs to them and $Y$ fixed before their
+fresh coefficients are chosen. Choose any one
+binary function of each key, giving a $b$-bit word $D$.
+Then
+\[
+           H(M)\le b+I(M;Y)-H(D\mid Y,M).
+\]
+The choices of functions may depend on $Y$.
+\end{lemma}
+\begin{proof}
+For fixed $Y=y$, two possible input lists
+carrying different messages must have some
+position where the keys coincide and the
+payloads differ. Otherwise at each position
+with different keys one could choose a
+coefficient giving the same observation for
+both inputs. At such a separating position,
+the chosen binary functions of the keys
+necessarily agree.
+
+For each input list take a product of $b$
+vectors in real two-space. In slot $i$ take
+column $s_i$ of the identity if $D_i=0$,
+and column $s_i$ of
+$\left(\begin{smallmatrix}1&-u\\u&1\end{smallmatrix}\right)$
+if $D_i=1$, numbering columns from zero.
+Here $u$ is a common transcendental real.
+The vectors belonging to different messages
+are orthogonal.
+
+Within each message retain one vector for
+every distinct $D$ that occurs. They are
+linearly independent. Indeed every minor
+is a polynomial over the integers in $u$.
+At $u=\mathrm i$, the imaginary unit, both
+columns of the second matrix collapse to
+nonzero multiples of $w=(1,\mathrm i)^{\mathsf T}$.
+Both columns of the first matrix have
+nonzero second component in the basis
+$(w,(0,1)^{\mathsf T})$. In this tensor
+basis the vector indexed by $D$ has a
+nonzero entry at the basis vector using
+$w$ exactly on the support of $D$, and
+all its other entries use $w$ on strict
+supersets. Ordering by inclusion proves
+independence at the specialization and
+hence also at the chosen real value.
+Together with orthogonality this gives
+at most $2^b$ pairs $(M,D)$ at fixed $Y$.
+Take conditional entropy and rearrange.
+\end{proof}
+
+We also allow an extra output list with
+one entry of each alphabet size $a_j$, with
+one chosen index $F$. The input sets just
+entry $F$, and the other entries are
+independent with full support. Use the list
+on each letter. Then one can add
+$\EE\sum_i\log a_{F_i}$ to the upper bound
+of Lemma~\ref{l:cost}. Indeed include the list
+in $Y$ first. The increase in the upper bound
+is the conditional mutual information of the
+list with $(M,D)$ given the original $Y$.
+For the proof choose the unused entries uniform,
+which does not affect zero-error decodability.
+The entropy of the list minus its entropy given
+the entire input and $Y$ gives the stated bound,
+using independence of the fill. In the actual
+dyadic channel any full-support dyadic fills work.
+
+\section{One collection of weights}
+
+We use the enlarged reports $R=(\cT,\xi)$
+of \cite[Section 2]{Six}, with public part
+$\cT$ of $h$ bits and remaining part $\xi$
+coded by an injection into $b$ bits. Our $h$
+includes the additional public mask. Each
+letter gives masks $C,Z\subseteq [m]$ of
+the same fixed size, masks $W,B\subseteq[m]$
+of arbitrary sizes, and a bounded integer
+$\rho$. Fix a left c.e.\ $0<y<1$ and a
+positive integer scale $C_0$ as there.
+We use the following consequence of
+\cite[Theorem 2.1 and the fee lemma]{Six}.
+Concatenate the masks on an $n$-letter block.
+For arbitrary arrays $V^0,U^0$ of $mn$ slots of $k=10$ bits
+and the reports, with any joint law, write
+\begin{align}
+ d_0={}&kmn-H(V^0)+kmn-H(U^0)+nh-H(\cT\mid V^0,U^0)
+              +I(V^0,U^0;R)\notag\\
+      &+\Delta(W,B)+\Delta(C\cap W,Z\cap B)+\Delta(C\cup W,Z\cup B),\notag\\
+ \Delta(I,J)={}& H(V^0_I\mid U^0_J,R)+H(U^0_J\mid V^0_I,R).
+\end{align}
+Then for some integers $J_0,K_0>0$,
+\begin{equation}
+  \EE\sum_i\big(\rho_i-J_0(|B_i|-|W_i|)\big)
+                  \le ny/C_0+K_0 d_0 .                         \label{e:fee}
+\end{equation}
+
+Three details explain this version of the fee
+estimate. First divide the conditional subword
+entropy distances for the arrays in that proof
+by $k$. Literal completion now costs exactly one
+per omitted slot in those units. The identity
+relating distance to excess size, the submodular
+intersection estimate and the subsequent mask
+argument are unchanged. Second, \cite{Six}
+charges $H(\xi\mid\cT)$ for the hidden fields.
+Only the information term is needed. The initial
+record $R$ costs $I(V^0,U^0;R)$, and in completing
+a simulated leaf from $W$, write $X^0=(V^0,U^0)$.
+Compare its conditional law of the remaining
+report fields given $X^0,W$ to their true
+conditional law given $W$ only. The average
+relative entropy is $I(X^0;R\mid W)\le d_0$
+by the correct one-leaf marginals. These
+reference kernels may be multiplied since
+completion uses independent coins. This gives
+the same leakage bound for the joint record.
+All subsequent uses of the hidden fields
+in the proof are by that bound.
+
+Third, the construction of the permutation
+in \cite[Section 3]{Six} uses only the second
+query $(W,B)$ up to the final test. The
+same test of the original mask there can
+be made on any initial pair $(I,J)$ with
+$\Delta(I,J)\le d_0$. Indeed it gives
+$\EE |I|=\EE|J\cap P_{X^0} I|+O(d_0)$,
+and the two conditional whole-word deficits
+and the distance give $\EE(|I|-|J|)=O(d_0)$.
+Apply this with all three pairs for the
+same $P_{X^0}$. Outside the three symmetric
+differences, the bits $1_C$ and $1_Z$ must
+agree after the permutation, by using
+the intersections where $W$ is one and
+the unions elsewhere. Thus the same reward
+estimate applies. Also $|\EE(|W|-|B|)|=O(d_0)$.
+These changes prove \eqref{e:fee}, enlarging constants if
+necessary.
+
+There are also blocks with fixed permutation
+$P$ and truthful reports available on \emph{all}
+public words, such that $Z=P C$, $B=P W$,
+and $\sum_i\rho_i$ is fixed independently of
+the public word, with mean approaching $y/C_0$.
+This follows from the same construction.
+The bounds for $m,h,J_0,K_0,|\rho|$ remain
+polynomial in a length budget for auxiliary
+data in a fixed endpoint algorithm, as in
+\cite[Sections 2 and 5]{Six}. In particular
+the common scale $C_0$ can be chosen polynomially.
+
+Double the number of slots, using one extra
+slot per original one. Index the new pair
+by $i,i'$ and define source weights $a$ and
+target weights $a'$ (distinguished by the
+prime on the letter) by
+\[
+ \begin{array}{ll}
+ a_i=1+1_C(i)+2\,1_W(i),&a_{i'}=8-2\,1_W(i),\\
+ a'_i=1+1_Z(i)+2\,1_B(i),&a'_{i'}=8-2\,1_B(i).
+ \end{array}
+\]
+Each list has constant total $s=9m+|C|$
+per letter. For every integer threshold $t$
+from 1 through 9 put
+\[
+ D_t=\{i:a_i\ge t\},\qquad D'_t=\{i:a'_i\ge t\}
+\]
+on all doubled slots. In particular at 1
+all are included and at 9 none are.
+
+\section{Channel and entropy estimates}
+
+The input includes the report, two arrays $V,U$
+with one $k$-bit string per doubled slot,
+and the following free payloads.
+\begin{itemize}
+\item Receiver one sees $V$ and a payload bit
+per bit of $U$, with that raw bit as key.
+\item Receiver two sees $\cT$ and $b$ payload
+bits with keys the respective bits of $\xi$.
+It also sees $s$ payload bits in source order,
+$a_i$ for each slot $i$. Each such bit has
+as key the entire pair $(R,V_i)$ in a fixed
+binary representation.
+\item For each target slot $j$ there are
+$a'_j$ further payload bits, called the
+alternatives. The channel chooses $t$ with
+full support on $\{1,\ldots,9\}$ independently
+of all else. Receiver two gets $t$ and at
+each target slot $j$ either $U_j$ for
+$j\in D'_t$ or the alternative bits otherwise,
+padding the latter by independent uniform bits
+to the same length $k$. No membership labels
+are sent.
+\end{itemize}
+All payloads with keys use the independent
+binary operations of Section 2. Receiver
+two also receives the list of Section 2
+for a bounded integer $F$ of the report,
+to be specified. Random choices use dyadic
+probabilities.
+
+For a block write $l=2mn$, $X=(V,U)$ and
+$R=(\cT,\xi)$ for the words.
+Write $E=\EE\sum_i\log A_{F_i}$ for the
+list contribution, using $A_j$ for the
+alphabet sizes in this list. Define the
+gap $g$ by
+\[
+ H(M)+H(N)=2kl+n(h+b+s)+E-g .
+\]
+Here and below the estimates apply to
+every zero-error code. Use a constant
+threshold $t$ in all letters, permitted by
+zero error. Abbreviate $D=D_t,D'=D'_t$.
+Denote the alternatives on the complement
+of $D'$ by $L$ and the received padded array
+by $Y$.
+
+By Lemma~\ref{l:cost},
+\[
+        H(M)\le kl+H(V)-H(X\mid M).
+\]
+At receiver two take the projections in
+that lemma on the $b$ keys to be the individual
+bits themselves. On the remaining keys choose
+$a_i$ distinct bits of $V_i$ in a common cyclic
+order starting at any fixed offset, valid
+since the key includes $R$. Thus after accounting
+for $\xi$ the additional entropy cost given
+$\cT,Y,N,\xi$ is that of the selected bits.
+Average over the $k$ offsets. By the chain
+rule it is at least
+\[
+        \EE \sum_{i=1}^l \frac{a_i}k
+        H(V_i\mid V_{<i},U_{D'},L,R,N).
+\]
+Throughout, entropies multiplied by weights
+from the report are evaluated at fixed report
+then averaged. Indeed $R,Y$ determine the raw
+subword and alternatives, and their padding
+gives no further information. In each projection
+one may condition an observed bit on all earlier
+bits of the arrays in any slot order fixed by $R$, using the
+ordinary order within each slot after reordering
+the selected bits.
+
+It follows that
+\begin{align}
+ H(N)\le {}&n(b+s)+E+H(\cT,Y)-H(R,U_{D'}\mid N)\notag\\
+     &-\EE\sum_{i\notin D'}(k-a'_i)
+       -\EE\sum_i(a_i/k)h_i,\label{e:second}\\
+ h_i={}&H(V_i\mid V_{<i},U_{D'},R,N).\notag
+\end{align}
+Indeed the alternative entropy
+$H(L\mid U_{D'},R,N)$ in $H(R,Y\mid N)$
+pays for deleting $L$ from the conditions
+in the weighted sum by the chain rule and
+$a_i\le k$. Message independence gives
+\[
+              H(X\mid M)\ge I(X;N).                            \tag{4}\label{e:cancel}
+\]
+We first extract the pressure at the two
+extreme thresholds.
+
+At $t=9$ the array $Y$ contains only
+alternatives and padding. Use
+$H(\cT,Y)\le H(\cT)+kl$ in \eqref{e:second}
+and write $d_V=kl-H(V)$. Then
+\[
+ \EE\sum_i(a_i/k)h_i
+      \ge ns-\tfrac8k\big(d_V+I(V;R,N)\big)
+\]
+by summing all deficits. Since
+$I(V;R,N)\le I(X;N)+H(R\mid N)$, adding
+the first receiver and using \eqref{e:cancel}
+gives
+\[
+ g\ge nh-H(\cT)+(1-8/k)
+                (d_V+I(X;N)+H(R\mid N)).
+\]
+In particular $g\ge0$ and $I(X;R,N)=O(g)$.
+
+At $t=1$ we have $Y=U$. Use
+$H(\cT,Y)\le nh+H(U)$ in \eqref{e:second}.
+Since $I(U;N)\le I(X;N)$, adding the first
+receiver now gives
+\[
+             g\ge d_V+k^{-1}H(V\mid U,R,N).
+\]
+Consequently $H(V\mid U)=O(g)$ and
+$kl-H(U)=O(g)$.
+
+\paragraph{At any threshold.}
+Use $H(\cT,Y)\le nh+kl$ and
+\[
+ H(U_{D'}\mid R,N)\ge k\EE |D'|-O(g),
+\]
+by literal completion with the missing slots
+of $U$ and the preceding estimates.
+Thus for every $t$,
+\[
+        \EE\sum_i (a_i/k)h_i
+            \le \EE\sum_{i\notin D'}a'_i+O(g).
+\]
+We have $\EE\sum_i h_i\ge k(l-\EE|D'|)-O(g)$
+by the corresponding estimates for $V$.
+
+Order slots with $D$ first, allowed in the
+estimate of the projected entropy.
+Subtract $t-1/2$ from each weight, using
+the preceding lower bound on $\EE\sum_i h_i$
+and $h_i\le k$ on $D^c$. This yields
+\begin{align}
+    \EE\sum_i(a_i/k)h_i
+      \ge {}&\EE\sum_{i\notin D}a_i
+       +(t-1/2)\EE(|D|-|D'|) \notag\\
+      &+(2k)^{-1}H(V_D\mid U_{D'},R,N)-O(g).
+\end{align}
+Define the following signed integer on each
+report, using the one-letter masks.
+\[
+ A(t)=\sum_{i\in D'_t}(2a'_i-2t+1)
+               -\sum_{i\in D_t}(2a_i-2t+1),
+ \qquad \alpha_t=\EE\sum_{\text{letters}} A(t).
+\]
+The equal totals of the weight lists imply
+\[
+        \alpha_t+k^{-1}H(V_{D_t}\mid U_{D'_t},R)
+             \le O(g),                                        \tag{6}\label{e:at}
+\]
+where we removed $N$ by $I(X;R,N)=O(g)$.
+In particular $\alpha_t\le O(g)$.
+The differences $\EE(|D'_t|-|D_t|)$ are
+bounded in absolute value by a fixed multiple
+of $\sum_j|\alpha_j|$. Indeed if $n_i$ is
+the expected number of target weights $i$
+minus source weights $i$, then
+$\alpha_t=\sum_{i=t}^8(2i-2t+1)n_i$
+for $1\le t\le8$, a triangular system with
+unit diagonal. It follows from \eqref{e:at}
+and literal completion on both sides that
+\[
+ H(V_{D_t}\mid U_{D'_t},R)+H(U_{D'_t}\mid V_{D_t},R)
+                       =O\left(g+\sum_j|\alpha_j|\right).
+\]
+In choosing the signed correction it is helpful
+to keep $\alpha_t\le O(g)$ separate from the
+absolute-value estimate.
+
+\paragraph{Extracting the required sets.}
+
+Let $G$ consist of the two raw words on
+all extra slots. At $t=5$ precisely those
+slots are included on both sides, so the
+two extra words determine one another with
+entropy cost $O(g+\sum|\alpha_j|)$ given
+$R$. Work now at fixed $G$, with $V^0,U^0$
+the respective original slots. In the estimates
+for thresholds $2,3,4$, both extra words can
+be put into the conditioning. This leaves
+respectively the union, the second query,
+and the intersection in Section 3, bounding
+their three distances on average by
+$O(g+\sum|\alpha_j|)$. More explicitly, the
+forward distance term conditions on an entire
+target subword including its extra slots.
+Adding source extra slots to that condition
+and keeping only original source slots in
+the entropy can only decrease it, and likewise
+in the reverse direction.
+
+The whole-word deficits on original slots
+conditional on $G$ also have this bound.
+Indeed conditioning on one's own extra
+slots costs only the original whole-word
+deficit by the chain rule. Then condition
+additionally on $R$, at cost at most
+$I(X;R)=O(g)$, and use the estimate at
+$t=5$ to supply the other extra slots.
+The public deficit and information terms
+meet the same bound directly by
+$I(X;R)=O(g)$ and $nh-H(\cT)=O(g)$.
+
+Apply \eqref{e:fee} conditional on $G$.
+There is a polynomially bounded positive
+integer $K_1$ such that
+\[
+ \EE\sum_i(\rho_i-J_0(|B_i|-|W_i|))
+          \le ny/C_0 + K_1(g+\sum_t|\alpha_t|).
+\]
+Use as actual reward
+\[
+ F=\rho-J_0(|B|-|W|)+K_1\sum_{t=1}^9 A(t).
+\]
+By \eqref{e:at} this gives
+\[
+               \EE\sum_i F_i\le ny/C_0+K_2g
+\]
+for a further polynomially bounded integer
+$K_2$. Indeed $|\alpha_t|+\alpha_t$
+is at most twice the positive part.
+All constants after \eqref{e:fee} have used
+only fixed thresholds, fixed $k$ and elementary
+linear combinations, so the stated polynomial
+uniformity persists.
+
+\section{Reaching and tuning the sum}
+
+Take integers $L\ge\max |F|$ and $q\ge2$
+with $\gamma K_2<1$ for $\gamma=\log((q+1)/q)$.
+As in \cite{Six} use the list sizes
+\[
+              A_j=(q+1)^{L+j}q^{L-j},\qquad |j|\le L .
+\]
+Thus $E=nL\log(q(q+1))+\gamma\EE\sum_i F_i$.
+The gap definition and the bound on the
+last sum yield
+\[
+        S_0\le 4km+h+b+s+L\log(q(q+1))+\gamma y/C_0 .
+\]
+
+Take a truthful block from Section 3. Use
+the same permutation on the doubled positions,
+sending each extra slot with its original.
+Set $U=P V$, so $a'_{P(i)}=a_i$.
+Receiver one takes all $V$ bits and all
+its own payloads, since $U$ can be computed.
+Receiver two takes all $\cT$ bits. Its report
+is a fixed known truthful function of this
+word, so it also takes the $b$ payload bits
+per letter using $\xi$ and all $s$ source
+payload bits per letter. Indeed copy the
+$a_i$ payload bits at source slot $i$ to
+the alternatives at target slot $P(i)$.
+
+At that target, regardless of the local
+threshold, receiver two gets either the raw
+string $V_i$ needed for the key or directly
+the alternatives. This works simultaneously
+for every threshold word. Finally all the
+signed corrections sum to zero and the
+total of $\rho$ is fixed. Hence receiver
+two can also take the product of the list
+alphabets at the designated entries, enumerating
+these words separately for each public word,
+since their number is constant. Taking the
+limit establishes equality.
+
+A further common clean symbol of any size
+$A$ adds exactly $\log A$ to the sum, divisible
+arbitrarily between the receivers up to
+closure. For the upper bound include the
+common word in all conditioning in the preceding
+proof, adding its mutual information with
+each message to the corresponding upper
+bound. For clarity, if the word is $Q$,
+\eqref{e:cancel} now reads
+\[
+ H(X\mid M,Q)\ge I(N;X\mid Q)-I(N;M\mid Q).
+\]
+The total extra allowance is at most
+$H(Q)$ because
+$I(Q;M)+I(Q;N)+I(N;M\mid Q)=I(Q;M,N)$
+by independence. Thus the same argument
+works with the allowances included in the
+gap, applying all report estimates conditionally.
+
+For completeness use the tuning argument
+of \cite[Section 5]{Six}. With a fixed program
+for $t$, specify the endpoint algorithm by
+\[
+ y=(C_0/\gamma)
+       \big(D+t-L\log(q(q+1))-\log A\big)
+\]
+on auxiliary positive integer data $C_0,q,L,D,A$
+of length at most $H$, with $q\ge2$. This
+is left c.e.\ for valid data with $0<y<1$.
+For sufficiently large $H$ take the common
+polynomial scale and choose $q,L$ polynomially
+large to suffice on all valid inputs, then set
+\[
+ D=\lfloor L\log(q(q+1))+H/4\rfloor,
+ \qquad
+ A=\text{a nearest integer to }
+      2^{D+t-L\log(q(q+1))-\gamma/(2C_0)} .
+\]
+The input fits in $H$ bits and
+$y=1/2+O((C_0/\gamma)2^{-H/4})\in(0,1)$.
+This choice is existential. With common
+alphabet $2^j A$ the sum is then
+$4km+h+b+s+j+D+t$. Choose $j$ arbitrarily
+large with the desired parity adjustment,
+to permit splitting the added rate to
+equalize both rates. For a prescribed
+fractional part $u$ of the equal rate
+take $t=2u-\lfloor2u\rfloor$ and integer
+parity $\lfloor2u\rfloor$. Conversely both
+numbers are left c.e.\ by enumerating finite
+perfect codes. Taking
+$t=\sum_{j\in\HH}4^{-j-1}$ for the halting
+set $\HH$ gives the degree assertion by
+digit recovery. This proves Theorem~\ref{t:main}.
+
+\paragraph{Checks.}
+The companion \path{zero_broadcast_check.py}
+tests the specialization, entropy coefficient
+accounting and threshold identities.
+
+\begin{thebibliography}{9}
+\bibitem{OK}
+\emph{A two-user interference channel with
+noncomputable capacity}, 15 December 2026,
+\href{https://github.com/devinokeefe/information-theory/tree/main/papers/interference-channel}{devinokeefe/information-theory}.
+\bibitem{Peng} X.~Peng,
+\emph{Noncomputability of capacity in classical multiuser channels},
+\href{https://hexagonmath.org/pdf/2612.02428v1}
+{Hexagon 2612.02428v1} (2026).
+\bibitem{Profile} Companion
+\path{../clocks/sum-profile.tex},
+\emph{Convex support profiles of two-user interference channels}.
+\bibitem{Two} Companion \path{broadcast.tex},
+\emph{The unweighted sum capacity of a broadcast channel}.
+\bibitem{Six} Companion \path{broadcast-sum.tex},
+\emph{Exact sum capacities of classical broadcast channels}.
+\end{thebibliography}
+\end{document}

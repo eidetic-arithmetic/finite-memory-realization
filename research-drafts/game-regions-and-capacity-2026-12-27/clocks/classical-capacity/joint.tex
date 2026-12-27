@@ -1,0 +1,436 @@
+\section{Simultaneous sum and equal rates}\label{sec:joint}
+
+Write $E$ for the supremal rate which \emph{each} sender can
+transmit. This is the maximum of the smallest rate in the
+closed rate region. Even for two senders it need not be half
+the sum capacity. The two-sided examples of \cite{okeefe}
+have both values of halting degree. The concurrent
+\cite[Section 6]{sumprofile} prescribes both fractional parts
+for two-sided interference. We show this with just one
+interfering sender and even with one hidden bit.
+
+\begin{theorem}\label{thm:joint}
+Let $z,w\in[0,1]$ be any two left c.e.\ reals. There is a
+finite deterministic two-user one-sided table with
+\[
+                  C=K+z,\qquad E=N+w
+\]
+for integers $K,N$, simultaneously under the three error
+criteria. There are two versions.
+\begin{enumerate}
+\item One table and both integers can be computed from lower
+enumerations of $z,w$.
+\item Every fibre of the first observation can have size two.
+Here one can compute the two integers and a finite list of
+tables. Finite prefixes of $z,w$ select a correct member.
+\end{enumerate}
+\end{theorem}
+
+For the converse on possible values, $E$ is always left c.e.
+For average error use the minimum over senders in place of
+the sum in Proposition~\ref{prop:block}. For zero and maximal
+error enumerate the minimum of the rates of every finite
+zero-error code. By Theorem~\ref{thm:bit-range} a uniform
+choice of a single table in part 2 is impossible.
+
+\subsection{A second price from interference}\label{sec:weight}
+
+Fix $1\le s\le2$ and write $\mathcal H(s)$ for the supremum
+of $sR_1+R_2$. We use the same table for this whole interval.
+The upper argument bounds the weighted mutual informations
+on every independent block input. The lower argument uses
+zero-error codes. In particular upper bounds on these linear
+forms follow for all three criteria by Fano.
+
+Keep the notation of Section~\ref{sec:fibre}, including the
+selector $h\in[K]$ in that construction. In this subsection
+$K$ denotes that selector count. Let $x(d)$ be any bit
+computed from the declaration $d$. Choose a fixed integer $b$
+so large that $1+1/b<2^{q/5}$. Take $M>2b+1$ and disjoint
+sets $T_0,T_1\subset[M]$ of sizes $b,b+1$. Add
+\begin{itemize}
+\item a visible first letter $J\in[M]$ and visible first
+two-bit strings $W_h$, one for each selector value,
+\item a second input $C'\in\bits^2$,
+\item two further fields at receiver two,
+\[
+             J,\qquad C'\oplus W_h\one_{J\notin T_{x(d)}} .
+\]
+\end{itemize}
+Use the actual declaration even at an inactive site. We can
+add a fixed number $m$ of copies with different functions
+$x$ and separate data, all using the old selector. Write
+$J,W$ also for the resulting arrays. The first receiver
+continues to miss just $Y$.
+
+\paragraph{Conditioning without losing the recovered action.}
+Condition on all first letters $J=j$ in the block. The second
+law is unchanged. For the conditional first law use
+$L'=(L,W)$ and enlarge $N$ to $N'$ by appending every selected
+$W_h$, including on a success $J\in T_{x(d)}$. The extra log
+range of $N'$ is $2m$ per use and the fibres still have equal
+size. At fixed second input and fixed $j$, the output gives
+$N',Y_A$ except for at most two missing bits per success.
+Write $R$ for twice the total number of successes, across all
+copies and positions. Completing the missing bits costs at
+most $\E R$ in conditional entropy. The mixed output entropy
+is bounded by
+\[
+ H(J)+H(G)+H(S\mid G,J)+n(\log|\mathcal Z|+2m).
+\]
+The $H(J)$ term cancels in the second mutual information,
+since $J$ is independent of the second input.
+Put $\bar\Gamma$ equal to the average over $j$ of the original
+$\Gamma$ for $L',N'$ with first law conditional on $j$. As in
+\eqref{eq:bit-price} this gives
+\begin{align}
+ s\mathcal I_1+\mathcal I_2
+ &\le nC_*(s)+\E\sum_{t\in A}\alpha_{d_t}
+   -D_{\rm KL}(\mathsf P\Vert Q^n)-\bar\Gamma
+           +sH(J)+\E R,\label{eq:weighted-price}\\
+ C_*(s)&=s\log|\mathcal L'|+\log|\mathcal G|
+                       +1+\log|\mathcal Z|-B_0.\nonumber
+\end{align}
+Here we dropped the nonpositive term
+$-(s-1)\E_j\partial(L'\mid J=j)$.
+
+The additional $W_h$ are auxiliaries at the selected $h$ in
+Lemma~\ref{lem:localize}. Crucially the sets $B_t$ are chosen
+using only the second law and its coupling to the product
+cells. Use the same coupling for all $j$.
+The four conclusions of Lemma~\ref{lem:verify-bits} then
+bound quantities independent of $j$. In part 3 remove the
+sites touching positions above the fixed multiplicity cutoff,
+which also depends only on these sets. Thus we may average
+the bounds, replacing $\Gamma$ throughout by $\bar\Gamma$.
+No estimate contains the cost of disclosing $J$ a second time.
+
+\paragraph{Forcing a single bonus.}
+At one site of one copy let $p'=\Pr(x(d_t)=1)$.
+By independence, subadditivity and the entropy variational
+formula, its contribution to $sH(J)+\E R$ is at most
+\[
+ F_s(p')=s\log\left[M-2b-1+
+              b2^{2(1-p')/s}+(b+1)2^{2p'/s}\right].
+\]
+Indeed maximize $sH(J)$ plus the mean of the function which
+is $2(1-p')$ on $T_0$, $2p'$ on $T_1$ and zero elsewhere.
+The log sum of exponentials is convex in $p'$ and has its
+larger endpoint at one. Moreover
+\[
+  F_s(p')\le F_s(0)\quad(0\le p'\le1-q/5).
+\]
+For $p'>0$ this inequality reduces to
+$1+1/b\le 2^{2(1-p')/s}$ by factoring out $2^{2p'/s}-1$.
+
+At a surviving site in Section~\ref{sec:faces}, successful
+activation forces $d_t=d(t)$ with probability at least
+$q/4-\gamma\ge q/5$. Thus if $x(d(t))=0$ the bound is
+$F_s(0)$, even though the actual declaration may vary.
+If $x(d(t))=1$ the bound is $F_s(1)$. Every lost site costs
+at most the difference
+\begin{equation}\label{eq:gain}
+ g_s=F_s(1)-F_s(0)
+   =s\log\left(1+\frac{2^{2/s}-1}{M+b(2^{2/s}-1)}\right).
+\end{equation}
+This converts the bit of the recovered declaration into a
+second price whose ratio to the first price varies with $s$.
+
+\paragraph{Attainment.}
+For a truthful finite action the declarations are fixed even
+as the public words vary. Take all $W$ words as first messages.
+For each copy use the independent laws
+\[
+     P_t(j)=\frac{2^{2\one_{j\in T_{x_t}}/s}}
+                    {M+|T_{x_t}|(2^{2/s}-1)},\qquad x_t=x(d(t)).
+\]
+Repeat the action. The normalized self-information of the
+$J$ word and the fraction of successes concentrate at their
+respective means $H,\pi$, by independence across repetitions.
+A random binary linear map of $\max(0,\lfloor 2n(\pi-2\epsilon)\rfloor)$
+message bits to the $2n$ positions in the $C'$ word has
+injective restriction to the success positions of any fixed
+word with at least $n(\pi-\epsilon)$ successes, except with
+probability at most $2^{-2n\epsilon}$. Indeed for each nonzero
+input the designated output bits are independent uniform bits.
+Fix a matrix for which typical words with injective restriction
+have probability $1-o(1)$. There are at least
+$(1-o(1))2^{n(H-\epsilon)}$ such words. Use only these for
+the first messages of this copy. Receiver two sees $J$, knows
+the declarations, and decodes the extra message from the
+successful positions. This works for all the other messages.
+
+Letting $\epsilon$ tend to zero, the added rates apart from
+$W$ are averages of
+\[
+       \left(F_s'(x_t),\ F_s(x_t)-sF_s'(x_t)\right),
+\]
+where the prime always differentiates in $s$. Indeed the first
+entry is $H(P_t)$ by differentiation, the second twice the
+success probability. The same proof works with any fixed
+positive number of bits on success. This coding argument for an
+erasure pattern and the adjustment below use the selector idea
+of \cite[Section 6]{okeefe} and \cite[Section 6]{sumprofile}.
+Here the success set in the main construction must itself depend
+on a recovered declaration.
+
+\subsection{A range of weighted optima}\label{sec:weighted-body}
+
+Let $\mathcal K\subset[0,1]^{d+2}$ be a nonempty compact
+convex set with a computable dense sequence. Write its
+coordinates as $(z',x,y)$ with $z'\in[0,1]^d$. Use the
+vector prefix construction of Section~\ref{sec:bit-range}
+with these coordinates. As there, let $h$ now be a level,
+$a=(h+1)^{-2}$, $P=2^h$, and
+\[
+ \lambda=\log(1+a^2),\qquad
+ u_i=\log(1+a^2 t_i)/\lambda,\qquad
+ M=a^{-2}-b,\qquad r_s=g_s/\lambda,
+\]
+where $t_i\in[0,1]$ are rationals with $O(h)$ bits.
+Take all levels sufficiently large. With $A_s=2^{2/s}-1$,
+\[
+ r_s=s\frac{\ln(1+a^2 A_s/[1+ba^2(A_s-1)])}{\ln(1+a^2)}.
+\]
+Thus $0\le r_s\le s A_s\le3$ by $(1+a^2)^{A_s}\ge1+A_sa^2$
+and monotonicity of $s A_s$. Also $r_2=2$ exactly and $r_s$
+converges in $C^1[1,2]$ to $s A_s$, by Taylor expansion
+with bounded derivatives. In particular $r_1\to3$ and
+$r'_2\to 1-2\ln 2<0$.
+
+Let $Z,Z_x,Z_y$ be the local digit entries and $B$ the
+failure bit in the prefix proof. The same proof with the
+weights divided by $d+4$ gives
+\[
+   \sup\ \overline{u\cdot Z+r_s Z_x+Z_y-L(d+4)B}
+             =\tau h_{\mathcal K}(u,r_s,1).
+\]
+Here the bar is the mean on a finite action, $h_{\mathcal K}$
+the support function and $\tau=2/(K_0+1)$ as before. In the
+lower construction every point of $\mathcal K$ gives a limit
+of digit means equal to $\tau$ times that point with vanishing
+failures. Indeed we can choose the proper lower expansions of
+any such point in the vector prefix construction.
+
+Use three copies of the added letters, for the three indicators
+$\one_{Z_x\ge i}$ at a distinguished witness, $1\le i\le3$,
+and the zero bits at all other roles. The rational price
+formula of Section~\ref{sec:bit-range} uses the exponents
+$Z_y-L(d+4)B$ and $Z_i$ for $1\le i\le d$. Thus it pays
+all the entries other than $Z_x$. Let $k_0$ count ordinary
+names in one declaration with multiplicity and let $f$ count
+faces. Put
+\begin{align*}
+ c_0&=\frac{1-1/k_0}{3+f},\qquad \delta=c_0\tau\lambda,\\
+ D(s)&=C_*(s)+b_E+u_R/k_0+c_0 f u_M+3F_s(0).
+\end{align*}
+The resulting table satisfies the following identity on
+the entire interval.
+\begin{equation}\label{eq:joint-profile}
+       \mathcal H(s)=D(s)+\delta h_{\mathcal K}(u,r_s,1).
+\end{equation}
+Indeed combine the surviving bonus counts with the price
+increments in \eqref{eq:bit-upper} \emph{before} applying
+\eqref{eq:reported} to the displayed joint score. Each lost
+or erroneous report costs $O(a^2)$, including \eqref{eq:gain}.
+So this adds only $O(a^2)$ times the same discrepancy count
+as in \eqref{eq:bit-upper}. The loss absorption is unchanged,
+using $\mathcal E=(1+h)(\bar\Gamma+\Delta)$ as in the
+preceding section. All constants are uniform in $s$.
+The zero-error construction just given and the packing of
+Section~\ref{sec:bit-code} attain, in the closed region,
+the following point for each $(z',x,y)\in\mathcal K$.
+\begin{align}
+ R_1&=D'(s)+\delta r_s' x,\nonumber\\
+ R_2&=D(s)-s D'(s)+\delta\big(u\cdot z'+(r_s-sr_s')x+y\big).
+ \label{eq:weighted-point}
+\end{align}
+These are limits of the individual rates on the approximating
+actions. No differentiability of the support function is
+required. This proves \eqref{eq:joint-profile}.
+
+\subsection{Two independently adjustable heights}\label{sec:two-heights}
+
+Take $d=8$ and index a single body by $(h,e,j,l)$ with
+$0\le e<P$, $0\le j,l<P^3$. Use the grid
+\[
+  t=P^{-1}(1,e,j_1,j_2,j_3,l_1,l_2,l_3)
+\]
+with three base-$P$ digits for each of $j,l$. Let $y_1,y_2$
+be the clipped lower outputs of program $e$ on the tuple with
+an extra input specifying the component, as in
+Section~\ref{sec:bit-range}. Set $D_h=1/(256dP^2)$.
+Use the closed convex hull, over all indices, of the points
+\[
+        \left(\frac{u}{4d},x,y-\frac{\|u\|^2}{8d}\right)
+\]
+from the following two families.
+\begin{align*}
+  (x,y)&=(.35,\ .2+D_hw'), &&0\le w'\le y_1,\\
+  (x,y)&=(.15+v,\ .7-2v+D_hw'), &&|v|\le .01,\quad 0\le w'\le y_2.
+\end{align*}
+All decimals are rational. The body lies in the unit cube
+and has a computable dense sequence. As before, the separation
+between directions $u,u'$ is at least
+$\max(1/P,1/P')/4$. At $(u,r_s,1)$ compare any other
+index with the same family and same $v$ at our index with
+zero height. Its loss $\|u-u'\|^2/(8d)$ dominates its whole
+height. Thus the support is read at the desired index.
+
+At $s=1$ the first family wins for large $h$. At $r_1=3$
+its limiting contribution beyond the grid term is $1.25$
+against at most $1.16$. At $s=2$ the second family wins,
+with $1$ against $.9$ before the small height increments.
+The parameter $v$ is then free, since $r_2=2$.
+Put $D_*=\|u\|^2/(8d)$ and define
+\begin{align*}
+ \sigma&=\delta D_h,\qquad
+ U=D(1)+\delta(D_*+.35 r_1+.2),\\
+ V&=D(2)+\delta(D_*+1),\qquad
+ P_1=D'(2)+.15\delta r'_2,\qquad P_2=V-2P_1 .
+\end{align*}
+Equations \eqref{eq:joint-profile} and
+\eqref{eq:weighted-point} give two support values and a
+segment in the second supporting face.
+\begin{align}
+  \mathcal H(1)&=U+\sigma y_1,\qquad
+  \mathcal H(2)=V+\sigma y_2,\nonumber\\
+ (R_1,R_2)&=(P_1+\delta r'_2 v,\ P_2-2\delta r'_2 v+\sigma y_2)
+          \qquad (|v|\le .01). \label{eq:face-two}
+\end{align}
+The coefficients
+are computable from the index without its heights. They are
+$O(h)$ in absolute value. Moreover $U-P_1-P_2=o(1)$ uniformly,
+since all affine terms of $D$ cancel in $D(1)-D(2)+D'(2)$,
+$F_s(0)=s\log M+O(M^{-1})$ in $C^1$ and $\delta\to0$.
+
+\subsection{Setting both values}\label{sec:set-both}
+
+\begin{proof}[Proof of Theorem~\ref{thm:joint}]
+First keep the two-letter fibres. To adjust the difference
+between the two readings, give the first sender an additional
+visible letter in $[Q']$, $Q'=P^4$. Receiver two sees that
+letter and sees an additional second input bit on a fixed
+set of $l'$ of its values, an erasure elsewhere. This adds
+\[
+       B_{l'}(s)=s\log[Q'+l'(2^{1/s}-1)]
+\]
+to the support and the derivative point
+$(B_{l'}'(s), B_{l'}(s)-sB_{l'}'(s))$ to the achievable
+rates. For the upper bound condition on all these visible
+letters in addition to $J$ in \eqref{eq:weighted-price}.
+The additional second outputs can carry at most the mean
+number of selected bits given the visible letters. Maximize
+the corresponding entropy expression as before. The same
+linear construction gives zero error, using a singleton
+second code when $l'=0$.
+
+The function
+\[
+  b_*(l'/Q')=B_{l'}(1)-B_{l'}(2)+B_{l'}'(2)
+\]
+depends only on the ratio and extends smoothly to $[0,1/4]$.
+It vanishes at zero and is positive at $1/4$ by strict convexity
+of $B_{l'}(s)$ in $s$ there. Indeed the second derivative is
+$\ln(2)/s^3$ times the variance of the success indicator
+under the maximizing law. Use a fixed integer number $b_0$
+of these additions with $b_0 b_*(1/4)>8$.
+
+Write $t_0=j/P^3$, $u_0=l/P^3$. Choose $0\le l'\le Q'/4$
+so that
+\[
+  U-P_1-P_2+b_0 b_*(l'/Q')=3+t_0-2u_0+O(P^{-4}).
+\]
+This is effective since the right side without its error
+lies in $[1,4]$. Use continuity, bounded derivative and
+minimization to within $P^{-4}$ on the finite grid.
+Update $U,V,P_1,P_2$ by the contributions just described.
+Append independent noiseless letters to the two senders so
+the resulting terms satisfy
+\[
+  P_1'=N+u_0+O(P^{-4}),\qquad
+  P_2'=N+u_0-\sigma/2+O(P^{-4}).
+\]
+Here $N$ is a sufficiently large fixed integer multiple of $h$.
+Round exponentials of the required shifts as in
+Section~\ref{sec:bit-range}, with targets at least $P^5$.
+Appending the letters increases each mutual information by
+at most the log alphabet size of that letter, and independent
+messages attain the increase. The difference just set is
+unchanged. Thus
+\begin{align*}
+ U'&=2N+3+t_0-\sigma/2+O(P^{-4}),\\
+ V'&=3(N+u_0)-\sigma/2+O(P^{-4}).
+\end{align*}
+
+Given $z,w$, specialize the program defining the two heights
+to enumerate, on the supplied numerical tuple, the reals
+\begin{equation}\label{eq:height-inverse}
+ y_1=\frac{K+z-U'}{\sigma},\qquad
+ y_2=\frac{3(N+w)-V'}{\sigma},\qquad K=2N+3.
+\end{equation}
+Use the clipping convention, with output zero outside the
+parameter range. As in Section~\ref{sec:bit-range}, the
+fixed universal body precedes this specialization. Choose
+$h$ sufficiently large that the index fits and take the two
+prefixes with $0\le z-t_0,w-u_0\le P^{-3}$, using the last
+interval at one. Since $\sigma$ is comparable to
+$(h+1)^{-4}P^{-2}$, the heights are $1/2+o(1)$ and no
+clipping occurs. The sum is $K+z$. The bound with weight
+two gives $E\le N+w$. Take
+\[
+                v=\frac{N+w-P'_1}{\delta r'_2}=o(1).
+\]
+This choice for attainment need not be computed. The first
+rate in \eqref{eq:face-two} after the shifts is then $N+w$.
+The second is $V'+\sigma y_2-2(N+w)=N+w$, proving equality.
+The $P^6$ tables use the same integers and retain exactly
+one hidden bit.
+
+To obtain a uniform single table use the same universal body
+and $j=l=0$, omitting the extra erasure letters. Group $m$
+uses as in Theorem~\ref{thm:range}, choosing $m$ so that
+\[
+              m\sigma>100,\qquad m\delta |r'_2|>500.
+\]
+Grouping multiplies all rate pairs in the closed region by
+$m$. Use noiseless private shifts in whole bits, choosing a
+large enough integer $N$ to put the shifted $mP_1,mP_2$
+within one of $N,N-m\sigma/2$ respectively. Take an integer
+$K$ within one of $U'+m\sigma/2$, where $U'$ is now the
+shifted $mU$. Again use \eqref{eq:height-inverse}, with
+$\sigma$ replaced by $m\sigma$ and $V'=2P'_1+P'_2$ for
+the shifted centres. The two heights differ from $1/2$ by
+at most $2/(m\sigma)$ and $6/(m\sigma)$ respectively.
+The required $|v|$ is at most $2/(m\delta |r'_2|)<.01$.
+Thus the construction works without any prefixes of the two
+target reals. All integer choices use fixed effective rounding
+or searches with strict inequalities. The price of grouping
+is a larger fibre of the first projection.
+\end{proof}
+
+\begin{corollary}\label{cor:equal-graph}
+An incidence graph supports arbitrary independent left c.e.\
+residues for the sum and largest equal rate exactly when
+every sender is viable and there is a crossing arrow.
+Otherwise the equal rate is uniformly computable. This holds
+for allowed and exact dependencies and all three criteria.
+\end{corollary}
+\begin{proof}
+If a sender is nonviable the equal rate vanishes. If all are
+viable and no arrow crosses, take the minimum of the individual
+capacities in Proposition~\ref{prop:one}, achievable with
+zero error by Corollary~\ref{cor:counts}.
+
+In the remaining case embed the first construction of
+Theorem~\ref{thm:joint} as in Theorem~\ref{thm:graph}, giving
+each additional sender $N+1$ private noiseless bits at all
+its intended receivers. These rates suffice for equality
+and add only integers to the sum. For exact dependencies
+give the additional private and dummy bits of that proof.
+The weighted bound on the two chosen senders with coefficients
+$2,1$ increases by at most three. The sum bound increases by
+at most one per sender. Taking all dummy bits zero attains
+both increases in their respective optima, so the equal rate
+increases by one and the sum by the number of senders.
+\end{proof}

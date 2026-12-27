@@ -1,0 +1,552 @@
+\section{Prescribing the fractional part with one hidden bit}\label{sec:bit-range}
+
+\begin{theorem}\label{thm:bit-range}
+Every left c.e.\ real $z\in[0,1]$ occurs up to integer translation
+as the sum capacity of a two-user deterministic one-sided table
+with all first-output fibres of size two. The three criteria
+give the same value. From an index for $z$ one can compute an
+integer $k$ and a finite list of such tables, one of which has
+capacity $k+z$. A finite dyadic prefix suffices to choose a
+correct member. No algorithm on these indices can always
+produce a single such table for the average-error criterion,
+even without having to return $k$.
+\end{theorem}
+
+The grouping operation in Theorem~\ref{thm:range} would
+multiply the number of hidden bits. We use a single list of
+local tests throughout and vary rational prices. The possible prefixes are placed on a three-dimensional grid.
+Its squared spacing leaves room to vary a height by more
+than the uncertainty remaining in a chosen prefix.
+
+\begin{proof}[Proof of the realization and list assertions]
+We assign a point to every possible program and choice of a
+prefix, with one extra coordinate for the value it enumerates.
+
+\paragraph{A single convex body.}
+Fix $d=5$, and use integers $h\ge1$ and $P=2^h$.
+Index a point by $(h,e,j)$ with
+$0\le e<P$ and $0\le j<P^3$.
+Write $j_1,j_2,j_3$ for the three base-$P$ digits of $j$.
+Let $y_{h,e,j}$ be the supremum of zero and all rational
+numbers printed by program $e$ on input $(h,e,j)$, clipped to $[0,1]$.
+These numbers are uniformly left c.e.  Set
+\[
+ a=(h+1)^{-2},\quad \lambda_h=\log(1+a^2),\quad
+ t=P^{-1}(1,e,j_1,j_2,j_3),\quad
+ u_i=\frac{\log(1+a^2 t_i)}{\lambda_h},\quad
+ \delta_h=\frac{1}{128dP^2}.
+\]
+Form $K\subset[0,1]^{d+1}$ as the closed convex hull of all
+\[
+ \left(\frac{u}{2d},\ \frac12-\frac{\|u\|_2^2}{4d}
+                          +\delta_h y\right),
+                 \qquad 0\le y\le y_{h,e,j}.
+\]
+It has a computable dense sequence by enumerating the bottom
+points, stage approximations to the top points, and rational
+convex combinations. Write $h_K(v)=\max_{x\in K}v\cdot x$.
+
+For distinct indices with parameters $P,P'$ we have
+$\|u-u'\|_2\ge\max(P^{-1},(P')^{-1})/4$.
+Indeed the scalar map defining $u$ has derivative in
+$[16/17,17/16]$ on $[0,1]$ and lies above the identity by concavity.
+At a common level use different grid coordinates.
+At different levels with $P<P'$ the first coordinates differ
+by at least $(1-17/32)/P$.
+Consequently the support value at $v=(u,1)$ is
+\[
+ h_K(v)=\frac12+\frac{\|u\|_2^2}{4d}+\delta_h y_{h,e,j}.
+\]
+The contribution from any different index before the height
+increment is smaller than $1/2+\|u\|_2^2/(4d)$
+by $\|u-u'\|_2^2/(4d)$, which dominates its whole increment.
+
+\paragraph{A fixed set of local tests.}
+The prefix proof of Theorem~\ref{thm:localvalue} gives the
+following positive-direction version, also a special case
+of the local profile result in \cite{localprofile}.
+There are fixed local vector entries $Z_1,\ldots,Z_{d+1}$, a failure
+bit $B$ and fixed positive integers $K_0,L$ such that for every
+$v\in[0,1]^{d+1}$ the local score
+\[
+  s_v=v\cdot Z-L(d+1)B
+  \quad\text{has supremal mean}\quad
+  \tau h_K(v),\qquad \tau=2/(K_0+1).
+\]
+Here are the details of the change to the prefix proof.
+Use vector digits in $\{0,1,2,3\}^{d+1}$ and admit a nonempty
+word $w$ when some point $x\in K$ satisfies
+$x(w)_i=0$ or $x(w)_i<x_i$ for each coordinate,
+where $x(w)$ is the vector of prefix sums.
+This is a c.e.\ language by the computable dense sequence
+and strict comparisons on the nonzero coordinates.
+The proof of Lemma~\ref{lem:grid} uses the fixed vector
+alphabet by storing $2(d+1)$ input bits per letter, with
+the same polynomial bounds after changing constants.
+Use the same primary and payment ports, copying and comparing
+whole digits.  Read a vector digit at a depth-zero payment
+head and the zero vector elsewhere.
+
+For the upper estimate put $w'=v/(d+1)$ and replace each
+digit by its scalar product with $w'$ in the sums of the
+prefix proof.  These numbers lie in $[0,3]$.
+Use $h_K(w')$ for the target and $w'\cdot x(w)$ for each
+prefix value in the clipped remainder.
+Any prefix exceeding this target fails the language test
+because $w'$ is nonnegative.
+All the same bounds apply, with space constant $K_0$
+and penalty $L$ independent of $v$.
+Multiply the resulting estimate by $d+1$.
+For attainment choose a maximizing point of $K$ and give
+each positive coordinate an expansion with all finite prefixes
+strictly below that coordinate.  Use zeros at zero coordinates.
+Every vector prefix passes and the same payment model proves
+the stated equality.
+
+\paragraph{Pricing the directions.}
+The triangles of Section~\ref{sec:triangles} need only store
+and check the fixed tuple $(Z,B)$. The set of declarations,
+the roles, all words and the class-bit probabilities are
+independent of $h,e,j$. The score $s_v$ may be negative and
+need not be rational. In \eqref{eq:reported} a bounded score
+suffices, since a change in a bounded number of entries
+costs at most twice a bound on its absolute value per entry.
+
+In the price formula \eqref{eq:bit-prices} set
+$a_R=(1+\rho)a$, $a_M=(1+\beta)a$ as before.
+At the distinguished witnesses use the tuple-dependent price
+$a_M(Z,B)$ determined by
+\[
+ 1+\frac{q a_M(Z,B)}{(1+qa)^3}
+ =\left(1+\frac{q a_M}{(1+qa)^3}\right)
+ (1+a^2)^{Z_{d+1}-L(d+1)B}
+ \prod_{i=1}^d(1+a^2t_i)^{Z_i}.
+\]
+All exponents are bounded integers, possibly negative.
+These are rational prices, and by \eqref{eq:partition-rates} the log partition
+increment is exactly $\lambda_h s_v$.
+All price perturbations are $O(a^2)$ uniformly, since $s_v$
+is bounded.  In particular the distinguished prices are
+strictly above $a$ for all sufficiently large $h$.
+The numerators and denominators have $O(h)$ bits.
+There are fixed numbers of names and declarations,
+so the common payment multiple and all visible letters
+have logarithmic sizes $O(h)$.
+
+For clarity, the entropy proof in Sections~\ref{sec:bit-entropy}--\ref{sec:bit-close} now uses
+$\mathcal E=(1+h)(\Gamma+\Delta)$.
+The two costs of adding data at bad histories and bounding
+the full deficit use logarithmic alphabet sizes.
+The product cells, the collapsed public alphabet and the
+finite tests of class bits and dummies are unchanged.
+The remaining defect estimates therefore have uniform constants.
+The error of reading the score at a bad witness is uniformly
+bounded and its price is $O(a^2)$.
+The closing argument needs $a(1+h)\to0$, which holds here.
+Thus for all $h$ above a fixed threshold the resulting capacity is
+\[
+ C= D_{h,e,j}+\log N+\sigma_h y_{h,e,j},\qquad
+ \sigma_h=\frac{1-1/k_0}{3+f}\tau\lambda_h\delta_h.
+\]
+Here $k_0$ denotes the number of ordinary names in a declaration
+counted with multiplicity, $f$ the number of faces, and $N$
+the size of an additional noiseless letter for sender two.
+Appending this letter increases the sum by exactly $\log N$.
+Each second mutual information gains at most the log alphabet
+size per use, and the zero-error code uses the entire extra
+letter independently.
+With $C_*$ as in \eqref{eq:bit-price}, the computable term is
+\[
+ D_{h,e,j}=C_*+b_E+u_R/k_0
+  +\frac{1-1/k_0}{3+f}\left(fu_M+
+              \tau\lambda_h\left(\frac12+\frac{\|u\|_2^2}{4d}\right)\right).
+\]
+The box sizes for name positions are fixed once and for all.
+For $z_*$ take the product of the required divisors. Thus
+$\log|\mathcal Z|=O(h)$. The multiplicities in $\mathcal G$
+also have $O(h)$ bits by the fixed flag law \eqref{eq:flag-moments}
+with this rational $a$ and the finite inclusion-exclusion sum.
+Consequently $|D_{h,e,j}|=O(h)$ uniformly in $e,j$.
+In estimating the second input alphabet retain only the
+injections used by the packings, the fixed partitions of
+individual name alphabets, and the last-letter codes in
+Section~\ref{sec:bit-code}. For that last letter at most $z_*$
+maps are needed per $d,A$. All upper bounds still apply to
+the restricted table, and the zero-error lower bound uses
+only these injections. These data use only the indices and
+fixed finite constants. No program defining a height is run
+to compute them.
+
+\paragraph{The integer shift.}
+Since $\sigma_h$ is comparable to $(h+1)^{-4}P^{-2}$,
+we may fix the threshold so $P^{-3}<\sigma_h/4$.
+Put $r=j/P^3$. Choose $k=A h$ with a fixed sufficiently large
+integer $A$.  For each index choose an integer size $N$
+computably so that
+\[
+       r-\sigma_h/2<D_{h,e,j}+\log N-k<r-\sigma_h/4.
+\]
+For instance round an approximation to
+$2^{k+r-D_{h,e,j}-3\sigma_h/8}$ with absolute error below $1/4$
+to the nearest integer.  By choosing $A$ large this target is
+at least $P^4$, so the logarithmic
+rounding error is less than $\sigma_h/8$ for large $h$.
+This choice satisfies $\log N=O(h)$.
+
+Now given a lower enumeration of $z$, write a program of index
+$e$ which on input $(h,e',j)$ computes the above constants for
+$(h,e',j)$ and enumerates from below
+\[
+         \frac{k+z-D_{h,e',j}-\log N}{\sigma_h}.
+\]
+It can return zero outside the specified parameter range.
+This is ordinary specialization.  The body and the local tests
+were fixed for the universal enumeration before this program
+was written.  The program receives its numerical index as an
+argument in the definition of the heights.
+
+Take $h$ sufficiently large with $e<2^h$, computably from the
+description.  Choose $j$ so $0\le z-j/P^3\le P^{-3}$,
+using the last interval at $z=1$.
+For this choice the displayed real lies between $1/4$ and $3/4$.
+No clipping occurs and substitution yields $C=k+z$.
+Use the same rounding routine in both the enumerator and the
+construction. All tables for $0\le j<P^3$ can be given
+effectively without knowing this choice.  Every first output still has exactly two preimages.
+
+\paragraph{Size and advice.}
+For ordinary binary program descriptions of length $n$
+one can use an enumeration in which the specialized program
+has $O(1+n)$ bits.  Thus $h,k=O(1+n)$ and every alphabet
+has size at most $2^{O(1+n)}$.
+The index $j$ can be chosen with $3h$ bits of advice.
+For any fixed $b\ge1$, replacing the coordinate $e/P$
+by the $b$ base-$P$ digits of $e$ divided by $P$ gives the same
+proof with $e<P^b$ and $d=b+4$. With an enumeration allowing
+a fixed interpreter followed by the program bytes, the
+specialized description has $n+O_b(1)$ bits.
+This gives $3n/b+O_b(1)$ bits of advice for any fixed $b$.
+
+One can even use $o(n)$ bits in a single list algorithm if
+the alphabet bound is dropped. The constructions are effective
+in $b$. Indeed the vector alphabet is explicit, and all threshold
+choices come from finite tests, the displayed estimates and
+polynomial or geometric bounds with effectively specified
+coefficients. Run them for $1\le b\le\max(1,n)$ and retain
+a shortest list, with its associated integer shift. This
+requires no prefix information. For each fixed $b$, the
+limsup of the required number of bits divided by $n$ is then
+at most $3/b$, which proves the assertion.
+\end{proof}
+
+\subsection{The obstruction to uniform normalization}\label{sec:interval}
+
+\begin{proposition}\label{prop:interval}
+For every one-sided table with first-output fibres of size at
+most $m\ge2$, the average-error sum capacity lies in an effectively
+obtainable closed rational interval of length strictly below
+$\log m$.
+\end{proposition}
+\begin{proof}
+Consider the one-sided deterministic table
+$A=f(X)$, $B=g(X,Y)$ with every fibre of $f$ of size at most $m$.
+Write $C$ for its vanishing-average-error sum capacity.
+
+For a one-use product law of $X,Y$ put
+\[
+ F=H(A)+I(Y;B),\qquad S=\max F,
+\]
+and consider the two bounds
+\begin{align*}
+ F_1&=H(B)+H(A\mid Y,B)=F+H(B\mid A,Y),\\
+ F_2&=H(A)+H(B\mid X)=F+I(X;Y\mid B).
+\end{align*}
+Both identities hold on blocks as well.
+Both leftmost entropy expressions are subadditive across coordinates.
+The block formula therefore gives, for every $0\le t\le1$,
+\[
+ S\le C\le U_t=\max\{tF_1+(1-t)F_2\},
+\]
+where all maxima use one-use product laws.
+The fibre bound gives $F_1\le S+\log m$.
+
+We show that $F_1=S+\log m$ forces $F_2=S$.
+Indeed $F=S$ and $H(B\mid A,Y)=\log m$.
+At every supported $a$ there are $m$ equiprobable preimages,
+and they give different outputs $B$ at every supported $y$.
+Realize this law by drawing an independent array $D$ with
+one uniform index in $[m]$ per supported $a$, independent of $A,Y$,
+and selecting the preimage by $D_a$.
+Conditioning on $D$ yields product laws with the original $A$ marginal.
+By optimality of $F$,
+\[
+ I(Y;D\mid B)=I(Y;B\mid D)-I(Y;B)\le0.
+\]
+Fix any supported pair $x,b$ of $X,B$, put $a=f(x)$,
+and let $x'$ be any other preimage.
+Compare two values of $D$ that differ only at $a$, selecting $x$
+and $x'$ respectively.  The difference between their conditional
+joint mass vectors for $(Y,B=b)$ is
+\[
+ P_A(a)P_Y(y)\bigl(\one_{g(x,y)=b}-\one_{g(x',y)=b}\bigr),
+ \qquad y\in\operatorname{supp} P_Y.
+\]
+By the conditional independence just proved this is a scalar
+multiple of $P_{Y\mid B=b}$.  It has a positive entry,
+so it has no negative entry.
+The two indicators have disjoint supports, hence the second
+vanishes identically on the displayed support.
+Normalizing gives $P_{Y\mid X=x,B=b}=P_{Y\mid B=b}$.
+Thus $I(X;Y\mid B)=0$, as required.
+
+On the compact set $F_2\ge S+\log m$, if nonempty, $F_1$ is bounded
+strictly below $S+\log m$.  Hence for $t<1$ sufficiently close to one
+the combination is strictly less than $S+\log m$ on this set.
+It is also strictly less than $S+\log m$ everywhere else.
+Compactness gives $U_t<S+\log m$.  The finite maxima $S,U_t$
+are computable for rational $t$ by the entropy grid bounds,
+so a dovetailed search produces the claimed rational interval.
+
+\end{proof}
+
+\begin{proof}[Proof of the impossibility in Theorem~\ref{thm:bit-range}]
+It follows that no algorithm from an index of a left c.e.\ real
+$z\in[0,1]$ can always return such a table with $C-z$ integral,
+even if it need not return the integer.
+Indeed for $m=2$ the interval omits a rational residue modulo one
+which can be found effectively.
+By the recursion theorem take a program enumerating zero
+while running the alleged selector on its own index,
+then enumerating that omitted rational in $[0,1]$.
+It is a valid index even if the selector never returns.
+Its prescribed residue is impossible for the returned table.
+\end{proof}
+
+\begin{proposition}\label{prop:quantitative}
+For fibres of size at most two the gap can be made explicit.
+Now use $m$ for the number of first output letters.
+Let $m=|\operatorname{im} f|$, $d=1+\lceil\log_2(2m)\rceil$ and
+$\rho=2^{-24}/(md^3)$. Then
+\[
+         S\le C_{\rm av}\le S+1-\rho .
+\]
+In particular no uniform procedure on lower indices can guarantee a
+table $T$ with
+$\operatorname{dist}(C_{\rm av}(T)-z,\mathbb Z)\le\rho(T)/4$ for all $z\in[0,1]$.
+The conclusion also applies to procedures required to realize the
+same value in all three error criteria.
+
+\end{proposition}
+\begin{proof}
+Use the one-letter functions $F,F_1,F_2,S$ above. Fix an input
+product law and set $\eta=S+1-F_1$. Then $S-F\le\eta$ and
+$1-H(B\mid A,Y)\le\eta$. Draw independently of $A,Y$ a random
+section $D$ by sampling each $D_a$ independently from the
+conditional law of $X$ given $A=a$, and put $X=D_A$.
+Here and below ignore unsupported $a$. Optimality of $S$ gives
+\[
+ I(Y;D\mid B)=I(Y;B\mid D)-I(Y;B)\le S-F\le\eta.
+\]
+Put $p_a=\Pr(A=a)$, $\pi_b=P_{Y\mid B=b}$ and write
+\[
+ W_x(y,b)=P_Y(y)\one_{g(x,y)=b},\qquad
+ R_x(y,b)=W_x(y,b)-\pi_b(y)\sum_{y'}W_x(y',b).
+\]
+Only supported $x$ are needed. By Pinsker and Jensen,
+$\mathbb E\|\sum_a p_a R_{D_a}\|_1\le2\sqrt\eta$.
+
+Call a fibre balanced if it has two preimages $x,x'$ with
+conditional probabilities $t_a,1-t_a\in[1/4,3/4]$.
+The unbalanced fibres have total mass at most $8\eta$, since
+$1-h(1/4)>1/8$. On a balanced fibre put
+$c_a=\Pr_Y(g(x,Y)=g(x',Y))$ and
+$\chi_a=\|R_x-R_{x'}\|_1$. Then
+$\sum_{\rm bal}p_ac_a\le\eta$. We claim
+\[
+           \max(\|R_x\|_1,\|R_{x'}\|_1)\le 2\chi_a+2c_a .
+\]
+At fixed $b$ subtract the common part from the two nonnegative
+vectors $W_x(\cdot,b),W_{x'}(\cdot,b)$. Their centered difference
+is unchanged. For the disjoint remainders with masses $u\ge v$,
+the centered difference (larger minus smaller) has negative
+mass at least $v$ on the smaller support, so its norm is at
+least $2v$. The centered smaller vector has norm at most $2v$.
+The triangle inequality gives the factor two for the larger
+one. Restoring the common part costs at most twice its mass.
+Sum over $b$.
+
+For an independent copy $D'$ the expected norm of
+$\sum_a p_a(R_{D_a}-R_{D'_a})$ is at most $4\sqrt\eta$.
+Conditional on the unordered pairs in each coordinate, the signs
+are independent fair signs. For any real $r_a$,
+\[
+     \mathbb E\Big|\sum_a\varepsilon_a r_a\Big|
+       \ge \frac{(\sum_a r_a^2)^{1/2}}{\sqrt3}
+       \ge \frac{\sum_a|r_a|}{\sqrt{3m}} .
+\]
+Indeed the fourth moment is at most three times the squared
+second moment, so the first inequality follows by H\"older.
+Apply this to each entry $(y,b)$ and sum. The two draws differ
+with probability at least $3/8$ on a balanced fibre. Thus
+\[
+    4\sqrt\eta\ge \frac{3}{8\sqrt{3m}}\sum_{\rm bal}p_a\chi_a .
+\]
+The total variation $V$ between $P_{X,Y,B}$ and $P_{X,B}\pi_B$
+therefore satisfies, for $\eta\le1$,
+\[
+ V=\tfrac12\sum_xP_X(x)\|R_x\|_1
+   \le 9\eta+19\sqrt{m\eta}\le 28\sqrt{m\eta}.
+\]
+
+Set $\gamma=2^{-22}/(md^2)$. If $\eta\le\gamma$, then
+$V\le1/(64d)$. Conditional on $(Y,B)$ couple the two versions
+of $X$ optimally and apply the elementary entropy bound from
+the disagreement bit. This gives
+\[
+       I(X;Y\mid B)\le h(V)+V\log|\mathcal X|<1/2
+\]
+since $|\mathcal X|\le2m$. Thus $F_2\le S+1/2$ in this
+case, and always $F_2\le S+d$. Take $t=1-\gamma/(2d)$.
+For $\eta\le\gamma$ the combination $tF_1+(1-t)F_2$ is at
+most $S+1-\gamma/(4d)$. For $\eta>\gamma$ use
+$F_1\le S+1-\gamma$ to bound it by $S+1-\gamma/2$.
+This proves the displayed gap by the block upper bound.
+
+Compute a rational interval of length at most $\rho/4$ containing
+$S$. Adjoin $[0,1-\rho]$ by interval addition, then enlarge
+by $\rho/4$ on both sides. The total length is still strictly
+less than one, so a rational residue outside can be found
+effectively. The same self-reference argument applies.
+\end{proof}
+
+\subsection{How much information selects a table?}\label{sec:advice}
+
+Advice means a finite binary string supplied to an otherwise
+computable procedure. Distinguish advice specific to one
+target program from a single string that must work for all
+programs of the same length.
+
+\begin{theorem}\label{thm:advice}
+There is a selector with $o(n)$ bits of individual advice
+at program length $n$. With advice shared by length one can
+use $n+o(n)$ bits, and every such selector requires at least
+$n-O(1)$ bits. The upper bounds apply simultaneously to all
+three criteria. The lower bound already holds for average error
+with the tolerance in Proposition~\ref{prop:quantitative}.
+\end{theorem}
+
+\begin{proof}
+We first prove the shared lower bound and then encode
+simultaneous choices in a single integer.
+Use an ordinary plain binary programming system consisting of
+a self-delimiting interpreter index followed by an arbitrary
+payload. Suppose a partial algorithm $\Phi(p,w)$ normalizes
+the average-error capacities for all valid programs $p$ of each length $n$ with some one
+advice string $w_n$ shared across that length.
+Then the conditional plain description complexity satisfies
+\[
+                    C_{\rm plain}(w_n\mid n)\ge n-O(1).
+\]
+In particular $|w_n|\ge n-O(1)$. The same lower bound applies to any one string from which
+all the length-$n$ choices can be computed. This claim does not impose the same lower bound
+on the number of bits supplied separately for a single program.
+
+Indeed, by the recursion theorem choose a fixed interpreter
+with header $s$ that on arbitrary payload $v$ can compute the
+full program string $p=sv$. It first prints zero and takes
+$n=|p|$. Decode a description $u$ from a payload of the form
+$u1 0^*$ by stripping the last one and the trailing zeros.
+Run the description on input $n$ to recover a string $w$, and
+then simulate $\Phi(p,w)$. On obtaining a valid table print
+a rational residue omitted by its computable interval. If the table is malformed or outside the class, ignore it.
+Every program with this header enumerates a real in $[0,1]$, even
+if the simulation fails. Were $w_n$ described in at most
+$n-|s|-1$ bits given $n$, its padded description would thus
+give a length $n$ input defeating that very advice.
+The argument also works for the explicit tolerance above.
+
+\paragraph{Reducing the number of individual choices.}
+In the normalized family already constructed, write
+$\sigma_h=c\log_2(1+(h+1)^{-4})2^{-2h}$ with $c>0$ fixed.
+Choose $c_0$ an integer with $2^{-c_0}<c/4$, and set
+\[
+       l_h=2h+4\lceil\log_2(h+1)\rceil+c_0.
+\]
+For all large $h$, $l_h\le3h$ and $2^{-l_h}<\sigma_h/4$,
+by concavity of $\log_2(1+x)$ on $[0,1]$.
+Use only indices $j=J2^{3h-l_h}$ with $0\le J<2^{l_h}$.
+The same program and constants work unchanged, since the
+original argument only needs $0\le z-j/P^3\le\sigma_h/4$.
+With $b$ fixed this uses $2n/b+4\log_2(n+1)+O_b(1)$ bits of
+individual advice.
+
+\paragraph{A matching leading constant for shared advice.}
+For each length $n$ choose a common level $h$ and precision
+$l=l_h$ as above for all input programs of that length.
+Run all $2^n$ programs in parallel, clipping their enumerations
+to $[0,1]$ and replacing them by running suprema starting
+at zero. For each program keep the largest $J$ in
+$\{0,\ldots,2^l-1\}$ for which $J=0$ or the current
+supremum strictly exceeds $J2^{-l}$. These integers eventually
+stabilize, including for invalid programs under this convention.
+The final integer for a valid program satisfies
+$0\le z-J2^{-l}\le 2^{-l}$, including dyadic endpoints.
+One shared advice integer is enough, namely the sum of all
+the final integers. It is less than $2^{n+l}$.
+Simulate until the running sum reaches that integer, at
+which time every individual choice is correct.
+This uses
+\[
+               n+2n/b+4\log_2(n+1)+O_b(1)
+\]
+shared bits with the stated exponential alphabet bound, for
+any fixed $b$.
+
+If the uniform exponential alphabet bound is dropped one may
+even obtain $n+o(n)$ shared bits and $o(n)$ individual bits
+in one procedure. For each $b$ the construction computes
+finite constants for the header length, minimum level,
+and extra precision $c_0$. Choose $b\le\sqrt n$ as large as
+possible with all three constants at most $\sqrt n$, using
+$b=1$ at exceptional lengths. Then $b\to\infty$ and one
+can take $h\le n/b+O(\sqrt n)$. The precision $l_h$ is
+$o(n)$, as claimed.
+\end{proof}
+
+\paragraph{A lower bound for small certified ranges.}
+Let $r(n)$ be a computable integer budget of individual bits of fixed length
+and $M=2^{r(n)}$ the number of possible choices at length $n$.
+Suppose each successful output admits a uniformly recoverable
+closed rational interval of length strictly less than $1/M$
+containing its capacity. Then at each sufficiently large length $n$ there must be a valid
+input defeating the selector for every such choice.
+This includes partial procedures on incorrect advice.
+
+Use an interpreter with a fixed header knowing its full input
+$p$ as above. At each length fit this header with any padding.
+Print zero. Dovetail all $M$ simulations of the selector at $p$
+and the interval recovery. Process any returned interval of
+length $w_i<1/M$ once, using its periodic translates. When
+the current value belongs to the union of intervals processed
+so far, advance to just beyond the right endpoint of that
+connected component, adding a rational distance at most
+$(1/M-w_i)/2$ small enough to stay outside the finite union.
+All outputs increase and remain strictly below one. Indeed
+the portions crossed within the union over $[0,1]$ cost at
+most $\sum_i w_i$ and the extra distances cost at most
+$\sum_i(1/M-w_i)/2$, a sum in total strictly below one.
+The same accounting up to a putative first crossing of one
+excludes that crossing. After finitely many updates the final
+value avoids every returned interval, a contradiction.
+
+For the displayed family a certificate of width arbitrarily
+close to $\sigma_h$ is obtained from its parameters, by using
+$0\le y_{h,e,j}\le1$. Thus, for selectors restricted to
+members at levels $h\ge H(n)$ with a prescribed computable
+$H(n)$, the worst-case bit budget must be at least
+$2H(n)+4\log_2(H(n)+1)-O(1)$ at every sufficiently large
+length. To cover a selector returning only the raw table,
+enumerate the family from level $H(n)$ and compare tables until
+a matching presentation with the required short certificate
+appears. This is a family-specific bound. The general
+less-than-one enclosure alone yields the one-choice obstruction.

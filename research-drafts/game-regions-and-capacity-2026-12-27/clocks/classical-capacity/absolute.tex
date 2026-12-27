@@ -1,0 +1,448 @@
+\section{The exact range with two multicast senders}\label{sec:absolute}
+
+\begin{theorem}\label{thm:absolute}
+With two senders and variable finite nonempty multicast groups,
+the sum capacities are exactly the finite nonnegative left c.e.\ reals.
+Each value is realized by one deterministic table simultaneously
+for all three error criteria. Interference in one direction
+suffices. For positive values both senders can carry positive rates.
+There is no uniform exact construction from indices, even for
+positive targets in the unit interval with two senders.
+\end{theorem}
+
+The number of receivers matters. In a unicast table any genuine
+direct arrow lets that sender transmit one bit per use with
+the other inputs fixed. Positive unicast sum capacity is therefore
+at least one.
+
+We first strengthen the block upper bound by adding a second
+receiver of the first message. This will allow us to distribute
+the channel uses among many receivers while controlling the
+information carried by the choices of receivers.
+
+\subsection{Two projections}\label{sec:two-projections}
+
+Use the table of Section~\ref{sec:one-table} with the following
+changes. Delete the two arrays $U,V$, all their selected lists,
+and the corresponding binary pad factors. Keep all the second
+sender's public and hidden choices and the original parameters
+$Q,\ell,M$. Thus
+\[
+ L_0=(X,W,E),\qquad L_1=(Y,W,E),\qquad
+ N_0=(X_I,W_*),\qquad \mathcal S=Y_J .
+\]
+The first two receivers see $L_0,L_1$ respectively. The last
+sees the modified $O_2$ of \eqref{eq:one-table}. Write $D_2$
+for the whole second input and set
+\[
+ a_0=\log|\mathcal L_0|,\quad
+ b_0=m_0\ell+\log|\mathcal Z|,\quad
+ C_*=a_0+\log(2|\mathcal G|)+\log|\mathcal Z|-R\sigma
+                 +\lambda\omega
+\]
+using the reduced alphabets. Put $\theta=Q^{-78}$ and write
+$\overline H(L)=(1-\theta)H(L_0)+\theta H(L_1)$.
+
+\begin{lemma}\label{lem:upper-sum}
+For independent block input laws of any length $n$,
+\begin{equation}\label{eq:upper-sum}
+ \overline H(L)+H(G,H)+nb_0-H(O_2\mid D_2)\le nC_*.
+\end{equation}
+The sum capacity under all three criteria is $C_*$.
+\end{lemma}
+\begin{proof}
+Keep the fixed-mask convention of Section~\ref{sec:one-account}.
+Put
+\begin{align*}
+ \gamma={}&\partial(L_0)-\E\partial(N_0)+\partial(G,H)
+          +\E H(Y_J,A,E\one_{A\ne B}\mid N_0),\\
+ \Gamma'={}&\gamma+\theta\big(\partial(L_1)-\partial(L_0)\big).
+\end{align*}
+The terms in $\gamma$, counting the first difference as one,
+are nonnegative. The left side of \eqref{eq:upper-sum} equals
+$n(C_*-\lambda\omega)-\Gamma'+\lambda\E\sum_v r(F_v)$
+by the conditional output calculation of \eqref{eq:one-rate}.
+The entropy of the side list in the upper bound has simply
+been replaced by its full bit count.
+
+The proof of \eqref{eq:one-raw} with $U$ absent uses only the
+first difference and $\partial(G,H)$. In particular
+\[
+ \partial(L_0)\le \gamma+Q^3\ell(1+\sigma)\gamma
+       \le Q^{76}\gamma,\qquad
+ \Gamma'\ge \gamma/2+\theta\partial(L_1).
+\]
+Here $\partial(E\mid X,W)$ is included in the first difference.
+Thus $\partial(X\mid W)$ and $\partial(Y\mid W)$ are both at most
+$Q^{78}\Gamma'$. Also $\E H(Y_J\mid X_I,W)\le\gamma$.
+At fixed masks the sizes agree, so
+\[
+ \E\delta_W(X_I,Y_J)
+     \le 2\gamma+\partial(Y\mid W).
+\]
+Consequently the synthesis and rounding in
+Section~\ref{sec:coarse}, starting at the array of 96 positions,
+apply with $W$ as conditioning variable and $T_*=Q^{80}\Gamma'$.
+Indeed the distance divided by $\ell$ is at most $T_*$ in
+expectation, the sum of the two conditional deficits divided
+by $\ell$ is at most $Q^2T_*$, and the public digit deficit
+is at most $\gamma\le T_*$. These are all the bounds used
+from that point through \eqref{eq:coarse}.
+The expected number of unequal first-component labels is at
+most $Q^{12}T_*$. The proof of \eqref{eq:one-flag} gives the
+bound $\gamma$ for declaration errors, and the identifier deficit
+is at most $\gamma$. Section~\ref{sec:close} now gives
+\[
+ \E\sum_v r(F_v)\le n\omega+5lQ^{12}T_*+(21L+1)\gamma
+             \le n\omega+Q^{95}\Gamma'.
+\]
+Since $\lambda\le 2Q^{-129}$, this proves \eqref{eq:upper-sum}.
+
+The weighted first entropy bounds the smaller of the two
+mutual informations. Also $H(O_2)\le H(G,H)+nb_0$. For
+attainment use the code of Section~\ref{sec:one-code} omitting
+the two deleted arrays. The extra first receiver recovers $X$
+by the fixed permutation from $Y$. Thus both projections carry
+the full first message. The second receiver still knows the
+reordering of the selected lists and the subgroups for the
+cyclic pads. This gives the same zero-error limit.
+\end{proof}
+
+\subsection{Distributing channel uses in one direction}\label{sec:distribute}
+
+Write the last output in Lemma~\ref{lem:upper-sum} as $(U,W')$,
+where $U=(G,H)$ depends only on the second input and $W'$ is
+everything else. Here $U$ is a new name, unrelated to the deleted
+audit array. Write $d_1,d_2$ for the respective alphabet sizes,
+so that $\log d_2=b_0$. Fix a distinguished zero letter in each.
+Both sizes are at least two. For $q\ge3$ define
+\[
+ h_q=h(1/q),\quad
+ f_d(x)=h(x)+x\log(d-1),\quad
+ F_d=f_d(1/(q-1)),\quad
+ K'=2+\lceil\log d_1\rceil+\lceil\log d_2\rceil .
+\]
+A letter in a $d$-element alphabet, nonzero with probability
+$x$, has entropy at most $f_d(x)$. Its tangent bound at
+$1/(q-1)$ has slope
+\[
+    L_d=\log((q-2)(d-1))\ge0,\qquad
+       L_{d_1}+L_{d_2}\le K'\log(q-1).
+\]
+
+\begin{lemma}\label{lem:divide}
+For $m\ge1$, set $t=2+mK'$. There is a two-sender table with
+$2q$ first receivers and $q$ second receivers, with interference
+only from the first sender to the second group, and sum capacity
+\begin{equation}\label{eq:division}
+ \frac{m}{q}\big[C_*+(q-1)(F_{d_1}+F_{d_2})\big]+(t+1)h_q
+\end{equation}
+simultaneously for all three criteria.
+\end{lemma}
+\begin{proof}
+Group $m$ uses of the table of Lemma~\ref{lem:upper-sum}.
+Each sender supplies its grouped input and a selector $S_i\in[q]$.
+Write $B_r=\one_{S_1=r}$. The two first receivers at $r$ see
+$B_r$ and, when it is one, their respective grouped projections,
+with a blank otherwise.
+
+In each of the $m$ positions the second sender supplies two
+additional letters. One is nonzero in the alphabet of $U$, the
+other nonzero in that of $W'$. Each comes with its own address
+in $[q]\setminus\{S_2\}$. In the list of $q$ copies of a letter,
+put it at its address and use zeros everywhere else.
+The second receiver at $r$ sees the following.
+\begin{enumerate}
+\item Its public list $U_r$ uses the original $U$ if $S_2=r$,
+and the addressed copy for $U$ otherwise.
+\item If $S_1=r$, its other list $W'_r$ is the original
+transition for $W'$, using $U_r$ as the public fields of the
+second input and keeping all its other fields. This is a legal
+letter even if $S_2\ne r$. If $S_1\ne r$, use the addressed
+copy for $W'$.
+\item Give the second sender $t+1$ further symbols $D_0,\ldots,D_t$
+in $[q]$. Output the bits
+\[
+ \one_{D_0=r}\oplus B_r,\qquad
+ \one_{D_u=r}\one_{S_1=S_2}\quad(1\le u\le t).
+\]
+\end{enumerate}
+In particular the second receiver is given neither selector
+as a separate output. The first of the extra bits lets one
+recover $B_r$ \emph{given the second input}. This will cancel
+the entropy of $B_r$ at the first receivers.
+
+For the lower bound choose $q$ successive intervals of equal
+length, with both selectors equal to the interval number.
+Repeat the same pair of grouped zero-error messages in every
+interval. For each of the two addressed letters, choose an
+address uniformly among the $q-1$ inactive receivers and a
+uniform nonzero value. Each inactive receiver then has output
+entropy $F_d$. For each position of the group use a conditional
+type code over the entire block, repeating the chosen type in
+each interval. By the packing proof of Theorem~\ref{thm:graph}
+this gives a common zero-error message of rate tending to
+$(q-1)F_d/q$ at every second receiver, using just the inactive
+intervals. The last $t+1$ symbols each carry a further common
+message at rate approaching $h_q$, using uniform types and
+Corollary~\ref{cor:counts}. The complement in the first bit is
+known from the schedule. The components can use independent
+messages and common lengths by repetition. This attains
+\eqref{eq:division} in the limit.
+
+For the upper bound take independent block inputs $P_1,P_2$
+of length $n$, allowing arbitrary dependence within each input.
+Write $B_r$ also for its word and $I_r$ for the set of its
+ones. Subscripts $I_r,\bar I_r$ restrict grouped words to
+these times and their complement. Let $J_r$ denote the word
+of $t+1$ extra bits. Weight the two first mutual informations
+at $r$ by $1-\theta,\theta$ as in Lemma~\ref{lem:upper-sum}
+and write $\mathcal I_{1r}$ for their weighted mean.
+Then
+\begin{align*}
+ \mathcal I_{1r}
+  &= H(B_r)+\overline H(L_{I_r}\mid B_r),\\
+ \mathcal I_{2r}
+  &\le H(U_r)+H(W'_r)+H(J_r)
+        -H(B_r)-H((W'_r)_{I_r}\mid P_2,B_r).
+\end{align*}
+Indeed $B_r$ is determined by $J_r,P_2$, and independent of $P_2$.
+Also $U_r$ is a function of $P_2$ alone. Thus
+\[
+ H(U_r)=H(U_r\mid B_r)
+       \le H((U_r)_{I_r}\mid B_r)+H((U_r)_{\bar I_r}\mid B_r).
+\]
+For each fixed $B_r$ the two inputs restricted to $I_r$
+are independent, also after substituting the public fields $U_r$.
+Conditioning on $P_2$ in the last negative term gives exactly
+the conditional output entropy for this second input on $I_r$.
+The rest of $P_2$ is irrelevant by independence. Apply
+\eqref{eq:upper-sum} to the $m|I_r|$ letters, then average
+over $B_r$. We obtain
+\begin{align}
+ \mathcal I_{1r}+\mathcal I_{2r}
+ &\le m(C_*-b_0)\E|I_r|
+        +H((U_r)_{\bar I_r}\mid B_r)+H(W'_r)+H(J_r).
+ \label{eq:split}
+\end{align}
+
+At time $v$ put $\delta_v=\Pr(S_{1v}\ne S_{2v})$ and
+choose a most probable value $s_v$ of $S_{1v}$. By independence
+$\Pr(S_{1v}\ne s_v)\le\delta_v$. Set $\Delta=\sum_v\delta_v$.
+We bound the last three entropies summed over $r$.
+\begin{itemize}
+\item For each time and each of the $m$ positions, among the
+$q-1$ inactive public letters at most one addressed letter is
+nonzero, with at most one additional nonzero on disagreement.
+Apply subadditivity conditionally on $B_r$, then the tangent to
+$f_{d_1}$ at $1/(q-1)$. The weights of the inactive events
+sum to $q-1$, and the weighted nonzero probabilities sum to at most
+$1+\delta_v$. This gives
+\[
+ \sum_r H((U_r)_{\bar I_r}\mid B_r)
+      \le mn(q-1)F_{d_1}+m L_{d_1}\Delta .
+\]
+\item For the other list pay $\log d_2=b_0$ per position at the
+fixed index $s_v$. Among the other $q-1$ copies, at most one
+addressed letter and, if $S_{1v}\ne s_v$, one active letter
+can be nonzero. The same tangent argument now gives
+\[
+ \sum_r H(W'_r)\le mnb_0+mn(q-1)F_{d_2}+m L_{d_2}\Delta.
+\]
+Here the index omitted from the tangent bound is fixed from the
+law, so this is an unconditional entropy estimate.
+\item Complement the first extra bit at index $s_v$, an invertible
+operation. The number of ones across the $q$ copies of this bit
+is at most $1+2\one_{S_{1v}\ne s_v}$. For each remaining bit
+the number is $\one_{S_{1v}=S_{2v}}$. The tangent to $h$ at
+$1/q$ gives
+\[
+ \sum_r H(J_r)\le qn(t+1)h_q+(2-t)\log(q-1)\Delta .
+\]
+\end{itemize}
+Since $\sum_r |I_r|=n$ and
+$m(L_{d_1}+L_{d_2})\le(t-2)\log(q-1)$, summing
+\eqref{eq:split} and dividing by $qn$ gives
+\eqref{eq:division} as an upper bound by
+Proposition~\ref{prop:block}. Each minimum is at most the
+weighted average used here.
+\end{proof}
+
+\subsection{Choosing the parameters}
+\begin{proof}[Proof of Theorem~\ref{thm:absolute}]
+First we bound the size of the rates in the preceding construction.
+We then use the free parameter $m$ to locate the target.
+
+\paragraph{Polynomial dependence on the description length.}
+The following argument parallels the uniform size estimates for
+convex profiles in \cite{localprofile,sumprofile}.
+In \eqref{eq:affine} we can arrange that $\beta_i$ and
+$1/\alpha_i$ are polynomially bounded in $b+1$, where $b$ is
+the length of the program description $i$. This concerns rates
+and the inverse scale. The table itself can be much larger.
+Here are details.
+
+Use the universal language in the proof of Lemma~\ref{lem:grid}.
+A fixed program generates the short list for the combined input,
+substituting the bits of the program description by constants.
+Use two tracks of its initial tape, one with the usual $\ell$
+marks and one with the $b$ literal bits followed by blanks.
+Reserve time and space also for the self-delimiting encoding
+of this second track. At
+time zero check a head field $\min(x,b)$ by initialization at
+$x=0$ and saturated increment along $R$. The lookup of the
+appropriate literal is then a local condition on the field.
+The same induction on each transported grid outside $D$ verifies
+this initialization. A fixed interpreter can generate the list,
+store it and issue the tests with the same bounded instruction
+set for all descriptions. In particular, no instruction
+branches on any model variable.
+
+The universal polynomial bound permits
+$T(\ell)=c_b(\ell+1)^a$ with fixed $a$ and $c_b$ polynomial
+in $b+1$. The number of grid ports, registers, tracks and
+inspected paths is bounded independently of $b$. The alphabet
+has polynomial size. In fact only a bounded number of fields
+have to store values up to $c_b$ or $b$, and the unary digit
+comparisons have a fixed number of carry cases. The leading
+components are compared at the head. Thus $A_0,B_0$ can be
+fixed uniformly. The geometric sums defining the space
+constant $K$ and penalty in Section~\ref{sec:prefix} are
+polynomially bounded in $b+1$ by their fixed degrees in $T$.
+
+Replace the $K$ space permutations by one permutation. Give
+primary heads label zero and all other vertices a label in
+$[K]$. Require the permutation to send each label $j<K$ to
+label $j+1$. By injectivity the number at label $j$ is at
+least $H-je$, since each step loses at most $e$ starting
+points. Thus
+\[
+      (K+1)H\le |\Omega|+K(K+1)e/2 .
+\]
+The estimate for $2yH$ incurs at most $Ke$ more error.
+Increase the penalty parenthesis by $K$ before choosing $L$.
+In the attaining models use disjoint cycles visiting each
+label once. All of \eqref{eq:affine} still holds with these
+constants.
+
+Combine all the local conditions into a single lookup on
+the fixed neighbourhood. The number and lengths of the
+query words and the number of generators are bounded uniformly.
+The score denominator is $L+3$, with $L$ here the penalty.
+Each table label of Section~\ref{sec:channel} stores a bounded
+number of triples over a polynomial alphabet. Thus $h$ can
+be chosen polynomially bounded, and so can $q$ and the constants
+of the recovery estimate. With the indicated least power of two
+for $M$, both $C_0$ and $M$ are polynomially bounded. Since
+$\log(1+1/M)\ge1/(M+1)$ this proves the two bounds on
+\eqref{eq:affine}. The same conclusion holds for the transfer
+of Section~\ref{sec:one}, since $|\mathcal G|,Q,\ell,M$ and
+all the log alphabet sizes there are polynomially bounded too.
+
+Use the two projections above with the local score built for
+description $i$. In particular $C_*=\beta_i+\alpha_i y_i$
+with the reduced alphabets. The integer $K'$ and the logarithms
+of the two alphabet sizes in Lemma~\ref{lem:divide} have the same
+polynomial bounds. Compute ceilings of logarithms by comparing
+integers with powers of two.
+
+\paragraph{Choosing the scale.}
+Fix a finite positive left c.e.\ real $z$. For an integer $B\ge2$
+write $q=2^B$ and $D=\lfloor qz\rfloor$. Apply the specialization
+of Theorem~\ref{thm:range} with additional literals $B,D$ and
+the given index for $z$. The program with its own description
+$i$ computes the coefficients above and sets
+\[
+ b_i=\beta_i+(q-1)(F_{d_1}+F_{d_2})+K' qh_q,\qquad c=3qh_q .
+\]
+It searches by strict dovetailing for a positive integer $m$ with
+\[
+             mb_i+c<D,\qquad m(b_i+\alpha_i)+c>D+1 .
+\]
+On finding it the program enumerates
+$(qz-c-mb_i)/(m\alpha_i)$ from below.
+
+Fix a standard encoding in which specialization stores the
+program and its parameters with a fixed interpreter. For fixed
+$z$ the description length is polynomial in $B+1$, since the two
+variable literals together take $O_z(B+1)$ bits. As $qh_q\le B+2$
+and $(q-1)F_d\le B+2+\log d$, the numbers
+$b_i,c,\alpha_i,1/\alpha_i$ are polynomially bounded in $B+1$.
+The interval for $m$ has length
+\[
+        \frac{(D-c)\alpha_i-b_i}{b_i(b_i+\alpha_i)},
+\]
+which tends to infinity since $D$ grows exponentially.
+Thus for sufficiently large $B$ the search succeeds. The
+enumerated real lies strictly between zero and one.
+Substitution into \eqref{eq:division} gives exactly $z$. Both
+senders carry positive rates, by the full first projection and
+the additional indicator messages of the second sender.
+
+\paragraph{Effectivity.}
+
+The constant table realizes zero. The converse is
+Theorem~\ref{thm:range}. The dyadic prefix above was chosen
+nonuniformly. For the stronger impossibility with positive
+targets see Proposition~\ref{prop:factor} below. Positivity of sum capacity is decidable
+for finite deterministic tables. If no sender is viable, the
+guessing bound in Section~\ref{sec:graph} forces every rate
+to vanish. A viable sender can send a bit without error by
+using one time per intended receiver, with other inputs fixed
+as witnesses to that receiver's direct dependence at its
+assigned time. A uniform exact construction would therefore
+decide whether a left c.e.\ real is positive, contradicting
+the halting problem.
+\end{proof}
+
+For any prescribed number of senders $s>2$ and $z>0$, one
+can also arrange positive rates for all of them. Choose $j$
+so large that $(s-2)h(1/j)<z$ and apply the theorem to the
+positive left c.e.\ real $z-(s-2)h(1/j)$. Give each additional
+sender a separate symbol in $[j]$ and $j$ receivers seeing the
+individual indicators. Each contributes $h(1/j)$ by
+Proposition~\ref{prop:one} and Corollary~\ref{cor:counts}.
+The components are independent and the zero-error codes can
+use common block lengths by repetition.
+
+\begin{proposition}\label{prop:factor}
+For $s$ senders the sum capacity under any of the three criteria
+admits a uniform factor $s$ bound by a computable number.
+There is no uniform exact realization from indices of positive
+left c.e.\ targets in $[1/(s+1),1]$ with at most $s$ senders.
+\end{proposition}
+\begin{proof}
+Write $S_i$ for the tuple of all inputs other than that of $i$.
+Compute the one-sender quantity with a fixed schedule of the others,
+\[
+ U_i=\max_{P_{S_i},P_{X_i\mid S_i}}\min_{j\in G_i}H(Y_j\mid S_i).
+\]
+The type argument and modulus of Theorem~\ref{thm:graph} apply.
+Each $U_i$ alone can be attained as a zero-error limit. For an
+upper bound on the $i$th rate disclose the other input words to
+its receivers. They are independent of message $i$, so conditioning
+on them, applying subadditivity and averaging the time marginals
+as in Theorem~\ref{thm:graph} gives the same $U_i$. Hence
+\[
+                  \max_i U_i\le C\le\sum_i U_i\le s\max_i U_i .
+\]
+A program can start at $1/(s+1)$ and jump to one if a given
+machine halts. For the two possibilities the computable maximum
+is at most $1/(s+1)$ or at least $1/s$, respectively. The
+putative procedure would distinguish them.
+\end{proof}
+
+\paragraph{Receiver counts.}
+Even the number of receivers cannot be bounded in an exact
+realization of all positive targets. A viable sender with $g$
+receivers gives a rate at least $1/g$ by the witness schedule
+above. If these receivers see only that sender and $g\ge2$,
+the sharp lower bound is $h(1/g)$. Take an inclusion-minimal
+subset of input letters on which every output is nonconstant.
+If there are at least three letters, deletion of each letter
+makes some output constant, with distinct outputs witnessing
+different deletions. Thus there are at most $g$ letters, also
+true for a two-letter subset. Under the uniform law on them
+each output has entropy at least $h(1/g)$, by merging all but
+one output value. The $g$ individual indicators on $[g]$
+achieve equality.

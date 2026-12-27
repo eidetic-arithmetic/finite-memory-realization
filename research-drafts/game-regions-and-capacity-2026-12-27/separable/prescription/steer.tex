@@ -1,0 +1,253 @@
+\section{Stronger alphabet bounds by steering}\label{s:steer}
+
+Let $c$ be the classical value, the maximum score for deterministic
+local answers, and $k_A,k_B$ the answer counts. Shared randomness
+cannot increase $c$. In this section all rewards lie in $[0,1]$.
+
+\begin{theorem}\label{t:trial}
+For arbitrary joint laws,
+\[
+                     v^2(1+u)\le (k_A+k_B)c u .
+\]
+In particular a game with at most $k$ answers per side and
+$u/v=\epsilon$, $v>0$, needs $k\ge(1+u)/(2\epsilon^2)$.
+\end{theorem}
+\begin{proof}
+Use a maximizing commuting projective table. Write $X_{xa},Y_{yb}$
+for the unit directions obtained by applying the two sets of
+projections to the state, omitting zero vectors. Within a question
+these directions are orthonormal. Suppressing $x,y$, put
+\[
+ \rho_{ab}=\ip{X_a}{Y_b},\qquad
+ S=\sum_{a,b}|\rho_{ab}|^2,\qquad
+ T=\sum_{a,b}R_{ab}|\rho_{ab}|^2,
+\]
+where $R$ is the reward matrix on that question pair. Let
+$p_a,q_b$ be the commuting marginals. By Cauchy--Schwarz on
+all questions and answers,
+\[
+         v^2=\left(\E\sum R_{ab}\sqrt{p_a q_b}\,
+                                  \rho_{ab}\right)^2
+           \le \left(\E\sum R_{ab}p_a q_b\right)\E T
+           \le c\,\E T.
+\]
+The two independent marginals give a classical strategy.
+
+On the $D$-dimensional span of all directions use a maximally
+entangled vector. Each player measures the indicated partial
+orthonormal basis, conjugating on the second side and abstaining
+on the remaining space. If the list lengths are $n,m$, the
+participation probabilities are $n/D,m/D$ and joint answer cell
+probabilities $|\rho_{ab}|^2/D$. Use independent trials as in
+Theorem~\ref{t:price}, each player taking their first answer.
+Counting only simultaneous answers on the first active trial
+and letting the finite cutoff increase gives
+\[
+          u\ge\E\frac{T}{n+m-S}
+             \ge \E\frac{T}{k_A+k_B-T}
+             \ge\frac{\E T}{k_A+k_B-\E T}.
+\]
+The denominators are positive by $T\le S\le\min(n,m)$.
+The last inequality uses convexity. Combining proves the claim.
+The dimension here can grow with the question count and cutoff.
+Theorem~\ref{t:round} has the separate advantage of dimension
+at most $k$.
+\end{proof}
+
+\subsection{Independent questions and perfect commuting play}
+
+For a deterministic predicate, call two lists of projective
+partitions $A_{xa},B_{yb}$ on one nonzero Hilbert space
+a \emph{projective support} if
+\[
+          A_{xa}B_{yb}=0
+    \quad\text{at every forbidden pair on supported questions}.
+\]
+There is no cross commutation requirement in this definition.
+A perfect tracial strategy gives this property by taking a
+faithful trace and using $\tau(A B)=\|A B\|_2^2$ for projections.
+
+\begin{theorem}\label{t:steer}
+For product laws and a deterministic predicate the following
+bounds hold.
+\begin{enumerate}
+\item If $v=1$, then $1\le\sqrt{k_A k_B}\, c u$.
+\item If there is a projective support, then
+$1\le\sqrt{k_A k_B}\,c^{3/2}u$.
+\item If the same list is used on both sides of a projective
+support, with identical laws and $k$ answers, then
+\[
+                       1\le k c^2 u.
+\]
+In particular every synchronous predicate with i.i.d.\ questions
+and $v=1$ requires $k\ge u^{-3}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Remove questions of zero marginal probability. Let $X_{xa}$
+be unit directions in the ranges of Alice's answering projections,
+omitting some outcomes if desired. Suppose they are killed by
+all of Bob's forbidden projections at the respective questions
+and answers. Define
+\[
+         F_x=\sum_a X_{xa}X_{xa}^*,\quad F=\E_x F_x,\qquad
+              d_A=\operatorname{Tr} F .
+\]
+Here $\operatorname{Tr}$ is the unnormalized finite-rank trace.
+The key estimate is
+\begin{equation}\label{eq:F}
+                     \operatorname{Tr}F^2\le u d_A .
+\end{equation}
+Indeed, in $\cH\otimes\overline{\cH}$ take the vectorization
+of $F_x$, a sum of orthogonal $X_{xa}\otimes\overline{X_{xa}}$.
+Each summand is in the winning space of
+$A_{xa}\otimes\overline{B_{yb}}$ summed over accepted pairs.
+If $\Pi_{xy}$ denotes that winning projection and $w$ is a
+unit vector, then
+\[
+ |\ip{w}{\operatorname{vec}F}|^2
+   =|\E_{x,y}\ip{\Pi_{xy}w}{\operatorname{vec}F_x}|^2
+            \le\E_{x,y}\|\Pi_{xy}w\|^2\,d_A\le u d_A .
+\]
+For the last bound, approximate by unit vectors supported on
+finite local subspaces and compress the PVMs to POVMs there.
+Take the supremum over $w$. The same argument gives
+$\operatorname{Tr}H^2\le u d_B$ for the analogous average of
+Bob's frame projections $H$. These separate inequalities even
+work for a joint law using the respective marginals.
+
+In all three cases take the directions of $A_{xa}\xi,B_{yb}\xi$
+for a common unit vector $\xi$, deleting zeros. Write $p_a,q_b$
+for the squared norms. When the forbidden pairs have zero
+cross inner products, completeness of the partitions gives
+\[
+                 \sum_{\mathrm{win}}\sqrt{p_a q_b}\,
+                              \ip{X_{xa}}{Y_{yb}}=1.
+\]
+The summands need not be positive. Cauchy--Schwarz, the
+independent marginal strategy, and independence of the questions
+give
+\begin{equation}\label{eq:cross}
+  1\le c\operatorname{Tr}(FH)
+     \le c\sqrt{\operatorname{Tr}F^2\operatorname{Tr}H^2}
+     \le c u \sqrt{d_A d_B}.
+\end{equation}
+Indeed the sum of the squared absolute inner products over
+all outcomes, averaged over the product law, is
+$\operatorname{Tr}(FH)$.
+
+In the first case use the maximizing commuting strategy and
+its unit vector. On every forbidden pair $A_{xa}B_{yb}\xi=0$
+by perfection and commutation. Thus the directional hypotheses
+hold and $d_A\le k_A,d_B\le k_B$ suffice. In the second case
+operator zero products permit \emph{any} $\xi$. There is a
+nonzero $A_{x_0 a_0}$ with
+\[
+       \E_y\#\{b:B_{yb} A_{x_0 a_0}\ne0\}\le k_B c .
+\]
+To see this, use one nonzero answer per question on Alice's
+side and uniform answers on Bob's. Take $\xi$ in the range of
+this projection. Then $d_B\le k_B c$. In the third case the
+same choice gives $d_A=d_B\le k c$.
+
+Finally, with synchrony and full product support on the remaining
+questions, a perfect commuting strategy satisfies
+$A_{xa}\xi=B_{xa}\xi$ for all $x,a$. Move a letter on the left
+of a word expectation to the other side by this equality,
+cross commutation, and the equality once again. This gives
+a tracial state on the algebra of Alice's letters. Its same-list
+pair probabilities are the original ones. In the trace GNS
+representation the trace becomes faithful on the generated
+von Neumann algebra, since the commuting right orbit is dense.
+We obtain the required common projective support.
+\end{proof}
+
+The use of operator zero products in the second and third
+statements is essential to the choice of a new vector in
+this proof. The first statement requires the zeros only on
+the given state. For an arbitrary joint law bounded above
+by $L$ times the product of its marginals, the first statement
+holds with an extra factor $L$ on the right. Indeed after
+Cauchy--Schwarz extend the squared-overlap sum from the
+supported pairs to the product law, losing at most this factor.
+
+
+\subsection{A restriction on classical play alone}
+
+\begin{theorem}\label{t:classical}
+Under the common-list assumptions of Theorem~\ref{t:steer}(3),
+\[
+                        c\ge k^{-2/5}.
+\]
+In particular this holds for a synchronous i.i.d.\ game of
+commuting value one.
+\end{theorem}
+
+\begin{proof}
+Write $P_i$ for an answer projection, indexing by the question
+and the answer together. Call $i,j$ adjacent if $P_iP_j\ne0$.
+Every adjacent pair is accepted. Let $N_x(i)$ be the set of
+answers at $x$ adjacent to $i$. Choose $P_i\ne0$ with
+\[
+           d=\E_x d_x\le kc,\qquad d_x=|N_x(i)|,
+\]
+as in the preceding proof. Fix a unit vector $\xi$ in its range.
+Draw question $y$ and then an answer $j$ at $y$ with probability
+$s_j=\|P_j\xi\|^2$ conditionally on $y$. Use $\E_j$ for this
+whole draw and keep only positive probabilities.
+
+For such $j$ put
+\[
+ \begin{split}
+ S_x(j)&=N_x(i)\cap N_x(j),\quad n_x(j)=|S_x(j)|,\qquad
+ R_x(j)=\sum_{a\in S_x(j)}P_{xa},\\
+ A_j&=\E_x\,n_x(j)/d_x,\qquad
+ B_j=\E_x\,\|R_x(j)\xi\|^2 .
+ \end{split}
+\]
+Inserting the partition at $x$ in $P_j\xi=P_jP_i\xi$ gives
+$P_j R_x(j)\xi=P_j\xi$. In particular $n_x(j)>0$. We have
+\begin{equation}\label{eq:three-averages}
+ \E_j A_j\le c,\qquad
+ \E_j d_y=d,\qquad
+ \E_j\frac{B_j}{s_j d_y}\le c .
+\end{equation}
+For the first bound use independent answers uniform in
+$N_x(i)$ and distributed as $j$ on the two sides. For the
+last one cancel $s_j$. The sum is at most the adjacency
+probability when the first player answers by $\|P_{xa}\xi\|^2$
+and the second uniformly in $N_y(i)$, since $s_j>0$ implies
+$j\in N_y(i)$.
+
+Fix $j$ and suppress it in $R_x,S_x,n_x$. We claim
+\begin{equation}\label{eq:neighbour}
+        T=\E_x R_x/\sqrt{n_x}
+        \quad\Longrightarrow\quad T^2\le c\,\E_x R_x .
+\end{equation}
+For every question $z$ and vector $\eta$,
+\[
+ \|P_{zb}T\eta\|^2\le
+ \left(\E_x\frac{|S_x\cap N_x((z,b))|}{n_x}\right)
+ \left(\E_x\sum_{a\in S_x}\|P_{zb}P_{xa}\eta\|^2\right).
+\]
+This is Cauchy--Schwarz after deleting the zero products.
+Bound the first factor by its maximum over $b$, sum over
+$b$, then average over $z$. The second factors sum to
+$\E_x\ip{R_x\eta}{\eta}$, independent of $z$. The averaged
+maximum is at most $c$, by playing uniformly from $S_x$ and
+using a best response for adjacency at $z$. This proves
+\eqref{eq:neighbour}.
+
+Write $h_j=\E_x n_x^{-1/2}$. Thus
+\[
+ h_j^2 s_j=\|P_jT\xi\|^2\le c B_j,\qquad
+                   1\le h_j^2 A_j d .
+\]
+The second bound is H\"older applied to the fourth roots
+of $n_x^{-1/2},n_x^{-1/2},n_x/d_x,d_x$, whose product is
+one. Hence $1\le cd A_j d_y B_j/(s_j d_y)$. Take cube roots,
+average over $j$ and apply H\"older with
+\eqref{eq:three-averages}. Cubing back gives
+$1\le c^3 d^2\le k^2 c^5$.
+\end{proof}

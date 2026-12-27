@@ -1,0 +1,1592 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.97in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,allcolors=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\E}{\mathbb E}
+\newcommand{\aff}{\operatorname{aff}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\dis}{\operatorname{dis}}
+\newcommand{\tr}{\tau}
+\newcommand{\ph}{\varphi}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\VV}{\mathcal V}
+\hypersetup{pdftitle={One strategy for a vector of payoffs},pdfauthor={Jason Gray and Nick Etz mathematics programme}}
+\setlength{\emergencystretch}{2em}
+\title{One strategy for a vector of payoffs\\
+\large An audit of the four-region theorem and sharp answer bounds}
+\author{Jason Gray and Nick Etz mathematics programme}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We reconstruct the four-region theorem and verify its unrestricted
+vector conclusion, including contact with outer faces. With two
+answers, payments in the nonsignalling image and full question
+support, a strict enlargement reduces to one XOR game. With
+synchronous outer witnesses we determine the three-answer threshold
+for intervals, bound the general interval minimum to within one
+answer and obtain exact minima for families of simplexes. A
+square-root bound at exposed faces also restricts signed binary
+games.
+\end{abstract}
+
+\section{The assertion under review}\label{s:verdict}
+
+The reference revision is \texttt{8ebcc63cea}. The primary texts are
+\path{four-regions.tex} (Four), \path{payoff-regions.tex} (Three) and
+\path{joint-prefix.tex} (Joint). Local paths are relative to this paper.
+Tensor means the \emph{closure} of finite-dimensional tables.
+A point in that model can require a limit. Local players have shared
+randomness. Commuting play permits arbitrary Hilbert spaces and
+commutation across players. The fourth model allows all nonsignalling
+tables. Synchrony means agreement with probability one on every
+identical question pair. The source texts and their arithmetic
+and square-score dependencies were rechecked through
+\texttt{cd27d630a4}.
+
+\begin{theorem}[Four, Theorem 1.1]\label{t:inverse}
+For nonempty compact convex sets $P\subseteq K\subseteq L\subseteq N$
+there is a finite two-player game with rational question law and rational
+vector payments whose four images, in the above order, are exactly
+these sets if and only if
+\begin{enumerate}
+\item $P,N$ are rational polytopes with $\aff P=\aff N$,
+\item $K$ has a computably enumerable dense set of rational points,
+\item the complement of $L$ in a rational bounding box is effectively open.
+\end{enumerate}
+One can take independent uniform questions from the same list, common
+answers, a symmetric deterministic table paying vertices of $N$, and
+synchronous witnesses for every point in every model. In rational
+coordinates on the common hull, for $C=P,K,L$ one has
+\begin{equation}\label{e:margin}
+ h_C(\theta)-\theta\cdot f[p]\ \ge\ \gamma\dis(p),\qquad
+ \|\theta\|_1=1,\qquad
+ \dis(p)=\sum_x\Pr_p(a\ne b\mid x,x)
+\end{equation}
+for every table in the respective model, with one $\gamma>0$.
+Here $h_C$ is the support function and $f[p]$ the expected vector.
+\end{theorem}
+
+The quantifiers are $\exists f\,\forall C\,\forall v\in C\,\exists p$
+with $f[p]=v$ and, for that same $f$, the bound for \emph{all}
+$p,\theta$ in the first three models. Different points can have
+different witnesses. Taking the maximizer separately in each coordinate
+would give a box of bounds. Requiring a test to have zero loss would
+replace a whole image by a section.
+
+\paragraph{Necessary conditions.}
+The local and nonsignalling polytopes are rational. With default
+answers fixed, a single change to a deterministic strategy supplies
+one marginal direction. A change on each side, less the two single
+changes plus the default table, supplies one nondefault joint entry
+with zero marginals. This gives an affine basis for the whole
+nonsignalling space. Applying the payoff map proves equality of the
+affine hulls, even when some question pairs are unused.
+
+At fixed finite dimensions, membership of a rational vector is a
+real closed field question in state and measurement entries. The
+union over dimensions is convex by direct sums. It contains the
+relative interior of its closure, since one can perturb the vertices
+of a small enclosing simplex to this dense union. Enumerate accepted
+rational vectors, dovetailing dimensions. Rationality of the hull
+makes them dense, including by approximation at the boundary. This
+does not claim finite attainment of each rational boundary point.
+
+For commuting play dilate to projections on separate ancillas using
+the column with entries $\sqrt{M_a}$ and its unitary completion in
+the local matrix algebra. Truncate word moments through length $2s$,
+with positive moment matrix through $s$, normalization, unit bounds,
+adjoints, partition and projection relations, and cross commutations
+in all admissible contexts. Compactness and a diagonal subsequence
+give a single full moment sequence for a point in all projected
+images. In its cyclic representation left multiplication by a
+projection is contractive by orthogonal splitting. Thus the limit is
+a commuting strategy. Enumerate relatively open rational boxes whose
+relative closures miss some finite image, using real quantifier
+elimination. These cover exactly the complement. Convexity in each
+model follows by mixing.
+
+\section{What two answers can do}\label{s:binary}
+
+Here each payment belongs to $N$ on every used cell. This hypothesis
+is automatic for the vertex implementation of Theorem~\ref{t:inverse}.
+It has content for signed Bell scores.
+
+\begin{theorem}[Binary reduction]\label{t:xor}
+Suppose both players have two answers and every pair in $X\times Y$
+has positive probability. Either $P=N$, or $N$ is a segment and,
+after normalizing it to $[0,1]$, there are nonempty subsets
+$U\subseteq X,V\subseteq Y$ and an XOR predicate on $U\times V$
+such that
+\[
+ P=[w e_{\rm loc},1-w e_{\rm loc}],\qquad
+ K=L=[w e_{\rm q},1-w e_{\rm q}].
+\]
+Here $w$ is the probability of this rectangle and $e_{\rm loc},e_{\rm q}$
+are the minimum local and vector-strategy losses for the conditional
+XOR game. Both are positive. For rational data all endpoints are
+algebraic. With common questions the strict case cannot satisfy
+\eqref{e:margin} even just for the two local extrema. With synchronous
+witnesses for $N$, the strict case is impossible even without the margin.
+\end{theorem}
+
+\begin{proof}
+For each vertex choose a nonsignalling witness. Every supported answer
+pair must pay exactly that vertex, by extremality and full question
+support. Supports for distinct vertices are disjoint at each pair.
+
+Take a vertex $v\notin P$. Call a question variable for a witness
+if both marginal probabilities are positive. Let $U,V$ be the
+variable questions for $v$. Both are nonempty, since a table with
+deterministic answers on one side is local. On $U\times V$ the
+support projects onto both binary alphabets and hence contains a
+permutation. If another vertex has a deterministic local witness
+with bits $c_x,d_y$, this permutation must avoid $(c_x,d_y)$
+and thus have parity $1\oplus c_x\oplus d_y$. Use $1-c_x,d_y$
+on the rectangle and the deterministic bits of the $v$ witness
+elsewhere on the individual question lists. On either strip with
+only one variable question both choices occur against the fixed bit.
+This gives a deterministic $v$ strategy, a contradiction. Thus
+\emph{every} vertex is outside $P$.
+
+Take a second witness with variable sets $U',V'$. At $x\in U,y\in V'$
+the first support meets both rows, the second both columns. Disjointness
+forces two complementary permutations. Indeed each has size two,
+and if the first used only one column the second could not meet it.
+Thus $U\subseteq U'$ and $V'\subseteq V$. Exchange the roles to
+obtain equality. No cell on that rectangle remains for a third vertex.
+The two colours there are opposite XOR tests. Off the rectangle
+the fixed questions of each witness can be answered as indicated
+to secure its endpoint, independently of all choices on the rectangle.
+Restrict any strategy to the rectangle and extend any such strategy
+by these constants. Flipping one side interchanges XOR successes
+and failures, proving the interval formulas.
+
+Projective signs on a vector state give real unit vectors by taking
+the real part of their Gram matrix. Conversely represent a real unit
+vector by the corresponding linear combination of anticommuting
+Hermitian Clifford signs with normalized trace inner products
+$\delta_{ij}$, for instance $Z^{\otimes(j-1)}\otimes X\otimes I$
+with identities to a common length. Use transposes on the second
+side of a maximally entangled state. The vector optimum is a compact
+semialgebraic optimization for rational data. A perfect vector
+assignment makes all signed edges equalities of unit vectors, yielding
+a deterministic assignment by propagating a sign in each component.
+This is excluded by $v\notin P$.
+
+For common questions, if $U\ne V$, flipping both players' bits on
+their variable sets preserves local optimality and changes agreement
+at a question in the symmetric difference. If $U=V$, flip just one
+side on the rectangle and choose the outside constants for the other
+extremum. A synchronous optimizer then gives a nonsynchronous
+optimizer at the opposite price. Finally, for synchronous outer
+witnesses each question needs a distinct diagonal answer for
+each vertex. Two vertices consume both answers, forcing both
+witnesses to be deterministic.
+\end{proof}
+
+For example the CHSH rule $a\oplus b=xy$ on uniform bits gives
+$P=[1/4,3/4]$, $K=L=[(2-\sqrt2)/4,(2+\sqrt2)/4]$, $N=[0,1]$.
+The vector bias is at most
+$(\|v_0+v_1\|+\|v_0-v_1\|)/4\le1/\sqrt2$, attained for orthogonal
+$v_0,v_1$. Multiply the four required signs for the classical bound.
+
+\section{Checking the common arithmetic experiment}\label{s:joint}
+
+Here and below a lower set is given by an enumeration dense in it,
+and an upper set by open negative information. Use rational points
+for the linear problem. Computable points suffice when the tests
+use strict inequalities. We give the dependencies explicitly to
+distinguish the imported compression and trace results from the
+estimates being audited.
+
+\subsection{The two kinds of prefixes}
+
+Fix routines, dimension $d$ and a literal of length $h$. Write
+$E\subseteq F\subseteq[0,1]^d$, lower and upper respectively, with
+$F\ne\varnothing$. Use
+\[
+ J(v)=(\tfrac14\one+\sigma v,\tfrac34-\sigma\textstyle\sum_i v_i),
+ \qquad \sigma=1/(4d),\quad c=\one\cdot J(v)=(d+3)/4.
+\]
+All entries are strictly between zero and one. Write $a=2^B$,
+$x_n=\sum_{j=0}^n a^{-j-1}d_j$ for vector digits $d_j$, and $x_{-1}=0$.
+For Joint, the two searches are for a point of $E$ strictly above the
+prefix after lifting, and for the absence of any point of $F$ weakly
+above it. For \path{quadratic-prefix.tex} (Quadratic) require also
+that all coordinate differences from the prefix be less than
+$2a^{-n-1}$ in the first search and at most that number in the
+feasibility test for the second. The second search in both cases
+amounts to finitely covering a rational compact polytope by enumerated
+boxes. For the first use density and openness. These are disjoint
+semidecisions, even globally if only the first success on arbitrary
+metadata is used. Interleaving bits by significance and coordinate
+makes the routines independent of $B$. At a terminating base-$a$
+expansion use the alternative tail of digits $a-1$. Then every prefix
+of a witness lies strictly below it, with residual at most $a^{-n-1}$
+in each coordinate. For general $v\in E$ the enumerated witness
+can depend on $n$, but the digits are those of the \emph{same} $J(v)$.
+
+\paragraph{Three possible tests.}
+The input is Theorem 1.1 of \path{../separable/three-tests.tex}.
+On one polynomial list of bounded equation types the first search
+gives matrix witnesses. Failure of that search gives an inverse
+polynomial matrix gap. Exactly the complement of the second search
+admits tracial witnesses, again with an inverse polynomial gap in
+the negative case. It is essential that a specialization can have a
+matrix gap and still have a tracial witness.
+
+Here is how we checked that interface. The upstream result used as a
+theorem is Lin's gap compression \cite[Theorem 6.5]{compression} for
+both models, including oracularizable completeness. In the two-search
+recursion of \path{../separable/three-tests.tex}, Lemma 2.1, follow one odd part
+through successive doublings after fixed padding. The input level
+is seven and the parameter eight. The unconditional compressed running
+time is polylogarithmic in the index. The bounded simulations admit
+one larger fixed time exponent, so a single eventual threshold
+suffices. A first constant game propagates back by compression.
+A search finding tensor value above $1/2$ would select rejection,
+contradicting that finding. A search disproving a tracial witness
+would select acceptance, again a contradiction. The searches are
+complete respectively by finite-dimensional algebra and compact
+tracial moments with the support commutations included. If neither
+halts, one obtains the middle case. A deciding computation has priority.
+This reasoning requires no computable separation of the two sets.
+
+The conversion there in Sections 3--4 uses the dyadic sorting estimate
+of \path{../arithmetic/sorting.tex}, Lemma 2.1, in normalized trace.
+The relevant estimate clips the operator count of label $q$ to
+$[0,2N_q]$ at prescribed multiplicity $N_q$. For normalized defect
+$\epsilon$, the discarded squared mass is at most $2\epsilon$.
+For row displacements in $[d,2d)$, split at
+$d=\epsilon^{-1/2}N_q$. Below this cutoff the inverse multiplicity
+is bounded by $\epsilon^{-1/2}/d$ and dyadic paths bound the
+overlaps at each displacement. Above it insert an intermediate
+row and average. The equal-label block costs $O(N_q/d)$ after
+weighting and summing the shell, and the other two blocks use
+the inversion estimates. This gives polynomial times
+$\sqrt{\epsilon}$ in mean squared partition defects and hence
+$\epsilon^{1/4}$ times a polynomial after rounding. The zero
+multiplicities are discarded separately. These inequalities use
+only spectral projections and trace norms, as needed in the
+finite von Neumann setting.
+In the soundness direction the bitwise representatives need not commute.
+For each question select one occurrence minimizing the \emph{sum}
+of squared bit errors. The mean squared distance to the selected
+bits is at most four times the old mean. For whole partitions
+$P_a,Q_a$ the square of $\sum_a\|P_a-Q_a\|_1$ is at most
+$2\sum_a\|P_a-Q_a\|_2^2$, by Cauchy--Schwarz with support traces.
+The latter sum without the factor two is at most twice the sum of
+squared bit distances by counting the unequal overlaps. Thus
+$O(\poly(s)\eta^{1/4})$ mean squared bit error at circuit size $s$
+costs $O(\poly(s)\eta^{1/8})$ in game loss. This is polynomial
+loss in the gap, without an answer-string factor. Completeness
+uses joint Boolean computations only at sampled pairs, where the
+witness has the additional commutations. This identifies the exact
+compression and sorting inputs to the audit.
+
+\subsection{Why the error is quadratic}
+
+Write $\ph(X)=\tau(S^2 X)$ in a finite tracial algebra, $S\ge0$,
+$\tau(S^2)=1$. Use $\|XS\|_2$ and bound equation defects, their
+adjoints and generator commutators with $S$ by $\delta$. Subscripts
+$n$ on error terms allow $\poly(h+1)2^{bn}$ with $b$ independent
+of $B$. A bound without $n$ allows only the polynomial. The prefix
+input from \path{../arithmetic/left-values.tex}, Lemmas 2.1--2.2
+and 3.1--3.3, is as follows.
+
+\begin{itemize}
+\item The two clock branches have initial projections summing to
+the identity. For $\mathcal P X=\frac12\sum_i W_i XW_i^*$ the
+effects $\mathcal P^j(I-\mathcal P I)$ sum to $I$ by trace decay.
+Their squared weighted clock errors sum to $O(\delta^2)$ by
+contraction of the updates. The cuts $e_n$ about $2^{-n}$ with
+relative radius $1/8$ can therefore be replaced, in weighted norm,
+by Lipschitz tapers of constant $O(2^n)$ at cost $O_n(\delta)$.
+The discount clock is within $O(\delta)$ of
+$\sum_n(4/a)^n e_n$ in that norm. The four cyclic addresses have
+length $T_0 2^n$. Neighboring entries are read by shifts and
+half-step masks. The two extra addresses compare arbitrary pairs
+of entries. The rounded zero anchor for the first axis is $P_n$.
+\item For the ordered products $K_u$ of all prefix bit outcomes
+in $P_n$, both $\sum K_u^*K_u$ and $\sum K_uK_u^*$ equal $P_n$.
+Put $\mu_n(u)=\|K_uS\|_2^2$ and $\VV_n f=\sum f(u)K_u^*K_u$.
+Then $\ph(\VV_n f)=\sum f(u)\mu_n(u)$ and
+$\|(\VV_n f)S\|_2^2\le\sum f(u)^2\mu_n(u)$.
+An insertion at one bit costs its Hilbert--Schmidt error in root
+sum of squares over all the surrounding outcomes, by the two
+contractions. Commuting $S$ through the suffix adds its commutator
+costs. Thus replacing or reordering bits costs polynomially in
+their number. For two columns compare $K_u L_v^* S$ on outcomes
+differing in a used bit, by moving that bit to the interface.
+Their total squared mass is $O_n(\delta^2)$ by a union bound.
+For indicators this bounds the expected idempotence error as well.
+Round at $1/2$, then compare close projections. Their difference
+has diagonal blocks given up to sign by the blocks of its square,
+and cycling an outside projection in an off-diagonal block costs
+the product of its commutator and the small difference. This gives
+$O_n(\delta^2)$ in expectation. Integrate indicators for any bounded
+real $f$, with no regularity requirement.
+\item The deterministic tableau is tested jointly. Each wrong
+local Boolean rule costs squared error, so a union bound over its
+polynomially many sites controls departure from the unique
+tableau. Only register copies are propagated, with additive errors.
+For a prefix $u$, let $r_u$ sum the squared specialization and
+commutator errors with density $D_u=|S K_u^*|$. The preceding
+column bounds give $\sum r_u=O_n(\delta^2)$. For
+$J_t=\one_{D_u^2\ge t}$ one has
+$\int\|R J_t\|_2^2\,dt=\|R D_u\|_2^2$ and
+$\int\|[J_t,A]\|_2^2\,dt\le2\sqrt{\mu_n(u)}\|[D_u,A]\|_2$
+for a projection $A$, by spectral calculus and Cauchy--Schwarz.
+Normalize a cut with density $\tau(J_t)/\mu_n(u)$. Compression
+costs the sum of commutator errors in each bounded word. Some
+cut has error bounded by a polynomial times
+$(r_u/\mu_n(u))^{1/2}+(r_u/\mu_n(u))^{1/4}$ for nonzero mass.
+The gap, including rounded effects, implies
+$\mu_n(u)\le\poly(h+B(n+1)+1)r_u$ on failing strings.
+Hence the total failing mass is $O_n(\delta^2)$.
+\end{itemize}
+
+This argument uses one ordered measurement of all tracks. A separate
+error bound per string with no summable $r_u$ would introduce
+$a^{(d+1)(n+1)}$, defeating the discount. The literal masks, fixed
+interpreter and polynomial choice of even $T_0$ are detailed in
+\path{../arithmetic/scaling.tex}, Section 2 and
+\path{../separable/Exact-Games.md}, items 1--4 of the literal proof.
+The number of sites and the inverse separations cost fixed powers
+of $T_0 2^n$. The polynomial degree in the input length is fixed
+before $B$ is selected. A growing root partition is summed by a
+binary tree of two-projection comparisons, never by propagating
+successive repairs.
+
+\subsection{One telescope for all positive prices}
+
+Use the four links $\LL X=\sum_{j=1}^4 L_j^*XL_j$ of Joint,
+Section 2. They carry old bits to the next anchor and identify its
+four pulled-back copies with the four source pieces, to $O_n(\delta)$.
+After compressing and rounding within this fixed partition, the
+column comparison gives quadratic expectation accuracy for any
+bounded function of the old bits. Put $\lambda=4/a$,
+$\ell=2T_0$, $\Lambda(X)=\ph(\LL X)-4\ph(X)$ and
+$\mathrm{fl}_U(X)=\ph(UXU^*-X)$. For each coordinate let $F_n$
+denote the rounded rank projection, $H_n$ the backward effect and
+$D_n$ the current digit. The split into $a/c_b$ pieces equivalent
+to a common projection, with weight $c_b$, supplies total weight
+$a$ for that projection. The last split uses the linked nonroot
+rank. Comparing projections \emph{before} taking any linear
+combination gives
+\[
+ a\ph(F_n)=\ph(D_n)+4\ph(F_{n+1})+\Psi_n+
+   \Lambda(F_{n+1})+O_n(\delta^2),\qquad
+ aH_n=D_n+\LL H_{n+1}+O_n(\delta)
+\]
+where the second error is in weighted norm and $\Psi_n$ is the
+sum of the split conjugation differences with their weights.
+
+Now contract these identities by any real simplex price $\beta$,
+retaining their notation. For $U=E$ in matrices or $F$ in general,
+$U\ne\varnothing$, put $y=h_{J(U)}(\beta)$,
+$t_n=a^n(y-\beta\cdot x_{n-1})$, $w_n=[t_n]_0^1$,
+$W_n=\VV_n w_n$. On passing strings $t_{n+1}=a t_n-\beta\cdot d_n
+\ge0$, so $z_n=aw_n-\beta\cdot d_n-w_{n+1}$ lies in $[0,a]$.
+On all strings $|z_n|\le a$. Write $s_n$ for its passing mass
+integral and $s=\sum\lambda^n s_n$. The operator
+$B_n=aW_n-D_n-\LL W_{n+1}$ has expectation
+$s_n+O_n(\delta^2)$ and squared weighted norm at most
+$2a s_n+O_n(\delta^2)$, using $z_n^2\le a z_n$ on passing strings.
+Subtracting and summing with weights $\lambda^n/a$ gives
+\[
+ \ph(F_0)\le y\ph(P_0)-s/a+
+  a^{-1}\sum_n\lambda^n\{\Psi_n+\Lambda(F_{n+1}-W_{n+1})\}
+  +O(\delta^2).
+\]
+Indeed $4\lambda^n/a=\lambda^{n+1}$. With
+$r_n=\|(H_n-W_n)S\|_2^2$, the backward equation gives
+$r_n\le6s_n/a+96r_{n+1}/a^2+O_n(\delta^2)$ by moving $S$
+through the four links. The shifted coefficient after summing is
+$24/a$. Thus $\sum\lambda^n r_n=O(s+\delta^2)$ for $a>48$
+chosen also to dominate the fixed error exponents.
+
+For self-adjoint $X$, expanding $[S^2,U]$ gives
+$|\mathrm{fl}_U(X)|\le C\delta\|XS\|_2+C\delta^2\|X\|$.
+Replace $W_{n+1}$ by $H_{n+1}$ inside the fluxes, and $yP_0$
+by $H_0$ inside the root fluxes from the partition
+$\sum_{j=1}^{\ell} Z_j P_0Z_j^*\simeq I$.
+Cauchy--Schwarz costs $O(\delta\sqrt s+\delta^2)$,
+absorbed by the negative slack and a polynomial times $\delta^2$.
+Discounted sums inside fluxes can be replaced by Jordan products
+with the discount clock to first order, hence to second order in
+the score. A nonroot sum indexed at $n+1$ costs the factor
+$1/\lambda$. Explicitly write $\Delta_V X=VXV^*-X$,
+$\mathcal D=\LL-4\,{\rm id}$, and let $T_{ibv}$ be the split
+pieces with identifying unitaries $V_{ibv}$. With superscripts
+$(0),+$ for root and nonroot anchor compressions, the raw operator is
+\begin{align*}
+ M_i^{\rm raw}={}&\ell F_i^{(0)}+\sum_j\Delta_{Z_j}H_i^{(0)}
+ -\frac{\ell}{a}\sum_{b,v} c_b\Delta_{V_{ibv}}
+                       (K_{\rm clk}\circ T_{ibv})\\
+ &-\frac{\ell}{a\lambda}\mathcal D
+                     (K_{\rm clk}\circ(F_i^+-H_i^+)).
+\end{align*}
+The symbol $\circ$ denotes the symmetrized product. After the
+projection readout described below, the resulting finite score
+$M$ satisfies $\beta\cdot\ph(M)\le y+O(\delta^2)$ with the
+\emph{same} polynomial for all simplex prices. Neither the clipping
+function nor the real price enters the finite equations.
+
+On a truncation of length $l$ take level masses $2^{-n-1}$ and a
+remainder $2^{-l}$. Each of four equal parts of a source address
+has the target address mass. Choose one model per whole prefix,
+using separate tracial factors for the levels in the commuting
+case. On each anchor set the backward scalar and the relative rank
+equal to $\sum_{j=n}^{l-1}a^{n-1-j}d_j$ on each track. The next
+digit recursion gives exactly the required subdivisions after a
+common amplification. With $S=I$ all fluxes vanish, the terminal
+error tends to zero, and the root readings converge together to
+$J(v)$. This proves the joint witness assertion before conversion.
+
+\subsection{From weighted equations to a binary section}
+
+We checked the conversion against \path{../separable/one-game.tex},
+Sections 4--5 and \path{../separable/two-values.tex}, Section 3.
+A bounded self-adjoint argument of a flux can be replaced by a
+fixed rational combination of projections at weighted error
+$O(\delta)$ inside the flux. The fixed list exists for the
+witnesses by rational spectral approximation on the clock factor.
+For $x$ rational in $[0,1]$ use the diagonal of fractional parts
+$\{jx\}$ and a cyclic shift on a denominator. The successive
+difference equals $x$ minus a projection. A diagonal block
+$\operatorname{diag}(D,-D)$ is a difference of two projections
+with diagonal blocks $(I\pm D)/2,(I\mp D)/2$ and common off-diagonal
+$\sqrt{I-D^2}/2$. Subtract its conjugate shifting just the first
+block, then repeat with blocks swapped. This accounts for the
+fixed list independent of denominators. Comparing the conjugated
+projections costs $O(\delta^2)$ in expectation.
+
+For the affine conversion represent a projection by a sign and an
+effect by $(2I+u+u^*)/4$. In three corners the two affine signs
+$T$ and $(3T+4(e_i-e_j))/5$ on $e_i+e_j$ force the diagonal blocks
+of $T$ to vanish to first order by squaring. The rectangular block
+$A$ is nearly unitary. To make the corners equivalent, extend by
+two cyclic permutations of the partition on zero-weight blocks.
+Polar extension is possible since the residuals have equal traces
+on every central cut. The squared polar errors are bounded by
+$(A^*A-e_j)^2$ and $(AA^*-e_i)^2$, preserving both weighted
+estimates. The $(1,3)$ block of idempotence of
+$(I+T_{12}(u)+T_{23}(v)+T_{13}(w))/3$ gives $uv=w$ to first
+order after identifying the corners by the identity and placement
+triples. Include both inverse triples and round each sign spectrally.
+Words have bounded length. For a reward projection $D$, the two
+joint affirmative cells for identity and sign, and for their
+pair-corner complements, recover
+$\frac12\left(\begin{smallmatrix}D&\pm D\\\pm D&D\end{smallmatrix}\right)$.
+Adding cancels the off-diagonal blocks. Half the sum over all three
+pairs reads the diagonal copies with the original state weights.
+Projection comparison makes the expectation error quadratic.
+
+By Lin's density theorem \cite[Theorem 3.2]{density}, for commuting
+upper bounds it suffices to treat $p(i,j)=\tau(S A_i S B_j)$ for
+the specified cells, with positive bounded weight. Use separate
+matrix ancillas for the two projective dilations. In finite tensors
+use pure states and Schmidt transposition. Put $a_i=A_i S$,
+$b_i=S B_i$. The equal-question disagreement sum $D_{\rm eq}$
+is half the sum of squared cell differences. In particular it
+controls squared commutators with $S$ by spectral calculus on left
+and right multiplication, using
+$|yu-xv|^2+|xu-yv|^2\ge(x-y)^2|u|^2$ for $x,y\ge0$ and adjoints.
+
+For an affine row, polarizing its cross score gives half the sum of
+the two squared row norms less half their squared difference. The
+latter costs the squared coefficient norm times disagreement up to
+an absolute factor. For a conflict polarize the two orders together.
+On either side $\Re\ph(AB)\ge\frac12\|AB S\|_2^2-O(D_{\rm eq})$
+for projections. Indeed the diagonal term in $B$ is $\ph(BAB)$,
+and the other block costs
+$O(\sqrt{D_{\rm eq}}\,\|AB S\|_2+D_{\rm eq})$ by cycling $B$.
+Interchange the projections as well. Thus the sum of row and
+conflict scores dominates a fixed multiple of the squared defects
+less a polynomial times disagreement. Subtract sufficiently large
+common integer multiples of this sum and then of disagreement
+from \emph{each} marginal reading. The resulting $G$ obeys every
+simplex support inequality, retaining a positive squared-defect
+margin. The inequalities pass to limits of tables. Tracial witnesses
+lift exactly in the three-corner construction. In a matrix
+ultraproduct lift the finitely many projections by spectral rounding,
+taking one subsequence for all readings. Their left and right
+actions give synchronous tables. In particular $G=J(v)$ jointly.
+
+Define $R_i=(G_i-1/4)/\sigma$ for $i\le d$ and
+$Z=(c-\sum_iG_i)/\sigma$. The all-ones bound gives $Z\ge0$.
+For $\|\theta\|_1\le1$ use the positive price
+$(\theta,0)+t\one$, $t=\max(0,-\min_i\theta_i)$, by homogeneity.
+Then
+\[
+                \theta\cdot R\le h_U(\theta)+tZ
+                                  \le h_U(\theta)+Z.
+\]
+For convex targets separation gives exactly the section at $Z=0$.
+If $E$ is empty, all matrix strings fail already at the root, so
+$\ph(P_0)=O(\delta^2)$. The root partition and the flux bound give
+$1\le\poly(h+1)\delta^2$. The retained margin for the upper
+all-ones price now bounds $Z$ away from zero on the tensor closure.
+There is no assertion of a tensor section in this case.
+
+\section{The additional argument needed on an outer face}\label{s:squares}
+
+Joint's binary scores may have negative coefficients. A zero
+barycentric coordinate cannot finance an arbitrarily small negative
+payment. We audit the stronger ingredient in Four, Lemma 2.1, using
+Quadratic and \path{positive-square.tex} (Positive).
+
+\subsection{The second moment}
+
+Run the strengthened tests on the vector containing the coordinates
+and their squares for the coordinatewise square roots of the targets.
+The graph equations are computable, the lower list is uniformly
+computable, and the upper complement pulls back by squaring.
+Neither lifted set needs to be convex. We only need degree two.
+The identities identifying a square with its extra coordinate
+must hold in weighted \emph{expectation} to second order.
+A bound on the square of a mean would lose a variance.
+
+Here are details of the cancellation in Quadratic, Sections 2--4.
+Use vectors again. Impose centrality of the finite projection reading
+$M$ and equality with the sum of the conjugated root backward effects.
+On the exact tracial limits the split sum of conjugation differences
+on each track is $K_{\rm clk}(aF-D-\LL F^+)$, where the superscript
+denotes the nonroot part. Also
+$\LL(K_{\rm clk}(F^+-H^+))=\lambda K_{\rm clk}\LL(F^+-H^+)$.
+In the raw reading the two subtractions therefore combine to
+$-\ell(F^{(0)}-H^{(0)})$. Adding the root conjugation differences
+gives exactly $J(v)I$ at a witness. These extra equations are
+consistent for all coordinates together.
+
+Put $T=\sum_j Z_j H_0 Z_j^*$ using the analysis anchor and
+$\rho_n=aH_n-D_n-\LL H_{n+1}$. Summing the rank equation as above,
+the finite correction cancels $\Psi_n$ and the rank flux. Substituting
+the backward residual in what remains gives
+\[
+ \ph(M-T)=-\frac{\ell}{a}\sum_{n\ge0}\lambda^n\ph(\rho_n)
+                 +O(\delta^2).
+\]
+The cuts and roundings defining this identity can be fixed independently
+of the weight. Let $Y$ be a component of the difference after moving
+the series to the left. For a self-adjoint affine expression $A$ in
+$M$, use $S_t=(I+tA)S(I+tA)$ at $t=0,1,2,3,4$. Centrality and
+commutation with $S$ to first order preserve the error bounds in
+homogeneous form, including when $S_t=0$. The linear coefficient of
+$\tau(S_t^2Y)$ is $4\ph(A\circ Y)+O(\delta^2)$ by the double
+commutator identity for $2SAS-S^2A-AS^2$. Interpolating the quartic
+proves $\ph(A\circ Y)=O(\delta^2)$. Here $\circ$ is the Jordan
+product, summed over repeated vector indices. For quadratic $p$,
+$M-T$ is first order, hence
+\begin{equation}\label{e:differential}
+ \ph(p(M))=\ph(p(T))-\frac{\ell}{a}
+ \sum_n\lambda^n\ph(\nabla p(M)\circ\rho_n)+O(\delta^2).
+\end{equation}
+
+Suppose $p$ vanishes on the lifted target. Let $Q$ be its homogeneous
+quadratic part, $X_n$ the old prefix as a linear combination of bits,
+and $b_n=a^{-n-1}$. In the anchor set
+\[
+ A_n=\VV_n[ a^n p(x_{n-1})]_{-C}^{C}
+          +\nabla p(X_n)\circ H_n+a^{-n}Q(H_n).
+\]
+Use $C$ larger than $|p(0)|$ and three times a Lipschitz constant
+on the box. On a passing prefix the old and new prefixes are within
+$2a^{-n}$ and $2a^{-n-1}$ of the same point, so both clips are
+inactive. On failures the two clipped terms remain bounded. This
+prevents a factor $a^n$ on the errors.
+
+We spell out the multiplication check. The scalar part of
+$aA_n-\LL A_{n+1}$ contributes
+$-\nabla p(X_n)\circ D_n-b_n Q(D_n)$ to quadratic expectation
+precision. For two bit factors, order them first, obtaining $BCB$.
+The off-diagonal difference from $B\circ C$ has quadratic expectation
+by cycling the outer projection and using the small commutator.
+In transporting an old bit against $H'=L_j^*H_{n+1}L_j$,
+complete its transported projection on the complement of
+$P'_j=L_j^*P_{n+1}L_j$ by rounding the old bit's compression there.
+It is close to the old bit and commutes to first order with $H'$
+by the extended backward register in Quadratic. Projection comparison
+with multiplier $H'$ therefore costs quadratically. Indeed cycling
+a corner in the off-diagonal term leaves the product of the small
+difference and the small commutator. Products from distinct links
+cost quadratically by cycling one support to expose two factors
+$P'_jP'_k$ and its adjoint.
+
+Writing $W=\LL H_{n+1}$, the remaining expansion is now exact Jordan
+algebra arithmetic. With $V_n=X_n+a^{-n}H_n$ it gives
+\[
+ aA_n-\LL A_{n+1}
+   \ \doteq\ \nabla p(V_n)\circ\rho_n-b_n Q(\rho_n).
+\]
+Here $\doteq$ permits $O_n(\delta)$ in weighted norm and
+$O_n(\delta^2)$ in expectation. To replace $V_n$ by $P_n M P_n$,
+the root error is first order by the root equation. Its successor
+pulled through $\LL$ is the old error minus $b_n\rho_n$ to first
+order. Compress to one transported support and use the near
+orthogonality to the others. The next error norm is at most the
+old norm plus $O_n(\delta)$, with coefficient one. This gives
+first-order agreement uniformly in the required scale. The off-block
+errors of $M$ cost quadratically against $\rho_n$, and the
+complementary block meets only almost orthogonal link supports.
+Thus the expectation on the right is
+$\ph(\nabla p(M)\circ\rho_n)+O_n(\delta^2)$.
+
+The same identity in norm gives
+$\|A_n S\|_2\le\lambda\|A_{n+1}S\|_2+O_n(\delta)$.
+Boundedness and geometric summation give $O_n(\delta)$, so the
+link and root fluxes on these potentials are quadratic. Telescope
+with $\lambda^n/a$ and use $A_0=p(H_0)$ in its corner. Cross terms
+between distinct root copies have quadratic expectation and the
+constant uses the root partition. Consequently $\ph(p(T))$ equals
+the series with coefficient $\ell/a$ in \eqref{e:differential}
+up to $O(\delta^2)$. It cancels. Applying this to the constant-sum
+and square identities gives signed support control of the actual
+second moments, uniformly on the unit price ball by the positive
+price bound. This is the degree needed here.
+
+\subsection{Positive coefficients, including zeros}
+
+For one of the resulting unlifted central signatures write
+$M_i=C\mu$, where $\mu$ is the average of $s$ signs $u_i'$ and
+$s$ is a power of two. Clear denominators, expand $2P$ as a sign
+plus identity and pad by opposite pairs. The common denominator
+in Quadratic divides a fixed multiple of a fixed power of $T_0$,
+so the multiplicities and $s$ are polynomial. In a Walsh factor
+with coordinate projections $E_w$ and Walsh projections $e_t$ use
+$U_r=\sum_w E_w u'_{w+r}$ and $f_t^r=U_r e_t U_r$ (indices in
+an elementary abelian group). The pinching
+$\mathcal E(U_r)=\sum_t e_t U_r e_t$ equals $\mu$ exactly.
+Independent factors extend all signatures together.
+
+We checked two possible linear errors in Positive, Lemma 1.2.
+For the actual partition $f_t$ and ideal $g_t=Ue_tU$, put
+$H_t=f_t-g_t$, $F=\sum_t f_tg_t$ and $J=(F-F^*)/2$.
+The identities $Fg_t=f_tF$, $F+F^*=2I-\sum H_t^2$ give
+$H_t=[J,g_t]$ up to products of two small factors.
+After summing against $e_t$ and cycling, the linear term is
+$\ph(J[U,\mathcal E(U)])$, quadratic by approximate centrality.
+Next put $B=\mathcal E(\mu)$, $D_r=\mathcal E(U_r)$.
+The expectation of $D_r U_r$ differs quadratically from that of
+$BU_r+(D_r-B)B$ by the diagonal/off-diagonal splitting.
+The row and column partitions of the positive sign pieces
+$E_w(I+u'_{w+r})/2$ give
+$\ph(B(\overline U-\mu))=O(\delta^2)$ by projection comparison
+with multiplier $B$ before taking their sums. The same holds
+after pinching the difference, since it is small. Hence the
+averaged real agreement reads $\ph(\mu^2)+O(\delta^2)$.
+An arbitrary first-order substitution for either partition would
+not justify this conclusion.
+
+The auxiliary physical partitions are linked by affine rows to
+the paired corner readings. Positive, Section 3 implements these
+rows by forbidden events, using the weighted form of Duman's
+construction also in \path{../incidence/arbitrary-sum.tex}, Section 2.
+For clarity, after clearing a row let $B_w$ be its repeated unsigned
+projections on the positive and negative halves of a padded list of
+length $2^l$. The auxiliary Pauli signs commute between pairs and
+with these projections. Joint measurements enforce commutation,
+and the magic square enforces anticommutation within each pair.
+Write $E_w$ for the joint $Z$ cells, $P_\pm$ for the joint $X$
+cells at the trivial and first-coordinate characters, and
+$D=\sum E_w B_w$. A projection containing $P_-$, orthogonal to
+$P_+$ and commuting with $D$ forces $P_+ D P_-=0$. Compressing
+to $E_v$ on both sides and expanding in $X$ words gives
+$2^{-2l}(-1)^{v_1} E_v\sum_w(-1)^{w_1}B_w$ to first order.
+Sum after rescaling. Conversely the exact row permits that projection
+on the span of $DP_-$ and $(I-D)P_-$ ranges, taking closure.
+All expansion sizes are polynomial since $2^l$ is polynomial, and
+swaps of the length-$l$ words cost only polynomially.
+
+Let $Z_0$ sum both orders of forbidden events and all diagonal
+disagreements. Then $\|A_x A_y S\|_2\le\sqrt{p(x,y)}+
+\|A_y S-SB_y\|_2$ for each prohibition, so the recovery error
+is $O(\sqrt{Z_0})$. Symmetrizing an agreement differs from the
+mean of the two same-side real products by
+$-\frac12\Re\langle a_x-b_x,a_y-b_y\rangle=O(Z_0)$.
+Thus $C^2/s$ times the sum of symmetrized agreements gives a
+nonnegative-coefficient reading $Y_i$. With one integer multiple
+$Z$ of $Z_0$, for both models simultaneously,
+\begin{equation}\label{e:positive}
+ \theta\cdot Y[p]\le h_U(\theta)+Z[p]\quad(\|\theta\|_1\le1),
+ \qquad (Y[p_u],Z[p_u])=(u,0)\quad(u\in U).
+\end{equation}
+Omit the empty lower assertion. The previous witnesses, now for
+square roots, are synchronous. Lift partitions on a common sequence
+by rounding successive compressions and assigning the last complement.
+All coefficients of $Y,Z$ are nonnegative on individual cells and
+their masses and the question and answer counts remain polynomial.
+This verifies the particular input needed at a boundary.
+
+\section{Eliminating the cost in one game}\label{s:assembly}
+
+We now prove sufficiency, also allowing Four's diagonal restrictions.
+Take a finite rational payment list $T\subset N$ containing the
+vertices and nonempty sublists $A,B$ allowed respectively at equal
+and unequal answers on equal questions. For synchronous witnesses
+in the first three models the criterion is
+\begin{equation}\label{e:diag}
+ \operatorname{vert}N\subset A\cup B,\qquad
+ A\cap D\ne\varnothing\ \text{for every face }D\text{ of }N
+                                      \text{ meeting }L .
+\end{equation}
+For synchronous witnesses in all four require every vertex in $A$.
+Necessity follows by extremality for an outer vertex, and by the
+face property applied to a synchronous witness in $L$, since every
+diagonal pair has positive probability. Dimension zero uses a
+constant. The case $A=B=T=\operatorname{vert}N$ proves the main
+assertion.
+
+\subsection{Two estimates for partial play}
+
+For a win test with independent questions and value $\le\eta$, allow
+the players to abstain. With mean participation effects $A_0,B_0$
+and joint success operator $W$, independence gives $W\le A_0B_0$.
+Completing the abstentions and varying the state gives $W\le\eta I$.
+Consequently $W^2\le\eta A_0B_0$, and operator monotonicity of square
+root and Cauchy--Schwarz give joint success at most
+$\sqrt{\eta\alpha\beta}\le\sqrt\eta(\alpha+\beta)/2$ for marginal
+participations $\alpha,\beta$. For local play condition on seeds
+and average. These inequalities pass to closures. The two marginal
+effects commute, while $W$ need not commute with either.
+
+On $q$ common questions fix an answer label and retain a finite
+report within it. Let $u$ be the subtable with both labels selected,
+$w$ its mean mass, $\Delta$ the sum over question pairs of the
+probability of exactly one selection, and $D$ the sum on equal
+questions of the probability of two selections with different full
+answers. In either quantum model there exists one ordinary report
+strategy $p'$ with
+\begin{equation}\label{e:branch}
+             \|u-wp'\|_\infty\le32(\Delta+\sqrt{\Delta D}).
+\end{equation}
+The report map at any question must be the same on the two sides.
+Conditioning independently at every pair could violate nonsignalling.
+For example, use uniform shared bit $s$, always select and report
+$s$ on the left, and select exactly when $s=y$ on the right.
+The conditional left report then reveals $y$.
+
+To verify \eqref{e:branch}, dilate to projections and fix reference
+label projections $A_0,B_0$ at one question. Put
+$\phi=A_0B_0\psi$, $\chi=\psi-\phi$. Label joint masses differ
+from $\|\phi\|^2$ by at most $4\Delta$ by comparison along rows
+and columns with their marginals. For report projections $E,F$
+within the label, splitting
+$\chi=(I-B_0)\psi+(I-A_0)B_0\psi$ and using the reverse splitting
+gives $\|E\chi\|,\|F\chi\|\le2\sqrt\Delta$.
+The opposite copy of $F$ at its own question differs on $\psi$
+by at most $\sqrt{\Delta+D}$. It commutes with $B_0$, and its
+part outside $B_0$ on $\psi$ has norm at most $\sqrt\Delta$.
+Thus $\|(I-B_0)F\phi\|\le4\sqrt\Delta+\sqrt D$, with the
+analogous estimate for $E$. Pair the two pieces of $\chi$ against
+$EF\phi$, using $\|E(I-B_0)\psi\|,\|(I-A_0)B_0\psi\|\le\sqrt\Delta$.
+The two cross terms and the quadratic term cost together at most
+$20\Delta+4\sqrt{\Delta D}$. Completing rejected labels to one
+fixed report on $\phi$ costs at most $8\Delta$ since the rejected
+norm on each side is at most $2\sqrt\Delta$. Normalize and replace
+the mass by $w$, using any strategy at zero norm. These choices
+are common to \emph{every} report pair. A convergent subsequence
+of the completed finite tables handles tensor closure.
+
+\subsection{Keeping every payment in the outer polytope}
+
+Use rational coordinates of dimension $d>0$, a rational centre $b$
+with $b+[-r,r]^d\subset P$ for rational $r>0$, and
+$M\ge\max_{v\in N}\|v-b\|_\infty$. Fix $\eta$ so
+$M\sqrt\eta<r/4$. Use three symmetric free uniform tests with
+synchronous perfect play in the next model and value $\le\eta$
+in the preceding model.
+\begin{enumerate}
+\item The six-line magic square has a finite perfect tensor strategy
+by its commuting Pauli rows and columns and has no deterministic
+perfect strategy by parity. In $n$ parallel copies, if the winning
+mass is $p$, six independent strings per side give a complete
+winning rectangle with probability at least $p^{36}$ by two
+applications of Jensen. Such a rectangle omits some question on
+at least one side at each coordinate. Independence bounds its
+probability by $(1-c_0)^n$ for a fixed $c_0>0$.
+\item Use the middle case in \path{../separable/three-tests.tex},
+Lemma 2.1, with both searches empty. Preserve the finite supported
+prohibitions in both orders, replacing forbidden equal answers
+by marginal prohibitions against a dummy. Require equality on
+the diagonal. The tracial strategy remains perfect and tensor
+value stays strictly below one by restriction and compactness.
+All-win repetition then suffices by
+\path{../clocks/interference.tex}, Lemma 2.1, at threshold one,
+as in \path{../separable/all-values.tex}, Lemma 3.1. For the all-win
+case the key inequality there bounds the next conditional win
+probability after $j$ sampled wins of probability $p_j$ by
+$\omega+C\sqrt{(\log(1/p_j)+j\log K)/(n-j)}$ for $n$ copies
+and one-coordinate transcript count $K$. If the all-win probability
+stayed bounded below along a subsequence, so would every $p_j$.
+For $j\le\sqrt n$ the error would then tend uniformly to zero,
+forcing $p_{\lfloor\sqrt n\rfloor}$ to zero since $\omega<1$.
+Only the finite-tensor upper bound is repeated, while the perfect
+commuting strategy is tensored.
+\item On $\mathbb F_s^2$ for a large power of two, require
+$a+b=x_1y_2+x_2y_1$. Uniform play on the solutions is
+nonsignalling and synchronous. Each nontrivial character matrix
+has orthogonal rows and norm $s$, so pairing with the corresponding
+two lists of commuting-strategy vectors of norm at most one costs
+at most $s^3/s^4$. The value is at most $1/s+(s-1)/s^2$.
+Changing the right side to a nonzero element on the diagonal
+costs at most $s^{-2}$ and forces disagreement there on wins.
+\end{enumerate}
+
+Triangulate $N$ rationally. For each simplex and each pivot $v_0$,
+use the edge matrix $V e_i=v_i-v_0$. With $\eps=2^{-k}$ use charts
+$T_o(u)=o+\eps V u$, $o=v_0+\eps V l$, $l\ge0$ integral, where
+the pivot coefficient of $o$ is at least $1/(d+1)$. For sufficiently
+small mesh the closed charts lie in the simplex. Round the nonpivot
+coordinates down, choosing a largest coordinate as pivot. This
+covers $N$. The interiors miss at most finitely many hyperplanes,
+hence their union meets each full-dimensional target densely.
+Retain interiors meeting $L$ and set
+\[
+ E_o=T_o^{-1}\overline{K\cap\operatorname{int} C_o},\qquad
+ F_o=T_o^{-1}(L\cap C_o),\qquad C_o=T_o([0,1]^d).
+\]
+Filter the lower enumeration through the open chart before
+closing. Pull the open complement of $L$ back through $T_o$,
+enumerating rational boxes inside the resulting open sets.
+Each literal costs $O(k+1)$ bits. The finite choices of nonempty
+intersections need not be computable from the given indices.
+An origin is $O(\eps)$ from $L$, so its smallest face meets $A$
+for large $k$ by the positive separation of the finitely many
+faces disjoint from $L$. For $y\ge0$ with
+$\eps\sum y_i<1/(d+1)$ only the pivot coefficient can decrease
+in $o+\eps V y$, and it stays positive. The minimal face of the
+new point therefore contains $o$, even on an internal simplex wall.
+
+Use a label per vertex of $P$, with no other report. Use separate
+labels per vertex of $N$, carrying the third test with agreement
+if the vertex is in $A$, disagreement otherwise. Each chart has
+one label with the first test when $E_o$ is nonempty, the second
+otherwise, and the report in \eqref{e:positive}. Take as questions
+the product of the three fixed question sets and an index set as
+long as the longest score list. Inject each chart's questions into
+this same product identically on the two sides. Ignore unused reports
+by fixed common local maps. Thus $q$ is polynomial in $k+1$ even
+if the label count is exponential. Unused independent coordinates
+can be averaged out in a test. An honest lower witness uses separate
+spaces for the test and the chart and extends the chart by a common
+default on unused questions.
+
+For label $j$ write $v_j$ for its vertex or origin minus $b$,
+$m_j$ for the mean of its two marginal probabilities and $t_j$ for
+joint selection and test success. Retain $w_j,\Delta_j,D_j,u_j$
+as in \eqref{e:branch}. We have
+\[
+ \sum m_j=1,\quad t_j\le w_j\le m_j,\quad
+ \Delta_j=2q^2(m_j-w_j),\quad D_j\le q^2w_j,\quad
+ \dis(p)\le\sum(\Delta_j+D_j).
+\]
+For the three disjoint label lists $I_P,I_N,I_C$, use the rational
+rule
+\begin{align*}
+ f[p]=b &+\sum_{I_P}w_jv_j+\sum_{I_N}t_jv_j\\
+ &+\sum_{I_C}\big[t_jv_j+
+ \eps(V_jY_j[u_j]-c v_jZ_j[u_j]-H v_jD_j)\big].
+\end{align*}
+Expand all constants in chart scores by normalization \emph{before}
+restricting to the subtable. Take rational $c$ with
+$cr/2\ge\max_{j,\|\theta\|_1=1}\|V_j^t\theta\|_1$.
+The polynomial integer $H$ is fixed below.
+
+Only one matched label contributes per cell after multiplication
+by $q^2$ to obtain payments. An unmatched cell pays $b$. Ordinary
+vertex labels pay as specified, with failed outer tests paying $b$.
+A failed chart test pays $b+O(\eps\poly(k+1))$ in the interior.
+A successful chart payment is
+\[
+ s b+(1-s)\left(o+\frac{\eps}{1-s}V y\right),
+ \qquad 0\le s\le\eps\poly(k+1),\quad 0\le y_i\le\poly(k+1).
+\]
+This is where both nonnegative coefficient requirements are used.
+It is interior if $s>0$, in particular on a chart's unequal-answer
+diagonal by $H>0$. Otherwise the pivot argument applies. Thus the
+minimal face meets the allowed sublist on every diagonal cell.
+There is no uniform positive distance assumption between $L$ and
+the boundary of $N$.
+
+\subsection{All supporting directions at once}
+
+A fixed vertex label gives its vertex in its intended model.
+On an available chart the product strategy has $t_j=1$ and
+$D_j=Z_j=0$. It gives exactly $T_o(u)$ in the closed model.
+Compactness of the synchronous tables gives the lower inclusions
+by the density above. The outer inclusion follows cellwise.
+
+For the other inclusions put $h=h_{C-b}(\theta)\ge r$.
+A local vertex contributes at most $h w_j$, with $D_j=0$.
+An unavailable test contributes at most
+$(M\sqrt\eta+\eps\poly(k+1))m_j$ by partial play, since
+each matched entry is at most $q^2m_j$. An available chart with
+$\theta\cdot v_j<r/2$ contributes at most
+$(r/2+\eps\poly(k+1))m_j$. In either crude case at least
+$r m_j/4$ remains for disagreement. Otherwise, on the one
+completed strategy,
+\[
+ \theta\cdot V_jY_j[p']-c(\theta\cdot v_j) Z_j[p']
+ \le h_U(V_j^t\theta)\le(h-\theta\cdot v_j)/\eps .
+\]
+The first step uses homogeneity, the second $T_o(U)\subset C$.
+Using $t_j\le w_j$ with a positive coefficient, \eqref{e:branch}
+bounds the whole contribution by
+\[
+ h w_j+\eps J(k)(\Delta_j+\sqrt{\Delta_jD_j})
+                 -\eps H rD_j/2.
+\]
+Here $J(k)\ge1$ is a polynomial majorant on 32 times the coefficient
+mass, uniform in price and label and independent of $H$.
+Take the least positive integer $H$ with $Hr/2\ge1+J(k)^2/4$,
+then $k$ large with $\eps(J(k)+1)\le r/(4q^2)$ and all previous
+smallness conditions. Absorb $J\sqrt{\Delta D}\le\Delta+J^2D/4$.
+The bound becomes $h m_j-r\Delta_j/(4q^2)-\eps D_j$.
+In crude cases $\Delta_j+D_j\le3q^2m_j$. Summing gives
+\eqref{e:margin} with $\gamma=\min(\eps,r/(12q^2))$.
+This order of choices avoids charging the alphabet of all labels
+against the mesh. Separation finishes the rational rule.
+
+The corresponding proof of Three uses axis-parallel cubes of mesh
+$\eps/2$ and side $\eps$, no outer labels, $V_j=I$ and the signed
+binary $R$ in place of $Y$. There is a fixed interior buffer in its
+prescribed payment polytope, so signed cell errors are harmless.
+Alternatively, for the unrestricted three-image conclusion alone,
+choose any rational outer polytope in the same hull and apply Four.
+
+\subsection{Removing private lotteries}\label{s:cyclic}
+
+For each payment $z$ take rational barycentric weights on $T$.
+On diagonal cells give positive weight to a chosen allowed point
+$t$ in the minimal face. Indeed $(z-\alpha t)/(1-\alpha)$ stays
+in that face for small positive rational $\alpha$, and a rational
+feasible polytope has a rational vertex. Use the same lottery on
+transposed cells. For each cell use only its positive support.
+
+On a cyclic group of order $n$ an even multiple of the common
+denominator, prescribe the chosen colour at $0,n/2$. Assign opposite
+pairs independently with the lottery law. The centered fourth
+moments of the unnormalized Fourier sums are $O(n^2)$ since
+singleton indices vanish. A union bound at $n^{7/8}$ over all
+frequencies and colours works even at zero. Recolour $O(n^{7/8})$
+opposite pairs to make the counts exact, possible by even residual
+counts. Thus every nonconstant normalized Fourier coefficient has
+modulus at most any fixed $\zeta>0$ for sufficiently large $n$.
+Choose the same negation-invariant colouring on transposes.
+Append independent letters $s,t$ to the questions and pay the
+colour of $t-s$. Unused colours have identically zero kernels.
+This is one deterministic symmetric rule.
+
+Let $\bar p$ average the two local measurements independently over
+the added letters. In a projective realization let $V_{xa},W_{yb}$
+be the variances of $A_{xa,s}\psi,B_{yb,t}\psi$ over those letters.
+Removing the mean from a colour kernel kills constants on either
+side. Its convolution norm bounds the cell error by
+$\zeta\sqrt{V_{xa}W_{yb}}$. The sums at question $x$ satisfy
+\[
+ \sum_a(V_{xa}+W_{xa})\le
+ 2-2\Re\sum_a\langle\overline{A_{xa,s}\psi},
+                   \overline{B_{xa,t}\psi}\rangle=2\bar d_x,
+\]
+where the bars denote means and $\bar d_x$ is diagonal disagreement
+for $\bar p$. Thus at every unit price the error is at most
+$\zeta m(\sum_{z\in T}\|z\|_\infty)\dis(\bar p)/q$ for $m$ answers.
+Only now need we pay for the entire alphabet. Choose $\zeta$ to
+spend at most half the margin. The expanded diagonal sum is at most
+$n^2\dis(\bar p)$ by inclusion of the identical-letter terms.
+The new margin is at least $\gamma/(2n^2)$. Ignoring the letters
+preserves each vector and synchrony. The nonsignalling upper bound
+uses only cell membership in $N$. This proves Theorem~\ref{t:inverse}
+and \eqref{e:diag} without a price-dependent table, an extra
+feasibility constraint or any increase in answers at this last step.
+
+\paragraph{Attainment check.}
+A normal spatial strategy is approximable by finite ones by truncation.
+On a relative boundary of $K$ every positive-weight pure component
+is optimal for a common supporting price and hence synchronous.
+After dilation its Schmidt matrix satisfies $A_{xa}S=S B_{xa}^t$
+on supports. All measurements preserve the eigenspaces of $S^2$,
+finite-dimensional at each positive eigenvalue. The payoff is a
+countable barycentre of finite synchronous points. In finite-dimensional
+payoff space this belongs to their ordinary convex hull. At a relative
+boundary restrict to the supporting plane carrying the mass and
+induct on dimension, using the enclosing simplex argument in the
+interior. This verifies the normal-spatial conclusion without
+inferring finite attainment for all of $K$.
+
+\section{How many answers are necessary?}\label{s:budget}
+
+Unless stated otherwise, minima in the rest of the paper impose
+\emph{all} the conclusions of Theorem~\ref{t:inverse}, including
+synchronous witnesses for $N$, vertex payments, independent uniform
+questions, symmetry and the margin for the first three models.
+The lower bounds use fewer assumptions than the constructions.
+
+\begin{proposition}[A strict bound without payment restrictions]\label{p:strict}
+For arbitrary finite games, if $k$ is the smaller answer count and
+$k\ge2$, every affine function $g$ with minimum zero and maximum one
+on $N$ has $\max_P g>1/k$.
+\end{proposition}
+\begin{proof}
+Suppose the second player has $k$ answers. For a maximizing
+nonsignalling table $p$ put $q=p_A\otimes{\rm unif}$. The table
+$(kq-p)/(k-1)$ is nonnegative, normalized and nonsignalling,
+so $g(f[q])\ge1/k$. If the local maximum were $1/k$, every
+deterministic pair using any supported first answers and arbitrary
+second answers would be optimal. Indeed $q$ is a mixture giving
+positive weight to all these pairs. Take mixed differences of four
+of them, varying one question on either side. The scalar cell
+payments on these rows have zero rectangular differences at each
+used question pair. They are sums of one-answer functions. Thus
+$p$ gives the same score as the local product of its marginals,
+a contradiction.
+\end{proof}
+
+This strengthens a nonnegative-payment comparison by allowing
+normalization at the \emph{attainable} outer minimum. For binary
+answers the local interval strictly straddles the outer midpoint at
+every nonconstant price, even for signed payments.
+
+\begin{theorem}[Joint demand of the vertices]\label{t:demand}
+Suppose the questions are independent with the same full-support
+law, all payments belong to $N$, and its $v$ vertices have synchronous
+nonsignalling witnesses. For each vertex $i$ choose an affine
+$0\le g_i\le1$ on $N$ equal to one there, and put
+$r_i=\max_P g_i$, $\delta_i=1-r_i$. With $m$ common answers
+there are decreasing tails $t_{ij}\in[0,1]$, $j=2,\ldots,m$, with
+\begin{equation}\label{e:demand}
+ \sum_{i,j}t_{ij}\le m-v,\qquad
+ \delta_i\le\sum_{j=2}^m\frac{t_{ij}^2}{j(j-1)} .
+\end{equation}
+The second bound is strict when $\delta_i>0$. If any gap is positive,
+\begin{equation}\label{e:two}
+ m>v+\sum_i\sqrt{2\delta_i},\qquad m>\sum_i 1/r_i .
+\end{equation}
+\end{theorem}
+\begin{proof}
+At question $x$ let $\mu_{ix}$ be the common marginal of witness
+$i$ and $k_{ix}$ its support size. The support sets for different
+vertices are disjoint at $x$, since the same diagonal cell cannot
+pay two different vertices. Set $t_{ij}=\Pr_x(k_{ix}\ge j)$.
+This proves the first bound. For each $i$ take the local product
+of its witness marginals. At $(x,y)$ every first answer of mass
+$p_a$ is adjacent in the witness support to second answers of
+total marginal mass at least $p_a$. Thus the product mass of
+the support is at least $\sum p_a^2\ge1/k_{ix}$ and likewise
+at least $1/k_{iy}$. Each such pair pays $i$.
+The product score is strictly less than $r_i$ if $r_i<1$.
+Otherwise all deterministic pairs on the two lists of supports
+tie for the local maximum and the mixed-difference argument of
+Proposition~\ref{p:strict} gives the same score on the witness.
+Expand $1-1/\min(k_{ix},k_{iy})$ by telescoping and use independence.
+This proves \eqref{e:demand}. Bound its sum on the right by
+$(\sum_j t_{ij})^2/2$ for the first strict consequence. For the
+second use $r_i\ge \E_x(1/k_{ix})\ge1/\E_x k_{ix}$ with strictness
+at a gap, and sum.
+\end{proof}
+
+One can retain the full piecewise bound. At
+$s_i=\sum_{j\ge2}t_{ij}$ and $l=\lfloor s_i\rfloor$ the largest
+right side is $l/(l+1)+(s_i-l)^2/((l+1)(l+2))$.
+Moving mass from a later partially occupied entry to an earlier
+one until the latter is full or the former empty increases the sum,
+since both heights and weights decrease. This also proves the
+bound at integer transitions. If $P=N$, the minimum is exactly $v$.
+Use one question with a label for each vertex, paying that vertex
+on a match and a rational relative interior point on a mismatch.
+The inradius gives the margin. Section~\ref{s:cyclic} preserves
+the answer count. In particular under the full conclusions binary
+answers give exactly a common segment or a point.
+
+\subsection{A finite test with a prescribed exact local optimum}
+
+\begin{lemma}\label{l:code}
+For $k\ge2$ and rational $1/k<r<1$ there is a symmetric test on
+arbitrarily large common multiples of a fixed question count, with
+answers in $\mathbb Z/k$. The constant zero strategies score $r$.
+A synchronous nonsignalling strategy wins surely. Allowing additional
+answers that abstain, let $s$ be the mean participation, $g$ the
+probability exactly one participates, $f=s-g/2$ joint participation
+and $R$ joint success. In each of the first three models
+\begin{equation}\label{e:code}
+ R\le f/k+(r-1/k)s-\kappa d,\qquad
+ R\ge f/k-(r-1/k)s .
+\end{equation}
+Here $d$ is the \emph{average} probability on identical questions of
+different answers with at least one participating. The constant
+$\kappa>0$ may depend on $k,r$.
+\end{lemma}
+\begin{proof}
+Use questions in $\mathbb Z/n$ and require
+$b-a=h(y-x)$ modulo $k$ with $h(-t)=-h(t)$, $h(0)=0$.
+Use exact frequencies $r$ at zero and $(1-r)/(k-1)$ elsewhere.
+For every nontrivial character $\chi$, the normalized Hermitian
+circulant with entries $\chi(h(y-x))/n$ has constant eigenvalue
+$\rho=(kr-1)/(k-1)>0$. We may make its other eigenvalues smaller
+than $\rho/2$ in modulus. Indeed take $n$ an even multiple of all
+denominators, set $h(0)=h(n/2)=0$, and draw the values on one
+representative of each remaining opposite pair independently with
+the given symmetric law. Extend by negation. For nonconstant
+frequencies the unnormalized means are bounded, and the centered
+fourth moments are $O_k(n^2)$ as in Section~\ref{s:cyclic}. Include
+the counts of each inversion orbit in the same bound. With positive
+probability all deviations are at most $n^{7/8}$ for large $n$.
+Adjust $O_k(n^{7/8})$ opposite pairs between orbits. Within a
+two-element orbit a pair always supplies one of each symbol, and
+singleton orbits have even residual counts. This gives the required
+frequencies and spectral bounds. Uniform random first answer and
+the prescribed shift give the outer witness.
+
+For projections and unit state $\psi$ use the vectors
+$u_x=\sum_a\chi(a)A_{xa}\psi$ and $v_y=\sum_b\chi(b)B_{yb}\psi$
+over the participating answers. Their normalized squared norms
+sum to $2s$. Character expansion gives the trivial term $f/k$
+and $1/k$ times the real bilinear pairings with the above matrices
+or their conjugates. Each is at least $-\rho s$. If $T$ is the
+corresponding normalized matrix, then in normalized question norm
+\[
+ \rho s-\Re\langle u,Tv\rangle=
+ \tfrac14\langle u+v,(\rho I-T)(u+v)\rangle+
+ \tfrac14\langle u-v,(\rho I+T)(u-v)\rangle
+ \ge\tfrac{\rho}{8}\|u-v\|^2.
+\]
+At identical questions, summing the squared differences over
+nontrivial characters weights an unequal participating pair by
+$2k$, and a single participation by $k-1$, by orthogonality.
+This proves \eqref{e:code} with $\kappa=\rho(k-1)/(8k)$.
+The estimate uses no synchrony assumption on the tested strategy.
+\end{proof}
+
+\subsection{The exact three-answer threshold for intervals}
+
+\begin{theorem}\label{t:ternary}
+For rational $0\le a<b\le1$, with
+$P=K=L=[a,b]$ and $N=[0,1]$, at most three answers suffice
+exactly when
+\begin{equation}\label{e:ternary}
+                    \sqrt{2a}+\sqrt{2(1-b)}<1.
+\end{equation}
+Two suffice only for $[a,b]=[0,1]$.
+\end{theorem}
+\begin{proof}
+Necessity follows from Theorem~\ref{t:demand} with $g_0=1-x$,
+$g_1=x$. If both gaps are zero use two answers. Otherwise put
+$\delta_0=a,\delta_1=1-b$ and partition the questions into two
+sets of rational proportions $t_0,t_1$ with $t_i>\sqrt{2\delta_i}$
+for positive gaps and $t_i=0$ at a zero gap. This is possible
+by strictness, with the entire mass on the positive gap if there
+is only one. On set $i$ use two answers labelled $i$ with a bit,
+and one answer labelled $1-i$. Identify these three options with
+the same three physical answers at each question. On each nonempty
+set use Lemma~\ref{l:code} with $k=2$ and
+$r_i'=1-\delta_i/t_i^2>1/2$, taking a common total question count.
+
+Pay $1/2$ on label mismatch. Matched label $i$ pays $i$ except
+when both questions are in set $i$ and the bit test fails, in
+which case pay $1-i$. A constant label with zero bit realizes
+its specified endpoint. The perfect shifts within the corresponding
+set and the unique answer outside, with the induced product law
+on the strips, realize the nonsignalling endpoints synchronously.
+
+Let $m_i$ be the global mean probability of label $i$ and
+$\ell_i$ the unconditional mass of the exceptional flips from $i$.
+The expected payment is $m_1-\ell_1+\ell_0$. For a nonempty set
+write $s_i$ for the mean use of its label conditional on a question
+there, $f_i$ for joint use on its square, and $d_i$ as in the
+lemma on that set. Thus $f_i\ge2s_i-1$. With
+$\rho_i=2r_i'-1$, \eqref{e:code} gives
+\begin{align*}
+ \ell_i &\ge t_i^2(f_i/2-\rho_i s_i/2+\kappa_i d_i)
+ \ge\delta_i-t_i(1-\rho_i/2)m_{1-i}+\kappa_i t_i^2d_i,\\
+ \ell_i &\le t_i^2(f_i/2+\rho_i s_i/2)
+ \le t_i(1+\rho_i)m_i/2 .
+\end{align*}
+Here $t_i(1-s_i)\le m_{1-i}$ and $t_i s_i\le m_i$.
+At an empty set use zero for every associated term. The regret
+from endpoint $i$, meaning distance lost toward $1-i$ in its
+maximizing direction, is $m_{1-i}+\ell_i-\ell_{1-i}-\delta_i$.
+It dominates a positive multiple of $m_{1-i}$ plus
+$\kappa_i t_i^2 d_i$ when present. Indeed the two subtracted
+coefficients sum to strictly less than $t_i+t_{1-i}=1$.
+Average diagonal disagreement is at most $2m_{1-i}+t_i d_i$,
+since outside set $i$ the label $i$ has only one answer.
+This gives both margins after dividing by question count.
+Section~\ref{s:cyclic} converts the rational rule to bits.
+\end{proof}
+
+For instance $[1/10,9/10]$ works with three answers, whereas
+$[1/8,7/8]$ needs at least four. Strictness at equality is forced
+by the availability of \emph{all} deterministic choices in the
+product of the supported marginals.
+
+\subsection{All rational intervals to within one answer}
+
+\begin{theorem}\label{t:one}
+For the interval problem of Theorem~\ref{t:ternary}, put
+$r_0=1-a$, $r_1=b$ and
+\[
+ k(r)=
+ \begin{cases}1&r=1,\\ \lfloor1/r\rfloor+1&0<r<1.\end{cases}
+\]
+Outside the common full interval, the minimum $m_*$ satisfies
+\[
+ \left\lfloor\frac1{r_0}+\frac1{r_1}\right\rfloor+1
+       \ \le\ m_* \ \le\ k(r_0)+k(r_1).
+\]
+The two bounds differ by at most one. For $[0,b]$, $0<b<1$,
+the minimum is exactly $\lfloor1/b\rfloor+2$, and likewise after
+reflection. If $a<1/2<b$, the exact minimum is two for the full
+interval, three otherwise when \eqref{e:ternary} holds and four
+in all remaining cases.
+\end{theorem}
+\begin{proof}
+The lower bound is \eqref{e:two}. Give each label $i$ its own
+$k_i=k(r_i)$ answers on every question. Use an independent test
+of Lemma~\ref{l:code} for each $k_i>1$, on the same question set,
+with rational $r'_i=1/k_i+\eta_i<r_i$ and $\eta_i>0$ arbitrarily
+small. For a match on $i$, pay $i$ except that on failure the
+payment moves a fraction $c_i=(1-r_i)/(1-r_i')$ toward $1-i$.
+With a singleton the payment is always $i$ on a match.
+Pay $(a+b)/2$ on mismatch. The constant labels with zero answers
+and the uniform shifts again give the required synchronous endpoints
+in the respective models.
+
+Write $f_i$ for the mass of joint $i$, $g$ for mismatch,
+$s_i=f_i+g/2$, and $\ell_i$ for the unconditional payment moved
+from $i$ on its failures. The lemma gives, with $\delta_i=1-r_i$,
+\[
+ \delta_i f_i-c_i\eta_i g/2+c_i\kappa_i d_i
+       \ \le\ \ell_i\ \le\ \delta_i f_i+2c_i\eta_i s_i .
+\]
+Indeed $\ell_i=c_i(f_i-R_i)$. At singletons use zero for all
+terms with $c_i$. The payment is $f_1-\ell_1+\ell_0+(a+b)g/2$.
+At endpoint $i$ the regret is therefore at least
+\[
+ (b-a)s_{1-i}-(c_i\eta_i+2c_{1-i}\eta_{1-i})s_{1-i}
+       +c_i\kappa_i d_i.
+\]
+Choose the two small parameters so the coefficient remains positive.
+All diagonal disagreements are counted by $d_i$ or by the marginal
+bound $2s_{1-i}$, also when $i$ is a singleton. Determinize by
+Section~\ref{s:cyclic}. The endpoint and midpoint claims follow
+by evaluating the bounds and using Theorem~\ref{t:ternary}.
+\end{proof}
+
+Thus $[1/8,7/8]$ needs exactly four. At the other extreme even
+$[0,1/100]$ has exact cost 102, with arbitrarily many questions
+allowed. No constant number of answers is universal in dimension one.
+
+\subsection{An exact multidimensional minimum}
+
+\begin{theorem}\label{t:simplex}
+Let $N=\conv(0,e_1,\ldots,e_d)$ and
+$P=K=L=\conv(0,r_1e_1,\ldots,r_de_d)$ for rational
+$0<r_i\le1$, some $r_i<1$. If every $r_i>1/2$, then
+\begin{equation}\label{e:minimum}
+ m_* = d+2+\left\lfloor\sum_{i=1}^d\sqrt{2(1-r_i)}\right\rfloor .
+\end{equation}
+In general $1+\sum_i k(r_i)$ answers suffice. This is optimal if
+$\sum_i(k(r_i)-1/r_i)\le1$.
+\end{theorem}
+\begin{proof}
+Apply Theorem~\ref{t:demand} to the barycentric coordinates. For the
+general upper bound use one idle answer and separate label alphabets
+of sizes $k(r_i)$. Pay $e_i$ for a matching label winning the
+test of Lemma~\ref{l:code} with $r=r_i$, otherwise pay zero.
+Use automatic success for a singleton. Then the mean coordinate
+$R_i$ satisfies $r_i s_i-R_i\ge g_i/(2k_i)+\kappa_i d_i$,
+where $k_i=k(r_i)$, $g_i$ is exactly one use of $i$, and for a
+singleton omit the last term. Hence $\sum_i R_i/r_i\le1$ with a
+positive multiple of average diagonal disagreement to spare.
+Indeed $g_i$ controls the equal-question label mismatches involving
+$i$ by a factor $1/q$, and $d_i$ controls differences within $i$.
+We explain the margin adjustment below.
+
+For \eqref{e:minimum} put $\delta_i=1-r_i$ and let
+$M=1+\lfloor\sum_i\sqrt{2\delta_i}\rfloor$. Choose rational
+$t_i>\sqrt{2\delta_i}$ below one for each positive gap, and
+$t_i=0$ otherwise, with $\sum t_i\le M$. There exist subsets $D_i$
+of uniform questions of proportions $t_i$ with no question in more
+than $M$ sets. Place consecutive half-open intervals of those lengths
+inside $[0,M)$ and reduce modulo one, then use a common rational
+subdivision. Replicate the subdivision sufficiently often for all
+the finite tests. Use one idle and one answer per axis plus just
+$M$ further answers, granting one extra bit choice to $i$ on $D_i$.
+Any vacant answers are invalid and receive zero. The identifications
+are identical for both players at each question.
+
+Matching label $i$ succeeds automatically off $D_i\times D_i$.
+On that square use Lemma~\ref{l:code} with two answers and
+$r'_i=1-\delta_i/t_i^2>1/2$ when $t_i>0$. Write $s_D,g_D,d_D$
+for the conditional quantities of the lemma. Since the mass of
+matched $i$ is $s_i-g_i/2$, the bound on success gives
+\[
+ r_i s_i-R_i\ \ge\
+ g_i/2-t_i^2g_D/4-\delta_i(s_i-s_D)+t_i^2\kappa_i d_D.
+\]
+Here $t_i^2g_D\le g_i$ and $t_i|s_i-s_D|\le g_i/2$.
+For the latter, with $\alpha_x,\beta_y$ the two marginal uses of
+$i$, take the expectation of
+$(\one_{D_i}(y)-\one_{D_i}(x))(\alpha_x-\beta_y)$.
+It is $2t_i(s_i-s_D)$ and its absolute value is bounded by $g_i$
+by nonsignalling. The coefficient remaining on $g_i$ is at least
+$1/4-\delta_i/(2t_i)>0$. If $t_i=0$ the surplus is $g_i/2$.
+Summing after division by $r_i$ again gives
+$\sum_i R_i/r_i\le1-\kappa d_{\rm all}$ for some $\kappa>0$,
+where $d_{\rm all}=\dis(p)/q$. The unused marginal mass controls
+idle and invalid reports, and within a label only the questions in
+$D_i$ can have a bit disagreement.
+
+In both constructions every diagonal mismatch has payment zero.
+Replace it by $\alpha z$ for a rational interior point $z$ of $P$
+and a sufficiently small rational $\alpha>0$. The additional expected
+term is $\alpha d_{\rm all}z/q$. Allocate its coefficient from
+the residual weight at zero, using $\alpha/q\le\kappa$. This gives
+\eqref{e:margin} at every unit price by the inradius about $z$.
+The constant labels with zero bit give the inner vertices. Uniform
+shifts on the active questions, using the unique report elsewhere,
+give the outer vertices. All are synchronous, so the adjustment
+leaves them unchanged. Determinization preserves the count.
+The integer lower bounds in \eqref{e:two} now give both optimality
+claims.
+\end{proof}
+
+For example, in dimension three with all $r_i=7/8$ the minimum
+is six. The three demands of $1/2$ each can share two extra answers
+by using different questions. Giving every axis a permanently
+separate second answer would use seven.
+
+\section{A boundary obstruction even for signed binary payments}\label{s:faces}
+
+The next estimate does not assume payments in $N$. It gives an
+additional test for binary implementations of the three-region
+construction when the outer region is also specified.
+
+\begin{theorem}\label{t:face}
+Let a binary game have common questions. Let $D$ be a face of $N$
+exposed by a nonnegative affine slack $\ell$ on $N$ with zero set
+$D$. Suppose $L$ meets $D$ and every point of $L$ has a synchronous
+witness, or that $L$ meets $D$ and the commuting margin
+\eqref{e:margin} holds for the exposing price of this proper face.
+Then $P$ meets $D$ and
+\[
+ \aff(P\cap D)=\aff(K\cap D)=\aff(L\cap D),\qquad
+ \operatorname{dist}(z,\aff(P\cap D))\le C\sqrt{\ell(z)}
+                       \quad(z\in L).
+\]
+The constant may depend on the game and face.
+\end{theorem}
+\begin{proof}
+On the nonsignalling polytope the affine functional $\ell(f[p])$
+has minimum zero. Linear programming duality for the equality
+constraints and nonnegative coordinates writes it there as
+$\sum c_{xyab}p(a,b\mid x,y)$ with $c_{xyab}\ge0$. Declare the
+positive-coefficient pairs forbidden. Along with synchrony these
+are binary clauses on one bit per question. Any synchronous table
+of zero slack avoids all of them.
+
+First choose such a commuting table. In the synchronous tracial
+representation each literal is a projection, complements are
+orthogonal and a forbidden pair has zero product by faithfulness.
+To see the trace directly, projectively dilate and use
+$A_{xa}\psi=B_{xa}\psi$ to cycle a generator around any word in
+the first algebra, then remove the trace null ideal. Forbidding
+$l,m$ gives the two inclusions $l\Rightarrow\bar m$ and
+$m\Rightarrow\bar l$. No strongly connected component contains
+complements, since their projections would agree. A satisfying
+assignment therefore exists. In a topological ordering of the
+components set each literal true when it occurs later than its
+complement. Contraposition guarantees every implication. This
+already gives a local point on $D$.
+
+Choose one such assignment as origin and let $u_i$ mean deviation
+at question $i$. Each clause is now an implication $u_i\Rightarrow u_j$,
+an exclusion $u_i u_j=0$, or a unary prohibition. Collapse the
+cycles of positive implications. The resulting order has the
+property that allowed sets of deviations are precisely the upward
+closed subsets avoiding prohibited vertices and excluded pairs.
+Delete a vertex if its upward closure is inconsistent. Call a pair
+compatible if the union of its upward closures is consistent.
+On deterministic solutions every cell is an affine combination of
+\begin{equation}\label{e:basis}
+        1,\quad u_i,\quad u_i u_j
+        \quad\text{for compatible incomparable pairs }i<j
+\end{equation}
+where the singletons run through surviving classes and $i<j$ in
+the pair list just chooses one ordering. Comparable products reduce
+to the smaller event. These functions are independent. Evaluate at
+the empty set and at the closures of each listed singleton or pair.
+The evaluation matrix is triangular with diagonal ones when the
+distinct closures are ordered by inclusion, since the minimal
+elements recover the generating antichain.
+
+Here are quantitative details preventing a hidden joint-choice
+assumption. For a table $p$ put $e=\ell(f[p])+\dis(p)$. In weighted
+projective form as above, write $U_i$ for an event projection on
+the first side. Every forbidden product satisfies
+$\|U_i U_j S\|_2=O(\sqrt e)$, by the forbidden probability and
+the opposite-side copy. The reverse order follows by taking
+adjoints and commuting through $S$. These estimates hold for
+complementary literals as well. Thus an implication $i\Rightarrow j$
+gives $\|(I-U_j)U_i S\|_2=O(\sqrt e)$. Along a fixed path use
+\[
+ (I-U_k)U_i=(I-U_k)(I-U_j)U_i+(I-U_k)U_j U_i .
+\]
+Move $S$ past the last projection in the second term, at cost
+$O(\sqrt e)$. This proves transitivity to the same precision.
+Cycles identify projections up to that error. If two upward
+closures force an excluded pair $r,s$, insert $U_r,U_s$ between
+the two original projections, using implications on the left
+and right and moving $S$ past bounded suffixes. Their product
+is small. Taking the same vertex twice handles deleted vertices,
+and unary prohibitions are immediate. The constants use only
+finitely many paths. Each pair probability differs by $O(\sqrt e)$
+from the real weighted product on the first side by Cauchy--Schwarz.
+Thus every reduction to \eqref{e:basis} is valid at this precision.
+In particular we do not replace almost identical projections
+against an unrelated factor at quadratic precision.
+
+Each affine functional vanishing on $P\cap D$ vanishes on the
+deterministic solutions just used. Its reduced coefficients vanish
+by triangularity. Hence its value at $f[p]$ is $O(\sqrt e)$.
+Pass to arbitrary commuting tables by tracial density and continuity.
+Use finitely many independent affine equations for $\aff(P\cap D)$.
+Under the first hypothesis take a synchronous witness of $z$.
+Under the second the exposed value on $L$ is the same as on $N$,
+so $\dis(p)\le C'\ell(z)$ by normalization. This proves the distance
+bound and hence the equalities by nesting.
+\end{proof}
+
+\paragraph{Stress tests.}
+Take $N=[-1,1]^2$, $P=K=\conv(\pm e_1,\pm e_2)$ and
+$L=\{(x,y):x^4+y^4\le1\}$. These satisfy the inverse theorem and
+the strict binary midpoint condition. At $y=1$ all three inner
+faces are the same singleton, but
+$1-(1-x^4)^{1/4}=O(x^4)$ while distance to that point is at least
+$|x|$. This rules out a binary realization with either witness or
+margin hypothesis even allowing signed payments. The obstruction
+also applies to arbitrarily flat effective contacts.
+
+The square root cannot generally be improved for individual
+synchronous tables. Use questions $A,B,C$ and the two scores
+\[
+ \ell=\dis(p)+\Pr(a\ne b\mid A,B),\qquad
+ x=p(1,1\mid A,C)-p(1,1\mid B,C).
+\]
+At zero slack every deterministic local strategy has $x=0$.
+On a maximally entangled qubit pair use real rank-one projections
+at angles $0,t,\pi/4$ respectively on both sides. These synchronous
+strategies have $\ell=\sin^2 t$ and $x=-\sin(2t)/4$. This example
+concerns the table estimate with the disagreement term included.
+
+\section{Priority, scope and reproducibility}\label{s:priority}
+
+\paragraph{What was already known.}
+The first range theorem in O'Keefe's repository \cite{single} gives every left-c.e.
+tensor value by a symmetric free binary predicate. The joint paper
+\cite[Theorems 1.1--1.2]{jointvalues} prescribes all four scalar
+maxima in one predicate with synchronous witnesses, and gives
+individual binary quantum ranges. Partial participation estimates
+also occur there. The character norm method in Lemma~\ref{l:code}
+has a precedent in \cite[Theorem 2]{ram}. Our use of both spectral
+ends retains disagreement and partial participation while prescribing
+the constant eigenvalue. In one dimension a whole region prescribes
+\emph{both} extrema. In higher dimensions even the extrema of each
+coordinate leave joint feasibility undecided. For instance
+$\conv(0,e_1,e_2)$ and the unit square have identical coordinate
+ranges and different support at $(1,1)$.
+
+The nearest geometric comparison we located is Choi's Theorem A
+\cite{choi}, as described in \cite[pp.~3--4]{duman}. It realizes
+nested convex sets in four quantum models by fixing rational entries
+of a binary experiment. The direct Zenodo text was unavailable in
+this review, so this comparison is based on Duman's explicit account.
+Duman's Theorem 1 varies a rational objective on a fixed exposed
+face for finite, closure and commuting optima. Theorem 9 studies
+three particular planar images of that face. Duman also recovers
+an individual positive binary cell by deterministic assignments
+in Section 9. Theorem~\ref{t:face} uses a basis for the entire
+affine image and gives a quantitative rate. Perfect binary play
+implying a classical solution is older
+\cite[Theorem 3]{chtw}, \cite[Proposition 3.3]{yz}.
+The vector description of XOR games in Theorem~\ref{t:xor}
+is the standard Tsirelson argument \cite[Section 5]{chtw}.
+
+Russell's two-output representation of synchronous correlation
+sets \cite[Propositions 3.3--3.4 and Remark 3.5]{russell} uses
+a face and explains the nonsignalling exception. The maximizing
+face constructions of Yang and Qian are discussed in
+\cite[p.~3]{duman}. Such embeddings alone give no control over
+strategies off the selected face. In particular Joint alone does
+not give Four. The distinct conclusion for which we found no
+earlier equivalent in these sources is simultaneous prescription
+of the \emph{unrestricted} four vector images, even with vertex
+payments and outer contact. This comparison is limited to the
+sources checked and makes no claim of exhaustive priority.
+
+\paragraph{Audit outcome.}
+We found no counterexample or required change to the three main
+statements at the reference revision. The proof above uses the
+cited compression, tracial density, sorting and repetition results.
+It checks their interfaces and reconstructs the reductions here.
+It is a mathematical audit, with no formal verification of those
+external theorems. The finite choice of occupied charts remains
+existential. The polynomial estimates are per chart for fixed
+routines, not bounds on the size of the final game. The exact
+minimum for general distinct $P,K,L$ and the remaining one-answer
+ambiguity for some off-centre intervals are open in this analysis.
+
+\paragraph{Finite checks.}
+Run \path{regions_audit_check.py} with Python 3. For two questions
+and two answers it checks all 65,536 Boolean tables. Of the 12,504
+with both nonsignalling endpoints, exactly eight have smaller local
+range, all XOR. For a ternary example use two sets of six questions
+and flip the required parity at opposite points of each six-cycle.
+The sign matrix is the all-ones matrix minus twice the opposite-point
+permutation. Its eigenvalues on constants and the orthogonal space
+are $4$ and $\pm2$. The script enumerates $3^{12}=531441$ first
+responses, optimizing every second response exactly by columns.
+The two extrema before determinization are $1/24,23/24$ and all
+optimal deterministic pairs agree on the diagonal. It also checks
+12,300 rational interval comparisons. The five companion checks
+\path{joint_prefix_check.py}, \path{quadratic_prefix_check.py},
+\path{positive_square_check.py}, \path{payoff_regions_check.py}
+and \path{four_regions_check.py} passed in this review. The analytic
+estimates supply the bounds uniform in Hilbert space dimension,
+price and prefix length.
+
+\begin{thebibliography}{99}
+\bibitem{compression} J. Lin, \emph{MIPco = coRE},
+\href{https://arxiv.org/abs/2510.07162}{arXiv:2510.07162}, Theorem 6.5.
+\bibitem{density} J. Lin, \emph{Tracially embeddable strategies},
+\href{https://arxiv.org/abs/2304.01940}{arXiv:2304.01940}, Theorem 3.2.
+\bibitem{single} Repository \texttt{devinokeefe/information-theory}, \href{https://github.com/devinokeefe/information-theory/blob/1aec2545366ec3b8e649400b77f8d8216b22c91b/papers/values-of-nonlocal-games/src/results.tex}{\emph{The values of finite nonlocal games with independent uniform questions and binary answers}}, Theorem 1.1, source revision \texttt{1aec2545366e}.
+\bibitem{jointvalues} Repository \texttt{devinokeefe/information-theory}, \href{https://github.com/devinokeefe/information-theory/blob/f027426738a75b87ba94372480d203f7fc124bed/papers/joint-values-of-nonlocal-games/src/results.tex}{\emph{Joint values of nonlocal games and pairs of norms in free group algebras}}, source revision \texttt{f027426738a7}.
+\bibitem{choi} K. Choi, \emph{Four quantum correlation models on one affine slice},
+\href{https://doi.org/10.5281/zenodo.25342956}{Zenodo 25342956}, cited via \cite{duman}.
+\bibitem{duman} A. Duman, \emph{Forced probabilities and computability on faces of synchronous quantum correlations},
+\href{https://hexagonmath.org/pdf/2612.04832v2}{Hexagon 2612.04832v2}.
+\bibitem{chtw} R. Cleve, P. H{\o}yer, B. Toner and J. Watrous,
+\emph{Consequences and limits of nonlocal strategies},
+\href{https://arxiv.org/abs/quant-ph/0404076}{quant-ph/0404076}.
+\bibitem{yz} T. Yu and L. Zhi, \emph{A noncommutative Nullstellensatz for perfect two-answer quantum nonlocal games},
+\href{https://arxiv.org/abs/2501.11826}{arXiv:2501.11826}.
+\bibitem{russell} T. B. Russell, \emph{Two-outcome synchronous correlation sets and Connes' embedding problem}, \href{https://arxiv.org/abs/1910.01696}{arXiv:1910.01696}.
+\bibitem{ram} R. Ramanathan, R. Augusiak and G. Murta,
+\emph{Generalized XOR games with d outcomes and the task of non-local computation},
+\href{https://arxiv.org/abs/1502.02974}{arXiv:1502.02974}.
+\end{thebibliography}
+\end{document}

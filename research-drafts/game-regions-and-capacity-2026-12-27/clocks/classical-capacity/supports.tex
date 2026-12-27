@@ -1,0 +1,332 @@
+\subsection{Localizing a bit simultaneously over sets of sites}\label{sec:localize}
+
+Call $t$ frequent if $\Pr(t\in A)\ge q/4$. For a set $J$
+of name positions let $D_J$ denote the corresponding class bits.
+The next assertion gives \emph{joint} conditional entropy bounds
+for arbitrary sets of frequent sites. A bound separately for
+each $t$ with the same error would be insufficient.
+
+\begin{lemma}\label{lem:localize}
+One can assign each frequent site $t$ a set $B_t$ of at most
+$D$ name positions, using just the laws, such that for every
+set $T$ of frequent sites
+\begin{equation}\label{eq:loc-joint}
+           H(Y_T\mid D_{\cup_{t\in T}B_t})\le C\mathcal E .
+\end{equation}
+For any fixed second input with $T\subseteq A$ one also has
+\begin{equation}\label{eq:loc-actual}
+ H(Y_T\mid D_{I\cap\bigcup_{t\in T}B_t})
+                        \le C\mathcal E+H(Y_A\mid N).
+\end{equation}
+Here $I$ is the full set of available positions in the block.
+The last entropy uses that fixed input.
+\end{lemma}
+
+\begin{proof}
+First enlarge to a random set $P$ of coordinates of $X^*$ with
+a product law on the following cells. Give each class bit an
+independent Bernoulli $2p$ indicator of inclusion. At each
+site take independently a uniform two-element subset of $[K]$
+and include all auxiliaries indexed by its two members.
+This two-element subset is one cell.
+
+Couple the actual public law to these cells sequentially.
+At a good history the flag indicators fit below the independent
+Bernoulli variables by exposing the flags in sequence. The
+strict conditional bound following \eqref{eq:flag-moments} persists
+for $\delta$ sufficiently small, as all feasible histories in
+one site have uniformly positive reference probability.
+Given these flags, the selector is close enough to uniform
+to be coupled to belong to the independent two-element subset.
+Indeed a uniform pair hits every nonempty proper $J\subset[K]$
+with probability strictly greater than $|J|/K$. The inequalities
+for this finite transportation problem thus have slack. Route
+the selector masses into the pair masses along incidences.
+The cut inequalities are exactly the hit bounds. At bad
+histories draw independently. In either case the cells
+at the new site have their prescribed product law given the
+whole preceding past. Complete the second input conditionally.
+The set $P$ covers the class and auxiliary positions needed
+for $N$ except at bad histories, so
+\begin{equation}\label{eq:enlarge-bit}
+                  \E H(Y_A\mid X^*_P)=O(\mathcal E).
+\end{equation}
+Restoring the positions at one bad history costs
+$O(1+\log(1/a))$ bits.
+
+Fix $0<\epsilon<1/(4(D+1))$. For frequent $t$ take the positions
+whose conditional inclusion probability in $P$ given $t\in A$
+is greater than $1-\epsilon$. No auxiliary can qualify since
+$2/K<q/16$. If $D+1$ class positions qualified, their joint
+inclusion probability would exceed
+\[
+ (q/4)(1-(D+1)\epsilon)>(2p)^{D+1},
+\]
+contradicting independence. These are the sets $B_t$.
+
+\paragraph{A coupling that eliminates outside positions.}
+Fix any set $U$ of class positions. Use $b$ independent copies
+of the coupled experiment, including all second choices.
+Make one further copy of the product cells, independently
+across cells given the first $b$ copies, as follows.
+\begin{itemize}
+\item At a class cell of $U$ take an independent draw.
+Elsewhere force zero if all $b$ indicators were one, and
+otherwise use probability $2p/(1-(2p)^b)$ of one.
+\item For a pair cell take a uniform pair disjoint from
+the intersection of the first $b$ pairs. It exists since
+$K\ge4$ and has uniform marginal by symmetry.
+\end{itemize}
+The last set has the prescribed product law, and the intersection
+of all $b+1$ sets is contained in $U$. Complete the last second
+input using its conditional law given this last set.
+
+For a sufficiently large fixed $b$, each frequent $t$ with
+$B_t\subseteq U$ is activated in all copies with probability
+at least $(q/4)^{b+1}/2$. To prove uniformity in block
+length, condition the first $b$ experiments on activation at
+$t$. Their sets remain independent, each with law $\nu$ having
+divergence at most $\log(4/q)$ from the product law, by data
+processing from conditioning on this event.
+
+Order the cells. At a cell with reference law $\mu$ write
+$\mu_j$ for the next law in copy $j$ given its own past.
+Given these $b$ pasts and the past of the last set, the next
+cells in the first $b$ experiments still have product law
+$\prod_j\mu_j$. Indeed the last past used only earlier cells
+and independent auxiliary randomness. For the law of the
+last cell compare the kernel applied to $\prod_j\mu_j$ with
+its application to $\mu^b$. Replace the factors one at a time.
+A replacement at $j$ changes the output in total variation by
+at most
+\[
+                     \|\mu_j-\mu\|_{\TV} r_j ,
+\]
+where $r_j$ is the conditional probability that the other
+$b-1$ draws have nonempty intersection, with a Bernoulli one
+representing a singleton. The kernel is constant in argument
+$j$ otherwise. In $U$ the variation is zero.
+
+For cells outside $U$ one has
+$\E r_j^2\le\E r_j\le K(1-\epsilon)^{b-1}$.
+Indeed each possible position has probability at most
+$1-\epsilon$ in every other copy, under either $\nu$ or the
+product reference. This bound for $\nu$ is a marginal bound
+averaged over its past, by the definition of $B_t$. After averaging out the last past, $r_j$ depends
+only on the other first-copy pasts and is independent of
+$\|\mu_j-\mu\|_{\TV}$. On these two finite cell alphabets
+$D_{\rm KL}(\xi\Vert\mu)\le C\|\xi-\mu\|_{\TV}^2$, by
+$\ln x\le x-1$ and the least positive reference mass.
+Use Cauchy--Schwarz on the $b$ replacements and Pinsker on
+each input variation. By the divergence chain rule and
+convexity to drop the extra pasts, the divergence of the last
+set from its product law is bounded by
+\[
+ C K b(1-\epsilon)^{b-1}
+     \sum_{j=1}^b\sum_{\text{cells}}\E D_{\rm KL}(\mu_j\Vert\mu)
+ \le C K b^2(1-\epsilon)^{b-1}\log(4/q).
+\]
+Take $b$ large enough for total variation below $q/8$.
+Conditional completion does not increase it. The last
+activation has conditional probability at least $q/8$,
+proving the claim.
+
+\paragraph{Intersecting the data.}
+For common data $C'$ and disjoint residual data $X',X''$
+from $X^*$,
+\[
+ H(Z\mid C')\le H(Z\mid C',X')+H(Z\mid C',X'')
+                          +I(X';X''\mid C').
+\]
+This follows by the chain rule. The last term is bounded by
+the joint divergence of \emph{all three} subarrays from the
+product reference, hence by $\partial(L)$. Use $Z$ equal to
+the hidden bits on the intersection of the two target sets.
+Iterate over the $b+1$ copies and apply \eqref{eq:enlarge-bit}.
+The expected entropy of the hidden bits on the activated
+intersection given $D_U$ is $O(\mathcal E)$, since the
+data intersection lies in $U$.
+
+Use $U=\bigcup_{t\in T}B_t$ and restrict this conclusion to
+$T$. In a fixed chain expansion on $T$ conditional on $D_U$,
+each entropy term appears with probability at least
+$(q/4)^{b+1}/2$, with at most its original conditioning past.
+The experiment is independent of the first input. This proves
+\eqref{eq:loc-joint}. To prove \eqref{eq:loc-actual}, intersect
+once more with the actual class bits $D_I$ and all auxiliaries
+at the selected $h$ in each site. They suffice for the fixed
+$N$. The same inequality gives the result.
+\end{proof}
+
+\subsection{From simultaneous entropy to individual tests}\label{sec:local-tests}
+
+We derive four consequences for the sets $B_t$. The names of a
+set form a multiset when site indices are dropped.
+\begin{lemma}\label{lem:verify-bits}
+For the frequent sites the following estimates hold.
+\begin{enumerate}
+\item Except at $O(\mathcal E)$ sites, $B_t$ has an authorized
+multiset, thus has size $D$.
+\item The expected number of frequent activated sites with
+$B_t\not\subseteq I$ is $O(\mathcal E)$.
+\item After removing $O(\mathcal E)$ sites, every position
+belongs to at most a fixed number of the remaining $B_t$.
+\item For each fixed $\eta>0$, among the remaining sites there
+are at most $O_\eta(\mathcal E)$ pairs with intersecting sets
+and probability at least $\eta$ of simultaneous activation.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Here a bound on one joint entropy must pay for many scalar tests.
+We first show how to find conditioning data which do this while
+leaving the typical local distribution nearly unchanged.
+
+Let $W$ be a set of frequent sites and $C_t\subseteq B_t$ such
+that for every $W'\subseteq W$,
+\begin{equation}\label{eq:joint-hyp}
+             H(Y_{W'}\mid D_{\cup_{t\in W'}C_t})\le B' .
+\end{equation}
+We use this both for the original supports and for their
+intersections with $I$ at a fixed second input, by
+Lemma~\ref{lem:localize}. In either case take a fresh second
+input of the original law for any side-output test in this proof.
+Fix a set $F$ of name positions. Suppose each position in the
+sets $C'_t=C_t\setminus F$ has multiplicity at most $d_0$.
+Choose $z$ uniformly in $[z_0,2z_0]$ for fixed $0<z_0<1/8$ and
+take a random $R\subseteq W$ at independent density $z$.
+For fixed $R$ put
+\[
+       J=F\cup\bigcup_{t\in R} C_t,\qquad Z_0=(Y_R,D_J).
+\]
+We claim
+\begin{equation}\label{eq:sparse-derivative}
+  \E\sum_{t\in W\setminus R} H(Y_t\mid Z_0,D_{C_t})
+       \le B'/z_0+d_0(B'+\partial(L)).
+\end{equation}
+To see this differentiate the polynomial
+$\Phi(z)=\E_R H(Y_R\mid D_J)$, taking $z$ fixed. In the product
+law each coordinate contributes the difference between its
+presence and absence to the derivative. The chain rule gives
+\begin{align*}
+ (1-z)\Phi'(z)=\E_R\sum_{t\in W\setminus R}
+ \big[H(Y_t\mid Z_0,D_{C_t})-
+           I(Y_R;D_{C_t\setminus J}\mid D_J)\big].
+\end{align*}
+For fixed $R$, bound each mutual information by the expected
+divergence of the indicated class bits given $Z_0$ from their
+product reference. Summing the chain expansions costs at most
+$d_0$ times the full remaining divergence, since restriction
+to a subtuple only reduces the conditioning past. The latter
+divergence is at most $\partial(L)+H(Y_R\mid D_J)$ by the
+divergence chain rule, hence at most $\partial(L)+B'$.
+As $0\le\Phi\le B'$, integration by parts gives
+$\int_{z_0}^{2z_0}(1-z)\Phi'(z)\,dz\le B'$. This proves
+\eqref{eq:sparse-derivative}.
+
+Except for an expected $2z_0(1+Dd_0)|W|$ or fewer sites, $t$
+lies outside $R$ and $C'_t$ misses $J$. Indeed each position
+can be brought into $J$ by at most $d_0$ other sites. For
+the remaining tests, the sum of the expected divergences of
+\[
+              (D_{C'_t},(V_{t,h})_{h\in[K]})
+\]
+from their independent reference laws conditional on $Z_0$ is
+at most $(1+d_0)(\partial(L)+B')$, by the same chain argument.
+This includes the version with the union of two such tuples
+for each of a disjoint family of pairs of targets. The side
+deficit has the separate bound
+\begin{equation}\label{eq:side-deficit}
+     n-H(S\mid Z_0)\le \Gamma+|F|+(D+1)|R|.
+\end{equation}
+Indeed $H(Z_0)\le |F|+(D+1)|R|$. By subadditivity the bound
+also holds for the sum of the individual deficits or the
+deficits of disjoint pairs. These are the mixed side bits.
+The fresh second input keeps its original law conditional on
+$Z_0$.
+
+\paragraph{The balance test.}
+Suppose every $C'_t$ is too small or has an unauthorized
+multiset. Let $\xi>0$ be the least nonzero distance from
+$1/2$ among the finitely many Boolean probabilities on at
+most $D$ independent bits with the prescribed biases. At a
+fixed background value $Z_0$ for a remaining site, consider
+three errors.
+\begin{enumerate}
+\item Predict $Y_t$ by the most probable bit given $Z_0,D_{C'_t}$.
+Its error is at most the conditional entropy averaged over these
+class bits, since $1-\max_i p_i\le H(p)$.
+\item Compare the conditional class and dummy tuple to its product
+reference in total variation.
+\item Compare the conditional side bit $S_t$ to a fair bit in
+total variation.
+\end{enumerate}
+They cannot all be less than $q\xi/32$. Under exact prediction
+and the reference law, the side bit has bias in absolute distance
+from $1/2$ at least $(q/4)\xi$ by Lemma~\ref{lem:bias}.
+The prediction is used on activation and the selected dummy is
+fair otherwise. The first two errors change this probability by
+at most their sum. This contradicts the third bound.
+
+Pinsker bounds the squares of the last two errors by the
+corresponding divergences. Averaging over $Z_0,R,z$ and
+using the estimates above yields, for an effective fixed $C$,
+\begin{align}
+ |W|&\le 2z_0(1+Dd_0)|W| \nonumber\\
+ &\quad+C\left[(1/z_0+1+2d_0)(B'+\partial(L))
+       +\Gamma+|F|+2z_0(D+1)|W|\right].
+ \label{eq:balance-count}
+\end{align}
+For example one may take $C=2(32/(q\xi))^2$.
+Crucially, $d_0$ does not multiply $|F|$ in this estimate.
+
+If all $C_t$ themselves are too small or unauthorized, take
+$F$ to consist of positions of multiplicity greater than $d_0$.
+Any strict subset has size below $D$ and remains excluded.
+Since $|F|\le D|W|/d_0$, first take $d_0$ large enough and
+then $z_0$ small enough to absorb all terms proportional to
+$|W|$ on the right. Thus $|W|=O(B'+\mathcal E)$.
+Use \eqref{eq:loc-joint} on the sites failing authorization
+to prove part 1. Use \eqref{eq:loc-actual} on the frequent
+activated sites missing a position with $C_t=B_t\cap I$
+to prove part 2 after averaging. The term $H(Y_A\mid N)$
+is charged only once for each fixed second word.
+
+For part 3 let $F$ consist of all positions of multiplicity
+greater than $d_0$ among the frequent sites. Let $W$ be the
+sites touching $F$, and take $C_t=B_t$ there. Again
+$|F|\le D|W|/d_0$, and every $C'_t$ is too small. Apply
+\eqref{eq:balance-count} with the same choices and
+\eqref{eq:loc-joint}.
+
+\paragraph{The pair test.}
+Take a disjoint family of pairs as in part 4. Use its members
+as $W$, take $C_t=B_t$, $F=\varnothing$, and apply
+\eqref{eq:sparse-derivative} to the individual targets and
+the tuple and side bounds to pairs. Omit an entire pair if
+either site is lost to the background. The two individual
+predictions have combined error at most the sum of their
+error probabilities. At sufficiently small errors in prediction,
+joint tuple variation and joint side variation, each Boolean
+function must be balanced by the preceding test. Thus each
+is the all-common event or its complement. For the product
+reference their absolute covariance is
+\[
+             \frac14\left(\Big(\prod_{j\in B_t\cap B_u}x_j\Big)^{-1}-1\right)>0,
+\]
+with $x_j$ read by name at each physical position. In the
+idealized side pair this is multiplied by the probability
+of simultaneous activation. All other cases use at least one
+independent fair dummy. The result is bounded below by $\eta$
+times a fixed positive minimum. Since both idealized marginals
+are fair, the difference from $1/4$ in the probability of
+two ones is this absolute covariance. Taking each error
+below the smaller of $q\xi/32$ and one eighth of this lower
+bound is impossible, by the triangle inequality.
+
+Applying the same estimates as for \eqref{eq:balance-count},
+now with $d_0$ fixed and $z_0$ sufficiently small for this
+new threshold, bounds the number of disjoint pairs by
+$O_\eta(\mathcal E)$. The graph of all such pairs has maximum
+degree at most $Dd_0$ by part 3. A greedy maximal matching
+proves the bound for all pairs.
+\end{proof}

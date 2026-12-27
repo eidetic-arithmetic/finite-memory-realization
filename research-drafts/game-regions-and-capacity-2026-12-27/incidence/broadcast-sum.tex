@@ -1,0 +1,749 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.95in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,allcolors=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\rank}{\operatorname{rank}}
+\title{Exact sum capacities of classical broadcast channels\\
+\large Six private messages, one table and three error criteria}
+\author{Jason Gray and Nick Etz mathematics programme}
+\hypersetup{pdfauthor={Jason Gray and Nick Etz}}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A finite rational memoryless broadcast
+channel can have any prescribed left computably
+enumerable fractional part of its sum capacity,
+simultaneously for zero error, vanishing maximal
+error and vanishing average error. Six receivers
+suffice. We also realize every such fractional
+part of the largest equal rate. In particular
+one table has both numbers of the Turing degree
+of the halting set. The proof uses two opposite
+transmissions under related keys and a linear error bound for
+recovering a permutation from adaptive masks.
+A noisy linearity test with full support makes
+the information cost proportional to the entropy
+deficit even when exceptional positions would be
+expensive to disclose.
+\end{abstract}
+
+\section{One sum}
+
+Use the private-message broadcast model of
+\cite{Face}, now with six receivers.
+A deterministic encoder maps six independent
+uniform messages into a block of inputs to a
+finite memoryless channel. The six decoders
+each see only their own output block and must
+recover their respective messages. There is
+no feedback or assistance. Use the closed
+achievable rate region, dealing separately
+with zero probability of error, vanishing
+maximum over message tuples of the conditional
+probability of any error, and vanishing average
+of the same probability. Logarithms are binary.
+Write $S$ for the maximum sum of the rates,
+$R_*$ for the largest rate simultaneously
+achievable by all six users up to closure.
+
+\begin{theorem}\label{t:main}
+Let $t\in[0,1)$ be left c.e., meaning that
+it has computable increasing rational
+approximations, with repetitions allowed.
+There is a finite rational channel of the
+above kind with conditionally independent
+outputs given the input such that
+\[
+                   S=6R_*=N+t
+\]
+with the same integer $N$ for all three
+criteria. One can prescribe the residue of
+$N$ modulo six.
+Consequently the possible fractional parts
+of $S$, and also of $R_*$, for rational
+channels are exactly the left c.e.\ numbers
+in $[0,1)$, for each criterion.
+\end{theorem}
+
+In particular take $t=\sum_{j\in\cH}4^{-j-1}$
+where $\cH$ is the halting set. Each of $S,R_*$
+for this one channel computes the halting set
+by successive digit recovery, since subsequent
+digits have total weight at most one third of
+the current digit unit.
+
+Peng \cite{Peng} and the companion \cite{Broad}
+study uniform hardness of broadcast channel
+capacities with varying tables. The more direct
+five-user construction in \cite{Face} gives
+a noncomputable region on a single dyadic table.
+It relies on extracting the extreme coordinate
+on a face. Its error bound near the face is
+sublinear in the deficit exponent, and cannot
+by itself determine the sum capacity. Here
+we introduce a second mask experiment and
+prove a linear bound. The target is inspired
+by the two-sender results of \cite{OK,Profile}.
+The broadcast encoder may adapt every input to
+all messages, including the masks used to
+verify the permutation action.
+
+\section{A second query}
+
+Use exactly the report alphabet from
+\cite[Section 2]{Face}, obtained from
+\cite[Sections 3--5]{OK},
+\cite[Section 2]{Profile} and
+\cite[Theorem 1.1]{Local} for the segment
+$[0,y]\times\{0\}$, where $0<y<1$ is left c.e.
+We recall precisely its required properties.
+\begin{itemize}
+\item The public field $T$ has $h$ bits. Each
+report determines masks $C,Z\subset[m]$ of
+equal size and a reward $\rho\in[-J,1]\cap\Z$.
+There is a positive integer scale $C_0$.
+\item For any distribution on $n$ reports
+and any fixed permutation $P$ of the $mn$
+positions, concatenate masks across the block.
+Then
+\begin{equation}\label{e:reward}
+ \EE\sum_{i=1}^n\rho_i
+   \le n y/C_0+K_0(\EE|Z\triangle P C|+nh-H(T)).
+\end{equation}
+We write the same letter for an entire word,
+and subscripts indicate time. This is the
+permutation estimate of \cite[Section 2]{Face}.
+\item On blocks approaching the first-coordinate
+optimum, one can choose fixed $P$ and reports
+for all $T$ words with $Z=P C$, with the same
+reward word independently of $T$ and average
+reward tending to $y/C_0$.
+\end{itemize}
+The constants $m,h,J,K_0,C_0$ can be bounded
+by polynomials in an auxiliary input length
+bound $H$ for a fixed algorithm describing the
+segment, and the scale can be prescribed as a
+sufficiently large polynomial majorant. Indeed
+the local description has that size by the
+uniform form of \cite[Theorem 1.1]{Local}.
+The forest and tag counts are polynomial by
+the construction of \cite[Section 2]{Profile},
+and \eqref{e:reward} costs only polynomial
+factors in these counts, the word lengths and
+the reward range, as seen in the edge and
+chain corrections in \cite[Section 2]{Face}.
+Only valid segment descriptions need obey the
+conclusions.
+
+The enlarged report $R$ adds a public mask $W$
+and a hidden mask $B$, both completely free
+subsets of $[m]$. Write $\cT=(T,W)$ for the
+public part and $\xi$ for all remaining fields,
+so $R=(\cT,\xi)$. Let $X=(V,U)$ consist of
+two binary words of length $l=mn$. Allow
+\emph{arbitrary} dependence between $X$ and
+the report words. Put
+\begin{align}
+ d={}&l-H(V)+l-H(U)+n(h+m)-H(\cT\mid X)
+                         +H(\xi\mid\cT)\notag\\
+    &\hspace{7mm}+ H(V_C\mid U_Z,R)+H(V_W\mid U_B,R),
+       \qquad a=\EE(|B|-|W|).\label{e:d}
+\end{align}
+Subwords are given in increasing order.
+Here and below constants in $O(\cdot)$ for
+the recovery argument are absolute or bounded
+polynomially in $m,h,J,K_0,C_0$.
+
+\begin{theorem}[Linear recovery]\label{t:recover}
+We have $a\ge-O(d)$. A permutation $P_X$
+depending only on $X$ can be chosen with
+\[
+               \EE|Z\triangle P_X C|=O(d+\max(a,0)).
+\]
+\end{theorem}
+
+The asymmetric term $a$ will be subtracted
+from the reward, using that $|B|-|W|$ sums to
+zero on honest blocks. The core of the proof
+is to avoid revealing the positions at which
+a conditional law of $W$ is far from fair.
+
+\section{Noisy tests of linearity}
+
+\begin{proof}[Proof of Theorem~\ref{t:recover}]
+For a record $D$ with $I(X;D)=O(d)$ and
+sets $A,B'$ determined by it, use
+\[
+    \Delta_D(A,B')=H(V_A\mid U_{B'},D)+H(U_{B'}\mid V_A,D).
+\]
+Both whole-word deficits conditional on $D$
+are $O(d)$, so each conditional subword
+entropy differs from its expected length
+by $O(d)$. Take $D=R$, which qualifies by
+\eqref{e:d}. Then
+\[
+ \Delta_D(C,Z)=O(d),\qquad
+ \Delta_D(W,B)=a+O(d).
+\]
+This proves the lower bound on $a$.
+In what follows write $b=d+\max(a,0)$ and
+allow $I(X;D)=O(b)$. For every actual copy
+of $R$ included in $D$ with the correct
+joint law with $X$ the displayed distances
+are $O(b)$ by conditioning. This bound persists
+under any fixed finite expression of unions
+and intersections applied to both sides.
+Indeed
+\[
+ \Delta_D(A\cap A',B'\cap B'')+\Delta_D(A\cup A',B'\cup B'')
+        \le\Delta_D(A,B')+\Delta_D(A',B'')+O(b)
+\]
+when the sets are determined by $D$.
+Expand the distances as twice the joint entropy
+minus the marginal entropies, use submodularity
+on the joint words and the whole-word deficits
+on each of the margins.
+
+\paragraph{How to perform a test.}
+Take one, two or three latent random masks
+$S_j$ on the $l$ positions. Given any initial
+record $D_0$ with $I(X;D_0)=O(b)$, sample the
+masks independently of $X$ conditional on
+$D_0$. Use independent tuples of bits across
+positions, with each individual bit fair
+and every possible tuple of probability at
+least $1/16$. These requirements apply for
+each value of $D_0$.
+For each argument $S_j$ we construct three
+actual reports, meaning three report words
+of length $n$. The construction uses only
+$X,S_j$ and fresh coins, separately for each
+$j$. Denote the bitwise majority of the
+three $W$ masks by $S_j^*$ and of the three
+$B$ masks by $F_j$. We will have
+\begin{equation}\label{e:simulate}
+       \EE |S_j^*\triangle S_j|=O(d),\qquad
+       I(X;D)=O(b)
+\end{equation}
+for $D$ consisting of $D_0$ and all the actual
+reports. Crucially, $D$ omits the latent masks.
+
+Construct the three $W$ strings one bit at a
+time. In leaf $i\in\{1,2,3\}$ its desired
+probability of one is $1/2+\epsilon_i$ in
+the true law given $X$ and its own past.
+If $|\epsilon_i|\le1/32$ at all three leaves,
+use the four triples with majority equal to
+the latent bit. When it is zero, assign
+probability $1/4+\epsilon_i$ to the triple with
+a single one at $i$, and use the remaining mass
+on the all-zero triple. When it is one, use
+the complemented rule with shifts $-\epsilon_i$.
+Each of the three desired probabilities is now
+correct after averaging over the fair latent
+bit. When any shift exceeds the cutoff in
+absolute value, draw the three bits independently
+at the desired probabilities. In all cases
+they have the right one-leaf law conditional
+on $X$ and the joint past. Thus the expected
+sum of $\epsilon_i^2$ over all leaves and
+steps is $O(d)$ by Pinsker and the chain rule
+for $l-H(W\mid X)$. In particular only $O(d)$
+positions in expectation can lose the majority
+identity.
+
+To bound leakage, compare the law of the
+generated bits given $X,D_0$ with the law
+given $D_0$ using zero shifts throughout.
+At one position after averaging over the
+latent tuple, the reference probability of
+every outcome is at least $4^{-3}/16$ by full
+support. In the small-shift case the change in
+each probability is at most a constant times
+the sum of the absolute shifts. The relative
+entropy therefore costs at most a constant
+times their sum of squares, by the chi-square
+bound. In all other cases the same conclusion
+holds by boundedness and the cutoff. By the
+chain rule the added information about $X$
+is $O(d)$, since the reference uses $D_0$
+alone. Complete each report independently
+using its conditional law given $X$ and its
+own $W$. The additional information is at
+most the sum over leaves of
+\[
+          nh-H(T\mid X,W)+H(\xi\mid\cT)\le d.
+\]
+This proves \eqref{e:simulate}.
+
+Since majority uses only unions and intersections,
+we have $\Delta_D(S_j^*,F_j)=O(b)$.
+In particular for every nonempty set of
+arguments the expected size of the intersection
+of their $F_j$ equals that of the corresponding
+$S_j$ up to $O(b)$. First use the distances
+and whole-word deficits with $S_j^*$, then
+use \eqref{e:simulate} in expected sizes.
+The statement remains valid when also intersecting
+with an initial pair $A,B'$ on the latent and
+output sides respectively, provided
+$\Delta_D(A,B')=O(b)$ and $D_0$ determines
+these sets. Thus by inclusion-exclusion all
+fixed Boolean combinations have expected
+sizes matching up to $O(b)$.
+
+\paragraph{An approximate coordinate selection.}
+Identify masks with binary vectors and write
+addition for symmetric difference. At fixed
+$X$ write $f_i(s)$ for the conditional expected
+sign $(-1)^{F_{j,i}}$ at coordinate $i$ when
+$S_j=s$. Use trivial $D_0$ and three arguments
+$S_1,S_2,S_3=S_1+S_2+N$ with independent
+uniform $S_1,S_2$ and independent noise $N$
+having independent bits of probability $1/4$.
+Each triple then has probability at least
+$1/16$. Write hats for normalized Fourier
+coefficients on the uniform cube and $\tau=1/2$.
+Comparing the sign products as above gives
+\begin{align}
+ \EE_X\sum_i \widehat f_i(0)^2&=O(b),\label{e:noise}\\
+ \EE_X\sum_i\sum_\chi
+       \tau^{|\chi|}\widehat f_i(\chi)^3
+                                     &=\tau l+O(b).\notag
+\end{align}
+Indeed the first line compares two independent
+arguments, with latent sign product of mean
+zero at each coordinate. In the second use
+all three. The product of three characters
+has zero expectation unless all three characters
+coincide, and then its expectation is the
+noise multiplier $\tau^{|\chi|}$.
+
+Let $M_i$ be the largest Fourier coefficient
+on a singleton. By Parseval the sum over
+nonzero $\chi$ on the second line is at most
+$\tau\max(M_i,\tau)$ at fixed $X,i$.
+The term at zero costs at most
+$\widehat f_i(0)^2$ in absolute value.
+Since $1-M_i\le4(1-\max(M_i,\tau))$ we obtain
+$\EE_X\sum_i (1-M_i)=O(b)$. Choose a
+maximizing singleton at every row, breaking
+ties deterministically. The resulting matrix
+$J_X$ of unit rows satisfies
+\begin{equation}\label{e:unit}
+                 \EE|F_j+J_X S_j|=O(b).
+\end{equation}
+This is valid in all the above experiments,
+since each latent argument is uniform given
+$X,D_0$ and each answer uses its own fixed rule.
+
+\paragraph{Exposing missing columns.}
+The matrix $J_X$ may contain repeated rows.
+We cannot condition freely on this matrix
+since its information cost is unknown.
+We first obtain a noisy copy $J'$ of unit rows
+with
+\begin{equation}\label{e:rank}
+         I(X;J')+\EE\rank(J_X-J')=O(b).
+\end{equation}
+Ranks here are over $\F_2$.
+Let $\mu$ be the marginal law of $J_X$.
+With a single latent argument $S$ and no
+initial record write $S^*,F$ for the
+observed masks. For any matrix $J$ put
+\[
+          L(J;u,v)=\min_s \{|u+s|+|v+Js|\}.
+\]
+Relative entropy of the posterior of $J_X$
+given $D$ against the law proportional to
+$4^{-L(J;S^*,F)}\mu(J)$ yields
+\[
+ \EE\left[-\log\EE_{J\sim\mu}4^{-L(J;S^*,F)}\right]
+  \le I(J_X;D)+2\EE L(J_X;S^*,F)=O(b)
+\]
+by using $s=S$ on the right.
+The same bound holds with $S,J_XS$ in place
+of $S^*,F$ since $L$ is Hamming Lipschitz
+in both positions. Jensen conditional on $X$
+allows the average over uniform $S$ to move
+inside the negative logarithm.
+
+For fixed $X,J$ let $r=\rank(J_X-J)$ and
+select $r$ independent rows of that difference.
+For a uniform $S$, the difference $(J_X-J)S$
+on these rows is uniform. In $L(J;S,J_X S)$,
+an input change $s+S$ on the columns used
+by $J$ at the selected rows, and an output
+change $J_X S+Js$ on those rows, together
+specify this difference on the rows. These
+two changes involve at most $2r$ bits, of
+total weight at most the full cost at $s$.
+Consequently
+\[
+          \EE_S 4^{-L(J;S,J_X S)}
+            \le 2^{-r}(1+1/4)^{2r}=(25/32)^r .
+\]
+Indeed sum over all possible pairs of changes,
+each describing one possible difference.
+We have proved
+\[
+    \EE_X[-\log\EE_{J\sim\mu}(25/32)^{\rank(J_X-J)}]=O(b).
+\]
+Sample $J'$ given $X$ by tilting $\mu$ by
+the power inside the expectation. The last
+left side equals the expected relative entropy
+of the tilted law to $\mu$ plus
+$\log(32/25)$ times the expected rank, proving
+\eqref{e:rank}.
+
+For a matrix of unit rows let its missing set
+be the columns it does not use. Call these
+sets $A,A'$ for $J_X,J'$. Then
+\[
+             |A\triangle A'|\le 2\rank(J_X-J')
+\]
+since a row basis of the difference uses
+at most that many columns. Given $X,J'$
+sample a fair subset $A''$ of $A\cap A'$.
+This costs $O(b)$ in further information,
+because the relative entropy to a fair subset
+of $A'$ is $|A'\setminus A|$. Take
+$D_0=(J',A'')$.
+Use two arguments whose corresponding sign
+bits have correlation $\tau$ on $A''$ and
+zero elsewhere, with fair marginals.
+The tuple probabilities meet the required
+bound. In the latent masks the expected sum
+of products is $\tau\EE|A''|$. In their
+images under $J_X$ it is zero, since the
+matrix uses no column in $A''$. By the
+intersection estimates and \eqref{e:unit}
+we conclude $\EE|A''|=O(b)$. Thus
+$\EE|A|=O(b)$ as well.
+Complete $J_X$ to a permutation $P_X$ by
+keeping one row per used column and filling
+the remainder with the missing columns,
+using a fixed ordering. This changes
+$\EE |A|$ rows on average, so \eqref{e:unit}
+holds also with $P_X$.
+
+\paragraph{Testing the original mask.}
+Take the original report $R$ for $D_0$.
+Use two arguments with corresponding sign
+bits of correlation $\tau$ on $C$ and zero
+elsewhere. The signed product summed over $C$
+has expectation $\tau\EE|C|$. The corresponding
+product for $F_1,F_2$ summed over $Z$
+agrees with this up to $O(b)$ by the
+intersection estimates with the initial pair
+$C,Z$. On replacing the answers by
+$P_X S_1,P_X S_2$ it has expectation
+$\tau\EE|Z\cap P_X C|$. Thus
+$\EE|Z\triangle P_X C|=O(b)$ by equal sizes.
+\end{proof}
+
+\begin{lemma}\label{l:fee}
+There are positive integers $K,K'$ of
+polynomial size as above such that with
+\[
+                   F=\rho-K(|B|-|W|)
+\]
+defined on each report we have
+\[
+                  \EE\sum_i F_i\le n y/C_0+K'd.
+\]
+For every truthful family of Section 2 one can
+extend the reports to all $W$ words so that
+the total $F$ equals the fixed total $\rho$.
+\end{lemma}
+\begin{proof}
+Apply \eqref{e:reward} conditional on $X$
+with $P_X$ from Theorem~\ref{t:recover}.
+The expected tag deficit is $nh-H(T\mid X)\le d$.
+We obtain the desired bound by taking $K$ at
+least the coefficient of $\max(a,0)$ in the
+resulting upper bound, since $a\ge-O(d)$.
+In the truthful families take $B=P W$.
+\end{proof}
+
+\section{Opposite transmissions}
+
+Choose $K,K'$ as in Lemma~\ref{l:fee},
+$L\ge J+1+Km$ integral and an integer
+$q\ge2$ large enough that
+\[
+                  \gamma K'<1/4,\qquad
+                   \gamma=\log((q+1)/q).
+\]
+Each input letter contains $X=(V,U)$ with
+$m$ bits in each field, an enlarged report
+$R=(\cT,\xi)$, a letter $D$ from a common
+alphabet of size $A_0$ and six field payloads.
+Here $D$ is simply received by all six users.
+Give receiver $i$ a clean output $Y_i$ and
+mix its payload with key $K_i$ according to
+the following table.
+\[
+\begin{array}{c|cccccc}
+ i&1&2&3&4&5&6\\\hline
+ Y_i&V&U&(\cT,U_Z)&(\cT,U_B)&\cT&\cT\\
+ K_i&U&V&V_C&V_W&\xi&\xi
+\end{array}
+\]
+Use a fixed injection from each finite key
+alphabet, including variable-length subwords,
+into a field of $2^{\lambda_i}$ elements.
+The payload $s_i$ is an arbitrary field
+element and the extra output is
+$(\theta_i,s_i+\theta_i K_i)$ with independent
+uniform field coefficient $\theta_i$.
+Choose $\lambda_i$ so that the number of
+unordered pairs of distinct key symbols is
+at most $2^{\lambda_i}/8$. Use fresh independent
+choices throughout.
+
+In addition the input has a variable payload
+of alphabet size $a_F$, where
+\[
+               a_j=(q+1)^{L+j}q^{L-j},
+                                \qquad -L\le j\le L .
+\]
+Receiver six gets a list with one entry from
+each $[a_j]$. Entry $F$ contains that payload
+and all others contain independent uniform
+symbols from their corresponding alphabets.
+The resulting table is rational.
+
+\paragraph{Converse.}
+Take any joint encoder on $n$ uses with
+independent messages $M_i$. For each $i$,
+the mutual information with its received word,
+before the additional list, is at most
+\begin{align}
+ n\lambda_i+I(M_i;D,Y_i)-cH(K_i\mid D,Y_i,M_i)
+     &\le n\lambda_i + I(M_i;D,X,R)
+                     -c H(K_i\mid D,Y_i), \label{e:cost}
+\end{align}
+where $c=7/8$. The first inequality is
+the field bound in \cite[Section 4]{Face}.
+Briefly, in a single slot with other data
+fixed and the coefficient still fresh,
+the field payload can be sampled as a random
+function of the key independent of that key.
+Conditional on this function all but a
+fraction $1/8$ of the coefficients give
+injective mixed symbols. Thus the mixed
+symbol given the coefficient has entropy at
+least $c$ times the key entropy. Applied with
+the later mixed symbols and their coefficients
+as extra conditioning, this gives the whole
+block bound by induction. Indeed for later
+record $Y$ and first key $K$, suppressing fixed
+conditioning,
+$H(Y)+cH(K\mid Y)\ge cH(K)+H(Y\mid K)$.
+The fresh coefficient entropies cancel.
+The second comparison in \eqref{e:cost} uses
+the chain rule with $c\le1$.
+
+Write $d_D$ for the quantity in \eqref{e:d}
+with all entropies additionally conditioned on
+the common word $D$. By independence of
+messages,
+\[
+          \sum_i I(M_i;D,X,R)\le H(D,X,R).
+\]
+The first two deductions in \eqref{e:cost}
+pay for both data words, since
+\begin{align*}
+ &H(X\mid D)-c\big[H(U\mid D,V)+H(V\mid D,U)\big]\\
+ &\quad\le \tfrac12 H(V\mid D)+\tfrac12 H(U\mid D)
+\end{align*}
+by $c\ge1/2$. For the reports,
+\[
+ H(R\mid X,D)-2cH(\xi\mid D,\cT)
+            \le H(\cT\mid X,D)-(2c-1)H(\xi\mid D,\cT).
+\]
+The remaining two deductions dominate $c$
+times the two subword entropy terms of $d_D$.
+Thus before the list the sum of informations
+is at most
+\[
+     n\left(\log A_0+2m+h+\sum_i\lambda_i\right)-d_D/2.
+\]
+
+The additional information from the list
+costs at most the sum of all its log alphabet
+sizes minus the conditional entropy given
+the full input, which leaves
+\[
+      \EE\sum_{j=1}^n\log a_{F_j}
+          = n L\log(q(q+1))+\gamma\EE\sum_{j=1}^n F_j .
+\]
+Apply Lemma~\ref{l:fee} conditional on $D$
+and use $\gamma K'<1/4$. Fano's inequality
+and closure now give
+\begin{equation}\label{e:sum}
+ S\le \log A_0+2m+h+\sum_i\lambda_i
+                          +L\log(q(q+1))+\gamma y/C_0.
+\end{equation}
+Indeed each rate along a sequence of codes
+with error tending to zero is bounded by Fano
+and the finite output size, so each normalized
+Fano loss tends to zero.
+
+\paragraph{Perfect codes.}
+Use the actions and reports of Section 2,
+extended as in Lemma~\ref{l:fee}. First ignore
+the common word. Receiver one takes all $V$
+bits, and we set $U=P V$. Receiver three
+takes the whole public word $\cT$. Choose
+the reports by a fixed truthful rule given
+this word, with $B=P W$. Every receiver
+takes all of its own field payload. The first
+two can compute their keys by the known
+permutation or its inverse. Receivers three
+and four can reorder their respective subwords
+of $U$ by $P$, since the masks are prescribed
+by the public word. The last two can compute
+$\xi$ from the same word. Thus all field
+payloads are decoded exactly. Finally receiver
+six knows the reward indices and can read
+the full list payload. The number of possible
+words of this payload is
+\[
+            \prod_{j=1}^n a_{F_j}
+              =(q(q+1))^{n L}
+                   ((q+1)/q)^{\sum_{j=1}^n\rho_j}.
+\]
+It is independent of every private message
+since the total reward is fixed by the action.
+Use a separate enumeration for each public
+word. This gives, in the limit, equality in
+\eqref{e:sum} for $A_0=1$.
+
+The clean word $D$ can send an additional
+$\log A_0$ bits per use with any division
+among the six receivers up to closure, by
+a fixed allocation of positions. In particular
+\eqref{e:sum} is an equality for every $A_0$.
+If $\log A_0$ is sufficiently large the sum
+divided by six is at least each rate attained
+before this addition. Then the six rates can
+be made equal up to closure.
+
+\section{Setting the fractional part}
+
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+Fix a program for $t$. As in \cite[Section 5]{Face}
+allow an auxiliary binary input of length at
+most $H$ to describe the segment endpoint.
+Here the data are integers $C_0,q,L,A,D'$,
+and the fixed endpoint algorithm uses
+\[
+          y=\frac{C_0}{\gamma}
+             \big(D'+t-L\log(q(q+1))-\log A\big).
+\]
+It must describe a valid segment only for
+$0<y<1$ with positive input parameters and
+$q\ge2$. It works by increasing approximation,
+since $t$ is left c.e.\ and the other constants
+are computable on these data.
+
+Take $H$ sufficiently large. First choose the
+common polynomial scale $C_0$. Then take
+common polynomial upper bounds for $m,J,K,K'$
+and choose $q,L$ polynomially large to meet
+the two requirements at the start of Section 4
+uniformly. These choices are possible before
+the particular valid input is fixed. Choose
+\[
+ D'=\lfloor L\log(q(q+1))+H/4\rfloor
+\]
+and let $A$ be a nearest integer to
+$2^{D'+t-L\log(q(q+1))-\gamma/(2C_0)}$.
+Then $y=1/2+O((C_0/\gamma)2^{-H/4})$ lies in
+$(0,1)$ since $C_0/\gamma$ is polynomially
+bounded. All the data fit in $H$ bits for
+large $H$ under ordinary self-delimiting
+binary coding. This is an existence choice,
+without any uniform rounding assertion.
+
+Take $A_0=2^j A$ where $j\ge0$ can be arbitrarily
+large. By \eqref{e:sum} with equality we obtain
+\[
+          S=2m+h+\sum_i\lambda_i+D'+j+t .
+\]
+Choose $j$ to prescribe the desired residue
+and to make $6R_*=S$. Thus for a specified
+left c.e.\ fractional part $u$ of $R_*$ one
+may take $t=6u-\lfloor 6u\rfloor$ and prescribe
+$N\equiv\lfloor 6u\rfloor\bmod 6$.
+
+Conversely both optima are left c.e.\ for
+any fixed rational channel. For zero error
+enumerate finite perfect codes. For vanishing
+average error use arbitrary finite blocks
+with independent rational auxiliary laws and a
+single deterministic encoder. The boxes up
+to the mutual informations per letter with
+the respective received blocks have dense union
+by Fano and independent random coding on repeated
+blocks. Maximal error gives the same region as
+average error by selecting a good index from a
+list of $O(n)$ message permutations and sending
+it in $o(n)$ extra uses. These arguments are
+detailed in \cite[Section 5]{Face} and work
+for any fixed finite number of nonconstant
+marginals. A constant marginal has zero rate
+and the corresponding message can be frozen
+at a value with at most the average error for
+the other users. The informations for rational
+laws are computable, proving the assertion by
+maximizing either the sum or the minimum of
+the rates. Subtracting the fixed integer part
+for each individual optimum gives the converse
+on fractional parts.
+\end{proof}
+
+\paragraph{Checks.}
+The companion \path{broadcast_sum_check.py}
+tests the majority experiment, noisy cubic
+identity, rank estimate, entropy coefficients
+and calibration of the variable alphabet.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{OK}
+\emph{A two-user interference channel with
+noncomputable capacity}, 15 December 2026,
+\href{https://github.com/devinokeefe/information-theory/tree/main/papers/interference-channel}{devinokeefe/information-theory}.
+\bibitem{Peng} X.~Peng,
+\emph{Noncomputability of capacity in classical multiuser channels},
+\href{https://hexagonmath.org/pdf/2612.02428v1}
+{Hexagon 2612.02428v1} (2026).
+\bibitem{Local} Companion
+\path{../clocks/local-profile.tex},
+\emph{All convex profiles of local scores on finite actions}.
+\bibitem{Profile} Companion
+\path{../clocks/sum-profile.tex},
+\emph{Convex support profiles of two-user interference channels}.
+\bibitem{Face} Companion \path{broadcast-region.tex},
+\emph{A single classical broadcast channel with a noncomputable region}.
+\bibitem{Broad} Companion \path{broadcast.tex},
+\emph{The unweighted sum capacity of a broadcast channel}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,131 @@
+\section{What fewer answers cost}\label{s:round}
+
+The elementary obstruction $u/v\ge1/k$ suffices for the
+qualitative criterion. Quantitatively, even the use of quantum
+correlations of dimension at most $k$ improves its order.
+
+\begin{theorem}\label{t:round}
+In any two-player game with nonnegative rewards and at most
+$k$ answers per player,
+\[
+        u\ \ge\ \frac{\gamma_k}{\sqrt{k\,\E\|G_k\|_{\op}^2}}v
+           \ \ge\ \frac{v}{\sqrt{k(2+1/k)(4+1/k)}} ,
+ \qquad \gamma_k=\frac1k\E\tr|G_k|,
+\]
+where $G_k$ has $k$ rows and columns of independent real
+$N(0,1/k)$ entries. A finite tensor strategy of local dimension
+at most $k$ suffices for this bound.
+\end{theorem}
+\begin{proof}
+Dilate to projections and take a commuting strategy. For each
+answer take the unit direction $X_a$ or $Y_b$ of the corresponding
+projection applied to the state vector, realifying the Hilbert
+space. Suppress the questions. Complete null outcomes and smaller
+frames with fresh orthogonal directions. The directions on either
+one question are orthonormal. The joint probability is
+$\sqrt{p_a q_b}\,\rho$, with $p_a,q_b$ the marginals and
+$\rho=\langle X_a,Y_b\rangle\ge0$.
+
+Use one random Gaussian map $G$ from the finite real span of all
+directions into $\R^k$, with entries as above. For each question
+of Alice form the square matrix $M$ with columns $G X_a$ and use
+the columns $U_a$ of its orthogonal polar factor $U$ as her
+measurement basis. It is defined almost surely. For each question
+of Bob let $R$ be the operator norm of the frame with columns
+$G Y_b$. Use effects $(G Y_b)(G Y_b)^t/R^2$, assigning the positive
+remainder to any one answer.
+
+The asymmetry lets us use a first moment exactly. Conditional on
+$M$, the expectation of $G Y_b$ is $\sum_c\langle X_c,Y_b\rangle G X_c$,
+by independence on the orthogonal complement. Right orthogonal
+invariance gives $\E(U^t M)=\E|M|=\gamma_k I$. Thus
+$\E\langle U_a,G Y_b\rangle=\gamma_k\rho$. On a maximally
+entangled vector of dimension $k$ the mean probability of this
+cell is at least
+\[
+ \frac1k\E\frac{\langle U_a,G Y_b\rangle^2}{R^2}
+    \ \ge\ \frac{\gamma_k^2\rho^2}{k\,\E R^2}
+\]
+by Cauchy--Schwarz. Each frame separately has law $G_k$.
+Average with weight $1/2$ each this strategy and independent
+answers with the original marginals. The arithmetic-geometric
+mean inequality proves the first bound cellwise. For a single
+nonnegative game some one strategy attains at least the resulting
+average score. Apply to a maximizing commuting table.
+
+Let $\sigma$ be a uniformly chosen singular value of $G_k$.
+Then $\E\sigma^2=1$ and $\E\sigma^4=2+1/k$. Indeed in
+$\tr(G_k^tG_k)^2$ the mean squared inner product of two columns
+is $1/k$ off the diagonal and $1+2/k$ on it. Thus
+$1\le(\E\sigma)^{2/3}(\E\sigma^4)^{1/3}$ by H\"older, giving
+the asserted bound on $\gamma_k$.
+
+For the constant, the centered Gaussian process $x^tG_k y$
+on pairs of unit vectors has smaller increment variances than
+$(g^tx+h^ty)/\sqrt{k}$ for independent standard Gaussian vectors
+$g,h$, by $(1-\langle x,x'\rangle)(1-\langle y,y'\rangle)\ge0$.
+Gaussian comparison gives $\E\|G_k\|_{\op}\le2$.
+Explicitly, on a finite net interpolate covariance from the
+first process to the second and differentiate the expectation
+of $t^{-1}\log\sum_i\exp(t Z_i)$ by Gaussian integration by
+parts. The derivative is $t/4$ times the expected sum of the
+increment variance differences with weights $\pi_i\pi_j$,
+where $\pi_i$ are the normalized exponentials. Take $t$ to
+infinity and exhaust the spheres. Gaussian Poincar\'e applied
+to $R=\|G_k\|_{\op}$ now gives $\E R^2\le4+1/k$,
+using the Frobenius Lipschitz bound one for $R$.
+\end{proof}
+
+\begin{proposition}\label{p:binary}
+For binary answers $u\ge\cos^2(\pi/8)v$. For rewards in $[0,1]$,
+\[
+             1-u\le(1/\delta+1/2)(1-v)+\delta/8
+                             \qquad(0<\delta\le1).
+\]
+In particular $v=1$ forces $u=1$. For a deterministic predicate
+on question sets $X,Y$ there is also a classical strategy of
+loss at most $2(2|X|+2|Y|-1)^2(1-v)$.
+\end{proposition}
+\begin{proof}
+For a commuting table with sign answers, orient each sign by
+the answer whose probability is being estimated. Write $x,y$
+for the oriented means and $z$ for the oriented product mean.
+The cell has probability $p=(1+x+y+z)/4$. The uncentered sign
+vectors (the sign operators applied to the state) give correlations
+$z$ of unit real vectors. Subtracting their means times the
+state and normalizing gives correlations
+\[
+              c=(z-xy)/\sqrt{(1-x^2)(1-y^2)} .
+\]
+Degenerate means can be treated by a limit after mixing in
+independent uniform noise. Either system of vectors is realizable
+with unbiased signs in finite tensor dimension. Indeed send a
+unit vector $w$ to $\sum w_i C_i$ for traceless pairwise
+anticommuting Hermitian signs. One choice in dimension $2^d$
+has $Z$ on the positions before $i$, $X$ at $i$ and identities
+afterwards, with the usual two Pauli signs. Transpose on Bob's
+side and use a maximally entangled state. Changing the orientation
+merely relabels the same measurements.
+
+\input{threshold}
+
+For the last claim form the implication graph on
+$N=2(|X|+|Y|)$ literals, one per question and sign on each side.
+A forbidden pair of literals $i,\bar j$ implies $i\to j$ and
+$\bar j\to\bar i$. With $w_i$ the corresponding projection
+vector and $\mu_i=\|w_i\|^2$,
+\[
+              \|w_i-w_j\|^2=\mu_j-\mu_i+2p(i,\bar j).
+\]
+Discard question pairs on which some forbidden cell has
+probability at least $1/(2(N-1)^2)$. If the remaining clauses
+were unsatisfiable, a literal and its complement would lie in
+one strongly connected component. Indeed otherwise ordering
+components topologically and taking the later of each complementary
+pair true satisfies all implications. Take simple paths in both
+directions. On each path the squared increments sum to at least
+$1/(N-1)$ since the complementary vectors are distance one.
+Around the closed walk the marginal terms telescope, giving a
+strictly smaller upper bound for the sum, a contradiction.
+The discarded question mass has the claimed bound.
+\end{proof}

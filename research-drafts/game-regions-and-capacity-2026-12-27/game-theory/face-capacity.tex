@@ -1,0 +1,421 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,allcolors=blue!50!black]{hyperref}
+\hypersetup{pdftitle={How many answers does a face require?},
+ pdfauthor={Jason Gray and Nick Etz}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\calF}{\mathcal F}
+\setlength{\emergencystretch}{1.5em}
+\title{How many answers does a face require?\\
+\large Simultaneous lower bounds from the four payoff regions}
+\author{Jason Gray \and Nick Etz}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+An observer knows four sets of expected payments from the same game.
+A face of the nonsignalling polytope reached by synchronous commuting
+play requires a supply of distinct answers at identical questions.
+We bound the power mean of order $-1/4$ of this supply using only
+the classical and tensor regions. The demands of faces add according
+to a fractional packing on the outer vertices, even when their
+witnesses live in different algebras. For a simplex with $v$ vertices
+and classical and tensor regions close to its centre, the bound can
+grow as $v^4$. The four-region theorem realizes these data. We give
+a stronger finite test retaining the variation with the question.
+\end{abstract}
+
+\section{What is observable}
+
+Consider two players receiving independent questions with the same
+strictly positive distribution $\mu$ on a finite set $X$. They answer
+from one alphabet of size $m$. At $(x,y,a,b)$ the referee pays a
+vector $f(x,y,a,b)$. Denote the four images of the expected payment by
+\[
+ P\subseteq K\subseteq L\subseteq N .
+\]
+Use local play with shared randomness, closure of finite-dimensional
+tensor play, commuting play, and nonsignalling play, respectively.
+We require every payment to belong to $N$. Symmetry of the payment
+table is unnecessary. A synchronous witness gives the same answer
+on both sides with probability one whenever $x=y$.
+
+For each nonempty face $F$ of $N$ define two numbers entirely from the
+observed sets. For $C=P,K$ put
+\begin{equation}\label{eq:prices}
+ r_C(F)=\min\{\max_C g : g\text{ affine on }\operatorname{aff}N,\quad
+                 0\le g\le1\text{ on }N,\quad g|_F=1\}.
+\end{equation}
+Write $c_F=r_P(F)$ and $u_F=r_K(F)$.
+The admissible functions form a compact set by evaluation at an affine
+basis in $N$. The two minimizations may choose different functions.
+Their values are positive since $P$ affinely spans $N$ and a nonnegative
+admissible function cannot vanish identically on $P$. For the affine
+span, change one local answer at a time to span the marginal changes,
+then take double differences to span the joint changes with zero
+marginals \cite[Section 1]{Three}. We have $c_F=1$ exactly when
+$P$ meets $F$, by normalizing a linear functional exposing $F$.
+
+Let $\calF$ be a family of nonempty faces with a synchronous
+nonsignalling witness at some point of each. Mark some of them,
+denoted by $\calF_*$, for which there is a synchronous commuting
+witness at some point. For the games in \cite[Theorem 1.1]{Four}
+one may take all faces and mark all those meeting $L$.
+Put
+\[
+ b_F=\begin{cases}
+     \max\{1/(c_F^2 u_F),1/c_F^{5/2}\} & F\in\calF_*,\\
+     1/c_F & F\in\calF\setminus\calF_* .
+ \end{cases}
+\]
+A fractional packing is a family of numbers $\lambda_F\ge0$ with
+$\sum_{F\ni v}\lambda_F\le1$ at every vertex $v$ of $N$.
+
+\begin{theorem}[Simultaneous cost of contact]\label{thm:pack}
+For every fractional packing,
+\begin{equation}\label{eq:pack}
+                        m\ge\sum_{F\in\calF}\lambda_F b_F .
+\end{equation}
+The inequality is strict if $\lambda_F>0$ for any face missed by $P$.
+In fact, if $n_F(x)$ counts the letters $a$ with
+$f(x,x,a,a)\in F$, then
+\begin{align}
+ \E_x n_F(x)^{-1/4} &\le b_F^{-1/4}
+                                  &&(F\in\calF_*), \label{eq:pow}\\
+ \E_{x,y}\frac{1}{\min(n_F(x),n_F(y))} &\le c_F
+                                  &&(F\in\calF). \label{eq:ns}
+\end{align}
+Both are strict for $c_F<1$.
+\end{theorem}
+
+The single-list steering argument of \cite[Theorem 8.2]{Steer}
+gives $m c^2u\ge1$ for a perfect common projective support with
+classical and tensor values $c,u$. The vertex argument of
+\cite[Theorem on joint demand]{Audit} gives \eqref{eq:ns} for
+vertices. To add the stronger costs, the maximum support size over
+the questions will not do. Distinct faces can spend their largest
+budgets on different questions. We price the directions at the actual
+questions, then choose the vector on which the directions are tested.
+
+\section{A weighted common support}
+
+Let $R_{xyab}$ be a zero-one predicate on the same question law.
+Write $c,u$ for its classical and closed tensor maxima. Suppose a
+nonzero Hilbert space carries a projection partition $(P_{xa})_a$
+for each $x$, used on both sides, with
+\begin{equation}\label{eq:support}
+             R_{xyab}=0\quad\Longrightarrow\quad P_{xa}P_{yb}=0.
+\end{equation}
+The partitions need not commute. Write $k_x$ for the number of
+nonzero projections at $x$. For a unit vector $\xi$ write
+$d_x(\xi)=\#\{a:P_{xa}\xi\ne0\}$. Both counts are positive.
+Let $\rho$ be the score of the local strategy independently uniform
+on the respective lists of nonzero projections.
+
+\begin{lemma}[Weights on the questions]\label{lem:weight}
+Under \eqref{eq:support} we have, for every unit vector $\xi$,
+\begin{align}
+        (\E_x d_x(\xi)^{-1/3})^3 &\le cu, \label{eq:direction}\\
+        (\E_x k_x^{-1/4})^4 &\le cu\rho\le c^2u. \label{eq:letters}
+\end{align}
+If $c<1$ then $\rho<c$.
+\end{lemma}
+
+\begin{proof}
+Write $p_{xa}=\|P_{xa}\xi\|^2$ and
+$X_{xa}=P_{xa}\xi/\sqrt{p_{xa}}$ when $p_{xa}>0$, omitting
+all zero terms. For each $x$ these are orthonormal. Let $D_x$
+be the projection onto their span. For arbitrary real weights $w_x$,
+\begin{equation}\label{eq:steer}
+            \tr\big((\E_x w_x D_x)^2\big)\le u\,\E_x w_x^2 d_x(\xi).
+\end{equation}
+Indeed on $\cH\otimes\overline{\cH}$ set
+$\Pi_{xy}=\sum_{a,b}R_{xyab}P_{xa}\otimes\overline{P_{yb}}$.
+Each is a projection and $\E\Pi_{xy}\le uI$. To see the latter,
+test on finite sums of elementary tensors and compress each local
+measurement to the finite-dimensional space used by that sum.
+This gives finite-dimensional positive operator valued measurements
+with the same probabilities. Then use density. By
+\eqref{eq:support} the vector $V_x=\sum_a X_{xa}\otimes\overline{X_{xa}}$
+belongs to the range of $\Pi_{xy}$ for every $y$. Its squared norm is
+$d_x(\xi)$. For unit $z$, Cauchy--Schwarz gives
+\[
+ |\langle z,\E_x w_x V_x\rangle|^2
+ \le \E_{x,y}\|\Pi_{xy}z\|^2\,\E_x w_x^2 d_x(\xi).
+\]
+Take the supremum and identify finite-rank operators with their
+Hilbert--Schmidt vectors. This proves \eqref{eq:steer}.
+
+For all $x,y$,
+\[
+  1=\sum_{a,b}R_{xyab}\sqrt{p_{xa}p_{yb}}\,\langle X_{xa},X_{yb}\rangle
+\]
+by the partition identities and the forbidden products. Multiply by
+$h_x h_y$ and average, where $h_x\ge0$. Use Cauchy--Schwarz with
+the classical product probabilities $p_{xa}p_{yb}$ on the accepted
+cells, then remove the predicate from the squared overlaps. Independence
+and \eqref{eq:steer} with $w_x=h_x^2$ give
+\[
+   (\E h_x)^4
+   \le c\,\E_{x,y} h_x^2h_y^2\tr(D_xD_y)
+   \le cu\,\E_x h_x^4 d_x(\xi).
+\]
+Set $h_x=d_x(\xi)^{-1/3}$ to obtain \eqref{eq:direction}.
+
+For any nonzero $P_{za}$ choose $\xi$ in its range. Then
+$d_x(\xi)$ is at most the number of $b$ with
+$P_{xb}P_{za}\ne0$. These pairs are accepted at $(z,x)$.
+Averaging first over $x$ with the uniform active answer law
+and then over $(z,a)$ with the same rule shows that some such
+$\xi$ satisfies $\E_x d_x(\xi)/k_x\le\rho$.
+H\"older's inequality for this vector gives
+\[
+  (\E k_x^{-1/4})^4
+    \le (\E d_x(\xi)^{-1/3})^3\,\E(d_x(\xi)/k_x)
+    \le cu\rho .
+\]
+
+Finally if $\rho=c$, all deterministic pairs from the active lists
+tie for the same maximum. Varying one answer on each side and
+taking a double difference, the restricted predicate at every
+question pair is a sum of two unilateral functions, since each
+question pair has positive probability. Its average then equals
+$c$ on every normalized nonsignalling array supported there,
+even a signed real array. The array
+$\Re\langle P_{xa}\xi,P_{yb}\xi\rangle$ is such an array, with
+marginals $p_{xa},p_{yb}$, and gives score one. This proves
+strictness for $c<1$.
+\end{proof}
+
+\begin{lemma}[Classical cost alone]\label{lem:classical}
+In the same setting,
+\begin{equation}\label{eq:class}
+               (\E k_x^{-1/4})^4\le c^{3/2}\rho\le c^{5/2}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+We use the neighbourhood argument of \cite[Theorem 8.3]{Steer}
+with weights chosen separately at every second answer. Index projections
+by $i=(z,a)$, writing $P_i$ and
+$N_x(i)=\{b:P_{xb}P_i\ne0\}$. Choose a nonzero $P_i$ with
+$\E_x d_x/k_x\le\rho$, where $d_x=|N_x(i)|$, by the same
+averaging as before. Fix a unit $\xi$ in its range. Draw $y$
+and then $j=(y,b)$ with probabilities $s_j=\|P_j\xi\|^2$
+at $y$. Use only $j$ of positive probability.
+
+For each such $j$ set
+\[
+ S_x=N_x(i)\cap N_x(j),\quad n_x=|S_x|,\quad
+ R_x=\sum_{a\in S_x}P_{xa},\qquad B_x=\|R_x\xi\|^2 .
+\]
+All four depend on $j$. Insert the partition at $x$ between
+$P_j$ and $P_i$ to see $P_j R_x\xi=P_j\xi$. In particular
+$n_x,B_x>0$. For arbitrary real $w_x$, put
+$T=\E_x w_x R_x/\sqrt{n_x}$. For a question $z$,
+\begin{align*}
+ \|P_{zb}T\xi\|^2
+ &\le \left(\E_x\frac{|S_x\cap N_x((z,b))|}{n_x}\right)
+       \left(\E_x w_x^2\sum_{a\in S_x}\|P_{zb}P_{xa}\xi\|^2\right).
+\end{align*}
+This is Cauchy--Schwarz after deleting zero products. Bound the first
+factor by its maximum over $b$ and then sum over $b$. The second
+factors sum to $\E_x w_x^2 B_x$, independent of $z$. The mean of the
+maxima is at most $c$ by playing uniformly on $S_x$ against a best
+reply for adjacency. Thus
+\[
+     s_j(\E_x w_x/\sqrt{n_x})^2
+        =\|P_jT\xi\|^2\le\|T\xi\|^2\le c\,\E_x w_x^2 B_x .
+\]
+Take $w_x=1/(\sqrt{n_x} B_x)$. This yields the first of the three
+bounds
+\[
+ \E_{x,j}\frac{s_j}{n_x B_x}\le c,\qquad
+ \E_{x,j}\frac{n_x}{d_x}\le c,\qquad
+ \E_{x,j}\frac{B_x}{s_j d_y}\le c .
+\]
+For the second, play uniformly in $N_x(i)$ against the draw of $j$.
+For the third, cancel $s_j$ in the average. What remains is bounded
+by the adjacency probability for the first marginal $\|P_{xa}\xi\|^2$
+against a uniform answer in $N_y(i)$, since all retained $j$ belong
+to that set. The three integrands multiply to $1/(d_xd_y)$.
+H\"older and independence imply $(\E d_x^{-1/3})^2\le c$.
+The last H\"older step in Lemma~\ref{lem:weight} now proves
+\eqref{eq:class}.
+\end{proof}
+
+\paragraph{Why the change of vector is legal.}
+For a synchronous commuting witness use projective measurements
+$A_{xa},B_{yb}$ on a unit vector $\psi$, with cross commutation.
+One can first dilate general measurements with separate local
+ancillas using matrix entries in the two commuting algebras
+\cite[matched-label lemma]{Three}. Synchrony gives
+$A_{xa}\psi=B_{xa}\psi$. In a word expectation on Alice's algebra
+this moves the first letter to the end by passing it through Bob's
+side. The state is tracial there. Quotient by its trace kernel
+and use the trace representation to obtain projections $P_{xa}$
+with a faithful trace $\tau$ and joint probabilities
+\[
+                      \tau(P_{xa}P_{yb})=\|P_{xa}P_{yb}\|_{2,\tau}^2 .
+\]
+Thus zero probabilities imply the operator zeros
+\eqref{eq:support} for the support predicate. This justification
+is necessary for the second choice of $\xi$ in Lemma~\ref{lem:weight}.
+A vector equality on the original commuting witness alone would
+not supply it.
+
+\section{Putting the faces on the same alphabet}
+
+\begin{proof}[Proof of Theorem~\ref{thm:pack}]
+For $F\in\calF$ use the predicate $R_{xyab}=\one_{\{f(x,y,a,b)\in F\}}$.
+A witness whose payment lies in $F$ wins surely. Indeed, the mean
+of a distribution on $N$ can lie on a face only if the face carries
+the whole distribution. The predicate is bounded above on every
+cell by every admissible $g(f)$ in \eqref{eq:prices}. Thus its
+classical and tensor maxima satisfy $c\le c_F$, $u\le u_F$.
+
+On a marked face take the synchronous commuting witness.
+The preceding trace argument yields \eqref{eq:support}.
+By synchrony, $k_x\le n_F(x)$. Now \eqref{eq:letters} and \eqref{eq:class} give
+\eqref{eq:pow}, including strictness.
+
+For any face take a synchronous nonsignalling witness, whose
+common marginal at $x$ has support size $k_x\le n_F(x)$.
+At $(x,y)$ an answer of mass $p_a$ on the first side has
+accepted neighbours of total second marginal mass at least $p_a$.
+Thus independent play of these two marginals succeeds with
+probability at least $\sum_a p_a^2\ge1/k_x$ and likewise at least
+$1/k_y$. This proves \eqref{eq:ns}. If that product strategy
+maximizes and $c<1$, the same deterministic tie argument as in
+Lemma~\ref{lem:weight} gives a contradiction, now using the
+original witness in place of the signed array.
+
+By Jensen's inequality, $\E n_F(x)\ge b_F$ with strictness at a
+gap. Each letter on the question diagonal pays some point of $N$.
+Choose a vertex in the smallest face containing that point. All
+the faces counting the letter contain this vertex, so the sum
+of their packing weights is at most one. Summing over letters
+and averaging over the question proves \eqref{eq:pack}.
+\end{proof}
+
+\begin{corollary}[A finite obstruction for a fixed alphabet]\label{cor:finite}
+Suppose the vertices of $N$ all have synchronous nonsignalling
+witnesses, and $\calF$ contains their singleton faces. There must
+be a law on the positive integer compositions $(s_v)_{v\in\operatorname{vert}N}$
+of $m$ such that \eqref{eq:pow} and \eqref{eq:ns} hold simultaneously
+with $n_F=\sum_{v\in F}s_v$. Use two independent draws for
+\eqref{eq:ns}. For rational polytopal data, existence of such a law
+with real weights is decidable.
+\end{corollary}
+\begin{proof}
+Use the vertex choices in the packing proof at each $x$ and count
+the letters assigned to each vertex. The count at each vertex is
+positive, and the new face counts can only increase.
+For rational polytopes \eqref{eq:prices} is a rational linear
+program. There are finitely many compositions, and the test on their
+weights is polynomial of degree at most two with algebraic coefficients.
+Use real quantifier elimination. This tests a necessary condition.
+No realization from a feasible law is assumed.
+\end{proof}
+
+A simpler linear program keeps the integer correction to
+\eqref{eq:pow}. Linearly interpolate $s\mapsto s^{-1/4}$ between
+successive positive integers to give a decreasing convex function
+$\phi$. Replace $b_F$ at marked faces in \eqref{eq:pack} by
+$\phi^{-1}(b_F^{-1/4})$. Indeed
+$\phi(\E n_F)\le\E\phi(n_F)$. A noninteger original demand
+strictly increases. The strict sign in \eqref{eq:pow} is retained.
+
+\section{Examples and limits of the inference}
+
+\begin{corollary}[A quartic cost]\label{cor:simplex}
+Let $N$ be the probability simplex on $v\ge2$ letters and
+$e=(1/v,\ldots,1/v)$. Prescribe
+\[
+ P=K=(1-\alpha)e+\alpha N,\qquad L=N,\qquad
+                    0<\alpha<1,\quad \alpha\in\mathbb Q .
+\]
+These regions are possible with deterministic vertex payments
+and synchronous witnesses in all four models. Every such rule
+on independent identically distributed questions satisfies
+\[
+                     m>\frac{v^4}{(1+(v-1)\alpha)^3}.
+\]
+In particular $\alpha=v^{-2}$ forces more than $v^4/8$ answers.
+\end{corollary}
+\begin{proof}
+Existence follows from \cite[Theorem 1.1]{Four}. At a singleton
+face $i$ the smallest admissible price pointwise is its barycentric
+coordinate, hence $c_F=u_F=(1+(v-1)\alpha)/v$. Pack the $v$
+singleton faces with unit weights.
+\end{proof}
+
+Commuting play need not reach a vertex. For $1<s<v$ take $L$
+to be the convex hull of the uniform laws on the $s$-subsets
+and take the preceding $P=K$ with $(1+(v-1)\alpha)/v\le1/s$.
+Indeed $L$ is the intersection of $N$ with the coordinate
+bounds $z_i\le1/s$, as any point with two strictly intermediate
+coordinates can be split and a sole such coordinate is impossible
+at a vertex. Every face on $s$ letters is marked. Each such face
+has $c_F=u_F=(1-\alpha)s/v+\alpha$, by summing its coordinates.
+Weight these faces by $\binom{v-1}{s-1}^{-1}$ apiece. We get
+\[
+                m>\frac{v}{s}\big((1-\alpha)s/v+\alpha\big)^{-3}.
+\]
+For fixed $s$ and $\alpha=v^{-2}$ this again has order $v^4$
+as a lower bound. A vertex-only calculation from commuting
+contacts gives no term here.
+
+For a scalar illustration set $N=L=[0,1]$, $P=[a,b]$,
+$K=[a',b']$. With both endpoints synchronously witnessed,
+\[
+         m>\frac1{(1-a)^2(1-a')}+\frac1{b^2 b'}
+\]
+whenever $P\ne N$. Thus even at fixed $P$ the tensor interval
+affects the obstruction. If the two commuting endpoints are
+absent the two terms from \eqref{eq:pow} need not hold. For example
+$P=K=L=[1/20,1/10]$ and $N=[0,1]$ admit thirteen answers by
+\cite[interval upper bound]{Audit}, while the second term alone
+would be $1000$.
+Neither this estimate nor the fractional packing determines
+the exact minimum for arbitrary unequal inner intervals.
+
+\paragraph{What the hypotheses buy.}
+With signed payments outside $N$, mean membership in $F$ need
+not give a support predicate of the stated kind. Without synchrony,
+distinct outer vertices can draw on the same diagonal letter through
+different answer pairs. Without the product law the weighted overlap
+sum in \eqref{eq:direction} need not be a squared Hilbert--Schmidt
+norm. In particular none of these changes is licensed by mere nesting
+of the four observed regions.
+
+\paragraph{Checks and credits.}
+The script \path{face_capacity_check.py} checks the weighted
+inequalities in noncommuting examples, the packing and the integer
+correction. The proofs above are independent of these finite checks.
+This research draft was developed with OpenAI Codex assistance
+in the Eidetic game theory programme.
+
+\begin{thebibliography}{9}
+\bibitem{Steer} Jason Gray, \emph{What a fixed game can prescribe},
+the common projective support argument in
+\href{../separable/prescription/steer.tex}{\texttt{steer.tex}},
+Section 8 of the companion \href{../separable/prescription/prescription.pdf}{game manuscript}.
+\bibitem{Audit} \emph{One strategy for a vector of payoffs},
+\href{regions-audit.tex}{\texttt{regions-audit.tex}}.
+\bibitem{Four} \emph{Four regions of a single game},
+\href{four-regions.tex}{\texttt{four-regions.tex}}.
+\bibitem{Three} \emph{What payoffs can the same two players realize?},
+\href{payoff-regions.tex}{\texttt{payoff-regions.tex}}.
+\end{thebibliography}
+\end{document}
