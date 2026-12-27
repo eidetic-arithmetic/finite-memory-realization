@@ -1,0 +1,532 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.97in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,allcolors=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\e}{\mathrm e}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Er}{E_{\rm R}}
+\newcommand{\Eg}{E_{\rm G}}
+\newcommand{\El}{E_{\rm L}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ket}[1]{|#1\rangle}
+\setlength{\emergencystretch}{1em}
+\title{Nonadditivity of regularized entanglement on five parties}
+\author{Jason Gray and Nick Etz mathematics programme}
+\hypersetup{pdfauthor={Jason Gray and Nick Etz}}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We construct a pure state on five parties of local dimensions
+$81,81,81,9,9$. Pairing it with its complex conjugate gives strict
+subadditivity of regularized relative entropy of full separability,
+logarithmic global robustness and geometric entanglement. The
+relative entropy and robustness gaps survive erasing any party.
+For the pure state and for each erased state, separable conversion
+to the conjugate has exponentially small fidelity near unit rate.
+Two symplectic splittings force the circuit's ninth-root phase
+onto a self-dual code, where it cancels.
+\end{abstract}
+
+\section{Results and the state}
+
+Throughout, tensor products group registers by party. For a unit
+vector $v$ let $\eps(v)$ be the largest absolute overlap with a unit
+product vector and put $\Eg(v)=-2\log\eps(v)$. For a density matrix
+$\rho$ put
+\[
+ \Er(\rho)=\min_{\sigma\in\mathrm{Sep}} D(\rho\Vert\sigma),\qquad
+ \El(\rho)=\log\min\{t:\rho\le t\sigma,\ \sigma\in\mathrm{Sep}\}.
+\]
+Here $\mathrm{Sep}$ is the convex hull of pure product states, $D$
+is quantum relative entropy and logarithms are natural. We use
+$\El$ for logarithmic global robustness in the displayed order
+convention. A superscript $\infty$ denotes the limit of the value on
+$n$ copies divided by $n$. These limits exist by subadditivity.
+
+\begin{theorem}\label{t:main}
+There is an explicit pure state $\Psi$ on five parties of local
+dimensions $81,81,81,9,9$ and a constant $\kappa>0$ with the
+following properties. With $d=3^8$, for every $n\ge1$ and
+$E\in\{\Eg,\Er,\El\}$,
+\[
+ E(\Psi^{\otimes n})\ge n(\log d+\kappa),\qquad
+ E((\Psi\otimes\bar\Psi)^{\otimes n})=2n\log d .
+\]
+The three measures coincide on every tensor product of copies
+of $\Psi$ and $\bar\Psi$. If $\rho$ is the state after discarding
+a party of dimension $a$, then, for $E\in\{\Er,\El\}$,
+\[
+ E(\rho^{\otimes n})=E(\Psi^{\otimes n})-n\log a,\qquad
+ E((\rho\otimes\bar\rho)^{\otimes n})=2n\log(d/a).
+\]
+In particular all stated gaps persist after regularization.
+\end{theorem}
+
+Write $F=\F_3$, with position basis $\ket{x}$ for $x\in F^4$.
+Let $\e_3(t)=\exp(2\pi\mathrm i t/3)$ and let
+$c(t)=\widetilde t^{\,3}\pmod 9$ for any integral lift
+$\widetilde t$ of $t\in F$. Define
+\[
+ T_1=\begin{pmatrix}0&0&1\\1&0&1\\0&1&0\end{pmatrix},
+ \qquad B=\operatorname{diag}(2,T_1).
+\]
+The first gate mixes the two four-qutrit inputs $x,y$ into a
+retained four-qutrit register $z$ and a four-qutrit register $s$:
+\begin{equation}\label{e:mixer}
+    z=(I-B)x-By,\qquad s=x+y,\qquad
+    x=z+Bs,\quad y=-z+(I-B)s .
+\end{equation}
+Apply $D_9\ket t=\exp(2\pi\mathrm i c(t)/9)\ket t$ on the
+first qutrit of $s$. Then split the four qutrits of $s$ into two
+two-qutrit outputs using the Clifford $V$ specified below.
+Together these steps give a unitary $U$ from $x,y$ to $z$ and
+the two split outputs. Define
+\[
+            \Psi=d^{-1/2}\sum_{x,y\in F^4}\ket{x,y}\otimes U\ket{x,y}.
+\]
+The inputs $x,y$, the retained output $z$ and the two split
+outputs are the five parties.
+
+\paragraph{The Clifford splitting.}
+For a position vector $u$ and momentum vector $v$, the Weyl
+operator on any number of qutrits is
+\[
+       W(u,v)\ket t=\e_3(v\cdot(t+u/2))\ket{t+u}.
+\]
+The label space has alternating form
+$[(u,v),(u',v')]=u\cdot v'-v\cdot u'$.
+On the four modes of $s$, use the order
+$(u_0,v_0,u_1,v_1,u_2,v_2,u_3,v_3)$, split into
+$H_0=F^2$ and $H_1=F^6$. The symplectic projection $\Pi$ is
+\begin{equation}\label{e:pi}
+\Pi=\begin{pmatrix}
+2&0&2&2&1&1&0&2\\
+0&2&1&2&2&1&0&0\\
+2&1&2&0&0&0&0&2\\
+2&2&0&2&1&2&2&0\\
+1&2&2&0&1&0&0&1\\
+1&1&2&0&0&1&2&2\\
+0&1&0&1&2&2&0&0\\
+0&0&1&0&1&0&0&0
+\end{pmatrix}
+ =\begin{pmatrix}2I&D\\ D^*&C\end{pmatrix}.
+\end{equation}
+The star denotes the adjoint for the alternating forms,
+so $[Dw,h]=[w,D^*h]$. Direct multiplication gives a self-adjoint
+idempotent of rank four. Hence $\operatorname{im}\Pi$ and
+$\ker\Pi$ are symplectic and orthogonal. Choose the lexicographically
+first symplectic basis of each, using $0<1<2$ in the displayed
+coordinate order, and let $S$ send the standard two-mode bases
+of the split outputs to those bases in $\operatorname{im}\Pi$
+and $\ker\Pi$, respectively. Define $V$ by
+$V^\dagger W(\ell)V=W(S\ell)$. To choose its overall phase,
+project the first available coordinate vector onto the common
+$+1$ eigenspace of the matrices $W(S(0,v))$ and normalize,
+obtaining $w_0$. This eigenspace has dimension one by Weyl
+trace orthogonality. Then $V^\dagger\ket t=W(S(t,0))w_0$.
+These vectors are orthogonal by their distinct momentum
+characters. Their shift and momentum actions give the stated
+Weyl identity.
+
+We use three finite-field identities for this splitting.
+First, idempotence in \eqref{e:pi} gives
+\begin{equation}\label{e:blocks}
+                  DD^*=I,\qquad D^*D=C-C^2 .
+\end{equation}
+Second, $\operatorname{im}\Pi\cap(0\oplus H_1)$ is a
+nondegenerate plane. Its dimension is two because projection
+of $\operatorname{im}\Pi$ onto $H_0$ is onto. The vectors in
+$H_1$ given by $(0,1,0,1,0,0)$ and $(1,0,0,2,1,1)$ lie in
+this plane and have pairing $2$. Finally let $A$ act on
+$H_1$ by $T_1$ on the three positions and $T_1^{\mathsf T}$ on
+the three momenta. Multiplying the displayed matrices gives
+\begin{equation}\label{e:loop}
+                  D A C A^2 D^*=\begin{pmatrix}0&2\\2&1\end{pmatrix}.
+\end{equation}
+The script \path{five_check.py} verifies these data over $F$.
+
+\paragraph{Product transitions.}
+Let $b_n$ be the maximum absolute transition amplitude of
+$U^{\otimes n}$ from a product of two unit input vectors to
+a product of three unit output vectors. Each vector ranges
+over the entire space of its laboratory, including all of its
+modes and copies. Thus $\eps(\Psi^{\otimes n})=d^{-n/2}b_n$.
+For the conjugate pair the transition amplitude is one on every
+power. A product of local maximally entangled pairs between the
+two copies is carried to the analogous product at the outputs.
+Consequently $\eps((\Psi\otimes\bar\Psi)^{\otimes n})=d^{-n}$.
+We show $b_n^2\le \exp(-\kappa n)$ in Sections~2 and~3.
+
+\section{The first splitting constrains the middle state}
+
+For a unit vector $\xi$ on $m$ qutrits write
+$f_\xi(\ell)=|\langle \xi,W(\ell)\xi\rangle|^2$.
+Then $0\le f_\xi\le1$ and $\sum_\ell f_\xi(\ell)=3^m$.
+A stabilizer vector is a joint Weyl eigenvector for a Lagrangian
+subspace of labels, that is, a maximal isotropic subspace.
+Every character of that subspace has a one-dimensional
+eigenspace by orthogonality of the Weyl operators. We use
+\cite[Lemma~2.1]{Eight}: if $\sum_\ell f_\xi(\ell)^2\ge\delta\,3^m$,
+then $\xi$ has squared overlap at least a polynomial in $\delta$
+with some stabilizer vector. This estimate follows by applying
+the bounded-torsion polynomial Freiman--Ruzsa theorem to
+differences in a large level set of the positive definite
+function $f_\xi$.
+
+Start with product transition amplitude at least $\eta>0$ and
+put $\Delta=\log(2/\eta)$. All $O(\Delta)$ estimates have absolute
+constants. At each stage a lower bound polynomial in $\eta$
+can equivalently be written $\exp(-O(\Delta))$.
+The conditional vector on $s$ obtained by contracting the
+retained $z$ against its designated output has norm at least
+$\eta$. Thus the $z$ marginal after the mixer has purity at
+least $\eta^4$. The $s$ marginal has the same purity, since
+the state just after the mixer is pure across $z,s$.
+
+From now on every fixed matrix on labels acts on each copy,
+so $H_0,H_1$ are replaced by label spaces of dimensions
+$2n,6n$. We continue to denote the repeated maps by the
+same symbols. A label $\ell=(u,v)$ on $s$ pulls back through
+\eqref{e:mixer} to labels
+\[
+                 j_x\ell=(Bu,v),\qquad j_y\ell=((I-B)u,v).
+\]
+Both maps are invertible since $T_1$ has characteristic
+polynomial $t^3-t-1$, which has no root in $F$. In the Weyl
+expansion the second marginal purity gives
+\begin{equation}\label{e:purityfirst}
+ \sum_\ell f_\xi(j_x\ell) f_\zeta(j_y\ell)\ \ge\ \eta^4\,3^{4n},
+\end{equation}
+where $\xi,\zeta$ are the two input vectors. Cauchy--Schwarz
+and $f_\xi,f_\zeta\le1$ give a second moment of at least
+$\eta^8\,3^{4n}$ for each $f$.
+
+To replace one input, fix the other input and all outputs.
+Use a unit Riesz representative of the resulting amplitude
+functional. Its value there is at least the current amplitude.
+At this representative \eqref{e:purityfirst} and the
+second-moment estimate apply, giving a stabilizer vector with
+overlap $\exp(-O(\Delta))$ with the representative. Substitution
+keeps an amplitude $\exp(-O(\Delta))$. Do this on both inputs.
+For the resulting stabilizer vectors, with Lagrangians $L_x,L_y$,
+the functions in \eqref{e:purityfirst} are indicators of
+$L_x,L_y$. Thus the subspace
+\[
+                 L_{\mathrm{in}}=j_x^{-1}L_x\cap j_y^{-1}L_y
+\]
+has dimension at least $4n-O(\Delta)$.
+
+Define $J_B(u,v)=(Bu,B^{\mathsf T}v)$. For labels $\ell,\ell'$,
+the pulled-back pairings at $x,y$ are
+$[\ell,J_B\ell']$ and $[\ell,(I-J_B)\ell']$. Since both vanish
+on $L_{\mathrm{in}}$, this space is isotropic and
+$J_B L_{\mathrm{in}}\subset L_{\mathrm{in}}^\perp$.
+In particular $J_B$ maps $L_{\mathrm{in}}$ outside itself in
+at most $O(\Delta)$ dimensions.
+
+We will use the following dimension observation twice. For a
+subspace $L$ and an endomorphism $Q$, write $d_L(Q)$ for the
+rank of $Q$ on $L$ modulo $L$. Then
+$d_L(Q_1 Q_2)\le d_L(Q_1)+d_L(Q_2)$, by first restricting to the
+subspace of $L$ carried into $L$ by $Q_2$. If a fixed finite
+list of matrices on one copy each has $d_L=O(\Delta)$ after
+repetition, the algebra they generate has a basis of words of
+bounded length. Indeed the word spaces of successive lengths
+grow strictly until they span the algebra. Intersect the
+preimages of $L$ under the basis words within $L$. This gives
+a subspace of codimension $O(\Delta)$ in $L$, invariant under
+the whole algebra. Invariance holds because the subspace is
+equivalently the set of $v\in L$ for which $Qv\in L$ for
+every $Q$ in the algebra. The matrix algebra dimension on
+one copy bounds the number and length of words independently
+of $n$.
+
+Apply this to $J_B$ to obtain an invariant subspace of
+$L_{\mathrm{in}}$, still of dimension $4n-O(\Delta)$.
+The polynomial $1+t-t^3$ is one on $t=2$ and zero on $T_1$,
+since $T_1^3=T_1+I$. Applied to $J_B$ it is the projection onto
+the first mode. Hence the invariant space splits as
+$L_{\mathrm{first}}\oplus L_{\mathrm{rest}}$ in $H_0\oplus H_1$,
+with isotropic dimensions $n-O(\Delta)$ and $3n-O(\Delta)$.
+The space $L_{\mathrm{rest}}$ is invariant under $A$.
+Extend $L_{\mathrm{first}}$ and $L_{\mathrm{rest}}$ to
+Lagrangians $L_0$ and $W$, respectively.
+
+Each label in $L_{\mathrm{in}}$ acts with a fixed character
+on the middle system after the mixer, since its pullback acts
+with a fixed character on the stabilizer input. This equation
+survives contracting the retained output. Expanding in the
+joint eigenbases for $L_0\oplus W$ now leaves at most
+$3^{4n-\dim L_{\mathrm{first}}-\dim L_{\mathrm{rest}}}
+=\exp(O(\Delta))$ terms. The bound follows by counting
+extensions of the fixed character on
+$L_{\mathrm{first}}\oplus L_{\mathrm{rest}}$.
+The conditional vector has norm at most one. The triangle
+inequality therefore gives a term $\alpha\otimes\beta$ whose
+transition through the remaining gates has magnitude
+$\exp(-O(\Delta))$ against the two designated output vectors.
+Here $\alpha$ is a stabilizer vector for $L_0$ and $\beta$ is
+a stabilizer vector for $W$, with $d_W(A)=O(\Delta)$ because
+$L_{\mathrm{rest}}$ is $A$-invariant.
+
+\section{The second splitting identifies a self-dual restriction}
+
+Put $u=D_9^{\otimes n}\alpha$. The vector $V^{\otimes n}(u\otimes\beta)$
+has overlap at least $\exp(-O(\Delta))$ with the designated
+product output. The reduced state $\tau$ on the first split output
+therefore has both largest eigenvalue and purity at least
+$\exp(-O(\Delta))$.
+
+Every label $(0,w)$ with $w\in W$ stabilizes $u\otimes\beta$
+up to a phase. After $V^{\otimes n}$ its Weyl operator is a
+product of Weyl operators on the two outputs. Thus $\tau$
+commutes with the first factors, whose label form pulls back
+to the alternating form
+\[
+       [\Pi(0,w),\Pi(0,w')]=[(0,w),\Pi(0,w')]=[w,Cw'] .
+\]
+If this form has rank $2r$, the commuting algebra forces
+every eigenspace of $\tau$ to have dimension at least $3^r$.
+To see this, select $r$ symplectic pairs of labels in the image
+of $W$. Diagonalize the first Weyl operators on any eigenspace
+and apply the second ones in all powers to obtain $3^r$
+distinct characters. Since $\tau$ has trace one, its largest
+eigenvalue is at most $3^{-r}$. Hence $r=O(\Delta)$.
+As $W=W^\perp$ in $H_1$, the map
+$w'\mapsto [\,\cdot\,,Cw']$ on $W$ has rank $d_W(C)$.
+Thus $d_W(C)=O(\Delta)$.
+
+Apply the dimension observation to the algebra generated by
+$A,C$, of dimension at most $36$ on one copy. It gives an
+$A,C$-invariant subspace $W_*\le W$ with dimension
+$3n-O(\Delta)$. Put $R=DW_*\le H_0$. By \eqref{e:blocks},
+\[
+        [Dw,Dw']=[w,(C-C^2)w']=0\qquad (w,w'\in W_*),
+\]
+so $R$ is isotropic. The identity $DD^*=I$ makes $\ker D$
+the orthogonal complement of the nondegenerate image of $D^*$,
+hence nondegenerate of dimension $4n$. The isotropic subspace
+$W_*\cap\ker D$ has dimension at most $2n$. Thus
+$\dim R\ge n-O(\Delta)$. Moreover $D^*R\subset W_*$ by
+$D^*D=C-C^2$. Invariance under $A,C$ proves that $R$ is
+invariant under $DACA^2D^*$. Write
+\[
+              P=\operatorname{pr}_{\rm pos}R,\qquad
+              K=\{v:(0,v)\in R\}.
+\]
+The matrix \eqref{e:loop} sends $(0,v)$ to $(2v,v)$,
+so $K\subset P$. Isotropy gives $P\subset K^\perp$ for the
+ordinary dot product on $F^n$. Since
+$\dim P+\dim K=\dim R$, the codimension of $P$ in $K^\perp$
+is $O(\Delta)$.
+
+We extract a large stabilizer overlap of $u$ whose position
+support has direction between $P$ and $K^\perp$.
+Since $f_\beta=1_W$, the purity expansion is
+\begin{equation}\label{e:puritysecond}
+             \tr\tau^2=3^{-2n}
+               \sum_{\substack{(s,t)\in\operatorname{im}\Pi\\t\in W}}
+                      f_u(s).
+\end{equation}
+For every label in the sum, $s=2s+Dt$, so $s\in DW$.
+For fixed $s$ the possible $t$ lie in a coset of
+$W\cap(\operatorname{im}\Pi\cap H_1)$. The second space in this
+intersection is nondegenerate of dimension $2n$ by
+\eqref{e:pi}, and $W$ is isotropic, so each fiber has at most
+$3^n$ labels. The space $DW$ is covered by $\exp(O(\Delta))$
+cosets of $R=DW_*$. By \eqref{e:puritysecond}, one coset
+of $R$ carries $f_u$-mass at least $3^n\exp(-O(\Delta))$.
+
+Extend $R$ to a Lagrangian $L$ of $H_0$. The same coset is
+contained in a coset of $L$ with at least that mass. Averaging
+$\ket u\!\langle u|$ under conjugation by $W(L)$ dephases it
+in the joint Weyl eigenbasis for $L$. For any coset of $L$,
+its $f_u$-mass divided by $3^n$ is the expectation of this
+dephased state in a Weyl translate of $u$, by the Weyl
+multiplication rule. Thus some stabilizer vector $\chi$ for
+$L$ has squared overlap at least $\exp(-O(\Delta))$ with $u$.
+The position projection $P'$ of $L$ contains $P$ because
+$R\subset L$ and lies in $K^\perp$ because all labels $(0,v)$
+for $v\in K$ belong to $L$.
+
+The position coefficients of a stabilizer vector are uniform
+in modulus on a coset of its position projection and have
+phase $\e_3(q)$ for a quadratic $q$, up to a scalar phase.
+Indeed its pure momentum labels cut out the coset and the
+other Weyl labels translate it transitively. A linear section
+of the position projection in the Lagrangian gives the
+quadratic phase by the Weyl formula. Let $P_0$ be the position
+projection for $\alpha$. The overlap
+$|\langle\chi,D_9^{\otimes n}\alpha\rangle|\ge\exp(-O(\Delta))$
+requires a nonempty intersection of the two position cosets.
+If its direction is $J$, the amplitude is at most
+$3^{\dim J-(\dim P_0+\dim P')/2}$. Hence $J$ has codimension
+$O(\Delta)$ in $P'$, and in $K^\perp$ as well.
+
+First assume $4\mid n$. As $K\subset K^\perp$, extend $K$
+to a self-dual space $R_0$ for the dot product on $F^n$.
+Such spaces exist by taking direct sums of the plane
+spanned by $(1,0,1,1)$ and $(0,1,-1,1)$. Starting with any
+such space $Q$, adjoin an isotropic vector $v\notin Q$ by
+replacing $Q$ by $(Q\cap v^\perp)+Fv$. Adjoining a basis
+of $K$ this way preserves the vectors already adjoined.
+Then $R_0\subset K^\perp$, and $J\cap R_0$ has codimension
+$O(\Delta)$ in $R_0$. Partition the affine intersection
+supporting the overlap into cosets of $J\cap R_0$. Each is a
+restriction of a translate of $R_0$, and the phase of the
+overlap is the sum of the ninth-root cubics with a quadratic
+correction. The ternary cancellation bound
+\cite[Lemma~3.1]{Eight} gives an upper bound
+$\exp(O(\Delta))\theta^n$ on each normalized coset average,
+for an absolute $\theta<1$. The support normalization
+contributes a factor at most one. Comparing lower and upper
+bounds yields $c_0\eta^{C_0}\le\theta^n$ for absolute
+positive $c_0,C_0$. For arbitrary $n$, tensor an optimizer for
+$b_n$ a number $m$ of times with $4\mid m$, so $b_n^m\le b_{mn}$.
+Let $m$ tend to infinity to obtain $b_n^2\le\exp(-\kappa n)$.
+
+\section{Local symmetry and the entanglement measures}
+
+For a unitary $O$ on the output registers put $P=U^\dagger O U$.
+If $O$ and $P$ are products over their respective parties,
+$\bar P\otimes O$ is a local unitary fixing $\Psi$. A vector
+represented by a matrix $Z$ in place of $U$ is fixed by this
+symmetry precisely when $OZP^\dagger=Z$, or equivalently
+$ZU^\dagger$ commutes with $O$. It suffices to find such $O$
+generating the full matrix algebra on the outputs.
+
+All Weyl operators on the retained output $z$ qualify.
+Their pullbacks only cross the linear mixer, which preserves
+the Weyl operators. Now let $Q$ be any product Weyl operator
+on the two remaining outputs. Pulling back through $V$ gives
+a Weyl operator on $s$. On its first mode, a shift by $h$
+pulled back through $D_9$ acquires a phase of degree two over
+$F$, up to a constant scalar, since
+\[
+         c(t+h)-c(t)=c(h)+3(ht^2+h^2t)\pmod9 .
+\]
+Absorb the linear phase into a Weyl operator and write the
+quadratic factor as $C_\lambda\ket t=\e_3(\lambda t^2)\ket t$.
+Choose $O$ to be $C_\lambda$ on the first mode of $z$ and $Q$
+on the other outputs. At the mixer the two quadratic factors
+pull back to a product, because the first coordinates of
+\eqref{e:mixer} satisfy
+\[
+                      s_0^2+z_0^2=2x_0^2+2y_0^2 .
+\]
+The Weyl factor pulls back to a product as well. Thus $P$ is
+local. The algebra already contains every matrix on $z$ from
+its Weyl operators, so multiplying by the inverse compensating
+factor supplies every $Q$. This gives the full output algebra.
+
+The group of local unitary tuples generated by these
+symmetries, with its closure, therefore has one-dimensional
+fixed space. Use conjugate groups on conjugate factors and
+independent groups on different copies. Each tensor product
+$v$ of copies of $\Psi,\bar\Psi$ has a group of local unitary
+tuples with fixed space $\C v$, because averaging the vectors
+projects onto the product of the fixed lines. These operations
+are local after grouping copies by party.
+
+Average an optimizing pure product state for $\eps(v)$ over
+the group. The average $\sigma$ is separable and preserves
+the fixed line, where its eigenvalue is $\eps(v)^2$. Hence
+$\Er(v),\El(v)\le -2\log\eps(v)$ by the relative entropy and
+order definitions. For any separable comparison the
+expectation in $v$ is at most $\eps(v)^2$. The reverse
+inequalities follow by measuring the projector onto $v$ for
+relative entropy and by taking its expectation in the order
+inequality for robustness. Thus all three measures agree on
+these tensor products. The first claims of Theorem~\ref{t:main}
+now follow from the product transition bound.
+
+For erasure, let $v$ again be any tensor product of copies of
+the two pure states and let $h$ be the grouped dimension of the
+erased party. The entire input and output marginals of a
+unitary vector are maximally mixed. Thus the erased marginal
+is $I/h$ and the remaining state is $P_v/h$ for a rank-$h$
+projector $P_v$. The fixed-line symmetry group acts irreducibly
+on the erased party. Indeed an invariant proper projector
+there would turn $v$ into a second independent fixed vector,
+since the erased marginal has full rank. The Schmidt map
+identifies the range of $P_v$ with the conjugate of this
+irreducible representation. It occurs with multiplicity one,
+since intertwining maps from that conjugate representation
+to the remaining parties correspond exactly to invariant
+vectors of the whole representation.
+
+The maximum expectation of $P_v$ in a product of the remaining
+parties is $h\eps(v)^2$, by optimizing the last vector in the
+original overlap. Average such a product state over the
+remaining parties' representation. Irreducibility with
+multiplicity one makes the separable average preserve the
+range of $P_v$ and act there as $\eps(v)^2I$. This gives both
+upper bounds in
+\[
+          \Er(P_v/h)=\El(P_v/h)=-\log\bigl(h\eps(v)^2\bigr).
+\]
+For the lower bounds use the binary measurement of $P_v$ or
+take its trace in the order inequality. The subtracted term
+$\log h$ is additive on the erased copies, which proves the
+remaining assertions of Theorem~\ref{t:main}.
+
+\section{Conversion to the conjugate}
+
+\begin{theorem}\label{t:convert}
+Let $\omega=\Psi$, with $a=1$, or let $\omega=\rho$ be the
+state after erasing any party, with $a$ its local dimension.
+Every trace-nonincreasing separable operation $\Phi$ from
+$n$ copies to $m$ copies satisfies
+\[
+ \big\|\sqrt{\bar\omega^{\otimes m}}
+              \sqrt{\Phi(\omega^{\otimes n})}\big\|_1^2
+     \le (d/a)^{n-m}\exp(-\kappa(n+m)).
+\]
+The bound also holds in the reverse direction. In particular
+the unconditional squared fidelity decays exponentially for
+all rates in a fixed neighborhood of one.
+\end{theorem}
+\begin{proof}
+Use a trivial erased register in the pure case. Expand
+$\Psi^{\otimes n}=a^{-n/2}\sum_i\ket i\otimes v_i$ across the
+erased register, and define $w_j$ in the analogous expansion
+of $\Psi^{\otimes m}$. The $v_i$ and the $w_j$ are
+orthonormal within their lists. For a product Kraus operator
+$L$ on the remaining parties,
+\[
+  \sum_{i,j}|\langle\bar w_j,Lv_i\rangle|^2
+        \le a^{n+m}\eps(\Psi^{\otimes(n+m)})^2\|L\|_2^2,
+\]
+where the norm on the right is Hilbert--Schmidt. To see this,
+test the matrix with entries $\langle\bar w_j,Lv_i\rangle$
+against an arbitrary Hilbert--Schmidt unit matrix on the erased
+register. The pairing is $a^{(n+m)/2}$ times the transition
+between the pure states under the corresponding product
+operator. Vectorizing its local factors contracts the product
+tensor $\Psi^{\otimes(n+m)}$ against a product vector, giving
+the bound by Hilbert--Schmidt duality.
+
+Divide by $a^n$ for the input mixture and sum over product
+Kraus operators. Trace nonincrease gives
+$\sum_L\|L\|_2^2\le(d^2/a)^n$. Using the bound for
+$\eps(\Psi^{\otimes(n+m)})^2$ yields the displayed rate for
+the probability of passing the target support test. The
+squared fidelity is at most this probability by
+Cauchy--Schwarz, since the target is the normalized identity
+on its support. Conjugating the whole operation gives the
+reverse-direction result.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{Eight}
+\emph{Regularized entanglement is nonadditive on eight qutrits},
+companion \path{eight.tex}.
+\end{thebibliography}
+\end{document}

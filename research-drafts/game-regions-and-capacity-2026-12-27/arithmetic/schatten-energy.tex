@@ -1,0 +1,561 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools,lmodern,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Tr}{\operatorname{Tr}}
+
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\eps}{\varepsilon}
+\setlength{\emergencystretch}{2em}
+\title{Graph energies and the computable region of Schatten dimension reduction}
+\author{Jason Gray and Nick Etz mathematics programme}
+\hypersetup{pdfauthor={Jason Gray and Nick Etz}}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every $1<p<\infty$, every $n$-point subset of Schatten
+$p$ embeds into a Hilbert space at distortion
+$O_p((\log(2n))^{|1/2-1/p|}(\log\log(4n))^{4|1/2-1/p|})$.
+The matrix side can consequently be $O(\log n)$.
+We extend the graph-energy approach of Li from commutative $L_p$
+to matrix-valued functions by combining a trace-norm obstacle,
+entropy-controlled resolvent lengths, a self-consistent vertex measure
+and noncommutative martingale inequalities.
+With constants uniform near two this removes the aspect-ratio
+restriction from the fixed-distortion computability transition.
+A polynomial-side construction rules out proving a positive logarithmic-power lower bound with only the prescribed pure tensor lines on exponential grids. The full metric question remains open.
+\end{abstract}
+\section{Results}
+For a metric $M$ write $c_2(M)$ for its least Hilbert distortion.
+Let $d_p(n,D)$ be the least side receiving all $n$-point Schatten
+$p$ subsets at distortion at most $D$, as in \path{schatten-audit.tex}.
+\begin{theorem}\label{t:upper}
+Fix $r>2$ and $r'=r/(r-1)$. For $r'\le p\le r$ and
+$\Delta_p=|1/2-1/p|$, put $\theta=\Delta_p/(1/2-1/r)$.
+There is a constant $C_r\ge1$, independent of matrix side, such that
+every $n$-point subset $M$ of $S_p$ satisfies
+\[
+ c_2(M)\le C_r^\theta
+      (\log(2n))^{\Delta_p+\theta/r}.
+\]
+Moreover for every fixed $1<p<\infty$ the bound is
+\[
+ O_p\bigl((\log(2n))^{\Delta_p}(\log\log(4n))^{4\Delta_p}\bigr).
+\]
+\end{theorem}
+Euclidean dimension reduction at constant distortion followed by the
+first-row Hilbert inclusion into $S_p$ gives a computable side
+$O(\log n)$ at the displayed distortion up to a constant factor.
+Taking $r=4$ gives a bound tending to one as
+$|p-2|\log\log(2n)\to0$, without any aspect hypothesis.
+
+\begin{corollary}\label{c:transition}
+Let $p(n)\in[1,P]$ be uniformly computable with $P<\infty$ and
+let $D(n)\ge1$ be uniformly computable. There exists a fixed
+$C>0$ such that $d_{p(n)}(n,(2D(n))^C)$ admits a computable
+majorant if and only if
+\[
+ \sup_{n\ge2}
+ \frac{|p(n)-2|\log\log(2n)}{\log(2D(n))}<\infty.
+\]
+In the bounded case side $n$ suffices for a suitable $C$.
+If the ratio tends effectively to infinity, the required sides
+eventually exceed every computable function, for each $C>0$.
+For every fixed distortion $D>1$, if
+$|p(n)-2|\log\log(2n)\to0$, side $n$ suffices eventually.
+\end{corollary}
+
+The necessity is Theorem 9.1 of \path{schatten-audit.tex}, applied
+to its bounded-aspect subfamily. For sufficiency when
+$4/3\le p(n)\le4$, use Theorem~\ref{t:upper} with $r=4$.
+It has exponent $2\Delta_p$ and constant $C_4^{4\Delta_p}$.
+Outside this interval, $|p(n)-2|\ge2/3$.
+Bourgain's $O(\log n)$ Hilbert embedding for arbitrary finite
+metrics therefore suffices by the stated condition, including
+at $p(n)=1$. All constants are fixed and we may take an integer
+$C$ large enough to cover them. The first-row inclusion realizes
+every such Hilbert image in side $n$.
+
+The commutative input is Li's recent preprint \cite{Li},
+which obtains the sharp power $\Delta_p$ in $L_p$.
+Its scalar obstacle and scalar localization do not apply verbatim
+to $S_p$. We retain the graph and entropy construction but supply
+matrix versions of the estimates needed. In our bound the
+extra $\theta/r$ comes from the total incidence of the resolvent
+lengths. Taking $r$ large makes it arbitrarily small. The known polynomial
+martingale constants even permit $r$ to grow as $\log\log n$.
+
+\section{Graph comparison}
+Let $V$ have $n\ge2$ vertices, with unordered edge weights
+$B_e,D_e\ge0$. Write $D\preceq B$ if
+$\sum D_e|\partial_e g|^2\le\sum B_e|\partial_e g|^2$
+for all scalar $g$, where $\partial_e g=g(x)-g(y)$ in a fixed
+orientation. We may assume the support of $B$ is connected
+by increasing all its weights then passing to the limit.
+For a positive vertex measure $\pi$, of mass $m$, let
+\[
+ Lg(x)=\pi_x^{-1}\sum_y B_{xy}(g(x)-g(y)),\qquad
+ H=L^{1/2},\quad R_t=(I+tL)^{-1},\quad K_t=R_t^2.
+\]
+The pseudoinverse $H^\dagger$ is zero on constants.
+For a weight measure $\mu$ on a finite set use
+$\|g\|_{L_s(\mu;S_s)}^s=\sum_x\mu_x\Tr |g_x|^s$.
+These are finite tracial noncommutative $L_s$ spaces, with
+their usual exact complex interpolation and trace duality.
+For lengths $\rho_e>0$ define
+$J_\rho g(e)=\partial_e g/\rho_e$ with edge measure
+$A_e\rho_e^2$, $A\preceq B$. The linear operator
+$T_\rho=J_\rho H^\dagger$ has $L_2$ norm at most one for
+all matrix sizes. If $A=B$, then
+\begin{equation}\label{e:duality}
+ \|Hf\|_{L_s(\pi;S_s)}
+ \le \|T_\rho\|_{s'\to s'}\,
+        \|J_\rho f\|_{L_s(B\rho^2;S_s)}.
+\end{equation}
+Indeed $T_\rho^* J_\rho f=Hf$ in the trace pairing. The proof
+uses $H^\dagger L=H$ and includes the mean-zero projection
+implicitly, so there is no factor two at exponent two.
+
+\section{A trace-norm obstacle}
+\begin{lemma}\label{l:small}
+If $\sum_{e\ni x}A_e\rho_e^2\le\pi_x$ for all $x$,
+then $\|T_\rho\|_{s\to s}\le C_s$ for $1<s<2$,
+uniformly in the graph, lengths and side.
+\end{lemma}
+\begin{proof}
+For a matrix-valued $f$ minimize over all matrix-valued $u$ the
+real convex function
+\[
+ \tfrac12\langle f-u,H(f-u)\rangle_\pi
+                  +\lambda\sum_x\pi_x\|u_x\|_1.
+\]
+The minimum exists by coercivity of the second term.
+Let $h=Hf$, $b=H(f-u)$. The subgradient condition gives
+$\|b_x\|_\infty\le\lambda$ and
+$\Re\Tr b_x^*u_x=\lambda\|u_x\|_1$.
+In particular $\Tr|b_x|^2\ge\lambda^2\rank u_x$:
+use a singular vector basis for $u_x$ and equality in
+each norming-vector test on its nonzero singular values.
+The operator $H$ is a nonnegative mixture of $I-R_t$
+by the scalar square-root integral. Each $R_t$ is stochastic
+and reversible, by the elementary maximum principle.
+Monotonicity of the subgradient of the trace norm gives
+$\Re\Tr(b_x-b_y)^*(u_x-u_y)\ge0$.
+Hence $\langle b,h-b\rangle_\pi\ge0$ (real parts understood).
+By the singular value trace inequality,
+\[
+ \|b\|_2^2\le 2\Re\langle b,h\rangle_\pi-\|b\|_2^2
+ \le \sum_x\pi_x\Tr\bigl(|h_x|^2-(|h_x|-\lambda I)_+^2\bigr).
+\]
+For an edge $e=xy$, $J_\rho f-J_\rho(f-u)$ has rank at most
+$\rank u_x+\rank u_y$. Singular-value interlacing for a rank
+$k$ perturbation gives $s_{j+k}(X+Y)\le s_j(X)$.
+Consequently
+\[
+ \Tr\min(\lambda^2I,|J_\rho f|^2)
+ \le\lambda^2(\rank u_x+\rank u_y)
+                        +\Tr|J_\rho(f-u)|^2.
+\]
+Multiply by $A_e\rho_e^2$ and sum. The first term is at
+most $\|b\|_2^2$ by incidence and the second by $A\preceq B$.
+Integrating against $\lambda^{s-3}\,d\lambda$ on $(0,\infty)$
+and splitting the scalar integrals at each singular value,
+as in Li's Lemma 3, gives
+\[
+ \|J_\rho f\|_s^s\le\frac2{s-1}\|Hf\|_s^s.
+\]
+For $f=H^\dagger v$, $Hf=v-\bar v$ and the mean projection is
+contractive on $L_s$. This proves the assertion.
+\end{proof}
+
+\section{Resolvent lengths and the vertex measure}
+Use Li's squared resolvents \cite[Lemma 4]{Li}, with
+\[
+ w_{xy}=\int_0^\infty
+    \sum_z (\sqrt{K_t(x,z)}-\sqrt{K_t(y,z)})^2\,dt.
+\]
+These are finite positive on distinct pairs, and for every
+$A\preceq B$,
+\begin{equation}\label{e:entropy}
+ \sum_e A_e w_e\le\tfrac14 m\log n.
+\end{equation}
+Indeed $R'_t=-LK_t$ and $tLK_t=R_t-K_t$.
+Differentiate the $\pi$-weighted row entropy of $R_t$.
+Replacing $\log R_t$ entrywise by $\log K_t$ can only
+decrease its derivative, since each scalar
+$(R_t-K_t)(\log R_t-\log K_t)$ is nonnegative.
+Expanding the graph Dirichlet form and using
+$(a-b)(\log a-\log b)\ge4(\sqrt a-\sqrt b)^2$ gives
+the integrand in \eqref{e:entropy}. Row entropy lies in
+$[0,m\log n]$. Positivity at $t=0$ and connectedness prove
+the finiteness and positivity claims. Also, for $0\le t\le s$,
+\[
+ U_{t,s}=R_s R_t^{-1}=\tfrac ts I+(1-\tfrac ts)R_s,\qquad
+ Q_{t,s}=U_{t,s}^2
+\]
+are reversible stochastic matrices obeying composition and
+$K_tQ_{t,s}=K_s$. Hellinger distance contracts under a stochastic
+matrix by Cauchy--Schwarz, so its integrand in $w_e$ decreases
+in $t$.
+
+Here we change the choice of measure. The scalar proof of Li
+localizes an input family by deleting vertices. Deleting spectral
+parts of a matrix-valued family at a vertex does not supply that
+localization, since the spectral projections at different vertices
+need not commute. Instead, we choose the vertex measure to absorb
+the incidence of the \emph{new} lengths.
+\begin{lemma}\label{l:fixed}
+For any positive starting measure $\pi^0$ of mass $m_0$
+one can choose $\pi\ge\pi^0$, of mass $m=2m_0$, with its
+own resolvent lengths satisfying
+\[
+  \sum_{e\ni x}(B_e+D_e)w_e\le 2(\log n)\pi_x.
+\]
+\end{lemma}
+\begin{proof}
+On the compact convex set $\pi\ge\pi^0$ of mass $2m_0$
+put $v_x(\pi)=\sum_{e\ni x}(B_e+D_e)w_e(\pi)$ and
+\[
+ \Psi(\pi)=\pi^0+m_0\frac{v(\pi)}{\sum_xv_x(\pi)}.
+\]
+The denominator is positive. The lengths are continuous:
+the positive eigenvalues of the conjugated Laplacians have
+a uniform lower bound on this compact set. At large $t$ each
+row of $K_t$ equals the common positive stationary row up
+to $O(t^{-2})$ uniformly, as follows from spectral expansion.
+The integrands are then $O(t^{-4})$ uniformly, and on bounded
+intervals they are bounded by two. Brouwer's theorem gives a
+fixed point. Now $\sum v_x=2\sum(B_e+D_e)w_e\le m\log n$
+by \eqref{e:entropy} twice. The fixed point equation gives
+$v_x\le (m/m_0)\log n\,\pi_x$.
+\end{proof}
+
+\section{The matrix-valued estimate above two}
+Use the standard noncommutative Burkholder--Gundy column
+square-function inequality for exponent $r>2$ \cite{PX}
+and the dual Doob inequality for exponent $a>1$ \cite{Junge}.
+We use them only for finite probability spaces tensored with
+one full matrix algebra, with expectation acting on the classical
+coordinate. In particular the constants do not depend on matrix
+side, the number of times, or the number of vertices.
+For an increasing or decreasing filtration and its expectations
+$\mathcal E_j$, dual Doob gives
+\[
+ \left\|\sum_j \mathcal E_j z_j\right\|_{L_a}
+              \le C_a\left\|\sum_j z_j\right\|_{L_a}
+ \quad(z_j\ge0).
+\]
+The Burkholder--Gundy estimate bounds
+$\| (\sum |M_j-M_{j+1}|^2)^{1/2}\|_r$
+by $C_r\|M_{\mathrm{terminal}}\|_r$ for a finite martingale.
+
+For times $0<t_1<\cdots<t_J$ construct the classical inhomogeneous
+Markov chain with initial distribution $\pi/m$ and transitions
+$U_{t_{j-1},t_j}$, $t_0=0$. Put $\mathcal E_j$ for conditioning
+on $(X_j,\ldots,X_J)$ (retaining the matrix coordinate), and
+$\mathcal E_0'$ for conditioning on $X_0$ alone. Reversibility
+and composition give
+\[
+ M_j=\mathcal E_j h(X_0)=(R_{t_j}h)(X_j),\qquad
+ \mathcal E_0' M_j=(K_{t_j}h)(X_0).
+\]
+Thus by Kadison--Schwarz and contractivity of expectation,
+\begin{equation}\label{e:square}
+ \left\|\left(\sum_{j<J}
+    |(K_{t_j}-K_{t_{j+1}})h|^2\right)^{1/2}\right\|_r
+ \le C_r\|h\|_r .
+\end{equation}
+For positive matrix-valued families $z_j$ on vertices,
+the same chain and dual Doob yield
+\begin{equation}\label{e:stein}
+ \left\|\sum_j K_{t_j}z_j\right\|_{a}
+ \le C_a\left\|\sum_j z_j\right\|_{a}.
+\end{equation}
+To see this apply dual Doob to $z_j(X_0)$ and then
+$\mathcal E_0'$ to the sum. Both identities scale identically
+if the probability measure is replaced by $\pi$.
+
+\begin{lemma}\label{l:large}
+Under the incidence conclusion of Lemma~\ref{l:fixed}, for
+$A=B$ or $A=D$, the operator $T_{\sqrt w}$ on matrices has
+\[
+    \|T_{\sqrt w}\|_{r\to r}
+       \le C_r(\log(2n))^{1/r},\qquad r>2.
+\]
+\end{lemma}
+\begin{proof}
+For a finite consecutive range of integers $j$, put
+$t_j=u2^j$ with $1\le u\le2$, and use arbitrary matrices
+$g_j$ on vertices. Set
+$F=\sum_j\sqrt{t_j}K_{t_j}g_j$ and
+$S(x)=\sum_j(K_{t_j}|g_j|^2)(x)$.
+For edge $e=xy$ the difference of the two probability rows
+of $K_{t_j}$ can be factored entrywise as difference times sum
+of their square roots. For scalar coefficients $c_i$ and
+matrices $X_i$ the operator inequality
+$|\sum_i c_iX_i|^2\le(\sum_i|c_i|^2)\sum_i|X_i|^2$
+follows by applying vector Cauchy--Schwarz to each input vector.
+Applying it simultaneously to $(j,z)$ gives
+\[
+  |\partial_e F|^2\le4w_e(S(x)+S(y)).
+\]
+Here $\sum_j t_j\mathrm{Hell}_e(K_{t_j})^2\le2w_e$ by
+monotonicity and integration over $[t_j/2,t_j]$, and
+$(\sqrt{a}+\sqrt{b})^2\le2(a+b)$.
+Trace monotonicity of positive powers, then convexity of
+$X\mapsto\Tr X^{r/2}$ on positive matrices, imply
+\[
+ \sum_e A_e w_e\Tr|J_{\sqrt w}F|^r
+ \le C_r\sum_x\left(\sum_{e\ni x}A_e w_e\right)
+                  \Tr S(x)^{r/2}
+ \le C_r\log(2n)\,\|S\|_{r/2}^{r/2}.
+\]
+Use \eqref{e:stein} with $a=r/2$. This bounds
+$\|J_{\sqrt w}F\|_r$ by
+$C_r(\log(2n))^{1/r}\|(\sum_j |g_j|^2)^{1/2}\|_r$.
+
+Take $g_j=(K_{t_j}-K_{2t_j})h$, so \eqref{e:square}
+bounds the square function by $C_r\|h\|_r$ uniformly.
+Integrate the edge vectors over $1\le u\le2$ with
+$du/u$. The change of variables $t=u2^j$ gives contiguous
+integrals of
+$\sqrt t K_t(K_t-K_{2t})h\,dt/t$.
+Let the finite range exhaust all integers. On each positive
+eigenvalue $\lambda$ of $L$ this is multiplication by
+$\gamma/\sqrt\lambda$, where
+\[
+ \gamma=\int_0^\infty
+ v^{-1/2}(1+v)^{-2}
+       ((1+v)^{-2}-(1+2v)^{-2})\,dv>0.
+\]
+The integral converges absolutely at both ends and vanishes
+on the constant eigenspace before substitution.
+There are finitely many eigenspaces, so the resulting edge
+vectors converge in the target norm to $\gamma T_{\sqrt w}h$.
+Minkowski proves the required estimate.
+\end{proof}
+
+\section{Interpolation and the energy ratio}
+Fix $r>2$, $r'=r/(r-1)$ and $r'\le p\le r$. We can
+interpolate both endpoint operators with their exact $L_2$
+bound one, because the lengths, graph and measures are fixed
+during interpolation. Thus for $2\le s\le r$,
+\[
+  \|T_{\sqrt w}\|_s\le
+       C_r^{\theta_s}(\log(2n))^{\theta_s/r},\qquad
+  \theta_s=\frac{1/2-1/s}{1/2-1/r}.
+\]
+For $r'\le s\le2$ and an incident length system of
+Lemma~\ref{l:small}, the bound is $C_r^{\theta_s}$ with
+$\theta_s=(1/s-1/2)/(1/2-1/r)$, since $1/r'-1/2=1/2-1/r$.
+In particular the bounds at conjugate points have the same
+$\theta$. Constants can be enlarged at the endpoints only.
+There is no discontinuous multiplicative loss at two.
+
+Given distinct values $f_x\in S_p$, put
+$d_e=\|\partial_ef\|_p$, $E_A=\sum A_ed_e^2$.
+If $p=2$ there is nothing to show, and we assume $E_D>0$.
+For $p>2$, choose $\pi_x^0=\sum_{e\ni x} B_ed_e^2$
+(of mass $2E_B$), and apply Lemma~\ref{l:fixed}.
+The measure $\pi$ still dominates this incidence. With $A=B$
+and $\rho=d$, duality \eqref{e:duality} gives
+\[
+ \|Hf\|_{L_p(\pi;S_p)}\le C_r^\theta E_B^{1/p}.
+\]
+Use the large-exponent estimate for $D$ and $\rho=\sqrt w$,
+then H\"older on the scalar edge space of total mass
+$\sum D_e w_e\le E_B\log n$. This yields
+\begin{align*}
+ E_D^{1/2}
+ &\le (\sum D_ew_e)^{1/2-1/p}
+        \|J_{\sqrt w}f\|_{L_p(Dw;S_p)}\\
+ &\le C_r^{2\theta}
+       (\log(2n))^{\Delta_p+\theta/r} E_B^{1/2}.
+\end{align*}
+
+For $p<2$ choose
+$\pi_x^0=\sum_{e\ni x} D_ed_e^2+E_D/n$,
+of mass $3E_D$, and choose $\pi$ by Lemma~\ref{l:fixed}.
+The small-exponent estimate for $D$ and $\rho=d$ bounds
+$E_D^{1/p}\le C_r^\theta\|Hf\|_p$.
+Apply \eqref{e:duality} on $B$ with resolvent lengths,
+and use the interpolated estimate at $p'$.
+H\"older on the edge space now yields
+\begin{align*}
+ E_D^{1/p}
+ &\le C_r^{2\theta}(\log(2n))^{\theta/r}
+        \|J_{\sqrt w}f\|_{L_p(Bw;S_p)}\\
+ &\le C_r^{2\theta}(\log(2n))^{\theta/r}
+        E_B^{1/2} (\tfrac32 E_D\log n)^{1/p-1/2}.
+\end{align*}
+Divide through by $E_D^{1/p-1/2}$ and absorb
+$(3/2)^{\Delta_p}$ in $C_r^\theta$. Thus in both directions
+\[
+  E_D^{1/2}\le C_r^\theta
+       (\log(2n))^{\Delta_p+\theta/r}E_B^{1/2}
+\]
+after one enlargement of $C_r$.
+
+For completeness this proves Hilbert embeddability with the
+same distortion by the standard separation criterion.
+The cone of squared Hilbert distances is the linear image
+of the positive semidefinite cone of Gram matrices with one
+vertex fixed at zero. It is closed, since the inverse Gram
+entries are linear expressions in the squared distances.
+If the cone misses the box of squared distances between
+$d_e^2$ and $C^2d_e^2$, strict separation gives $D\preceq B$
+and $E_D>C^2 E_B$, a contradiction. This also establishes
+an image in real dimension $n-1$. For infinite-dimensional
+Schatten inputs truncate finitely many operators and pass to
+limits of the bounded squared distance vectors. This completes
+Theorem~\ref{t:upper}.
+
+\paragraph{Optimizing the auxiliary exponent.}
+The estimates of Junge and Xu \cite[Theorem 6 and duality after
+Theorem 4]{JX} give the column Burkholder--Gundy constant $O(r)$
+and the dual Doob constant $O(a^2)$ as $a\to\infty$.
+The latter enters the proof of Lemma~\ref{l:large} after taking
+a square root, with $a=r/2$. The remaining constants there are
+bounded uniformly after taking $r$-th roots (the operator-order
+constant is four and convexity contributes at most a factor two
+in norm). The integral constant $\gamma$ is absolute.
+Thus the endpoint norm in Lemma~\ref{l:large} is
+$O(r^2)(\log(2n))^{1/r}$ for $r\ge4$.
+For fixed $p$ we may use Lemma~\ref{l:small} directly at
+$\min(p,p')$, so that its constant is a fixed $C_p$.
+In either of the energy comparisons above the other factor is
+bounded by $(Cr^2)^\theta(\log(2n))^{\theta/r}$ by interpolation.
+
+Choose $r=\max(4,p,p',\log\log(4n))$. Write
+$L_2=\log\log(4n)$. For all sufficiently large $n$ at fixed $p$,
+$r=L_2$ and $\theta=2\Delta_p+O(\Delta_p/r)$.
+The factor $(\log(2n))^{\theta/r}$ stays bounded and
+$r^{2\theta}\le C_p L_2^{4\Delta_p}$. This is the
+second estimate in Theorem~\ref{t:upper}. The fixed-$r$
+argument above remains the one used for the uniform
+transition at two.
+
+\section{Remaining lower-bound problem}
+Theorem~\ref{t:upper} changes the upper side of the boundary
+for every $1<p<\infty$ and closes the aspect-ratio question
+in the audit. For example, at $p=4$ a distortion
+$(\log n)^{1/4+\eps}$ is eventually sufficient for a computable
+side, whereas the previous upper exponent was $1/2$.
+This uses no effective knowledge of the hard source matrices.
+At $p=1$ the earlier $3/4$ upper exponent remains applicable.
+The present argument uses a trace-norm obstacle at conjugate
+exponents strictly above one and does not give a bound there.
+
+The lower bound at fixed $p\ne2$ is still the one in
+\path{schatten-products.tex}. The sharper graph-energy upper
+bound does not imply a corresponding Schatten-to-Schatten
+noncomputable lower bound: diagonal hard Hilbert examples
+already have finite computable matrix size. There is, however,
+a general obstruction to obtaining the missing positive
+logarithmic power using only the pure tensor lines.
+
+\begin{theorem}[A barrier to tensor line tests]\label{t:barrier}
+Fix $1\le p<\infty$ and $\alpha>0$.
+For each $i=1,\ldots,k$ let there be $r_i+1$ point names
+with a partial list of nonzero prescribed lengths $b_{i,jl}$,
+where $r_i\ge2$, realizable to arbitrary relative accuracy
+in finite Schatten $p$ spaces. Set $R=\prod_i r_i$.
+There exists an integer $C=C(p,\alpha)$ such that all pure
+tensor directional prescriptions
+\[
+ u=\bigotimes_{i=1}^k(e_{j_i}-e_{l_i}),\qquad
+ \lambda_u=\prod_{i=1}^k b_{i,j_i l_i}
+\]
+are satisfied by one linear map
+$M:\R^R\to S_p^{\lceil R^C\rceil}$ with
+$\lambda_u\le\|Mu\|_p\le R^\alpha\lambda_u$.
+Here $e_0=0$ in each factor. For all sufficiently large such grids whose size is
+at least $\exp(cR)$ with fixed $c>0$, there is consequently a
+computable side at distortion $(\log n)^\alpha$ on the
+prescribed lines alone. Neither the lengths nor the factors
+need be computable and the factors may differ.
+\end{theorem}
+\begin{proof}
+Take an integer $r_*$ so large that the universal Bourgain
+Hilbert distortion bound for $r+1$ points is less than
+$r^{\alpha/2}$ for every $r\ge r_*$. Its Hilbert span has
+dimension at most $r$ and hence is realized by one row of a
+matrix of side $r$ in every Schatten norm.
+For $2\le r<r_*$ use the finiteness of
+$d_p(r+1,r^{\alpha/2})$ proved in \path{schatten-audit.tex}.
+Let $d_*$ be the maximum of these finitely many sides
+(and one). We need no uniform algorithm for finding $d_*$
+from $p,\alpha$.
+
+In each factor take a sufficiently accurate finite realization of
+the partial lengths and then a dimension-reduced image using the
+preceding bounds. Rescale so its prescribed distances are in
+$[b_{i,jl},r_i^\alpha b_{i,jl}]$; the slack between
+$r_i^{\alpha/2}$ and $r_i^\alpha$ accommodates the initial
+relative approximation. Distinct named points may first be
+separated by arbitrarily small private diagonal blocks.
+Translate its point zero to zero and extend the images of
+the other $r_i$ names linearly on $\R^{r_i}$.
+Each side is at most $\max(d_*,r_i)$.
+Take the ordinary tensor product of these linear maps.
+Schatten norms multiply on pure tensors, proving the lengths
+and the bound on side, since
+$\prod_i\max(d_*,r_i)\le R^{\max(1,\lceil\log_2 d_*\rceil)}$.
+
+To obtain the grid conclusion use the first assertion with
+$\alpha/2$. For all sufficiently large $R$ the factor
+$R^{\alpha/2}$ is at most $(\log n)^\alpha$ provided
+$n\ge \exp(cR)$. The finitely many smaller $R$ can use
+any fixed excess above one by the same argument with a smaller
+positive exponent. We restrict to $n$ sufficiently large so
+the requested distortion exceeds one. The side is polynomial
+in $R$, hence computably bounded in $n$.
+\end{proof}
+
+This includes heterogeneous tensor factors and arbitrary tensor
+orders, and constructs actual finite targets rather than merely
+bounding the ratio of two separating functionals. It concerns
+only the prescribed lines: the image of the full grid in a
+successful source can have other distances which the constructed
+map does not preserve. The theorem therefore supplies a precise
+limitation of the previous test, not an upper bound for the full
+Schatten metric problem. To derive a noncomputable lower bound
+at positive logarithmic power, a tensor construction must exploit
+additional directions or make a much smaller nonlinear sampling
+sufficient. Another possibility is to begin with genuinely linear
+norm prescriptions whose gap grows polynomially in the base
+dimension, since arbitrary linear prescriptions are not subject
+to Bourgain's bound on the number of point labels.
+
+\paragraph{Verification.}
+The companion \path{schatten_energy_check.py} exercises 76 singular
+value rank perturbations, three resolvent composition identities and
+30 operator-order comparisons of noncommuting matrices. Its five-vertex
+numerical fixed-point example converged in 39 iterations and satisfies
+the incidence estimate. These are numerical diagnostics only. The
+dimension-independent estimates follow from the proofs and the cited
+martingale inequalities. The related literature and repository checked
+through \texttt{547e61c95} contained the commutative graph-energy
+result and the earlier bounded-aspect theorem, but we found no
+Schatten counterpart to the estimates above.
+
+\begin{thebibliography}{9}
+\bibitem{Li} S. Li, Euclidean distortion of finite subsets of
+$L_p$ at fixed finite exponents, \href{https://hexagonmath.org/pdf/2612.04510v1}{Hexagon 2612.04510v1}, 2026.
+\bibitem{PX} G. Pisier and Q. Xu, Non-commutative martingale
+inequalities, \href{https://arxiv.org/abs/math/9704209}{arXiv:math/9704209}.
+\bibitem{JX} M. Junge and Q. Xu, On the best constants in some
+non-commutative martingale inequalities,
+\href{https://arxiv.org/abs/math/0505309}{arXiv:math/0505309}.
+\bibitem{Junge} M. Junge, Doob's inequality for non-commutative
+martingales, \href{https://arxiv.org/abs/math/0206062}{arXiv:math/0206062}.
+\end{thebibliography}
+\end{document}

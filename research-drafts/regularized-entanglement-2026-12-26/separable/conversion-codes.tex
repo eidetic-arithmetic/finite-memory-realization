@@ -1,0 +1,899 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.97in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,allcolors=blue!50!black]{hyperref}
+\hypersetup{pdftitle={Local conversion of multipartite states to their conjugates},
+            pdfauthor={Jason Gray and Nick Etz mathematics programme}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\F}{\mathbb F}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\e}{\mathrm e}
+\newcommand{\ket}[1]{|#1\rangle}
+\setlength{\emergencystretch}{1em}
+\title{Local conversion of multipartite states to their conjugates\\[3pt]
+\large Linear copy codes and Fourier entropy}
+\author{Jason Gray and Nick Etz mathematics programme}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give deterministic local protocols converting four copies of a
+ten-party seven-level state to three copies of its complex conjugate,
+and sixteen copies of an eight-qutrit state to eleven conjugates.
+Both rates are sharp among specified protocols that split the copy
+coordinates linearly and process one Fourier label. For qutrits,
+holding the target labels fixed gives a rate of $2/3$, while
+conditioning on a selected outcome gives $5/7$. For the ten-party
+state, nonlinear coordinates on a discarded register reduce the
+cost to an entropy of squared Fourier coefficients. This gives a
+deterministic asymptotic rate of at least $177/232>0.7629$ and a
+matching variational converse within that nonlinear class.
+\end{abstract}
+
+\section{Label and phase descriptions}\label{s:states}
+
+We use the ten-party state of \cite{Seven} and the eight-party
+state of \cite{Three}. Each local register has its indicated
+position basis. Powers are grouped by party throughout. We write
+$\e_q(j)=\exp(2\pi\mathrm i j/q)$ and use the usual dot product
+on vectors over a finite field. Complex conjugation changes
+the signs of the phases in these bases.
+
+For the ten-party state $T_7$, write $M_7=I_3-(2/3)\mathbf1
+\mathbf1^{\mathsf T}$ over $\F_7$. Its entries are all nonzero, and
+$M_7^{\mathsf T}=M_7=M_7^{-1}$. For $n$ copies take six independent
+variables $u,v,t,r,s,y\in\F_7^n$. The ten position labels and
+the coefficient phase are
+\begin{align}
+ \ell_7&=\big(M_7(u,v,t),\ r,s,\ u,v,\ M_7(r,s,y)\big),
+       \label{e:sevenlabels}\\
+ \phi_7&=u\cdot v-r\cdot s+t\cdot y+\sum_i t_i^3 .
+       \label{e:sevenphase}
+\end{align}
+A matrix on a tuple of copy vectors acts separately in each
+coordinate. The coefficient of each label tuple is
+$7^{-3n}\e_7(\phi_7)$. The first mixer and controlled phase give
+$M_7(u,v,t)$ as the initial inputs and $u\cdot v$ as the phase.
+The middle Fourier matrix contributes $t\cdot y$. The last inverse
+mixer and controlled phase give $M_7(r,s,y)$ and $-r\cdot s$.
+
+For the eight-party state $T_3$, write
+\[
+ N_3=M_3^{-1}=\begin{pmatrix}1&-1&1\\1&1&1\\-1&0&1\end{pmatrix},
+       \qquad c(j)=\widetilde j^{,3}\pmod 9\quad(j\in\F_3),
+\]
+where $M_3$ is the mixer of \cite[\S1]{Three} and $\widetilde j$
+is any integer lift. Set $c_n(a)=\sum_i c(a_i)$. For independent
+$z,a,b,r,w\in\F_3^n$ use
+\begin{align}
+ \ell_3&=\big(N_3(z,a,b),\ r,\ z,\ N_3(r,w,b)\big),
+       \label{e:threelabels}\\
+ \phi_3&=c_n(a)+3,a\cdot(w+b)\pmod 9 .
+       \label{e:threephase}
+\end{align}
+The coefficient is $3^{-5n/2}\e_9(\phi_3)$. These formulas follow
+by writing the first mixer outputs as $(z,a,b)$ and the input to
+the inverse mixer as $(r,w,b)$. Both label maps are injective.
+In particular both states are uniform in modulus over the displayed
+parameters, which will also hold after conditioning in the protocols.
+
+\section{Local splitting of the copy coordinates}\label{s:split}
+
+Let $p\in\{3,7\}$, $n=m+k$, and write
+\begin{equation}\label{e:split}
+             x=G X+D\delta_x,
+   \qquad [G\ D]\in\mathrm{GL}_n(\F_p),
+   \qquad G^{\mathsf T}G=-I_m,
+   \qquad \mathsf B=D^{\mathsf T}G .
+\end{equation}
+Here $X\in\F_p^m$ and $\delta_x\in\F_p^k$. Each party implements
+this same coordinate change by a basis permutation from its $n$
+input registers to an $m$-register output and a $k$-register auxiliary
+system. Because the labels in \eqref{e:sevenlabels} and
+\eqref{e:threelabels} are linear, the output labels are the same
+linear functions of the retained variables, and the auxiliary
+labels are those functions of the $\delta$ variables. We use
+uppercase letters for retained variables. Characters of the retained
+variables are always removable by local phases. Indeed every linear
+functional of those variables is a sum of linear functionals of
+individual labels, by injectivity of the label map.
+
+\subsection{One Fourier register for the seven-level state}
+
+After the split, measure the auxiliary labels of the first three
+parties and of $r,s$ in the position basis and broadcast the results.
+They specify the five offsets $\delta_u,\delta_v,\delta_t,\delta_r,
+\delta_s$. The auxiliary copies of $u,v$ can now be discarded.
+In each of the last three auxiliary registers, subtract the known
+part of the label and divide by the coefficient of $\delta_y$ in
+its row of $M_7$. All these coefficients are nonzero. These three
+registers now carry identical copies of $\delta_y$.
+
+Measure two of the three in the Fourier basis. The outcomes
+contribute a known linear phase in $\delta_y$. Put
+$\tau=\delta_t$. Conditional on the retained labels, the remaining
+auxiliary register is in the normalized state
+\begin{equation}\label{e:sevenquery}
+         7^{-k/2}\sum_{\delta\in\F_7^k}
+           \e_7\big(\delta\cdot(\mathsf BT+D^{\mathsf T}D\tau+\lambda)\big)
+           \ket{\delta},
+\end{equation}
+where $\lambda$ depends only on the Fourier outcomes. To see this,
+expand $t\cdot y$ as
+\[
+   -T\cdot Y+\tau\cdot\mathsf BY+\delta_y\cdot(\mathsf BT+D^{\mathsf T}D\tau).
+\]
+Apply the inverse Fourier transform to \eqref{e:sevenquery}.
+The resulting position label gives coherent access to $\mathsf BT$ up to a
+known translation. One may apply an arbitrary phase as a function
+of this label, then measure the register in the Fourier basis and
+broadcast the outcome. This final measurement contributes only a
+known character of $T$ and a scalar phase. The outcomes of all three
+Fourier measurements have constant probability, since their
+coefficients in the relevant position bases have constant modulus.
+
+After correcting the resulting linear phases, the discrepancy from
+$\bar T_7^{\otimes m}$ is the phase
+\begin{equation}\label{e:residual}
+       C_G(T)+Q_\tau(T),\qquad
+       C_G(T)=\sum_i (GT)_i^3+\sum_j T_j^3 ,
+\end{equation}
+before applying the phase supplied by \eqref{e:sevenquery}.
+Here $Q_\tau$ has degree at most two, and the quadratic terms
+$u\cdot v-r\cdot s+t\cdot y$ have reversed sign on the retained
+variables because of $G^{\mathsf T}G=-I_m$. For the homogeneous
+quadratic part $Q$ of $Q_\tau$, orthogonality of $M_7$ gives
+\[
+      Q(T)=\sum_{j=1}^3 Q\big(M_7(U,V,T)_j\big)-Q(U)-Q(V).
+\]
+Each term on the right uses one party's label. The identity follows
+by expanding the symmetric bilinear form of $Q$ and summing the
+products of matrix entries. Thus $Q_\tau$ can be corrected locally.
+If $C_G$ is a function of $\mathsf BT$, use the coherent register to supply
+its negative. This gives $m$ exact output copies in every branch.
+
+\begin{theorem}\label{t:seven}
+Four copies of $T_7$ can be converted deterministically to three
+copies of $\bar T_7$ by local operations and classical communication.
+The reverse conjugation has the same protocol parameters.
+\end{theorem}
+\begin{proof}
+For a quadratic polynomial $f(x)=a+bx+cx^2$ over $\F_7$, use
+$T=(f(0),f(1),f(2))^{\mathsf T}$ and let $GT$ be the column of
+values at $3,4,5,6$. Evaluation on the first three points is a
+bijection. For two such polynomials $f,g$, the sum of $fg$ on
+$\F_7$ is zero, because its degree is at most four. This gives
+$G^{\mathsf T}G=-I_3$. Also
+\[
+         C_G(T)=\sum_{x\in\F_7} f(x)^3=-c^3,
+\]
+because $x^6$ is the only power of positive degree at most six
+whose field sum is nonzero, and its sum is $-1$.
+Take $D=(4,-1,4,0)^{\mathsf T}$. Then $D^{\mathsf T}GT=c$
+by the second finite difference. The vector $(-1,3,-3,1)^{\mathsf T}$
+is orthogonal to the image of $G$ by the third finite difference
+and has nonzero dot product with $D$. Thus $[G\ D]$ is invertible.
+The correction supplied by \eqref{e:sevenquery} is $+c^3$.
+The construction is a finite sequence of local gates, measurements,
+and broadcasts with the required output for every outcome.
+Conjugating the local matrices of the protocol gives the reverse
+conjugation, since entrywise conjugation preserves the completeness
+of each local instrument and the same classical control can be used.
+\end{proof}
+
+\subsection{One Fourier register for the qutrit state}
+
+Measure the auxiliary labels of the first three parties and of $r$
+in the position basis. They specify $\delta_z,\tau=\delta_a,\delta_b,
+\delta_r$. The retained $z$ party can discard its auxiliary copy.
+The first two labels in the last $N_3$ triple have coefficients
+$-1,1$ on $\delta_w$. Subtract their known offsets and divide by
+these coefficients to get identical copies of $\delta_w$. The third
+auxiliary label in that triple is already known. Measure one copy
+of $\delta_w$ in the Fourier basis and apply the inverse Fourier
+transform to the other. The resulting position label is
+$\mathsf B A+D^{\mathsf T}D\tau+\lambda$, with $\lambda$ determined
+by the Fourier outcome. The term $a\cdot w$ gives this label by
+the same expansion as in \eqref{e:sevenquery}. The shared
+$b$ in \eqref{e:threelabels} contributes only a known character
+once $\delta_b$ has been measured.
+
+Use the register to apply a phase as a function of $\mathsf BA$
+and measure it in the Fourier basis. After correcting linear phases
+from both the expansion and the outcomes, the discrepancy from
+$\bar T_3^{\otimes m}$ is
+\begin{equation}\label{e:threeresidual}
+      F_{G,\tau}(A)=c_n(GA+D\tau)+c_m(A)\pmod 9,
+\end{equation}
+before the phase depending on $\mathsf BA$. As in the seven-level
+protocol, all measured labels and the Fourier outcomes have a
+uniform distribution on their respective alphabets.
+
+\begin{theorem}\label{t:three}
+Sixteen copies of $T_3$ can be converted deterministically to eleven
+copies of $\bar T_3$ using local operations and classical communication.
+With the retained target labels held fixed, six copies give four
+conjugates within the same linear copy protocols. The reverse
+conjugations have the same protocol parameters.
+\end{theorem}
+\begin{proof}
+For the unshifted construction take, over $\F_3$,
+\[
+ G=\begin{pmatrix}
+        1&0&0&0\\1&0&0&0\\0&1&0&0\\0&1&0&0\\0&0&1&1\\0&0&1&-1
+    \end{pmatrix},\qquad
+ D=\begin{pmatrix}1&0\\-1&0\\0&1\\0&-1\\1&0\\0&1\end{pmatrix}.
+\]
+The first two pairs of rows of $[G\ D]$ determine $A_1,A_2,\tau_1,\tau_2$.
+The last two rows then determine $A_3,A_4$ by the invertible
+matrix $\left(\begin{smallmatrix}1&1\\1&-1\end{smallmatrix}\right)$.
+Its transpose times itself is $-I_2$, and each of the first two
+columns of $G$ has squared length $2=-1$. Thus
+\eqref{e:split} holds. The label $\mathsf BA=(A_3+A_4,A_3-A_4)$
+determines both $A_3$ and $A_4$.
+
+The contribution of each duplicated coordinate to
+\eqref{e:threeresidual} is
+\[
+        c(A_i+\tau_i)+c(A_i-\tau_i)+c(A_i)
+               =3(1-\tau_i^2)A_i\pmod 9,\qquad i=1,2.
+\]
+Indeed the left side, computed on integral lifts, is congruent
+to $3A_i^3+6A_i\tau_i^2$. It gives a character of $A_i$.
+The remaining contribution depends only on $A_3,A_4$ and the
+known $\tau$. The query register can supply its negative and the
+characters can be removed locally. This works for every transcript.
+
+For the translated construction, write $A=(x,t_1,\ldots,t_5)$
+with $x\in\F_3^6$, and use
+\[
+ \begin{gathered}
+ P=\begin{pmatrix}
+ 1&2&0&2&1&1\\1&1&0&1&2&2\\0&2&1&1&1&2\\
+ 0&1&1&2&2&1\\0&2&0&0&2&0\\0&0&0&2&0&2
+ \end{pmatrix},\\[2pt]
+ GA=(Px,t_1,t_1,\ldots,t_5,t_5),\qquad
+ \mathsf BA=(x_i-x_6)_{i=1}^5 .
+ \end{gathered}
+\]
+Direct multiplication gives $P^{\mathsf T}P=-I_6$ and
+$P\mathbf1=\mathbf1$. Start with $D_0$ whose $i$th column is
+$(1,-1)$ on the $i$th duplicated pair and zero elsewhere.
+Its columns form a basis of $(\operatorname{col}G)^\perp$.
+Take $D=D_0-G\mathsf B^{\mathsf T}$, which has
+$D^{\mathsf T}G=\mathsf B$ and leaves $[G\ D]$ invertible.
+
+As before, each duplicated pair contributes only a character.
+Write $v=(x,Px)$. The two identities for $P$ give
+$\sum v_i^2=\sum v_i=0$ in $\F_3$. Translating $x$ by $j\mathbf1$
+therefore changes $c_{12}(v)$ by $12j^3\equiv3j\pmod9$.
+It follows that $c_{12}(v)-3x_6$ is a function of $\mathsf BA$.
+The known offsets on the first six encoded coordinates add a
+quadratic $3x^{\mathsf T}Qx$ modulo nine, up to linear and constant
+terms. Choose a symmetric $Q$ for that quadratic. Translating
+the target $x$ by $\eta=-Q\mathbf1$ adds
+$3\sum_i\eta_i x_i^2$ to the phase discrepancy, up to linear
+and constant terms. Now $Q+\operatorname{diag}(\eta)$ kills
+$\mathbf1$, so its quadratic form also factors through
+$\mathsf BA$. The target translation involves only known shifts
+of the individual position labels in the first $N_3$ triple.
+Apply those shifts after the phases have been corrected. Every
+branch gives eleven conjugates. Conjugating the local instruments
+gives both reverse protocols.
+\end{proof}
+
+\section{Converse for the linear copy protocols}\label{s:converse}
+
+We specify the class by its action on the label variables. Use a
+common invertible splitting $[G\ D]$ at every party and make the
+position measurements of Section~\ref{s:split}. A refined branch
+may multiply the retained coefficients by arbitrary diagonal phases
+at the individual parties and by an arbitrary complex function of
+one Fourier label $\mathsf BT$ or $\mathsf BA$. All these functions
+may depend on the measurement record. In particular, the class
+includes adaptive use of the coherent Fourier register followed
+by a measurement of it. Once its label is written as $q$, an
+operation on that register alone, with any additional local workspace,
+contributes a scalar function of $q$ to each refined branch. The
+Fourier-label translations and the outcome characters in
+Section~\ref{s:split} can be absorbed into these functions and
+phases. We allow each party to translate its retained position
+label by a known vector chosen from the classical record. The
+unshifted class fixes all these translations to zero. Any translation
+that changes the affine support to a disjoint coset has zero fidelity.
+For overlapping support the translation comes from a unique shift
+of the retained variables, since the label map is linear and
+injective. Branches may be mixed or selected. We allow every
+invertible $[G\ D]$ and derive $G^{\mathsf T}G=-I_m$ from a
+fidelity test.
+
+For a normalized pure target $v$, squared fidelity of an output $\rho$
+is $\langle v,\rho v\rangle$. For a selected event we use the same
+formula on the subnormalized $\rho$, which includes the probability
+of the event. For a single nonzero branch we also use the fidelity
+after normalizing that branch. The first quantity averages the
+second against branch probabilities.
+
+\begin{theorem}\label{t:rates}
+Within this class, the largest rate at which unconditional squared
+fidelity can tend to one is $3/4$ for $T_7$ to $\bar T_7$ and $2/3$
+for $T_3$ to $\bar T_3$ in the unshifted class. With translations
+the qutrit rate is $11/16$. The same rates hold for reverse
+conjugation. There are constants $\varepsilon_7,\varepsilon_3>0$
+independent of $n,m$ with the following properties.
+If $m/n>3/4$ in the seven-level protocol, each branch has conditional
+squared fidelity at most $1-\varepsilon_7$. If $m/n$ exceeds the
+qutrit threshold for the corresponding class, unconditional squared
+fidelity is at most $1-(2/3)\varepsilon_3$.
+The unconditional bounds also hold for selected events with their
+success probabilities included.
+\end{theorem}
+
+\subsection{Finite differences and fidelity}
+
+For a phase-valued function $u$ on an additive group define
+$\Delta_d u(x)=u(x+d)\overline{u(x)}$. A difference kills any phase
+that is constant along the direction $d$. Repeated differences
+commute. In the phase ratio of a branch to the target, each
+individual correction therefore disappears if one of the directions
+is in the kernel of its label. A shift of $T$ or $A$ in
+$H=\ker\mathsf B$ kills the Fourier-label correction.
+
+Here is the quantitative form, including branch amplitudes. Write
+$g$ for the complex coefficient ratio of a normalized branch to
+its target on the common label support. The target has flat
+modulus, so on the uniform parameter space $\EE |g|^2=1$ and
+squared fidelity is $f=|\EE g|^2$. Multiply $g$ by a scalar phase
+so that $\EE g=\sqrt f$. Let $u$ be its unit phase. At zeros of
+the Fourier-label function, choose any unit phase for that function
+and use the product of the other phases for $u$. This definition
+retains the factorization of $u$ by labels. It gives
+\[
+    \EE |g-1|^2=2(1-\sqrt f),\qquad |u-1|\le2|g-1|.
+\]
+If $d\le3$ differences of $u$ give a constant nontrivial $p$th
+root of unity $\zeta$, telescope the product of the $2^d$ shifted
+phases or their conjugates. Translation invariance then yields
+\[
+       2\sin(\pi/p)\le |\zeta-1|
+           \le 2^{d+1}\sqrt{2(1-\sqrt f)}.
+\]
+In this situation $f\le1-\varepsilon_p$ with
+$\varepsilon_p=\sin^2(\pi/p)/128$.
+
+First, put $J=G^{\mathsf T}G+I_m$. The combined input and target
+phase discrepancy contains the terms $T^{\mathsf T}JY$ over
+$\F_7$ or $3A^{\mathsf T}JW$ modulo nine. These terms follow by
+expanding \eqref{e:sevenphase} or \eqref{e:threephase}. The terms
+involving known offsets or target translations are linear or depend
+on only one of the two variables. In the seven-level state a label
+depends on at most one of $T,Y$. In the qutrit state a label depends
+on at most one of $A,W$. Two differences, one shifting each variable,
+thus test $J$ and kill all the corrections. If $J\ne0$, choose
+shifts with nonzero pairing through $J$. The resulting constant
+phase gives the fidelity bound for every branch and every offset.
+Hence we may assume $G^{\mathsf T}G=-I_m$ for the remaining tests.
+
+For $h,x,y\in\F_p^m$ set
+\begin{equation}\label{e:tri}
+       \Gamma(h,x,y)=\sum_i(Gh)_i(Gx)_i(Gy)_i+\sum_j h_jx_jy_j .
+\end{equation}
+Three differences give another test valid at every offset. For
+the seven-level state, in coordinates $(U,V,T)$ take shifts
+\[
+       (0,-h,h),\qquad (-x,0,x),\qquad (0,-3y,y),
+\]
+holding $(R,S,Y)$ fixed. These shifts kill the first, second and
+third labels of $M_7(U,V,T)$, respectively. The $U$ and $V$
+labels are killed by the first and second shifts, respectively.
+For the qutrit state use the shifts $(h,h,0),(-x,x,0),(0,y,0)$
+in $(Z,A,B)$ and hold $(R,W)$ fixed. These kill the corresponding
+labels of $N_3(Z,A,B)$, and the last shift also kills $Z$.
+The right-side labels are fixed in both tests. Take $h\in H$ to
+kill the Fourier-label function. The remaining phase is
+$\e_7(6\Gamma(h,x,y))$ or $\e_3(2\Gamma(h,x,y))$, respectively.
+For the ternary phase this uses $\Delta_h\Delta_x\Delta_y(t^3)=6hxy$
+modulo nine for additive differences on integer lifts. The expression
+is unaffected by changing any lift by a multiple of three.
+Consequently either every branch has squared fidelity at most
+$1-\varepsilon_p$, or the code obeys the condition
+\begin{equation}\label{e:tri-vanish}
+               \Gamma(h,x,y)=0\qquad(h\in H,\ x,y\in\F_p^m).
+\end{equation}
+
+\subsection{A dimension bound from the cubic constraint}
+
+We use the product dimension inequality of Mirandola and Z\'emor
+\cite[Theorem~3.3]{MZ}. For subspaces $S,T$ of a field's coordinate
+algebra, $ST$ means the linear span of coordinatewise products.
+Then $\dim ST\ge\dim S+\dim T-\dim\operatorname{St}(ST)$, where
+$\operatorname{St}(W)=\{a:aW\subseteq W\}$. This stabilizer is a
+unital subalgebra of the coordinate algebra. It consists of vectors
+constant on the blocks of a partition. Indeed identify two
+coordinates when all its elements take equal values there. For
+each block, multiplication of suitable affine linear functions
+of elements of the algebra constructs the indicator of that block.
+The algebra is spanned by these indicators.
+
+\begin{lemma}\label{l:seven-dimension}
+Suppose $G^{\mathsf T}G=-I_m$ and \eqref{e:tri-vanish} holds.
+Over $\F_7$ one has $m\le3k$. Over $\F_3$ one has $2m\le5k$.
+\end{lemma}
+\begin{proof}
+Put $\mathcal C=\{(x,Gx):x\in\F_p^m\}$ and
+$\mathcal H=\{(h,Gh):h\in H\}$. Delete coordinates on which
+$\mathcal C$ vanishes identically. The remaining length $N$ is
+at most $2m+k$. The subspace $\mathcal C$ is isotropic for the
+dot product, and \eqref{e:tri-vanish} asserts
+$\mathcal H\mathcal C\subseteq\mathcal C^\perp$. For
+$W=(\mathcal H+\F_p\mathbf1)\mathcal C$ it follows that
+\[
+                  \mathcal C\subseteq W\subseteq\mathcal C^\perp.
+\]
+Project onto the blocks of $\operatorname{St}(W)$. Write
+$\mathcal C_i,\mathcal H_i,W_i$ for the projections,
+$N_i$ for the block lengths, and set $c_i=\dim\mathcal C_i$,
+$h_i=\dim\mathcal H_i$. In this coordinate block
+$W_i=(\mathcal H_i+\F_p\mathbf1)\mathcal C_i$ and its stabilizer
+consists of scalars, since a multiplier there extends by zero to
+one of $W$. Also $W_i\subseteq\mathcal C_i^\perp$ because the
+block indicator preserves $W$. In particular $\mathcal C_i$ is
+isotropic. Put $k_i=N_i-2c_i\ge0$. The product dimension inequality
+gives
+\[
+        k_i\ge\dim(\mathcal H_i+\F_p\mathbf1)-1.
+\]
+Thus $h_i\le k_i+1$, with equality only if $\mathbf1\in\mathcal H_i$.
+In the equality case $\mathbf1\in\mathcal C_i$ and isotropy imply
+$N_i=0$ in $\F_p$. For $p=7$, this excludes $c_i\le2$ because
+$k_i+1\le c_i$ would give $0<N_i=2c_i+k_i\le5$.
+Thus $3h_i-c_i\le3k_i$ whether or not equality holds.
+For $p=3$, equality implies $2c_i+k_i\equiv0\pmod3$ and
+$c_i\ge k_i+1$, hence $c_i\ge k_i+3$. Thus $3h_i-c_i\le2k_i$
+in the equality case. The same bound follows from $h_i\le k_i$
+and $h_i\le c_i$ in the other case.
+
+Write $\sum_i c_i=m+r$, with $r\ge0$, since the combined
+projections are injective. Also $\dim H\le\sum_i h_i$.
+Write $a=3$ for $p=7$ and $a=2$ for $p=3$. Summing and using
+$\sum_i k_i\le k-2r$ gives $3\dim H-m\le a k-(2a-1)r$.
+Finally $\dim H\ge m-k$ because $\mathsf B$ has only $k$ rows.
+Consequently $2m\le(a+3)k$.
+\end{proof}
+
+Hence $m/n>3/4$ forces a failed constant-phase test on every
+branch of the seven-level protocol.
+
+\subsection{The qutrit offsets impose a second constraint}
+
+Assume \eqref{e:tri-vanish} holds over $\F_3$. In coordinates
+$(Z,A,B,R,W)$ take two shifts
+\[
+               (0,h,h,0,h),\qquad (x,x,x,x,x),
+               \qquad h\in H,\ x\in\F_3^m .
+\]
+The first kills $Z,R$ and the first label of each $N_3$ triple.
+The second kills the last two labels of each triple.
+The first shift also kills the Fourier-label function. Thus the
+remaining additively differenced exponent is the second difference
+of \eqref{e:threeresidual} with $c_m(A)$ replaced by $c_m(A+\eta)$,
+where $\eta$ is the central component of the target translation.
+Other components of the translation contribute at most linear terms.
+For scalars,
+$\Delta_h\Delta_x(t^3)=6hxt+3h^2x+3hx^2$ by expansion on lifts.
+Condition \eqref{e:tri-vanish} cancels the terms containing $A$
+and those involving just the shifts. The surviving phase is
+\begin{equation}\label{e:offsetphase}
+         \e_3\big(2[\tau^{\mathsf T}D^{\mathsf T}((Gh)*(Gx))
+                         +\eta^{\mathsf T}(h*x)]\big),
+\end{equation}
+where $*$ denotes coordinatewise multiplication of vectors.
+Call an offset admissible if a permitted translation makes
+\eqref{e:offsetphase} equal to one for every $h\in H,x\in\F_3^m$.
+The admissible offsets form a linear subspace. For the unshifted
+class this uses $\eta=0$, and for the translated class it follows
+by projecting the solution space of the joint linear equations
+in $(\tau,\eta)$. If the subspace is proper, at least $2/3$ of the
+uniform position offsets are outside it. Every branch above those
+offsets has the conditional gap, even if the translation is chosen
+after the program measurement. Averaging gives the unconditional
+bound in Theorem~\ref{t:rates}.
+
+If every offset is admissible, choose solutions for a basis of
+offsets and extend them linearly. Thus there is a matrix $R$ with
+\begin{equation}\label{e:offset-vanish}
+          D^{\mathsf T}\operatorname{diag}(Gh)G
+                           =R\operatorname{diag}(h)
+                       \qquad(h\in H).
+\end{equation}
+The unshifted class gives $R=0$.
+
+\begin{lemma}\label{l:three-dimension}
+If $G^{\mathsf T}G=-I_m$ and both \eqref{e:tri-vanish} and
+\eqref{e:offset-vanish} hold over $\F_3$, then $5m\le11k$.
+If \eqref{e:offset-vanish} holds with $R=0$, then $m\le2k$.
+\end{lemma}
+\begin{proof}
+Because $[G\ D]$ is invertible, there is a unique matrix $L$ with
+$-G^{\mathsf T}L=I_m$ and $D^{\mathsf T}L=R$. The two vanishing
+conditions give
+\begin{equation}\label{e:intertwine}
+       \operatorname{diag}(Gh)G=L\operatorname{diag}(h)
+                 \qquad(h\in H).
+\end{equation}
+Indeed applying $-G^{\mathsf T}$ to both sides gives
+$\operatorname{diag}(h)$ by \eqref{e:tri-vanish}, and applying
+$D^{\mathsf T}$ gives $R\operatorname{diag}(h)$ by
+\eqref{e:offset-vanish}.
+
+A column coordinate is called active when $h\mapsto h_i$ is
+nonzero on $H$, and a row coordinate is active when
+$h\mapsto(Gh)_j$ is nonzero on $H$. Group the active coordinates
+by proportionality of their nonzero linear forms on $H$.
+An active row of $G$ has nonzero entries only in columns of its
+group, by the corresponding entries of \eqref{e:intertwine}.
+For a group write $I,J$ for its columns and rows and $G_J$ for
+its $J$ by $I$ submatrix. Choose $h$ with the group's representative
+linear form equal to one and write $a=h_I$, $b=(Gh)_J$.
+Both $a$ and $b$ have nonzero coordinates. Restricting
+\eqref{e:tri-vanish} to pairs of vectors supported on $I$ gives
+\begin{equation}\label{e:weightedgram}
+           G_J^{\mathsf T}\operatorname{diag}(b)G_J
+                         =-\operatorname{diag}(a).
+\end{equation}
+Every group with columns therefore has rows and $|J|\ge |I|$.
+Every active row belongs to one of these groups, since its form
+is a combination of the forms of the columns in its support.
+Call a group square when $|J|=|I|$. Use $G_0$ for the matrix of
+inactive rows and let $n_0,m_0$ be the numbers of inactive rows
+and columns. The inactive source columns are supported on these
+rows and have Gram matrix $-I_{m_0}$. The inactive parts of the
+active source columns are perpendicular to them. The Gram matrix
+of these inactive parts has blocks $-I-G_J^{\mathsf T}G_J$, one
+per active group, since all other contributions to $G^{\mathsf T}G$
+are supported in disjoint active row sets. The sum of the ranks
+of the blocks is at most $n_0-m_0$.
+
+In a square group with zero Gram defect, $G_J^{\mathsf T}G_J=-I$.
+Then \eqref{e:weightedgram} gives
+$\operatorname{diag}(b)G_J=G_J\operatorname{diag}(a)$. The nonzero
+entries of $a$ and $b$ are $1$ or $-1$. Thus $G_J$ splits into
+square matrices on their sign subspaces, since it is invertible.
+Each such matrix sends its all-ones vector to its all-ones vector,
+by $G_Ja=b$, and has Gram matrix $-I$. Its size is a multiple of
+three by the squared length of the all-ones vector. It is even
+because its determinant squared is $(-1)$ raised to that size and
+$-1$ is nonsquare in $\F_3$. Each nonempty such square group has
+size at least six.
+
+Write $g$ for the number of active groups. Groups with more rows
+than columns spend at least one unit each of the excess rows.
+Square groups with nonzero Gram defect spend at least one unit each
+of $n_0-m_0$. The remaining square groups have at least six columns
+each, so there are at most $(m-g)/5$ of them. This gives
+$g\le k+(m-g)/5$. Also $g\ge\dim H\ge m-k$ since the coordinate
+functionals span $H^*$. It follows that $5m\le11k$.
+
+In the unshifted case, applying
+\eqref{e:offset-vanish} to columns in $I$ gives
+$D_J^{\mathsf T}\operatorname{diag}(b)G_J=0$, where $D_J$ is the
+restriction of $D$ to the rows of the group. In each square group
+both right factors are invertible by \eqref{e:weightedgram}.
+Thus $D_J=0$ in every square group.
+
+Every square group has at least two columns. If a square group had
+only one column $i$, choose $h$ with $h_i\ne0$. The inactive part
+of $Gh$ vanishes by definition. Its dot product with the
+inactive part of column $i$ equals $h_i$ times the squared
+length of that inactive column part, since columns from other
+groups have disjoint active parts and are orthogonal in $G$.
+The squared length of the inactive part is zero. This would
+require the sole active entry of column $i$ to have square $-1$
+in $\F_3$.
+
+Let $S$ be the union of the column sets of square groups, and
+let $g_s$ be their number. A vector supported on $S$ and in
+the kernel of $G_0$ belongs to $H$. Indeed its image through $G$
+lives on square groups' active rows, where $D$ vanishes. In $H$,
+the restrictions to each group's columns are all proportional to
+that group's vector $a$. Hence $G_0$ on the columns in $S$ has
+rank at least $|S|-g_s\ge g_s$. Its columns lie in the orthogonal
+complement of the inactive source columns, which themselves
+are supported on the inactive rows and have Gram matrix $-I_{m_0}$.
+Thus $g_s\le n_0-m_0$.
+
+Every other group has at least one more row than column. The
+number of all groups is at most $n-m=k$ by adding these excesses
+to $n_0-m_0$. The group's linear forms span $H^*$ because the
+coordinate functionals do. This gives $\dim H\le k$, so
+$m-k\le\dim H$ implies $m\le2k$.
+\end{proof}
+
+If $m/n$ exceeds the applicable qutrit threshold, then either the
+cubic test fails or Lemma~\ref{l:three-dimension} forces the admissible
+offset subspace to be proper. Lemma~\ref{l:seven-dimension} gives the
+corresponding seven-level conclusion. The achievability
+in Theorems~\ref{t:seven} and \ref{t:three} extends to arbitrary
+numbers of blocks by local regrouping and discarding excess input
+copies. Conjugating a protocol preserves squared fidelity and
+its class. This proves Theorem~\ref{t:rates}.
+
+\subsection{Qutrit conversion conditioned on success}\label{s:selected}
+
+\begin{theorem}\label{t:selected}
+The sharp asymptotic rate in the linear qutrit class when squared
+fidelity is conditioned on a selected outcome is $5/7$, both with
+and without target translations. An exact seven-to-five conversion
+has success probability $1/9$ in the unshifted class.
+\end{theorem}
+\begin{proof}
+The two and three difference tests for the Gram matrix and the
+cubic constraint apply separately to every branch. Thus
+Lemma~\ref{l:seven-dimension} gives a conditional fidelity gap at
+any rate above $5/7$.
+
+For the construction, evaluate $f(x,y)=a+bx+cy+dx^2$ at all nine
+points of $\F_3^2$ and add three copies of a separate parameter $v$.
+Of the evaluation positions, retain $(0,0),(1,0),(-1,0),(0,1)$,
+which determine $f$, and retain one copy of $v$. The resulting
+code is $\mathcal C=\{(X,GX):X\in\F_3^5\}$. Its length is twelve,
+so $G$ has seven rows. Products of two evaluation polynomials have
+$y$-degree at most two and coefficient of $y^2$ constant in $x$.
+Summing over both coordinates gives zero in $\F_3$. The three $v$
+positions also give zero in the dot product. Thus $G^{\mathsf T}G=-I_5$.
+For the same reason, multiplying such a product by a polynomial
+in $\operatorname{span}(1,x)$ still gives zero on summation. This
+proves \eqref{e:tri-vanish} for the kernel of $\mathsf B X=(c,d)$.
+Choose $D_0$ with columns a basis of $(\operatorname{col}G)^\perp$
+and take $D=D_0-G\mathsf B^{\mathsf T}$ as before.
+
+Select the position outcome $\tau=0$, of probability $3^{-2}$.
+Write $F=F_{G,0}$ from \eqref{e:threeresidual}. For $h\in H$,
+cubing on integer lifts and using \eqref{e:tri-vanish} gives
+$F(X+h)-F(X)=F(h)$ modulo nine. It follows that $F|_H$ is additive
+with values in $3\mathbb Z/9\mathbb Z$. Extend $F|_H/3$ to a linear
+form on the full retained parameter space. After subtracting three
+times this linear form, the residual is constant on $H$-cosets and
+can be corrected through $\mathsf B X$. The linear character is a
+local correction. Accept every subsequent Fourier outcome. Taking
+independent blocks yields exact conditional output at the stated
+rate with success probability $9^{-1}$ per block.
+\end{proof}
+
+\section{A nonlinear copy coordinate and Fourier entropy}\label{s:nonlinear}
+
+We now allow one nonlinear change of the discarded coordinate
+for the seven-level state. Fix $G$ with $G^{\mathsf T}G=-I_m$ and
+let $D$ be a basis matrix for $(\operatorname{col}G)^\perp$. Use the
+same split and position measurements as before, except decode $y$ as
+\begin{equation}\label{e:nonlinear-lift}
+             y=GY+D\eta-G\mathcal L(\eta),
+    \qquad \mathcal L:\F_7^k\longrightarrow\F_7^m .
+\end{equation}
+The function $\mathcal L$ may be arbitrary. Each of the last three
+parties can infer $\eta$ coherently from its own auxiliary label and
+the broadcast offsets of $r,s$. If its retained label initially uses
+$\widetilde Y$ from the linear split, it adds $M_{j3}\mathcal L(\eta)$
+to that label, changing to $Y=\widetilde Y+\mathcal L(\eta)$.
+This is a local basis permutation. For $\tau=\delta_t$,
+\[
+        t\cdot y=-T\cdot Y+\mathcal L(\eta)\cdot T
+                        +\tau\cdot D^{\mathsf T}D\eta .
+\]
+After erasing two copies of $\eta$ in the Fourier basis and removing
+known characters of the remaining copy, the auxiliary register
+conditional on the retained labels is
+\begin{equation}\label{e:nonlinear-program}
+             7^{-k/2}\sum_{\eta\in\F_7^k}
+                 \e_7\big(\mathcal L(\eta)\cdot T\big)\ket\eta .
+\end{equation}
+Independent local diagonal phases remove the offset quadratics as in
+Section~\ref{s:split}. The required residual correction is
+$H_G(T)=-C_G(T)$ from \eqref{e:residual}.
+
+For a polynomial $Q$ of degree at most two over $\F_7$, let
+\[
+  f_{G,Q}(T)=\e_7(H_G(T)+Q(T)),\qquad
+  \widehat f_{G,Q}(\xi)=\EE_T f_{G,Q}(T)\e_7(-\xi\cdot T),
+       \qquad P_{G,Q}(\xi)=|\widehat f_{G,Q}(\xi)|^2 .
+\]
+The weights $P_{G,Q}$ sum to one by Parseval. Write
+$\mathsf H(P)=-\sum_\xi P(\xi)\log P(\xi)$ with natural logarithms
+and $0\log0=0$. The class for the following converse permits an
+arbitrary measurement or instrument on \eqref{e:nonlinear-program}
+and quadratic phase corrections on $T$ after that measurement,
+along with the known offset and outcome corrections in this
+construction.
+
+\begin{theorem}\label{t:entropy}
+The sharp asymptotic rate in this nonlinear class is
+\begin{equation}\label{e:variational}
+ \sup_{\substack{n\ge m\ge1,\ G\in\F_7^{n\times m}\\G^{\mathsf T}G=-I_m}}
+       \frac{m}{\max\{n,\ m+\min_Q \mathsf H(P_{G,Q})/\log 7\}} .
+\end{equation}
+The achievability uses trace-preserving local operations and
+classical communication with squared fidelity tending to one.
+In particular, the unrestricted asymptotic LOCC conjugation rate
+of $T_7$ in either direction is at least $177/232>0.7629$.
+\end{theorem}
+
+\begin{proof}[Achievability of \eqref{e:variational}]
+Fix $G,Q$ and write $f=f_{G,Q}$ and $P=P_{G,Q}$. The ideal auxiliary
+state indexed by $T$ is
+\[
+     \sum_\xi \widehat f(\xi)\e_7(\xi\cdot T)\ket\xi .
+\]
+A Fourier transform on this register sends it to
+$7^{-m/2}\sum_z f(T+z)\ket z$. Measurement gives a uniform $z$,
+and the phase $f(T+z)$ differs from the required correction
+$\e_7(H_G(T))$ by a quadratic phase, since $H_G$ is cubic. Its inverse
+is implemented locally by the identity for $M_7$ in
+Section~\ref{s:split}. Thus this ideal register gives the exact
+conversion in every outcome.
+
+In \eqref{e:nonlinear-program} the squared weight of a frequency
+is its multiplicity under $\mathcal L$, divided by $7^k$. The
+normalized uniform vectors on the distinct inverse images are
+orthogonal. A local isometry takes each of them to its frequency
+label, and the party can adjust the phase of each frequency to
+that of $\widehat f$. If the frequency distribution $P'$ is
+within total variation distance $\delta$ of $P$, the resulting
+joint state and the ideal joint state have inner product at least
+$\sum_\xi\min(P'(\xi),P(\xi))=1-\delta$. This bound holds for each
+retained tuple, because the frequency-dependent $T$ phases agree.
+Apply the ideal measurement and corrections to the actual joint
+state. Monotonicity of squared fidelity gives output fidelity
+at least $(1-\delta)^2$.
+
+For $N$ copies of the fixed block, take the direct sum of its
+embedding matrices and use a single map $\mathcal L$ on all
+auxiliary coordinates. Both the function $f$ and the weight law
+then tensorize. If the total number of auxiliary coordinates is
+$K$ with $K\log7 > N\mathsf H(P)$ by a fixed positive multiple of
+$N$, approximate $P^{\otimes N}$ by integer multiples of $7^{-K}$.
+On the set where $-\log P^{\otimes N}(\xi)$ is at most
+$N(\mathsf H(P)+\gamma)$, round each weight down to a multiple of
+$7^{-K}$ and assign the unused weight to one frequency.
+Choose $\gamma>0$ less than the gap per block. The complement
+has exponentially small probability by concentration of bounded
+independent information values on the support of $P$. The total
+rounding error is at most $\exp(N(\mathsf H(P)+\gamma)-K\log7)$,
+since the set has at most $\exp(N(\mathsf H(P)+\gamma))$ entries.
+The rounded weights are the frequencies of some map $\mathcal L$.
+
+One may increase $K$ by appending zero rows to $G$, measuring those
+extra input copies as part of the split. The same argument with
+$K\log7\ge N\mathsf H(P)+N^{2/3}$ and $\gamma=\tfrac12N^{-1/3}$
+gives vanishing error, including at the entropy threshold.
+Use at least the original $N(n-m)$ auxiliary coordinates. The
+resulting rate tends to the ratio for $G,Q$ in
+\eqref{e:variational}. Taking the supremum proves achievability.
+\end{proof}
+
+\begin{proof}[Converse to \eqref{e:variational}]
+Every refined nonzero branch of a program instrument has a scalar
+amplitude in the span of $T\mapsto\e_7(\xi\cdot T)$ for
+$\xi\in\operatorname{im}\mathcal L$. This holds because each
+scalar amplitude is a linear functional of
+\eqref{e:nonlinear-program}, after further refining any quantum
+output that will be discarded. There are at most $7^k$ such
+frequencies. After undoing the branch's quadratic correction,
+the target scalar amplitude is $f_{G,Q}$ for some $Q$ of degree
+at most two. Cauchy--Schwarz against its orthogonal projection
+onto the frequency span bounds branch fidelity by
+\begin{equation}\label{e:topweights}
+   \max_Q \left(\text{sum of the largest $7^k$ weights of }P_{G,Q}\right),
+\end{equation}
+where the sum uses the whole support if it is smaller.
+The same bound holds after averaging or conditioning on an
+arbitrary set of outcomes.
+
+If the squared fidelity tends to one, there is a choice of $Q$
+with total mass $1-\delta$, $\delta=o(1)$, on at most $7^k$
+frequencies. Conditioning on this set and its complement gives
+\[
+             \mathsf H(P_{G,Q})
+                 \le k\log7+\log2+\delta m\log7 .
+\]
+Along any sequence with positive limiting rate and $n\to\infty$,
+the entropy therefore increases the denominator for that block
+in \eqref{e:variational} by at most $o(m)$. This gives the upper
+bound for every such rate.
+\end{proof}
+
+\begin{proof}[The rate $177/232$]
+For the four-to-three embedding of Theorem~\ref{t:seven},
+$H_G=c^3$ with $c$ a nonzero linear form, so its nonzero Fourier
+weights at $Q=0$ are those of $a\mapsto\e_7(a^3)$ on $\F_7$.
+For a second block with $n=m=2$ use
+\[
+             G_2=\begin{pmatrix}2&3\\3&-2\end{pmatrix},
+                       \qquad G_2^{\mathsf T}G_2=-I_2 .
+\]
+The base-seven entropies $\mathsf H(P)/\log7$ of these blocks at
+$Q=0$ are less than $0.8353$ and $1.5068$, respectively. Here are
+exact data for the checks. Each listed tuple is the coefficient
+vector of a squared Fourier weight in the basis
+$(1,\cos(2\pi/7),\cos(4\pi/7),\cos(6\pi/7))$, before division by
+$7^{2d}$, where $d$ is the dimension of the scalar phase domain.
+\[
+\begin{array}{c|r|rrrr}
+ d&\text{multiplicity}&1&\cos(2\pi/7)&\cos(4\pi/7)&\cos(6\pi/7)\\ \hline
+ 1&3&11&10&16&12\\
+ 1&3&13&14&6&16\\
+ 1&1&19&12&18&0\\ \hline
+ 2&9&357&686&672&686\\
+ 2&9&371&644&714&672\\
+ 2&12&371&658&672&700\\
+ 2&9&385&728&672&616\\
+ 2&3&413&672&574&742\\
+ 2&3&427&784&644&546\\
+ 2&3&469&504&742&686\\
+ 2&1&469&630&462&840
+\end{array}
+\]
+For a frequency $\xi$, count the occurrences of each exponent in
+$H_G(T)-\xi\cdot T$ and square the resulting sum of seventh roots
+of unity. The table groups the sums by their four coefficients.
+For the second block the exponent is
+$-x^3-y^3-(2x+3y)^3-(3x-2y)^3$. The three cosines are the roots
+in decreasing order of $8X^3+4X^2-4X-1$. The companion script
+uses rational brackets for those roots and a power series with
+remainder for the logarithms, giving the stated rigorous upper
+bounds on the entropies.
+
+Use $55$ four-to-three blocks and $6$ two-to-two blocks before
+repeating. This gives $n=232$, $m=177$ and $k=55$. The total
+base-seven entropy is less than
+$55(0.8353)+6(1.5068)<55$. The strict gap permits the construction
+with no padding and exponentially vanishing error along these
+blocks. Conjugating the local instruments treats the reverse
+conjugation.
+\end{proof}
+
+\section{Comparison with unrestricted separable operations}\label{s:sep}
+
+The constructions give lower bounds on the asymptotic conjugation
+rates under arbitrary local operations and classical communication,
+hence also under separable operations. For every trace-nonincreasing
+separable operation $\Lambda$ on $n$ input copies, the earlier
+results \cite[Theorem~1.2]{Seven} and \cite[Theorem~4.1]{Three}
+give
+\[
+  \big\langle\bar T_p^{\otimes m},
+      \Lambda\big((\ket{T_p}\!\langle T_p|)^{\otimes n}\big)
+                  \bar T_p^{\otimes m}\big\rangle
+      \le d_p^{n-m}\exp\big(-\kappa_p(n+m)\big),
+ \qquad d_7=7^5,\quad d_3=3^4,
+\]
+where $\kappa_p>0$ is independent of $n,m$. This gives an
+exponential converse for unconstrained separable operations at
+rates above $(\log d_p-\kappa_p)/(\log d_p+\kappa_p)$. The
+sharp rates in Theorem~\ref{t:rates} concern the specified
+linear copy protocols. The optimal rates for all separable operations
+remain open.
+
+\paragraph{Finite checks.}
+The companion script \path{conversion_codes_check.py} checks the
+explicit matrices, their coherent labels and phase corrections,
+and the difference tests by exact arithmetic.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Seven}
+Jason Gray mathematics programme,
+\emph{Nonadditivity of regularized multipartite entanglement},
+companion \path{nonadditivity.tex}.
+\bibitem{Three}
+Jason Gray mathematics programme,
+\emph{Regularized entanglement is nonadditive on eight qutrits},
+companion \path{eight.tex}.
+\bibitem{MZ}
+D.~Mirandola and G.~Z\'emor,
+\emph{Critical pairs for the Product Singleton Bound},
+IEEE Transactions on Information Theory \textbf{61} (2015), 4928--4937.
+\href{https://arxiv.org/abs/1501.06419}{arXiv:1501.06419}.
+\end{thebibliography}
+\end{document}

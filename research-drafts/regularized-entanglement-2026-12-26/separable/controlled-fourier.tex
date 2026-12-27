@@ -1,0 +1,448 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.97in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,allcolors=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\e}{\mathrm e}
+\newcommand{\Er}{E_{\rm R}}
+\newcommand{\I}{\mathcal I}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Sep}{\operatorname{Sep}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle #1|}
+\setlength{\emergencystretch}{1em}
+\title{Explicit bipartite PPT states with extensive nonadditivity}
+\author{Jason Gray and Nick Etz mathematics programme}
+\hypersetup{pdfauthor={Jason Gray and Nick Etz}}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We construct bipartite states of equal local dimension $q$ with
+maximally mixed marginals and positive partial transpose.
+Their individual regularized relative entropy of entanglement
+is within $q^{-\eta}$ of their mutual information, which grows
+proportionally to $\log q$. Pairing each state with its conjugate
+adds at most $q^{-\eta}$ to the individual value. Thus the saving
+is extensive in the logarithm of local dimension and approaches
+one half of the sum. The states come from a deterministic unitary
+whose partial transpose is unitary. A bound for every mixture of
+the gate and its adjoint, followed by a binary code, gives a
+projector with large entropy deficit.
+\end{abstract}
+
+\section{Results}
+
+Write $\Er(\rho)=\min_{\sigma\in\Sep}D(\rho\Vert\sigma)$,
+where $D$ is quantum relative entropy and $\Sep$ is the
+bipartite separable set. Its regularization
+$\Er^\infty(\rho)=\lim_n\Er(\rho^{\otimes n})/n$ exists by
+subadditivity. We use natural logarithms and group all copies
+on Alice's side and on Bob's side, respectively. A bar denotes
+conjugation in the given product bases, and $\Gamma$ denotes
+partial transpose on Bob. Write
+$\I(\rho)=S(\rho_A)+S(\rho_B)-S(\rho)$ for mutual information.
+
+\begin{theorem}\label{t:main}
+There is an explicit sequence of states $\rho$ on
+$\C^q\otimes\C^q$ in unbounded dimensions $q$, and a constant
+$\eta>0$, with the following properties. The state and its partial
+transpose are each normalized orthogonal projectors, the two
+marginals are $\id/q$, and $\I(\rho)=\Theta(\log q)$. For
+$Y=q^2\rho$ and each $n\ge1$,
+\begin{equation}\label{e:test}
+     h(Y^{\otimes n})\le (1+q^{-\eta})^n,
+     \qquad h(X)=\max_{\sigma\in\Sep}\tr(X\sigma).
+\end{equation}
+In particular,
+\begin{equation}\label{e:limits}
+ \I(\rho)-q^{-\eta}\le\Er^\infty(\rho)
+ \le \Er^\infty(\rho\otimes\bar\rho)\le\I(\rho).
+\end{equation}
+A maximally mixed perturbation gives full-rank states with
+positive definite partial transpose, the same marginals and
+the same entropy bounds up to a constant in the error.
+\end{theorem}
+
+The relative saving
+$1-\Er^\infty(\rho\otimes\bar\rho)/(2\Er^\infty(\rho))$
+tends to $1/2$, the upper bound from discarding. The absolute
+saving is $\Theta(\log q)$ in the same sequence. Sen, Lami and Rubboli proved bipartite nonadditivity and gave
+pure tripartite examples in
+\href{https://zenodo.org/records/25251362}{\emph{The regularised relative entropy of entanglement is not additive}}.
+See also \path{bipartite-audit.tex}, Section on prior work.
+The earlier repository construction \cite{Bipartite} already proves strict
+bipartite nonadditivity with PPT states. Here the gate is given
+by its entries and the large mutual information is obtained
+without increasing the error.
+
+\section{The binary-controlled unitary}
+
+Put $d=7^\ell$ and use the position labels in $\F_7^\ell$. Let
+$\e_p(t)=\exp(2\pi\mathrm i t/p)$. The basic unitary is
+\begin{equation}\label{e:raw}
+ R_0\ket{x,y}=\e_7\Bigl(\sum_i x_i^5y_i\Bigr)\ket{x+y,x-y}.
+\end{equation}
+Both $R_0$ and $R_0^\Gamma$ are unitary monomial matrices.
+Indeed the latter sends $(x,y)$ to $(2x-y,x-y)$ with phase
+$\e_7(\sum_i x_i^5(x_i-y_i))$, also an invertible permutation
+of the labels. Let $R=R_0\otimes R_0$, grouping the two data
+registers of each party. Alice has two $d$-dimensional data
+registers. Bob has the corresponding data registers and a
+binary control. On Alice let $W_0=W'_0=I$, let $W_1$ be the
+normalized Fourier transform on her first data register and
+let $W'_1$ be that transform on her second. Define the gate
+$V$ on these two laboratories by the blocks indexed by Bob's
+output control $a$ and input control $b$,
+\begin{equation}\label{e:V}
+     V_{a,b}=2^{-1/2}(-1)^{ab}
+                    (W'_b{}^\dagger\otimes I)R(W_a\otimes I).
+\end{equation}
+All matrices on Alice in this formula act as identity on her
+other data register.
+
+\begin{lemma}\label{l:unitary}
+$V$ and $V^\Gamma$ are unitary.
+\end{lemma}
+\begin{proof}
+Let $L_a=R(W_a\otimes I)R^\dagger$ and
+$M_b=W'_b{}^\dagger\otimes I$. They act on different data
+halves, so commute. Thus \eqref{e:V} factors into a right
+block diagonal unitary with blocks $M_bR$, the normalized
+binary Fourier transform on Bob's control, and a left block
+diagonal unitary with blocks $L_a$. This proves unitarity.
+Partial transpose swaps the control indices and replaces
+$R$ by $R^\Gamma$ with the Alice factors in the same order.
+The resulting blocks are
+$2^{-1/2}(-1)^{ab} M_a R^\Gamma (W_b\otimes I)$.
+Now use $L'_b=R^\Gamma(W_b\otimes I)(R^\Gamma)^\dagger$,
+which still commutes with $M_a$, to factor with left blocks
+$M_a$ and right blocks $L'_b R^\Gamma$.
+\end{proof}
+
+\section{Uniform control of products of the gate and its adjoint}
+
+For any bipartite matrix $T$ between input and output spaces
+let $b(T)$ denote its largest absolute matrix element between
+unit product vectors. The auxiliary data and controls inside
+each laboratory may be arbitrarily entangled within that vector.
+
+\begin{theorem}\label{t:orient}
+For all sufficiently large $\ell$, the gate \eqref{e:V} satisfies,
+with $z=19/20$,
+\[
+        b\left(\bigotimes_{i=1}^n V_i'\right)\le z^n
+   \qquad
+        (n\ge1,\ V_i'\in\{V,V^\dagger\}).
+\]
+\end{theorem}
+
+\begin{proof}
+In an adjoint slot, the block with output control $a$ and input
+control $b$ is
+$2^{-1/2}(-1)^{ab}(W_b^\dagger\otimes I)R^\dagger(W'_a\otimes I)$.
+Interchange the two data halves within each laboratory at both
+input and output of such a slot. This makes Alice's input
+Fourier choice act on the first half in every slot and her
+output choice on the second. The visible raw gates in each
+half are now $R_0$ and $R_0^\dagger$ as designated. Their
+visible labels can be written as $x,y,x+y,x-y$, absorbing
+the output dilations of $R_0^\dagger$ into the arguments. Its
+phase then uses $p_-(X,Y)=-(X+Y)^5(X-Y)$ in place of
+$p_+(X,Y)=X^5Y$, because $2^{-6}=1$ modulo seven.
+
+After expanding the control strings $a,b\in\{0,1\}^n$, the
+matrix element is $2^{n/2}$ times a raw sum on four vectors
+$f_1,f_2,f_3,f_4$ of norm one. The control labels in their
+arguments are $a,b,b,a$, and the phase includes the sign
+$(-1)^{\sum_i a_i b_i}$. The first vector is obtained by
+putting, at fixed second-half labels $x_2$,
+\begin{equation}\label{e:frame}
+       f_1(a,x_1,x_2)=2^{-n/2}(W_a v_{x_2})(x_1),
+       \qquad W_a=\bigotimes_i W_{a_i},
+\end{equation}
+where $v_{x_2}$ is the input slice on the first half.
+The third vector has the corresponding form on its second
+half with the opposite control string $b$, conjugated for
+the output inner product. The dilation permutations are fixed
+within each slot independently of the flags. The second and
+fourth vectors are Bob's input and conjugated output vectors.
+The prefactor compensates for the two factors $2^{-n/2}$
+in the first and third vectors in place of the one from the
+binary Fourier transform. The map from the first two label
+tuples to the last two is bijective, including the swap of
+control strings. By Cauchy--Schwarz the raw sum is bounded by
+the product of the four norms.
+
+Let $\rho_0<1/2$ be the support exponent of the large-support
+bound in \cite[Lemma~3.1 and the following level decomposition]{Crossing}.
+Choose $\rho_0<\sigma<1/2$ and put $\beta=1/16$.
+Truncate each of $f_1,f_3$ in turn as follows. For every set
+$S\subseteq\{1,\ldots,n\}$ with $|S|\ge\beta n$, hold fixed
+the control labels and all other visible labels. In every fiber
+on $S$ of the active half (first for $f_1$, second for $f_3$),
+retain only the $\lfloor d^{\sigma|S|}\rfloor$ largest remaining
+entries in modulus. Arbitrary deterministic tie-breaking
+suffices. Do this successively. Later truncations only delete
+entries, so the final masks have the stated size bound on
+every one of these fibers.
+
+For clarity, fix a single truncation, and fix the complement
+labels, including both control strings, in the raw sum.
+The four resulting slices are tested by the crossing form
+on $N=\ell|S|$ coordinates with the given choices of
+$p_+,p_-$. The rest of the phase is fixed. Normalize by the
+four slice norms before deletion. The entries of the
+discarded slice are at most $d^{-\sigma|S|/2}$ in modulus,
+since the retained entries were the largest. All four
+normalized slice norms are at most one, including the
+discarded slice. The large-support estimate and its dyadic
+decomposition bound all contributions with at least one
+level of support size $\ge d^{\rho_0|S|}$, and all remainders,
+by $d^{-c_0|S|}$ for some $c_0>0$. For the other terms each
+level of the discarded slice has norm at most
+$d^{-(\sigma-\rho_0)|S|/2}$ by its entry and support bounds.
+Cauchy--Schwarz bounds each such term by the product of
+the norms, and there are only polynomially many level tuples
+in $\ell|S|$. The total normalized loss is therefore at most
+$d^{-c|S|}$ for some $c>0$ and all sufficiently large $N$.
+Restoring the four norms and summing over the complements
+costs at most their global norm product. Indeed the map
+from the two input complement label tuples to the two output
+complement label tuples is still bijective, so Cauchy--Schwarz
+applies to these slice norms. This argument applies to the
+current vectors after arbitrary earlier truncations.
+For all sufficiently large $n$, the two complete truncations
+thus incur combined raw error at most $2^{n+1}d^{-c\beta n}$.
+
+To bound each surviving norm, fix its spectator half.
+The active slices have the form $PGv$, where
+$Gv=2^{-n/2}(W_av)_a$ and $P=\bigoplus_a P_a$ is the final
+coordinate mask on the active half. In the third vector one
+may absorb the common coordinate permutation and complex
+conjugation into this notation. The $(a,a')$ block of
+$PGG^\dagger P$ is $2^{-n}P_a W_a W_{a'}^\dagger P_{a'}$.
+After removing $2^{-n}$, its norm is at most one. Let
+$S$ be the set of positions at which $a,a'$ differ. When
+$|S|\ge\beta n$, the block is diagonal across coordinates
+outside $S$. On any resulting fiber the Fourier matrices
+have entry modulus $d^{-|S|/2}$. Both surviving row and
+column counts are at most $d^{\sigma|S|}$, so the
+Hilbert--Schmidt norm on each such fiber is at most
+$d^{-(1/2-\sigma)|S|}$. This is also an operator norm bound
+on the whole block. It holds whether the differing choices
+give the forward Fourier matrix or its adjoint.
+
+The operator norm of the block matrix is at most the largest
+row sum of this symmetric scalar matrix of block norm bounds.
+This follows by taking norms of vector components and then
+using the scalar matrix norm. With
+$h_2(t)=-t\log t-(1-t)\log(1-t)$, we obtain
+\[
+ \|PG\|^2\le 2^{-n}
+      \left[e^{n h_2(\beta)}
+        +\left(1+d^{-(1/2-\sigma)}\right)^n\right].
+\]
+The first term bounds the number of strings at distance below
+$\beta n$ from any fixed string, by the binomial entropy
+bound. The second sums the estimates at larger distances
+and can include all distances as an upper bound. Summing
+over the spectator half preserves the same squared norm
+bound for each of the two truncated vectors.
+
+Use Cauchy--Schwarz on the raw sum after both truncations
+and restore the factor $2^{n/2}$. The two terms from the masks
+have exponential rates $e^{h_2(\beta)}/\sqrt{2}$ and
+$(1+d^{-(1/2-\sigma)})/\sqrt{2}$. The error has rate at most
+$2\sqrt{2}\,d^{-c\beta}$. The first rate is less than $19/20$
+since $\beta=1/16$. For sufficiently large fixed $\ell$,
+each of the other rates is also strictly less than $19/20$.
+This bounds all sufficiently long lists with absolute constant
+prefactors. Tensor an optimizer for any fixed orientation list
+with itself repeatedly and apply the long-list bound. Taking
+roots and sending the number of repetitions to infinity
+removes the prefactors, proving the claimed estimate at every
+length.
+\end{proof}
+
+\section{Code amplification and the PPT projector}
+
+Fix any sufficiently large $\ell$ from Theorem~\ref{t:orient}.
+For each positive $m$ divisible by $100$, choose $k=2^{m/100}$
+binary words $c_i$ of length $m$ with distance at least $m/4$.
+Use the lexicographic greedy code, always taking the first
+remaining word and deleting all words within distance $m/4-1$.
+The removed ball at each step has at most $e^{m h_2(1/4)}$
+words, so the algorithm produces at least $k$ words.
+Number the chosen words by $i=0,\ldots,k-1$. Give Bob a
+$k$-dimensional clock with $Z\ket j=\e_k(j)\ket j$ and let
+\[
+        V_i=\left(\bigotimes_{a=1}^m V^{c_{ia}}\right)\otimes Z^i .
+\]
+Give Alice a $k$-dimensional control. On these registers set
+\begin{equation}\label{e:gram}
+     Y_0=\sum_{i,j=0}^{k-1}\ket i\!\bra j\otimes V_i V_j^\dagger .
+\end{equation}
+This is the Gram form of the column with entries $V_i$,
+so $Y_0\ge0$ and $Y_0^2=kY_0$. Each visible tensor factor
+of a block $V_iV_j^\dagger$ is $I,V$ or $V^\dagger$.
+As $V^\Gamma$ is unitary, transposing on Bob replaces these
+blocks by the Gram blocks of the family with $V$ replaced by
+$V^\Gamma$. Indeed each of the three possible visible factors
+becomes $I,V^\Gamma$ or $(V^\Gamma)^\dagger$, respectively.
+The diagonal clock factors are unchanged. Thus $Y_0^\Gamma$
+is also positive and satisfies $(Y_0^\Gamma)^2=kY_0^\Gamma$.
+
+The diagonal blocks of $Y_0$ are identities. Its off-diagonal
+blocks have vanishing partial trace on Bob because
+$\tr(Z^{i-j})=0$ for distinct $i,j$. Both partial traces
+of $Y_0$ are therefore scalar identities. The local dimensions
+are $k d^{2m}$ on Alice and $k(2d^2)^m$ on Bob.
+Tensor $Y_0$ with an identity of dimension $2^m$ on Alice and
+call the result $Y$. Now both dimensions are $q=k(2d^2)^m$,
+$\tr Y=q^2$ and the two marginals of $\rho=Y/q^2$ are
+maximally mixed. The rank of $Y$ is $q^2/k$ from $Y^2=kY$,
+and the same holds after partial transpose. In particular
+\[
+                  \I(\rho)=2\log q-\log(q^2/k)=\log k .
+\]
+
+For each block, the visible positions where $c_i,c_j$ differ
+are precisely those carrying $V$ or $V^\dagger$. For an
+arbitrary tensor product of blocks of \eqref{e:gram},
+Theorem~\ref{t:orient} bounds $b$ by $z$ to the sum of
+the corresponding code distances. Adding the identity
+factors, the clock factors and Alice's padding does not
+increase this bound. To see this, remove the local clock
+unitaries by changing a testing vector. Expand testing
+vectors in local bases on all the identity factors.
+The triangle inequality gives the original bound times the
+sum of products of the input and output slice norms on each
+side. Both sums are at most one by Cauchy--Schwarz.
+
+In a product vector for $Y^{\otimes n}$ resolve Alice's
+control string, writing $a_{\mathbf i}$ for the norms of the
+resulting vectors on her remaining registers. Then
+$\sum_{\mathbf i} a_{\mathbf i}^2=1$. By the block bound the
+expectation is at most the quadratic form on the vector
+$(a_{\mathbf i})$ of the $n$-fold tensor power of the
+scalar symmetric matrix with entries
+$z^{\operatorname{dist}(c_i,c_j)}$. Its row sums are at
+most $1+(k-1)z^{m/4}$. Thus
+\begin{equation}\label{e:eps}
+          h(Y^{\otimes n})\le (1+\varepsilon)^n,
+          \qquad \varepsilon=(k-1)z^{m/4}.
+\end{equation}
+Because $z=19/20$,
+$\lambda=-\tfrac1{100}\log 2-\tfrac14\log z>0$.
+Indeed $(20/19)^{25}>2$ by the binomial theorem.
+We have $\varepsilon\le e^{-\lambda m}$ and
+$\log q=m(\log(2d^2)+\tfrac1{100}\log2)$.
+Choose $\eta=\lambda/(\log(2d^2)+\tfrac1{100}\log2)$
+to obtain \eqref{e:test}.
+
+\section{Entanglement, perturbation and conjugation}
+
+The operator $Y^{\otimes n}/k^n$ is the support projector of
+$\rho^{\otimes n}$. The binary measurement of this projector
+has success probability one on $\rho^{\otimes n}$ and at most
+$k^{-n}(1+\varepsilon)^n$ on any separable comparison state.
+Data processing for relative entropy gives
+$\Er^\infty(\rho)\ge\log k-\log(1+\varepsilon)$.
+Discarding gives
+$\Er^\infty(\rho)\le\Er^\infty(\rho\otimes\bar\rho)$.
+The paired entropy bound \cite[Theorem~1.1]{Pair} gives the
+upper bound $\I(\rho)$ for the latter. This proves the
+inequalities in Theorem~\ref{t:main}. The same bounds imply
+that for nonnegative integers $r,s$,
+\[
+  \max(r,s)(\log k-\log(1+\varepsilon))
+  \le \Er^\infty(\rho^{\otimes r}\otimes\bar\rho^{\otimes s})
+  \le\max(r,s)\log k .
+\]
+For the lower bound keep the more numerous orientation and
+use homogeneity. For the upper bound pair opposite orientations
+and use subadditivity on the excess copies.
+
+To obtain full rank put $\nu=q^{-2\eta}$,
+$\rho_\nu=(1-\nu)\rho+\nu\id/q^2$ and $Y_\nu=q^2\rho_\nu$.
+The marginal identities survive and the minimum eigenvalues
+of $Y_\nu,Y_\nu^\Gamma$ are at least $\nu$. The entropy of
+a mixture gives
+$0\le \log k-\I(\rho_\nu)\le\nu\log k+h_2(\nu)$.
+Expand $Y_\nu^{\otimes n}$ over the active subsets. Tracing
+out factors leaves a separable state on the active subset,
+so \eqref{e:eps} gives
+$h(Y_\nu^{\otimes n})\le(1+(1-\nu)\varepsilon)^n$.
+Measuring the spectrum of $Y_\nu^{\otimes n}$ and tilting
+the comparison law by the eigenvalue function yields
+\[
+ \Er^\infty(\rho_\nu)\ge
+       \tr(\rho_\nu\log Y_\nu)-\log(1+(1-\nu)\varepsilon)
+       =\I(\rho_\nu)-\log(1+(1-\nu)\varepsilon).
+\]
+The paired upper bound is $\I(\rho_\nu)$ as before. Since
+$\nu\log k+h_2(\nu)=O(q^{-\eta})$, this proves the
+full-rank assertion.
+
+\begin{theorem}\label{t:convert}
+For the projector state $\rho$ of Theorem~\ref{t:main},
+every trace-nonincreasing separable operation $\Phi$ from
+$n$ input copies to $r$ output copies satisfies
+\[
+   \big\|\sqrt{\bar\rho^{\otimes r}}
+                  \sqrt{\Phi(\rho^{\otimes n})}\big\|_1^2
+              \le k^{-r}(1+\varepsilon)^{n+r}.
+\]
+The same bound holds in the reverse direction. For sufficiently
+large $q$, fidelity vanishes exponentially at any rate strictly
+greater than $\log(1+\varepsilon)/(\log k-\log(1+\varepsilon))$.
+\end{theorem}
+\begin{proof}
+For a product Kraus operator $K$, vectorization gives
+\[
+ \tr\bigl[\bar Y^{\otimes r}K Y^{\otimes n}K^\dagger\bigr]
+ =\big\langle\operatorname{vec}K,
+       \big(\bar Y^{\otimes r}\otimes (Y^{\mathsf T})^{\otimes n}\big)
+                                      \operatorname{vec}K\big\rangle .
+\]
+The vector is product across the two laboratories and
+$Y^{\mathsf T}=\bar Y$, so only the conjugate orientation
+appears in the test. Divide by $k^r q^{2n}$ for the target
+projector and the input normalization. Sum over the product
+Kraus operators using $\sum_K\|K\|_2^2\le q^{2n}$ for trace
+nonincrease, with the Hilbert--Schmidt norm, and apply
+\eqref{e:eps}. This gives the bound on the probability of
+passing the target support test. The target is the normalized
+identity on that support, so its squared fidelity with the
+output is at most this probability by Cauchy--Schwarz.
+Complex conjugation gives the reverse direction.
+\end{proof}
+
+\paragraph{Exact checks.}
+The script \path{controlled_fourier_check.py} verifies the control
+indexing, the partial transpose and the two unitary factorizations
+on the one-coordinate instance of the gate. The repetition
+bound uses the large-support cancellation theorem in
+\cite{Crossing} and applies to all sufficiently large fixed
+block lengths $\ell$.
+
+\begin{thebibliography}{9}
+\bibitem{Crossing}
+\emph{A conjugation gap for four complex Hilbert spaces},
+companion \path{../clocks/crossing.tex}.
+\bibitem{Bipartite}
+\emph{Nonadditivity of the regularized relative entropy of entanglement:
+Bipartite states with positive partial transpose and nearly maximal
+savings}, companion \path{bipartite.tex}.
+\bibitem{Pair}
+\emph{Pairing a state with its conjugate}, companion
+\path{paired-entropy.tex}.
+\end{thebibliography}
+\end{document}
