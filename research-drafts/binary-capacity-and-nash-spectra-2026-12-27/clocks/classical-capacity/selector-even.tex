@@ -1,0 +1,165 @@
+\section{Sharp weighted guarantees for revealed selectors}
+\label{sec:sel-even}
+
+Fix $q,r\ge2$ and let $\lambda$ be a positive
+multiple of $1/q$ at most one. Consider all revealed
+tables in which the two ends of every edge give the
+same output in at least $q\lambda$ rows. Use this lower bound in
+\eqref{eq:sel-tr}.
+
+\begin{theorem}[Worst-case guarantees]\label{thm:sel-even}
+For every table in this class the full first book
+maximizes the weighted product at every length,
+and hence attains the limiting support in closure,
+under the respective conditions
+\begin{align}
+      L&\ge T_{\rm rev}(r,1)       &&(0<s\le1),\label{eq:sel-small}\\
+      L&\ge T_{\rm rev}(r,r/2)     &&(s\ge1).\label{eq:sel-large}
+\end{align}
+The first guarantee is sharp for every $r$ and the
+second is sharp for every even $r$. For any nonnegative
+integer $L$ strictly below the applicable sharp bound,
+one table in the class has limiting support strictly
+greater than at the full book, hence a strict
+improvement already at finite length.
+\end{theorem}
+
+At unit price both thresholds are $r(1/\lambda-1)$,
+recovering the bound $r(q-1)$ at $\lambda=1/q$.
+At larger prices simply replacing $h$ by the upper
+bound $r$ in the general theorem would lose a factor.
+We show why one can use $r/2$ even when the original
+graph has a much larger independence number.
+
+\subsection{Eliminating the deficiency}\label{sec:sel-matching}
+
+\begin{lemma}\label{lem:sel-match}
+There is a spanning subgraph of $G$ that is the
+disjoint union of $d$ isolated vertices and a graph
+$G'$ on $r-d$ vertices with a fractional perfect
+matching, and has the same independence numbers in
+all strong powers as $G$. It can be obtained by
+keeping a matching, isolating some vertices and
+retaining the induced graph on all other vertices.
+\end{lemma}
+\begin{proof}
+Write $N(S)$ for the union of open neighbourhoods.
+Among independent sets $S$, including the empty set,
+maximize $d=|S|-|N(S)|$. There is a matching of
+$N(S)$ into $S$. Indeed if some $T\subseteq N(S)$
+had fewer than $|T|$ neighbours in $S$, deleting
+those neighbours from $S$ would increase its
+deficiency. Apply Hall's theorem.
+
+The induced graph $R$ on the complement of
+$S\cup N(S)$ has no independent set of positive
+deficiency there, since it could be added to $S$.
+Thus $|N_R(U)|\ge |U|$ for every subset $U$. Otherwise
+$U\setminus N_R(U)$ would be independent with
+neighbours in $N_R(U)\setminus U$, giving a
+contradiction. Match two copies of $R$ across their
+adjacencies by Hall's theorem. Giving weight $1/2$
+to each matched edge on forgetting the two copies,
+with repetitions added, gives incident weight one at
+every vertex. Use also weight one on each edge of the
+matching between $N(S)$ and $S$. Delete all remaining
+edges incident to $N(S)$. This leaves $d$ isolates
+and the stated graph $G'$.
+
+To see exactness, let $J$ be any auxiliary graph.
+Partition $S\cup N(S)$ into $|S|$ cliques using the
+matching. On taking the strong product with $J$,
+the contribution of each clique to an independent
+set is at most $\alpha(J)$. This gives the upper bound
+\[
+             |S|\alpha(J)+\alpha(R\boxtimes J).
+\]
+Using all the vertices of $S$ and the induced graph
+$R$ attains it in both graphs, since there are no
+edges between them. Replace one factor at a time to
+obtain the claim on powers.
+\end{proof}
+
+\begin{proof}[Upper bounds of Theorem~\ref{thm:sel-even}]
+For small prices use Theorem~\ref{thm:sel} and the
+decreasing threshold, with $h\ge1$. For larger prices
+refine each row partition by the components in
+Lemma~\ref{lem:sel-match}. This makes the channel
+easier to decode. Its graph is exactly the indicated
+subgraph. The full first book still gives the original
+answer at every length.
+
+Treat the $d$ isolated letters as further dummies.
+They have distinct tags, and the selector data on
+those letters can be forgotten without affecting
+any book. Indeed if two outputs coincide after this
+change, at all the remaining active sites the two
+first words agree since the selector is revealed.
+Using the same one of these first words for both
+second words preserves the coincidence even with
+the discarded indices restored.
+
+If there are no remaining vertices the assertion
+is immediate. Otherwise every edge of $G'$ retains
+the required fraction of rows merging its ends, and the
+fractional perfect matching is a clique cover of
+total weight $(r-d)/2$. By Theorem~\ref{thm:sel} and
+monotonicity it suffices that
+\[
+        L+d\ge T_{\rm rev}(r-d,(r-d)/2)
+                       =\frac{r-d}{r}T_{\rm rev}(r,r/2).
+\]
+This proves the upper bound, including an improvement
+for any specified graph with positive deficiency.
+\end{proof}
+
+\subsection{Exact profiles witnessing the bounds}
+\label{sec:sel-models}
+
+\begin{proposition}\label{prop:sel-blocks}
+Write $r=k m$ with $m\ge2$. In $q\lambda$ rows
+reveal just the class among $k$ classes of size
+$m$ at every active site. In all other rows reveal
+the entire active letter. Also reveal the selector
+at every active site. Then $\ThetaG=k$ and for
+every real $s>0$,
+\[
+ C_s=\max\left\{q^s(L+k),\
+      \big(q(1-\lambda)+q\lambda m^{-1/s}\big)^s(L+r)\right\}.
+\]
+\end{proposition}
+\begin{proof}
+The graph is $k$ disjoint cliques of size $m$,
+so $\al_j=k^j$ by counting the class sequences.
+The ends of each edge give equal outputs in exactly
+the $q\lambda$ rows that reveal just the class.
+The upper bound is \eqref{eq:sel-rev}. For a lower
+bound view the $k$ class tags as selectors of a
+single $m$-ary digit in the prefix theorem
+\cite[Theorem 15.1]{capacity}. The $L$ dummies
+are additional tags with no digit. The active
+digit is visible on precisely the good rows.
+The erasure status is observed. The additional
+first indices can be ignored. In the weighted
+prefix formula choose potential zero on good
+first letters and one on bad letters, one on
+active tags and zero on the dummies. This gives
+the second entry, and the full first book gives
+the first.
+\end{proof}
+
+\begin{proof}[Sharpness in Theorem~\ref{thm:sel-even}]
+Use $k=1,m=r$ for $s\le1$, and $m=2,k=r/2$
+for $s\ge1$ and $r$ even. In each case strict
+improvement occurs precisely below the claimed
+threshold by Proposition~\ref{prop:sel-blocks}.
+This proves both sharpness statements.
+\end{proof}
+
+At $s>1$ and odd $r$ the second guarantee remains
+valid. An initial lower bound on the necessary
+threshold follows by taking $r-1$ letters in pairs
+and one singleton as a further dummy, giving
+$T_{\rm rev}(r-1,(r-1)/2)-1$. One can also use any
+divisor $m\ge2$ in Proposition~\ref{prop:sel-blocks}.
+Section~\ref{sec:sel-odd} gives the sharp formula.

@@ -1,0 +1,197 @@
+\section{A binary first input with two crossing directions}
+\label{sec:binary-bases}
+
+We now reduce the entire first input to one bit.
+We allow several receivers of the first message, and
+the second sender can affect their outputs. Each such
+output is still a bit. The main ingredient is a family
+of sets of sites, each of which suffices to decode
+the first message without error. The same family
+controls the information carried by their selection.
+
+\subsection{Entropy of the selection}\label{sec:basis-info}
+
+Let $F$ be a word of length $n$ over $b\ge2$ flags
+and let $X$ be an independent binary word. For each
+flag specify a subset of $[a]$. Require that
+for two different flags neither subset contains
+the other. Write $T_i$ for the set of
+sites where $i$ is chosen. There are $t$ binary
+filler words $N_1,\ldots,N_t$. They and $F$ together
+are independent of $X$. The fillers are fields of
+a public word $G$ with full product reference alphabet
+including all these bits, and $d_G=n\log|\mathcal G|-H(G)$
+as before. This time $G$ is public at the second
+receivers only.
+
+For $i\in[a]$ and $j\in[t]$, two receivers of the
+first message see respectively
+\begin{equation}\label{eq:basis-signs}
+ O_{ij}^+=X,\quad O_{ij}^-=1-X\quad\text{on }T_i,
+ \qquad O_{ij}^+=O_{ij}^-=N_j\quad\text{off }T_i .
+\end{equation}
+The same filler may be used in every row $i$.
+
+\begin{lemma}[Balanced selection]\label{lem:basis-entropy}
+Take $t$ sufficiently large in terms of $a,b$.
+If $I_1$ is the minimum information about $X$ over
+these receivers, put $\tau=a^{-1}\sum_i\E|T_i|$
+and $D_1=\tau-I_1$. Then $D_1\ge0$,
+\begin{align}
+ \E|T_i|&=\tau+O(D_1),\qquad
+ \E\big[|T_i|-H(X_{T_i})\big]=O(D_1),\label{eq:basis-near}\\
+ H(F)&=O(D_1+d_G).\label{eq:basis-flags}
+\end{align}
+The entropy inside the expectation is at a fixed set.
+\end{lemma}
+
+\begin{proof}
+Disclose $F$ and all fillers at a receiver. This gives
+$I_1\le\E H(X_{T_i})\le\E|T_i|$ for each row.
+Since the expected sizes sum to $a\tau$, the first claims
+follow, with constant $a$.
+
+For a fixed copy $j$ we claim
+\begin{equation}\label{eq:basis-decode}
+          \sum_{i,\pm} I(F;O_{ij}^\pm\mid X)
+                                      \ge c_b H(F)
+\end{equation}
+for an effective $c_b>0$. Expand each information
+in the order of the flag word, then retain only
+the current output bit for the corresponding term.
+At a fixed history, with $X$ given, write $p_i$ for
+the probability that the flag switches row $i$ off.
+If the output differs from its specified active bit,
+the row must be off. The posterior law of the flag
+at that output has divergence from the prior at least
+$\log(1/p_i)$ by restriction of support. Across the
+two signs the probabilities of this event sum to
+$p_i$, because the inactive bits coincide. The two
+terms therefore pay at least $p_i\log(1/p_i)$, with
+zero used at $p_i=0$.
+
+Let a most probable current flag have mass $1-u$.
+Restrict attention to its active rows. Every other
+flag switches at least one of these rows off by
+incomparability. On them $p_i\le u$ and
+$\sum p_i\ge u$. Thus the payment is at least
+$u\log(1/u)$. As $u\le1-1/b$ this bounds below a
+fixed positive multiple of $h(u)+u\log(b-1)$, an
+upper bound for the current entropy. For instance use
+$h(u)\le u\log(1/u)+u\log e$. Independence of $X$
+gives \eqref{eq:basis-decode}.
+
+On the other hand, at fixed $F,X$ the output entropy
+is that of the inactive filler bits. Thus
+\[
+ I(F;O_{ij}^\pm\mid X)
+ \le \E |T_i|-I_1+n-H(N_j\mid F).
+\]
+Indeed $H(O_{ij}^\pm\mid X)\le n-I_1$ and conditioning
+further on $F$ leaves at least $H(N_j\mid F)-\E|T_i|$
+bits. The sum of the filler deficits over $j$ is at
+most $d_G+H(F)$ by the chain rule. Summing over all
+rows, signs and copies gives
+\[
+            t c_b H(F)\le 2atD_1+2a(d_G+H(F)).
+\]
+Take $t c_b\ge4a$. This proves the lemma.
+\end{proof}
+
+The entropy estimate permits us to condition on the
+whole selection when applying public probes. A
+selection constant over long blocks need not be close
+in Hamming distance to a fixed word. Such a selection
+is inexpensive to disclose.
+
+\subsection{A family of decoding sets}\label{sec:basis-table}
+
+Use the following finite flags. Each site declares one
+of three roles $L,R,D$. The first two are vertices.
+A site of role $D$ is an incidence from a left to a
+right vertex. Use the same letters for the three
+sets of sites. The additional flag data are
+\begin{itemize}
+\item a bit at $L$, called its mark,
+\item a type $1$ or $2$ and a bit at $R$,
+\item a left port $j\in\{+1,-1,+2,-2\}$ and two
+endpoint bits at $D$. The right port is the sign
+$k\in\{+,-\}$ of $j$. At positive ports the two
+bits must be equal.
+\end{itemize}
+The absolute value of $j$ is the claimed right type.
+Use $D_j$ and $D^k$ for the sets at the two ports,
+$R_h$ for a right type, and $L(e),R(e)$ for the
+vertices with bit $e$. A further argument $e$ on
+$D_j$ selects by the left bit, on $D^k$ by the
+right bit. For each indicated choice of the free
+indices use the displayed set of sites, with the
+indicated number of repeated rows.
+\begin{equation}\label{eq:basis-table}
+\begin{array}{c|l|r}
+ \text{indices}&T_i&\text{multiplicity}\\ \hline
+ - & L\cup R                                      & 8\\
+ j & R\cup D_j                                    & 7\\
+ k & L\cup D^k                                    &38\\
+ h,k & R_h\cup D^k                                &24\\
+ j,e & R\cup L(e)\cup D_j(1-e)                   & 1\\
+ k,e & L\cup R(e)\cup D^k(1-e)                   & 2
+\end{array}
+\end{equation}
+Here $h\in\{1,2\}$ and $e\in\{0,1\}$. There are
+$224$ rows. Each flag selects $96$, giving
+$\rho=3/7$. Indeed the totals for the three roles are
+\[
+  8+76+4+8,\qquad 8+28+48+8+4,\qquad 7+38+48+1+2.
+\]
+The patterns distinguish the roles, then the ports,
+types and bits. Repetitions are for counting only.
+
+An honest action on $N$ points has $N$ left vertices,
+one per point, and $2N$ right vertices, one for each
+directed generator edge, typed by the generator.
+There is an incidence at each end of each edge,
+using positive ports at the source and negative ports
+at the image. Give the right vertex the mark of its
+source. Record all bits truthfully at the incidences.
+This gives $n=7N$. Use every word on $L\cup R$ and
+set
+\begin{equation}\label{eq:basis-parity}
+                  X_d=X_{b_L(d)}\oplus X_{b_R(d)}
+                         \qquad(d\in D)
+\end{equation}
+for the actual endpoints $b_L,b_R$. Each row has $3N$
+sites and determines $X$. For the second and third
+lines use the observed vertex class to recover the
+other one at the specified port. For the fourth, each
+left vertex has exactly one incidence of given type
+and sign. First use the given right type to recover
+all left bits, then recover the other right bits.
+In the last two lines each vertex of the class in
+question occurs directly or via the chosen incidence,
+as determined by the bit. The schedules will be fixed
+and known for coding, so no receiver needs to use
+the inactive fillers.
+
+For arbitrary inputs, use Lemma~\ref{lem:basis-entropy}
+and \eqref{eq:basis-table}. The first three lines give
+\begin{align}
+ \E |L|&=n/7+O(D_1),\quad \E |R|=2n/7+O(D_1),\quad
+ \E |D|=4n/7+O(D_1).\label{eq:basis-counts}
+\end{align}
+Indeed the means of $|D_j|$ and $|L|$ differ by
+$O(D_1)$ for each $j$, and similarly $|D^k|$ and
+$|R|$. Subtracting the last lines from the first
+gives
+\[
+ \E |D_j(e)|=\E|L(e)|+O(D_1),\qquad
+ \E |D^k(e)|=\E|R(e)|+O(D_1).
+\]
+At a positive port the bits agree by the alphabet
+restriction. Consequently
+\begin{equation}\label{eq:basis-mark}
+             \E |R(0)|=2\E |L(0)|+O(D_1).
+\end{equation}
+All these are estimates of means. We give a separate
+argument below for the realized graph after conditioning
+on $F$.

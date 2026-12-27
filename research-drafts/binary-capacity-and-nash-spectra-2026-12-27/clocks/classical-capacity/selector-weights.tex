@@ -1,0 +1,304 @@
+\section{A bound at every price}\label{sec:sel}
+
+Fix a first alphabet $[q]$, $q\ge2$. The first
+receiver sees $x$ exactly. The second input is
+either a dummy $z\in[L]$ or an active letter $v$
+from a set $V$ of size $r\ge1$. The second receiver
+sees respectively
+\[
+                 (0,z)\qquad\text{or}\qquad(1,f_x(v)).
+\]
+Here $L$ is any nonnegative integer and $f_x$ are
+arbitrary maps into a common finite alphabet.
+The selector $x$ is \emph{revealed} on active sites
+when it is recoverable from $f_x(v)$. Otherwise it
+can be hidden. The channel is deterministic and
+memoryless and the two books are independent.
+
+Let $G$ be the confusability graph on $V$. Distinct
+$v,w$ are adjacent when $f_x(v)=f_y(w)$ for some
+$x,y$, which can differ. Write $\al_b=\alpha(G^{\boxtimes b})$,
+the maximum number of words of length $b$ in which
+each distinct pair differs at some position by
+nonadjacent letters. Set $\al_0=1$ and
+$\ThetaG=\sup_{b\ge1}\al_b^{1/b}$.
+Let $\fc(G)$ be the fractional clique cover number,
+the minimum total nonnegative weight of cliques
+covering each vertex to weight at least one. Put
+$d_x=|f_x(V)|$. Then
+\begin{equation}\label{eq:sel-range}
+       \al_1\le\frac{\al_{b+1}}{\al_b}
+          \le\fc(G)\le \min_x d_x .
+\end{equation}
+The lower bound uses products of independent sets.
+For the upper bound, the words whose first symbols
+are in one clique have distinct independent suffixes.
+Sum with clique weights. Each row partitions $V$
+into $d_x$ cliques.
+
+Use base two logarithms. For price $s>0$ let
+$M_s(n)$ be the maximum of $|A|^s|B|$ over
+length-$n$ perfect books. Thus the asymptotic
+support in direction $(s,1)$ is $\log C_s$ with
+$C_s=\sup_n M_s(n)^{1/n}$. By concatenation the
+supremum is also the limit. Write
+\[
+             H_b(n)=\sum_{j=0}^n\binom nj L^{n-j}\al_{b+j}.
+\]
+With the whole first book the exact second count
+is $H_0(n)$, by separating the active set and
+dummy letters. The limiting point is
+\begin{equation}\label{eq:sel-point}
+                      (\log q,\log(L+\ThetaG)).
+\end{equation}
+Indeed $H_0(n)\le(L+\ThetaG)^n$, and for
+$c=\al_b^{1/b}$, $b\ge1$, supermultiplicativity
+gives $\al_j\ge c^{j-(b-1)}$. Take roots and
+then the supremum over $b$. The first coordinate
+in \eqref{eq:sel-point} is always maximal. The
+question is when a smaller first book, even one
+of asymptotically full rate, can improve the support.
+
+\subsection{The two formulas}\label{sec:sel-formulas}
+
+For the general case define
+\begin{align}
+ d&=\left(q^{-1}\sum_x d_x^{1/s}\right)^s,\qquad
+ u=(h/d)^{1/s},\nonumber\\
+ B_{\rm hid}(h)&=\max\left\{L+h,\quad
+       \left(\frac{q-1}{q-u}\right)^s L+d\right\}.
+                                             \label{eq:sel-hid}
+\end{align}
+This also holds with any larger $d$, in particular
+$r$. In the revealed case let $\lambda$ be the
+minimum over edges $vw$ of the fraction of rows
+putting both endpoints in the same class:
+\[
+           \lambda=\min_{vw\in E(G)}
+                    q^{-1}\#\{x:f_x(v)=f_x(w)\}.
+\] We may decrease $\lambda$ to any
+positive lower bound, in particular $1/q$. Put
+$\lambda=1$ for an edgeless graph. Define
+\begin{equation}\label{eq:sel-rev}
+ B_{\rm rev}(h)=\max\left\{L+h,\quad
+    \left(1-\lambda+\lambda(h/r)^{1/s}\right)^s (L+r)
+                           \right\}.
+\end{equation}
+
+\begin{theorem}[Selector bounds]\label{thm:sel}
+In either applicable formula let $B$ denote the
+corresponding function. Then
+\begin{equation}\label{eq:sel-bound}
+            q^s(L+\ThetaG)\le C_s\le q^s B(\ThetaG).
+\end{equation}
+In particular, if the first entry wins at $\ThetaG$,
+the full first book is optimal in the limit.
+At finite length $n$ it is optimal, with
+\begin{equation}\label{eq:sel-finite}
+                        M_s(n)=q^{sn}H_0(n),
+\end{equation}
+if the first entry wins at each of the finitely
+many values
+\begin{equation}\label{eq:sel-h}
+              h=\frac{H_{b+1}(j)}{H_b(j)},
+              \qquad b,j\ge0,\quad b+j<n .
+\end{equation}
+It is sufficient at all lengths to check the first
+entry throughout $[\al_1,\fc(G)]$.
+\end{theorem}
+
+\begin{proof}
+We give the induction, including the distinction
+between revealed and hidden. For $A\subseteq[q]^n$
+nonempty and $S\subseteq[n]$ a set of active sites,
+consider permitted first states
+$[q]^b\times\pi_S A$ on $b+|S|$ active sites. Let
+$\beta_b(A,S)$ be the largest number of active
+words whose possible output sets for these states
+are pairwise disjoint. Put
+\[
+          \Phi_b(A)=\sum_{S\subseteq[n]}
+                       L^{n-|S|}\beta_b(A,S).
+\]
+The exact companion count at $A$ is $\Phi_0(A)$.
+At $n=0$ the value of $\Phi_b$ is $\al_b$.
+This uses the actual sets of outputs, as in
+\cite[Theorem B2]{walls}. In the hidden case
+the size of the largest fully projected cube
+in $A$ alone need not give the bound of
+\cite[Theorem 15.2]{capacity}.
+
+Let $A_x$ denote the suffixes with initial letter
+$x$, $U=\bigcup_x A_x$ and $W=\bigcap_x A_x$.
+Splitting according to the initial position gives
+$L\Phi_b(U)$ for the dummy part and an active
+part $J$. We have
+\begin{equation}\label{eq:sel-slices}
+    J\le d_x\Phi_b(A_x)\quad(A_x\ne\varnothing),
+       \qquad
+    J\le\Phi_{b+1}(W)\quad(W\ne\varnothing).
+\end{equation}
+For the first inequality fix selector $x$ at that
+position and group words by the output of their
+active letter in that row. In each group all other
+letters, including the $b$ extra positions, must
+give pairwise disjoint output sets for the indicated
+suffixes. For the second, the states with an
+arbitrary initial selector and suffix in $W$ are
+all permitted. Both arguments work separately for
+each remaining active set.
+
+For revealed selectors we have stronger alternatives.
+For $u'\in U$ let $T(u')$ be the allowed initial
+selectors before $u'$. Put $W'$ equal to the suffixes
+for which $T(u')$ covers every edge, meaning that
+for each edge there is some row in $T(u')$ giving
+equal outputs at its two ends. Then
+\begin{align}
+ J&\le r\Phi_b(U),\qquad J\le\Phi_{b+1}(W')
+                               \quad(W'\ne\varnothing),
+                                              \label{eq:sel-revealed}\\
+ |A|&\le q(1-\lambda)|U|+q\lambda|W'|.\nonumber
+\end{align}
+Indeed two words with intersecting output sets on
+the remaining active sites must use the same selector
+there. A single suffix realizing these selectors
+suffices for both words. For the first bound group
+by the initial active letter, then any allowed initial
+selector works. For the second, any colliding pair at
+the additional unrestricted site can be made to
+collide with some initial selector of that suffix
+in $W'$. Outside $W'$ at least $q\lambda$ initial
+selectors are missing.
+
+We prove $|A|^s\Phi_b(A)\le q^{sn} H_b(n)$ under
+the finite tests in the theorem. At a step put
+$h=H_{b+1}(n-1)/H_b(n-1)$ and use the induction
+hypothesis at the two indices $b,b+1$. Divide the
+new left side by $q^{sn}H_b(n-1)$. In the hidden
+case put $t=|W|/|U|$ and $a(t)=(q-1+t)/q$. Since
+$|A|\le(q-1+t)|U|$, the result is at most
+\begin{equation}\label{eq:sel-step-h}
+                 a(t)^s L+\min\{d,(a(t)/t)^s h\}.
+\end{equation}
+An entry using $t=0$ in a denominator is omitted.
+To see the bound by $d$ on the active contribution,
+use \eqref{eq:sel-slices} for every nonempty slice.
+At least one of them satisfies
+\[
+             \frac{|A_x|}{|A|}
+                    \ge\frac{d_x^{1/s}}{\sum_y d_y^{1/s}}.
+\]
+In the revealed case use $t=|W'|/|U|$ and
+$a(t)=1-\lambda+\lambda t$. The bound is
+\begin{equation}\label{eq:sel-step-r}
+                  a(t)^s\big(L+\min\{r,h/t^s\}\big).
+\end{equation}
+
+In each case the part up to the crossing of the two
+entries is nondecreasing. On the remaining part we
+maximize $(c+et)^s(L+h/t^s)$ with $c,e\ge0$.
+The derivative has the sign of
+$e L t^{s+1}-ch$, so a maximum occurs at an endpoint.
+In \eqref{eq:sel-step-h} the crossing is at
+$t=(q-1)u/(q-u)$ and in \eqref{eq:sel-step-r} at
+$t=(h/r)^{1/s}$. Substitution gives exactly the two
+formulas. When $t=0$ in the revealed bound with
+$\lambda=1$, the counting inequality already rules
+out a nonempty book there. If the first entry wins,
+use $H_b(n)=(L+h)H_b(n-1)$ to finish the induction.
+All ratios \eqref{eq:sel-h} lie in the stated interval
+by \eqref{eq:sel-range}.
+
+For the limiting upper bound use a different induction
+for \emph{every} $b,n$:
+\[
+            |A|^s\Phi_b(A)\le
+                       q^{sn} B(\ThetaG)^n\ThetaG^b .
+\]
+At $n=0$ this is the defining inequality for $\ThetaG$.
+The step is identical, with the auxiliary ratio now
+exactly $\ThetaG$. This proves \eqref{eq:sel-bound}.
+\end{proof}
+
+\subsection{Thresholds and the varying ratio}
+\label{sec:sel-ratio}
+
+For $h<d$ in \eqref{eq:sel-hid}, and $h<r$ in
+\eqref{eq:sel-rev}, the first entry wins precisely
+when $L$ is at least, respectively,
+\begin{align}
+ T_{\rm hid}(d,h)&=\frac{d-h}{1-((q-1)/(q-(h/d)^{1/s}))^s},
+                                         \label{eq:sel-th}\\
+ T_{\rm rev}(r,h)&=r\left(
+        \frac{1-h/r}{1-(1-\lambda+\lambda(h/r)^{1/s})^s}
+                                                     -1\right).
+                                         \label{eq:sel-tr}
+\end{align}
+We suppress the price and the other fixed parameters.
+At $h=d$ or $h=r$ respectively no threshold is needed.
+For upper estimates over a closed interval the
+continuous limits are $(q-1)d$ and
+$(1/\lambda-1)r$. At $s=1$ the two thresholds are
+$\sum_x d_x-h$ and $(1/\lambda-1)r$.
+
+For the revealed formula put $x=(h/r)^{1/s}$. The
+ratio inside the parentheses, before subtracting one,
+is
+\[
+ \frac{\int_x^1 t^{s-1}\,dt}
+      {\int_x^1\lambda(1-\lambda+\lambda t)^{s-1}\,dt}.
+\]
+The integrand ratio is nondecreasing for $s\ge1$
+and nonincreasing for $s\le1$. The same holds for
+the threshold as a function of $h$. For the hidden
+formula put $x=(h/d)^{1/s}$. The corresponding ratio
+$T_{\rm hid}/d$ has integrand ratio
+\[
+                t^{s-1}(q-t)^{s+1}/(q-1)^s .
+\]
+It decreases for $s\le1$. For $s>1$ it increases
+up to $q(s-1)/(2s)$ and then decreases. In particular
+it increases throughout the interval if $q=4,s=3$.
+The preceding integral comparison also applies
+when the derivative changes sign, by maximizing the
+displayed continuous threshold on the given compact
+interval.
+
+This explains a detail in the weighted extension
+\cite[Theorem B1]{walls}. At general prices the
+inequality $h\ge\al_1$ alone does not justify using
+the threshold at $\al_1$ for every step. For example
+take a five-cycle with four selectors, each acting
+by a shift of zero or one modulo five, using both
+shifts. Then $d_x=5$, $\al_1=2$ and $\al_2=5$.
+For the last equality the words $(i,2i)$ are
+independent. In any two consecutive rows the second
+coordinates of an independent set must be distinct
+and nonadjacent, so summing the five row-pair bounds
+gives size at most five. Thus the ratio at $b=1,j=0$
+is $5/2$ and the hidden threshold at $s=3$ is strictly
+larger there than at $2$. This concerns the induction
+test. A different proof may give a lower sufficient
+threshold for the table. In the reverse direction
+the one-word first book gives the general lower bound
+\[
+                    C_s\ge L+\max_x d_x .
+\]
+Using $L+r$ here requires an injective row.
+
+\paragraph{Extracting the graph value.}
+For any fixed $s>0$, a bound on the thresholds over
+$[\al_1,\fc(G)]$ gives a finite choice of $L$.
+For a computable price an integer strict upper bound
+is effective by continuity, using the integral forms
+away from zero. In the hidden case $s=1$ one may
+use $L=\sum_x d_x-\al_1$. With \eqref{eq:sel-finite}
+the exact finite optima recover all $\al_n$ by
+triangular subtraction and the limiting optimum
+recovers $\ThetaG=C_s/q^s-L$. If $L>0$, a positive
+length attains the limiting support precisely if
+$\al_1=\ThetaG$, since equality in the binomial upper
+bound includes the term of index one. As in
+\cite[Theorem 15.2]{capacity}, this reduction does
+not settle computability of graph capacity.

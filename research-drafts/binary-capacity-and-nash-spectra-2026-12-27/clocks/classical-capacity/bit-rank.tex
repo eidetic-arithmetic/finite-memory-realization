@@ -1,0 +1,320 @@
+\section{Conditional entropy on random subsets}
+\label{sec:thin}
+
+All logarithms are to base two. A site is one coordinate
+of a word, usually one use of the channel. The word $V$
+has one bit per site. The variable $K$ may have any joint
+law with $V$. Our other data, the selection of sets and
+the letters used to fill unselected positions, are
+independent of $(V,K)$ as a whole. No independence
+within a word is assumed. Put
+\[
+       r(I)=H(V_I\mid K),\qquad
+       D(I)=|I|-r(I),\qquad d=n-H(V).
+\]
+For random sets these expressions always use the
+original law of $(V,K)$ at fixed sets. We use $D$
+only for the indicated conditional deficit. In particular
+$d$ is an \emph{unconditional} deficit.
+Both $r$ and $D$ are nondecreasing under inclusion,
+and $D$ is supermodular. Write $J_p$ for an
+independent Bernoulli subset of a fixed set $J$,
+of retention probability $p$.
+
+We use a nonnegative error budget $E$ in bits or
+counts. The notation $O(E)$ always permits an
+\emph{effective} constant, independent of word
+length, input laws and $E$. It can depend on fixed
+finite parameters in the hypotheses. In particular
+an estimate $O(E)$ is exact at $E=0$.
+A set $J$ will satisfy
+\begin{equation}\label{eq:thin}
+            \E D(J_p)=O_p(E) \qquad(0<p<1).
+\end{equation}
+Only finitely many rational $p$ strictly below one
+will be needed. Replacing this hypothesis by a
+bound on $D(J)$ would make it much harder to verify
+on channel outputs.
+
+\begin{lemma}[Partial observations]\label{lem:thin}
+Let $S$ be a binary word and $J$ a fixed set of sites.
+If $n-H(S\mid K)\le E$ and
+$\E\,\operatorname{dist}_{\rm Ham}(S_J,V_J)\le E$,
+then \eqref{eq:thin} holds. The coupling in these
+hypotheses is arbitrary.
+\end{lemma}
+
+\begin{proof}
+We use the noise comparison of \cite[Section 7,
+cost of mixing hidden lists]{capacity}. Put independent
+binary noise of crossover probability $\epsilon\in(0,1/2)$
+on each bit, marked by a tilde. Choose rational
+$\epsilon$ with $1-h(\epsilon)\ge p$, where $h$
+is binary entropy. At any fixed $K$ the log likelihood
+of a noisy word changes by at most
+$\log((1-\epsilon)/\epsilon)$ for a one-bit change.
+This holds for each component of the mixture, hence
+for the mixture. Couple the flips identically and
+bound the entropy of $\widetilde S_J$ from above by
+its cross entropy with the law of $\widetilde V_J$.
+Averaging gives
+\[
+ |J|-H(\widetilde V_J\mid K)
+        \le E+E\log((1-\epsilon)/\epsilon),
+\]
+since adding independent noise does not decrease
+conditional entropy.
+
+For a bit of bias $x\in[-1,1]$ put
+\[
+ g(x)=1-h((1+x)/2)=
+    \frac1{\ln 2}\sum_{i\ge1}\frac{x^{2i}}{2i(2i-1)} .
+\]
+The positive weights sum to one. Nonnegative
+covariance of two decreasing sequences gives
+$g(tx)\ge g(t)g(x)$ for $0\le t\le1$.
+Thus after a flip the deficit of one bit, with any
+other data conditioned upon, is at least $p$ times
+the original deficit. Replacing a flip by retention
+with probability $p$, omitting the bit otherwise,
+can therefore only decrease the average deficit.
+In making a replacement use the chain rule with
+this bit last, conditioning on all other processed
+bits and on the retention indicators so far.
+After all replacements we obtain \eqref{eq:thin}.
+\end{proof}
+
+Here are two bookkeeping rules. If $I$ is covered
+by $J_p$ except for an expected $O(E)$ positions,
+then $\E D(I)=O_p(E)$ by monotonicity and the
+unit bound for adding a bit. If the cover is the
+union of a fixed number of independent such sets,
+the new retention probability is still below one.
+The same holds if the union has independent cells
+with probabilities bounded above by a fixed $p<1$.
+
+\begin{lemma}[Covering public choices]\label{lem:public}
+Let $G$ be a word on a finite alphabet with
+$n\log|\mathcal G|-H(G)\le E$. At each site in a
+fixed set $J$ take an event determined by its public
+letter with uniform probability at most $p_0<p<1$.
+Their one-set can be coupled to $J_p$ with at most
+$E/(p-p_0)^2$ expected exceptions to inclusion.
+All additional choices conditional on $G$ may
+be retained.
+\end{lemma}
+\begin{proof}
+Expose the letters in order. Whenever the next
+conditional probability of the event given the past
+is at most $p$, couple it below a fresh Bernoulli
+indicator of parameter $p$. Otherwise draw the
+indicator independently. Each exceptional history
+costs at least $(p-p_0)^2$ in conditional entropy
+deficit by Pinsker in bits. The chain rule gives
+the assertion. Complete all other data conditionally.
+\end{proof}
+
+\section{Assigning a source to each observation}
+\label{sec:assign}
+
+Take disjoint fixed sets $J$ of source sites and
+$D_*$ of target sites. At the sources assume
+\eqref{eq:thin}. At the targets assume just that
+there is a fixed $c>0$ with
+\begin{equation}\label{eq:coarse-rank}
+                r(I)\ge c|I|-O(E) \qquad(I\subseteq D_*).
+\end{equation}
+We will not need independence of the target bits,
+even approximately.
+
+Use the public word of Lemma~\ref{lem:public},
+with an eight-valued component uniform in the
+reference law. Write $Z_a$ for the sites in $J$
+of public colour $a$. Let $C_1,\ldots,C_8$ be a random
+partition of $D_*$ with any dependence on the public
+word, still independent of $(V,K)$ jointly with it.
+
+\begin{theorem}[Assignment from random colours]\label{thm:assign}
+Suppose for every colour that
+\begin{equation}\label{eq:transport}
+                   \E H(V_{C_a}\mid K,V_{Z_a})=O(E).
+\end{equation}
+One can discard $O(E)$ targets and assign each
+remaining target $t$ a source $b(t)\in J$ with
+bounded multiplicity. For every subset $I$ of
+remaining targets we have
+\begin{equation}\label{eq:assigned}
+              H(V_I\mid K,V_{b(I)})=O(E).
+\end{equation}
+The assignment is fixed from the laws alone.
+More generally, for \emph{any} pair of sets
+$C\subseteq D_*,Z\subseteq J$ drawn independently
+of $(V,K)$, suppose
+$\E H(V_C\mid K,V_Z)=O(E)$ and $Z$ is covered
+by a Bernoulli subset of $J$ of fixed density less
+than one except for $O(E)$ expected omissions.
+Then
+\begin{equation}\label{eq:transfer}
+             \E\#\{t\in C:b(t)\text{ defined},\ b(t)\notin Z\}
+                                                           =O(E).
+\end{equation}
+In particular the assigned source colour agrees
+with the reported colour outside $O(E)$ expected
+errors.
+\end{theorem}
+
+\subsection{Eliminating all but one possible source}
+
+\begin{proof}
+For each target choose a colour of probability at
+least $1/8$. Work with the targets choosing one fixed
+$a$ and call membership in $C_a$ activation.
+Use Lemma~\ref{lem:public} with $p=1/4$ to cover
+$Z_a$ by $P=J_p$. We have
+\[
+                    \E H(V_{C_a}\mid K,V_P)=O(E)
+\]
+by the cost of restoring the omissions.
+For each of these targets take
+\[
+       B_t=\{i\in J:\Pr(i\in P\mid t\in C_a)>1-\epsilon\},
+                    \qquad\epsilon=1/8 .
+\]
+Two such positions would have probability at least
+$(1-2\epsilon)/8>p^2$ of simultaneous inclusion,
+a contradiction. These sets are fixed before the
+masks are drawn.
+
+We claim for every set $I$ of the indicated targets,
+with $F=\bigcup_{t\in I}B_t$, that
+\begin{equation}\label{eq:localized}
+                        H(V_I\mid K,V_F)=O(E).
+\end{equation}
+We adapt the intersection coupling of
+\cite[Lemma 12.4]{capacity}. In this application
+the information deficit of the full set of sources
+can be large. We give the detail ensuring that only
+\eqref{eq:thin} is used.
+
+Take $s$ independent copies of the experiment, and
+one further copy as follows. Given the first $s$
+sets, generate the last set independently across
+source coordinates. On $F$ use independent Bernoulli
+$p$. Outside $F$ force zero if the preceding $s$
+indicators are all one, and otherwise use probability
+$p/(1-p^s)$ of one. The last set has the required
+product law. Complete the last experiment by its
+conditional law given this set. The intersection
+of all $s+1$ sets is contained in $F$. Their
+\emph{union} is a product set with retention
+probabilities at most
+\[
+                 1-(1-p)^s(1-p/(1-p^s))<1 .
+\]
+Consequently its expected conditional deficit is
+$O_s(E)$.
+
+For a sufficiently large absolute $s$, each $t\in I$
+is activated in all copies with probability at least
+$8^{-s}/16$. To see this, condition the first $s$
+experiments on these activations at $t$. Their sets
+are now independent, each with law $\nu$ having
+divergence at most three bits from the product
+reference. Every coordinate outside $F$ has marginal
+under $\nu$ at most $1-\epsilon$. In the computation
+of the next bit of the last set, let $p_j$ be the
+next probability in copy $j$ given its past.
+Conditional on these pasts, the preceding bits of
+the last set give no further information on the next
+bits. The difference of the new probability from $p$,
+outside $F$, is at most
+\[
+       \frac p{1-p^s}\sum_{j=1}^s
+                    |p_j-p|\prod_{h<j}p_h\prod_{h>j}p .
+\]
+This follows by telescoping the product. The expectation of the square
+of each product of the other factors
+is bounded above by $(1-\epsilon)^{s-1}$ because
+the histories are independent and each factor is
+between zero and one. The product is independent
+of $p_j$. Use Cauchy--Schwarz, Pinsker for the input
+probabilities, and
+$\mathrm{KL}(x\Vert p)\le (x-p)^2/(p(1-p)\ln2)$
+for the output probability. Summing over the coordinates
+and dropping the other histories by convexity, the
+divergence of the last set from its reference is
+at most
+\[
+                 \frac{3s^2(1-\epsilon)^{s-1}}{p(1-p)\ln2}.
+\]
+Inside $F$ there is no difference. Take $s$ large
+enough for total variation below $1/16$.
+Conditional completion preserves this bound. Thus the
+last activation still has probability at least $1/16$.
+
+For two sets of sources $P',P''$, conditioning on
+$K$ and their common data, the mutual information
+of the two disjoint remainders is at most
+$D(P'\cup P'')$. Therefore for any $W$,
+\begin{multline}\label{eq:bit-intersect}
+ H(W\mid K,V_{P'\cap P''})\\
+ \le H(W\mid K,V_{P'})+H(W\mid K,V_{P''})+D(P'\cup P'').
+\end{multline}
+This is the chain rule, as in
+\cite[Section 2.4]{capacity}. At fixed selections take
+$W$ to be the bits of $I$ activated in all copies.
+Iterate \eqref{eq:bit-intersect} and then average.
+The union estimate and the original conditional
+bounds give $\E H(W\mid K,V_F)=O(E)$.
+Expand the entropy of $V_I$ given $K,V_F$ in a
+fixed order. Each term is included in $W$ with
+probability at least $8^{-s}/16$ and with at most
+its original conditioning. This proves
+\eqref{eq:localized}.
+
+\subsection{Repeated sources and further observations}
+
+Combine the eight estimates by subadditivity.
+The targets with empty $B_t$ number $O(E)$ by
+\eqref{eq:coarse-rank} and \eqref{eq:localized}.
+For the others let $b(t)$ be the unique member.
+The conclusion \eqref{eq:assigned} now holds.
+For the set $I$ of all targets mapping to sources
+of multiplicity greater than $2/c$,
+\[
+            c|I|-O(E)\le r(I)\le |b(I)|+O(E)
+                                         \le c|I|/2+O(E).
+\]
+Remove them too. This gives the multiplicity bound.
+
+For the further pair $C,Z$ in the theorem let $I$
+be the offending targets of \eqref{eq:transfer}.
+Draw a fresh independent Bernoulli half of $J$
+and keep just those $t\in I$ assigned to this half,
+obtaining $I'$. The sets $b(I')$ and $Z$ are disjoint.
+Their union is covered, up to $O(E)$ expected exceptions,
+by the union of the indicated cover for $Z$ and the
+fresh half. This gives $\E D(b(I')\cup Z)=O(E)$.
+Using \eqref{eq:bit-intersect} with $W=V_{I'}$,
+\eqref{eq:assigned} and the given bound on $C$ gives
+$\E r(I')=O(E)$. Now apply \eqref{eq:coarse-rank}
+and use $\E|I'|=\E|I|/2$. This proves the theorem.
+\end{proof}
+
+One can force the equality of arbitrary reports of
+a bit across the assigned incidence. Give each source
+a fresh public key in $\bits^3$, uniform in the reference
+law. Take the key as one eight-colour signal, and
+the key with the first bit flipped according to the
+reported bit as a second signal. A target reports
+a key and does the same with its own bit.
+For each colour of either signal the source set
+is contained in the event that the key is one of
+two given keys. Thus Lemma~\ref{lem:public} permits
+the use of \eqref{eq:transfer} whenever the
+conditional bounds for these signals hold. There
+are only $O(E)$ expected disagreements of the reports.
+In particular the reports themselves can depend on
+the keys and on the entire selection experiment.
+Freshness of the key in the reference law does not
+assume independence of those reports.

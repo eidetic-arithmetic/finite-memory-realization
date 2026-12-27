@@ -1,0 +1,193 @@
+\section{A report with a switchable payment}\label{sec:pair-reports}
+
+In a nonsingleton $S$ call the least member $y$ the
+controller and the next member $x$ the first sender.
+Both carry their own messages. We first give the
+raw test on $S$. It has a string of bits specified
+by the controller. The upper estimate for the raw
+test has two versions, with or without a credit of
+$\eps$ per one in this string. The table in the
+next section will implement the credit. Here $q$
+can be increased subject to $\log q\ge8b$.
+
+\begin{lemma}[Common reports]\label{lem:pair-report}
+For the sets in Theorem~\ref{thm:paired} and integer
+$b\ge2$ there are common integers $k_1,k_2,k_3,t,m$,
+a log integer $d$, an integer $C>0$ and a common
+$q$ as above with the following properties. Write
+$k_i^S=k_2$ at $y$, $k_1$ at $x$, and $k_3$ for
+the remaining users. A one-use test gives
+\begin{itemize}
+\item at $y$ a public field $T$ of log size $t$, an
+arbitrary public letter being possible, and a remaining
+field $Z$ of log size $d$ depending only on $x,y$,
+\item at each $i\in S\setminus\{y\}$ a field $A_i$
+depending only on $i,y$, of log range at most
+$k_i^S+C$ for fixed controller input,
+\item a string $\eta\in\bits^m$ determined by the
+controller input and $S$, for use in the payment.
+\end{itemize}
+Here $T$ is a common function of the controller input
+and $t+d>k_2$. Use common input alphabets with
+unused fields as needed. In a fixed schedule $S_j$
+with the same $y,x$, let $Y$ be the controller's
+whole input word, $|\eta|_1$ the total number of ones
+and $A_i$ include only the uses of $i$. For every
+product law of input words and both $\xi=0,1$,
+\begin{align}
+   H(T)+nd-H(Z\mid Y)+\sum_{i\ne y} w_i H(A_i\mid Y)
+             +\xi\eps\,\E|\eta|_1
+   &\le \sum_{j=1}^n
+       \left(w_{S_j}\cdot k^{S_j}+h_{K_{S_j}^\xi}(w_{S_j})\right),
+                                      \label{eq:pair-strong}
+\end{align}
+where $w_y=1$, $1/b\le w_x\le b$ and $0\le w_i\le b$
+on the other users.
+
+At each constant $S$, every point of $k^S+K_S^0$
+is approached by perfect codes. For every
+$R\in k^S+K_S^1$ there are perfect codes whose
+rates approach $R-U e_y$ and for which the credit
+$\eps|\eta|_1/n$ approaches $U$, for a common positive
+integer $U$. In both assertions the entire string of
+bits is fixed in advance for all messages.
+\end{lemma}
+
+\begin{proof}
+Take $U>2rbD$. The two linear readings needed on
+the target data are those of
+\begin{equation}\label{eq:pair-lift}
+       \co\big((K_S^0,0)\cup(K_S^1-U e_y,U)\big).
+\end{equation}
+At prices $(w_S,\xi)$ the support is $h_{K_S^\xi}(w_S)$.
+Indeed $w_y=1$, the uncredited second set loses at
+$\xi=0$ by the size of $U$, and the first set cannot
+improve on the second at $\xi=1$ by the assumed order.
+
+We describe the modification to the common tests
+of \cite[Lemmas 3.1, 5.2, 6.2 and 11.2 and Section 2]{regions}.
+Before grouping, use one extra local coordinate for
+a body $F_S\subseteq[0,1]^{r+1}$ from below. Slot
+one is for $x$, two for $y$, the other active slots
+are in increasing order, and unused slots have
+price zero. The last slot is for the credit. Let
+the local bits be $z_i,z_*$ with common failure bit
+$e$, and $C_0$ the normalization of \cite[Theorem 1.1]{local}.
+The ideal readings satisfy
+\[
+      \operatorname{dist}_\infty
+          (C_0\E(z_i,z_*),F_S)\le M_0\E e
+\]
+on every constant-label action, and approximate every
+point with vanishing failure. We include the label
+check and repair of \cite[Lemma 5.2]{regions}.
+For clarity, reset the schedule colours to the
+required labels and remove all arrows crossing a label.
+With $E$ failed sites including label and preservation
+checks, at most $2E$ arrows per generator have to be
+replaced. Complete each permutation within the classes.
+A reading of length $l$ then changes at at most
+$(2l+1)E$ sites by pulling the changes back through
+prefixes. The distance bounds can now be summed over
+the repaired classes, with their respective prices.
+
+Keep the extra reported bit $\widehat z_*$ itself as
+the enable bit. Only the ordinary fees $\rho_i$ are
+paid by alphabet sizes. Increase their common penalties
+so that for every $0\le\theta\le1$,
+\begin{equation}\label{eq:pair-report}
+ \E\sum_j\left(\sum_{i\in S_j}w_i\rho_{i,j}
+                       +\theta\widehat z_{*,j}\right)
+       \le C_0^{-1}\sum_j h_{F_{S_j}}(w_{S_j},\theta)
+                 +K_2 D_0 .
+\end{equation}
+Here the positions in this estimate are before grouping,
+the prices on the right are put in their slots, and
+$D_0$ is the sum of the three report deficits in
+\cite[Section 2]{regions}. We detail why the last
+bit needs no negative value. The change per site
+in the weighted raw bits is at most $rb+1$. Thus the
+preceding action repair and the local distance error
+are absorbed by a common integer penalty $M$ on the
+failure bit using just the controller fee of price one.
+Use the reported fees of \cite[Section 2]{profile},
+$\widehat z_i-M\widehat e-K\,\one_{\rm failed\ movement}$.
+After correction of the masks and the readings,
+all but $O(D_0)$ expected changes apart from false
+movement declarations have been paid for by the
+report recovery of \cite[Section 2]{regions}.
+The estimate there for false declarations bounds their
+number by a fixed multiple of expected failed movement
+checks plus $O(D_0)$. A false movement fails the
+three-colour check and a false fixed point is tested
+by distinct probe bits with discrepancy at least $1/4$
+outside the charged probe deficits. Take $K$ larger
+than that multiple times $(rb+1)(1+M)$, again using
+price one at the controller. The fees are then in
+$[-J,1]$ with $J=M+K$. Corrections to masked reports
+cost at most a fixed multiple of $D_0$ including these
+now fixed penalties. This gives \eqref{eq:pair-report}.
+On truthful actions all bits, including $\widehat z_*$,
+are the prescribed readings independently of the
+public word and the movement penalty is zero.
+
+Use the sparse selection and two payments of
+\cite[Section 2 and Lemma 6.2]{regions}. In particular
+the payment alphabet parameter $p_0>J$ is a power of
+two so large that for $\gamma=\log(1+1/p_0)$ one has
+$\gamma K_2<1/(8b)$. Enlarge the pad lengths there
+with this choice. All these choices precede the new
+$q$. The two ordinary entropy estimates, including
+the extra private alphabet fees, bound the left of
+\eqref{eq:pair-strong} before credit and grouping by
+\[
+       \sum_j w_{S_j}\cdot A^*
+       +\gamma \E\sum_j\sum_{i\in S_j}w_i\rho_{i,j}
+       -D_0/(2b).
+\]
+Indeed the sparse estimate saves $3D_0/(4b)$ and
+the selected pads cost at most $D_0/(16b)$ beyond
+the index and pad deficits. The other slots use only
+the range bound from their clipped alphabets.
+Here $A^*$ denotes the three role constants of
+\cite[Lemma 6.2]{regions}, in their active slots.
+Take $q$ large enough that $\eps\le\gamma$, and
+apply \eqref{eq:pair-report} with
+$\theta=\xi\eps/\gamma$. The two scales are thus
+$\delta=\gamma/C_0$ in the ordinary coordinates
+and $\delta_*=\eps/C_0$ for the credit. They need
+not be equal.
+
+Group $m$ uses as in \cite[Lemma 11.2]{regions},
+taking $m\delta_*>U$ and choosing the three integer
+translations $k$ with
+\[
+           D+U+1<k_i-mA_i^*<m\delta-D-U-1
+\]
+in the corresponding slots. Use for $F_S$ the body
+\eqref{eq:pair-lift} translated by $k-mA^*$ on the
+ordinary coordinates, then divided by $m\delta$ on
+those coordinates and by $m\delta_*$ on the last.
+Pad unused ordinary slots by any fixed values in
+the cube. This is the simultaneous specialization
+in \cite[Section 3 and Lemma 11.2]{regions}. The
+compiler constants, searches and choices above
+require only the syntax of the program supplying
+$F_S$. A program on two arguments computes those
+parameters for the specialization of its first
+argument to itself and outputs the requested entry
+of the transformed dense sequence. Take its own
+text as first argument. No decision about either
+target set is involved.
+
+Repeating each schedule label $m$ times in the
+ungrouped estimate gives \eqref{eq:pair-strong}.
+The range and gap assertions follow from the
+same estimates as in \cite[Lemma 11.2]{regions}.
+Finally the truthful perfect codes there apply
+unchanged to the ordinary outputs. The local error
+frequency vanishes and the extra bit is prescribed
+site by site. Use the two sets in \eqref{eq:pair-lift}
+and repeat codes to group into multiples of $m$.
+This gives the two lower assertions.
+\end{proof}

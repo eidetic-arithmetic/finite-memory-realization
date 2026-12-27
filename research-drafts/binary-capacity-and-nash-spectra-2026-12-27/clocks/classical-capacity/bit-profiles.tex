@@ -1,0 +1,547 @@
+\section{Arbitrary tradeoffs at a binary input}
+\label{sec:bit-profiles}
+
+We next prescribe the middle of the whole region with
+the same minimum alphabet. We can specify finite
+information attainment independently of the limiting
+region. In this construction the finite perfect codes
+attain the two auxiliary vertices and no point of the
+prescribed part on a strictly positive supporting line.
+
+Write $\co_{\mathbb Q}$ for finite rational convex
+combinations. At length $n$ a finite information vector
+is the pair of minimum receiver informations on
+independent input words divided by $n$. A perfect
+vector uses normalized log book sizes, hence is also
+a finite information vector by the uniform message law.
+
+\begin{theorem}[Binary inverse theorem]\label{thm:binary-profile}
+Let $K\subset[0,1]^2$ be compact, convex, nonempty
+and given by a computable dense sequence. Choose any
+computably enumerable subset $W$ of its rational points,
+possibly empty, and $0<a<b$ rational. There is a finite
+two-sender deterministic multicast table with binary
+first input and binary outputs at every first receiver,
+two rational points $P,H$, a rational pair $p$ and
+rational $\lambda>0$ such that
+\begin{equation}\label{eq:binary-profile}
+  \calC_0=\calC_{\max}=\calC_{\rm av}
+        =D=\cldown\co\big((p+\lambda K)\cup\{P,H\}\big).
+\end{equation}
+For $a\le s\le b$ only the prescribed set maximizes
+the support at $(s,1)$, in the sense that both $P,H$
+are strictly below the supporting line. The two
+auxiliary points attain the individual maxima.
+
+For every strictly positive supporting line $\ell$
+of $D$, the finite information vectors on it are exactly
+\begin{equation}\label{eq:binary-profile-fin}
+           \co_{\mathbb Q}\big(\ell\cap
+                ((p+\lambda W)\cup\{P,H\})\big).
+\end{equation}
+For perfect vectors use the same formula with $W$
+empty. All choices are effective. The coordinates of
+$p$ and the number $\lambda$ can be dyadic.
+\end{theorem}
+
+The region theorem with large input alphabets and
+the theorem for designated finite witnesses in
+\cite[Sections 1 and 7]{regions} use a large number
+of independently masked bits at one site. Our first
+sender has only one bit. We vary the length needed for
+an action by using extra sites that serve two different
+families of first receivers. This produces a common
+denominator in the rate pair. It can be removed exactly.
+
+\subsection{Local data for the graph}\label{sec:bit-local}
+
+We use the following form of the local profile theorem
+\cite[Theorem 1.1]{local} with the finite-witness
+extension \cite[Lemma 7.2]{regions}. Given a nonempty
+compact convex $F_0\subset[0,1]^2$ from below and a
+c.e.\ subset $W_0$ of its rational points, there are
+three Boolean functions $z_1,z_2,e$ of finitely many
+fixed-point queries on two permutations and positive
+integers $C,M$ such that on every finite action
+\begin{equation}\label{eq:binary-profile-local}
+   \operatorname{dist}_\infty(C\overline z,F_0)
+                  \le M\overline e,\qquad
+   \{C\overline z:\overline e=0\}=\co_{\mathbb Q} W_0 .
+\end{equation}
+Bars denote action means, with the set in the second
+assertion taken over all actions. Every point of $F_0$
+is approached by $C\overline z$ with $\overline e\to0$.
+The finite data are computed from the syntax alone.
+
+To justify the two permutations, first use the cited
+theorems with colours and finitely many names. Encode
+these by the base intervals of
+\cite[Lemma 9.1]{capacity}. For clarity, take a common
+length $l\ge1+2(d+c)$ for $d$ names and $c$ colour bits.
+A base is fixed by one permutation $T$, with the next
+$l-1$ sites under the other permutation $U$ moved by $T$.
+The intervals of length $l$ at bases are disjoint.
+Simulate name $j$ by $U^{-(2j-1)}T^2 U^{2j-1}$, using
+movement by the extra simulated names to read colours.
+Require the simulated paths for the local readings to
+stay on bases after each named step. On every position
+of a valid interval output the three bits read at its
+base. Everywhere else output $(0,0,1)$. All these
+tests are Boolean combinations of fixed-point queries.
+Complete the partial name maps on the base set, retaining
+the colours read there. Every valid interval retains its
+bits. Invalid intervals and uncovered positions together
+have fraction at most $\overline e$. The distance
+estimate follows with an enlarged $M$, by comparing
+to the uniform base law on the union of the intervals
+and bounding the effect of those exceptions by a
+constant times their fraction. If there are no bases
+the error fraction is one. At zero error the distribution
+of the readings is exactly the base distribution.
+Conversely the two-copy construction of the cited lemma
+gives all intervals valid, repeating the original three
+bits. This proves \eqref{eq:binary-profile-local} with
+the same approximation and exact-witness assertions.
+
+\subsection{Three kinds of sites}\label{sec:bit-pool}
+
+Use $\rho=3/7,\ \delta=1/4$ as before. Choose a
+power of two $q\ge8$ with $2/q<a$. We use the graph
+flags, ordinary sites now called pool sites, and
+a third group called high sites.
+Let $r_0=4/11$. Choose a rational $r$ with
+\begin{equation}\label{eq:bit-high}
+      r_0<r<3/8,\qquad b(r-r_0)<1/(22q).
+\end{equation}
+For the graph replace the one vertex bit by the three
+bits $(z_1,z_2,e)$. At right vertices use the three
+bits of the source. Give each incidence both triples,
+equal at a positive port. At every left vertex require
+a bitmap yielding the three stated bits by the given
+Boolean functions, with the same fixed and moved
+checks as before, regardless of the bits claimed.
+Use the same register, key and record rules. In
+particular the triple at a vertex is part of its flag.
+
+In \eqref{eq:basis-table} the last two lines are used
+for each of the three bits separately. Triple the
+multiplicities of the first four lines. This preserves
+the fraction $\rho$, and the flag patterns still
+distinguish all graph flags. The assertions about
+decoding an honest action in Section~\ref{sec:basis-table}
+hold independently for each of the three bits.
+
+Make $v$ copies of every such row, where $v$ is a
+large multiple of four and of the denominator of $r$.
+On graph sites use all copies of each active row.
+On a pool site select all copies of index in a
+given residue class modulo four for every row.
+On a high site select a cyclic interval of $rv$
+indices in $\mathbb Z/v$ for every row, by specifying
+its start. These sets are pairwise incomparable.
+In particular an interval has greater size than a
+residue class and misses at least one point of each
+class. Use \eqref{eq:basis-signs} and choose $t$
+in Lemma~\ref{lem:basis-entropy} with the resulting
+row and flag counts. These are the main first receivers.
+
+Write $\nu,l,h$ for the expected numbers of graph,
+pool and high sites, respectively, on arbitrary
+independent words. Here $h$ denotes the expected number of high sites. Let $I_1$ denote the minimum over
+\emph{all} first receivers, including those about to
+be added, and set
+\begin{equation}\label{eq:bit-poolD}
+        D_1=\rho\nu+\delta l+r h-I_1\ge0 .
+\end{equation}
+The entropy bound on the flag word holds with this
+larger deficit. Indeed all the arguments of
+Lemma~\ref{lem:basis-entropy} require only an upper
+bound on $I_1$ by the information at each main
+receiver. Averaging over $v$ copies of each row
+gives the graph count and deficit bounds of
+Section~\ref{sec:cross-flags} with $\nu$ in place
+of the total length. Write $T$ for the full high
+set and $A=L\cup R$ for the graph vertices. In
+addition to $\E d_A=O(D_1)$ we have
+\begin{equation}\label{eq:bit-jointA}
+                 \E H(X_A,X_T)\ge\rho\nu+r h-D_1 .
+\end{equation}
+Use the first line of \eqref{eq:basis-table} and
+include the whole high set before subtracting the
+mean $\delta l$ available from the pool.
+
+Take a large integer $m$ and set $\epsilon=1/m$.
+Add $m$ first receivers. Each sees the first bit
+at every pool site, at every high site whose interval
+contains zero, and at a designated subset of left
+vertices. Elsewhere it sees zero. Each vertex with
+$z_1=1$ designates exactly one of these receivers
+through an extra field of sender two. Other vertices
+do not designate any. To ensure the high count is
+$r h$ on average for \emph{arbitrary} schedules, use
+all $v$ copies of this list, replacing zero in the
+interval test by the copy index and keeping the same
+designations. Disclosing the second word and averaging
+gives
+\begin{equation}\label{eq:bit-poolcap}
+                 I_1\le l+r h+\epsilon\,\E\sum_L z_1 .
+\end{equation}
+The designations are outside the flag word. They need
+no estimate on their entropy.
+
+\subsection{Charging the second score}\label{sec:bit-triple}
+
+Use the public word and signal pairs of
+Section~\ref{sec:cross-design} with the new data.
+Write $g=\log|\mathcal G|$, $B=g+1$, and
+$\kappa=1-1/q$. Fix a positive integer $J$ before
+choosing $m$, with $m\ge 4(J+1)$. A left vertex
+reports the nonnegative integer
+\[
+                         w=1-z_2+J e .
+\]
+For every signal and colour pair use $m q$ copies,
+indexed by $i\in[m],j\in[q]$. On a left vertex outside
+$Z$, the second sender chooses $w$ distinct indices
+$i$, giving sets $P_i$. Each high site chooses one
+index $j$, partitioning $T$ into $T_j$. The mask on
+the separate payload of copy $(i,j)$ is the first bit
+on
+\[
+                       Z\cup C'\cup P_i\cup T_j .
+\]
+Here $C'$ denotes the incidence set called $C$ in
+\eqref{eq:cross-mask}, to distinguish it from the
+local scaling integer. As there, every second
+receiver gets $G$ and the masked bit.
+
+Define $Q$ as in Section~\ref{sec:cross-cost}, with
+$C'$ in place of $C$, and put $E=D_1+d_G+Q$. Then
+for some fixed $c_0>0$
+\begin{align}
+ I_2\le{}& n B-\frac{\rho\nu+r h-D_1}{q}
+       -\epsilon\kappa\,\E\sum_L w \nonumber\\
+       &\quad-d_G-c_0Q+O((1+J)\epsilon D_1).
+                                      \label{eq:bit-triple}
+\end{align}
+To see this, first condition on $Y$ in the subtracted
+entropy and fix the signal and colour pair. Write
+$U=H(X_{C'}\mid X_Z)$. The cost includes $H(X_Z)+U$.
+The additional cost of $P_i$, summed over $i$, is
+at least
+\[
+               \sum_{L\setminus Z}w -(J+1)(d_A+U).
+\]
+Indeed the sum of the one-bit deficits along
+$L\setminus Z$ given $X_Z,X_{C'}$ and all preceding
+bits of this list is at most $d_A+U$. Each is
+charged at most $J+1$ times, and fewer preceding
+bits only improve the estimate. The additional
+cost of $T_j$ averaged over $j$ is at least
+\[
+             q^{-1}H(X_T\mid X_A,X_{C'})
+       \ \ge\ q^{-1}\big(H(X_T\mid X_A)-U\big),
+\]
+since the $T_j$ partition $T$. Average over $i$,
+then colours. The $Z$ term pays at least $H(X_A)/q$.
+The coefficient left on $U$ is at least
+$1-1/q-(J+1)/m\ge1/2$. Average the signals and apply
+\eqref{eq:bit-jointA}. This proves \eqref{eq:bit-triple}.
+
+For each flag word recover the action of
+Section~\ref{sec:cross-graph}. The same proof applies
+to all three bits, using the main rows and triples in
+the records. There are $O(E)$ expected incorrect
+triples compared with the actual readings on the
+completed permutations. Indeed at every wrong triple
+the bitmap must be false. The probe and movement
+checks apply there just as at the false acceptances
+in Section~\ref{sec:cross-graph}. The constants use
+only the main flags, keys, record lengths and queries,
+and are independent of $J,m$.
+
+Put $N=\nu/7$. There are $x,y,u$ in $[0,1]$ with
+\begin{equation}\label{eq:bit-round-triple}
+ \E\sum_L(z_1,z_2,e)=N(x,y,u)+O(E),\qquad
+       \operatorname{dist}_\infty(C(x,y),F_0)\le M u .
+\end{equation}
+In fact take the mean of the true readings weighted
+by the probabilities of the flag words times their
+left counts. Those counts have mean $N+O(D_1)$.
+Use convexity and \eqref{eq:binary-profile-local}.
+If that mean count is zero, take any point of $F_0/C$
+with $u=0$. When $E=0$ and $N>0$ there is just one
+flag word, so these are the readings on a single
+finite action.
+
+\subsection{The rate map and its supporting lines}
+\label{sec:bit-projective}
+
+For the moment take $F_0,W_0$ as given. Define
+\begin{align}
+ d(x)&=11-\tfrac43\epsilon x,\qquad
+ v(x)=4-\tfrac13\epsilon x,\qquad
+ \Phi(x,y)=\left(\frac{v(x)}{d(x)},
+       B-\frac{3/q+\epsilon\kappa(1-y)}{d(x)}\right),
+                 \label{eq:bit-rate-map}\\
+ P&=(\delta,B),\qquad H=(r,B-r/q).\nonumber
+\end{align}
+The first coordinate of $\Phi$ is strictly increasing
+in $x$ and the second is strictly increasing in $y$.
+This is an invertible fractional linear map on the
+square, with positive denominator. It maps segments
+to segments, preserving rational convex hulls for
+rational data. We prove that the whole region is
+\begin{equation}\label{eq:bit-middle}
+        \cldown\co\big(\Phi(F_0/C)\cup\{P,H\}\big).
+\end{equation}
+
+Here are the choices needed to avoid any dependence
+of a penalty on itself. At $\epsilon=0$ the displayed
+image is the one point $(r_0,B-3/(11q))$. At price
+$s=2/q$ the point $P$ strictly beats this point and
+$H$, since
+\[
+  2(r_0-\delta)<3/11,\qquad 2(r-\delta)<r .
+\]
+On $[a,b]$ the middle point strictly beats both
+endpoints if we also take $q$ with $a>3/q$.
+For $P$ use $3/(11(r_0-\delta))=12/5$. For $H$ use
+\eqref{eq:bit-high} and $r-3/11>1/11$.
+Take a rational $S>b$ so large that $H$ strictly wins
+at $S$ at this limit. All these inequalities persist
+uniformly for small positive $\epsilon$, even on the
+whole square, by strictness and the affine dependence
+on price. For every block law the first ceiling is at
+most $r$. Indeed \eqref{eq:bit-poolD} and
+\eqref{eq:bit-poolcap} give
+\[
+            I_1-rh\le \min\{\rho\nu+\delta l,\ l+\epsilon\nu\}.
+\]
+At $\epsilon=0$ the right side is at most
+$r_0(\nu+l)$ by intersecting the two lines.
+Increasing $\epsilon$ adds at most $\epsilon\nu$,
+so use $\epsilon<r-r_0$. The second ceiling is at
+most $B$.
+
+For $2/q\le s\le S$ write $p_s$ for the support in
+\eqref{eq:bit-middle} at $(s,1)$ minus $B$, and put
+\[
+         \Delta_l=l-N(4-\tfrac43\epsilon x).
+\]
+It follows from \eqref{eq:bit-poolD},
+\eqref{eq:bit-poolcap} and \eqref{eq:bit-round-triple}
+that
+\begin{equation}\label{eq:bit-short-pool}
+              \Delta_l\ge-\tfrac43 D_1-O(\epsilon E).
+\end{equation}
+Now $n=h+Nd(x)+\Delta_l$. Combining the information
+bounds gives
+\begin{align}
+ sI_1+I_2-nB
+ \ \le{}& h(sr-r/q)+\Delta_l s\delta\nonumber\\
+  &+N\big[s v(x)-3/q-\epsilon\kappa(1-y+J u)\big]
+                                     \nonumber\\
+  &-(s-1/q)D_1-d_G-c_0Q+O_J(\epsilon E).
+                              \label{eq:bit-pay}
+\end{align}
+
+Choose $(x',y')\in F_0/C$ at sup distance at most
+$Mu/C$ from $(x,y)$. The bracket multiplying $N$
+is at most $d(x)p_s-\epsilon u$ if $J$ is large
+enough. At $(x',y',0)$ the corresponding bound
+without the last subtraction follows from the
+definition of $p_s$. The change in the bracket minus
+$d(x)p_s$, apart from the $Ju$ charge, is at most
+\[
+ \epsilon\big(S/3+\kappa+4S/3\big)M u/C,
+\]
+using $0\le p_s\le sr\le S$. Thus choose
+$\kappa J>1+(5S/3+\kappa)M/C$.
+
+If $\Delta_l\ge0$ the first line of \eqref{eq:bit-pay}
+costs at most $(h+\Delta_l)p_s$. For a short pool
+the excess is at most
+\[
+       (\tfrac43 D_1+O(\epsilon E))s(r-\delta)
+                         \le \tfrac16 sD_1+O_S(\epsilon E),
+\]
+using \eqref{eq:bit-short-pool} and $r<3/8$.
+Since $s-1/q\ge s/2$, we retain a strict margin
+on $D_1$. Choose $m$ sufficiently large and obtain
+for some $c>0$
+\begin{equation}\label{eq:bit-pay-final}
+             sI_1+I_2\le n(B+p_s)-cE-N\epsilon u .
+\end{equation}
+All constants to be absorbed are now fixed. The
+inequalities at $2/q,S$ and the two ceilings give
+the remaining prices, since the auxiliary points
+win there. This proves the upper bound in
+\eqref{eq:bit-middle}.
+
+\subsection{Exact codes at the ends and the middle}
+\label{sec:bit-profile-codes}
+
+At $P$ use the four pool flags, one of each. Repeat
+one first bit, as in Theorem~\ref{thm:bit-crossing}.
+The added first receivers see all four bits. Every
+second receiver sees the full public letter and one
+further bit without a mask.
+
+At $H$ use $v$ high sites with interval starts in
+cyclic order. Transmit $rv$ independent symbols
+of a finite binary extension field, using evaluations
+of a polynomial of degree less than $rv$ at $v$
+distinct field elements. Send a field symbol by
+repeating its site once per binary coordinate, with
+the same flag. Every first receiver reads $rv$
+distinct evaluations and can decode, since the
+difference of two distinct polynomials has fewer
+than $rv$ roots. This gives a binary linear code
+of rate $r$. Use $q$ such blocks and assign each
+entire block to a different $T_j$. For that index
+the second payload is masked by a binary linear
+codeword on this block. Use representatives of its
+cosets as payloads. The coset is readable for every
+first word, so the loss is exactly $r/q$ per use
+over the $q$ blocks. Use all public words and repeat
+the same additional data on every second payload.
+This is a finite perfect code at $H$.
+
+Take an honest finite action on $N$ points of mean
+$(x,y,u)$, now actual readings of the three Boolean
+functions. Use $7N$ graph sites and exactly
+\[
+                      l=N(4-\tfrac43\epsilon x)
+\]
+pool sites, distributed equally among the four pool
+flags. Repeat the action as necessary to achieve
+integrality and to distribute the $Nx$ first
+designations equally over the $m$ added indices.
+Use fixed, known schedules. Use all binary words on
+the graph vertices and the pool sites and put parities
+at the incidences. Every main first receiver sees
+$3N+l/4$ independent bits, and each added one
+$l+\epsilon N x$ independent bits, equal to the
+same $Nv(x)$. The normalized first information is
+the first coordinate in \eqref{eq:bit-rate-map}.
+
+For the second tests use the truthful keys, probes
+and records of Section~\ref{sec:cross-code}. For the
+extra sets $P_i$ use cyclic consecutive lists of
+$w$ indices shifted by one over successive repeated
+blocks, with a cycle of length $m$. These lists are
+known to the receivers from the public word and
+the schedule. Set the payload to zero on $Z\cup P_i$,
+thereby disclosing the required vertex bits. This
+recovers all masked payloads on $C'$ by
+\eqref{eq:basis-parity}. The mean number of withheld
+bits per use, with the uniform public word, is
+\[
+                \frac{3/q+\epsilon\kappa(1-y+Ju)}{d(x)} .
+\]
+This gives both informations exactly with independent
+uniform available bits. It gives perfect codes in
+closure by the same public type argument as before.
+For the first message, if the visible coordinates at
+different receivers differ, the following packing
+justifies their common use. On the full set of
+candidate first words each receiver's selected word
+is uniform on $2^{Nv(x)}$ values for one action
+block. Over $k$ repetitions, delete all candidates
+sharing the selected word at any receiver with an
+already chosen candidate. The removed fraction per
+choice is at most the number of first receivers times
+$2^{-kNv(x)}$. This gives rate tending to $v(x)/d(x)$.
+The selected words ignore all fillers and are
+independent of the second schedule of public data.
+Consequently the two packings can be used together.
+
+Apply the approximation in \eqref{eq:binary-profile-local}
+and take limits with $u\to0$. This proves achievability
+of \eqref{eq:bit-middle}. At finite block information
+equality on any positive supporting line with price
+in $[2/q,S]$, \eqref{eq:bit-pay-final} forces $E=0$
+and $Nu=0$. Hence $F$ is fixed and $\Delta_l\ge0$.
+If $N>0$ the action has zero error and
+$C(x,y)\in\co_{\mathbb Q} W_0$. The two rates must
+give the combination with weights
+\[
+                h/n,\qquad \Delta_l/n,\qquad Nd(x)/n
+\]
+of $H,P,\Phi(x,y)$ respectively, omitting the last
+when $N=0$. Indeed the first coordinate is fixed by
+$D_1=0$ and the second by support equality. Only
+winning points can have positive coefficients.
+The counts are now integers and the weights rational.
+Conversely the information construction achieves
+every required middle point and rational time
+sharing is exact with repeated independent blocks.
+In this last assertion the information of every
+receiver is at least the targeted rate for its
+message, and equality follows from the supporting
+line. The same endpoint reasoning applies at
+strictly positive prices outside the indicated
+interval, where just one auxiliary point wins.
+
+Suppose a finite perfect book reaches such a line
+with $N>0$. Under its uniform law we have $d_G=0$.
+Choose a public word on which the two basic keys
+are everywhere equal to a given pair. Given that
+word, for the corresponding test the mask contains
+all $A$, and copy $j$ also includes $T_j$. We have
+$|A|=3N$ and $H(X_A,X_T)\ge3N+r h$ from
+\eqref{eq:bit-jointA}. Thus the conditional noise
+entropy averaged over $j$ is at least $3N+r h/q$.
+Indeed, even after fixing the full second input,
+\[
+       \frac1q\sum_j H(X_A,X_{T_j})
+          \ge H(X_A)+q^{-1}H(X_T\mid X_A).
+\]
+The first term is exactly $3N$ by the main-row
+deficit bound. As in Theorem~\ref{thm:bit-crossing},
+uniformity of $G$ gives the same second message
+entropy minus $ng$ on this public class. The second
+book therefore loses at least $3N+r h/q$ bits from
+$nB$. Its prescribed loss is at most
+$3N/q+\epsilon N+r h/q$ by $u=0$, a contradiction.
+The endpoint codes give every rational combination
+of the two auxiliary points by repetition.
+
+\subsection{Removing the common denominator}
+\label{sec:bit-units}
+
+\begin{proof}[Proof of Theorem~\ref{thm:binary-profile}]
+Use effective self-reference as in
+\cite[Section 6]{capacity}. In detail the pair of
+programs for $F_0,W_0$ can compute the construction
+parameters from their own descriptions, since the
+local verifier, all finite sets of tests and the
+bounds above use only syntax. This is simultaneous
+specialization, or the recursion theorem with one
+program having two output modes. No test of whether
+the enumeration is valid enters the parameter choices.
+
+The image by $\Phi$ of $(0,1/C)^2$ is open. Choose
+dyadic $p,\lambda$, $\lambda>0$, by strict search
+so that $p+\lambda[0,1]^2$ lies in this image.
+One may check the four corners by the rational
+inverse and convexity. The programs use
+\[
+ F_0=C\Phi^{-1}(p+\lambda K),\qquad
+ W_0=C\Phi^{-1}(p+\lambda W).
+\]
+All points required for the first enumeration are
+computable uniformly from the dense sequence. The
+second enumeration uses exact rational arithmetic.
+The sets meet the hypotheses, since the inverse
+maps segments to segments and is continuous on the
+chosen square. Rational convex combinations are
+preserved as sets by positive rational reweighting
+of the denominators at rational points.
+Now \eqref{eq:bit-middle} gives \eqref{eq:binary-profile}
+and the preceding finite equality analysis gives
+\eqref{eq:binary-profile-fin}. The strict price
+comparisons were made uniformly on the entire square,
+before selecting either enumeration.
+\end{proof}

@@ -1,0 +1,170 @@
+\section{Using the entire table}\label{sec:sel-table}
+
+The universal thresholds ask what happens in the
+worst table. For a specified table we can keep more
+information throughout the induction. Here is a
+finite optimization allowing arbitrary intersections
+of row constraints. We retain the notation of
+Section~\ref{sec:sel}, including $d_x$ for row image
+sizes, and use $h$ either from \eqref{eq:sel-h}
+or equal to $\ThetaG$.
+
+\subsection{A polygon of suffix counts}
+\label{sec:sel-polygon}
+
+Write $\mathcal P$ for the set of nonempty subsets of
+$[q]$. For $T\in\mathcal P$ let
+$F_T(v)=\{f_x(v):x\in T\}$. Given a nonempty family
+$\mathcal D\subseteq\mathcal P$, call two vertices
+$v,w$ compatible if
+\begin{equation}\label{eq:sel-compat}
+     F_T(v)\cap F_{T'}(w)\ne\varnothing
+                       \qquad(T,T'\in\mathcal D).
+\end{equation}
+In a revealed table use only the tests with $T'=T$.
+Keep the family if every vertex is compatible with
+itself. Let $G_{\mathcal D}$ be the graph of compatible
+distinct pairs, and put
+\[
+ c_{\mathcal D}=
+ \begin{cases}
+   h& G_{\mathcal D}=G,\\
+   \fc(G_{\mathcal D})&\text{otherwise}.
+ \end{cases}
+\]
+One may use any subcollection of these constraints
+including at least the $q$ families $\{T:x\in T\}$
+and the family $\{[q]\}$. One may use any larger
+constants. Define the polygon $\mathcal Q$ by projecting
+the following polytope onto $(p,z)$:
+\begin{equation}\label{eq:sel-poly}
+ \begin{gathered}
+     w_T\ge0,\qquad
+     \sum_{T\in\mathcal D} w_T\le c_{\mathcal D}^{1/s},\\
+     p=\sum_T w_T,\qquad z=\sum_T |T| w_T.
+ \end{gathered}
+\end{equation}
+For the single-row families one can always use
+$d_x$, because the row classes cover by cliques.
+For instance, for any nonempty $R\subseteq[q]$
+one may use the family of all $T\supseteq R$ and
+the graph obtained by restricting the table to $R$.
+Using all families is finite, though potentially large.
+
+\begin{theorem}\label{thm:sel-poly}
+Set
+\begin{equation}\label{eq:sel-opt}
+ Q(h)=\max_{\substack{(p,z)\text{ upper vertex of }\mathcal Q\\p>0}}
+                         (z/p)^s(L+p^s).
+\end{equation}
+Then
+\[
+        q^s(L+\ThetaG)\le C_s\le Q(\ThetaG).
+\]
+The full first book is optimal at length $n$ if
+$Q(h)=q^s(L+h)$ for each ratio \eqref{eq:sel-h}.
+With the original full-set constraint, the latter
+comparison at any one $h$ amounts to
+\begin{equation}\label{eq:sel-opt-th}
+    L\ \ge\
+        \frac{z^s-q^s h}{q^s-(z/p)^s}
+\end{equation}
+at the upper vertices with $0<z<qp$.
+\end{theorem}
+
+\begin{proof}
+In the induction of Theorem~\ref{thm:sel}, let $K$
+bound $|D|^s\Phi_b(D)$ for each nonempty suffix set
+$D$ and $hK$ the corresponding quantity at $b+1$.
+For a family $\mathcal D$ let $U_{\mathcal D}$
+consist of suffixes whose set of possible initial
+selectors belongs to $\mathcal D$. Whenever this
+set is nonempty,
+\begin{equation}\label{eq:sel-robust}
+                 J\le c_{\mathcal D} K/|U_{\mathcal D}|^s .
+\end{equation}
+Indeed in one clique of $G_{\mathcal D}$ any collision
+of suffixes can be extended to the initial active
+position. The two suffixes used to realize it can have
+different allowed selector sets. This is why
+\eqref{eq:sel-compat} tests ordered pairs, including
+the case of equal active letters. For a revealed table
+a common suffix suffices. Sum over a fractional clique
+cover. When $G_{\mathcal D}=G$ one can instead use
+$\Phi_{b+1}(U_{\mathcal D})$: every collision at
+the new unrestricted site can be realized by the
+allowed selectors. This proves \eqref{eq:sel-robust}.
+
+Give each $T$ the fraction $\mu_T$ of $U$ with this
+exact allowed set. Let $p=(J|U|^s/K)^{1/s}>0$.
+Then $w_T=p\mu_T$ is feasible in \eqref{eq:sel-poly}
+and $z/p=|A|/|U|$. Including the dummy term yields
+\[
+           |A|^s\Phi_b(A)\le K(z/p)^s(L+p^s).
+\]
+The single-row constraints bound the polytope. Its
+upper boundary is concave, starts at zero, and
+contains $z=qp$ up to $p=h^{1/s}$, since each
+$G_{\mathcal D}$ is a subgraph of $G$ and
+$c_{\mathcal D}\ge h$. On any linear piece
+$z=ap+b$ one has $b\ge0$, even if $a<0$. The
+derivative of $z^s(1+L/p^s)$ has the sign of
+$a p^{s+1}-bL$. A maximum is at an endpoint.
+The first piece already includes the full-book value
+and the limit at zero cannot improve on it.
+The finite induction uses $K=q^{s(n-1)}H_b(n-1)$.
+The limit induction uses $K=Q(\ThetaG)^{n-1}\ThetaG^b$.
+This proves the bounds. With $w_{[q]}\le h^{1/s}$,
+equality $z=qp$ requires $p\le h^{1/s}$, giving
+\eqref{eq:sel-opt-th}.
+\end{proof}
+
+For rational prices and rational $h$ this is a finite
+algebraic calculation. The limiting comparison can
+depend on graph capacity. Even without knowing that
+value the bound can be imposed for every
+$h\in[\al_1,\fc(G)]$ by real quantifier elimination
+at rational prices.
+
+\paragraph{Rows that repeat.}
+At price one take four rows, two copies each of the
+shifts zero and one modulo three. Then $G$ is complete
+and $h=1$. The family of sets meeting both pairs of
+rows has constant $1$. Outside that family each set
+has size at most two. Hence $z\le2p+2$ and the row
+constraints give $z\le12$. Together with $z\le4p$
+the upper polygon has relevant corners $(1,4)$
+and $(5,12)$, giving sufficiency of $L=5$ at every
+length. The unit-price bound in Section~\ref{sec:sel}
+gives $11$ and the sharp universal guarantee for four
+rows gives $9$.
+
+\subsection{Closed form from the row sizes}\label{sec:sel-row}
+
+\begin{corollary}\label{cor:sel-row}
+If $h=d_{\min}=\min_x d_x$, the bound can be taken to be
+\begin{equation}\label{eq:sel-trunc}
+          \max_{m\in\{d_x:x\in[q]\}}
+             \left(\sum_x\min(1,(d_x/m)^{1/s})\right)^s(L+m).
+\end{equation}
+Even without that equality the same expression is
+a limiting upper bound. A possibly sharper bound with
+arbitrary $h$ uses the upper graph
+\begin{equation}\label{eq:sel-trunc-2}
+ z(p)=\min\left\{(q-1)p+h^{1/s},\
+                          \sum_x\min(p,d_x^{1/s})\right\}
+\end{equation}
+in \eqref{eq:sel-opt}. Use only the breakpoints,
+ending at the first point where this function is
+constant thereafter.
+\end{corollary}
+\begin{proof}
+Every nonfull set has size at most $q-1$ and the
+mass containing each row is at most both $p$ and
+$d_x^{1/s}$. The polygon argument still applies to
+this upper graph, with the constant tail giving no
+increase. One can always drop the first term, in
+which case the breakpoints give exactly
+\eqref{eq:sel-trunc}. If $h=d_{\min}$ that term
+has no effect.
+\end{proof}

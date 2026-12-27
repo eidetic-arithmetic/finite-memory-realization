@@ -1,0 +1,341 @@
+\section{Checking an action on the graph}\label{sec:bit-actions}
+
+A Boolean test evaluates a Boolean function of $k\ge1$
+fixed-point queries on two permutations. A query
+specifies a word in the generators and their inverses.
+The accepting fraction on a finite nonempty action is
+the mean of the test over its points. Write $\omega$
+for the supremum of these fractions. One can add an
+ignored query and replace empty words by constants.
+
+\begin{theorem}[One visible and one hidden bit]\label{thm:four}
+Effectively from the Boolean test there is a finite
+deterministic table with two independent senders.
+The first input is exactly $\bits^2$, its only receiver
+gets the first bit, and the second message has finitely
+many receivers. For an effective power of two $m\ge8$
+and an integer $C$, put
+\begin{equation}\label{eq:bit-value}
+ R=C+h(1/2-1/m)+1/2-1/m+\frac{\omega}{40m}.
+\end{equation}
+In each of the zero-error, vanishing maximal-error
+and vanishing average-error regions we have
+\[
+       (1,R)\text{ in the region},\qquad
+       \max(sR_1+R_2)=s+R\quad(s\ge1).
+\]
+The perfect codes approaching that point can use every
+visible word. Finite block information attains any of
+these maxima precisely when the Boolean value is
+attained on a finite action. No positive length perfect
+code attains any of them.
+\end{theorem}
+
+We use Proposition~\ref{prop:bit-channel} with
+$C=\log|\mathcal G|+L$.
+There are two issues with certifying a local test.
+The positions of the incidences are unknown to the table.
+Also a false claim might pass on some public words.
+We force the underlying permutations and the decision
+to seek payment to be fixed up to a linear error.
+The proof of the latter uses the bit at the left vertex.
+The certificates themselves are allowed to vary.
+
+\subsection{Five types from a single bit on each edge}
+\label{sec:bit-types}
+
+View a right vertex of degree two as an edge between
+its two left endpoints. It is red if its label is one
+and blue if zero. A loop counts twice. Left vertices
+have a type $0,1,2,3,4$. Type zero is called a base.
+Write $+j,-j$ for types $2j-1,2j$ belonging to
+generator $j$, for $j=1,2$. Use these local rules.
+\begin{enumerate}
+\item A vertex of type $i$ has $2i$ red incidences.
+Every red edge joins equal types. Only a base can
+have left label one.
+\item A base has one neighbour of each of the four
+other types. A vertex of type $+j$ or $-j$ has one
+base neighbour and one neighbour of the opposite
+type for $j$. These required incidences are blue.
+All remaining neighbours have the same type as
+the vertex.
+\end{enumerate}
+Counts are with multiplicity. A generator step follows
+\[
+                 0\longrightarrow +j
+                  \longrightarrow -j\longrightarrow 0 .
+\]
+An inverse step follows the reverse type sequence.
+Each transition is reversible by a unique required
+incidence. On an exact graph they give permutations
+of the bases.
+
+Every action has such a graph. Take five vertices per
+point, joining the four other types to their own base.
+Join the $+j$ vertex of a point to the $-j$ vertex
+of its image. Use blue edges for these adjacencies.
+Fill the unused degree by loops, three at a base and
+four at each other vertex, colouring exactly $i$ of the
+loops red at a type $i$ vertex. Use an additional site
+for each edge and one for each incidence with an edge.
+This uses $5+25+50=80$ sites per action point.
+Number the ports once and keep them fixed.
+
+\subsection{Local restrictions on the records}
+\label{sec:bit-records}
+
+Take $a$ with $k2^{-a}\le1/8$ and give every site
+$a$ fresh public probe bits per word. A base also
+reports a colour in $\{1,2,3\}$ per word.
+Write out the type sequence $i_0,\ldots,i_e$ of the
+walk from the initial point to its image by a query
+word $w$, in traversal order. Thus $i_0=i_e=0$.
+At each vertex of type $i_d$ put in its record a
+register for $(w,d)$, containing a probe string and
+a colour. Use the following checks.
+\begin{itemize}
+\item The last register at each base equals its own
+public probes and colour for this word.
+\item For $d<e$ the register at a vertex of type
+$i_d$ equals the register for $(w,d+1)$ at its
+required neighbour of type $i_{d+1}$.
+\item A marked base gives a passing bitmap for the
+Boolean test. For every claimed fixed point require
+the probes in the first register to equal its own.
+For every claimed movement require the first register
+colour to differ from its own.
+\end{itemize}
+The second check is applied even on paths from unmarked
+bases. In the honest graph choose a proper vertex colouring
+with three colours for the graph on the bases whose
+edges join distinct points $v,w(v)$, separately for
+each word $w$. Such a colouring exists on each
+cycle. Copy the registers backwards along the indicated
+walks. For every public word all true acceptances can
+be marked, with labels independent of the probes.
+
+We specify how to make these checks local in the precise
+sense of Section~\ref{sec:bit-data}. A left \emph{core}
+consists of its label, type and the finite fields just
+listed. A right record contains its colour and, for each
+of its two ports, a left core and the number of the
+connecting left port. A left record contains its core
+and, for each of its ten ports, a right record and the
+number of the connecting right port. Pad to fixed lengths.
+At a left site check the counts, its own core, the
+return port and core in its ten listed records and
+all prescribed register comparisons using the opposite
+cores. At an incidence require the left and right
+records it reports to match at its two stated ports,
+in both directions. These are finite tests on a single
+letter. In particular the core does not contain a
+nested list of records. The resulting alphabet supports
+every public letter by the honest construction, even
+if there are no acceptances.
+
+\subsection{Recovery on balls of bounded radius}
+\label{sec:bit-balls}
+
+Use the fixed partition, labels and incidences from
+Proposition~\ref{prop:bit-channel}. We give the detail
+that permits the ports to be chosen \emph{after} the
+public word. Denote the fixed left marks by $A^*$.
+We claim that
+\begin{equation}\label{eq:bit-sound}
+                    \sum_v A_v^*\le n\omega/80+O(E).
+\end{equation}
+
+Use the bipartite multigraph of the fixed maps, with
+the incidences as edges. Its maximum degree is bounded
+by an effective constant. Omit the $O(E)$ unassigned
+incidences. Fix a radius $r_0$ greater than
+$6\max_w |w|+12$, where length counts generator
+letters. Let $M$ bound the number of vertices and
+incident edges in a ball of that radius.
+Take $\epsilon<1/(16M)$. Except at $O_\epsilon(E)$
+vertices the degrees are correct and port bijectivity
+has probability at least $1-\epsilon$. Except at
+$O_\epsilon(E)$ vertices or edges, the other errors
+of the proposition, including copies, roles and
+labels, have probability at most $\epsilon$ per
+item, by summing their probabilities. Call all these
+exceptions bad. Delete as possible centres every
+vertex within distance $r_0$ of a bad item. The
+number deleted is $O(E)$, with a constant depending
+on the original Boolean test. At each remaining centre
+the event of all the stated agreements throughout
+the ball, including port bijectivity, has probability
+at least $3/4$ by the union bound. We do not require
+these events to occur simultaneously.
+
+Here is the deterministic graph obtained from this
+information. Interpret all degree-two right vertices
+as edges with their fixed colours. At a left vertex
+with ten such incidences use half the red count as
+its type if integral and in range. Otherwise leave
+the type undefined. Wherever a ball has the above
+agreements, every interior reported type equals
+this fixed type. Indeed the ports on both sides are
+used exactly once, the copied records agree and the
+right labels are fixed. Thus at every left vertex
+whose radius-four neighbourhood is free of bad items
+the degree and type rules hold, as does the rule
+on the fixed mark. Only positive probability of the
+local agreements is needed for this conclusion.
+
+Let $B$ be the set of all fixed bases. Each of the
+four other types has cardinality $|B|+O(E)$. To see
+this, keep a required transition between two types
+only if it is unique at each end, in both directions.
+This gives a partial bijection and misses only $O(E)$
+vertices of either type, as is seen outside the
+radius-eight neighbourhoods of bad items. Use the
+four base transitions. Since only $O(E)$ vertices
+lack a type and the left count is $n/16+O(E)$,
+\[
+                          |B|=n/80+O(E).
+\]
+Compose the three partial bijections for each
+generator and extend the resulting partial injection
+arbitrarily to a permutation of $B$. The inverse
+walks are retained as well. Every queried walk from
+a remaining base centre lies in the interior of
+its ball and agrees with the completed permutations.
+
+If $B$ is empty the desired bound already follows.
+Otherwise take a remaining marked base centre $v$
+at which the Boolean test on this action is false.
+On its agreement event the registers give the true
+terminal probes and colours. A false movement claim
+is impossible, so at least one moved word must have
+equal probes at $v$ and $w(v)$. Under uniform public
+letters this last event, unioned over the moved words,
+has probability at most $1/8$. Under the actual law
+it has probability at least $3/4$. It involves only
+public letters at
+\[
+                       \{v\}\cup\{w(v):w\text{ queried}\}.
+\]
+The entropy deficit on this set is at least $1/4$
+by Pinsker. The sets have overlap at most $k+1$
+by the permutation property, so the sum of their
+deficits is at most $(k+1)d_G$. This follows by
+expanding each in a fixed order with more conditioning
+in the full word. Thus there are $O(E)$ such false
+centres. All other marks, apart from $O(E)$ deletions,
+are true acceptances on the action, at most
+$|B|\omega$. This proves \eqref{eq:bit-sound}.
+
+\subsection{Support and attainment}\label{sec:bit-price}
+
+\begin{proof}[Proof of Theorem~\ref{thm:four}]
+We prove the slightly stronger assertion with $s\ge s_0$,
+for any given rational $s_0\in(0,1]$, allowing $m$
+to depend on $s_0$. On $[1/4,3/4]$ we have
+$|h''|\le8$. On the segment from $p$ to $p+\lambda$
+the endpoint values of $h$ are equal. Interpolation
+therefore gives
+\[
+ F(p+\lambda q)\le F(p)+\lambda q+4\lambda^2 q(1-q)
+                          \qquad(0\le q\le1).
+\]
+We have $q_v(1-q_v)\le |q_v-A_v^*|$. Thus
+\eqref{eq:bit-mark} and \eqref{eq:bit-sound} imply
+\begin{equation}\label{eq:bit-price}
+     sH(V)+I_2\le n(s+R)-sd-\Delta+C_1\lambda E
+\end{equation}
+for an effective constant $C_1$ independent of $m$.
+Choose $m$ large enough that $C_1\lambda<s_0/2$.
+The error in \eqref{eq:bit-price} is then absorbed with
+at least $s_0 E/2$ to spare. The choice is effective
+even with very loose bounds. In particular the copy
+count in Section~\ref{sec:assign} can be chosen once
+for all tests. The number of keys depends only on the
+records and every use of a neighbourhood bound or
+probability threshold precedes the choice of $m$.
+
+Apply Fano's inequality at each intended receiver
+under independent uniform messages and fixed encoders,
+as in \cite[Proposition 1.1]{capacity}. The bound
+holds for arbitrary lengths and independent input
+words, so this gives all the claimed converses.
+Conversely take any finite action of accepting fraction
+$\gamma$. The honest schedule has $\theta=\gamma/80$.
+Apply \eqref{eq:bit-honest} and then take the supremum
+to prove the support and edge assertions.
+
+At a finite information optimum the strict margin
+gives $d=\Delta=0$. All errors in \eqref{eq:bit-mark}
+and \eqref{eq:bit-sound} vanish. The number of marked
+bases must be $n\omega/80$ and $|B|=n/80$, so the
+completed action attains the value. Conversely a finite
+maximizing action gives information attainment by
+Proposition~\ref{prop:bit-channel}.
+
+If a perfect book attains the optimum, its uniform
+message law attains the information bound, hence the
+first book has size $2^n$, $\omega$ is rational and
+the second book has size $2^{nR}$. Write $b=m/2-1$.
+We have
+\[
+              2^{m h(p)}=\frac{m^m}{b^b(m-b)^{m-b}}.
+\]
+Raise $2^{nR}$ to a positive integral power clearing
+the rational exponents and making the exponent of
+$2^{h(p)}$ a multiple of $m$. Its reduced denominator
+still has an odd factor since $m$ is a power of two
+and $b,m-b$ are odd and greater than one. This is
+impossible for an integer.
+\end{proof}
+
+\subsection{Sharp visible alphabet and largest fibre}
+\label{sec:bit-sharp}
+
+By \cite[Theorem 9.2]{capacity} the Boolean values
+are exactly the left computably enumerable reals in
+$[0,1]$, uniformly on any given closed rational
+subinterval of $(0,1)$. Thus in this fixed first
+alphabet the sum and the second rate at the first
+ceiling each realize every such value up to the
+computable affine change in \eqref{eq:bit-value}.
+In particular every computably enumerable Turing
+degree occurs. With constant first output the first
+rate vanishes and the other rate is a computable
+individual ceiling. Indeed one can fix the first
+input schedule and optimize conditional single-letter
+output entropies, with conditional type packing for
+zero error. Equivalently, fix a first word of at most
+the average error, then use conditional subadditivity
+for the converse. Hence two visible letters are necessary.
+
+For vanishing average error there is also a sharp
+boundary in maximum fibre size. If the first observation
+is injective, the support for $s\ge1$ is computable
+even with many second receivers. To see this write
+$X,Y$ for the two input words and $O_j$ for any
+second output. Then
+\[
+ sH(X)+I(Y;O_j)
+      =(s-1)H(X)+H(O_j)+H(X\mid O_j,Y).
+\]
+Indeed $H(O_j\mid Y)=H(X\mid Y)-H(X\mid O_j,Y)$
+by determinism, and $H(X\mid Y)=H(X)$ by independence.
+Receiver $j$ need not observe $X$.
+All terms on the right are subadditive across sites.
+Consequently take the convex hull of the vectors of
+single-use values on the left, indexed by $j$, for all
+independent letter laws. Maximize the minimum component
+over this hull. This upper bound is attained in closure
+by fixed time proportions of the product laws and
+ordinary coding over repeated blocks. The compact
+finite-dimensional optimization is uniformly computable
+at computable prices by entropy continuity and grids,
+with at most one more component law than the number
+of receivers by Carath\'eodory's theorem. This proves
+necessity of maximum fibre size at least two for a
+noncomputable average-error sum. Theorem~\ref{thm:four}
+attains that bound simultaneously with the minimum
+visible alphabet. It leaves open three first letters
+with one singleton fibre, and one receiver per message
+under these alphabet bounds.

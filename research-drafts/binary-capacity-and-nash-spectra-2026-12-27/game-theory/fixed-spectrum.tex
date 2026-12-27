@@ -1,0 +1,872 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor}
+\usepackage[colorlinks=true,allcolors=teal!65!black]{hyperref}
+\hypersetup{pdftitle={Nash selection within a fixed family of colored public arrays},pdfauthor={Jason Gray and Nick Etz}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\X}{2^{\mathbb N}}
+\newcommand{\M}{\mathrm M}
+\newcommand{\D}{\mathcal D}
+\newcommand{\T}{\mathsf T}
+\newcommand{\C}{\mathsf C}
+\newcommand{\NS}{\mathsf N}
+\newcommand{\Loc}{\mathsf L}
+\newcommand{\co}{\operatorname{conv}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\pa}{\mathcal U}
+\newcommand{\NE}{\operatorname{NE}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\aff}{\operatorname{aff}}
+\newcommand{\Q}{\mathbb Q}
+\setlength{\emergencystretch}{2em}
+\newcommand{\spec}{\operatorname{Spec}}
+\newcommand{\dg}{\operatorname{deg}_{\M}}
+\newcommand{\cA}{\mathcal A}
+\title{Nash selection within a fixed family\\of colored public arrays}
+\author{Jason Gray and Nick Etz}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give an exact spectrum test for each realizable family of convexified
+colored arrays of a rational two-team game. Using the smaller game
+determined by the family, finite support inequalities define a
+compatibility relation on two independently constructed lists of
+path problems. The labels of its edges give the spectrum. We eliminate
+the column randomization and express the spectrum as a union of
+products. The smaller game attains the greatest pair. Independence
+can fail. For each ordinary effectively closed degree $\mathbf r$
+we construct a family with exactly the ordered pairs
+$\mathbf c\le_{\M}\mathbf t\le_{\M}\mathbf r$, where $\mathbf t$
+ranges over degrees of Cantor classes effectively closed relative
+to the halting set and $\mathbf c$ over ordinary effectively closed
+degrees. Every implementation of this family has only the zero Nash
+report in both models.
+\end{abstract}
+
+\section{The question}\label{sec:question}
+Fix all public array sets $\cA$ of one game as in \cite{colored}.
+Each player chooses a point of a compact convex body in a rational
+finite-dimensional affine space. The four bodies on each side are
+nested in the order $\Loc,\T,\C,\NS$ (local, tensor closure, commuting,
+nonsignalling) and have common affine hull. The endpoints are rational
+polytopes. Tensor bodies are lower, with a computably enumerable dense
+set of rational points. Commuting bodies are upper, with effectively
+open complement in a rational box. The utilities form a rational
+separately affine report. We identify strategies with equal reports
+against every opponent. These are the geometric hypotheses of
+\cite[Theorem 1.1]{strategic}. The finite Bell interpretation uses
+the four-region theorem there.
+
+Each position of each list has its own color. The public set is
+the convex hull of the complete arrays, with the same entry used
+in every cell in which it occurs. Keeping raw sets would fix both
+degrees by rational colored isomorphism \cite[Theorem 2.2]{strategic}.
+At a homogeneous middle color $c$ take the mass problem of all fast
+Cauchy names of reduced Nash profiles against all deviations of that
+color. We study
+\[
+ \spec(\cA)=\{(\dg\NE_\T,\dg\NE_\C):\text{the public family is }\cA\}.
+\]
+Here $P\le_{\M} Q$ means that a single ordinary functional takes every
+solution of $Q$ to a solution of $P$. We do not ask for underlying
+operator realizations.
+
+Theorem~\ref{th:test} gives an all-level classification. It involves
+integer indices, finite lists of rational vectors, support maxima on
+the fixed bodies and comparison of binary trees. It requires no
+search over utility functions, no comparison of public families of
+unknown games and no equilibrium-selection oracle. It need not give
+a finite stopping rule. Theorem~\ref{th:rect} gives a geometric
+version by products of single-color spectra.
+
+\section{The fixed part of every implementation}\label{sec:fixed}
+Write $G$ for the smaller game of the extreme grid in
+\cite[Lemma 2.1]{colored}, with bodies $G_i^c$ and report $F$.
+Use rational coordinates on its affine hulls of dimensions $m,n$.
+Write $B_j$ for the bilinear part of $F_j$, $j=1,2$.
+We assume $\cA$ realizable. The choice of coordinates for $G$ is
+nonuniform.
+
+\begin{lemma}[Rational splitting]\label{lem:split}
+The smaller game is an admissible realization, unique up to rational
+colored affine isomorphism among the grid constructions. For every
+reduced implementation $H$ there are rational affine maps $b_i,p_i$
+with $p_i b_i=1$, preserving colors in the respective directions
+$G\to H$ and $H\to G$. For all points,
+\begin{equation}\label{eq:split}
+ U_H(b_1x,v)=F(x,p_2v),\qquad U_H(u,b_2y)=F(p_1u,y).
+\end{equation}
+On any finite lists of $H$ there are jointly distributed points of
+$G$ in the prescribed colors with means $p_i$ of the entries and
+expected array the given array of $H$.
+\end{lemma}
+\begin{proof}
+We detail the arithmetic in the grid argument. Concatenate a countable
+dense sample of the extreme arrays at each pattern, taking an extreme
+completion fixing the preceding prefix and the new block. This face
+is nonempty since both blocks are raw and use disjoint positions.
+Realize the whole grid by compactness, close the convex hull in each
+color including smaller colors, and reduce. This is $G$. It retains
+the public sets because the selected blocks generate them.
+
+By the normalization in \cite[Lemma 2.1]{colored}, in any $H$ an
+instance of this grid gives a copy $bG$. Indeed append the desired
+finite lists and dense lists of all colors to that grid in $H$.
+Compactness of laws on the product of the corresponding $G$ bodies
+gives a simulation since every finite expected table is available.
+Extreme prefixes are constant almost surely. Their realizations in
+$G$ differ by colored automorphisms, by the payoff-distance argument
+of that lemma. Normalize by the inverse automorphism so that the
+grid is fixed. Means are then determined by probing against the
+opposite grid. Those probes are affine and separate, so finitely
+many suffice. They determine the same affine maps $p_i$ for all
+appended lists. On the grid hulls \eqref{eq:split} follows by
+affine extension. Separation makes the restrictions of $p_i$ there
+injective, with inverses $b_i$.
+
+The outer bodies of $G$ are projections of polytopes. Each vertex
+$v$ lifts to a vertex of $H$. In a convex decomposition of $b_i v$
+into vertices, every positive contributor has mean image $v$ and
+hence deterministic image $v$ by extremality. It gives the same
+reports as $b_i v$ against every opponent. Separation proves the
+assertion. Thus $bG$ has rational outer vertices and rational report.
+Work in rational coordinates on one such copy. In every implementation
+the lifted vertices are rational, making $b_i$ rational. Opposite
+embedded vertices in \eqref{eq:split} give a full-rank rational
+system for $p_i$, so it too is rational. Each $G_i^c=p_i H_i^c$
+has the required presentation. Rational images preserve lower
+enumeration and upper images are upper by compact projection.
+The common span follows from the local span. Two grid constructions
+give affine surjections in both directions, hence equal dimensions
+and inverse splittings up to isomorphism.
+\end{proof}
+
+In particular $\cA$ always has a greatest pair, the two degrees of
+$G$ itself. Equation~\eqref{eq:split} lifts profiles computably.
+This bound can be sharper than one from the computational complexity
+of the public data alone.
+
+\section{A countable test using only the fixed game}\label{sec:test}
+\subsection{Rational probes and forbidden lists}
+Choose $k\ge0$ and a rational linear subspace $V\subseteq\R^k\oplus\R^k$
+whose two projections together span $\R^k$. For $k=0$ use the zero
+space. In $E_1=\R^m\times V$, $E_2=\R^n\times\R^k$ use probes
+$a=(x,s_1,s_2)$ and $b=(y,t)$. Assign the two numbers
+\begin{equation}\label{eq:rule}
+        f_j(a,b)=F_j(x,y)+s_j\cdot t\quad (j=1,2).
+\end{equation}
+Use fixed rational bases and maximum norms in coordinates. Call
+$(x,0)$ or $(y,0)$ a zero lift.
+
+For lists $a_i=(x_i,s_{i1},s_{i2})$ of colors $c_i$ and
+$b_l=(y_l,t_l)$ of colors $d_l$, impose the following inequalities
+for all rational coefficient lists of the indicated dimensions:
+\begin{align}
+ &\sum_i\alpha_i\cdot x_i+\sum_l\beta_l\cdot y_l+
+       \sum_{i,l,j}\lambda_{ilj}f_j(a_i,b_l) \label{eq:test}\\
+ &\qquad\le
+ \max_{\substack{X_i\in G_1^{c_i}\\Y_l\in G_2^{d_l}}}
+ \left(\sum_i\alpha_i\cdot X_i+\sum_l\beta_l\cdot Y_l+
+           \sum_{i,l,j}\lambda_{ilj}F_j(X_i,Y_l)\right).\nonumber
+\end{align}
+The right sides are fixed once and for all by $G$. Empty lists on
+one side are allowed. A finite list is forbidden when any test fails.
+By finite-dimensional separation, passing is equivalent to one law
+on the indicated product with the stated means and given expected
+array. Equivalently its centered moments solve
+\[
+ \E B_j(X_i-x_i,Y_l-y_l)=s_{ij}\cdot t_l .
+\]
+All pairs must use the same law. Repeated probes may use the same
+variable throughout. Retain the occurrence with the smallest color
+and copy its variable to the others, which have identical requested
+means and expected entries. Call a family of marked probes
+compatible if it contains no forbidden finite list.
+
+Compatibility passes to closed convex hulls within colors and to
+copying points to larger colors. For a finite combination take one
+law on all contributing points and use the same convex weights on
+the simulated variables. Products between the sides expand by
+separate affinity. Limits use closedness of \eqref{eq:test}. All
+zero lifts of the fixed bodies may be added freely by deterministic
+simulation. Thus rational dense lists suffice.
+
+\subsection{Two independent lists}
+Choose common endpoint lists of finitely many rational probes on
+each side, with hulls $L_i,N_i$ of full dimension in $E_i$, satisfying
+\[
+ L_i\subseteq N_i,\quad (G_i^\Loc,0)\subseteq L_i,\quad
+ (G_i^\NS,0)\subseteq N_i .
+\]
+Require compatibility of the marked endpoint lists. Call
+$(k,V,L_1,L_2,N_1,N_2)$ the frame. Only vertices are needed
+in the endpoint lists. The following two lists use the same frame.
+\begin{itemize}
+\item A tensor entry consists on each side of a program enumerating
+rational probes in $N_i$. Put $K_i$ equal to the closed convex hull
+of these and $L_i$. Require $(G_i^\T,0)\subseteq K_i$. The tests
+use the enumerated probes and local vertices marked $\T$.
+\item A commuting entry consists on each side of a program enumerating
+closed rational halfspaces. Intersect them with $N_i$ to form $C_i$.
+Require $L_i\cup(G_i^\C,0)\subseteq C_i$. The tests use all rational
+probes in $N_i$ satisfying every enumerated inequality, marked $\C$.
+\end{itemize}
+Each entry must pass \eqref{eq:test} with the endpoints and its
+own probes alone. The commuting test quantifies over rational probes,
+with no enumeration promise for those passing. They are dense in
+$C_i$ since $L_i$ is full dimensional. Every upper compact convex set
+in $N_i$ has the indicated presentation. Enumerate strict rational
+bounds on its support in rational directions by finite covers, and
+intersect their closed halfspaces. The zero-lift inclusions can
+likewise be tested on supports in rational directions. The lower
+and upper presentations allow support approximation at every
+precision relative to $J=0'$ by the grid argument of
+\cite[Section 2]{colored}.
+
+\paragraph{Labels without selecting equilibria.}
+For either entry let $D_i$ be its middle hull or intersection and
+$h_i$ its support function. Write $g_1(b)$ for the linear part of
+$f_1(\,\cdot\,,b)$ and $g_2(a)$ for the linear part of
+$f_2(a,\,\cdot\,)$ in the fixed coordinates. Use the nonnegative test
+\begin{align}
+ R(a,b)=\max\{&\dist(a,D_1),\dist(b,D_2),\label{eq:label}\\
+ &h_1(g_1(b))-g_1(b)\cdot a,\
+   h_2(g_2(a))-g_2(a)\cdot b\}.\nonumber
+\end{align}
+The label is the Medvedev degree of the binary paths coding zeros.
+In a rational enclosing box use dyadic grids of mesh $\le2^{-r-5}$
+in blocks of fixed length at level $r$. Reject invalid codes,
+successive distances greater than $2^{-r-2}$ and prefixes certifying
+a positive value in the limit. Use the tail bound $2^{-r-1}$ and
+a computable Lipschitz bound from \eqref{eq:rule} and the box.
+The exclusions give a $\Pi^0_1(J)$ class. A path computes a point
+name, and a point name computes a path by choosing grid points
+strictly within $2^{-r-3}$. Neither conversion uses $J$.
+
+A prescribed label given by a $\Pi^0_1(J)$ class can be compared
+using only indices and finite levels. For each direction require
+an ordinary machine such that for every $r$ some level $s\ge r$
+suffices on all surviving source prefixes of length $s$ at stage $s$
+to produce $r$ bits within $s$ steps, using only that prefix,
+avoiding every target exclusion of length at most $r$ seen by stage
+$r$. Necessity follows by compactness and elimination of dead prefixes.
+Sufficiency follows by following any source path and increasing $r$.
+The stage enumerations use $J$ but the machine tested does not.
+Thus the criterion for given class indices is arithmetical relative
+to the fixed presentations.
+
+\subsection{Edges and the exact answer}
+Join two entries of the same frame if both conditions hold.
+\begin{enumerate}
+\item Every enumerated tensor probe satisfies each commuting
+halfspace on its side.
+\item No finite list from the two entries and the endpoint vertices
+violates \eqref{eq:test}. It suffices here to test lists using both
+middle colors.
+\end{enumerate}
+Failure of the first gives a rational separating halfspace. Failure
+of the second gives a finite separating price. Membership of the
+commuting probes in such a certificate still has the stated universal
+quantifier.
+
+\begin{theorem}[Fixed-family spectrum]\label{th:test}
+The spectrum of $\cA$ consists exactly of the ordered pairs of
+labels on edges of the preceding countable graph over all frames.
+Deleting isolated vertices gives its coordinate spectra.
+Independence holds precisely when every tensor label and commuting
+label remaining after deletion have representatives on a common
+edge. Dimension bounds can be imposed directly on $m+\dim V$ and
+$n+k$.
+\end{theorem}
+\begin{proof}
+Take any implementation. Split its affine spaces by Lemma~\ref{lem:split}
+as zero lifts plus the kernels of the linear projections. These are
+rational splittings. Equation~\eqref{eq:split} kills all cross terms
+involving one kernel and one lifted point. Thus the residual report
+is a pair of rational bilinear forms on the two kernels. Choose a
+rational basis on the column kernel of dimension $k$. Send a row
+kernel vector to the pair of its coefficient vectors in those forms.
+This map is injective by reduction. Its rational image is $V$ and
+the two projections span jointly by column reduction. This gives
+\eqref{eq:rule} with a rational inverse on the chosen coordinates.
+
+Take the actual endpoint vertices, the lower enumeration and the
+upper halfspace presentation. Lemma~\ref{lem:split} provides
+\eqref{eq:test} on every finite list. Nesting gives the first edge
+condition. Both labels are correct since \eqref{eq:label} vanishes
+precisely at feasible simultaneous best replies, and rational
+coordinate changes preserve all name degrees.
+
+Conversely use the endpoint polytopes and two middle bodies specified
+by an edge with \eqref{eq:rule}. The first condition gives nesting.
+By closed convex extension the second simulates every colored list
+in $G$. Zero lifts give the reverse inclusion. Testing against them
+first separates the mean coordinates. The full spans and the
+definition of $V$ then separate the residual coordinates. Thus
+this is a reduced admissible implementation, with precisely the
+asserted degrees by the two zero tests.
+\end{proof}
+
+The pair is excluded only if every matching of its labels fails.
+A failure for particular representatives need not obstruct their
+degrees. An immediate rigidity case is $B_1=B_2=0$. The moment
+equations and full spans force $k=0$ and both middle bodies are
+fixed. More generally, if the two utilities have a strictly positive
+weighted sum constant on the whole product, the spectrum is a
+singleton. Indeed the two residual gains over the means sum to
+zero with those weights. At Nash each gain is nonnegative by
+deviation to the lifted mean. Both vanish, so the computable
+projection gives a Nash profile of $G$ in each color.
+
+\section{One-sided laws and products}\label{sec:rect}
+In a fixed frame take a countable family of marked rational row
+probes $a_i=(x_i,s_{i1},s_{i2})$ including the endpoint lists.
+Consider a law $\mu$ of row variables $X_i\in G_1^{c_i}$ with means
+$x_i$. For each color $d$ define $W^d(\mu)\subseteq N_2$ by all the
+inequalities
+\begin{equation}\label{eq:law}
+ \beta\cdot y+\sum_{i,j}\lambda_{ij} f_j(a_i,b)
+ \le \int\max_{Y\in G_2^d}
+ \left(\beta\cdot Y+\sum_{i,j}\lambda_{ij} F_j(X_i,Y)\right)\,d\mu,
+ \qquad b=(y,t).
+\end{equation}
+Use rational $\beta$ and finitely supported rational $\lambda$.
+These bodies are closed, convex and nested. They contain the
+corresponding zero lifts.
+
+\begin{lemma}\label{lem:law}
+A countable set of marked column probes is compatible with the
+rows exactly when one row law admits each column separately
+in its $W^d(\mu)$.
+\end{lemma}
+\begin{proof}
+A joint law exists from finite compatibility by compactness on
+the countable product. Its row marginal gives the inequalities.
+Conversely fix one column. Among couplings of $\mu$ with one
+$G_2^d$ point the vector of its mean and all expected reports
+against the rows ranges over a compact convex set in the countable
+product. Its support at every finite price equals the displayed
+integral. The upper bound is pointwise. For the lower bound take
+a fine finite net of $G_2^d$, choose the first maximizer on the
+net measurably, and pass to the limit. Separation in finite
+projections proves existence of the desired coupling. Take the
+conditional mean of that column given the row sequence. It lies
+in its closed convex body and preserves all these moments by
+affinity. Doing this for every column gives a common simulation
+on the row probability space.
+\end{proof}
+
+Take closed row hulls $R^d$ generated by probes of colors at most
+$d$. Require $R^\Loc=L_1$, $R^\NS=N_1$, all row zero lifts in
+their respective hulls, $L_2\subseteq W^\Loc$ and $N_2\subseteq W^\NS$.
+Write $M_1^d=R^d$, $M_2^d=W^d$. Take closed convex cuts
+$L_i\subseteq Z_i\subseteq N_i$. Define $\mathcal L$ to be the
+set of labels from the lower descriptions with the required zero
+lifts satisfying $K_i\subseteq M_i^\T\cap Z_i$.
+Independently let $\mathcal U$ be the set of labels from upper
+descriptions with the required zero lifts satisfying
+$Z_i\subseteq C_i\subseteq M_i^\C$. All descriptions retain endpoint inclusions as in Section~\ref{sec:test}. The cuts and law need no
+effectiveness assumption.
+
+\begin{theorem}[Union of products]\label{th:rect}
+For every realizable family,
+\[
+         \boxed{\displaystyle
+         \spec(\cA)=\bigcup_{\text{frames, row lists, laws and cuts}}
+                   \mathcal L\times\mathcal U .}
+\]
+Once the row law and a separating cut are fixed, all choices within
+their respective bounds are independent.
+\end{theorem}
+\begin{proof}
+Lemma~\ref{lem:law} and convex extension give joint simulation for
+any such choices. The cut gives inclusion. Conversely use the row
+lists of an edge, a law supplied by the lemma and $Z_i=K_i$.
+Their hulls and column bounds contain both entries.
+\end{proof}
+
+The cut enforces nesting. The integral in \eqref{eq:law} records
+the price of reusing the same row choices against all columns.
+Maximizing it separately over laws for each column would lose
+this restriction.
+
+\subsection{A mixed inequality invisible to the two separate tests}
+The second edge test is essential even when inclusion holds and
+the endpoints agree. Take $F=(xy,xy)$ with symmetric intervals of
+radii $1/2,1,2,5$ in color order on both sides. This is already
+the smaller game. In any embedded smaller copy the two-by-two
+array made with opposite endpoints at a fixed color must be
+simulated. Each entry saturates one of the two scalar bounds,
+so each draw contains both endpoints on either side in that color.
+
+Use $k=2$, $V=\{(s,s):s\in\R^2\}$. Take zero-mean row vectors
+$u_1=(1,0),u_2=(0,2)$ and column vectors
+$v_1=(1,1/2),v_2=(2,-2)$. Their dot-product matrix is
+\[
+                    \begin{pmatrix}1&2\\1&-4\end{pmatrix}.
+\]
+In every color include its zero lifts. Add both extra vectors on
+each side scaled by $1/10$ locally, add the first unscaled to
+the local extras in tensor play, and include both unscaled in
+commuting and outer play. Take convex hulls. These rational lists
+are nested and give full spans.
+
+For the tensor test with both endpoints let $A,B$ be independent
+fair signs. Simulate the unscaled rows by $(A,A+2B)$ and columns
+by $(A,2A-3B)$. Use the same scaling on the local copies. This
+fits the outer bound five, the local bound $1/2$ and the tensor
+bound one on the first vectors. For the commuting test with both
+endpoints instead use rows $(-A+B,2A)$ and columns
+$(A/2+3B/2,-2A)$. Every unscaled image has magnitude at most two.
+Both laws give exactly the required matrix. Use deterministic
+images on the zero lifts.
+
+Mark the first row and column tensor and the second ones commuting.
+Dividing each entry by the product of its two radii gives the
+matrix with rows $(1,1)$ and $(1/2,-1)$. Its first three entries
+minus its last sum to $7/2$. The public bound is two since
+$|b_1+b_2|+|b_1-b_2|\le2$ for $b_1,b_2\in[-1,1]$.
+Thus even two valid scalar witnesses with the same endpoints and
+nested strategies can be incompatible. This particular example
+concerns witnesses. The next theorem obstructs degrees across
+\emph{all} witnesses.
+
+\section{An exact obstruction to independence}\label{sec:triangle}
+Write $\D_Z$ for ordinary Medvedev degrees represented by nonempty
+$\Pi^0_1(Z)$ classes in Cantor space. For a fixed degree $\mathbf r$
+let $\downarrow\mathbf r$ mean the degrees below or equal to it.
+The next family allows an arbitrary effectively closed problem at
+the top. Its spectrum has a genuine order constraint.
+
+\begin{theorem}[Ordered spectrum]\label{th:order}
+For each $\mathbf r\in\D_\varnothing$ there is a single public family
+$\cA_{\mathbf r}$ with
+\begin{equation}\label{eq:order}
+ \boxed{\displaystyle
+ \spec(\cA_{\mathbf r})=
+ \{(\mathbf t,\mathbf c)\in\D_J\times\D_\varnothing:
+           \mathbf c\le_{\M}\mathbf t\le_{\M}\mathbf r\}.}
+\end{equation}
+Every pair on the right is attained in dimensions $11,11$ with
+the same rational utilities and fixed endpoint polytopes.
+In \emph{every} implementation of this family both middle games have
+the single Nash report $(0,0)$. Both coordinate maxima are $\mathbf r$. If $\mathbf r$ is
+noncomputable the two coordinate spectra do not multiply.
+\end{theorem}
+
+For example $(\mathbf 0,\mathbf 0)$, $(\mathbf r,\mathbf 0)$ and
+$(\mathbf r,\mathbf r)$ occur but $(\mathbf 0,\mathbf r)$ does
+not when $\mathbf r\ne\mathbf 0$. The restriction holds even for
+competitors with arbitrarily many extra dimensions. We prove it
+by finding a subset of tensor profiles that \emph{must remain Nash}
+and showing that all other profiles can already solve a harder
+problem.
+
+\subsection{A transfer principle}\label{sec:transfer}
+Suppose $E$ is any known reduced realization of a public family and
+$H$ is a competitor. They need not be minimal. Use superscripts for
+the maps in Lemma~\ref{lem:split}. The rational affine maps
+\[
+        \pi=b^E p^H:H\longrightarrow E,\qquad
+        \ell=b^H p^E:E\longrightarrow H
+\]
+preserve colors. On every finite grid of $H$ we have a joint
+simulation in $E$ with means $\pi$, by lifting the smaller game's
+law through $b^E$. For every deviation $x$ of the row in $E$ and
+every column $v$ of $H$,
+\[
+         U_H(\ell_1 x,v)=U_E(x,\pi_2 v)
+\]
+and likewise for columns. Consequently the law of a Nash pair of
+$H$ beats every constant deviation in $E$ in expectation.
+We will use this observation for a particular deviation separately
+in each color. We need no identity $\ell\pi=1$.
+
+There is a useful sufficient condition for a profile to survive an
+enlargement of the deviation sets. Suppose its projected opponents
+lie in faces of the larger bodies of $E$ such that each player's
+current payoff dominates what \emph{any} larger action can earn
+against \emph{any} point of the opposite face. Simulate the profile
+and a proposed deviation together. A random point with mean on
+a supporting face lies in that face almost surely. Thus no deviation
+in $H$ can improve the payoff. For the argument below only exposed
+faces are needed.
+
+\subsection{The reference game}\label{sec:reference}
+Fix a nonempty effectively closed $R\subseteq\X$ of degree $\mathbf r$.
+Set
+\[
+ \iota(q)=\tfrac14+\tfrac12\sum_{j\ge0}2q(j)3^{-j-1},\qquad
+ v(t)=\frac{(1-t^2,2t)}{1+t^2},\qquad
+ d(q)=v(\iota(q)).
+\]
+The inverse on the arc uses $t=v_2/(1+v_1)$ and the rational
+Cantor gaps. Put $\theta=\iota(J)$, a left c.e.\ real of halting
+degree, and $r=3-\theta>2$, right c.e. The real $r$ is distinct
+in notation from the degree $\mathbf r$.
+
+We first build a computably compact convex body $P$ inside the
+Euclidean unit ball of $\R^4$ whose unit vectors are exactly
+\begin{equation}\label{eq:unit}
+         d(q)\otimes u,\qquad q\in R,\quad u\in S^1 .
+\end{equation}
+Here $\otimes$ is just the four coordinates of an outer product.
+Take decreasing computable finite unions $D_n$ of rational closed
+intervals in $[1/4,3/4]$ with intersection $\iota(R)$. Retain
+cylinder intervals consistent with exclusions through stage $n$,
+at depth at least $n$ and all lengths seen so far. The function
+$g(t)=\sum_{n\ge0}2^{-n-5}\dist(t,D_n)$ is computable with known
+modulus and vanishes exactly on $\iota(R)$. Take the convex hull
+of the radius $1/2$ ball and the compact image
+\[
+             (1-g(t))v(t)\otimes u,\quad
+              1/4\le t\le3/4,\quad u\in S^1 .
+\]
+Strict convexity of the unit ball proves \eqref{eq:unit}.
+The two row norms of the $2$-by-$2$ matrix in \eqref{eq:unit}
+are the positive coordinates of $d(q)$, so each unit vector computes
+a path. Conversely a path yields a unit vector with $u=(1,0)$.
+In particular sign randomization in the second factor can remove
+the entire first factor from a mean while preserving inner products.
+
+Use the same bodies on both sides of $E$. A point has coordinates
+\[
+      (p,o,x,z,l,w),\qquad x\in\R^4,\quad s=1-p-o.
+\]
+The body is the convex hull of three faces:
+\[
+ \begin{array}{c|c|c}
+ \text{face}&(p,o)&\text{free coordinates (others zero)}\\ \hline
+ P&(1,0)&x\\
+ S&(0,0)&(z,l)\\
+ O&(0,1)&w .
+ \end{array}
+\]
+Thus $p,s,o$ are their probabilities and all remaining coordinates
+are weighted. Let $D_4=[-1/10,1/10]^4$,
+$D_S=[0,1]\times[1/2,1]$ and $D_O=[-1,-1/2]$.
+For an increasing computable rational approximation $\theta_n$ to
+$\theta$ in $[0,1]$ define
+\[
+   S_\T=\overline{\co}\bigl(D_S\cup
+           \{(\theta_n,2^{-n}):n\ge1\}\bigr).
+\]
+Its only point with $l=0$ is $(\theta,0)$ by compact closure of
+the generators and nonnegativity. The four lists of faces are
+\[
+\begin{array}{c|ccc}
+ &P&S&O\\ \hline
+ \Loc&D_4&D_S&D_O\\
+ \T&P&S_\T&D_O\\
+ \C&P&[0,1]^2&[-1,r]\\
+ \NS&P_*&[0,1]^2&[-1,3].
+\end{array}
+\]
+Here $P_*$ is the rational polytope generated by
+\[
+ \pm4e_i\quad(1\le i\le4),\qquad
+ 4(3e_i+4e_j)/5\quad(1\le i<j\le4).
+\]
+It contains the radius two Euclidean ball by the cross-polytope
+inclusion, and lies in the radius four ball. These bodies are
+nested with full dimension nine. The tensor body
+is lower. In particular a full-dimensional computably compact convex
+body has an enumerable dense family of rational interior points,
+by strict support slack. The commuting body is upper by compact
+projection of the closed convex combination description.
+The payoff to a player facing primed coordinates is
+\begin{equation}\label{eq:pay}
+             x\cdot x'-p-l+w(1-p')-o z'-w' .
+\end{equation}
+Use \eqref{eq:pay} as the basic payoff for each player, with
+the player's own coordinates unprimed. For the row player alone
+subtract the additional term $p(1-p')$. The term $-w'$ normalizes
+the reports and cancels in all deviation gains. The extra row term is essential to
+the uniformity argument below. Reduction follows by comparing
+coefficients on the local span. The opposite report gives $p,z$
+from its own $w',o'$ coefficients. Then the player's own report
+recovers $x,o,w,l$ from the $x',z',p'$ and constant coefficients,
+also with the extra row term. Write $\cA_{\mathbf r}$ for the public family of
+this choice of $E$ (no dependence only on the degree is intended).
+
+\subsection{Necessity in every implementation}\label{sec:force}
+Throughout the two middle models,
+$\|x\|\le p$, $0\le z\le s$, $l\ge0$ and $w\le ro$.
+In tensor play $w\le-o/2$. Temporarily omit the opponent-only
+term $-w'$ in the comparison with the fixed $S$ action $(\theta,0)$.
+That action then earns zero against every opponent. With the same
+omission all tensor payoffs are nonpositive,
+since $x\cdot x'\le pp'$. For a Nash profile of any $H$ the
+simulation and deviation identities of Section~\ref{sec:transfer}
+therefore force both unnormalized payoffs to vanish almost surely.
+Equality excludes $o>0$ and $o'>0$ as follows. A positive $p$
+requires $p'=1$ and conversely, so any positive $p$ or $p'$
+forces a pure $P,P$ pair with identical unit vectors. If both
+$p,p'$ vanish, $w\le-o/2$ and its counterpart exclude all $O$
+mass, and zero loss forces the two special $S$ actions.
+Thus the entire simulation is supported on matched unit pairs
+and special $S,S$ pairs.
+
+In commuting play use the fixed $O$ deviation with $w=r$.
+Its gain against an arbitrary realized pair is bounded below as follows, with a further $p(1-p')$ in the row gain.
+\begin{align}
+ &(r-w)(1-p')-(1-o)z'+p-x\cdot x'+l \label{eq:gain}\\
+ &\quad\ge (r-1)(1-o)(1-p')+(ro-w)(1-p')
+                +p(1-p')+l\ \ge 0 .\nonumber
+\end{align}
+Here $z'\le1-p'$. The gain and its counterpart must vanish
+almost surely. If $p'<1$, the row has $o=1,w=r$, which forces
+the same on the column side. Otherwise the two equalities force
+$p=p'=1$ and identical unit vectors. Only matched unit pairs
+and the two special $O$ actions remain. On every matched pair in
+either color, restoring $-w'$ gives both utilities zero. Hence the
+public family forces the single Nash report in both middle colors.
+
+For $j=\T,\C$ define $A_j(H)$ inside the corresponding profile
+body by the following rational equations:
+\begin{equation}\label{eq:contact}
+          p(\pi_1 a)=p(\pi_2 b)=1,\qquad U_H(a,b)=(0,0).
+\end{equation}
+Every such pair is Nash, even against commuting deviations.
+Indeed in the exposed opponent face $p'=1$ we have $z'=0$ and
+\eqref{eq:pay} is at most zero for every commuting action.
+Section~\ref{sec:transfer} applies. In particular
+$A_\T(H)\subseteq A_\C(H)$ as actual sets of profiles.
+
+
+\paragraph{Why the unit profiles really lift.}
+A general projection $p^E$ need not send an arbitrary equilibrium
+to an equilibrium. The outer polytope above ensures that
+$b^E p^E$ is the identity on the entire $P$ face, on both sides.
+Here is the argument. List all displayed generators $4u_i$ of
+$P_*$ on both sides in the outer color. Every diagonal payoff
+is $15$, the maximum, since even before the extra subtraction
+\[
+  x\cdot x'-p-l+w(1-p')-oz'
+       \le 16pp'-p+3(1-p)(1-p')+(1-p')\le15 .
+\]
+Here $-w'\le 1-p'$ on the outer body. The bilinear bound on the unit square has a unique maximizing
+corner $(1,1)$. Equality forces identical norm-four vectors.
+This public array is a convex combination of raw arrays in
+$b^E G$, since the embedded game has all public sets. Every
+positive component therefore has on the diagonal matching vectors
+$4v_i$ with $\|v_i\|=1$. Subtracting the constant term and
+rescaling shows that the mean Gram matrix of the $v_i$ is the
+Gram matrix of the $u_i$.
+
+Every linear relation among the $u_i$ holds componentwise among
+the $v_i$, by taking the mean squared norm of that relation.
+Hence $v_i=T u_i$ for a linear $T$ in each component. The basis
+vectors and the vectors $(3e_i+4e_j)/5$ imply successively that
+the columns of $T$ have unit norms and pairwise zero products.
+Thus the embedded hull contains an affinely spanning list on
+each $P$ face, using also the negatives of the basis vectors.
+The affine retraction $b^E p^E$ fixes those lists and hence the
+whole affine spans. This is why preserving only the outer scalar
+maximum would have been insufficient.
+
+Consequently any matched unit profile obtained from a path of $R$
+lifts by $\ell$ to \eqref{eq:contact}, since $\pi\ell=b^E p^E$
+and \eqref{eq:split} preserves the report there. Thus both
+$A_j(H)$ are nonempty of degree at most $\mathbf r$.
+The commuting set is effectively closed in a rational box, and the
+tensor set effectively closed relative to $J$, by the respective
+body presentations and the rational equations. The grid coding of
+Section~\ref{sec:test} gives degrees in $\D_\varnothing$ and
+$\D_J$, respectively.
+
+\paragraph{Removing the other equilibria computably.}
+Let $\lambda$ be the common projected $P$ mass at an equilibrium.
+If $\lambda<1$ the tensor identity gives
+$z=(1-\lambda)\theta$ in the projected row, and the commuting
+identity gives $w=(1-\lambda)r$ in its model. Division reveals
+$J$ and hence a path of $R$, since a $J$-oracle decides emptiness
+of a cylinder in any ordinary effectively closed class. The test $\lambda=1$ is not generally computable.
+Merely solving the complementary case by division would give
+a pointwise assertion and would leave a gap in a Medvedev reduction.
+
+\begin{lemma}[Finite set of masses]\label{lem:masses}
+In either middle color of any fixed finite-dimensional implementation
+$H$, the projected $P$ masses at Nash form a finite set.
+\end{lemma}
+\begin{proof}
+Take any finite list of equilibria $(a_i,b_i)$ and simulate their
+entire array in $E$. By the equality conditions above, in each draw
+outside a null set there is a binary indicator $Z_i$ common to both
+members of pair $i$, recording whether they use $P$. Its mean is
+$\lambda_i$. At a cross cell $(i,l)$ the spatial products in the
+two utilities agree. In tensor play both $w,o$ and the loss vanish on these draws. In commuting play the loss and $z$ vanish and the term
+$r(1-Z_i)(1-Z_l)$ is common. Accounting for both opponent-only terms gives
+\[
+ \begin{aligned}
+ \E Z_i Z_l={}&U_{H,1}(a_i,b_l)-U_{H,2}(a_i,b_l)\\
+    &+2\lambda_i-\lambda_l +w(\pi_2 b_l)-w(\pi_1 a_i).
+ \end{aligned}
+\]
+The right side has rank at most $d+1$ for row dimension $d$,
+since every column is affine on the row points, including the
+projected mass and score. The left side is a Gram matrix, so these binary
+functions span at most $d+1$ dimensions in $L^2$. A $k$-dimensional
+span contains at most $2^k$ distinct binary functions in this
+finite list. Indeed take representatives of a basis, discard the
+null sets of failed relations or nonbinary values and choose $k$
+evaluations giving independent rows, which exist by linear
+independence. The binary values there distinguish the functions.
+Hence at most $2^{d+1}$ means occur on every finite list.
+\end{proof}
+
+Fix a rational threshold strictly separating $1$ from all smaller
+masses, nonuniformly for the implementation. On the mass-one
+branch return the original profile. On the other branch division
+as above computes a path of $R$ and hence a profile in $A_j(H)$.
+This proves
+\[
+                    \NE_j(H)\equiv_{\M} A_j(H).
+\]
+The reverse reduction is inclusion. We obtain all the restrictions
+in \eqref{eq:order} because $A_\T(H)\subseteq A_\C(H)$ and the
+two contact problems have the closed descriptions already proved.
+
+\subsection{Realizing every allowed pair}\label{sec:inverse}
+Take nonempty classes $T\in\Pi^0_1(J)$ and $C\in\Pi^0_1$
+representing $\mathbf t,\mathbf c$. Set
+\[
+   D_\T=\{a\oplus b:a\in T,\ b\in C\},\qquad
+   D_\C=\{a\oplus b:a\in\X,\ b\in C\},
+\]
+using bit interleaving. They are nested, of degrees $\mathbf t$
+and $\mathbf c$ because $C\le_\M T$. They are both computable
+as mass problems from $R$, in the sense of ordinary Medvedev
+reductions.
+
+We need nested planar bodies $H_\T,H_\C$ in the unit disk with
+\[
+             H_j\cap S^1=d(D_j).
+\]
+The inside approximation must stay in the commuting body even
+while the enumeration has only partial information about $D_\T$.
+The radial slack in the following construction ensures this.
+
+\begin{lemma}[Nested contacts]\label{lem:contacts}
+For any nested nonempty $\Pi^0_1(J)$ and $\Pi^0_1$ classes as
+above there are such bodies, lower and upper respectively, both
+containing the radius $1/2$ disk. The upper body can be computably
+compact.
+\end{lemma}
+\begin{proof}
+Define $g_C$ by the interval construction of Section~\ref{sec:reference}
+using $D_\C$ in place of $R$. Take $H_\C$ to be the hull of the
+radius $1/2$ disk and $(1-g_C(t))v(t)$ for $1/4\le t\le3/4$.
+This body is computably compact and has precisely the claimed
+unit contacts.
+
+The complement of $D_\T$ is the union of cylinders $[\sigma_j]$
+with valid indices $j$, where validity means $\forall s\,R_0(j,s)$
+for a computable predicate. Indeed list finite enumeration transcripts
+with witnesses for positive halting queries. Negative queries must
+survive every finite stage. Malformed transcripts may be declared
+invalid. For a word $\tau$ of length $n\ge1$ let
+$t_\tau=\iota(\tau 0^\omega)$ and wait for two events:
+\begin{enumerate}
+\item all $j<n$ with $\sigma_j$ a prefix of $\tau$ have a witnessed
+failure of validity,
+\item $g_C(t_\tau)<2^{-n}$.
+\end{enumerate}
+Both are semidecidable. Release the rational point
+$(1-2^{-n})v(t_\tau)$ when both hold. It lies in the upper body
+by the radial segment from zero. Every prefix of every path of
+$D_\T$ is released. For the second event use the $1/16$ Lipschitz
+bound, the Cantor interval length $3^{-n}/2$ and nesting.
+Conversely, any unit limit of released points must come from
+levels tending to infinity and cannot lie in a valid excluded
+cylinder by separation of the Cantor intervals. The closed hull
+of the points and the small disk is lower. Strict convexity gives
+exactly the stated contacts, as taking the convex hull of the
+compact closure adds no new unit vectors.
+\end{proof}
+
+Enlarge the $P$ face on each side by a vector $h\in\R^2$, using
+the hull of the old face with $h=0$ and the new points $x=0$ with
+$h$ in the indicated planar set. These sets are $[-1/10,1/10]^2$,
+$H_\T,H_\C,[-1,1]^2$ in order. Put $h=0$ on the other two faces
+before taking the whole hull. Add $h\cdot h'$ to each utility.
+The chains are nested, have the required rational endpoints and
+one-sided presentations, and the full dimensions are eleven.
+Probing with old actions separates the old coordinates and varying
+the two new coordinates separates the rest.
+
+Fix any $q_0\in R$. Simulate a new $P$ point $h$ by the old vector
+\[
+                       x=\varepsilon\, d(q_0)\otimes h
+\]
+with one shared fair sign for the whole colored array. Old points
+are unchanged. This respects the small local box coordinatewise,
+the two middle bodies by \eqref{eq:unit} and convexity, and the
+outer polytope by its radius two inclusion. The expected spatial
+products have exactly the extra term specified. Take convex
+combinations with the same weights in each list entry. All colored
+public sets agree by simulation and the old zero lifts. The
+possibly noncomputable $q_0$ is used solely to prove a convex-hull
+inclusion. It occurs in no strategy conversion or payoff coefficient.
+
+In the new middle games replace $x$ by $(x,h)$ in the estimates of
+Section~\ref{sec:force}. They apply to the points themselves, so
+equilibria are exactly the matched unit pairs and the corresponding
+special pair. Indeed matched units earn zero and no deviation
+improves against them. Against either special opponent the corresponding special action
+attains the upper bound of zero in its model. A unit vector in the enlarged face lies
+entirely in one summand by strict convexity. The three cases are
+computably distinguishable by the masses and norms, which here
+take values zero or one. The special case yields $J$, the old unit
+case yields $R$, and the new unit case yields $D_j$. Each computes
+$D_j$ since $D_j\le_\M R\le_\M\{J\}$. Conversely a path of $D_j$
+gives the matched new pair. This proves sufficiency and finishes
+Theorem~\ref{th:order}.
+
+\begin{corollary}[One component]\label{cor:component}
+The ordered spectrum \eqref{eq:order} also holds for either fixed
+player's component. The realizing games attain the same degrees
+for both components and the profile simultaneously.
+\end{corollary}
+\begin{proof}
+Project $A_j(H)$ to that player's coordinates. Compact projection
+preserves the corresponding effective closedness, and inclusion is
+preserved. The component determines its own projected mass, which
+equals the partner's mass at equilibrium. The finite threshold
+and division on the smaller-mass branch use only that component.
+Thus its Nash problem is equivalent to its projection of $A_j(H)$.
+In the realizing games either side sees the three cases and decodes
+the corresponding path by the same argument as for profiles.
+\end{proof}
+
+\paragraph{Consequences.}
+The same three structural possibilities now have exact instances.
+The positive weighted constant-sum case is rigid. The universal
+construction of \cite{colored} has a product spectrum. In
+Theorem~\ref{th:order} the protected contacts force an order between
+degrees despite freedom in both coordinates. The general test
+allows other shapes. No claim is made that all failures of
+independence are order constraints.
+
+\paragraph{Acknowledgments.}
+OpenAI Codex assisted with the proofs and writing. Two OpenAI Luna
+readers checked the earlier simulation arguments and subsequent work.
+The companion \path{fixed_spectrum_check.py} tests the separate laws,
+mixed violation, payoff identities, sign simulation, probe ranks
+and finite examples of the indicator formula over the rationals.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{colored} J. Gray and N. Etz, \emph{Independent Nash selection
+in tensor and commuting play}, \path{colored-selection.tex},
+revision \texttt{142381d3b4b1e22f135ee4f247751e2f4aa56d65}.
+\bibitem{strategic} J. Gray and N. Etz, \emph{Recovering a strategic
+game with four correlation models}, \path{four-strategic.tex}.
+\end{thebibliography}
+\end{document}

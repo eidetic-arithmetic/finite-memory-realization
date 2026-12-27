@@ -1,0 +1,730 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.94in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor}
+\usepackage[colorlinks=true,allcolors=teal!65!black]{hyperref}
+\hypersetup{pdftitle={The decision problem for Nash selection spectra},pdfauthor={Jason Gray and Nick Etz}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\X}{2^{\mathbb N}}
+\newcommand{\M}{\mathrm M}
+\newcommand{\D}{\mathcal D}
+\newcommand{\T}{\mathsf T}
+\newcommand{\C}{\mathsf C}
+\newcommand{\NS}{\mathsf N}
+\newcommand{\Loc}{\mathsf L}
+\newcommand{\co}{\operatorname{conv}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\pa}{\mathcal U}
+\newcommand{\NE}{\operatorname{NE}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\aff}{\operatorname{aff}}
+\newcommand{\Q}{\mathbb Q}
+\setlength{\emergencystretch}{2em}
+\newcommand{\spec}{\operatorname{Spec}}
+\newcommand{\dg}{\operatorname{deg}_{\M}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\Si}[1]{\Sigma^0_{#1}}
+\newcommand{\PiC}[1]{\Pi^0_{#1}}
+\newcommand{\cl}{\operatorname{cl}}
+\title{The decision problem for Nash selection spectra}
+\author{Jason Gray and Nick Etz}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+There is no terminating ordinary algorithm for membership in a
+colored public Nash spectrum. The problem is $\Sigma^0_4$-complete,
+even for a single fixed public family with one fixed requested degree,
+when each requested degree is promised attainable separately.
+The bound is also sharp with both requested degrees fixed and the
+family varying. Every proper fixed spectrum is undecidable on the
+full domain of degree indices. We give a terminating test with one
+fourth-jump query and a family of exact spectra with independently
+specified comparable maxima. Recognizing independence is undecidable
+even on the original ordered examples. The reductions use ordinary Turing
+functionals throughout.
+\end{abstract}
+
+\section{Data and results}\label{sec:data}
+Let $J=0'$ and let $\D_Z$ be the ordinary Medvedev degrees of
+nonempty $\PiC{1}(Z)$ classes in Cantor space. Write
+$P\le_\M Q$ when a single ordinary Turing functional takes every
+member of $Q$ to a member of $P$. Write $\dg P$ for its degree and
+$\mathbf 0$ for the degree of a problem with a computable solution.
+Input degrees in $\D_J$ are specified by numerical indices of
+$J$-oracle programs enumerating complement cylinders. The classes
+are promised nonempty. Only the descriptions have this oracle.
+A reduction may use a numerical index as a constant, but may not
+consult $J$ unless it obtains it from its input.
+
+We use the reduced finite-dimensional two-team games of
+\cite{colored,fixed}. Each player has nested compact convex bodies
+for local, tensor closure, commuting and nonsignalling strategies,
+with common rational affine hull. The endpoints are rational
+polytopes. Tensor bodies have a c.e.\ dense set of rational points,
+commuting bodies are effectively closed in rational boxes, and the
+two utilities are rational separately affine. The report consists
+of both utilities and separates points against all opponents.
+Each position in each player's list has its own color. A public
+set is the convex hull of all report tables on those lists, with
+each strategy reused throughout its row or column. A public family
+$\cA$ gives these sets at all finite patterns. Let $\spec(\cA)$
+be the ordered pairs of degrees of choosing tensor and commuting
+Nash profiles, by fast Cauchy names, over all implementations of
+the given family.
+
+A varying family is specified by one admissible geometric
+implementation with the preceding indices, or by a numerical index
+for uniform $J$-computable Hausdorff approximations to its public
+sets, promised realizable. In particular the upper bound below
+does not presume effective recovery of the smaller game. A spectrum
+is \emph{rectangular} if it equals the product of its two coordinate
+projections.
+
+\begin{theorem}[Sharp membership bound]\label{th:main}
+Deciding $(\mathbf t,\mathbf c)\in\spec(\cA)$ is $\Si{4}$-complete
+under computable many-one reductions respecting the promises.
+\begin{enumerate}
+\item The lower bound holds with $\cA$ fixed once and for all,
+$\mathbf c$ fixed, and both input degrees promised to occur
+in their respective projections.
+\item It also holds with both target degrees fixed and $\cA$
+varying through games of fixed dimensions $9,9$ with fixed rational
+utilities, fixed endpoint polytopes and fixed commuting bodies.
+\end{enumerate}
+Every implementation of every family used for hardness has the
+sole middle Nash report $(0,0)$ in both colors. The hardness results
+survive restricting the search to dimensions at most eleven per
+side, and also apply to selection of either player's component.
+\end{theorem}
+
+The upper bound gives a finite procedure with one membership
+query to $0^{(4)}$. The lower bound rules out a terminating
+procedure even with $0^{(3)}$. The fixed-family assertion applies
+regardless of how a particular realization is supplied, since that
+realization can be held constant throughout the reduction.
+For the varying-family assertion we use geometric indices.
+No effective compilation of prescribed bodies to finite Bell tables
+is required or claimed.
+
+\paragraph{Related question.}
+Pallen \cite{pallen} studies index sets for ordinary effectively
+closed classes and fixed Medvedev degrees. The asymmetry here
+is important. A relativization giving $J$ to the reduction as
+well as to the closed-set enumerators would change the mass
+problems. We give the index arguments needed below.
+
+\section{The upper bound as a decision procedure}\label{sec:upper}
+Use the following enumeration of potential realizations.
+Choose dimensions, rational endpoint vertices and rational utility
+coefficients. Full local span, endpoint inclusion and reduction
+are finite rational tests, the last by ranks of affine probes on
+the opposite vertices. Use the closed hull of local vertices and
+enumerated tensor points in the outer polytope, and intersect the
+outer polytope with an enumerated list of rational closed halfspaces
+containing the local vertices. Invalid points and halfspaces can
+be ignored. These programs always describe nonempty bodies whether
+or not they print more entries. Nesting of the two middle bodies
+is the requirement that no enumerated point violate an enumerated
+inequality. Every admissible chain has such a description. For an
+upper body enumerate all rational strict support bounds by compact
+coverage, then intersect their weak versions.
+
+Uniformly in a candidate index both middle bodies have Hausdorff
+names computable in $J$. For the lower hull test which fine open
+grid balls meet rational combinations of the generators. For the
+upper body test which closed grid boxes miss it, using compactness.
+These are halting questions. The same method applies to the input
+implementation, including an upper description by complement boxes.
+Finite products, evaluation on nets and convexification now compute
+each public set to any precision in $J$. Failure of public equality
+is enumerable in $J$ by a positive Hausdorff discrepancy at some
+pattern. The verification of the candidate thus costs at most
+$\PiC{1}(J)$.
+
+For either middle color the equilibrium set in the ambient profile
+box is effectively closed relative to $J$. Its complement is
+recognized by positive distance to feasibility or a strict gain
+in one of the two unilateral maxima, evaluated by finite nets.
+The projections to individual players are also effectively closed
+relative to $J$ by compact projection. These compact sets are
+nonempty by Nash existence on finite nets and a limit of the
+barycenters. Code each by binary blocks naming dyadic grid points
+of mesh $\le 2^{-k-5}$ at level $k$, requiring successive distances
+$\le 2^{-k-2}$ in maximum norm and a limit in the set. The tail
+bound $2^{-k-1}$ allows enumeration of invalid prefixes relative
+to $J$. Conversion in each direction is ordinary: take the limit
+with this tail bound, or choose a grid point strictly within
+$2^{-k-3}$ of the given point. Thus these indices represent the
+required ordinary degrees.
+
+\begin{lemma}\label{lem:finite}
+For two such classes $P,Q$, validity of a specified ordinary
+functional from $Q$ to $P$ is $\PiC{2}(J)$.
+\end{lemma}
+\begin{proof}
+For every $r$ ask for a stage $s\ge r$ at which every length-$s$
+input prefix surviving the first $s$ stages of the source exclusions
+yields $r$ bits within $s$ steps, reading only this prefix, avoiding
+all target exclusions seen by stage $r$ of length at most $r$.
+This finite predicate is decidable in $J$. Necessity follows by
+covering the compact source with finitely many successful computation
+cylinders and covering their complement by finitely many source
+exclusions. Sufficiency follows on each path by increasing $r$.
+\end{proof}
+
+Guess the realization index and four ordinary functionals for the
+two equivalences. Combining all tests gives the normal form
+\begin{equation}\label{eq:upper}
+             \exists w\ \forall r\ \exists s\ B^J(w,r,s),
+\end{equation}
+where $B^J$ is a finite test computable in $J$. For public-name
+inputs the approximations are total by promise, and one can
+include time bounds for their computation in $s$. Formula
+\eqref{eq:upper} is $\Si{3}(J)=\Si{4}$. To decide it, use
+$0^{(3)}$ to decide the inner $\PiC{2}(J)$ test for each $w$,
+search for the first successful $w$ with that oracle, and ask
+$0^{(4)}$ whether this search halts. This is one uniform query.
+A positive answer also permits recovery of witnesses by the search.
+The argument permits dimension bounds by restricting the guesses.
+
+\section{The mixed-oracle index argument}\label{sec:index}
+Write $P\sqcap Q$ for the tagged disjoint union, of Medvedev
+degree the meet of the two degrees.
+\begin{theorem}[Fixed nonzero degree]\label{th:index}
+Fix any nonempty $\PiC{1}(J)$ class $B$ with no computable path.
+For variable nonempty $\PiC{1}(J)$ classes $P$ promised to satisfy
+$P\le_\M B$, deciding $B\le_\M P$ is $\Si{4}$-complete.
+Thus equality to any fixed nonzero degree in $\D_J$ is already
+complete at this level on its own lower cone.
+\end{theorem}
+\begin{proof}
+The upper bound is Lemma~\ref{lem:finite} with an existential
+machine index. For hardness let $S$ be any $\Si{4}$ set. Uniformly
+in the instance $x$ take a $J$-computable schedule of events in
+rows $i$ such that
+\begin{equation}\label{eq:rows}
+       x\in S\quad\Longleftrightarrow\quad
+                  \text{some row has infinitely many events}.
+\end{equation}
+Indeed use $\exists i\,\forall m\,\exists s\,R^J(x,i,m,s)$
+and signal each strict increase in the verified initial segment
+of the universal quantifier, dovetailing rows.
+
+We build a nonempty $\PiC{1}(J)$ class $Y$ on a computable array
+of disjoint infinite binary columns. At every finite stage the
+current class is a product of nonempty clopen conditions on finitely
+many columns, unrestricted elsewhere. Conditions only shrink.
+Use a descending sequence of nonempty clopen sets $B_k$ computable
+in $J$ with intersection $B$, starting with the whole space.
+
+Each row $i$ can write successively on a private column. At an
+event, if it has no current column, assign it a fresh one never
+previously used or reserved, and begin at $k=0$. Increase its
+counter and impose $B_k$ on this column. A retired column keeps
+its current clopen restriction forever. The following actions
+may retire columns.
+
+For each ordinary functional $\Phi_e$ arrange an action on first
+visiting $e$ and again after every event in rows $i\le e$.
+For example at stage $s$ process the scheduled events and then
+visit all $e\le s$ needing attention, coalescing pending requests.
+At such an action search inside the current clopen product
+for a nonempty basic cylinder forcing failure of $\Phi_e$ in
+one of two ways:
+\begin{enumerate}
+\item a finite computation gives nonbinary output or enters an
+excluded cylinder of $B$,
+\item for some requested bit no finite extension of the prefix
+can give that bit of output, meaning it cannot even converge
+at this position.
+\end{enumerate}
+The first test is enumerable in $J$. For the second, existence of
+a convergent extension is an ordinary halting question, decidable
+by $J$. The search terminates. Otherwise, below any cylinder of
+the current product one can effectively extend successively to
+obtain convergence on all bits, lengthening the prefix at every
+step. This gives an ordinary computable input producing an ordinary
+computable member of $B$, impossible. Here the current finite
+clopen description is a constant of that computation. Searching
+only for divergence on one computable input would not suffice,
+since such divergence need not persist on a cylinder.
+
+Reserve every column touched by the finite witness prefix against
+all future writes by rows $i>e$. Retire the active columns of
+such rows if touched, restarting each on a fresh column at its next event. Do not impose the witness prefix itself as
+a new restriction. Rows $i\le e$ may still write on their own
+active columns and invalidate this witness, in which case the
+event schedules a new action. Fresh columns always avoid every
+earlier reservation. Only finitely many columns have been used
+at any finite stage. All restrictions are clopen and imposed by
+a $J$-algorithm, so the limiting class $Y$ is effectively closed
+in $J$ and nonempty by compactness.
+
+If $i$ is the first infinite row, only finitely many actions for
+$e<i$ occur, since all rows up to each such $e$ are finite.
+Eventually row $i$ keeps one column and writes all levels on it.
+Projection on that fixed column is an ordinary reduction giving
+$B\le_\M Y$. Its numerical column index need not be found
+uniformly. If all rows are finite, each $e$ has a last action
+after its final higher-priority event. The columns touched by its
+witness never change again. The product structure ensures that
+the witness cylinder meets $Y$, since restrictions on all other
+columns retain nonempty intersections. Thus $\Phi_e$ fails on
+some member of $Y$ for each $e$.
+
+Finally output $P=B\sqcap Y$. We always have $P\le_\M B$, and
+$B\le_\M P$ holds exactly in the first case. All operations producing
+the complement index of $P$ are uniform in $x$ by compilation,
+so the many-one map itself is ordinary computable.
+\end{proof}
+
+\begin{corollary}[A fixed family with marginal promises]\label{cor:fixed}
+The first hardness assertion of Theorem~\ref{th:main} holds even
+on the slice where the requested commuting degree is the greatest
+one and the only question is whether the tensor degree can accompany it.
+\end{corollary}
+\begin{proof}
+Fix an ordinary effectively closed nonempty class $B$ without a
+computable path, for instance binary diagonal avoidance
+\[
+ Q=\{q\in\X:\varphi_i(i)\downarrow\in\{0,1\}
+                       \ \Longrightarrow\ q(i)\ne\varphi_i(i)\}.
+\]
+Each coordinate forbids at most one bit, and an ordinary computable
+path violates its own condition. Put $\mathbf b=\dg B$ and use
+the family in \cite[Theorem 5.1]{fixed}, whose spectrum is
+\[
+   \{(\mathbf t,\mathbf c)\in\D_J\times\D_\varnothing:
+                    \mathbf c\le_\M\mathbf t\le_\M\mathbf b\}.
+\]
+For $P$ from Theorem~\ref{th:index}, both $(\dg P,\mathbf0)$
+and $(\mathbf b,\mathbf b)$ occur. The pair $(\dg P,\mathbf b)$
+occurs precisely if $B\le_\M P$. All positive instances have
+eleven-dimensional realizations on both sides. The same argument
+uses \cite[Corollary 5.4]{fixed} for either component.
+\end{proof}
+
+\section{Different upper bounds on the two degrees}\label{sec:wedge}
+Let $\mathbf j=\dg\{J\}$. In particular $\mathbf j$ is a member
+of $\D_J$. We need a version of the ordered construction in which
+the two coordinate maxima can differ.
+
+\begin{theorem}[Two maxima]\label{th:wedge}
+Let $\mathbf u\in\D_J$ and $\mathbf v\in\D_\varnothing$ satisfy
+$\mathbf v\le_\M\mathbf u\le_\M\mathbf j$. There is one family
+with exact spectrum
+\[
+ \boxed{\displaystyle
+   \{(\mathbf t,\mathbf c)\in\D_J\times\D_\varnothing:
+     \mathbf c\le_\M\mathbf t,\quad
+     \mathbf t\le_\M\mathbf u,\quad \mathbf c\le_\M\mathbf v\}.}
+\]
+The same statement holds for either component. Every implementation
+has only the zero Nash report in either middle model. A reference
+game has dimensions $9,9$ and realizing games have dimensions
+$11,11$. The reference game indices are computable from class
+indices for the two bounds under the stated promises, without
+indices witnessing the comparisons.
+\end{theorem}
+\begin{proof}
+Let $U,V$ represent $\mathbf u,\mathbf v$ and set
+\[
+ R_\T=\{u\oplus v:u\in U,\ v\in V\},\qquad
+ R_\C=\{w\oplus v:w\in\X,\ v\in V\},
+\]
+where $\oplus$ interleaves bits. These nested classes have the
+required degrees. In the proof of \cite[Theorem 5.1]{fixed}
+replace the common four-dimensional spatial body by two bodies
+$P_\T\subseteq P_\C$ with respective sets of unit vectors
+\begin{equation}\label{eq:unit}
+                 d(q)\otimes z,\qquad q\in R_i,\ z\in S^1
+                       \quad (i=\T,\C).
+\end{equation}
+Here $\iota(q)=1/4+\sum_{k\ge0}q(k)3^{-k-1}$,
+$d(q)=v(\iota(q))$ and $v(t)=(1-t^2,2t)/(1+t^2)$.
+
+For explicit effective presentations take the planar bodies
+$H_\T,H_\C$ of \cite[Lemma 5.3]{fixed} for $R_\T,R_\C$.
+They are nested in the unit disk, lower and computably compact
+respectively, and their unit contacts are $d(R_i)$. Recall how
+the uniformity works. A computable nonnegative function $g$ with
+zero set $\iota(R_\C)$ and Lipschitz constant at most $1/16$ is
+obtained by summing distances to finite-stage interval covers
+with weights $2^{-k-5}$. The upper hull contains the disk
+of radius $1/2$ centered at zero and the radial generators
+$(1-g(t))v(t)$ on $[1/4,3/4]$. For a length-$n$ prefix $\tau$,
+$t_\tau=\iota(\tau 0^\omega)$, release $(1-2^{-n})v(t_\tau)$
+only when $g(t_\tau)<2^{-n}$ and all potential exclusions among
+the first $n$ transcripts whose words are prefixes of $\tau$
+have been refuted. A transcript of a $J$-oracle enumeration
+supplies witnesses for positive halting queries, leaving only
+universal checks of negative queries. Refutation is therefore
+enumerable without an oracle. Every true prefix is released and
+every false infinite path eventually fails a fixed valid exclusion.
+The lower closed hull with the radius $1/2$ disk therefore has
+exactly the required contacts by strict convexity. No path of
+either class is used to compute the indices.
+
+Take $P_i$ to be the convex hull of the four-dimensional radius
+$1/2$ ball and all $a\otimes z$ with $a\in H_i$, $z\in S^1$.
+The norm of a simple tensor is the product of norms, so strict
+convexity proves \eqref{eq:unit}. Rational points of the circle
+are computably dense by its rational parametrization. Hence
+$P_\T$ is lower by rational combinations, and $P_\C$ is computably
+compact. Reading the two row norms of the matrix in \eqref{eq:unit}
+recovers $d(q)$ and then $q$ computably.
+
+We record why using different bodies preserves the necessity proof.
+The three faces of the reference game carry weights $p,1-p-o,o$
+with respective weighted entries $x,(z,l),w$. The first face uses
+$P_i$. The other two faces are unchanged. With
+$\theta=\iota(J)$, $r=3-\theta$, the special tensor action on the
+second face is $(\theta,0)$ and the special commuting action on
+the third face is $w=r$. The payoff in own coordinates against
+primed ones is
+\[
+       x\cdot x'-p-l+w(1-p')-oz'-w',
+\]
+with another $p(1-p')$ subtracted for the row. The two deviation
+inequalities of \cite[Section 5.3]{fixed} use only $\|x\|\le p$
+on the first face. Equality still forces a simulated equilibrium
+to be supported on matched unit pairs in the relevant model and
+the corresponding special pair. The two utilities vanish on
+both kinds of draws. The outer Gram argument fixing the entire
+first face uses the unchanged outer vertices. The binary indicator
+Gram argument of \cite[Lemma 5.2]{fixed} uses only the matched
+support and unchanged row penalty. Thus the set of projected
+first-face masses is finite in every fixed finite-dimensional
+competitor, separately in each middle model.
+
+Consequently in color $i$ the mass-one contact problem still
+has degree at most $\dg R_i$ by lifting matched units. At smaller
+mass $\lambda$ the projected coordinate $z=(1-\lambda)\theta$
+or $w=(1-\lambda)r$ gives $J$. Here is the one additional
+hypothesis needed for the transfer: $J$ computes a path of
+$R_\T$ by $\mathbf u\le_\M\mathbf j$. It computes one of $R_\C$
+as well. The finite mass threshold, hardwired per implementation,
+therefore identifies the full selection problem with its mass-one
+restriction. Those restrictions are nested since against an
+opponent with $p'=1$ even a commuting deviation earns at most zero.
+Their degrees lie respectively in $\D_J$ and $\D_\varnothing$
+by the rational contact equations and compact projection, also
+for individual components. This proves the three inequalities.
+
+For sufficiency take the nested path classes encoding $\mathbf t$
+and $\mathbf c$ by the same interleaving construction as above.
+Use their planar bodies as the separate extra summands on the
+first face, exactly as in \cite[Section 5.4]{fixed}. A single
+$q_0\in R_\T\subseteq R_\C$ suffices for the shared-sign simulation
+$h\mapsto\pm d(q_0)\otimes h$ of those summands, since both bodies
+contain all unit vectors in \eqref{eq:unit} and zero. The sign
+simulation is an existence proof, independent of the presentation
+algorithm. The three cases in color $i$ give $J$, a path in
+$R_i$, or the requested path directly. Each solves the requested
+problem by the comparisons in the statement. Conversely a requested
+path supplies the new matched unit pair. Either component alone
+distinguishes the cases. This proves equality.
+\end{proof}
+
+\begin{corollary}[Fixed target]\label{cor:fixedtarget}
+The second hardness assertion of Theorem~\ref{th:main} holds
+even among rectangular spectra with a computable commuting solution.
+\end{corollary}
+\begin{proof}
+Use $B=Q$ and $P$ from Theorem~\ref{th:index}. Set
+$\mathbf u=\dg P,\mathbf v=\mathbf0$. We have
+$\mathbf u\le_\M\dg Q\le_\M\mathbf j$. Fix the target
+$(\dg Q,\mathbf0)$. It belongs exactly when $Q\le_\M P$.
+Use the full Cantor class for $V$ throughout. The commuting
+bodies in the reference construction are then fixed, as are the
+endpoints and utilities. Only the tensor spatial bodies vary.
+The uniformity of Theorem~\ref{th:wedge} gives ordinary indices
+for the games and numerical indices of $J$-computable public
+names. This proves Theorem~\ref{th:main}.
+\end{proof}
+
+\section{What can be decided for a single fixed family?}\label{sec:proper}
+\begin{theorem}[Decidability dichotomy]\label{th:proper}
+For every fixed admissible public family, membership on nonempty
+$\PiC{1}(J)$ indices is decidable if and only if the spectrum is
+the full $\D_J^2$. More precisely, for a proper spectrum it is
+$\Si{3}$-hard if $(\mathbf0,\mathbf0)$ belongs and $\PiC{3}$-hard
+otherwise. The nonempty spectrum consisting of just
+$(\mathbf0,\mathbf0)$ has $\Si{3}$-complete membership.
+\end{theorem}
+\begin{proof}
+The following switch works for every nonempty $\PiC{1}(J)$
+class $B$. Write a $\Si{3}$ predicate as
+$\exists n\,\forall s\,R^J(x,n,s)$ with a $J$-decidable matrix.
+Use a pair of binary sequences $(m,z)$. The marker $m$ must be
+$0^\omega$ or $0^n10^\omega$. For the infinite-zero marker require
+$z\in B$. A marker stopping at $n$ is allowed only if
+$\forall s\,R^J(x,n,s)$, and then require just the first $n$ bits
+of $z$ to extend to a member of $B$.
+These conditions are uniformly effectively closed relative to $J$.
+Indeed whenever the marker begins with $k$ zeros, require that the
+first $k$ bits of $z$ be extendible. Nonextendibility is enumerable
+in $J$ by a finite cover, and failure of a marked universal test
+is also enumerable in $J$. The infinite-zero branch ensures
+nonemptiness. If the predicate is false the resulting degree is
+$\dg B$. If true, one good marker and one extendible finite prefix
+followed by zeros give a computable member. Existence suffices
+here, without any uniform choice of prefix.
+
+Every spectrum is nonempty since the supplied implementation
+has equilibria. For a proper spectrum containing the zero pair
+choose a missing pair. Apply the switch to each coordinate of
+that pair with the same predicate. For a spectrum missing the
+zero pair instead start with an attained pair and reverse the
+answer. This proves the two hardness claims. The full square
+requires only a constant answer and occurs by \cite{colored}.
+
+Finally, having a computable member is $\Si{3}$ for $\PiC{1}(J)$
+classes. Guess an ordinary program. Binary totality is $\PiC{2}$
+and a forbidden output prefix is detectable in $J$ by dovetailing
+the ordinary computations with the exclusions. This proves the
+upper bound for the singleton zero spectrum, which is realized
+by the one-point game.
+\end{proof}
+
+The switch is a statement about index representations. It does
+not say that one can change a fixed degree by changing its name.
+The two cases give genuinely different degrees. In particular
+even this simplest spectrum requires a nontrivial decision
+when the input labels are arbitrary programs.
+
+\begin{corollary}[Finite information]\label{cor:finite}
+For any proper fixed spectrum there is no continuous Boolean
+membership test on arbitrary negative names, even if the admissible
+names are restricted to $J$-computable streams and arbitrary fixed
+oracle advice is allowed.
+\end{corollary}
+\begin{proof}
+Take two pairs with different answers. On any finite string of
+initial pauses in both complement enumerations, either pair can
+still be presented. More precisely, choose the pair of two full
+classes, named by streams of pauses, as a base point. Any pair
+of the opposite answer can be delayed past any finite prefix of
+these names. Continuity fails at that base point. Here pauses
+are the usual empty outputs of negative enumerations.
+\end{proof}
+
+\section{Deciding properties of the shape}\label{sec:shape}
+Next the input varies only through the public family. These results
+do not depend on being asked to compare two names of the same
+degree.
+
+\begin{lemma}[Recovering the greatest pair]\label{lem:recover}
+From either type of family index, $0''$ computes indices for the two
+degrees of the greatest pair, and in fact a geometric presentation
+of a least realization. If one implementation is supplied, only a
+finite list of rational affine candidates is needed.
+\end{lemma}
+\begin{proof}
+If necessary find a realization by searching the candidates of
+Section~\ref{sec:upper} and using $0''$ for their $\PiC{1}(J)$
+tests. Call the resulting implementation $H$. On each side take
+all nonempty subsets of the vertices of its outer body. For each
+pair of subsets consider their affine spans $S_i$ and the restricted
+report on them. Check reduction there by finite rational ranks.
+For $u$ in the original affine space solve for $p_i(u)\in S_i$
+giving the same report as $u$ against the listed opposite vertices.
+Reject if this cannot be done on an affine basis. If it can,
+reduction gives uniqueness, a rational affine solution and the
+identity on $S_i$.
+
+Use the projected bodies $p_i H_i^c$ in these spaces, with rational
+coordinates. Projection preserves the presentations. Check
+$p_i H_i^c\subseteq H_i^c$ in all colors and equality of the whole
+public family. These tests are $\PiC{1}(J)$ by Hausdorff computation.
+All remaining candidates are admissible. There is at least one
+candidate isomorphic to the smaller game of \cite[Lemma 2.1]{fixed}.
+Indeed its embedded outer vertices are among the vertices of $H$
+and the opposite probes recover its retraction exactly. Choose a
+survivor of smallest total dimension. Every survivor admits a split
+surjection onto the smaller game, so minimum total dimension forces
+equality of the dimensions on each side and the splittings become
+colored affine isomorphisms. The rational lifts in that lemma
+make the two degrees of this candidate greatest. Return the
+equilibrium indices constructed in Section~\ref{sec:upper}.
+\end{proof}
+
+\begin{theorem}[Shape tests]\label{th:shape}
+On the promised family indices the following bounds hold.
+\begin{enumerate}
+\item Having spectrum exactly $\{(\mathbf0,\mathbf0)\}$ is
+$\Si{3}$-complete.
+\item Rectangularity and having a singleton spectrum are each
+$\Si{3}$-hard and in $\PiC{5}$. On the original ordered
+construction, supplied by the ordinary closed class index, both
+are $\Si{3}$-complete.
+\item Inclusion and equality of two spectra are $\Si{4}$-hard
+and in $\PiC{5}$. On the rectangular families of
+Corollary~\ref{cor:fixedtarget} parametrized by the tensor bound,
+both are $\Si{4}$-complete, even with one family fixed.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+By Lemma~\ref{lem:recover}, collapse to the zero pair is equivalent
+to both returned classes having a computable member. This is
+enumerable in $0''$, including the computation of the indices,
+by Theorem~\ref{th:proper}. For the $\PiC{5}$ bounds quantify over
+indices of one or two candidate implementations. Where the given
+public equalities hold, require existence of another realization
+with the requested labels, comparing the two coordinates by
+Section~\ref{sec:upper}. For rectangularity take the first
+label of one realization and the second of the other. For inclusion
+require the same two labels in the second family. Equality is
+two inclusions. Singleton status requires equivalence of the two
+corresponding labels of every pair of realizations. These are
+universal quantifiers followed by $\Si{4}$ conditions.
+
+For inclusion and equality on the indicated rectangular subfamily
+the spectra are exactly
+\[
+      \{(\mathbf t,\mathbf0):\mathbf t\in\D_J,\ 
+                                    \mathbf t\le_\M\mathbf u\}.
+\]
+Thus the comparisons are just the comparisons of maxima. Theorem
+\ref{th:index} with $B=Q$ gives hardness by testing whether the
+fixed rectangle with maximum $(\dg Q,\mathbf0)$ is included in
+the varying one, which is already contained in the fixed one.
+The upper bound there follows from Lemma~\ref{lem:finite}.
+
+It remains to verify the third-level lower bounds for varying
+families. We include the underlying ordinary tree construction
+to keep the reduction total on the nonemptiness promise.
+Given any $\Si{3}$ predicate, schedule ordinary computable events
+as in \eqref{eq:rows}, now without $J$, so the predicate holds
+if and only if some row is infinite. Construct a nonempty ordinary
+effectively closed class $R$ with a computable path exactly in
+this case.
+
+Use the marker of Theorem~\ref{th:proper}. In a separate track
+require an extendible prefix of $Q$ of length $k$ whenever the
+marker begins with $k$ zeros. Thus an infinite-zero marker forces a
+path of $Q$. When the marker stops at $n$, use another track for
+the following class associated to row $n$. Split the track into
+consecutive blocks at the positive event times of that row, using
+the times themselves as bit positions. Within each block, at
+local time $h\ge1$ constrain the first $h$ bits by the diagonal
+computations of indices $i<h$ which have halted with a bit within
+$h$ steps. Impose these constraints only for $h$ up to the length
+of the block. To impose a given finite constraint one only needs
+to see that the block has begun and its first $h$ positions have
+been reached without an earlier reset. Thus all violations are
+enumerable, even when the last block is infinite.
+
+Every finite block admits a word, computable from its length, by
+the finite diagonal tests. An infinite block requires a path of $Q$.
+If row $n$ is infinite, waiting for successive events computes all
+its finite blocks. Choose the marker at $n$ and hardwire any
+extendible finite prefix required in the separate track. This
+gives a computable path. If no row is infinite, each stopped
+marker forces an infinite final block, so a computable solution
+is impossible. The infinite-zero branch ensures nonemptiness
+in every instance.
+
+Use $R$ in \cite[Theorem 5.1]{fixed}. Its reference game is uniform
+in the ordinary index of $R$, since its only varying body is
+obtained from the weighted distances to finite interval covers.
+With $\mathbf b=\dg R$, the spectrum is rectangular precisely
+when $\mathbf b=\mathbf0$, and exactly then it is the singleton
+zero pair. Otherwise $(\mathbf0,\mathbf0)$ and
+$(\mathbf b,\mathbf b)$ occur but $(\mathbf0,\mathbf b)$ does
+not. This proves all remaining lower bounds and the third-level
+upper bounds for these parametrized inputs.
+\end{proof}
+
+\begin{proposition}[Finite precision cannot certify the shape]\label{prop:precision}
+Even with fixed utility coefficients, fixed dimensions and fixed
+endpoint bodies, rectangularity and membership of a fixed pair
+are discontinuous on public Hausdorff names. The approximating
+families can converge uniformly over all colored patterns in
+maximum entry norm.
+\end{proposition}
+\begin{proof}
+Use the reference construction of \cite[Section 5.2]{fixed}
+with $R=Q$. In its radial function
+$g=\sum_{n\ge0}2^{-n-5}\dist(\,\cdot\,,D_n)$ use finite interval
+covers obtained by length-$n$ Cantor cylinders surviving the
+stage-$n$ diagonal tests. Freeze the exclusions after stage $k$
+while still refining the cylinder lengths. The new class $Q_k$
+is nonempty clopen, so it has a computable path. The two functions
+agree through the first $k$ summands and differ by at most
+$2^{-k-4}$ uniformly. The spatial hulls and then all four bodies
+differ by at most this amount in Hausdorff distance. For every
+pattern approximate each list entry once. One common Lipschitz
+bound for the utilities on the fixed outer boxes bounds the
+maximum entry error independently of list lengths. Convexification
+preserves this bound.
+
+All approximating spectra are the singleton zero pair. The limit
+is nonrectangular and contains $(\dg Q,\dg Q)$. To see the
+name-level obstruction, take a name of the limit with strict
+slack at every precision. Any finite collection of its answers
+also serves a sufficiently late approximant. The remaining answers
+can be supplied from that approximant's own name. Thus finitely
+many adaptive requests for approximations cannot always decide
+either question, even with fixed advice.
+\end{proof}
+
+\begin{corollary}[Finite algebraic input]\label{cor:alg}
+If one realization has middle bodies semialgebraic over the real
+algebraic numbers, the whole spectrum is the singleton zero pair.
+If this holds for the two bodies in just one middle color, its
+coordinate is fixed at zero throughout the spectrum and independence
+follows. Thus for such input the shape question of independence
+admits a constant affirmative algorithm, without any restriction
+on competing implementations.
+\end{corollary}
+\begin{proof}
+Use the rational affine retraction of \cite[Lemma 2.1]{fixed}.
+The projected bodies in the indicated color are semialgebraic
+over the same field by real closed field quantifier elimination.
+Their Nash conditions are first-order formulas with these parameters.
+A real solution exists, so there is a real algebraic solution by
+the real closed field transfer principle. This is a computable
+point in the smaller game and its rational lift gives a computable
+profile in every realization. A subset of a product with one
+singleton projection is rectangular.
+\end{proof}
+
+The hypothesis concerns descriptions of the reduced bodies. A
+finite rational Bell table alone supplies no such hypothesis.
+Even on the singleton zero spectrum, testing arbitrary program
+indices for equality to zero still has the third-level complexity
+of Theorem~\ref{th:proper}.
+
+\paragraph{Scope.}
+The exact fourth-level result concerns membership. The general
+bounds for rectangularity and equality in Theorem~\ref{th:shape}
+do not give their precise levels. The two-maxima theorem describes
+a collection of shapes and proves no exhaustion claim. In particular,
+a family-specific terminating decision rule on numerical labels
+cannot be expected merely from a simple structural description.
+
+\paragraph{Acknowledgments.}
+OpenAI Codex assisted with the proofs and manuscript. Two OpenAI
+Luna readers checked related index results and the effective
+hypotheses of the earlier constructions.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{colored} J. Gray and N. Etz,
+\emph{Independent Nash selection in tensor and commuting play},
+\path{colored-selection.tex}.
+\bibitem{fixed} J. Gray and N. Etz,
+\emph{Nash selection within a fixed family of colored public arrays},
+\path{fixed-spectrum.tex}, revision
+\texttt{9469c78ae42d8b2f9ea97083b556ebf741c9342a}.
+\bibitem{pallen} R. Pallen, \emph{On the complexity of Medvedev
+reducibility}, \href{https://arxiv.org/abs/2610.32522}{arXiv:2610.32522},
+2026.
+\end{thebibliography}
+\end{document}

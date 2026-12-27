@@ -1,0 +1,421 @@
+\section{A whole region at the minimum first alphabet}
+\label{sec:crossing}
+
+\begin{theorem}[A binary input]\label{thm:bit-crossing}
+From any Boolean test on two permutations with value
+$\omega$ one can effectively construct a finite
+deterministic table with two independent senders.
+The first input and every output for the first message
+are binary. Take any power of two $q\ge8$. For effective
+integers $g,m$, with $m$ arbitrarily large, put
+\begin{equation}\label{eq:cross-point}
+ \rho=\frac37,\quad \delta=\frac14,\quad
+ B=g+1,\quad
+ R=B-\frac{\rho}{q}-\frac{1-1/q}{7m}(1-\omega).
+\end{equation}
+The complete zero-error, vanishing maximal-error
+and vanishing average-error regions coincide and are
+\begin{equation}\label{eq:cross-region}
+           \cldown\co\big\{(\delta,B),(\rho,R)\big\}.
+\end{equation}
+The second point uniquely maximizes the sum. It is
+attained by a finite block information law exactly
+when the Boolean value is attained. No positive
+length perfect code attains that point. The first
+point is attained by a four-use perfect code.
+\end{theorem}
+
+Both messages have multiple receivers. A one-letter
+input leaves a computable single-sender problem.
+If a receiver of the first message has constant output,
+only the second message can have positive rate.
+Condition on the first schedule as in
+Section~\ref{sec:bit-sharp} to obtain a computable
+region. The theorem gives simultaneous sharpness for
+the first input and every intended output with both
+crossing directions available. It also gives just
+two maximal vertices, with an integer second ceiling
+and an arbitrarily short vertical drop. The price
+of the corner can be set below any prescribed
+positive threshold by choosing $q$ and then $m$ large.
+
+\subsection{Two families of flags}\label{sec:cross-flags}
+
+Use four copies of every row of \eqref{eq:basis-table}.
+Number them by $u=1,2,3,4$. A site can have one of
+the original graph flags, in which case all four copies
+of a selected row are active. Alternatively, it has an
+ordinary flag $u$ and activates just copy $u$ of
+\emph{every} row. These subsets are pairwise incomparable.
+Indeed a graph flag selects some but not all original
+rows. The new flags select fraction $\delta$, the graph
+flags fraction $\rho$. Use \eqref{eq:basis-signs} with
+these $896$ rows and $22$ flags, taking $t$ as in
+Lemma~\ref{lem:basis-entropy}. The same $t$ works
+for every Boolean test.
+
+Write $n_G$ for the number of graph sites in the
+selection and $\nu=\E n_G$. The first information
+satisfies
+\begin{equation}\label{eq:cross-D}
+       D_1=\rho\nu+\delta(n-\nu)-I_1\ge0,\qquad
+       H(F)=O(D_1+d_G).
+\end{equation}
+Write $T_i$ now for the original graph sets, ignoring
+ordinary sites. Average over the four copies of row $i$.
+On disclosing all second data, the first information
+is bounded by the entropy on $T_i$ plus the number
+of selected ordinary sites. Hence
+\[
+ I_1\le\E H(X_{T_i})+\delta(n-\nu),\qquad
+ \E |T_i|=\rho\nu+O(D_1),\qquad
+ \E\big[|T_i|-H(X_{T_i})\big]=O(D_1).
+\]
+This uses $\sum_i |T_i|=224\rho n_G$ on the
+original graph rows. In particular
+\eqref{eq:basis-counts} applies with $\nu$ replacing
+$n$, and for $A=L\cup R$,
+\begin{equation}\label{eq:cross-A}
+   \E H(X_A)\ge \rho\nu-D_1,\qquad
+   \E d_A=O(D_1),\qquad d_A=|A|-H(X_A).
+\end{equation}
+
+\subsection{Records, keys and masks}\label{sec:cross-design}
+
+The second letter contains the flag, a full public
+letter $G$ including the fillers of
+\eqref{eq:basis-signs}, and the data below. Write
+$g=\log|\mathcal G|$. Choose the record sizes and
+public alphabet before $m$. The incidence endpoints
+will be inferred from tests, never supplied as site
+addresses. Only graph flags require records.
+
+A left core contains its bit, the proper three-colour
+reports and the probe registers for every query as
+in Section~\ref{sec:bit-records}, now with one register
+per generator step including the initial and final
+positions. A right record contains its type, its bit,
+and the left cores at its two ends. A left record
+contains its core and the four right records in
+signed port order. Pad records to fixed binary lengths.
+An incidence submits the two records for its ends.
+Impose the following local restrictions.
+\begin{enumerate}
+\item In a left record the entry for port $j$ has
+type $|j|$ and the correct core on the side with the
+sign of $j$. At each step that uses $j$, the current
+register equals the next register in the opposite core
+of that entry. Here $+h$ means generator $h$ and
+$-h$ its inverse.
+\item At each left site the final registers contain
+the local public probes and the local colours. At
+a marked site require a passing bitmap with the
+fixed and moved checks of Section~\ref{sec:bit-records}.
+The bitmap may be included in the core.
+\item Vertex records agree with their own flags.
+At an incidence check agreement with the two
+reported bits and type in its flag and check that
+the right record is exactly the indicated entry of
+the left one.
+\end{enumerate}
+Use separate public probe strings per word of length
+$a_0$ with $k2^{-a_0}\le1/8$ for $k$ queries. All
+these checks admit truthful reports on every honest
+action, for every public word. The order of the
+registers is traversal order from the initial vertex
+to its image under the query.
+
+Use the signals on each side of Section~\ref{sec:bit-use}
+with $\log q$ bits per key. These are a basic public
+key and, for each record bit, a fresh key and that
+key with its first bit flipped by the record bit.
+An incidence reports the keys of both ends.
+For each pair $\sigma$ of signals, one per side, and
+each pair of colours $(a,b)\in[q]^2$, use the sets
+\[
+ Z=Z^L_a\cup Z^R_b,\qquad C=C^L_a\cap C^R_b,
+\]
+where $Z$ uses the actual vertex signals and $C$ the
+incidence reports. Take $m$ copies of this test. At
+each unmarked vertex of $L(0)\setminus Z^L_a$,
+the second sender designates one copy, partitioning
+those sites into $P_1,\ldots,P_m$. Copy $r$ receives
+$G$ and a payload bit of the second sender masked by
+addition of $X$ on the set
+\begin{equation}\label{eq:cross-mask}
+                        Z\cup C\cup P_r,
+\end{equation}
+unmasked elsewhere, in particular on all ordinary sites.
+All choices are letterwise. Use separate payloads for
+the different copies and tests. This completes the
+table. In contrast to the tests of
+Section~\ref{sec:bit-calibrate}, every second receiver
+now has the same output size $2^{g+1}$ without any
+calibration tuples.
+
+\subsection{Testing both endpoints at once}\label{sec:cross-cost}
+
+Use arbitrary independent words $X,Y$. Write $I_2$ for
+the minimum second information. Define
+\[
+ Q_\sigma=q^{-2}\sum_{a,b}\E H(X_C\mid X_Z),
+ \qquad Q=\sum_\sigma Q_\sigma,\qquad
+ E=D_1+d_G+Q,\qquad \beta=(1-1/q)/m .
+\]
+All entropies of selected parts of $X$ use the original
+law at fixed sets. We prove
+\begin{equation}\label{eq:cross-upper}
+ I_2\le n B-d_G-\frac{\rho\nu-D_1}{q}
+     -\beta\,\E|L(0)|-c_0Q+O(D_1/m)
+\end{equation}
+for an effective $c_0>0$ independent of $m\ge2$.
+
+For a fixed signal pair, colour pair and copy, the
+information is at most $n B-d_G$ minus the expected
+entropy of $X$ on \eqref{eq:cross-mask}, since given
+$Y$ the output reveals exactly those bits. At fixed $Y$
+write that entropy as
+\[
+ H(X_Z)+H(X_C\mid X_Z)+H(X_{P_r}\mid X_Z,X_C).
+\]
+The sum of the last terms over the copies is at least
+\[
+     |L(0)\setminus Z^L_a|-d_A-H(X_C\mid X_Z)
+\]
+by disjointness and subadditivity. Averaged over
+the $q^2$ colour pairs the first term is at least
+$H(X_A)/q$. Indeed every vertex appears $q$ times.
+Expand the entropies in a fixed order with more
+conditioning in the full word. The average of
+$|L(0)\setminus Z^L_a|$ is $(1-1/q)|L(0)|$.
+Taking expectations gives
+\[
+ I_2\le nB-d_G-\frac{\E H(X_A)}q
+             -(1-1/m)Q_\sigma-\beta\,\E|L(0)|
+                         +\frac{\E d_A}m.
+\]
+Average over all signal pairs and use
+\eqref{eq:cross-A} for \eqref{eq:cross-upper}.
+The term $D_1/q$ determines how low a price we
+can treat by this inequality.
+
+\subsection{A graph for each selection}\label{sec:cross-graph}
+
+We claim
+\begin{equation}\label{eq:cross-marks}
+                   \E |L(0)|\ge \nu(1-\omega)/7-O(E).
+\end{equation}
+Condition on $F=f$ of positive probability. Independence
+leaves the entire law of $X$ unchanged. Use a budget
+$E_f$ equal to the sum of
+\begin{itemize}
+\item $n g-H(G\mid F=f)$,
+\item the deficits $|T_i|-H(X_{T_i})$ on the rows
+at this $f$,
+\item the quantities defining $Q$ with the expectations
+taken conditionally on $F=f$.
+\end{itemize}
+We have $\E E_F=O(E)$. In particular the first item
+costs at most $d_G+H(F)$ on average by
+Lemma~\ref{lem:basis-entropy}.
+
+Fix a side $J=L$ or $R$ and let $K$ be the opposite
+vertex set. Apply Theorem~\ref{thm:assign} with
+source set $J$, target set $D$, binary word $X$
+and side information $X_K$. Here the full source
+deficit is at most $d_A\le E_f$. For each port $p'$
+on this side write $D(p')$ for its incidence set.
+Then
+\[
+ H(X_I\mid X_K)\ge |I|-E_f\qquad(I\subseteq D(p'))
+\]
+by the corresponding row of \eqref{eq:basis-table}.
+Taking the largest part of any set of incidences
+proves \eqref{eq:coarse-rank} with $c=1/4$. We explain how to recover the one-sided comparisons
+from the joint tests. Keep just the first three bits
+of each signal as a coarse colour. For example on
+the left write $Z^L_*,C^L_*$ for the sets of a fixed
+coarse colour. Then
+\[
+ H(X_{C^L_*}\mid X_R,X_{Z^L_*})
+ \ \le\!
+ \sum_{\substack{a\text{ of this coarse colour}\\ b\in[q]}}
+ H(X_{C^L_a\cap C^R_b}\mid X_{Z^L_a},X_{Z^R_b}).
+\]
+Indeed the incidence sets on the right partition
+$C^L_*$, and the conditioning on the left contains
+every conditioning set on the right. Use any opposite
+signal in this comparison. Thus the conditional
+costs of the basic eight colours and of all further
+coarse signals are $O_q(E_f)$ on both sides.
+The theorem assigns
+endpoints $b_J(d)$ except on $O(E_f)$ incidences,
+with
+\[
+        H(X_I\mid X_K,X_{b_J(I)})=O(E_f)
+\]
+on every subset of assigned incidences. As in
+Section~\ref{sec:bit-use}, the key and flipped-key
+signals give agreement of all the copied records
+outside $O(E_f)$ expected errors under this conditional
+law. Each event for a source colour still lies inside
+an event of at most two three-bit prefixes, with
+uniform probability at most $1/4$.
+Lemma~\ref{lem:public} uses the first item of $E_f$,
+so the actual keys need not be uniform given $f$.
+
+For the assigned set $I$ of a single port we now have
+\[
+             |I|-E_f\le H(X_I\mid X_K)
+                             \le |b_J(I)|+O(E_f).
+\]
+Delete repetitions at this port, then do this for
+every port on both sides, deleting an incidence if
+either end is lost. This removes only $O(E_f)$
+incidences in total. Each remaining port map is
+injective. Let $D'$ denote the surviving incidences.
+The numbers
+\[
+                    4|L|-|D'|,\qquad 2|R|-|D'|
+\]
+are nonnegative. Their expectations are $O(E)$ by
+\eqref{eq:basis-counts} with $\nu$ in place of $n$. Add them to $E_f$ to obtain
+$E'_f$, still with $\E E'_F=O(E)$. This averaging
+step is necessary since \eqref{eq:basis-counts} alone
+does not give the desired counts for every $f$.
+
+The remaining graph has degree at most four.
+Delete also every edge with a mismatch of the fixed
+flag data at an end. Each such mismatch requires a
+record error on every trial, so the deletion costs
+only $O(E_f)$. At a complete right vertex of type
+$h$, its positive and negative incidences connect
+to ports $+h,-h$ respectively. Retain as a directed
+edge of generator $h$ the ordered pair of left
+endpoints there. Each generator now gives a partial
+injection of $L$, by uniqueness of port use. Complete
+it to a permutation. Only $O(E'_f)$ left vertices
+are missing any of their original steps or reverse
+steps. The number whose queried walks use any added
+step is $O(E'_f)$ as well since all prefixes are
+permutations.
+
+At all other vertices the registers along each
+walk agree with the stated terminal data unless
+some traversed incidence has a record error. The
+sum of these error probabilities over the starts
+is $O(E'_f)$ by the same prefix bound and the fixed
+number of steps. Thus except at another $O(E'_f)$
+vertices all terminal data agree with probability
+at least $3/4$. For a marked vertex falsely accepting
+on the completed action we now need a probe collision
+with this probability. The bounded overlap argument
+of Section~\ref{sec:bit-balls} with public deficit
+$n g-H(G\mid F=f)$ bounds such vertices by $O(E_f)$.
+Consequently
+\[
+                        |L(1)|\le\omega |L|+O(E'_f).
+\]
+This includes the empty left set. Taking expectations
+gives \eqref{eq:cross-marks}.
+
+\subsection{The full support and perfect codes}\label{sec:cross-code}
+
+\begin{proof}[Proof of Theorem~\ref{thm:bit-crossing}]
+Put
+\[
+       \eta=\frac{\rho}{q}+\frac{\beta}{7}(1-\omega),
+       \qquad s_*=\frac{\eta}{\rho-\delta}.
+\]
+For $q\ge8$ and $m\ge 8$ we have $2/q<s_*<1$ since
+$\rho/(\rho-\delta)=12/5$. Combine
+\eqref{eq:cross-upper}, \eqref{eq:cross-marks} and
+\eqref{eq:cross-D}. At every $s\ge 2/q$ this gives
+\begin{align*}
+ s I_1+I_2
+ &\le n B +s\big(\rho\nu+\delta(n-\nu)\big)-\eta\nu\\
+ &\qquad -(s-1/q)D_1-d_G-c_0Q+O(E/m).
+\end{align*}
+Choose $m$ large enough for the last line to be at
+most $-cE$ for some fixed $c>0$. This choice can
+be made before knowing $\omega$. The first line
+is the support evaluation on a mixture of the two
+claimed points, with weights $\nu/n,1-\nu/n$, times
+$n$. This proves the desired upper bound, including
+at $s_*$. Also $I_2\le nB$ by the alphabet. The
+inequality at $s_*$ together with this ceiling gives
+the support at all smaller nonnegative prices.
+The first rate cannot exceed $\rho$ by
+\eqref{eq:cross-D}. These three inequalities describe
+\eqref{eq:cross-region} in the orthant.
+
+In four uses, take the four ordinary flags in order.
+Repeat one first bit four times. Every first receiver
+reads it, up to its known sign, at its chosen site.
+Use all $G$ and the same further free payload bit for
+all second receivers at each time. This is the
+perfect code for $(\delta,B)$.
+
+For the other point take an honest graph of an action
+of accepting fraction $\gamma$, marking every acceptance.
+Use every word on $L\cup R$ independently of the second
+sender, with the parity rule \eqref{eq:basis-parity}.
+The first receivers recover their common message by
+\eqref{eq:basis-table}. Choose truthful records as
+functions of the probes alone, with colours fixed in
+advance. Copy the keys correctly. Put zero payload at
+$Z\cup P_r$, which discloses those first bits. At every
+selected incidence in $C$ both endpoint bits are now
+known. All payload positions outside $Z\cup P_r$ can
+therefore be used without error.
+
+Repeat the action in $m$ blocks and in block $r$
+designate copy $r$ for every eligible vertex of
+every test. All public letters are independent and
+uniform for the information law. For each signal,
+including a flipped key, the honest vertex colour
+at any site of the given side is uniform. Consequently
+the average number of withheld positions per use
+of each receiver is
+\[
+          \frac{|A|}{nq}+\frac{(1-1/q)|L(0)|}{mn}
+                    =\frac{\rho}{q}+\frac{\beta}{7}(1-\gamma)
+\]
+where $n=7N$ is the size of one action block. Take
+independent uniform payloads at all available positions.
+This attains the information vector in
+\eqref{eq:cross-point} with $\gamma$ in place of $\omega$
+at finite length.
+
+For perfect codes take sequences of the $m$-block
+public words in which each possible word occurs equally
+often. The public rate tends to $g$. Conditional on
+such a sequence, each receiver has the stated mean
+number of data bits available. Use these to repeat
+the same additional message on every receiver's
+payload. The inactive fillers are included in $G$
+and are ignored in first decoding. This approaches
+the asserted point at zero error as $\gamma$ tends
+to $\omega$. Time sharing and restriction of the
+books complete the region.
+
+For finite information equality at the sum price
+we need $E=0$ and $\nu=n$ since $s_*<1$. Then
+$H(F)=0$ and all errors in the graph recovery vanish.
+The resulting action has $|L|=n/7$ and must attain
+$\omega$. The preceding construction proves the
+converse.
+
+Finally, equality for a finite perfect code would
+give uniform $G$ since $d_G=0$. It also gives
+$H(X_A)=|A|=3n/7$ and a fixed flag word. Condition
+on a public word with both basic keys everywhere
+equal to a fixed pair of colours. The second message
+entropy there is $n(R-g)$ since its uniform indices
+are partitioned into equal classes. For that colour
+pair the mask contains all of $A$. The payload
+information is at most $n-|A|$, since given the
+second input the output reveals $X_A$. Thus
+$R-g\le1-\rho$, contradicting \eqref{eq:cross-point}
+for the chosen $m$.
+\end{proof}

@@ -1,0 +1,384 @@
+\section{Two views of one hidden bit}\label{sec:two-views}
+
+We give a channel construction for finite systems of
+local reports on a bipartite graph. The graph itself is
+\emph{not} an input letter, and its size has no bound in the
+construction. We fix degrees $10$ and $2$. Each incidence
+between the two parts also occupies a site. In total there
+are $16$ sites per left vertex.
+
+\subsection{Local data and the channel statement}\label{sec:bit-data}
+
+A letter of sender two declares one of three roles,
+left vertex, right vertex or incidence. An observation
+concerning one side uses the following notation, with
+$X=(V,U)$ the two bits of sender one:
+\[
+\begin{array}{c|ccc}
+ & \text{side information }K & \text{vertex fraction }f
+                                  & \text{degree }l\\\hline
+ \text{left}  & U        & 1/16 & 10\\
+ \text{right} & U\oplus V& 5/16 & 2
+\end{array}
+\]
+The declared vertex sites of this side are denoted by
+$J$, the declared incidences by $D_0$. In either case
+$lf=10/16$. A vertex has a bit label and a record, a
+fixed finite binary string including this label. An
+incidence names one port in $[l]$ on each side and
+gives a copy of each endpoint record. We can impose
+any fixed finite restrictions on these data \emph{at
+one letter}, possibly using also public probe bits
+at the letter. In particular an incidence can check
+consistency of the two records at the indicated ports.
+A site is \emph{marked} if it declares a left vertex
+with label one. Write $A$ for the mark.
+
+An honest schedule on $n$ positions has disjoint
+vertex sets of the indicated sizes and an incidence
+for each remaining site. For each side let $b$ map
+the incidences to their endpoints, each vertex having
+$l$ preimages. Roles, labels, maps and port bijections
+are fixed. For every word of public probes the legal
+records can be chosen with both copies true. Incidences
+may be parallel. There are no other global requirements.
+
+Write $G$ for all public bits including further keys
+below. Its alphabet $\mathcal G$ is a full cube.
+Reference probabilities refer to uniform independent
+letters. The second encoder submits $G$, the above
+data, and further fields to be described. Each second
+receiver gets $G$ along with its particular observations.
+In all upper bounds use arbitrary independent input
+words $X,Y$, with $Y$ the full word of sender two.
+Let $I_2$ be the minimum of the second receivers'
+mutual informations with $Y$. Put
+\begin{align}
+ p&=1/2-1/m,\qquad \lambda=2/m,\qquad F(x)=h(x)+x,\nonumber\\
+ q_v&=\Pr(A_v=1),\qquad d_G=n\log|\mathcal G|-H(G),\nonumber\\
+ \Delta&=n(\log|\mathcal G|+L)+
+                     \sum_v F(p+\lambda q_v)-I_2,\qquad
+ E=d+\Delta .\label{eq:bit-error}
+\end{align}
+Here and below a word and a single letter share notation
+when the length is clear. The integer $m\ge8$ is a power
+of two. The constant $L$ will be an absolute integer.
+
+\begin{proposition}[Incidence reports]\label{prop:bit-channel}
+There is an effective finite table, with first output $V$,
+such that $\Delta\ge d_G$ and the following conclusions
+hold with constants independent of $m$.
+\begin{enumerate}
+\item There is a fixed partition into roles, of sizes
+within $O(E)$ of the stated counts, and fixed labels
+at the vertices. The expected number of sites where
+roles or vertex labels disagree with these choices is
+$O(E)$.
+\item On all but $O(E)$ fixed incidences there are fixed
+maps to the two vertex sets, of bounded multiplicity.
+The expected number of errors in the two copies of the
+endpoint records is $O(E)$, counting also wrong roles.
+\item On either side all but $O(E)$ vertices have
+degree $l$. For each fixed $\epsilon>0$ all but
+$O_\epsilon(E)$ vertices have the stated degree and
+probability at least $1-\epsilon$ of bijective port use
+on these incidences.
+\end{enumerate}
+For an honest schedule of marked fraction $\theta$,
+the information vector
+\begin{equation}\label{eq:bit-honest}
+       \left(1,\log|\mathcal G|+L+F(p)+\lambda\theta\right)
+\end{equation}
+is attained on its length, and is approached by perfect
+codes with the literal full visible book.
+\end{proposition}
+
+\subsection{A common rate for all receivers}\label{sec:bit-calibrate}
+
+A test has $k\le2$ binary outputs besides $G$ and
+possibly the side information $K$. Denote the binary
+outputs by $B$. Input bits of sender two that we call
+payloads or fillers are separate for different tests
+except where sharing is specified. Each test has a
+nominal cost $\alpha$ in $\{0,1/128,\ldots,1\}$.
+The actual cost on words is
+\begin{equation}\label{eq:bit-cost}
+ Q=kn-H(B\mid G,K)+H(B\mid Y,K).
+\end{equation}
+Take $K$ constant for tests without side information.
+By independence the information available from this
+test is $H(G)+kn-Q$. Include the empty test with
+$k=\alpha=0$.
+
+Use $b_0=128$ copies of a test to add a rational
+amount to its rate. Set $L=\log b_0+2$ and
+$a=b_0(2-k+\alpha)$. A tuple supplied by sender two
+has just one nonzero entry among $b_0$, with
+$(b_0-1)^{b_0-1}2^a$ possible nonzero letters.
+Each copy sees just its entry. The average of the
+output entropies per site over the copies is at most
+\[
+       h(1/b_0)+\tfrac1{b_0}\log((b_0-1)^{b_0-1}2^a)
+                  =\log b_0+a/b_0=L-k+\alpha .
+\]
+This follows by concavity and is attained separately
+at each copy by the uniform law.
+
+Independently of this indexing, take $m$ copies, using
+the Cartesian product of the two index sets. Give each
+a corresponding entry of a tuple over $\{0,1,2\}$
+having $m/2-1+2A$ nonzero entries. Again by concavity
+the average output entropy at $v$ is at most
+$F(p+\lambda q_v)$. Both tuples are fields of the
+second input. One of each per test suffices. Conditional
+on a fixed value of $A$, the uniform tuple attains
+$F(p)+\lambda A$ at every copy, by symmetry of $h$.
+
+The new output fields are deterministic given $Y$.
+Subadditivity, averaging over copies and the minimum
+defining $I_2$ therefore give
+\begin{equation}\label{eq:bit-q}
+          Q+d_G\le n\alpha+\Delta
+                            \qquad\text{for every test}.
+\end{equation}
+In particular the empty test proves $\Delta\ge d_G$.
+This calibration applies to any joint law of all
+second fields.
+
+\subsection{Fixing roles and labels}\label{sec:bit-roles}
+
+For each side use the following three tests. Addition
+of a mask to a payload bit is modulo two.
+\begin{enumerate}
+\item With no side information, add to two payloads
+the masks
+\[
+ \mu V,\quad \mu(1-V),\qquad
+ \mu=\one_{\{v\in J\}}\one_{\{K_v\ne\text{declared label}\}} .
+\]
+Take $\alpha=0$. Here $K_v$ is used by the table.
+\item With no side information, add $\one_{\{v\notin J\}}V$
+to one payload. Take $\alpha=1-f$.
+\item Give side information $K$ and add $V$ to one
+payload. Take $\alpha=f$.
+\end{enumerate}
+
+At fixed $Y$ the first mask pair reveals $K_J$ and
+reveals all visible bits at mismatches, including their
+locations. The entropy needed to complete the visible
+word is at most $n$ minus the expected mismatch count.
+Hence by \eqref{eq:bit-q}
+\[
+   \E H(K_J)\le\Delta,\qquad \E\sum_v\mu_v\le d+\Delta .
+\]
+The entropy at fixed $Y$ of the second mask is at least
+$n-|J|-d$. The third test costs at least $H(V\mid K)$.
+Consequently
+\begin{align*}
+ fn-E &\le \E |J|,\qquad H(V\mid K)\le fn+\Delta,\\
+ n-fn-E &\le H(K)\le n-\E|J|+\E H(K_J).
+\end{align*}
+The lower bound on $H(K)$ uses $H(V)=n-d$.
+These estimates imply
+\begin{equation}\label{eq:bit-j}
+ \E|J|=fn+O(E),\quad H(V\mid K)=fn+O(E),\quad
+ \E\big[ n-|J|-H(K_{J^c}\mid K_J)\big]=O(E).
+\end{equation}
+For the middle equality use $H(V\mid K)\ge H(V)-H(K)$.
+
+Choose one realization of the second word for which
+the sum, over both sides, of $H(K_J)$, the expected
+mismatch count over $X$, and the nonnegative deficit
+in \eqref{eq:bit-j} is $O(E)$. Its vertex sets $J_*$
+and incidence set $D_*$ give the fixed partition.
+Each $|J_*|=fn+O(E)$ by the chain rule for $K$.
+For any further declaration $J$,
+\[
+            |J\setminus J_*|\le H(K_J)+O(E)
+\]
+by the high conditional entropy off $J_*$. Taking
+expectations and comparing sizes gives
+$\E|J\triangle J_*|=O(E)$, also
+$\E|D_0\triangle D_*|=O(E)$. On the overlap, different
+labels imply a mismatch in at least one of the two
+declarations for every $X$. This proves the first
+assertion, including
+\begin{equation}\label{eq:bit-mark}
+       \sum_v |q_v-A_v^*|=O(E)
+\end{equation}
+for the mark vector of the fixed declaration.
+
+\subsection{Ports and comparisons}\label{sec:bit-use}
+
+On each side include the following observations, each
+with $K$ and with a further payload masked by $V$ on
+all sites. The nominal cost is $f$. The observation
+itself is a single bit $S$.
+\begin{itemize}
+\item Use $S=V$ on the declared vertices $J$, with a
+filler bit of sender two elsewhere.
+\item For each port $j$, use the two observations
+\eqref{eq:port-sign} on the declared incidences $I_j$
+with that port, with a common filler for the two signs.
+Each sign is a test.
+\end{itemize}
+Since the masked payload alone costs $H(V\mid K)$
+in conditional output entropy given $Y,K$, the deficit
+$n-H(S\mid G,K)$ is $O(E)$ in every case by
+\eqref{eq:bit-j} and \eqref{eq:bit-q}. Thus
+Lemma~\ref{lem:thin} gives \eqref{eq:thin} on $J_*$
+and Lemma~\ref{lem:coarse} gives \eqref{eq:coarse-rank}
+on $D_*$.
+
+Finally give each side a basic three-bit public key
+and a further three-bit public key per vertex record
+bit. These are distinct public fields, present at
+every site, independent of each other and of the probes
+in the reference law. An incidence reports copies of
+the keys at its endpoints. Use as colour signals each
+key itself and, for the key belonging to a bit, also
+that key with the first coordinate flipped by the bit.
+At an incidence form the signals from the claimed
+copies. For each signal and each of its eight colours
+use a test with side information $K$ and one payload
+masked by $V$ on the union of
+\begin{itemize}
+\item the declared vertices of that colour and
+\item the declared incidences reporting that colour
+at the indicated end.
+\end{itemize}
+Use zero mask elsewhere. Take $\alpha=f/8$.
+
+Change these masks to use the fixed roles, filling
+in missing signals arbitrarily at the incidences and
+using the public keys with arbitrary missing record
+bits at the vertices. The expected number of changed
+sites is $O(E)$. Write $Z_a,C_a$ for these corrected
+sets at colour $a$. The conditional noise cost changes
+by at most one bit per changed site at fixed $Y$.
+Hence for $r(I)=H(V_I\mid K)$,
+\[
+        \E r(Z_a\cup C_a)\le fn/8+O(E).
+\]
+Each $Z_a$ lies in a public event of reference probability
+at most $1/4$ at each vertex. By Lemma~\ref{lem:public}
+and \eqref{eq:thin}, $\E r(Z_a)\ge\E|Z_a|-O(E)$.
+Sum over the eight colours to obtain
+\[
+  0\le\sum_a \E H(V_{C_a}\mid K,V_{Z_a})
+                        \le fn-|J_*|+O(E)=O(E).
+\]
+The basic signal gives Theorem~\ref{thm:assign}.
+The further signals give \eqref{eq:transfer} and
+therefore agreement of the whole records outside
+$O(E)$ expected errors. Restoring the original roles
+costs only $O(E)$ more by bounded multiplicity.
+Apply Theorem~\ref{thm:ports} since
+$|D_*|=l|J_*|+O(E)$. Removing incidences discarded on
+either side affects $O(E)$ vertices. This proves all
+the upper assertions of Proposition~\ref{prop:bit-channel}.
+
+\subsection{One encoding for both views}\label{sec:bit-codes}
+
+Fix an honest schedule. Write $\mathcal L,\mathcal R,
+\mathcal D$ for its left, right and incidence sets.
+Use $P$ and $Q_0$ for the binary matrices sending
+vertex bits on the two sides to their copies at the
+incidences. Let $a,c$ be the left and right label
+vectors. Take all visible words and use
+\begin{align}
+ U_{\mathcal L}&=a,\qquad
+ U_{\mathcal R}=c+V_{\mathcal R},\nonumber\\
+ U_{\mathcal D}&=J_0(V_{\mathcal D}+P V_{\mathcal L})
+                        +(I+J_0)Q_0 V_{\mathcal R}
+                                    \label{eq:bit-matrix}
+\end{align}
+over the binary field. Use a block diagonal matrix
+$J_0$ repeating $\left(\begin{smallmatrix}0&1\\1&1
+\end{smallmatrix}\right)$. The incidence count is even,
+and both $J_0$ and $I+J_0$ are invertible.
+
+Given $U$, the right visible bits are known. Each
+incidence bit is its left visible bit plus a known
+offset, obtained by applying $J_0^{-1}$. The left
+bits are free. Given $T=U+V$, the left visible bits
+are known, and
+\[
+ T_{\mathcal D}=(I+J_0)(V_{\mathcal D}+Q_0 V_{\mathcal R})
+                                  +J_0P V_{\mathcal L}.
+\]
+The incidence bits therefore have the same description
+from the right and the right bits are free.
+Thus, for each side separately, given $K$ and its
+own vertex bits the receiver knows the entire visible
+word. The encoder in \eqref{eq:bit-matrix} uses no
+part of the second message.
+
+For each public word choose the honest records as
+functions of the probes alone. Copy all keys correctly.
+The receiver knows the realized masks after reading
+the public word. We count payload and filler positions
+that it can recover without error.
+\begin{itemize}
+\item The mismatch masks vanish. In the other test
+without side information use just the payload on $J$.
+In the third test of Section~\ref{sec:bit-roles} put
+a known zero in the payload at every vertex on the
+indicated side. This discloses those visible bits,
+so all other payload positions are recovered.
+\item With the extra observation $S$, its active
+positions give all vertex bits on this side, directly
+or once each through the chosen port and the known
+offsets. Use the full masked payload and the filler
+off the active positions. The same places work for
+both signs. Their common filler can carry the same
+data for both receivers.
+\item For a colour test put zero in the payload at
+the selected vertices, disclosing their bits. Every
+selected incidence copies one of those bits with a
+known offset. Hence all remaining payload positions
+are available. The expected number of selected vertices
+under uniform public letters is $fn/8$, even for the
+flipped key, since the records were chosen before
+using the keys.
+\end{itemize}
+For each test the mean available count is $(k-\alpha)n$.
+Choose the available bits independently and uniformly,
+sharing the needed bits for the two signs, and use
+independent uniform legal tuples in the two copy
+constructions at every site. Use independent uniform
+public letters and uniform $V$. Each receiver reads
+the public word, its available data and its two tuple
+entries. This attains \eqref{eq:bit-honest} by direct
+entropy calculation and the empty test bound.
+
+For a perfect code repeat the schedule in many blocks,
+using each length-$n$ public word equally often in a
+sequence. Such sequences have rate tending to
+$\log|\mathcal G|$. For each sequence form the set
+of all available bit strings together with the two
+tuple words for each test. Set unused bits to zero.
+For each tuple take the uniform type over its possible
+values, separately for each fixed mark value for
+the second tuple. Use sufficiently divisible repetition
+counts. Sharing a filler across signs just identifies
+the corresponding free bits. Under the uniform law on
+this set, the data read by each receiver are uniform
+on their possible values. For the tuples this follows
+by permuting positions within each type, which gives
+every word of the projected type equally often.
+The logarithm of the size of this projected data set
+per use tends to
+\[
+       k-\alpha+(L-k+\alpha)+F(p)+\lambda\theta .
+\]
+Select one second input word and delete all words
+sharing the projected data of any one receiver.
+At each step the fraction of the original set deleted
+is at most the sum of the reciprocals of the projected
+sizes. Greedy selection therefore achieves the displayed
+rate in the limit at every receiver simultaneously.
+The public sequence is already observed, so different
+sequences can use different selections. All visible
+words are allowed independently, with the prescribed
+hidden bits. This proves Proposition~\ref{prop:bit-channel}.

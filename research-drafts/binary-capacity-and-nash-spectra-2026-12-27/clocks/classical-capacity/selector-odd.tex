@@ -1,0 +1,355 @@
+\section{The exact threshold at all alphabet sizes}
+\label{sec:sel-odd}
+
+Unequal classes resolve the odd case. Write
+\begin{equation}\label{eq:odd-A}
+   A(t)=(1-\lambda+\lambda t^{-1/s})^s,\qquad
+   P(t)=\frac{A(t)-1/t}{1-A(t)}\quad(t>1).
+\end{equation}
+Thus $T_{\rm rev}(r,h)=rP(r/h)$, and $P$ is nonincreasing
+for $s\ge1$. We use the limit at one.
+Define
+\begin{equation}\label{eq:odd-thresh}
+ \mathcal L(r)=
+ \max_{\substack{m=2,\ldots,r\\ k\in\{\floor{r/m},\ceil{r/m}\}}}
+        \frac{A(m)\min(r,km)-k}{1-A(m)} .
+\end{equation}
+
+\begin{theorem}[Sharp dummy threshold]\label{thm:sel-odd}
+For every $q,r\ge2$, every admissible $\lambda$ and
+every $s>0$, the least integer $L$ guaranteeing optimality
+of the full first book in the class of
+Theorem~\ref{thm:sel-even} is $\ceil{\mathcal L(r)}$.
+The same threshold applies to the limit and to optimality
+at every length. A table witnessing failure below threshold
+can always use just two different partitions.
+\end{theorem}
+
+There are at most $2(r-1)$ candidates. The term with the
+floor equals $m\floor{r/m}P(m)$. The ceiling can matter
+because a code can take advantage of the remaining letters
+even when their number is less than $m$.
+
+\subsection{All partitions with a common set of bad rows}
+\label{sec:odd-model}
+
+\begin{proposition}\label{prop:odd-model}
+Partition the $r$ letters into $k$ classes of sizes
+$r_1,\ldots,r_k$. On a common set of $q\lambda$ rows
+observe just the class, on the others the whole letter,
+always revealing the active selector. Then $\al_j=k^j$ and
+\begin{equation}\label{eq:odd-model}
+       C_s=q^s\max_{m\in\{1,r_1,\ldots,r_k\}}
+                     A(m)\Big(L+\sum_i\min(m,r_i)\Big).
+\end{equation}
+The same formula holds if the active selector is replaced
+by the indication of a good or bad row.
+\end{proposition}
+
+\begin{proof}[Lower bound]
+The class sequence both bounds and attains the independence
+numbers. Fix an integer $m\ge2$, not necessarily a class size.
+Use a digit in $[m]$ at each of $n$ sites. A tag specifies
+either a dummy with just one allowed digit or a class $i$
+with $\min(m,r_i)$ allowed digits, realized by distinct
+letters. Let $N_l$ be the number of first words with $l$
+good sites. Choose $l$ maximizing $N_l m^{(l-n)/s}$, so
+\[
+   N_l m^{(l-n)/s}\ge
+          q^n A(m)^{n/s}/(n+1).
+\]
+As in \cite[Theorem 15.1]{capacity}, factor $m$ into
+primes with multiplicity. Identify the digit alphabet
+with the product of their fields. In each field choose a
+uniform linear encoder of input dimension
+$\max(0,l-\ceil{\sqrt n})$ and output length $n$.
+On any $l$ positions the probability of a nonzero kernel
+is at most $2^{-\ceil{\sqrt n}}$ per field by summing over
+nonzero inputs. Thus there is a product code $C$ of size
+at least $m^{l-\ceil{\sqrt n}}$ projecting injectively onto
+the good sites of a $1-o(1)$ fraction of these first words.
+Retain those words.
+
+For each tag sequence translate $C$ by a single vector in
+the product group, choosing the translate separately for
+this sequence. The mean number of codewords in the product
+of the allowed digit sets is $|C|m^{-n}$ times its size.
+Keep a translate attaining at least this mean and use its
+intersection with the product. All dummies now have known
+digits and all good active digits are read. The decoder
+knows the tag sequence. For any compatible first word the
+known digits include its good sites. More directly, two
+words giving the same output must agree on the good active
+digits indicated there and on every dummy. Injectivity on
+the good sites of either first word makes them identical.
+The total second count is at least
+\[
+           |C|m^{-n}\Big(L+\sum_i\min(m,r_i)\Big)^n .
+\]
+This proves the lower bound, including $m=1$ by the full
+first book.
+\end{proof}
+
+\subsection{A local count}\label{sec:odd-count}
+
+Use the induction of Theorem~\ref{thm:sel}. At a step let
+$K$ and $hK$ be the available bounds on
+$|D|^s\Phi_b(D)$ and $|D|^s\Phi_{b+1}(D)$ for any nonempty
+suffix set $D$. Thus in the finite induction
+$K=q^{s(n-1)}H_b(n-1)$ and $h$ is the ratio there.
+For the limit induction one uses $K=C^{n-1}\ThetaG^b$
+with a candidate support base $C$ and $h=\ThetaG$.
+
+In each optimum defining the active part $J$, split the
+words by their initial active letter $v$. With the same
+dummy multiplicities as in $J$, let $J_v$ denote the
+resulting counts. Normalize by putting
+\[
+ b_v=|U|^s J_v/K,\qquad B=\sum_v b_v,\qquad
+ z_x=1-|A_x|/|U|,\qquad u=\frac{\sum_x z_x}{q\lambda}.
+\]
+The subscript on $b_v$ distinguishes a weight from the
+number $b$ of auxiliary sites. Then $0\le b_v\le1$ by
+the first argument of \eqref{eq:sel-revealed}. Writing
+$b(S)=\sum_{v\in S}b_v$, the normalized step satisfies
+\begin{equation}\label{eq:odd-step}
+   \frac{|A|^s\Phi_b(A)}{q^s K}
+              \le (1-\lambda u)^s(L+B).
+\end{equation}
+If a clique $S$ has every edge covered by the allowed
+selectors on a fraction $w>0$ of $U$, then
+$b(S)\le w^{-s}$. Indeed restrict to just these suffixes.
+Within $S$, a suffix collision can be completed using a
+common selector at the initial position. Sum the resulting
+bounds by the suffix active sets. In particular, for each
+row class $C_x$,
+\begin{equation}\label{eq:odd-row}
+       b(C_x)\le (1-z_x)^{-s},
+\end{equation}
+with infinity allowed. A suffix failing to cover an edge
+omits at least $q\lambda$ rows. So if $u<1$, putting
+$M=(1-u)^{-s}$ gives
+\begin{equation}\label{eq:odd-mass}
+       B\le hM,\qquad b(S)\le M\quad\text{for every clique }S.
+\end{equation}
+The first inequality uses the second bound in
+\eqref{eq:sel-revealed}. Now the right side of
+\eqref{eq:odd-step} is $A(M)(L+B)$.
+
+\begin{proof}[Upper bound in Proposition~\ref{prop:odd-model}]
+Use the revealed version, which gives an upper bound also
+with just the indication. For $u<1$ use
+$B\le\sum_i\min(M,r_i)$. For $u\ge1$ the bound
+$(1-\lambda)^s(L+r)$ is dominated by the value at the
+largest class size. On each interval between consecutive
+breaks, the expression to maximize has form
+\begin{equation}\label{eq:odd-end}
+                 A(M)(c+eM),\qquad c,e\ge0 .
+\end{equation}
+It has a maximum at an endpoint by the derivative calculation
+after \eqref{eq:sel-step-r}, with variable $M^{-1/s}$.
+This proves the induction with $C$ the right side of
+\eqref{eq:odd-model}.
+\end{proof}
+
+\begin{proof}[Necessity in Theorem~\ref{thm:sel-odd}]
+For any fixed $m,k$ the largest possible sum
+$\sum_i\min(m,r_i)$ is $\min(r,km)$ by distributing the
+letters as evenly as possible. The threshold for that term
+against the full book is the quotient in
+\eqref{eq:odd-thresh}. It is nondecreasing in $k$ up to
+$r/m$ since $m A(m)\ge1$, then decreasing. Thus the
+displayed choices suffice. Proposition~\ref{prop:odd-model}
+proves necessity, using also its lower bound for every $m$.
+A strict excess in the limit gives a finite failure.
+\end{proof}
+
+For example $r=5$, $q=23$, $\lambda=1/23$ and $s=3$
+give $\ceil{\mathcal L(r)}=72$. Keeping just floors would
+give $71$. At $m=3,k=2$ take classes of sizes two and
+three. The threshold lies between $71.01$ and $71.02$.
+The largest floor term, at $m=2$, lies between $70.99$
+and $71$. These comparisons follow by enclosing each
+$m^{-1/3}$ between consecutive multiples of $10^{-8}$
+by cubing.
+
+\subsection{Losing less than one active letter}
+\label{sec:odd-neighbourhood}
+
+The following count explains why allowing arbitrary
+partitions in different rows does not raise the threshold.
+
+\begin{lemma}\label{lem:odd-neigh}
+Suppose $u<1$ and $r-B<1$. The vertices admit a partition
+into at most $\al_1$ sets, each of weight at most $M$.
+The sets need not be cliques.
+\end{lemma}
+
+\begin{proof}
+Work on an induced subgraph with $n$ remaining vertices.
+The remaining deficits $1-b_v$ still sum to less than one.
+For $n\le4$ partition into cliques numbering at most the
+independence number there. To see this, remove a vertex
+whose neighbours form a clique, together with those
+neighbours, counting the removed vertex toward an
+independent set. If there is no such vertex, minimum
+degree is at least two and the only possibility through
+four vertices is the four-cycle. Use two disjoint edges.
+Apply \eqref{eq:odd-mass}.
+
+For $n\ge5$ choose $v$ of largest weight $1-d$ and
+remove its closed neighbourhood. We prove that the
+removed weight is at most $M$. This suffices by recursion,
+since $v$ can be added to any independent set of the
+remainder. For at most one neighbour use the clique
+bound. Otherwise write $Y$ for the total weight of the
+neighbours and $y_x$ for the weight of those in the
+same class as $v$ in row $x$. We have
+\begin{equation}\label{eq:odd-ys}
+  d<1/5,\quad Y\ge 1+3d,\quad
+  y_x>0\ \Longrightarrow\ y_x\ge4d,\quad
+  \sum_x y_x\ge q\lambda Y .
+\end{equation}
+Indeed every other vertex has weight greater than
+$(n-1)d$ since the other $n-1$ deficits are at least $d$.
+Any two neighbours have combined weight greater than
+$1+(n-2)d$. The last assertion counts rows on each edge.
+
+For $t\ge1$ put $\ell(t)=1-t^{-1/s}$. We claim that
+for each nonzero $y=y_x$,
+\begin{equation}\label{eq:odd-share}
+       \ell(1-d+y)\ge (y/Y)\ell(1-d+Y).
+\end{equation}
+It suffices to prove it for the natural logarithm in
+place of $\ell$ and then apply the increasing concave
+function $a\mapsto1-\exp(-a/s)$ vanishing at zero.
+For $d=0$ use concavity directly. For $d>0$, the function
+$\ln(1-d+y)/y$ on $[4d,Y]$ takes its minimum at an
+endpoint. Its derivative has numerator
+$y/(1-d+y)-\ln(1-d+y)$, decreasing in $y$. Moreover
+\[
+  \frac{\ln(1+3d)}{4d}
+       \ge\frac{3}{4+6d}
+       \ge\frac{\ln 2+d}{1+3d}
+       \ge\frac{\ln(2+2d)}{1+3d}.
+\]
+The first inequality uses $\ln(1+t)\ge2t/(2+t)$.
+For the middle one the concave function
+$3(1+3d)/(4+6d)-d$ exceeds $\ln2$ at both ends of
+$[0,1/5]$. Thus the ratio at $1+3d$ is already no
+larger than at $4d$ and can only decrease thereafter.
+This proves \eqref{eq:odd-share}.
+
+By \eqref{eq:odd-row}, $z_x\ge\ell(1-d+y_x)$ for
+nonzero $y_x$. Summing \eqref{eq:odd-share} and using
+\eqref{eq:odd-ys} gives $u\ge\ell(1-d+Y)$, as desired.
+\end{proof}
+
+\subsection{The odd cycle estimate}\label{sec:odd-cycle}
+
+We will also use two price comparisons, for $s\ge1$:
+\begin{equation}\label{eq:odd-comp}
+ tP(t)\ \text{is nondecreasing},\qquad
+ P(t)\le\frac{\ln t}{(t-1)\ln2}P(2)
+                   \quad(1<t\le2).
+\end{equation}
+It suffices to show $(t-1)P(t)/\ln t$ is nondecreasing,
+since $t\ln t/(t-1)$ is nondecreasing. For
+$\lambda=1$ the assertions are immediate. Otherwise
+write $t=e^x$, $x>0$, and
+\[
+     a=\frac{s\ln(\lambda+(1-\lambda)e^{x/s})}{x}.
+\]
+Then $0<a<1$ is nondecreasing by convexity of the
+numerator and $tA(t)=e^{ax}$. Hence
+\[
+  \frac{(t-1)P(t)}{\ln t}
+    =\frac{2\sinh(x/2)\sinh(ax/2)}
+           {x\sinh((1-a)x/2)} .
+\]
+This is increasing in $a$, and also in $x$ at fixed $a$.
+Indeed $\sinh(ax/2)/x$ increases and so does the ratio
+of the other two hyperbolic sines since $y\coth y$
+increases for $y>0$.
+
+\begin{lemma}\label{lem:odd-cycle}
+Let $r$ be odd, $s\ge1$ and suppose $G$ has a fractional
+perfect matching. For $u<1$, $B\le r-1$ we have
+\[
+               A(M)(L+B)\le L+h
+           \quad\text{if}\quad L\ge (r-1)P(2).
+\]
+\end{lemma}
+
+\begin{proof}
+For $M=1$ use \eqref{eq:odd-mass}. Otherwise a sufficient
+condition is $L\ge B P(M)$, since $h\ge B/M$. For
+$M\ge2$ use monotonicity of $P$. For $1<M<2$ it
+suffices by \eqref{eq:odd-comp} that $B\le(r-1)M/2$.
+This holds whenever $\fc(G)\le(r-1)/2$.
+
+A fractional perfect matching gives a cover of the vertices
+by disjoint edges and odd cycles. Indeed on the bipartite
+double cover take a matching between the two copies, which
+exists by the fractional matching and Hall's theorem, and
+decompose the resulting permutation into cycles, splitting
+even cycles into pairs. Split a chorded odd cycle into a
+shorter odd cycle and pairs on the leftover path until
+the odd cycles are induced. There is at least one odd
+cycle. If a triangle occurs use its whole clique and
+cover all remaining vertices at cost one half per vertex
+to obtain $\fc(G)\le(r-1)/2$.
+
+It remains to use an induced odd cycle of length $j\ge5$.
+For each of its edges $e$ let $u_e$ be the fraction of
+suffixes missing all rows merging its endpoints. In one
+row the merged edges on this cycle are a matching.
+At a suffix missing $a$ rows, each missed edge uses at
+least $q\lambda$ of them. Count incidences and average:
+\[
+              0\le u_e\le u,\qquad
+              \sum_e u_e\le\floor{j/2}u.
+\]
+The weight of the two ends of $e$ is at most
+$(1-u_e)^{-s}\le 1+(M-1)u_e/u$ by the clique bound
+on suffixes covering $e$ and convexity. Cover the other
+vertices by their pairs and half-weight cycle edges,
+each edge having endpoint weight at most $M$. Thus
+\begin{align*}
+  B&\le (r-j)M/2+j/2+\floor{j/2}(M-1)/2\\
+   &\le rM/2-3(M-1)/2 .
+\end{align*}
+This is at most $(r-1)M/2$ for $M\ge3/2$. On
+$1<M\le3/2$, use \eqref{eq:odd-comp} and
+$\ln M/(M-1)\le(1+1/M)/2$, by integrating the chord
+of $1/t$. We obtain
+\[
+  B P(M)\le
+  \frac{((r-3)M+3)(1+1/M)}{4\ln2}\,P(2)
+        \le \frac{5(r-1)}{8\ln2}\,P(2).
+\]
+For the last inequality the numerator is convex and
+the endpoints suffice since $r\ge5$. Now $5/8<\ln2$.
+\end{proof}
+
+\begin{proof}[Sufficiency in Theorem~\ref{thm:sel-odd}]
+For $s\le1$ or even $r$ the required terms of
+Theorem~\ref{thm:sel-even} already occur in
+\eqref{eq:odd-thresh}. Suppose $r$ is odd and $s>1$.
+If Lemma~\ref{lem:sel-match} has positive deficiency
+$d$, its proof shows that $L\ge(r-1)P(2)$ suffices,
+since $L+d\ge(r-d)P(2)$. Otherwise $G$ has a fractional
+perfect matching.
+
+Use the finite induction at \eqref{eq:odd-step}. For
+$u\ge1$, the bound $(1-\lambda)^s(L+r)$ is at most
+$A(r)(L+r)\le L+1\le L+h$. For $u<1$ and $B\le r-1$
+use Lemma~\ref{lem:odd-cycle}. Finally if $B>r-1$,
+Lemma~\ref{lem:odd-neigh} gives sizes $r_i$ of $k\le h$
+parts with $B\le\sum_i\min(r_i,M)$. By
+\eqref{eq:odd-end} and the threshold calculation,
+\[
+       A(M)\Big(L+\sum_i\min(r_i,M)\Big)\le L+k\le L+h .
+\]
+This closes the induction and proves the theorem.
+\end{proof}

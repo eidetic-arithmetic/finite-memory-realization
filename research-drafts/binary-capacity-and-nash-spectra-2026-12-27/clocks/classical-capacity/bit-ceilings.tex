@@ -1,0 +1,123 @@
+\section{Binary inputs without extra vertices}
+\label{sec:binary-caps}
+
+Consider a nonempty compact convex set of losses
+$L\subset[0,1]^2$ given from below with
+$\min_L x=\min_L y=0$. Put $L^\uparrow=L+[0,\infty)^2$.
+Suppose that in the positive orthant, including its
+boundary, this upper set is determined by a compact
+price interval $0<a<b$ rational:
+\begin{equation}\label{eq:bit-caps-hyp}
+ L^\uparrow=\big\{(u,v)\in[0,\infty)^2:
+      su+v\ge\min_{(x,y)\in L}(sx+y)
+                         \ \ (a\le s\le b)\big\}.
+\end{equation}
+All polygons satisfy this hypothesis by taking the
+positive finite slopes of their relevant supporting
+lines. A straight segment parallel to an axis requires
+only the coordinate bounds in that direction.
+
+\begin{theorem}[No auxiliary points]\label{thm:bit-caps}
+Under \eqref{eq:bit-caps-hyp} there are positive
+dyadic numbers $c_1,c_2,\lambda$ and a finite
+two-sender deterministic multicast table with
+binary first input and all first outputs binary
+whose three regions are exactly
+\begin{equation}\label{eq:bit-caps}
+               \cldown\big((c_1,c_2)-\lambda L\big).
+\end{equation}
+The parameters and the table can be obtained
+effectively, with $c_1<3/7$.
+\end{theorem}
+
+\begin{proof}
+Use Theorem~\ref{thm:binary-profile} with
+$K=(1,1)-L$, retaining the rational interval in
+\eqref{eq:bit-caps-hyp}. Let $c'_i=p_i+\lambda$.
+The coordinate maxima of the middle set are
+$c'_1,c'_2$ and $c'_1<3/7$ by the construction.
+We impose just these ceilings, with a further
+integer translation at the second user below.
+
+\paragraph{The first ceiling.}
+Write $c'_1=d/u$ and multiply numerator and denominator
+so that $u c'_1/\rho$ is an integral multiple of
+the number of graph rows in Section~\ref{sec:bit-pool}.
+Add $u$ first receivers. At each use a separate
+field of sender two chooses exactly $d$ of them to
+receive $X$ and the rest receive zero. Disclosing the
+second word and averaging gives the ceiling $c'_1$.
+Choices of this field are ignored by the old receivers.
+
+For an honest middle action, distribute $u c'_1/\rho$
+receivers equally over the graph rows, with their
+active sites exactly as on these rows. Give the others
+no graph sites in this block. Every graph site is then
+seen exactly $d$ times, since each triple flag selects
+fraction $\rho$ of the rows. At each pool site choose
+any $d$ receivers. Repeat blocks, rotating the receivers
+cyclically. Every one of them now sees $c'_1$ times
+the length in independent bits under the candidate
+law of Section~\ref{sec:bit-profile-codes}. Indeed its
+selected graph bits are a decoding set or empty in each
+block, together with an independent subset of the pool.
+All choices are fixed and known to the code designers.
+Include these receivers in the same greedy packing.
+This attains the minimum of the first rate of the
+block construction and $c'_1$, so approaching a middle
+point loses nothing in the limit.
+
+\paragraph{The second ceiling.}
+Take $k\ge1$ such that $a_0=2^k c'_2$ is an integer.
+Add $k$ free bits to every old second receiver from
+a single new second field. This translates the upper
+bounds at all prices by $k$, by subadditivity, and
+gives the same increase in the available rates of
+the perfect codes. Add $2^k$ new second receivers,
+one per entry of a fresh tuple with exactly one
+nonzero, having $(2^k-1)^{2^k-1}2^{a_0}$ possible
+nonzero symbols. The calculation and uniform type
+packing of Section~\ref{sec:bit-calibrate} give the
+ceiling $k+c'_2$ with perfect codes in closure.
+Use this independent field to repeat the whole
+second message, restricting the book as necessary.
+Taking repeated blocks and rounding rates down to
+common lengths preserves the limits.
+
+Set $c_1=c'_1$, $c_2=k+c'_2$. Thus all middle points
+in \eqref{eq:bit-caps} are attainable in closure and
+we have both ceilings. The old supporting inequalities
+on $[a,b]$ remain valid after the translation. Applied
+to $(c_1-R_1,c_2-R_2)$, condition \eqref{eq:bit-caps-hyp}
+proves the converse.
+\end{proof}
+
+\paragraph{Classification of normalized shapes.}
+For any finite deterministic table, the individual
+ceilings are computable under all three criteria
+\cite[Section 4]{regions}. Each region has a computable
+dense sequence by the block information formula for
+average error and by enumeration of perfect books for
+zero error and maximal error. A deterministic code
+of maximal error less than one is perfect. Thus the
+losses from the ceilings, scaled by a common positive
+rational to lie in the unit square, are given from
+below with minimum zero in each coordinate. Under
+\eqref{eq:bit-caps-hyp} this suffices to prescribe
+the shape on a binary first input, with a common
+rescaling of losses and new ceilings. This covers
+in particular all normalized polygonal frontiers
+given from below, including noncomputable slopes.
+
+In absolute units a binary first input forces a
+rational first maximum. For each second letter $y$
+let $S(y)$ contain the first receivers where the
+two inputs give different outputs. The maximum is
+\[
+         \max_\pi \min_j\ \sum_{y:j\in S(y)}\pi_y .
+\]
+This is a rational linear program over laws $\pi$
+of the other letter. Disclose the second schedule
+for the upper bound. For the lower bound use fixed
+rational proportions, all first words as candidates,
+and the projection packing above.

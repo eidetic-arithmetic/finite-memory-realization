@@ -1,0 +1,176 @@
+\section{Exact support from common linear observations}
+\label{sec:sel-codes}
+
+Allow several visible tags $i$. At tag $i$ the second
+sender chooses a letter in $V_i$ and its receiver sees
+$(i,f_{xi}(v))$, with arbitrary maps of image sizes
+$d_{xi}$. The first link is still clean. A tag with
+one possible letter can serve as a dummy. Let
+$D=\max_{x,i}d_{xi}$ and use the finite optimization
+\begin{equation}\label{eq:sel-rank}
+   R_s=\max
+   \left(\sum_x H_x^{-1/s}\right)^s\sum_i G_i,
+   \qquad 1\le H_x,G_i\le D,\qquad G_i\le d_{xi}H_x .
+\end{equation}
+In logarithmic coordinates one need only consider the
+vertices. All $H_x,G_i$ there are rational products and
+quotients of the integer bounds, by following chains of
+tight differences to a tight endpoint.
+
+\begin{theorem}\label{thm:sel-codes}
+Always $C_s\le R_s$. The following data give a lower
+bound. Take a product $P$ of finitely many vector spaces
+$P_j$ over finite fields, and for each $x$ a product of
+linear maps $T_x=\prod_j T_{xj}$ acting on the corresponding
+spaces. For each tag take a nonempty subset $S_i\subseteq P$
+and a map $e_i:S_i\to V_i$. Require that for all $x,y,i$
+and $a,b\in S_i$,
+\begin{equation}\label{eq:sel-lin}
+  f_{xi}(e_i(a))=f_{yi}(e_i(b))
+                      \quad\Longrightarrow\quad T_x(a)=T_x(b).
+\end{equation}
+Then
+\begin{equation}\label{eq:sel-low}
+ C_s\ \ge\
+   \left(\sum_x|\ker T_x|^{-1/s}\right)^s\sum_i|S_i| .
+\end{equation}
+In particular a maximizing assignment in
+\eqref{eq:sel-rank} realized as $(|\ker T_x|,|S_i|)$
+up to a common factor gives the whole support at this
+price. A different choice of spaces and sets may be
+used at each vertex.
+\end{theorem}
+
+\begin{proof}
+The upper bound uses the following tensor inequality
+for every nonempty $A\subseteq[q]^n$:
+\begin{equation}\label{eq:sel-tensor}
+  |A|^s\sum_{i^n}\min_{x^n\in A}\prod_{j=1}^n d_{x_j i_j}
+                  \le R_s^n .
+\end{equation}
+It bounds the weighted product by fixing a worst
+first word separately for each tag sequence.
+For a nonzero nonnegative function $u$ on the first
+alphabet,
+\[
+       \Big(\sum_x u_x\Big)^s
+       \sum_i\min_{x:u_x>0} d_{xi}/u_x^s\le R_s.
+\]
+Normalize the maximum to one. Raising all smaller
+entries to at least $D^{-1/s}$ leaves the minima
+unchanged, and we can use $H_x=u_x^{-s}$. The
+objective in logarithmic variables has convex logarithm
+by the log sum exponential inequality, giving the
+vertex assertion. To tensor, split by the initial tag,
+sum over suffix tags before minimizing over initial
+rows, and apply the induction hypothesis on each
+nonempty $A_x$. This bounds the suffix sum at initial
+tag $i$ by $R_s^{n-1}\min_{x:|A_x|>0}d_{xi}/|A_x|^s$.
+Use the displayed function inequality. This is the
+tensor step of \cite[Theorem 15.1]{capacity} for
+arbitrary row sizes.
+
+For the lower bound put $h_x=|\ker T_x|$. Choose a
+type of first words whose total weight under
+$\prod_t h_{x_t}^{-1/s}$ is at least
+$(\sum_x h_x^{-1/s})^n/(n+1)^q$. For this type the
+rank $r_j$ of the block diagonal observation in
+component $j$ is fixed. Choose a uniform random linear
+encoder into $P_j^n$ with input dimension
+$\max(0,r_j-\ceil{\sqrt n})$. For each word the
+probability of noninjectivity after its observation
+is at most $2^{-\ceil{\sqrt n}}$ per component, by
+summing the individual probabilities over nonzero
+inputs. Fix a product code $C$ working for a $1-o(1)$
+fraction of this type and retain those words. Thus
+\[
+       |C|\ge 2^{-O(\sqrt n)}
+                      |P|^n\prod_t h_{x_t}^{-1}.
+\]
+
+For each tag sequence translate $C$ to maximize its
+intersection with $\prod_t S_{i_t}$. The size is at
+least $|C|\prod_t |S_{i_t}|/|P|^n$. Use the encoders
+$e_{i_t}$ on this intersection. If two words can give
+the same output, their tags agree. By
+\eqref{eq:sel-lin} the two translated words have
+identical observations for the first word used in
+one of the transmissions. Linearity makes injectivity
+invariant under the common translation, so they were
+the same word. This proves decodability including the
+case of hidden rows. Sum over all tags and multiply
+by the first book size to the power $s$. Taking
+roots gives \eqref{eq:sel-low}.
+\end{proof}
+
+The theorem includes the common-base prefix model.
+Use the digit alphabet as a product of prime fields.
+The maps erase the first $h_x'$ digits, where $h_x'$
+is the integral potential of
+\cite[Theorem 15.1]{capacity}. For tag $i$ keep only
+the first $g_i'$ digits free and send them in reverse
+order. The received prefix identifies the required
+digits since $g_i'-h_x'\le v(x,i)$. The sets in
+\eqref{eq:sel-lin} also allow letters to be deleted
+independently at each tag, as in
+Proposition~\ref{prop:odd-model}.
+
+\subsection{Several fields and arbitrary directions}
+\label{sec:sel-linear}
+
+\begin{corollary}\label{cor:sel-linear}
+Return to a single active tag and $L$ dummies. Let the
+active alphabet be $\prod_j V_j$ over finite fields of
+sizes $Q_j$. In row $x$ reveal the row and a product
+of linear maps of ranks $k_{xj}$. Suppose that the
+rank vectors are totally ordered coordinatewise. In
+each component require either that the kernels be
+nested, or that $Q_j\ge q$. Then the entire zero-error
+support is given by \eqref{eq:sel-trunc}, with
+$d_x=\prod_j Q_j^{k_{xj}}$. The formula is still
+valid if some row data can be discarded while retaining
+\eqref{eq:sel-lin} in the constructions below.
+\end{corollary}
+\begin{proof}
+The upper bound is Corollary~\ref{cor:sel-row}.
+For $m=d_y$ choose spaces of dimensions $k_{yj}$
+inside $V_j$ on which every row map has rank
+$\min(k_{xj},k_{yj})$. With nested kernels take a
+basis adapted to the flag and use independent directions
+first. Otherwise add one independent vector at a time.
+For each map of rank greater than the current dimension,
+avoid the inverse image of the span of the chosen images.
+These are at most $q$ proper subspaces and cannot cover
+the space: each has at most a $1/Q_j$ fraction of the
+points and they all contain zero. The row $y$ ensures
+independence until the desired dimension is reached.
+
+Take the product of these spaces for $P$, the restrictions
+for $T_x$, the whole product for the active tag, and a
+singleton for each dummy. By comparability the image
+sizes are $\min(d_x,m)$. Apply \eqref{eq:sel-low}.
+This works at every $m$ in the formula. The individual
+maxima are $\log q$ and $\log(L+\max_x d_x)$, so the
+same support mesh as in \cite[Theorem 15.1]{capacity}
+computes the whole region.
+\end{proof}
+
+In particular the digits of a visible prefix can have
+arbitrary, different alphabet sizes. Factor each digit
+into primes and take a separate component for each
+factor. Only the prefix length need be revealed.
+The maps need not be prefix maps. For example take
+four rows on two bits that reveal respectively the
+first bit, the second bit, the pair, and the pair,
+with the row revealed. At $m=2$ the diagonal line
+supplies the required space, and at $m=4$ use the
+whole plane. Here the two kernels are incomparable
+and the field has fewer than four elements. The
+explicit spaces still give the result by
+Theorem~\ref{thm:sel-codes}. The graph is a four-cycle.
+At price one the exact support base is
+$\max(4(L+2),3(L+4))$. Thus $L=4$ suffices for
+optimality of the full book, and every smaller
+integer fails. Indeed the full-book ratios are
+all two by the two-clique cover and the independent
+diagonal, so the finite comparison also applies.

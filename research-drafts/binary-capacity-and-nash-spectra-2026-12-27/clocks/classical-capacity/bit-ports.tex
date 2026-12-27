@@ -1,0 +1,202 @@
+\section{When the choice of a port is hidden}\label{sec:ports}
+
+Here the targets are incidences. The assignment
+of Theorem~\ref{thm:assign} will identify their
+endpoints. A vertex of degree $l$ uses $l$ ports,
+one for each incident edge. The port selected at a
+target need not be fixed before sampling the public
+letters. It may be part of the second message.
+
+For each port $j\in[l]$ take a random set $I_j$
+of sites and a binary word $N_j$, the whole experiment
+independent of $(V,K)$. There are two observations
+for this port, using the \emph{same} $N_j$:
+\begin{equation}\label{eq:port-sign}
+ S_{j,t}^+=V_t,\quad S_{j,t}^-=1-V_t\quad(t\in I_j),
+ \qquad S_{j,t}^+=S_{j,t}^-=N_{j,t}\quad(t\notin I_j).
+\end{equation}
+Assume
+\begin{equation}\label{eq:port-ent}
+       n-H(S_j^\pm\mid K)=O(E),\qquad d=O(E).
+\end{equation}
+Suppose the $I_j$ partition the designated target
+sites $D_*$ except for $O(E)$ expected mistakes,
+counting also any sites outside $D_*$ where a port
+is used.
+
+\begin{lemma}[Lower bound for target bits]\label{lem:coarse}
+Under these assumptions \eqref{eq:coarse-rank} holds
+with an effective $c>0$ depending only on $l$.
+\end{lemma}
+\begin{proof}
+Delete the $O(E)$ target sites at which the probability
+of a mistake exceeds $1/2$. At each remaining target
+some port has activation probability $p_t\ge1/(2l)$.
+For any set $I$ of remaining targets, condition further
+in \eqref{eq:port-ent} on $V_I$. The deficit of each
+word increases by at most $r(I)$. At a target $t\in I$
+the conditional probabilities of one at the chosen
+port differ by exactly $p_t$ in absolute value between
+the two signs. Indeed the common inactive contribution
+cancels and the selection is independent of $(V,K)$.
+The two one-bit deficits sum to at least $p_t^2/2$
+by Pinsker. Sum over $I$, bounding marginal deficits
+by word deficits, to obtain
+\[
+             |I|/(8l^2)\le O(E)+2l r(I).
+\]
+Restoring the deleted sites only changes the error.
+\end{proof}
+
+\begin{theorem}[Distinct ports]\label{thm:ports}
+Assume also \eqref{eq:thin} at the sources and
+\eqref{eq:assigned} on a fixed assignment of bounded
+multiplicity, outside $O(E)$ discarded targets. For
+any fixed $\eta>0$ there are at most $O_\eta(E)$
+pairs $t\ne t'$ having the same assigned source and
+\[
+          \Pr\{t,t'\in I_j\}\ge\eta
+                             \quad\text{for some }j .
+\]
+If $|D_*|=l|J|+O(E)$ then, outside $O(E)$ sources,
+each source has exactly $l$ assigned targets.
+Moreover for every fixed $\epsilon>0$, outside
+$O_\epsilon(E)$ sources, their port assignments are
+bijective with probability at least $1-\epsilon$.
+\end{theorem}
+
+We need an entropy argument for many pairs at once.
+Knowing their bits up to small \emph{joint} uncertainty
+does not give a bound on the sum of their marginal
+uncertainties. The argument below uses the derivative
+in \cite[Section 12, individual tests]{capacity}, with
+a second thinning needed for \eqref{eq:thin}.
+
+\subsection{Conditioning on a sparse sample}
+
+\begin{proof}
+Fix $j$ and first take $k$ pairs with distinct sources,
+one per source, satisfying the probability condition.
+Write $X_i=(V_{t_i},V_{t'_i})$ and $B_i=V_{b(t_i)}$
+for the pair and its source bit. All pair sites are
+distinct. Choose $0<z_0<1/8$, to be made small later.
+Take $z$ uniformly in $[z_0,2z_0]$ and a Bernoulli
+subset $R\subseteq[k]$ at density $z$. Put
+$W_R=(X_R,B_R)$. Then
+\begin{equation}\label{eq:port-predict}
+ \E_{z,R}\sum_{i\notin R} H(X_i\mid K,W_R,B_i)=O_{z_0}(E).
+\end{equation}
+Indeed let
+$\Phi(z)=\E_R H(X_R\mid K,B_R)$, which lies in
+$[0,O(E)]$ by \eqref{eq:assigned}. Differentiating
+the finite polynomial in $z$ gives
+\begin{align*}
+ (1-z)\Phi'(z)
+    =\E_R\sum_{i\notin R}
+     \big[H(X_i\mid K,W_R,B_i)-I(X_R;B_i\mid K,B_R)\big].
+\end{align*}
+For the second terms take a fresh independent half
+of the complement of $R$, denoted by $R'$. At fixed
+$R,R'$ the sum of those mutual informations over
+$i\in R'$ is bounded by
+\[
+     |R'|-H(B_{R'}\mid K,B_R)+H(X_R\mid K,B_R).
+\]
+The first two terms together are at most the deficit
+on the sources indexed by $R\cup R'$. Those sources
+form a product selection with probabilities at most
+$5/8$, so their expected deficit is $O(E)$ by
+\eqref{eq:thin}. The last term is $O(E)$ as well.
+Averaging and doubling proves the needed bound over
+all $i\notin R$. Integration by parts now gives
+\eqref{eq:port-predict}. On the other hand
+\begin{equation}\label{eq:port-side}
+ \E_{z,R}\big(n-H(S_j^\pm\mid K,W_R)\big)
+                      \le O(E)+6z_0 k ,
+\end{equation}
+since the extra conditioning has at most $3|R|$
+bits. All entropies in these formulas are at fixed
+$R$. The selection of ports keeps its original law
+after conditioning on any of these data.
+
+\subsection{A test of the parity of a pair}
+
+Discard for this argument any pairs whose visible
+parity sign $P_i=(-1)^{V_{t_i}+V_{t'_i}}$ has
+$|\E P_i|>1/4$. There are only $O(E)$ such pairs
+by Pinsker, disjointness and $d=O(E)$. Equivalently
+we may take the original list of $k$ pairs to
+exclude these.
+
+Fix $R$ and $i\notin R$. Put $Z=(K,W_R)$.
+Let $\delta_i$ be the sum of the two deficits
+$2-H(S_{j,\{t_i,t'_i\}}^\pm\mid Z)$, and put
+$h_i=H(X_i\mid Z,B_i)$. We claim
+\begin{equation}\label{eq:port-price}
+                           \delta_i+h_i\ge c_\eta>0 .
+\end{equation}
+At fixed $Z$ subtract the sign means of the two
+one-bit observations at either site. This gives
+twice the sign mean of the corresponding visible
+bit times its port probability, which is at
+least $\eta$. Here a sign means $(-1)^{\rm bit}$.
+By Pinsker the expected square of either
+conditional visible sign mean is at most
+$2\delta_i/\eta^2$. Predict $X_i$ from $Z,B_i$
+by the most likely pair. Its error probability is
+at most $h_i$ since $1-\max_x p_x\le H(p)$.
+Except on a set of $Z$ values of probability at
+most $16 h_i+16\delta_i/\eta^2$, the conditional
+prediction error is at most $1/16$ and both
+visible sign means have absolute value at most
+$1/2$. For each such value of $Z$ both predicted
+bits must be nonconstant functions of the one
+bit $B_i$. Thus their parity is constant, and
+$|\E(P_i\mid Z)|\ge7/8$.
+
+There is a separate constraint from the two
+observations of the pair. Average their conditional
+parity sign means. The result is exactly
+\[
+                  p_i\,\E(P_i\mid Z)+a_i ,
+         \qquad p_i=\Pr\{t_i,t'_i\in I_j\}\ge\eta ,
+\]
+where $a_i$ is a \emph{constant} independent of $Z$.
+When just one site is active the two contributions
+cancel. When neither is active the dummy bits are
+the same for the two signs and independent of $Z$
+jointly with the activation pattern. The expected
+square of the displayed expression is at most
+$2\delta_i$ by Pinsker. Hence
+\[
+ \eta^2\operatorname{Var}(\E(P_i\mid Z))\le2\delta_i .
+\]
+If $h_i+\delta_i<\eta^2/128$ for $0<\eta\le1$,
+the lower bound from the prediction gives variance
+at least $(7/8)^3-1/16>1/2$. This proves
+\eqref{eq:port-price} with $c_\eta=\eta^2/128$.
+
+Sum \eqref{eq:port-price} and use disjointness
+in \eqref{eq:port-side} together with
+\eqref{eq:port-predict}. We obtain
+\[
+             c_\eta(1-2z_0)k\le O_{z_0}(E)+12z_0 k .
+\]
+Taking $z_0$ sufficiently small proves the desired
+count. The original multiplicity bound and finite
+port list extend it to all pairs.
+
+If a source has more than $l$ targets, then either
+its probability of some unassigned port or other
+partition error is at least $1/2$, or a pair and
+a port witness the probability bound with a fixed
+positive $\eta$ by the pigeonhole principle.
+The first case occurs at only $O(E)$ sources by
+the expected error bound. The same holds for
+the second by the count just proved. Since the
+multiplicities are bounded and the total number
+of targets is $l|J|+O(E)$, only $O(E)$ sources
+have fewer than $l$. Applying the pair estimate
+with a smaller threshold and the union bound
+over pairs gives the last assertion of the theorem.
+\end{proof}

@@ -1,0 +1,219 @@
+\section{Hidden selectors with at least three rows}
+\label{sec:sel-hidden}
+
+From now on set $\lambda=1/q$ in $A$ and $P$ of
+\eqref{eq:odd-A}. There is no restriction on how
+confusability arises. In particular an edge may require
+different selectors on its two ends.
+
+\begin{theorem}\label{thm:hid-strong}
+For $q\ge3$ and $r\ge2$, even with the selector hidden,
+the full first book is optimal at every length if
+\begin{equation}\label{eq:hid-strong}
+     L\ge rP(r)\quad(0<s\le1),\qquad
+     L\ge rP(2)\quad(s\ge1).
+\end{equation}
+These are exact universal guarantees for $s\le1$ and
+for every even $r$, both at finite lengths taken together
+and in the limit. In particular the exact integer threshold
+at unit price is $r(q-1)$ for all $r$.
+\end{theorem}
+
+The comparison with the revealed guarantee requires some
+care. In the hidden case, fixing an initial active letter
+does not in general allow use of all suffixes in $U$.
+Two suffixes that give a collision may have no common
+initial selector. Also the isolated letters in the proof
+of Theorem~\ref{thm:sel-even} may carry useful selector
+information. We retain them as active letters.
+
+\subsection{Intersecting families}\label{sec:hid-families}
+
+\begin{lemma}\label{lem:hid-family}
+Given an arbitrary distribution on nonempty subsets $T$
+of $[q]$, $q\ge3$, put $w=\Pr(T=[q])$. There exists
+a pairwise intersecting family containing $[q]$, of
+mass $t>0$, with
+\begin{equation}\label{eq:hid-share}
+                      \E |T|\le 1+(q-2)t+w .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Choose $x$ uniformly in $[q]$. Independently choose
+an integer $j$ between $2$ and $\ceil{q/2}$ with
+\[
+     \Pr(j\le i)=\frac{q(i-1)}{(q-2)i},
+             \qquad 1\le i\le\floor{q/2}.
+\]
+This is increasing and at most one, with the remaining
+mass at $\ceil{q/2}$ when $q$ is odd. Include every set
+of size greater than $q-j$, and among sizes from $j$
+to $q-j$ include those containing $x$. Every two
+included sets intersect and exactly one set from each
+complementary pair is included. The inclusion probability
+at size $i$ is $(i-1)/(q-2)$ for $1\le i<q$, directly
+up to half the size and by complementation thereafter.
+The full set is always included. The mean mass therefore
+gives equality in \eqref{eq:hid-share}. A maximizing
+intersecting family suffices, allowing also families
+containing a singleton if the mean mass is zero.
+\end{proof}
+
+For $q=2$, the right side of \eqref{eq:hid-share}
+is just the mean size and gives no control of $t$.
+It is the extra term at $q\ge3$ that allows a sharp
+comparison.
+
+\subsection{An extra endpoint}\label{sec:hid-isolate}
+
+Let $d$ denote the number of isolates in the reduction
+of Lemma~\ref{lem:sel-match} in this section, and
+$v=r-d$. Refine the active outputs by the component
+of that spanning subgraph. This gives an upper bound
+with the same answer at a full first book. The refined
+graph $G_*$ consists of $d$ isolates and $G'$ on $v$
+vertices. If $v=0$, the full book already sends the
+entire second alphabet. Assume $v>0$.
+
+Use the same induction as in Section~\ref{sec:sel},
+now allowing auxiliary positions with active alphabet
+restricted to $G'$. More explicitly, for an auxiliary
+graph $D$ that is a strong product of copies of $G_*$
+and $G'$ use
+\[
+      H_D(n)=\sum_i\binom ni L^{n-i}
+                 \alpha(D\boxtimes G_*^{\boxtimes i}).
+\]
+An empty product has one vertex. In the definition
+of $\Phi_D$ put these auxiliary active positions
+first, with all selectors allowed there. To show
+$|A|^s\Phi_D(A)\le q^{sn} H_D(n)$ the available
+bounds on suffixes with $D$ and $D\boxtimes G'$
+are $K=q^{s(n-1)}H_D(n-1)$ and $cK$, where
+\begin{equation}\label{eq:hid-split}
+     c=\frac{H_{D\boxtimes G'}(n-1)}{H_D(n-1)},
+     \qquad 1\le c\le v/2,\qquad
+     h=\frac{H_{D\boxtimes G_*}(n-1)}{H_D(n-1)}
+       =d+c .
+\end{equation}
+Indeed the fractional perfect matching covers $G'$ by
+cliques and each isolate contributes a separate copy
+of the auxiliary independence number. The base at
+$n=0$ is exact.
+
+Under the uniform distribution on $U$, apply
+Lemma~\ref{lem:hid-family} to the set $T$ of allowed
+initial selectors. For its family of mass $t$ put
+$\tau=w/t\in[0,1]$. For each fixed initial active
+letter, suffixes in this family suffice for the
+single-letter grouping. Any two of them have a
+common initial selector, even if the suffix states
+producing a collision differ. Hence in units $K/|U|^s$
+the active part is bounded by $d/t^s$ on isolates and
+$v/t^s$ on all other letters. On these other letters
+there is also the bound $c/w^s$ using the fully
+available suffixes and an extra $G'$ position. Finally
+we have the bound from a row of largest first slice
+as in \eqref{eq:sel-slices}. With
+\[
+      F(\tau)=d+\min(v,c/\tau^s),\qquad
+      a=\frac{1+(q-2+\tau)t}{q}
+                       \ge\frac{|A|}{q|U|}
+\]
+the resulting estimate is
+\begin{equation}\label{eq:hid-two}
+ \frac{|A|^s\Phi_D(A)}{q^s K}
+       \le a^s L+\min\{r,(a/t)^s F(\tau)\}.
+\end{equation}
+As before, a bound with zero denominator is omitted.
+
+Hold $\tau$ fixed. Up to the crossing of the two
+entries the bound increases with $t$, and from there
+to one a maximum occurs at an endpoint by the same
+derivative test as in Section~\ref{sec:sel}.
+A crossing exists since $F(\tau)\le r$ and $a\le1$.
+At $t=1$ we get the revealed comparison with $v$
+active letters, $L+d$ dummies, and ratio $c$.
+Indeed the bound there is
+\[
+     (1-1/q+\tau/q)^s\big(L+d+\min(v,c/\tau^s)\big).
+\]
+Thus $L+d\ge v P(v/c)$ suffices for that endpoint.
+For $s\ge1$ this follows from $v/c\ge2$ and
+\eqref{eq:hid-strong}. For $s\le1$ use $v/c\le r$
+and the opposite monotonicity of $P$.
+
+At the crossing,
+\[
+  a=\frac1{q-(q-2+\tau)(F(\tau)/r)^{1/s}}
+       \le\frac1{2-(h/r)^{1/s}},
+\]
+since $F\le r$ and $\tau^s F\le d+c=h$.
+Putting $x=(h/r)^{1/s}<1$, it therefore suffices
+for this endpoint that
+\begin{equation}\label{eq:hid-extra}
+       L\ge r\,E_s(x),\qquad
+       E_s(x)=\frac{1-x^s}{1-(2-x)^{-s}} .
+\end{equation}
+This extra test is independent of $q$.
+
+\subsection{Comparing the endpoints}\label{sec:hid-compare}
+
+\begin{lemma}\label{lem:hid-compare}
+For $q\ge3$ and $0<x<1$ we have
+\[
+  E_s(x)\le P(x^{-s})\quad(0<s\le1),\qquad
+  E_s(x)\le 1+1/s\le P(2)\quad(s\ge1).
+\]
+\end{lemma}
+
+\begin{proof}
+Write $z=1-x$ and $f(t)=1-(1-t)^s$.
+For $s\le1$, $f$ is convex with $f(0)=0$. Hence
+\[
+ \frac{f(z)}{f(z/q)}-\frac{f(z)}{f(z/(1+z))}
+    \ge \left(\frac{q}{1+z}-1\right)
+                      \frac{f(z)}{f(z/(1+z))}
+    \ge q-1-z\ge1.
+\]
+This is the first comparison.
+
+For $s\ge1$, the inequality $E_s(x)\le1+1/s$ is
+equivalent to
+\[
+           (2-x)^s(1+s x^s)\ge 1+s .
+\]
+At the endpoints use $2^s\ge1+s$ and equality at
+$x=1$. At an interior critical point we have
+$2s(1-x)x^{s-1}=1$, so the left side becomes
+$(2-x)^{s+1}/(2(1-x))$. Its minimum on $[0,1)$
+is at $x=(s-1)/s$ with value
+$(s+1)(1+1/s)^s/2\ge s+1$.
+
+It remains to use the smallest allowed $q$, namely
+three. With $t=1/s\in(0,1]$ we need
+\[
+       \frac1t\ln\frac{2+2^{-t}}3
+                   \ge\ln\frac{3+2t}{4+2t}.
+\]
+There is equality at one. For $g(t)=\ln((2+2^{-t})/3)$
+we have $g(0)=0$ and $g''(t)\le2(\ln2)^2/9$,
+by differentiating or using the variance of a bit
+of mean at most $1/3$. Thus
+$(g(t)/t)'=\int_0^1 y g''(ty)\,dy\le(\ln2)^2/9<1/15$.
+The derivative on the right is
+$2/((3+2t)(4+2t))\ge1/15$. This proves the comparison.
+\end{proof}
+
+\begin{proof}[Conclusion of Theorem~\ref{thm:hid-strong}]
+For $s\le1$ the lemma gives $E_s(x)\le P(r/h)\le P(r)$.
+For $s\ge1$ use its second comparison.
+Both endpoints in \eqref{eq:hid-two} are therefore
+bounded by $L+h$. By \eqref{eq:hid-split} this closes
+the finite induction. The limit follows by taking
+roots. Sharpness follows from Proposition~\ref{prop:odd-model}
+with only the indication of a good or bad row and one
+bad row. This genuinely hides the selector since
+$q\ge3$. Use one class at small prices and pairs
+for even $r$ at large prices.
+\end{proof}
