@@ -1,0 +1,129 @@
+\section{Joining a zero-rate endpoint to a general tradeoff}
+\label{sec:erasure}
+
+We now settle the absolute problem for \emph{all} downward
+polygons on two messages, even when the vertices off the
+axes cannot be computed. The main step is to keep a pure
+transmission exact while allowing a general compact set
+of positive rate pairs. The controlling sender of
+Section~\ref{sec:unshifted} has rate zero in that pure
+transmission. Even a small extra payment there would
+change the required set.
+
+\begin{theorem}[One pure transmission]\label{thm:pure}
+Let $c>0$ be any individual ceiling. Take a nonempty
+compact convex $K\subset[\eta,D]^2$ given from below,
+where $0<\eta<D$, and fix an integer $Q\ge2$.
+There is a finite two-sender multicast table whose
+zero-error region contains
+\[
+            \cldown\co\big(\{(c,0)\}\cup K\big)
+\]
+and whose average-error support is exactly
+\[
+               \max\{s c,h_K(s)\}\qquad(1/Q\le s\le Q).
+\]
+\end{theorem}
+
+We use two flags. Sender two chooses a pure or a joint
+transmission. In a pure transmission only the first
+message is served, with the first flag controlling
+a possible loss as in Lemma~\ref{lem:guarded-ceiling}.
+In a joint transmission a wrong first flag erases
+the second output. We must show that this cannot
+increase the support by giving a rare choice too much
+information. We start with the conditional entropy of
+the erased output.
+
+\subsection{An erasure estimate for the shared tests}
+
+Use the positive two-user construction in
+\eqref{eq:distcore}, with a fixed schedule of test
+labels. In this subsection write $B$ for the nonpublic
+output, reverting to the notation of
+Section~\ref{sec:prices} for the masks $C,Z$ and
+the inputs $V,U,\mathcal P$. We use $m'$ copies of
+a receiver, with $1/m'\le\lambda/16$,
+$\lambda=1/Q$. Let $D'$ be a binary erasure word
+correlated arbitrarily with the first word, the pair
+still independent of the second input. Require that
+on each erased site the first raw inputs are fixed
+letters, including zeros for all $V,U$ bits and pads.
+Use a letter of $B$ with its first field $U_Z$ all
+zero as the blank. Replace $B$ by this letter on
+erased sites, obtaining $B^\circ$. At each site
+choose $m'-1$ of the copies by a rule of the second
+sender. Copy $j$ gets a marker $G_j$ equal to one
+if chosen and not erased, zero otherwise.
+
+\begin{lemma}\label{lem:erasure}
+In the raw fixed-schedule inequality \eqref{eq:distcore}
+one may replace the subtracted entropy $H(B\mid Y)$ by
+\[
+               \frac1{m'}\sum_{j=1}^{m'} H(B^\circ,G_j\mid Y).
+\]
+Keep the public entropy $H(T)$ as in the original
+inequality and the ordinary first output on the specified
+first inputs. The second word $Y$ may include extra
+fields for choosing the markers.
+\end{lemma}
+
+\begin{proof}
+Use the same deficits $D_0=d_1+d_2+e$, $d_3,d_4$
+as in Section~\ref{sec:prices}. All masking entropies
+are averaged with the second input fixed. Set
+\[
+         L=H(D'\mid U_Z,Y),\qquad
+         e'=H(V_C\mid U_Z,D',Y)\ge e-\min(e,L).
+\]
+The list $U_Z$ survives the erasure exactly. Given
+$Y$ and $U_Z$ the marker in a copy reveals the erasure
+bits on the chosen positions for that copy. The sum of
+the subword entropies divided by $m'$ is at least
+$(1-1/m')L$. Indeed expand each in time order and
+condition on the whole preceding erasure word. Each
+term is included $m'-1$ times. This proof works
+separately at every fixed $Y$.
+
+After the marker and $U_Z$, give the remaining entropy
+the further conditioning $D'$. Then $V_C$ and all
+selected masking pads are recoverable, since at erased
+positions they are fixed zeros and elsewhere we have
+the original fields and the second input. Thus in the
+second entropy bound of Section~\ref{sec:prices} replace
+the contribution $-e+b_*$ by at most
+\[
+                     -e'-(1-1/m')L+b_*',
+\]
+where $b_*'$ is the selected pad deficit with the
+additional conditioning $D'$. The full pad deficit
+given $V,U,D'$ is now at most
+\[
+             d_3+(1+K_1)D_0+H(D'\mid V,U)
+                         \ \le\ d_3+(1+K_1)D_0+L .
+\]
+The last inequality uses independence of the first
+data and erasures from the second input. The same
+sampling proof, with the chain deficits conditional
+on $V,U,D'$, gives
+\[
+               b_*'\le d_4/2+(\lambda/16)(d_3+D_0+L).
+\]
+Since
+\[
+      \min(e,L)-(1-1/m'-\lambda/16)L
+                          \le (1/m'+\lambda/16)e ,
+\]
+the additional cost over the original estimate using
+the pad bound is at most $\lambda e/8$. This fits
+strictly inside the remaining coefficient
+$(3/4-1/8-1/16)\lambda$ on $D_0$ in the proof of
+Theorem~\ref{thm:contacts}. The schedule repair
+precedes this deficit calculation and is unchanged.
+\end{proof}
+
+This estimate uses only a fraction of the entropy of
+the erasure pattern. A marker identically one before
+erasure would introduce a new output of previously
+zero probability. Omitting one copy per site lets us
+use ordinary entropy tangents at interior probabilities.

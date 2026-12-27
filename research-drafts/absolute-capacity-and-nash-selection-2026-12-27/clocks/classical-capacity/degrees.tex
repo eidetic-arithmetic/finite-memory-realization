@@ -1,0 +1,282 @@
+\section{Degrees of whole regions and individual optima}\label{sec:degrees}
+
+Use rational approximations to a real, or finite rational
+nets at prescribed Hausdorff accuracy to a compact set.
+We compare the oracles needed to produce such approximations.
+A c.e.\ degree is the Turing degree of a computably
+enumerable subset of the natural numbers. Write $\vee$
+for join of degrees. The following strengthens the
+computability classification in Corollary~\ref{cor:degrees}.
+
+\begin{theorem}[Simultaneous degree classification]\label{thm:degrees}
+For all nonempty subsets $S$ of a fixed finite user set
+consider the following data.
+\begin{itemize}
+\item The degree $\mathbf d_S$ of the entire projected region.
+\item The degree of its largest equal rate, and the degrees
+of its support at any specified finite list of pairwise
+nonproportional strictly positive rational prices on $S$.
+\end{itemize}
+For any one of the three error criteria the only
+restrictions for deterministic unicast are these.
+All degrees are c.e., singleton data have degree zero,
+$\mathbf d_T\le\mathbf d_S$ for $T\subseteq S$, and
+every listed scalar degree on $S$ is at most
+$\mathbf d_S$. Every such assignment can hold for all
+three criteria together, with the entire regions equal.
+
+More precisely, on each nonsingleton $S$ the listed
+scalar optima, including the equal rate, can have
+arbitrary prescribed left c.e.\ values in $[0,1]$ up to
+separate computable integer additions. One can specify
+$\mathbf d_S$ as above at the same time.
+\end{theorem}
+
+\begin{proof}
+The support values are uniformly left c.e.\ by the block
+or perfect code formulas. They are uniformly Lipschitz in
+price by the alphabet bounds. For the entire region $D$
+of a projection let $(w_j)_{j\ge1}$ be a computable enumeration
+of all rational nonnegative prices summing to one, and put
+\[
+                 a=\sum_{j\ge1}2^{-j} h_D(w_j).
+\]
+This left c.e.\ real computes all the summands uniformly.
+Approximate the series by finite sums of nonnegative lower
+estimates, waiting for the remaining error to be less
+than the desired error on term $j$ times $2^{-j}$.
+From the resulting support data one can compute $D$.
+For example, enumerate increasing finite downward hulls
+of rational points in $D$ dense in the limit, by rounding
+achievable vectors down. Use convex hulls and wait for
+their supports to approximate the target on a sufficiently
+fine finite price net. The Lipschitz bound then controls
+all prices on the simplex. By downward closure it suffices
+to test nonnegative prices, since the support at a signed
+price equals the support at its positive part. Separation
+after adding a cube of the allowed error proves the
+Hausdorff bound in the maximum norm. Conversely any
+Hausdorff name of $D$ computes $a$, by the geometric tail.
+A left c.e.\ real has c.e.\ degree by its lower rational
+cut if irrational, and has degree zero if rational.
+
+Projections are computable from a net. The equal rate is
+$\max_{v\in D}\min_i v_i$ by downward closure. Thus it is
+left c.e.\ and computable from $D$, as are the individual
+support values. The singleton assertion follows from the
+log range sizes. This proves all the necessary conditions.
+
+\paragraph{Separating finitely many objectives.}
+Work separately in the coordinates of each nonsingleton
+$S$. In addition to the listed prices take two new
+strictly positive rational rays, one represented by $p$
+for the equal rate, one by $q$ for the degree of the
+whole projection. Include a left c.e.\ number in $[0,1]$
+of degree $\mathbf d_S$ at $q$, for example the sum of
+$2\cdot4^{-j-1}$ over $j$ in a c.e.\ representative.
+Write $z_w$ for the target at each ray, using the
+equal-rate target at $p$. Put $\sigma_w=w\cdot\mathbf1$.
+
+Choose rational centers $v_w$, with $v_p=0$, so that
+each price $w$ strictly prefers its own center, even
+if the centers are changed independently by any of
+the shifts on the following segments:
+\begin{equation}\label{eq:degree-segments}
+   [0,z_p\mathbf1],\qquad
+   v_w+[0,(z_w/\sigma_w)\mathbf1]\quad(w\ne p).
+\end{equation}
+Here $[0,x]$ denotes the line segment. To do so start with
+$w/\|w\|_2-p/\|p\|_2$ as the center for $w$. Strict
+preference follows from strict Cauchy--Schwarz between
+distinct rays. Approximate rationally preserving all
+finitely many strict comparisons and dilate by a common
+large integer, using the shift bounds with $z_w\le1$.
+Also make $w\cdot v_w$ integral for every $w$ by clearing
+denominators.
+
+Take $K_S$ to be the convex hull of \eqref{eq:degree-segments}.
+This set is given from below and its Hausdorff degree
+is at most $\mathbf d_S$. Apply Theorem~\ref{thm:recursive}
+with $Q$ covering the chosen ratios on every subset.
+By adding a common number of private bits we can require
+that $(N-b_{|S|})\sigma_w$ be integral for every price.
+Indeed take $B$ divisible by all price denominators at
+the spacing step and take the same divisibility for $N$.
+At $w\ne p$ the support is
+\[
+       (N-b_{|S|})\sigma_w+w\cdot v_w+z_w.
+\]
+At $p$ the diagonal point of rate $N-b_{|S|}+z_p$
+is attained in the region and the support there proves
+it is optimal for the equal rate. In particular the
+projection computes the marker at $q$. Conversely the
+projection uses only sets $P_T$ with $T\subseteq S$ as
+in Corollary~\ref{cor:degrees}. They are all computable
+in $\mathbf d_S$, and finite hulls, projections and
+downward closure here preserve this bound.
+\end{proof}
+
+Thus even computability of every requested scalar,
+on every projection, may give no information about
+the degree of the full region beyond the necessary
+inequalities. The finiteness of the price lists matters.
+Uniform access to a dense list with a known alphabet
+bound does compute the region.
+
+\begin{corollary}[All directions individually]\label{cor:nonuniform}
+For any increasing assignment of c.e.\ degrees to projections,
+zero on singletons, there is a unicast realization with
+the three regions equal in which \emph{each} computable
+price has a computable optimum on every projection.
+Even at every real price there is a computable maximizing
+point. All projected equal rates are computable.
+\end{corollary}
+\begin{proof}
+Use Theorem~\ref{thm:recursive} with $Q=2$. For $S$ of
+size at least two let $A_S$ be c.e.\ of the assigned
+degree. Take the convex hull of zero and the points
+\[
+      (-2a_j-a_j^2,\,2a_j,\,0,\ldots,0),
+                  \qquad a_j=2^{-j-2},\quad j\in A_S .
+\]
+The generating set is compact with only possible
+accumulation point zero, and every point of it is
+rational. The set is given from below and the tail
+is uniformly small. At price $(1,1+a_i,1,\ldots,1)$
+the unshifted support is $a_i^2$ for $i\in A_S$ and at
+most $3a_i^2/4$ otherwise, by completing the square.
+This recovers $A_S$ from the projection. The upper
+degree bound follows as in Theorem~\ref{thm:degrees}.
+Each support has a maximizer among the translated
+generators or singleton points, which are all computable.
+At equal weights zero maximizes on every $K_S$, so the
+corresponding diagonal point gives the equal rate.
+\end{proof}
+
+For noncomputable assigned degrees there is no uniform
+procedure even for the rational prices, by the same gap
+calculation.
+
+\subsection{Arbitrary degree patterns on a dense list}
+
+Call a sequence of degrees uniformly c.e.\ represented
+if it is the sequence of row degrees of one c.e.\ subset
+of $\mathbb N^2$. No uniform reduction from the rows to
+a particular chosen representative of each degree is
+required.
+
+\begin{theorem}[Dense prescriptions]\label{thm:dense}
+On each nonsingleton projection $S$ fix a computable list
+without repetitions of relative prices $x_j$ in a
+nondegenerate compact positive rational box, normalizing
+the remaining coefficient to one. The list may contain
+\emph{all} rational points. Include the largest equal rate
+on every such projection in the list of objectives.
+
+The possible sequences of degrees of the resulting
+optima are exactly the uniformly c.e.\ represented ones.
+One unicast table realizing them can have all three regions
+equal. On a neighborhood of each box the support in
+relative coordinates is $C^\infty$ with positive definite
+Hessian. The unique maximizing vector on that projection
+has the same degree as the value at each listed price.
+Given c.e.\ representatives, the whole projection on $S$
+can have degree exactly the joint degree of all rows on
+the nonsingletons $T\subseteq S$.
+\end{theorem}
+
+\begin{proof}
+For necessity take the cuts on the rationals strictly
+below each optimum. They are uniformly c.e., even at
+computable prices given by approximation algorithms.
+Individually they preserve degree, including when a
+particular value is rational.
+
+For sufficiency let $m=|S|-1$ and use coordinates
+$(1,x)$ on this projection. Enlarge the box slightly
+to a closed rational box $B$ still in the positive
+orthant. Choose a rational point $x_0$ in its interior
+outside the original box and index the listed prices
+starting at one. Row zero specifies the equal rate.
+Write $\sigma(x)=1+\sum x_l$. We construct the profile
+\begin{equation}\label{eq:dense}
+ f(x)=\|x-x_0\|_2^2+
+      \sigma(x)\sum_{(j,n)\in A} c_{jn}
+             \Phi((x-x_j)/r_{jn}),
+\end{equation}
+where $A$ is the specified c.e.\ array for this projection.
+Use the product $\Phi$ of $m$ copies of $\phi$ from
+Theorem~\ref{thm:attain}. It has value one and zero
+gradient at the origin. Its support is the unit cube
+in maximum norm.
+
+For $j,n\ge0$ choose positive dyadic $r_{jn}\le1$ so
+that the closed cube of this radius at $x_j$ avoids
+\emph{all} $x_l$ with $l\le j+n$ other than $x_j$.
+Strict separation of finitely many distinct computable
+points can be found by search. Choose a computable
+integer $C\ge1$ so the operator norm of the Hessian
+of $\sigma(x)\Phi((x-x_j)/r)$ on $B$ is bounded by
+$C r^{-2}$ for $0<r\le1$. For instance the product
+rule and the bounds $|\phi'|,|\phi''|\le512$ suffice.
+Take positive rational $c_{jn}$, decreasing in $n$
+by a factor of at least four, with
+\[
+              c_{jn}\le C^{-1}2^{-j-n-5} r_{jn}^{j+n+2}.
+\]
+The Hessian perturbation has norm less than one.
+For every fixed higher derivative the series converges
+uniformly, since its inverse power of the radius is
+absorbed when $j+n$ is large. The profile is strongly
+convex, smooth and uniformly left c.e.\ on rational
+inputs by positivity of $\sigma$ on $B$. Its size and
+Lipschitz bounds are effective.
+
+At $x_j$ all other rows together contribute only a
+finite sum, from pairs $(l,n)$ with $l+n<j$. For a
+fixed $j$ their membership bits are finitely many
+constants. The same holds for derivatives. The own
+row contributes the real
+\[
+                    y_j=\sum_{n:(j,n)\in A} c_{jn}
+\]
+times $\sigma(x_j)$. This real has exactly the degree
+of its row. The tail after $n$ is at most $c_{jn}/3$,
+so the bits can be decoded successively. At $x_0$
+the value and gradient are $\sigma(x_0)y_0$ and
+$y_0\mathbf1$. For a differentiable support $f$ at an
+interior point the maximizing vector is uniquely
+\[
+                  (f(x)-x\cdot\nabla f(x),\ \nabla f(x)).
+\]
+Indeed its last coordinates give a subgradient.
+Thus the optimizer at $x_0$ is diagonal.
+
+Apply the minorant construction of Corollary~\ref{cor:many}
+on each enlarged box and then Theorem~\ref{thm:recursive}.
+The translations are computable and preserve the degree
+statements. At $x_0$ the diagonal point and supporting
+inequality give exactly the required equal rate.
+To verify the last assertion, the projected region
+computes all the rows on the internal subsets uniformly.
+On each subset decode them in order of $j$. When
+decoding a bit only finitely many bits from earlier
+rows are needed, by the separation of the cubes. The
+recursion terminates since the row indices decrease.
+
+Conversely, with those rows as oracle the profiles are
+uniformly computable on the enlarged boxes by the
+geometric bounds. The compact sets of bounded minorants
+are then computable. They are effectively closed by
+the inequalities on a dense set and are also given from
+below. In a compact box these two descriptions give
+finite nets by searching for finite covers by small
+balls about the dense points together with the open
+complement. Only those internal bodies are needed to
+compute the projection.
+\end{proof}
+
+This last assertion concerns the chosen representatives.
+The degrees of the rows separately need not determine
+their joint degree. For instance every row may be
+finite while the array codes the halting problem.

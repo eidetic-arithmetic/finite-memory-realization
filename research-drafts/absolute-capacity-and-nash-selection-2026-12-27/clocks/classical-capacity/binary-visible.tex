@@ -1,0 +1,555 @@
+\section{One visible bit on a one-sided channel}
+\label{sec:binary}
+
+We now give the first receiver a single bit. There
+are still only two senders and only the second message
+has several receivers. The alphabet of the first
+\emph{input} can also be fixed, independently of
+the problem being encoded.
+
+\begin{theorem}[Binary observation]\label{thm:binary}
+From a Boolean combination of fixed-point queries on
+two permutations with supremal mean $\omega$, one
+can effectively construct a finite deterministic
+two-sender channel with
+\[
+       X=(V,U_1,U_2)\in\bits^3,\qquad O_1=V ,
+\]
+and a finite group of receivers for the other message.
+For an effectively specified integer $m$ and a finite
+public alphabet $\mathcal G$ the three regions all
+contain the point
+\begin{equation}\label{eq:binary-point}
+      (1,R),\qquad
+      R=\log|\mathcal G|+\tfrac32-\frac{1-\omega/5}{2m}.
+\end{equation}
+For every $s\ge1$ the support in direction $(s,1)$ is
+$s+R$ for all three criteria. In particular the sum and
+the rate at the first ceiling realize the full left-c.e.\
+range up to the indicated computable affine normalization.
+\end{theorem}
+
+By \cite[Theorem 9.2]{capacity} the action values here
+are exactly the left-c.e.\ numbers in the unit interval,
+effectively on any closed rational subinterval of its
+interior. With just one possible first output, the
+first rate vanishes and the remaining capacity is a
+computable individual ceiling. Thus the visible alphabet
+is minimal even for a noncomputable average-error sum.
+This result uses additional receivers for the second
+message. In Section~\ref{sec:edge} the unicast construction
+had only one hidden bit but many visible letters.
+
+The construction uses complementary receivers. Two
+receivers inspect opposite parts of a hidden bit word.
+They must jointly account for \emph{every} visible bit,
+including the bits at sites where the reported Boolean
+test fails. A small fraction of the receivers also
+pay for such a failure. We first give the matching
+estimate.
+
+\subsection{Complementary observations recover a permutation}
+
+Write $\mathsf d(F,F')=H(F\mid F')+H(F'\mid F)$
+for the information distance of two random variables.
+For words $V,U\in\bits^n$ of arbitrary joint law,
+independently draw two sets $Z,C\subseteq[n]$ of any
+joint law. Entropies of selected letters are evaluated
+at fixed sets. Regard $Z$ also as a binary word.
+
+\begin{lemma}\label{lem:binary-round}
+Put $d=n-H(V)$ and
+\[
+   D=\E\big(H(V_C\mid U_Z)+H(V_{C^c}\mid U_{Z^c})\big),
+               \qquad L=d+n-H(Z)+D.
+\]
+Then $n-H(U)\le d+D$ and there is a fixed
+permutation $P$ of the sites such that
+\begin{equation}\label{eq:binary-round}
+              \mathsf d(U_A,V_{P A})\le K L
+                          \qquad(A\subseteq[n])
+\end{equation}
+for an absolute effective $K$. Consequently, for any
+further pair of random masks $Z',C'$ independent of
+the bit words, even when determined by hidden choices,
+\[
+  \E|C'\triangle P Z'|
+   \le (K+3)L+2\E\big(H(V_{C'}\mid U_{Z'})
+                          +H(V_{(C')^c}\mid U_{(Z')^c})\big).
+\]
+\end{lemma}
+
+\begin{proof}
+We detail the single-bit version of
+\cite[Section 2.4, permutation recovery]{capacity}
+and \cite[Section 3]{ok}. The inequality for $H(U)$
+follows from $H(V\mid U)\le D$. At every pair of masks
+write $D(Z,C)$ for the sum inside $D$. We have
+\begin{align}
+ H(U_Z\mid V_C)+H(U_{Z^c}\mid V_{C^c})&\le D(Z,C)+d,\nonumber\\
+ \mathsf d(U_Z,V_C)&\le 2D(Z,C)+d .\label{eq:complement}
+\end{align}
+Indeed the sum of the two $U$ entropies is at most
+$n$ and that of the two $V$ entropies is at least
+$H(V)$. These bounds apply to any masks.
+
+Use the triangle inequality for $\mathsf d$. On the
+same side, distance of subwords is between the Hamming
+distance of the sets minus twice the full deficit and
+the Hamming distance. For pairs of sets on the two
+sides, taking unions costs the sum of the two distances,
+and taking intersections costs at most that sum plus
+the two full deficits. For the latter, the estimate
+\[
+ H(W\mid F)\le H(W\mid F,G)+H(W\mid F,G')
+                       +I(G;G'\mid F)
+\]
+applies to the intersection word $W$ on one side,
+the common word $F$ on the other and the two disjoint
+remainders $G,G'$ on that other side. The mutual
+information costs at most the full deficit on that
+side. Use both orders.
+
+For any prescribed $A$ couple two copies of $Z$ as
+follows. At each site start with a fresh fair bit
+in each copy, equal on $A$ and opposite off $A$.
+In each copy couple this bit maximally to the actual
+next law given that copy's own past. Thus the set of
+agreement equals $A$ except with probability at most
+$2\sqrt{d_i}$ at site $i$, where
+$d_i=1-H(Z_i\mid Z_{<i})$. This uses Pinsker and
+Jensen. Repeat three times independently and use
+majority. The error probability is at most $12d_i$.
+Complete the $C$ masks in each copy conditionally.
+Agreement is a union of two intersections using both
+a mask and its complement. Majority is a union of three
+pairwise intersections. Apply the same operations to
+the $C$ masks. By \eqref{eq:complement} and the distance
+bounds the expected distance between the two resulting
+subwords, after replacing the first mask by $A$, is
+at most $200L$. In detail each intersection in the
+agreement test costs at most $2\cdot 3L+2L$, each
+agreement at most $16L$, and each final intersection
+at most $34L$. The last replacement costs at most
+$12L$. Hence for every $A$ there is a set $\Phi(A)$
+with $\mathsf d(U_A,V_{\Phi(A)})\le200L$.
+
+For clarity we finish the rounding with loose constants.
+The errors in preserving size, unions, intersections
+and complements under $\Phi$ are at most $2000L$
+each, measured by absolute difference for size and
+Hamming distance otherwise. For size compare the
+two entropies to their bit counts. For a union or
+intersection compare both images through the corresponding
+$U$ word. For a complement bound the size of the
+intersection and the size missed by the union by
+comparing with the empty and full $U$ words.
+Writing symmetric difference as a union of two
+differences gives additive error at most $10^4L$.
+Thus, with addition modulo two,
+\[
+       |\Phi(A+A')+\Phi(A)+\Phi(A')|\le 10^4L .
+\]
+Here and below bars of a binary vector count ones.
+
+For a coordinate of $\Phi$ put $f=(-1)^{\Phi_i}$.
+Its additive test failure probability $\epsilon_i$
+on two fresh uniform inputs satisfies
+$1-2\epsilon_i=\sum_\chi\widehat f(\chi)^3
+ \le\max_\chi\widehat f(\chi)$ by Fourier expansion
+and Parseval on the binary cube. Choosing the maximizing
+character per row gives a linear map within $10^4L$
+on average. Write an arbitrary input as a uniform
+vector plus its translate to get distance at most
+$3\cdot10^4L$ everywhere. The linear map now has
+size and intersection errors at most $10^5L$.
+A row $a$ of weight at least two has
+$a(xy)+a(x)a(y)$ a nonzero bilinear form, for
+coordinatewise products. Its probability of being
+one is at least $1/4$. There are at most $4\cdot10^5L$
+such rows. The indicator of the inputs unused by
+rows of weight one has image of weight at most this
+number. By the size estimate at most $5\cdot10^5L$
+inputs are unused. Keeping one singleton row for
+each used input and completing arbitrarily gives
+\eqref{eq:binary-round} with $K=10^6$. The last
+claim follows by comparison through $U_{Z'}$ and
+\eqref{eq:complement}, using the same-side lower
+bound. The uniformity over $A$ is essential here.
+\end{proof}
+
+\subsection{Making the verdict local at a fixed site}
+
+We use a change in the two-permutation coding of
+\cite[Lemma 9.1]{capacity}. Given the Boolean test of
+Theorem~\ref{thm:binary}, make a new test on permutations
+$P_1,P_2$ of the sites. It accepts only where $P_1$
+fixes the site, and has supremal mean $\omega/5$.
+Indeed call a site $v$ a base if $P_1v=v$ but
+$P_1$ moves the next four points in the $P_2$ direction.
+The five-point intervals starting at bases have distinct
+sites and are pairwise disjoint. At a base simulate the
+two permutations by
+\[
+             P_2^{-(2j-1)}P_1^2P_2^{2j-1}
+                               \qquad(j=1,2).
+\]
+Require that every simulated step of every query,
+including inverse steps, reaches a base. Accept just
+at bases passing this requirement and the old test.
+These are Boolean combinations of fixed-point queries
+since a test at the image of a site uses conjugation.
+Complete the restrictions of the two simulated maps
+between bases arbitrarily to permutations of the bases.
+Every acceptance survives. This bounds the number of
+acceptances by $\omega$ times the number of bases.
+Conversely make five sites per old vertex, cycling
+them with $P_2$. Fix position zero under $P_1$, send
+$2j-1$ to $2j$ at the same vertex and return to
+$2j-1$ at the image under old generator $j$.
+This proves the claim and preserves finite attainment
+in both directions for a positive value.
+
+Write $\Omega=\omega/5$. Use a list of $k\ge1$
+nonempty words for all new queries, including the
+one-letter word $P_1$. Empty words are constants.
+Choose an integer $a$ with $k2^{-a}\le1/8$.
+The second input will declare at every site one of
+three verdicts:
+\begin{itemize}
+\item accept, submitting a passing bitmap of the new
+test, including the claim that $P_1$ fixes this site,
+\item reject, with no certificate required,
+\item exempt, submitting the claim that $P_1$ moves
+the site.
+\end{itemize}
+Denote the accept indicator by $A$. With the first
+input as in the theorem put
+\begin{equation}\label{eq:xor-verdict}
+        B=U_1\oplus V,\qquad
+        \mu=\mathbf1_{\{\text{not exempt}\}}\mathbf1_{\{A\ne B\}}.
+\end{equation}
+In a truthful transmission the hidden bit at a fixed
+site will have the same value as $V$ or its complement,
+so $B$ can state the verdict there. At a moved site
+the exempt option allows the bit to carry data from
+another site.
+
+\paragraph{Registers on paths.}
+The second input has a public part $G$, in a full
+product alphabet $\mathcal G$. It contains one bit
+$G_0$, an independent list of $a$ probes and two
+key bits per query, and an index in $\mathbb Z/m$.
+Here independence describes the uniform reference law.
+No restriction on the actual input law is intended.
+Write $Y$ for the whole second word. For each query
+$w$ the sender also supplies a hidden two-bit colour
+at every site. The initial registers for $w$ are
+its $a$ probes, its two keys, and the colour added
+bitwise to its keys. The sender supplies a bit at
+every step of every register. Its terminal registers
+claim the initial values at $w(v)$, now at site $v$.
+
+The tests below compare two sets of sites $Z,C$
+for one generator $j$, with intended relation $C=P_j Z$.
+Their membership bits are local second-input fields.
+For a step passing a register along $P_j$, take the
+old one-set as $Z$, the new one-set as $C$.
+For passage along $P_j^{-1}$ interchange the two.
+Thus to obtain initial values at $w(v)$ we pass
+the data in the direction $w^{-1}$, inverting
+and reversing the traversal. Use a test for each
+bit and step, called a path test. Include also
+one base test per generator with $Z$ the one-set
+of $G_0$ and a freely submitted $C$.
+
+At an accept verdict, for every submitted fixed
+point require the terminal probes to agree with
+the original ones. For every submitted movement
+require the terminal colour, recovered by adding
+the terminal keys back, to differ from the local
+colour. At an exempt verdict require the latter
+check for the query $P_1$. These checks are
+restrictions of the second alphabet only.
+Rejection is always available. Truthful colours
+exist by three-colouring the nonloop edges of each
+word permutation separately. With truthful reports,
+under uniform public letters, each individual
+register bit at any step is fair, independently
+of the public index. This is the purpose of the
+two keys.
+
+\subsection{The channel and its block inequality}
+
+For every test take two complementary masks
+$(Z,C)$ and $(Z^c,C^c)$. Each of the two has $m$
+receivers, numbered by $r\in\mathbb Z/m$.
+Take $J=6$, $m>2J$, with a further lower bound on
+$m$ below. Use $(Z,C)$ to denote the masks for the
+particular sign being considered. Each receiver
+gets the public letter $G$ and two more bits.
+Separate second-input bits $N_r,M_r$ are supplied
+for every test, sign and copy. The output bits are
+\[
+ S_r=\begin{cases}U_j&\text{on }Z,\\
+                    N_r&\text{elsewhere},\end{cases}
+                       \qquad  M_r\oplus W_r .
+\]
+On $C$ put $W_r=V$ for every copy. Outside $C$ use
+the public index $l$ and the following rule, with
+subscripts modulo $m$:
+\begin{equation}\label{eq:xor-table}
+  W_l=(1-A)V,\qquad
+  W_{l+2h-1}=\mu V,\qquad W_{l+2h}=\mu(1-V)
+                                 \quad(1\le h\le J).
+\end{equation}
+Use zero at all remaining copies. Only the channel
+evaluates \eqref{eq:xor-verdict} and \eqref{eq:xor-table}.
+In particular the second sender need not know $V$
+or any of the hidden bits.
+
+\paragraph{Conditional entropy of the masks.}
+Use arbitrary independent input words. Put $d=n-H(V)$,
+$d_G=n\log|\mathcal G|-H(G)$, and for a test $t$ put
+\[
+ D_t=\E\big(H(V_C\mid U_{j,Z})+
+                       H(V_{C^c}\mid U_{j,Z^c})\big).
+\]
+Subscripts after the comma restrict the word $U_j$.
+As before the entropies inside the expectation fix
+the second input. Put $u=\E\sum_v\mu_v$ and
+$f=\E\sum_v(1-A_v)$. Let $D^0_j$ be $D_t$ at
+the base test for $j$.
+
+Fix $Y$. Consider the entropy of $W_r$ outside $C$
+given $V_C,U_{j,Z}$, summed over copies. Make a
+list $F$ of the bits $(1-A)V$ outside $C$ and a
+list $M$ of the pairs $(\mu V,\mu(1-V))$ there.
+Each bit of $F$ is covered once, each bit of $M$
+is covered $J$ times. Expand the subword entropies
+in the order $M,F$ with the entire preceding list
+as further conditioning. With $Q=(V_C,U_{j,Z})$
+the sum is therefore at least
+\[
+ H(M,F\mid Q)+(J-1)H(M\mid Q)
+                   \ \ge\ H(F\mid Q)+(J-1)H(M\mid Q).
+\]
+Writing $C'$ for the complement of $C$, we have
+\begin{align*}
+ H(F\mid Q)&\ge |\{v\in C':A_v=0\}|-d-H(U_{j,Z}\mid V_C),\\
+ H(M\mid Q)&\ge \E\big[\textstyle\sum_{v\in C'}\mu_v\mid Y\big]
+                               -d-H(U_{j,Z}\mid V_C).
+\end{align*}
+For the second inequality the list $M$ identifies
+the mismatch positions and supplies the missing
+visible bit on each such position. Complete the
+other positions at one bit each and use
+$H(V_{C'}\mid V_C)\ge |C'|-d$. This argument
+allows $\mu$ to depend on the first data.
+Adding the complementary sign, using
+\eqref{eq:complement} and averaging over $Y$, the
+extra subtracted entropy beyond the basic masks
+in the two signs together, averaged over copies,
+is at least
+\begin{equation}\label{eq:binary-charge}
+             \frac{f+(J-1)u-J(3d+D_t)}m .
+\end{equation}
+
+\paragraph{Paired informations.}
+Write $I_{t,+},I_{t,-}$ for the averages over copies
+of the two mutual informations with $Y$. Each
+positive output entropy costs at most $H(G)+2n$.
+On a base test we may subtract a further
+$\E(|Z|-H(U_{j,Z}))$ from this upper bound since
+$Z$ is known given $G$ and $U_j$ is independent
+of $G$. The entropy given $Y$ includes the entire
+selected $U_{j,Z}$, then $V_C$ given that list,
+then the remaining mask bits just bounded. In the
+base tests the combined cost for the two selected
+$U_j$ parts, including the saving in positive
+entropy, is exactly $n$. In a path test the
+subtracted entropies of those parts sum to at
+least $H(U_j)\ge n-d-D^0_j$ by
+Lemma~\ref{lem:binary-round}. This handles even
+the hidden choices of the sets $Z$. Thus
+\begin{align}
+ I_{t,+}+I_{t,-}\ \le\ &
+   2H(G)+3n-D_t+\mathbf1_{\{t\ {\rm path}\}}(d+D^0_j)
+                    \nonumber\\
+   &\quad-\frac{f+(J-1)u-J(3d+D_t)}m .
+ \label{eq:binary-pair}
+\end{align}
+
+Let $T\ge1$ be the number of path tests (including
+the registers for $P_1$). Give the base tests weight
+$3/7$ each and each path test weight $1/(7T)$.
+The minimum information $I_2$ over the second
+receivers is bounded by half the weighted mean in
+\eqref{eq:binary-pair}. With $I_1\le H(V)$, for
+$m\ge 12J$ this gives
+\begin{equation}\label{eq:binary-sum}
+ I_1+I_2\le n(\log|\mathcal G|+5/2)
+          -\frac{f+5u}{2m}
+          -\frac{1}{32T}\left(d+d_G+\sum_t D_t\right).
+\end{equation}
+Indeed the path charges use only $1/7$ of $d$
+and at most $1/7$ of each base deficit before
+halving, and $1-J/m\ge11/12$. No assumption on
+the number of independent time coordinates was used.
+
+\subsection{Soundness of the verdict and perfect codes}
+
+\begin{proof}[Proof of Theorem~\ref{thm:binary}]
+Put
+\[
+            E=d+d_G+\sum_t D_t.
+\]
+Apply Lemma~\ref{lem:binary-round} to the two
+base tests, using $n-H(G_0)\le d_G$. This gives
+two fixed permutations $P_j$. Apply the last part
+of that lemma to every path test with the same
+generator. The expected total number of incorrect
+bit passages is at most $T(K+5)E$. At a site $v$
+let $F_v$ be the event that any terminal register
+differs from the indicated initial value at $w(v)$
+for these permutations. Errors add along each path
+since the steps permute the sites, so
+\begin{equation}\label{eq:binary-path}
+                \sum_v\Pr(F_v)\le T(K+5)E .
+\end{equation}
+All estimates use the actual submitted colours,
+even when they depend on the entire second word.
+
+\paragraph{Sites moved by the first permutation.}
+Except at most $48(K+1)E$ such sites we have
+$\Pr(B_v=1)\le3/4$. To prove this, three-colour
+the nonloop edges of $P_1$. For a set $I$ of
+exceptional moved sites of one colour we have
+$I\cap P_1 I=\varnothing$. Therefore
+\[
+ H(B_I)\ \ge\ H(V_I\mid U_{1,I})
+       \ \ge\ |I|-d-H(U_{1,I}\mid V_{P_1 I})
+       \ \ge\ |I|-(1+K)E .
+\]
+Here $B_I$ is the subword of the xor in
+\eqref{eq:xor-verdict}. Each exceptional bit has
+deficit at least $1/16$ by Pinsker. This proves
+the count. At every other moved site,
+$\Pr(A_v=1)\le4\E\mu_v$ since acceptance is
+not exempt and $A_v$ and $B_v$ are independent.
+
+\paragraph{Fixed sites.}
+At a fixed site an exempt verdict requires $F_v$,
+since the terminal colour of the first permutation
+otherwise equals the original one. Consider a fixed
+site where the new Boolean test is false in the
+recovered action. On acceptance without $F_v$ no
+false movement can be claimed, hence at least one
+moved word must have been declared fixed. The event
+$D_v$ that \emph{some} moved word has coincident
+probes at $v,w(v)$ has uniform public probability
+at most $k2^{-a}\le1/8$. It uses public letters on
+the set $\{v\}\cup\{w(v):w\text{ queried}\}$. These
+sets have overlap at most $k+1$, so at most
+$64(k+1)d_G$ sites have $\Pr(D_v)>1/4$ under the
+actual law. Indeed each costs at least $1/64$ in
+entropy deficit by Pinsker, and the sum of the
+group deficits is at most $(k+1)d_G$ by expanding
+them in a common order with more conditioning.
+
+At a remaining false fixed site with $\Pr(F_v)<1/4$
+we thus have $p=\Pr(A_v=1)\le1/2$. By independence,
+\[
+                p\le\Pr(A_v\ne B_v)\le\E\mu_v+\Pr(F_v).
+\]
+If $\Pr(F_v)\ge1/4$ charge the site to $4\Pr(F_v)$.
+The genuinely accepting sites number at most $n\Omega$.
+Together the two cases and \eqref{eq:binary-path} give
+\begin{equation}\label{eq:binary-sound}
+  n-f\le n\Omega+4u+C E,\qquad
+  C=48(K+1)+64(k+1)+4T(K+5).
+\end{equation}
+Choose $m$ a power of two strictly larger than
+$12J+32TC$. Neither the tests nor these estimates
+depend on its value. In \eqref{eq:binary-sum}
+the error terms absorb the last two terms of
+\eqref{eq:binary-sound}, giving $I_1+I_2\le n(1+R)$.
+Also $I_1\le n$. This proves every required upper
+bound.
+
+\paragraph{Codes on one action.}
+Take any finite action on $n$ sites for the new
+test, with accepting fraction $\theta$. Use all
+visible words $V$. Set
+\[
+              U_{j,v}=V_{P_j(v)}\oplus b_{j,v}
+\]
+with fixed signs, all zero except $b_{1,v}=1$
+at accepting sites. Use the accept verdict there,
+the exempt verdict at sites moved by $P_1$, and
+reject elsewhere. The verdicts have truthful
+certificates as described above, for every public
+word, and $\mu=0$ identically. Registers and
+colours are fixed functions of the public word.
+In particular each receiver knows its realized masks
+and the signs after reading the public word. On
+$Z$ it gets $U_{j,Z}$, hence knows $V_C$ because
+$C=P_j Z$. It decodes all $N_r$ bits off $Z$
+and all $M_r$ bits except possibly at
+\[
+             \{v\notin C:A_v=0,\ l_v=r\}.
+\]
+The unused bits can be fixed. With uniform public
+letters the expected number of available bits in
+this receiver is
+\[
+          2n-n/2-n(1-\theta)/(2m) .
+\]
+This follows from fairness of the register bits,
+including for complementary signs, and independence
+of the public index from their values.
+
+Repeat the action in many blocks. For the common
+public message use the type class taking every
+length-$n$ public word equally often. Its rate tends
+to $\log|\mathcal G|$. For every such sequence every
+receiver has the same total number of available
+bits, given by the displayed mean times the number
+of blocks. Use these bits in fixed order to repeat
+the same additional message on each receiver's
+private fields, with the order known from the public
+sequence. The first sender independently uses every
+visible word over all blocks. This is a perfect code
+on the original table. Letting $\theta$ tend to
+$\Omega$ gives \eqref{eq:binary-point} in closure.
+\end{proof}
+
+\paragraph{Finite information attainment.}
+For the sum, independent block laws attain the
+optimum at a finite length if and only if the
+original Boolean supremum is attained on a finite
+action. Indeed the strict margins above force
+$u=E=0$, and the proof of \eqref{eq:binary-sound}
+then requires a recovered action attaining $\Omega$.
+Conversely on such an action take a uniform visible
+word and a uniform public word. At fixed public
+word use independent uniform bits in each receiver's
+available places. Each receiver reads those bits
+and the public word. This attains the displayed
+information bound already on that action.
+
+For perfect codes there is a different answer.
+No positive finite length attains the sum.
+Otherwise $d_G=0$ and equality forces $I_1=n$,
+so the full public word is uniform and the common
+second rate must be $R$. On a base test take the
+sign with $Z$ equal to all sites when $G_0$ is
+all ones. At each such public word the receiver
+gets only $U_j$ and one further bit per site.
+The first word is independent of the second message,
+so even on disclosing it that part of the second
+book has size at most $2^n$. Uniformity of the
+public word bounds the full second book by
+$|\mathcal G|^n 2^n$, strictly less than $2^{nR}$.
+Here as throughout a perfect book uses deterministic
+encoders and uniform message indices.

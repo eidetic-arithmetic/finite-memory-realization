@@ -1,0 +1,271 @@
+\section{Absolute rates with the original senders}\label{sec:unshifted}
+
+We now remove the translation. Receivers may be added,
+but each must decode one of the original independent
+messages. No extra sender supplies the schedule. We
+first give an absolute inverse theorem on a price box,
+then an equivalence for entire regions.
+
+\begin{theorem}[Absolute supports]\label{thm:unshifted}
+Let $r\ge2$ and let $K\subset[\eta,D]^r$ be a nonempty
+compact convex set given from below, $0<\eta<D$.
+For any integer $Q\ge1$ there is a finite deterministic
+multicast table on the same $r$ senders such that
+\begin{equation}\label{eq:absolute-box}
+ \cldown K\ \subseteq\ \calC_0\ \subseteq\
+ \calC_{\max}\ \subseteq\ \calC_{\rm av},\qquad
+ h_{\calC_{\rm av}}(w)=h_K(w)\quad (w\in W_Q).
+\end{equation}
+There is no shift or change of units. It suffices to
+use arrows from sender two to the other groups and
+from sender one to group two, in addition to the
+direct arrows. The choice of a finite list of occupied
+cubes can be nonuniform.
+\end{theorem}
+
+The proof uses the sparse inactive transmissions in
+\cite[Lemma 11.3]{capacity}. Two changes are important.
+The sender whose receiver sees the public letters controls
+both the active group and the local test. Only logarithms
+of the \emph{small} test alphabet sizes may enter the
+price for a change of schedule. The private letters
+that set the absolute rates can be exponentially
+larger. We control their cost by counting how many
+receivers get a nonzero symbol.
+
+\subsection{Distributing transmissions with variable rates}
+
+Use a finite set of modes $j$. In each there is a
+table with the same raw alphabets as in
+Lemma~\ref{lem:many}. Sender two has public output
+$T$ depending only on its own letter, and remaining
+output $Z$. Write $d_T,d_Z\ge2$ for the sizes.
+Every value of $T$ is possible. Write $Y$ for the
+input of sender two and $A_i$ for the other outputs,
+with common alphabets $\cA_i$. Suppose every fixed schedule
+of modes satisfies
+\begin{multline}\label{eq:distcore}
+ \sum_{i\ne2} w_i H(A_i\mid Y)+H(T)+n\log d_Z-H(Z\mid Y)
+ \\
+ \le \sum_{v=1}^n \big(w\cdot k+\delta h_{F_{j_v}}(w)\big)
+ \qquad (w\in W_Q)
+\end{multline}
+for all independent input words. Assume also that
+$k+\delta F_j$ is available with zero error in closure
+in each constant mode, where $F_j\subset[0,1]^r$
+is nonempty compact convex and $0<\delta\le1$.
+
+Fix integers $q\ge4$, $m\ge2$, $P\ge1$. Write $h$
+for binary entropy. For $d\ge2$ set
+\[
+ f_d(x)=h(x)+x\log(d-1),\qquad
+    B_d=(q-1) f_d(1/(q-1)),\qquad
+    L_d=\log((q-2)(d-1)).
+\]
+For each mode prescribe positive integers $u_{ij}$ for
+$i\ne2$ and $1\le b_j\le m-1$. Use
+\begin{align}
+  V(b)&=f_{P+1}(b/m)+(q-1) f_{P+1}(1/m),\nonumber\\
+  l_{ij}&=\log u_{ij}\quad(i\ne2),&
+  l_{2j}&=B_{d_T}+B_{d_Z}+gq h(1/q)+V(b_j),
+       \label{eq:private-shifts}
+\end{align}
+where the number of checking bits $g$ is a positive
+integer so large that
+\begin{equation}\label{eq:gcondition}
+ g\log(q-1)\ge
+ Q\sum_{i\ne2}\log|\cA_i|+\log d_Z+
+ L_{d_T}+L_{d_Z}+rQ+2\log m .
+\end{equation}
+Crucially there is no dependence on $P$ or $u_{ij}$.
+
+\begin{lemma}\label{lem:distribution}
+There is a table with $q$ receivers for every sender
+other than two and $qm$ receivers for sender two,
+satisfying \eqref{eq:absolute-box} for
+\[
+             K=\frac1q\co\bigcup_j (k+l_j+\delta F_j).
+\]
+\end{lemma}
+
+\begin{proof}
+Sender two chooses a group $s\in[q]$ and a mode $j$,
+and sender one guesses the pair. Write $Y$ now for the
+entire second input. In addition to the raw inputs
+make the following provisions.
+\begin{itemize}
+\item For each $i\ne2$ only its receiver in group $s$
+gets $A_i$ and a private input letter clipped to the
+first $u_{ij}$ values. Other groups get a constant.
+\item The receivers of sender two are indexed by
+$(a,c)\in[q]\times[m]$. They all get the same two
+letters $T_a,Z_a$ within a group. At $a=s$ use the
+raw outputs. For each field separately sender two
+addresses one nonzero letter to one group other than
+$s$. Give all remaining groups zero in that field.
+\item Give sender two $g$ more inputs $D_u\in[q]$
+per use. For each such input, all its receivers in
+group $a$ see the bit
+$\mathbf1_{\{D_u=a\}}\mathbf1_{\{\text{guess correct}\}}$.
+\item In each group sender two also supplies an
+$m$-tuple in $\{0,1,\ldots,P\}^m$. Require exactly
+$b_j$ nonzero entries at $a=s$ and exactly one in
+each other group. Receiver $(a,c)$ gets entry $c$ in
+its group.
+\end{itemize}
+A constraint on the input of one sender here means a
+choice of its finite alphabet, equivalently a map
+onto the permitted lists. Every private choice is
+legal independently of the other senders.
+
+\paragraph{Codes.}
+Fix $j$. Use $q$ consecutive equal intervals, with
+$s$ equal to the interval number and the guess correct.
+Repeat a raw perfect code in each interval with the same
+message indices. The clipped letters also carry the
+same additional message in every active interval for
+a given sender. The rates from these transmissions
+are divided by $q$.
+
+For the addressed letters choose the address uniformly
+over inactive groups and the value uniformly over the
+nonzero letters. For the checking inputs use uniform
+letters. For each private tuple use a uniform subset
+of the required size and independent uniform nonzero
+letters there. The entropy in one entry is exactly
+$f_{P+1}(b_j/m)$ when active and $f_{P+1}(1/m)$ otherwise.
+Thus the extra entropy at each second receiver averaged
+over the fixed schedule is precisely $l_{2j}/q$.
+For the addressed fields count only inactive intervals.
+All these extra transmissions are deterministic
+functions of the second input on this schedule.
+
+Use the conditional type argument of
+\cite[proof of Theorem 8.1]{capacity} for these fields.
+Within each interval use fixed input counts approaching
+the displayed laws. Coordinate permutations in the
+intervals act transitively on each induced output type
+class. Thus under the uniform conditional input type
+every individual receiver has a uniform output on
+its product of type classes. Choosing one input word
+and deleting every word colliding at any receiver
+removes at most the sum of the reciprocal class sizes
+as a fraction of the original book. Greedy packing
+therefore attains the smallest of their entropy rates
+in the limit. This applies to the combined extra
+message independently of the raw message. Repetition,
+taking subbooks and concatenation give $\cldown K$
+in the zero-error region.
+
+\paragraph{Comparison to a fixed schedule.}
+For the upper bound use arbitrary independent input
+words. Bound each minimum by the average over its
+receivers. Multiply the resulting block bound by $q$,
+thus summing over groups and averaging within each
+group. At time $v$ let $(s_v^*,j_v^*)$ be a most probable
+actual choice of sender two. Denote the probability of
+a wrong guess by $\epsilon_v$ and put $E=\sum_v\epsilon_v$.
+By independence,
+\[
+        \Pr\{(s_v,j_v)\ne(s_v^*,j_v^*)\}\le\epsilon_v .
+\]
+Indeed the agreement probability is a convex combination
+of probabilities of actual choices, hence is at most
+the largest one.
+
+Let $I_a=\{v:s_v^*=a\}$. These are fixed sets of
+positions. On $I_a$ evaluate the raw table with modes
+$j_v^*$, using the actual raw inputs on unchanged
+positions. On a changed position replace the second
+input by any fixed representative giving public letter
+$T_{a,v}$ in the scheduled mode. This is a function
+of $Y$. The other senders retain their raw inputs.
+Use hats for this evaluation. The resulting raw words
+on $I_a$ are independent across senders. In particular
+$\widehat T[I_a]=T_a[I_a]$ even on changed positions.
+In the raw conditional entropies, conditioning on $Y$
+has exactly the same effect as conditioning on the
+substituted second word on $I_a$, by independence.
+
+For $i\ne2$ disclose $Y$ first. The conditional
+entropy charge for the private letters, summed over
+groups, is at most $\sum_v\E l_{i,j_v}$. For the raw
+terms the charge is at most
+\[
+       \sum_a H(\widehat A_i[I_a]\mid Y)
+                              +E\log|\cA_i|.
+\]
+Indeed fix $Y$, retain the unchanged subwords in each
+group, and charge for one actual active output for
+every change. This does not require independence of
+the subwords.
+
+For the second receivers the information from the
+two raw fields in group $a$ is
+$H(T_a,Z_a)-H(Z_a\mid Y)$. The remaining fields
+cost at most their separate entropies. Since changed
+positions are known given $Y$,
+\[
+       \sum_a H(Z_a\mid Y)
+         \ge \sum_a H(\widehat Z[I_a]\mid Y)-E\log d_Z.
+\]
+For $H(T_a,Z_a)$ use subadditivity over the fields
+and their fixed active and inactive subwords. Keep
+$H(T_a[I_a])$ and charge $|I_a|\log d_Z$ on the fixed
+active part. For a letter on a $d$-element alphabet
+with probability $p$ of being nonzero, entropy is
+at most $f_d(p)$. Among the $q-1$ fixed inactive
+groups at a time there is at most one addressed
+nonzero and at most one extra nonzero on a change.
+Using the tangent at $1/(q-1)$ bounds the sum over
+these groups and times by $nB_d+L_d E$ for each field.
+
+Apply \eqref{eq:distcore} separately on each $I_a$.
+The fixed-schedule sum on the right can be replaced
+by the expected sum for the actual modes, at cost at
+most $rQ E$ since $\delta\le1$ and $F_j\subset[0,1]^r$.
+At this point the entire cost of changes is bounded by
+\[
+                 E\left(Q\sum_{i\ne2}\log|\cA_i|
+                  +\log d_Z+L_{d_T}+L_{d_Z}+rQ\right).
+\]
+In particular no unconditional entropy of a changed
+public word has been estimated by the number of changes.
+
+\paragraph{Large private alphabets.}
+For a fixed time let $p_a$ be the actual nonzero
+fraction in group $a$, so it is a random variable
+equal to $b_j/m$ if active and $1/m$ otherwise.
+Let $p_a^*$ be the analogous numbers for $(s^*,j^*)$.
+Averaging entropy within each group costs at most
+$f_{P+1}(\E p_a)$ by concavity. The term
+$(\E p_a)\log P$ is already exactly its desired charge.
+A change affects at most two groups. For each group
+$h(\E p_a)$ is at most the tangent to $h$
+at $p_a^*$ evaluated at $\E p_a$. For an individual
+$p_a$ the excess of this tangent over $h(p_a)$ is
+the binary relative entropy from $p_a$ to $p_a^*$.
+It is at most $\log m$ since both reference probabilities
+are at least $1/m$, and zero if unchanged. Therefore
+the private tuple cost is at most
+$\sum_v\E V(b_{j_v})+2(\log m)E$.
+
+\paragraph{Paying for changes.}
+For each checking bit the number of ones over the
+groups is exactly the indicator of a correct guess.
+The tangent to $h$ at $1/q$ gives for all checking bits
+the entropy bound
+\[
+                          gnq h(1/q)-g\log(q-1)E.
+\]
+By \eqref{eq:gcondition} this covers all the costs.
+Collecting the preceding estimates, the sum of the
+weighted block informations after the stated averaging
+and multiplication by $q$ is at most
+\[
+      \sum_{v=1}^n\E\Big(w\cdot(k+l_{j_v})+
+                                   \delta h_{F_{j_v}}(w)\Big)
+                       \ \le\ nq h_K(w).
+\]
+This proves the lemma.
+\end{proof}

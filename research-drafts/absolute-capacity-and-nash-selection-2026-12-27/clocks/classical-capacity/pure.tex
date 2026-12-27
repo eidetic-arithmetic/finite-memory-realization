@@ -1,0 +1,375 @@
+\subsection{The table with two flags}
+
+\begin{proof}[Proof of Theorem~\ref{thm:pure}]
+Keep the construction of Section~\ref{sec:unshifted}
+with $r=2$, $q=2^l$, $m=q^3$, $\log P=2q(D+1)$,
+increasing $D$ to an integer. Use $m$ large enough
+for $m'=m$ in Lemma~\ref{lem:erasure}. Use $Z$ again
+for the raw nonpublic output. Both users now have
+$q$ groups of $m$ receivers each. Take products with
+additional receiver lists as needed. In the bounds
+we sum over groups and average uniformly over the
+$m$ copies in a group. Use the receiver weights of
+Lemma~\ref{lem:guarded-ceiling} on the additional
+indices of the first user.
+
+\paragraph{Joint transmission.}
+The second sender chooses a group and a mode as
+before, and the first supplies a guess. Keep the
+two addressed fields and the $g$ checking bits of
+Section~\ref{sec:unshifted}, increasing $g$ below.
+In addition use the following letters.
+\begin{itemize}
+\item At the first user retain the raw output at
+the active group only, with one copy per receiver
+there. Replace the private clipped letter by an
+$m$-tuple in $\{0,\ldots,P\}^m$ with exactly $b_{1j}$
+nonzeros in mode $j$. Each active copy gets one
+entry. The first input supplies a tuple for every
+mode, of which just the designated one is used.
+\item At the second user use the private tuple of
+\eqref{eq:private-shifts} with count $b_{2j}$. In
+addition use one marker tuple in each group. Exactly
+$m-1$ entries are one at the active group, and one
+entry is one in each other group. Sender two chooses
+these tuples, with one entry observed by each copy.
+\end{itemize}
+Each $b_{ij}$ is between one and $m-1$. The resulting
+payments in the units before division by $q$ are
+\begin{align}
+ V_{1j}&= f_{P+1}(b_{1j}/m),&
+ V_{2j}&= f_{P+1}(b_{2j}/m)+(q-1) f_{P+1}(1/m),\nonumber\\
+ B_*&= B_{d_T}+B_{d_Z}+gq h(1/q)+q h(1/m).
+ \label{eq:purefees}
+\end{align}
+For definiteness let
+\[
+       L_* = 100\big(1+Q+\lceil\log|\cA_1|\rceil Q
+               +\lceil\log d_T\rceil+\lceil\log d_Z\rceil
+               +\log m+\log q\big),\qquad
+                      g=\lceil 4 L_*\rceil .
+\]
+This choice depends only on the small alphabets and
+the counts and is polynomially bounded in $l$.
+
+Use the same cubes and enumeration
+\eqref{eq:absolute-round}--\eqref{eq:absolute-local}
+with $l_{1j}=V_{1j}$ and $l_{2j}=V_{2j}+B_*$. The
+first payment now has the same mesh bound as the
+second since the omitted inactive term is constant.
+All the parameter counts still fit. Thus, writing
+$H_s=\max(s c,h_K(s))$ and $k=(k_1,k_2)$ for the raw
+translation, we have for each mode
+\begin{equation}\label{eq:joinmode}
+     s k_1+k_2+\delta h_{F_j}(s)+s V_{1j}+V_{2j}+B_*
+                                           \ \le\ qH_s .
+\end{equation}
+
+\paragraph{The two flags.}
+Use independent flags at the two senders, one for
+joint transmission and zero for pure transmission.
+Write $I,J$ for the first and second flag respectively.
+The complete rule is as follows.
+\begin{itemize}
+\item If $J=0$, the second receivers get only constants.
+Every first group uses the same pure transmission of
+ceiling $c$ from Lemma~\ref{lem:guarded-ceiling}, with
+flag $1-I$ and control supplied by the second sender.
+There are no other first observations in this case.
+\item If $J=1$ and $I=1$, use the joint rule above.
+\item If $J=1$ and $I=0$, give all second receivers
+the blank in every field, in particular zero markers
+and checking bits. At the first receivers retain the
+joint rule with fixed first raw inputs as in
+Lemma~\ref{lem:erasure}, and zero private tuples.
+\end{itemize}
+The blank for each addressed field is its distinguished
+zero, chosen for $Z$ as in Lemma~\ref{lem:erasure}.
+Only a second flag zero activates the pure first
+outputs. We may give $J$ to each first receiver.
+
+Constant flags zero give $(c,0)$ in closure. With
+constant flags one use the codes of
+Lemma~\ref{lem:distribution}. Uniform subsets for the
+new tuples give the entropies in \eqref{eq:purefees}
+at every copy. The same conditional type packing applies
+to each user's extra letters. This proves the lower bound.
+
+\subsection{Accounting for pure and joint uses}
+
+For the upper bound use arbitrary independent input
+words of length $n$ and write $Y$ for the full second
+word. At a time put $i=\Pr(I=1)$, $j=\Pr(J=1)$ and
+$z=ij$. From now on use $u$ for a local mode to avoid
+confusion with $j$. With $J=1$ let $\E_1$ denote expectation
+under the conditional second law. Terms multiplied by
+$j$ are taken to be zero at $j=0$. At $j>0$ choose a
+most probable actual pair (group, mode) under this law
+and write $\epsilon$ for the probability of a different
+pair under it. The probability of a match of the two
+flags at one \emph{and} a correct guess is at most
+$z(1-\epsilon)$, by independence.
+
+In the units multiplied by $q$, the pure part of
+the first information at this time costs at most
+\begin{equation}\label{eq:purepay}
+              q(1-j)s c(1-\kappa i).
+\end{equation}
+Indeed disclose the entire $Y$ to the first receivers
+and use subadditivity on the pure positions.
+The time marginals of the first sender are unchanged.
+
+Divide the times deterministically into two lists.
+Call them joint times when $i,j\ge1/2$, and the
+remaining times other times. This depends only on
+the laws. We will use conditional entropy subadditivity
+for the first user. For the second, retain the
+subtracted entropy only on joint times, charging
+the other observations at their unconditional marginal
+entropies. This allows correlation between arbitrary
+parts of a word.
+
+\paragraph{Other times.}
+At each of these times all the charges, including
+\eqref{eq:purepay}, are at most
+\begin{equation}\label{eq:smallpay}
+ q(1-j)s c(1-\kappa i)+z\,\E_1(s V_{1u}+V_{2u})
+                                   +P_0(l)(i+j)
+\end{equation}
+for a polynomial $P_0$ independent of $l$ and the laws.
+Here and below polynomial bounds may depend on the
+fixed data $K,\eta,D,Q,c$ and their descriptions.
+
+For the first raw field disclose $I$ when $J=1$,
+costing at most $j h(i)$ and leaving at most
+$z\log|\cA_1|$. The analogous private field costs
+$j h(i)+z\E_1 V_{1u}$ after averaging the copies.
+Multiply these bounds by $s$. For sender two only
+an actual pair of ones can yield a nonzero output.
+For the public or remaining raw field the total
+expected number of nonzeros over groups is at most
+$2z$. Thus the sum of entropies for a field of size
+$d$ is at most
+\[
+                     q h(2z/q)+2z\log d .
+\]
+For a checking bit the same estimate with $z$ in
+place of $2z$ suffices. For the markers or private
+outputs, after division by $m$, the total expected
+number of nonzeros is again at most $2z$. The binary
+entropy cost is at most $q h(2z/q)$ by concavity,
+and the private payload term is exactly
+$z\,\E_1((b_{2u}+q-1)/m)\log P\le z\,\E_1 V_{2u}$.
+Use $h(x)\le x\log(e/x)$ and
+$z\log(1/z)=O(\sqrt z)=O(i+j)$ to get
+\eqref{eq:smallpay}.
+
+By \eqref{eq:joinmode} the first two terms of
+\eqref{eq:smallpay} are at most
+\[
+            qH_s\big(1-\kappa i(1-j)-j(1-i)\big).
+\]
+Take $\kappa\le1$. When $\min(i,j)\le1/2$ we have
+$i+j-2ij\ge(i+j)/3$, so the gap dominates the error
+for large $l$, since $H_s\ge c/Q$.
+
+\paragraph{Joint times.}
+We prove the following bound summed over these times.
+The quantities on the right are the corresponding
+time marginals:
+\begin{multline}\label{eq:jointpay}
+ \sum\Big[ q(1-j)s c(1-\kappa i)
+      +z\,\E_1\big(s k_1+k_2+\delta h_{F_u}(s)
+                          +sV_{1u}+V_{2u}+B_*\big)\\
+      + P_1(l)(1-z) +
+                \big(L_*-g\log(q-1)z\big)\epsilon\Big] ,
+\end{multline}
+with a fixed polynomial $P_1$. We detail the comparison
+because the public field can now be erased by the first
+sender. It need not be a function of $Y$.
+
+\paragraph{An independent copy for the public letters.}
+Take a word $\widetilde I$ with the same law as the
+entire first flag word, independent of both inputs.
+At each group $a$ take the fixed subword of joint
+times where $a$ is the reference group. On that subword
+run the fixed reference modes with the following
+hypothetical inputs.
+\begin{enumerate}
+\item Use the actual first raw data when $I=1$ and
+the fixed zero data when $I=0$. The erasure word in
+Lemma~\ref{lem:erasure} is $1-I$.
+\item Produce the public letter at $a$ by the actual
+rule with $\widetilde I$ in place of $I$. On positions
+with $J=1$, the actual pair equal to the reference
+pair and $\widetilde I=1$, keep the second raw data
+and the actual choice of marker subset. On all other
+positions substitute a legal second raw input with
+this public letter and any marker subset of size $m-1$.
+\end{enumerate}
+The entire hypothetical second word is a function of
+$Y,\widetilde I$ and is independent of the first word.
+The public subword has exactly its actual \emph{joint}
+law since before erasure the actual public fields
+use only the second input. This is why the copy is
+taken with the whole flag law. Conditioning the
+hypothetical raw entropies on $Y,\widetilde I$ works
+as in the proof of Lemma~\ref{lem:distribution}.
+The marker and erasure rule on the hypothetical output
+uses the real $I$, even at substituted positions.
+
+Put $\xi=1-z+z\epsilon$. This is the probability of a
+substitution at the time in question. Substitutions
+are known given $Y,\widetilde I$. The first joint raw
+entropies, conditional on $Y$, are unchanged by adding
+the independent copy to the conditioning. On
+unsubstituted positions they are the hypothetical
+ones. Charging an actual active first output per
+substitution thus costs at most
+$s\log|\cA_1|\,\xi$ per time in the sum, as in
+Section~\ref{sec:unshifted}. For each second receiver
+keep in its subtracted conditional entropy only the
+raw nonpublic letter and the marker at the fixed
+active times of its group. These agree with the
+hypothetical erased outputs and markers at every
+unsubstituted position, including when $I=0$.
+The loss in this comparison is at most
+$(\log d_Z+1)\xi$ per time. The first user's pure
+outputs have already been charged in \eqref{eq:purepay}.
+
+For the positive output entropies of the second user
+keep the public entropy on each fixed active subword
+and the full $\log d_Z$ there. Charge the fixed
+inactive public and nonpublic fields by the tangents
+in Section~\ref{sec:unshifted}. Erasure only decreases
+their nonzero counts. The expected excess over one
+addressed nonzero per field is bounded by $\epsilon$.
+Together these fields cost the usual $B_{d_T}+B_{d_Z}$
+plus at most $(L_{d_T}+L_{d_Z})\epsilon$ per time,
+apart from the retained active charges. Now apply
+Lemma~\ref{lem:erasure} on each fixed group. This
+gives the raw support for the reference modes.
+Replacing its local support term by
+$\delta\E_1 h_{F_u}(s)$ costs at most $2Q\epsilon$.
+All these uses of per-time costs bound sums of
+word entropies.
+
+\paragraph{Tuples and checking bits.}
+For the first private field use the tangent at the
+actual active fraction $p=b_{1u}/m$ given $Y$.
+The difference $h(i p)-i h(p)$ is at most
+$(1-i)\log m$ by the tangent excess at zero. Thus
+the charge is at most $z s\E_1 V_{1u}+Q(1-z)\log m$.
+
+For the second marker and private tuples use the
+reference fractions in each group as in
+Section~\ref{sec:unshifted}. For a pair of flags
+at one with a changed choice, at most two groups
+change, at cost at most $2\log m$ per field.
+For any other flag pair the actual fractions are
+all zero. The cost in the reference active group is
+at most $\log m$ per field. In all other groups
+together it is at most
+\[
+             (q-1)\log\frac{m}{m-1}\le 2(q-1)/(m-1).
+\]
+Hence the charge for these two kinds of tuples is
+$z(\E_1 V_{2u}+q h(1/m))$ plus at most
+$4(\log m)\epsilon+2(\log m+2)(1-z)$.
+The large factor $\log P$ occurs only in the desired
+linear term. The checking bits give at most
+\[
+             g q h(1/q)-g\log(q-1)(1-z+z\epsilon)
+\]
+by the same tangent at $1/q$.
+
+These estimates give \eqref{eq:jointpay}. In detail,
+replacing the fixed contributions
+$s k_1+k_2+\delta\E_1 h_{F_u}(s)$,
+$B_{d_T}+B_{d_Z}$ and $gq h(1/q)$ by $z$ times
+themselves costs a polynomial in $l$ times $1-z$.
+Use $\xi\le 1-z+\epsilon$ in all comparisons. The
+coefficient of $\epsilon$ before the checking-bit
+saving is at most
+\[
+ Q\log|\cA_1|+\log d_Z+1+L_{d_T}+L_{d_Z}
+                       +2Q+4\log m \ \le\ L_* .
+\]
+This confirms both claimed error bounds.
+
+Since $z\ge1/4$ here, our choice of $g$ makes the
+coefficient of $\epsilon$ in \eqref{eq:jointpay}
+nonpositive. As before the first two terms cost
+at most $q H_s(1-\kappa i(1-j)-j(1-i))$ per time.
+Now $\kappa i(1-j)+j(1-i)\ge\kappa(1-z)/2$.
+The remaining polynomial error therefore fits for
+all sufficiently large $l$. Adding the two lists
+of times proves the upper bound $n q H_s$.
+\end{proof}
+
+\subsection{The two-user classification}
+
+\begin{theorem}[All downward polygons]\label{thm:polygons}
+Let $D$ be a nonempty compact convex downward polygon
+in the nonnegative quadrant, allowing lower dimension.
+The following are equivalent.
+\begin{enumerate}
+\item $D$ is the capacity region of a deterministic
+two-sender multicast table for at least one of the
+three criteria.
+\item $D$ is given from below and both coordinate
+maxima are individual ceilings.
+\item One such table has all three regions equal to $D$.
+\end{enumerate}
+The same equivalence holds for compact convex downward
+sets satisfying the bounded price condition of
+Theorem~\ref{thm:absolute-region} and generated by
+their two axis points and a compact set in the open
+quadrant. No change of units is used.
+\end{theorem}
+
+\begin{proof}
+Necessity is unchanged. Write $a,b$ for the maxima.
+If either is zero, or $D$ is the triangle spanned
+by the origin and $(a,0),(0,b)$, use
+Theorem~\ref{thm:polytopes}. Otherwise $a,b>0$.
+There is a compact convex set $K\subset D$ given
+from below and bounded away from both axes with
+\[
+           D=\cldown\co\big(K\cup\{(a,0),(0,b)\}\big).
+\]
+Indeed choose a sufficiently small positive rational
+and take the closure of the part of $D$ strictly
+above that rational in both coordinates. The
+hypothesis guarantees generation, and testing the
+dense sequence gives the required description.
+For polygons it suffices to retain every vertex with
+both coordinates positive.
+
+Set $s_0=b/a$. At this price $h_K(s_0)>b$ since the
+triangle is strictly smaller. For $s\ge s_0$ we can
+replace $(0,b)$ in the support calculation by
+$(\rho,b)$ with a fixed small rational $\rho>0$,
+without changing the maximum. To see this, at
+$s_0$ take a winning point of $K$ and choose $\rho$
+smaller than its first coordinate and smaller than
+$(h_K(s_0)-b)/s_0$. Its line dominates the replacement
+line at $s_0$ and thereafter. Thus apply
+Theorem~\ref{thm:pure} with $c=a$ and
+$\co(K\cup\{(\rho,b)\})$. This body is given from
+below since $b$ is computable. Its table contains
+$D$ in its perfect-code closure and gives the exact
+upper bound for the required $s\ge s_0$. For
+$s\le s_0$ reverse the roles and use reciprocal
+prices, replacing $(a,0)$ in the same fashion.
+Choose $Q$ large enough for all the required positive
+prices in both applications.
+
+Use the two tables and the individual ceilings on
+separate fields with separate receivers for the
+same two messages. Their intersection is exactly
+$D$ by the price hypothesis and the intersection
+argument of Theorem~\ref{thm:subsets}. All polygons
+have finite defining lists of positive ratios after
+taking care of the ceilings.
+\end{proof}

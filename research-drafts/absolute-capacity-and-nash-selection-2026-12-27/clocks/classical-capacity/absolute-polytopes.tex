@@ -1,0 +1,492 @@
+\section{All polyhedral multicast regions in absolute units}
+\label{sec:absolute-polytopes}
+
+We give the classification with any number of senders.
+For $T\subseteq[r]$ write $\iota_T$ for extension by
+zeros outside $T$. We say the generating points are
+separated from zero in their positive coordinates if
+for some $\eta>0$
+\begin{equation}\label{eq:separated}
+       D=\cldown\co\left(D\cap
+                 \big(\{0\}\cup[\eta,\infty)\big)^r\right).
+\end{equation}
+A generating point may have \emph{any} set of zero
+coordinates. For a polytope one may use the smallest
+positive entry among its vertices, or any $\eta$ for
+the zero polytope.
+
+\begin{theorem}[Absolute inverse theorem]\label{thm:absolute-polytopes}
+Let $D\subset[0,\infty)^r$, $r\ge2$, be a nonempty
+compact convex downward polytope. More generally
+suppose \eqref{eq:separated} holds and $D$ is determined
+in the orthant by supporting inequalities with a common
+finite bound on the ratios of nonzero coefficients,
+using nonnegative normals. The following are equivalent.
+\begin{enumerate}
+\item $D$ is the region of a finite deterministic
+multicast channel with these $r$ independent senders
+under at least one of the three error criteria.
+\item $D$ has a computable dense sequence and each
+coordinate maximum is of the form \eqref{eq:individual}.
+\item One finite deterministic multicast channel
+with precisely these $r$ senders has
+$\calC_0=\calC_{\max}=\calC_{\rm av}=D$.
+\end{enumerate}
+In particular the vertices other than the axis points
+need not have computable coordinates. No presentation
+by a finite list of inequalities or vertices is required.
+\end{theorem}
+
+Theorem~\ref{thm:polygons} avoided one axis point by
+splitting the price interval. We need to avoid only
+one singleton in any dimension as well. Our main step
+is the following support construction where the
+remaining coordinate sets are arbitrary.
+
+\begin{lemma}\label{lem:one-omission}
+Fix $y\in[r]$ and $b\ge2$ integral. For every
+$i\ne y$ take a positive individual ceiling $c_i$.
+For every $T$ of size at least two take a nonempty
+compact convex $K_T\subset[\eta,D_0]^T$ given from
+below, with $0<\eta<D_0$. Write
+\[
+ K=\co\left(\{c_i e_i:i\ne y\}\ \cup\
+              \bigcup_{|T|\ge2}\iota_T K_T\right).
+\]
+There is a table with $\cldown K$ in its zero-error
+region and average-error support $h_K(w)$ at all prices
+\begin{equation}\label{eq:fullprice}
+                   w_y=1,\qquad 1/b\le w_i\le b\quad(i\ne y).
+\end{equation}
+\end{lemma}
+
+\subsection{Schedules supplied by a sender outside the active set}
+
+\begin{proof}[Proof of Lemma~\ref{lem:one-omission}]
+Call sender $y$ the controller. Its complete input
+word is $Y$. It chooses a flag $J$ as in
+Section~\ref{sec:erasure}. Each $i\ne y$ supplies its
+own flag $I_i$. When $J=0$ only the sets omitting $y$
+are used. We first construct this part and prove a
+strict estimate for it. No receiver of $y$ gets
+anything but a constant in this part.
+
+At prices \eqref{eq:fullprice} put $H=h_K(w)$.
+At an individual time write $p_i=\Pr(I_i=1)$ and
+$p_*=\max_{i\ne y}p_i$. We claim that the weighted
+information charged for this part, disclosing $Y$
+at the other receivers, is at most
+\begin{equation}\label{eq:off-strict}
+              \sum_{\text{times}}(1-j)(H-\nu p_*),
+                           \qquad j=\Pr(J=1),
+\end{equation}
+with $\nu>0$ independent of the price and of the
+later joint construction. Here and in the proof
+the charge uses probability averages over the
+receivers of each user. These are in the original
+rate units, before multiplication by the number
+of groups in the joint construction. The sets
+omitting $y$ are all attained in closure with
+constant flags zero.
+
+\paragraph{A reserved private transmission.}
+Use any small rational $0<\rho<\eta/2$. For each
+nonsingleton $T$ omitting $y$ first provide a private
+rate $\rho$ at every member, leaving the positive
+body $K_T-\rho\mathbf1$. For singleton $T=\{i\}$
+provide just the private rate $c_i$. Use
+Lemma~\ref{lem:guarded-ceiling} for these private
+transmissions with controls supplied in $Y$. Set the
+flag for the private transmission equal to one if
+\emph{all} $I_i$ are zero, whether or not $i\in T$.
+These are ordinary output rules. Each sender provides
+the legal private letters, and the channel chooses
+between the active output and the specified constant.
+The private entropy estimate in the lemma only needs
+the conditional distribution of letters on success.
+It applies also with this flag since, given $Y$, the
+success probability is $\prod_{i\ne y}(1-p_i)\le1-p_*$.
+Take products of the receiver lists with their weights.
+We may therefore subtract at least $\nu p_*$ from
+the private charge at each such time, for example
+with $\nu=b^{-1}\min\kappa\cdot\min(\rho,\min_{i\ne y}c_i)$
+using the finitely many positive coefficients.
+At constant flags zero the private rates are available
+by conditional types and the fixed controls.
+
+\paragraph{The other transmissions with the schedule disclosed.}
+Order the users other than $y$. On each nonsingleton
+$T$ omitting $y$, give the first member $t$ the role
+of sender two in the raw test, and the next member
+$x$ the role of sender one. The rest take the additional
+slots of Lemma~\ref{lem:many}. For all these sets take
+a common large $q_0=2^{l_0}$. Use the positive scheduled
+tests of Section~\ref{sec:unshifted} with mode labels
+that include $T$, padding unused slots by zeros. In a
+subword with the same $t,x$ the label may vary
+arbitrarily. Normalize by $w_t$ and allow ratios in
+$[1/b^2,b^2]$. The proof of Lemma~\ref{lem:shared}
+before grouping gives the common bound with the
+appropriate prices on all slots. Polynomial dependence
+on $l_0$ holds by the repair count in
+Section~\ref{sec:unshifted}. The finitely many subset
+labels use only a fixed additional number of bits.
+
+Take $q_0$ groups of receivers, uniform in the upper
+bound. Sender $y$ selects the active group, the set
+and the local mode at each time. In that group use
+the raw outputs and add noiseless private letters on
+the members of $T$. All remaining outputs of this
+part are constant. Since the schedule is supplied
+externally, the shifts are simply logarithms of
+integers for \emph{every} member. Use the covering
+argument of \eqref{eq:absolute-round}--\eqref{eq:absolute-local}
+on $q_0(K_T-\rho\mathbf1)$ with these shifts. Indeed
+the lower coordinates are at least $q_0\eta/2$, so
+the integer log mesh suffices. There are no addressed
+or checking fields in this part. With a fixed set
+and local mode, select each group for one equal
+interval and repeat the code. This gives the
+remaining rates in closure after division by $q_0$.
+
+\paragraph{Why mixing sets incurs no extra information.}
+For the upper bound fix all of $Y$. Put the private
+entropy charges, including the reserved transmission,
+outside the raw mutual informations by the chain
+rule. It would be incorrect in general just to add
+the mutual informations on different sets. In a
+fixed group take first the least remaining user $t$.
+It has nonconstant raw observations only on positions
+where it has the second-sender role. Call those
+positions active at this step. Give its entire input
+word to every other user for the bound. Their mutual
+informations are at most their ordinary mutual
+informations on the remaining positions plus the
+conditional entropies of their active outputs, given
+the input of $t$. Indeed take the remaining positions
+first in the chain rule. Their observations and the
+other users' inputs are independent of that of $t$.
+
+At $t$ use the public entropy and the full log size
+minus the conditional entropy for the raw remaining
+field. Given its input, the latter field on the active
+positions uses only the first sender $x$ of the
+respective set. The conditional entropy thus adds
+over distinct $x$ by sender independence. Use
+subadditivity for positive entropies, then the common
+scheduled bound on all positions with the same $x$.
+Recurse on the remaining positions with $t$ removed.
+This proves the sum of the scheduled support bounds
+on this group even for arbitrary dependence within
+each input word. Summing over groups with weights
+$1/q_0$, restoring the shifts and private rates and
+averaging over $Y$ gives \eqref{eq:off-strict}.
+If there are only singleton choices no raw test is
+needed.
+
+\subsection{The joint modes and their erasures}
+
+In the part with $J=1$ take all sets $T$ containing
+$y$ of size at least two. For each, choose a primary
+sender $x=x(T)\in T\setminus\{y\}$. Take the
+raw construction of \eqref{eq:distcore} as in
+Lemma~\ref{lem:shared} before grouping, with $y,x$
+in the second and first roles. Use the label of
+$T$ as well as the local cube in the mode $u$.
+The raw fields at $y$ are called public and remaining,
+of sizes $d_T,d_Z$ respectively, common to all sets.
+Here the subscript in $d_T$ denotes the public field.
+Write $A_i$ for the other raw outputs. They depend
+only on $i,y$ and are constant outside $T$. At fixed
+$y,x$ and varying scheduled labels the same bound
+holds with the erasure and marker in
+Lemma~\ref{lem:erasure}. Indeed all changes in that
+lemma concern only $x,y$ and use just $w_x\ge1/b$.
+The additional payments use their ordinary output
+size bounds as in Lemma~\ref{lem:shared}.
+
+Take $q=2^l$, $m=q^3$ and $P=2^{2q(D_0+1)}$, increasing
+$D_0$ to an integer. Give each user $q$ groups of
+$m$ copies, taking products with the earlier receiver
+lists. Bound the minimum information by the weighted
+average as before. Multiply by $q$ so as to sum over
+groups, still averaging within each group.
+
+The controller chooses a group $a$ and mode $u$,
+and a \emph{fixed} sender other than $y$ supplies
+a guess, even in modes in which it has no rate.
+Use the joint rule of Section~\ref{sec:erasure} at
+$y,x$ with the following specifications.
+\begin{itemize}
+\item For the mode in question put $I=I_{x(T)}$.
+Use the erasure rule with this primary flag.
+If $I=0$ use fixed zero primary raw inputs and
+erase all joint fields at $y$. In particular
+the checking bits can be one only with $I=1$
+and a correct guess.
+\item Every $i\in T\setminus\{y\}$ gets its raw
+output only in the active group. Additional
+senders, other than the primary, use their
+ordinary raw inputs even if $I=0$.
+\item Every $i\in T\setminus\{y\}$ supplies a
+private tuple as for the first user in
+\eqref{eq:purefees}, delivered in the active
+group only if $I=1$. Input tuples for possible
+modes are supplied separately. All unused
+fields are constant, with zeros for erased tuples.
+\end{itemize}
+With $J=0$ all joint fields at $y$ are blank as
+in Section~\ref{sec:erasure}. With $J=1$ all
+earlier transmissions of the part with $J=0$
+are blank. No joint extra observation of the
+schedule is supplied at $y$.
+
+Use $V_{iu}=f_{P+1}(b_{iu}/m)$ for $i\in T\setminus
+\{y\}$, $V_{yu}=f_{P+1}(b_{yu}/m)+(q-1)f_{P+1}(1/m)$
+and $B_*$ as in \eqref{eq:purefees}. Take a common
+integer bound $R$ on the raw support terms
+\[
+ R_u(w)=w_T\cdot k^T+\delta h_{F_u}(w_T),
+       \qquad 0\le R_u(w)\le R .
+\]
+Here $k^T$ consists of the raw translations on the
+members of $T$. We may take $R$ polynomially bounded
+in $l$, using the sum of $b$ times all raw log sizes
+and $rb$, increased so that
+\begin{equation}\label{eq:joint-R}
+ R\ge 2+b\sum_{i\ne y}\log|\cA_i|+
+       \log d_T+\log d_Z+2\log q+4\log m .
+\end{equation}
+Use upper bounds on the sizes that hold for all
+roles, and set $g=100R$. Then $B_*$ is still
+polynomially bounded. The search and covering in
+\eqref{eq:absolute-round}--\eqref{eq:absolute-local}
+applied to each $qK_T$ give the local bodies $F_u$
+and the counts $b_{iu}$ with
+\begin{equation}\label{eq:join-many}
+          R_u(w)+\sum_{i\in T}w_i V_{iu}+B_*
+                    \le q H.
+\end{equation}
+The common parameters use $O(l)$ bits as before.
+The lower bound uses all flags one, the primary
+raw codes together with the additional codes of
+Lemma~\ref{lem:many}, and conditional type packing
+at the copies. This supplies every $K_T$ here in
+closure with zeros outside $T$.
+
+\subsection{Changing the primary sender}
+
+We give the upper bound. Disclose $Y$ at every user
+other than $y$, taking its observations with $J=0$
+first in the chain rule. We then have the charge
+\eqref{eq:off-strict} multiplied by $q$, plus
+conditional entropy charges on the positions with
+$J=1$. This order keeps the mutual informations
+required in proving \eqref{eq:off-strict}. At $y$
+use the full word mutual information.
+
+At each time put $\E_1=\E[\,\cdot\mid J=1]$ and
+\[
+                  p=\E_1 p_{x(T)},\qquad z=jp.
+\]
+Take $p=0$ and terms with factor $j$ zero when
+$j=0$. In particular $p\le p_*$ and $z$ is the
+probability of $J=1$ and an unerased transmission.
+We divide the times deterministically according
+to whether $\min(j,p)<1/2$ or $\min(j,p)\ge1/2$.
+
+On the first list, the joint fields cost at most,
+per time,
+\begin{equation}\label{eq:small-many}
+         j\E_1\left[p_{x(T)}\sum_{i\in T}w_i V_{iu}\right]
+                                  +P_0(l)(p+j)
+\end{equation}
+for a polynomial $P_0$. At users other than $y$,
+given $Y$, charge the full raw log sizes when
+$J=1$ and at most one further bit for the primary
+flag per private observation in the active group.
+The latter observation on success has average
+entropy at most $V_{iu}$ over the copies by its
+fixed count, even after conditioning on success.
+At $y$ use marginal entropies. The expected counts
+of nonzeros for the two raw fields, checks, markers
+and tuples obey the bounds of \eqref{eq:smallpay}
+with $z=jp$. The large private payload is now
+averaged with factor $j p_{x(T)}$ inside the
+mode sum. The other terms are polynomial in $l$
+times $p+j$, since $z\log(1/z)=O(\sqrt z)$.
+
+On the second list choose a most probable pair
+$(a^*,u^*)$ under $J=1$. Let $\epsilon$ be the
+conditional probability that the actual pair is
+different. We claim the joint fields cost at most,
+summed on this list,
+\begin{multline}\label{eq:large-many}
+ \sum\left\{ j\E_1\left[p_{x(T)}
+        \left(R_u(w)+\sum_{i\in T}w_i V_{iu}+B_*\right)\right]
+                +P_1(l)(1-z)\right.\\
+            \left.{}+(6R-g\log(q-1)j)\epsilon\right\}
+\end{multline}
+for a polynomial $P_1$. It suffices to subtract
+the conditional entropy at $y$ of the remaining
+field and marker only on this second list at
+the respective reference groups.
+
+Use an independent copy of the \emph{whole tuple}
+of the noncontroller flag words. On the fixed
+subwords with a common reference group and
+primary, repeat the substitution of
+Section~\ref{sec:erasure}. Namely, retain the real
+inputs of the noncontroller senders in the reference
+roles, with fixed zeros for the primary under its own
+erasure. Use the copied flag for the actual primary
+to form the public field at the reference group.
+Keep the actual controller raw data and marker
+subset when $J=1$, the pair is unchanged and the
+copied primary flag is one. Otherwise substitute
+legal controller inputs for the required public
+letter and choose any legal active marker subset.
+The public subword has its exact law because the
+copy includes correlations between all times of
+every sender. The probability of a substitution is
+\[
+    \xi=1-j(1-\epsilon)p_{x(T^*)}
+       =1-z+j\E_1[\mathbf1_{\{(a,u)\ne(a^*,u^*)\}}p_{x(T)}]
+       \le1-z+\epsilon ,
+\]
+where $T^*$ is specified by $u^*$.
+
+For conditional entropies we may condition on $Y$
+and the copy. This does not alter the actual
+conditional entropies. On the hypothetical subwords
+it conditions on exactly the needed controller
+choices, with all other sender words still independent.
+Use the \emph{real} primary flags for hypothetical
+erasures and marker outputs. On unsubstituted positions
+the indicated raw outputs and markers agree with
+the actual ones. Given $Y$ and the copy the remaining
+outputs and markers in a reference group, for
+different reference primaries, are independent
+in the hypothetical evaluation. Each uses only
+its own primary word. Thus their subtracted
+entropies add over primaries. Positive entropies
+can be split by subadditivity. The cost of the
+comparison, retaining all actual unchanged positions,
+is at most
+\[
+       \left(b\sum_{i\ne y}\log|\cA_i|+\log d_Z+1\right)\xi
+\]
+per time, as in the proof of \eqref{eq:jointpay}.
+The scheduled erasure inequality now gives
+$R_{u^*}(w)$ per time. Replacing this by
+$j\E_1[p_{x(T)}R_u(w)]$ costs at most $R\xi$.
+The inactive raw fields cost their usual fixed terms
+plus at most $(L_{d_T}+L_{d_Z})\epsilon$.
+
+For private observations at the other users, condition
+on $Y$ and use the tangent bound at the actual active
+fraction as in Section~\ref{sec:erasure}. Averaging,
+the excess over the term in \eqref{eq:large-many}
+is at most $rb(1-z)\log m$. The controller marker
+and private terms cost at most their stated terms
+plus $4(\log m)\epsilon+2(\log m+2)(1-z)$ by the same
+two-group comparison. Finally the probability of a
+correct guess and both flags one is at most
+$j(1-\epsilon)$, by dropping the primary flag
+condition and using independence of the fixed
+guesser from the controller. The checking bits
+therefore save at least $g\log(q-1)j\epsilon$.
+Passing from the constant terms to $z$ times those
+terms costs only a polynomial in $l$ times $1-z$.
+By \eqref{eq:joint-R} the positive coefficient of
+$\epsilon$ is at most $6R$. This proves
+\eqref{eq:large-many}.
+
+Its last coefficient is nonpositive since $j\ge1/2$.
+By \eqref{eq:join-many} and \eqref{eq:off-strict}
+the available difference from $qH$ before polynomial
+errors on \emph{both} lists is at least
+\[
+               q\big(\nu p(1-j)+H j(1-p)\big).
+\]
+The minimum of $\nu$ and $H$ has a positive uniform
+lower bound. The difference dominates the polynomial
+errors for large $l$, by the two elementary inequalities
+used after \eqref{eq:smallpay} and \eqref{eq:jointpay}.
+This proves the upper bound and the lemma.
+\end{proof}
+
+\subsection{Choosing which singleton to omit}
+
+\begin{proof}[Proof of Theorem~\ref{thm:absolute-polytopes}]
+Necessity follows as in Theorem~\ref{thm:absolute-region}.
+Suppose the second condition holds. Coordinates
+with maximum zero can be held at zero. If at most one
+positive coordinate remains, use its individual
+transmission with a control from another sender
+and make all other outputs constant. Otherwise
+restrict to the positive coordinates and restore
+the others by constant outputs at the end.
+Choose an integer $Q\ge2$ at least as large as the
+ratio bound.
+
+For each subset $S$ of size at least two it suffices
+to contain $D_S=\pi_S D$ in the perfect-code closure
+and obtain the correct support on $[1,Q]^S$, using
+as many separate tables as needed in a finite
+intersection. Treat the individual ceilings separately
+as in Theorem~\ref{thm:absolute-region}. Write $c_i$
+for those ceilings. The projected set still satisfies
+\eqref{eq:separated}, by projection of the generating
+points. If it is the simplex generated by zero and
+$c_i e_i$, $i\in S$, use Theorem~\ref{thm:polytopes}.
+
+Otherwise, for every strictly positive price at least
+one singleton loses strictly. Indeed if all tie for
+the maximum, their common supporting half space cuts
+out exactly the simplex in the nonnegative orthant.
+By continuity
+\[
+        \Delta=\min_{w\in[1,Q]^S}\max_{i\in S}
+                         \big(h_{D_S}(w)-w_i c_i\big)>0 .
+\]
+Choose a positive rational $\rho<\Delta/(|S|Q)$.
+For every nonsingleton $T\subseteq S$ take $K_T$
+to be the closure of the part of $\pi_T D$ strictly
+above a small positive rational $\eta'$ in every
+coordinate. Choose $\eta'<\eta$ and
+$\eta'<\min_{i\in S}c_i/|S|$. All these sets are
+nonempty by convexity, and given from below by
+filtering. Their zero extensions belong to $D_S$
+by downward closure. Together with the singletons
+they generate $D_S$ after taking the downward convex
+hull, by \eqref{eq:separated}.
+
+For each $y\in S$ in turn omit the singleton $c_y e_y$
+and enlarge $K_S$ by taking the convex hull with
+\[
+                   c_y e_y+\rho\sum_{i\in S\setminus\{y\}}e_i .
+\]
+The enlarged body is still separated from the axes
+and given from below, since $c_y$ is computable.
+Apply Lemma~\ref{lem:one-omission} to $S$ with
+$b=Q$ after normalizing by $w_y$. Its perfect-code
+closure contains $D_S$ since the added point
+dominates the omitted one. At any $w\in[1,Q]^S$
+choose a $y$ witnessing the gap $\Delta$. For that
+table the added point loses, so its upper bound is
+precisely $h_{D_S}(w)$.
+
+Use all these tables on separate fields with separate
+receivers for the same messages. The intersection
+argument of Theorem~\ref{thm:subsets} now gives the
+lower bound simultaneously, and the upper bounds
+include a defining family for $D$. This proves the
+third condition, which implies the first.
+\end{proof}
+
+The finite choices in this proof may use the ratio
+bound, separation from zero, lower bounds on positive
+gaps, the presentations of the individual ceilings
+and the lists of occupied cubes. The assertion is an
+equivalence of classes of sets.

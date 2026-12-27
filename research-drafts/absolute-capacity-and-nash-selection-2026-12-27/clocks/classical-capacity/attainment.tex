@@ -1,0 +1,151 @@
+\section{The complexity of finite attainment}\label{sec:attain}
+
+A set is $\Sigma^0_2$ if membership is of the form
+$\exists j\,\forall k\,R(e,j,k)$ for a decidable $R$.
+For a fixed finite channel ask, at a rational price, if
+the support of the zero-error region is attained by a
+perfect vector. For average error ask if the support is
+attained by a finite information vector.
+
+\begin{theorem}[Exact attainment on a smooth arc]\label{thm:attain}
+Both questions are $\Sigma^0_2$ uniformly in the table and
+rational price. Given any $\Sigma^0_2$ set $S\subseteq\mathbb N$
+there is a \emph{single} two-user deterministic unicast
+table with the following properties.
+\begin{enumerate}
+\item The three entire regions coincide and are computable
+in Hausdorff distance. On $1<s<3/2$ the support at $(s,1)$
+is computable, $C^\infty$, with strictly positive second
+derivative. Each such price exposes a unique point.
+\item For either question, on this open interval the
+prices with answer yes are exactly
+\[
+                     s_e=1+2^{-e-2},\qquad e\in S .
+\]
+This description also excludes every other real price
+in the interval.
+\item For every total computable function $f$, for all
+sufficiently large $e\in S$, every attaining block
+has length greater than $f(e)$, even for the information
+question.
+\end{enumerate}
+In particular either question can be $\Sigma^0_2$-complete
+for a fixed computable region with a fixed realizing table.
+Alternatively all designated prices may be attained and
+still obey the last assertion.
+\end{theorem}
+
+\begin{proof}
+At a fixed length the best perfect-code value is computable
+by finite search. The input books must be injective.
+The best information value is computable by optimization
+on the product of finite probability simplexes using
+the entropy modulus. This also applies to the minima for
+finitely many intended receivers. A given length $n$
+is optimal exactly if no length $m$ has strictly larger
+value. Strict comparison in that direction is c.e.\
+uniformly in $(n,m)$. Existence of an optimal length is
+therefore $\Sigma^0_2$.
+
+\paragraph{Rational heights that stop changing.}
+At stage $t\ge1$ let $j_{e,t}$ be the least $j\le t$
+such that $R(e,j,k)$ holds for all $k\le t$, or $t+1$
+if none exists. This nondecreasing sequence is eventually
+constant exactly when $e\in S$. Record an event at stage
+one and each time this integer changes. Also record an
+event whenever any program of length at most $e$ on
+a fixed universal machine first halts on the empty input
+at step $t$. These events at a given stage are decidable
+by bounded simulation. Count a stage only once. Put
+\[
+    \alpha_{e,t}=\sum_{\substack{1\le l\le t\\
+                   \text{event at }l}} 2^{-l},
+               \qquad \alpha_e=\lim_t\alpha_{e,t}.
+\]
+These are uniformly computable reals by the tail bound
+$2^{-t}$. Some stage reaches the limit exactly when
+$e\in S$. If this happens and the last event is $T_e$,
+the reduced denominator of $\alpha_e$ is $2^{T_e}$.
+Moreover $T_e$ dominates every total computable function
+of $e$ eventually on $S$. For any such function a program
+with a self-delimiting literal $e$ and fixed instructions
+computes the value, then runs longer than that many steps
+and halts. Its length is $O(1+\log(1+e))$, at most $e$
+for all sufficiently large $e$.
+
+\paragraph{The complete body.}
+For $e\ge0$ put $x_e=2^{-e-3}$, $r_e=x_e/8$ and
+$c_e=2^{-(e+8)^2}$. Take the smooth function
+\[
+ \phi(t)=
+ \begin{cases}
+     \exp(1-1/(1-t^2)),& |t|<1,\\
+     0,&|t|\ge1 .
+ \end{cases}
+\]
+It has value one and derivative zero at zero. On
+$[0,1/4]$ put
+\[
+  g(x)=\tfrac34-x-x^2,\qquad
+  \psi(x)=g(x)+\sum_{e\ge0}c_e\alpha_e
+                         \phi((x-x_e)/r_e).
+\]
+The supports of the added terms are disjoint.
+All derivatives converge uniformly since for fixed $k$
+the factors $c_e r_e^{-k}$ decay quadratically in the
+exponent. For an explicit second derivative bound set
+$u=(1-t^2)^{-1}$ on $|t|<1$. Then
+\[
+  |\phi''(t)|\le(2u^2+8u^3+4u^4)e^{1-u}\le512
+\]
+by $u^j e^{-u}\le j!$. Consequently $-3<\psi''<-1$.
+The series and its tail bound give a computable function.
+The derivative bounds also give a computable common
+modulus, and the derivative at each endpoint equals
+that of $g$. Thus
+\[
+ F=\{(x,y):0\le x\le1/4,\ 0\le y\le\psi(x)\}
+\]
+is compact convex in the unit square and computable,
+for instance by rational meshes and vertical truncation.
+It has a computable dense sequence. On $1<s<3/2$
+the maximizing abscissa is the unique solution of
+$-\psi'(x)=s$. It is smooth in $s$, and the second
+derivative of $h_F(s,1)$ there is $-1/\psi''(x)>0$.
+
+\paragraph{The finite points.}
+Apply Theorem~\ref{thm:contacts} with $Q=2$ and
+\[
+             E=\{(x_e,g(x_e)+c_e\alpha_{e,t}):
+                                    e\ge0,\ t\ge1\}.
+\]
+These are enumerated rational points of $F$. At $x_e$
+the exposing price is exactly $s_e$ by disjointness
+and $\phi'(0)=0$. An enumerated point at $x_e$ is on
+the upper graph exactly when its height has reached
+the limit. Strict concavity excludes any other way
+a convex combination of the enumerated points can
+meet the graph on this interval. The complete region
+is computable since the translation, scale and corners
+are computable and the downward convex hull here can
+be approximated by the same operation on finite nets.
+This proves the first two assertions.
+
+Finally only the middle mode wins at these prices.
+There is no grouping in Theorem~\ref{thm:contacts}.
+At equality the recovered action has exactly $n$
+sites, and the ordinate before translation and scaling
+equals $C_0$ times a bit count divided by $n$. Thus
+its reduced denominator divides $n$. At an attained
+$s_e$ the ordinate has reduced denominator
+$2^{(e+8)^2+T_e}$, since the denominator of $g(x_e)$
+divides $2^{2e+6}$. This proves the last assertion for
+both notions of attainment.
+\end{proof}
+
+The region itself has effective approximations at every
+precision. The last conclusion concerns \emph{equality}.
+In particular, even a computable bound returning an
+attaining length only on the promise of attainment
+cannot be total on the designated indices when $S$ is
+infinite.

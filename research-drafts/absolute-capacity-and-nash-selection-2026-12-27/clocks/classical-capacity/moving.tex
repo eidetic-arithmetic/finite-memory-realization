@@ -1,0 +1,106 @@
+\section{All compact convex sets with one varying price}\label{sec:moving}
+
+One more sender allows a continuum of choices. The
+normalization on the coordinates of interest now requires
+only subtracting the same integer from each.
+
+\begin{theorem}[Sharp dimension with a real price]\label{thm:moving}
+Fix $d\ge1$ and a c.e.\ set $A$. One unicast table on
+$d+2$ users has a common region $D$ of degree $\deg A$.
+For an integer $M$ and every $t\in[0,1]$ it satisfies
+\begin{align}
+ w(t)&=(1,1+t,1,\ldots,1),&
+ h_D(w(t))&=M(d+2+t)+t^2 .\label{eq:moving}
+\end{align}
+Its optimizing face is
+\[
+ \left\{ M\mathbf1+
+   \left(-2t-t^2-\sum_{i=1}^d x_i,\ 2t,\ x\right):
+                                          x\in C(t)\right\}.
+\]
+For every oracle $B$ the sets $C(t)$ with $t$ computable
+in $B$ are exactly the nonempty compact convex subsets
+of $[0,1]^d$ effectively closed in $A\oplus B$. One may
+require $t$ of degree exactly $\deg B$, and dyadic
+rational for computable $B$.
+
+Thus \emph{every} nonempty compact convex subset occurs
+with unrestricted $t$, even with a computable host region.
+No family of optimizing faces of a fixed table on fewer
+users has this property under a fixed affine projection,
+even allowing a countable list of affine projections and
+arbitrary nonzero prices.
+\end{theorem}
+
+\begin{proof}
+We adapt \cite[Section 2]{contact}. First construct
+a relation $P\subset[0,1]\times X$, $X=[0,1]^d$,
+effectively closed in $A$, whose fibers are all nonempty.
+On the computable Cantor set
+\[
+          T=\left\{\sum_{j\ge1}3 b_j4^{-j}: b_j\in\{0,1\}\right\}
+\]
+interpret an initial $1^e0$ as the index of a program
+enumerating open boxes in $X$ with access to $A$ and
+to the remaining bits. At the all-one sequence delete
+nothing. At every other sequence delete the enumerated
+boxes, except that an output is ignored if together
+with the previously accepted ones it covers the cube.
+This rational test ensures nonemptiness by compactness.
+It never rejects an output in a valid enumeration of
+the complement of a nonempty closed set. The rejection
+test uses only earlier boxes. Thus each deletion is
+certified by a finite prefix and the remaining relation
+on $T$ is effectively closed in $A$. The positive gaps
+between cylinders allow their representation by open
+intervals relative to $T$.
+
+Extend to the interval by taking at $u$ the union of
+the fibers over all nearest points of $T$ to $u$. This
+is a compact projection with the added closed condition
+$|u-t|=\operatorname{dist}(u,T)$, using computability of
+this distance. It is effectively closed in $A$ and
+agrees with the relation on $T$. For any requested
+effectively closed nonempty set use an index with
+tail $B$. The gaps give the claimed degree. For computable
+$B$ incorporate the oracle routine into the program and
+use the zero tail.
+
+It follows from Lemma~\ref{lem:zeros}, with empty requests,
+that $P$ is the zero set of a continuous function
+$\psi:[0,1]\times X\to[0,1]$ computable in $A$ and
+right c.e.\ uniformly on rational points. Use the convex
+hull $K$ of
+\[
+ \left\{
+ \left(-2u-u^2-\sum_i x_i-z,\ 2u,\ x\right):
+ 0\le u\le1,\ x\in X,\ \psi(u,x)\le z\le1
+ \right\}.
+\]
+It is compact, given from below and computable in $A$
+as in Theorem~\ref{thm:faces}. The price $w(t)$ evaluates
+a generator at $t^2-(t-u)^2-z$. Equality is possible
+for every $t$. It requires $u=t$ and $z=0$. Thus the
+maximizers correspond precisely to $C(t)=\co P(t)$.
+Apply Theorem~\ref{thm:recursive} with $K$ on the full
+set and $Q=2$, using computable singleton bodies on
+all smaller nonsingletons. This gives \eqref{eq:moving}
+with $M=N-b_{d+2}$. It gives the asserted class by
+using convex fibers and the upper bound at the start
+of Section~\ref{sec:faces}. The degree lower bound
+again uses a singleton encoding $A$ at a dyadic
+coefficient. The whole construction can instead be
+used simultaneously on all projections of size at
+least three with their respective dimensions.
+
+For necessity of the extra dimension, in at most $d+1$
+dimensions a proper face projecting to a body with
+nonempty $d$-dimensional interior must be a facet in
+dimension $d+1$. A compact convex body has at most
+countably many facets. For instance the cones from
+one fixed interior point over their relative interiors
+have disjoint nonempty interiors, by uniqueness of
+the boundary endpoint of a ray. A countable list of
+projections of these faces and the body cannot give
+even all cubes of positive side in $[0,1]^d$.
+\end{proof}

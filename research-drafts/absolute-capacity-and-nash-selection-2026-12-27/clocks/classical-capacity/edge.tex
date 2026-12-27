@@ -1,0 +1,394 @@
+\section{The edge at full first rate}\label{sec:edge}
+
+Here we require just one crossing arrow. Write
+\[
+ A=f(X),\qquad B=g(X,Y),\qquad
+ m=|\operatorname{im} f|,\qquad
+ k=\max_x |\{g(x,y):y\in\mathcal Y\}|.
+\]
+The individual maxima are $\log m$ and $\log k$.
+Let $V_{\rm av},V_0$ be the largest second rates on
+$R_1=\log m$ in the corresponding closed regions.
+These quantities concern approaching the ceiling.
+Insisting on the full first book at every finite
+length can give a different answer.
+
+\subsection{A regularization with uniform visible letters}
+
+For a section $c$ of the word map $f^n$ choose one
+representative $c(a)$ for every visible word $a$.
+Let $W_c$ be the ordinary finite channel
+\[
+ y\ \longmapsto\ g^n(c(U),y),\qquad
+ U\text{ uniform on }(\operatorname{im} f)^n.
+\]
+Use $C(W_c)$ for its Shannon capacity per use of that
+word channel. The randomization here describes the
+interfering book. The original table remains deterministic.
+
+\begin{theorem}\label{thm:edge}
+For every one-sided table,
+\begin{equation}\label{eq:edge}
+         V_{\rm av}=\sup_{n\ge1}\frac1n\max_c C(W_c).
+\end{equation}
+In particular this edge value is uniformly left c.e.
+For every point in the average-error region with
+$R_1\ge\log m-\eta$, put $\epsilon=\sqrt{\eta\ln(2)/2}$.
+For $\epsilon\le1/2$,
+\begin{equation}\label{eq:modulus}
+ R_2\le V_{\rm av}
+       +h(\epsilon)+\epsilon\log|\mathcal B|,
+\end{equation}
+where $h$ is binary entropy.
+If $g$ depends on $X$ only through $f(X)$, one letter
+suffices in \eqref{eq:edge}, so $V_{\rm av}$ is computable.
+\end{theorem}
+\begin{proof}
+Each term in \eqref{eq:edge} is available by the
+block formula with $X^n=c(U)$. For the reverse bound
+consider any independent block laws with
+$H(A^n)\ge n(\log m-\eta)$. Couple $A^n$ to $U$ in
+order, at each step maximally coupling the next
+conditional visible law to uniform. The uniform letter
+is fresh given both pasts. Pinsker's inequality,
+Cauchy--Schwarz and the entropy chain rule give
+\[
+     \E\,\#\{i:A_i\ne U_i\}\le n\epsilon .
+\]
+Complete $X^n$ conditionally on $A^n$, keeping the
+experiment independent of $Y^n$. At the unequal sites
+change the first letters to arbitrary representatives
+of the new letters of $U$. Let $B'$ be the resulting
+second output word. The old and new output words have
+expected distance at most $n\epsilon$. The list of
+disagreements and the missing symbols bound either
+conditional entropy given the other word by
+$n(h(\epsilon)+\epsilon\log|\mathcal B|)$, also with
+$Y^n$ disclosed. Use $I(Y^n;B^n)\le I(Y^n;B')+H(B^n\mid B')$
+for the comparison with the error in
+\eqref{eq:modulus}.
+
+The new first word is distributed as $c(U)$ with
+an independent random section, obtained by drawing a
+representative conditionally for each possible word.
+Disclosing the section to receiver two only increases
+the information and costs no information about $Y^n$.
+The resulting average is at most $\max_c C(W_c)$.
+Pass to closure and let the deficit decrease to zero
+to get \eqref{eq:edge}, then retain the comparison for
+\eqref{eq:modulus}. One can concatenate independent
+blocks to approximate convex combinations and take
+rates below the two informations. The one-letter
+assertion follows since in that case all sections
+give the same product channel. Finite channel
+capacities are computable by entropy grids.
+\end{proof}
+
+Even at a clean link a linear modulus is impossible
+in general. Let $A=X$ be binary and pass a second bit
+precisely when $X=1$, giving an erasure otherwise.
+Here $V_{\rm av}=1/2$ and $(h(1/2+t),1/2+t)$ is
+available. In contrast, a perfect code using all first
+words includes the all-erasure word and can send no
+second bit at that length.
+
+\subsection{An exact test even for zero error}
+
+Call an input \emph{relevant} if changing it alone
+can change the indicated output. Say the first observation
+is sufficient if $g(x,y)=g(x',y)$ whenever $f(x)=f(x')$.
+
+\begin{theorem}[Vanishing edge]\label{thm:edge-zero}
+The two edge values vanish together. They vanish exactly
+in the following cases.
+\begin{enumerate}
+\item The second input is irrelevant at receiver two.
+\item The first observation is sufficient, and in the
+induced table on visible letters the columns
+$(g(a,y))_{a\in\operatorname{im}f}$ are permutations
+of a common multiset.
+\end{enumerate}
+Otherwise a section at length $j=1$ or $2$ already has
+distinct output laws for two second inputs, and
+\[
+                    V_0\ge\frac{1}{32j\,m^{2j}} .
+\]
+In the vanishing cases the whole sum capacity for all
+criteria is $\log m$.
+\end{theorem}
+
+\begin{proof}
+If the second input is irrelevant the assertion is
+immediate. In case two, with a uniform visible word
+the second output law is independent of the second
+word. In fact for arbitrary independent input words
+pass the actual visible law and the uniform law through
+the map to $B^n$ at fixed $Y^n$. Relative entropy
+contraction and the common reference output law give
+\[
+                      I(Y^n;B^n)\le n\log m-H(A^n).
+\]
+Here one averages the divergences to the reference
+law and drops the divergence of the output marginal.
+This proves also the sum assertion.
+
+Now assume the second input is relevant. Unless some
+one-letter section distinguishes two columns in
+distribution, every one-letter section has equal
+column multisets. If the first observation is
+insufficient, choose $x,x'$ in the same fibre over
+$a$ giving different rows. Changing this one
+representative shows that
+\[
+            \mathbf e_{g(x,y)}-\mathbf e_{g(x',y)}
+\]
+is constant in $y$, where $\mathbf e$ denotes point mass.
+It is nonzero, so these rows are two different constants.
+Choose a row $z$ nonconstant in the second input and
+put $b=f(z)$. Start with the product of two one-letter
+sections selecting $x$ at $a$ in the first position
+and $z$ at $b$ in the second. Only at the visible word
+$(a,b)$ replace $(x,z)$ by $(x',z)$. The product section
+has constant output law. The change adds
+\[
+       m^{-2}(\mathbf e_{g(x',y_1)}-\mathbf e_{g(x,y_1)})
+                      \otimes\mathbf e_{g(z,y_2)}
+\]
+to it. This varies with $y_2$. The two-use possibility
+is real. Take three visible letters, two with rows
+$y,1-y$ on a binary second alphabet and the third
+with the two constant rows. Each one-use section
+has identical column counts.
+
+\paragraph{Keeping almost every first word.}
+For the resulting length $j$ choose two second letters
+of the word channel and an output event with probabilities
+differing by at least $\Delta=m^{-j}$. At length $n$ over
+this pair use a binary book of minimum distance at least
+$n/4$ and rate approaching $c=1/(32m^{2j})$ from below.
+Greedy deletion of Hamming balls suffices since
+$1-h(1/4)>1/32$. Against a uniform list of $n$ first
+words the observations for a fixed second codeword are
+independent. For each pair test on their differing
+positions, reversing the indicator where necessary to
+give the first word the larger event probability.
+Threshold at the midpoint of the two expected sums.
+Hoeffding's inequality gives error at most
+$\exp(-n\Delta^2/8)$ in either direction. Choose
+a word winning every pair comparison when one exists.
+
+The probability over the first list of any failed test
+for any transmitted second codeword is at most
+$2^{2nc}\exp(-n\Delta^2/8)=o(1)$. Remove the exceptional
+first lists. Every remaining list works with every
+second message, and the first receiver distinguishes
+the lists without error. The two rates tend to
+$\log m$ and $c/j$. This proves the zero-error claim.
+\end{proof}
+
+\begin{corollary}\label{cor:sum-step}
+For a one-sided table it is decidable whether the sum
+capacity exceeds $\log m$, with the same answer in
+all three models. In the positive case the excess is
+at least $1/(64m^4)$.
+\end{corollary}
+\begin{proof}
+Use Theorem~\ref{thm:edge-zero} at the full first rate.
+The row and column tests are finite.
+\end{proof}
+
+\subsection{A sharp alphabet threshold}
+
+\begin{theorem}\label{thm:edge-size}
+For fixed individual maxima $\log m,\log k$ the least
+possible $V_{\rm av}$ over one-sided tables is
+\begin{equation}\label{eq:min-edge}
+             \frac1m\log\max\{1,k-m+1\}.
+\end{equation}
+A clean table with $m$ first and $k$ second inputs
+attains this minimum with $V_0=V_{\rm av}$. For either
+criterion the exact threshold for \emph{forced positivity}
+is $k>m$. The lower bound on the positive magnitude
+in \eqref{eq:min-edge} is asserted for average error.
+\end{theorem}
+
+\begin{proof}
+Take a one-letter section containing a first input $x$
+at which $k$ different outputs are possible. If $k>m$
+the columns cannot all have the same multiset, giving
+positivity for zero error. Each of the $k$ outputs
+occurs in some column of the ordinary channel $W_c$,
+whose law in any column is the empirical measure of
+$m$ observations. We give a sharp information-radius
+bound for such channels.
+
+For any probability vector $P$ on outputs, let $s$
+be the total mass of its largest $m-1$ atoms. One
+of the $k$ outputs has mass at most $(1-s)/(k-m+1)$.
+Take a column $W$ containing it. For $m>1$ separate
+one occurrence, writing $W=m^{-1}\mathbf e_z+
+(1-m^{-1})W'$ with $W'$ supported on at most $m-1$
+letters. Hence $\KL(W'\Vert P)\ge-\log s$.
+By giving the component bit in the entropy of $W$,
+\[
+ \KL(W\Vert P)
+ \ \ge\ \frac1m\log\frac{k-m+1}{1-s}
+       +\frac{m-1}{m}\log\frac1s-h(1/m)
+ \ \ge\ \frac1m\log(k-m+1).
+\]
+The omitted term on the right is binary relative
+entropy. For $m=1$ the assertion is immediate. Taking
+$P$ the capacity-achieving output law proves the
+claim by \eqref{eq:edge}. Indeed no column has divergence
+to that law greater than capacity, by differentiating
+mutual information towards the column at the optimum.
+An unused output with positive probability in that
+column would give an infinite right derivative.
+
+For $k\le m$ take $A=X\in\mathbb Z/m$ and
+$B=X+Y$ in the same group, restricting $Y$ to $k$
+letters. Theorem~\ref{thm:edge-zero} applies. For $k>m$
+take $A=X\in[m]$ and $Y\in[k]$. Partition the second
+output set $[k]$ into a set $C$ of $m-1$ common letters
+and a set $D$ of $l=k-m+1$ remaining letters.
+At $X=1$ give $B=Y$. For each $y\in D$ fill its
+column by a bijection from $X=2,\ldots,m$ to $C$.
+For $y\in C$ use a bijection on the full column to
+$C\cup\{d_0\}$ with a fixed $d_0\in D$, retaining
+the prescribed value at $X=1$. With uniform $X$ this
+is an erasure channel passing a letter of $D$ with
+probability $1/m$, with the inputs in $C$ duplicating
+the column law of $d_0$. Its capacity is $\log(l)/m$.
+
+For perfect codes use only $D$ at the second input.
+The receiver knows the unerased positions from its
+output. Identify $D$ with a product of prime fields
+by factoring $l$. Use a random linear code in each
+field sending $\lfloor n(1/m-2\epsilon)\rfloor$
+symbols. At any pattern with at least $n(1/m-\epsilon)$
+unerased positions, the probability that some restriction
+fails to be injective is at most the number of factors
+times $2^{-n\epsilon}$, by the union bound on nonzero
+messages. A uniform first word has enough ones with
+probability tending to one. Fix the matrices by averaging
+and retain every first word on which all restrictions
+are injective. This gives the full first rate and, as
+$\epsilon$ decreases to zero, the stated second rate.
+\end{proof}
+
+\subsection{Exact inverse at the edge}
+
+\begin{theorem}\label{thm:edge-inverse}
+The values of $V_{\rm av}$ in the unit interval after
+subtraction of an integer are exactly the left c.e.\
+reals there. Uniformly from such a $z$ one can construct
+a table with
+\[
+         V_0=V_{\rm av}=K+z,\qquad
+         R_2\le K+z+(\log m-R_1)
+\]
+for a computable integer $K$, the inequality holding
+throughout the region. The displayed corner is approached by perfect codes
+that use \emph{every} first
+word of visible symbols.
+
+The same realization is possible with exactly two
+preimages per visible letter by a computable finite
+list and a finite prefix of $z$. With at most two
+preimages no uniform single-table choice is possible
+for the average-error edge, even if the shift need
+not be returned. With one preimage this edge is
+always computable.
+\end{theorem}
+
+\begin{proof}
+Necessity follows from Theorem~\ref{thm:edge}.
+For sufficiency use the one-sided construction of
+\cite[Theorem 7.1]{capacity}. Its perfect codes use
+the entire visible word as first message
+(\cite[Section 7, final coding argument]{capacity}).
+The sum upper bound is tight on this edge. Thus the
+affine formula used in \cite[Theorem 6.1]{capacity}
+has the \emph{same} positive scale for the second
+edge rate, with the computable term decreased by
+$\log m$. Use that decreased term in the integer
+search and program specialization there. Repetition
+for grouping still uses all first words. This gives
+both assertions including the line of slope minus one.
+
+For binary fibres the perfect codes in
+\cite[Section 12, final coding argument]{capacity}
+also take the full visible word. In the universal body
+argument of \cite[Theorem 13.1]{capacity}, the formula
+before its integer shift is
+\[
+ D_{h,e,j}+\log N+\sigma_h y_{h,e,j}.
+\]
+Here $N$ is an added second alphabet size, $m$ is
+independent of $N$ and both $\log m$ and $|D_{h,e,j}|$
+are $O(h)$ uniformly over the indices. The edge rate
+is the same expression with $D_{h,e,j}$ replaced by
+$D_{h,e,j}-\log m$. Use this replacement in both
+the rounding search and the program for the heights.
+It preserves the size bound and all parameters of
+the fixed tests. In particular the grid spacing
+$2^{-3h}<\sigma_h/4$ and strict rounding margins are
+unchanged. This gives the same finite choice for the
+edge and the same supporting line.
+
+For the obstruction consider one-use product laws
+with the additional constraint that $f(X)$ is uniform.
+Write
+\[
+ S=\max I(Y;B),\qquad
+ J_1=I(Y;B)+H(B\mid A,Y),\quad
+ J_2=I(Y;B)+I(X;Y\mid B).
+\]
+We have
+\[
+ S\le V_{\rm av}\le
+     \max\{t J_1+(1-t)J_2\}\qquad(0\le t\le1),
+\]
+with the same constraint in both maxima. For the lower
+bound use the one-letter laws. For the upper bound use
+\eqref{eq:edge}. The visible letters are i.i.d.\ uniform,
+so the two block entropy inequalities of
+\cite[Proposition 13.2]{capacity} apply after subtracting
+$n\log m$. In particular their one-letter upper
+expressions before subtraction are
+$H(B)+H(A\mid B,Y)$ and $H(A)+H(B\mid X)$.
+The compact feasible set may be parameterized by
+the conditional law in each fibre and the second law.
+
+For fibres of size at most $l\ge2$ one has
+$J_1\le S+\log l$, with equality forcing $J_2=S$.
+Indeed the proof of that proposition conditions on
+an independent random section, which keeps the visible
+marginal exactly uniform. More explicitly, equality
+requires uniform choices in full fibres with disjoint
+outputs for different preimages at each supported $y$.
+The independent section $D$ obeys
+$I(Y;D\mid B)=I(Y;B\mid D)-I(Y;B)=0$ by optimality.
+Varying a single section entry, the difference of joint
+mass vectors at fixed $B=b$ is a scalar multiple of
+the posterior of $Y$ given $b$. Its positive and
+negative parts from the two preimages have disjoint
+supports. If the first is nonzero, the second must
+vanish. Normalization gives the same posterior after
+conditioning also on the first input. Thus
+$I(X;Y\mid B)=0$.
+
+By compactness a rational $t<1$ sufficiently close to
+one gives a strict upper bound below $S+\log l$,
+first on the compact set $J_2\ge S+\log l$, then
+automatically elsewhere. Searching entropy grids
+therefore gives a rational enclosure of width less
+than $\log l$. In particular at $l=2$ one can effectively
+find a rational residue modulo one outside this enclosure.
+A program outputting zero until a purported selector
+returns a table on its own index, then increasing to the
+omitted residue in $[0,1]$, contradicts the selector.
+This is the diagonal argument of
+\cite[Proposition 13.2]{capacity} with the new edge
+enclosure.
+\end{proof}

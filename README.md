@@ -94,3 +94,5 @@ The [MIT license](LICENSE) covers the code. The manuscript and PDF use [CC BY 4.
 ## Game-region and network-capacity continuation — 27 December 2026 UTC
 
 - [Full simultaneous payoff regions, fixed-game audit and classical/assisted capacities](research-drafts/game-regions-and-capacity-2026-12-27/README.md): proposes exact inverse theorem for the four classical, tensor closure, commuting and nonsignalling payoff regions, and full classical deterministic one-sided interference range and graph boundary. Independent source audit of prior fixed-game construction and explicit O'Keefe priority correction; separate sender-assistance models. New region and capacity claims remain research drafts. Exact source manuscripts and finite checks.
+
+- [Absolute multicast regions and independent Nash selection](research-drafts/absolute-capacity-and-nash-selection-2026-12-27/README.md): absolute polyhedral inverse theorem; universal rational-price optimizing faces and finite witnesses; independent tensor/commuting Nash-selection degrees at fixed convexified public arrays. Dated research drafts, exact sources/PDFs and fresh finite replay.

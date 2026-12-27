@@ -1,0 +1,227 @@
+\section{Successive tie breaking and the exact information cost}
+\label{sec:ties}
+
+Suppose several objectives are ordered by priority.
+Maximize the first, then maximize the second on the
+first optimizing face, and continue in that order.
+At computable prices the first height is computable
+from the region, but the second need not be. We determine the exact possibilities
+at every subsequent stage, including the final set of
+rates. All prices can be strictly positive.
+
+A real used as an oracle below supplies approximations
+to arbitrary precision. Use $A^{(j)}$ for the $j$-fold
+Turing jump, with $A^{(0)}=A$.
+
+\begin{theorem}[Inverse theorem for ordered objectives]\label{thm:ties}
+Fix $r\ge2$ and a c.e.\ set $A$. One $r$-user unicast
+table with a common region of degree $\deg A$ works
+for all the following prescriptions. Take $1\le k\le r$,
+put $d=r-k$, and prescribe numbers
+$h_1,\ldots,h_{k-1}\in(0,1]$. Start with $B_0=A$.
+Require
+\begin{equation}\label{eq:nextjump}
+        h_j\text{ right c.e.\ in }B_{j-1},\qquad
+        B_j=B_{j-1}\oplus h_j .
+\end{equation}
+Take any nonempty compact convex $C\subset[0,1]^d$
+effectively closed in $B_{k-1}$. In dimension zero use
+the one point space.
+
+Use a primary price $w_e$ as in Theorem~\ref{thm:faces}.
+The subsequent $k-1$ prices are fixed, independent of
+the data and of $e$, namely
+\[
+                      p_j=\mathbf1+e_{j+1}.
+\]
+There is an index $e$ for which the successive secondary
+heights are $h_j$ up to computable positive scales and
+translations computable from $e$ and earlier heights.
+The primary height is uniformly computable. The final
+optimizing set is exactly
+\begin{equation}\label{eq:lexface}
+                J_e(\{(h_1,\ldots,h_{k-1})\}\times C)
+\end{equation}
+in the coordinates of that theorem. Each optimization
+can be required to pass to a proper face. When all
+$h_j$ are rational the finite contacts on the last face
+can, in addition, be precisely the images of the rational
+convex hull of any c.e.\ subset of $C\cap\mathbb Q^d$.
+
+Conversely, for any region computable in $A$ and any
+computable prices, after the first objective the
+successive heights satisfy the right enumerability in
+\eqref{eq:nextjump}, and the final face is effectively
+closed in the indicated last oracle. The same closedness
+holds for its images under affine maps computable in
+that oracle.
+\end{theorem}
+
+\subsection{Encoding an oracle in an upper endpoint}
+
+\begin{lemma}\label{lem:tilted}
+Suppose $h\in(0,1]$ is right c.e.\ in an oracle $B$.
+If $C\subset X=[0,1]^m$ is nonempty, compact, convex
+and effectively closed in $B\oplus h$, there is a
+compact convex $P\subset[0,1]\times X$ effectively
+closed in $B$ with
+\[
+   \{0\}\times X\subset P,\qquad
+   \max_P y=h,\qquad P\cap(\{h\}\times X)=\{h\}\times C ,
+\]
+where $y$ denotes the first coordinate.
+\end{lemma}
+
+\begin{proof}
+Use rational closed half spaces $a\cdot x\le b$ whose
+strict versions contain $C$. Their intersection in $X$
+is $C$ by strict separation, and they can be enumerated
+in $B\oplus h$. Indeed the compact remainder
+$\{x\in X:a\cdot x\ge b\}$ must have a finite cover by
+enumerated open boxes. The finite test is rational
+linear feasibility after splitting the complements into
+finitely many closed pieces.
+
+Equivalently in $B$ alone enumerate pairs of rational
+intervals $(l,u)$, $0\le l<u$, and half spaces, such
+that the half spaces paired with intervals containing
+$h$ are exactly our list. To see this, for irrational
+$h$ use the oracle of strict rational comparisons to
+$h$. Simulate each finite output history, intersecting
+all its comparison intervals. Use bounded subintervals
+if necessary. The histories whose intervals contain
+$h$ give exactly the true outputs. For rational $h$
+one can put the rational directly in the program.
+Alternatively, with an enumeration valid on every
+approximation name of $h$, use all finite approximation
+prefixes and the open intervals on which the prefix
+errors are strictly smaller than their bounds.
+Every true output so obtained is valid, and a name
+with all errors strict suffices for completeness.
+
+Let $h_s\searrow h$ be rational upper estimates in $B$.
+Start with $0\le y\le h$ and $x\in X$, an effectively
+closed box in $B$. For each enumerated pair use every
+subsequent stage $s$ with $l<h_s<u$. Intersect with
+the rational half space
+\begin{equation}\label{eq:tilted}
+       a\cdot x \le b+L\,\frac{h_s-y}{h_s-l},
+                \qquad L=1+|b|+\|a\|_1 .
+\end{equation}
+At $y=0$ it is vacuous. If $h\ge u$ it is never used.
+If $h\le l$ it is vacuous throughout the height range
+$y\le h$. Thus no false history removes any intended
+points. For each true history it is used at all
+sufficiently late stages, and at $y=h$ its right side
+tends to $b$ since $h-l>0$. Each of these inequalities
+preserves the desired top set. Together they enforce
+exactly $C$ at the top. Taking their intersection
+proves the lemma.
+\end{proof}
+
+The denominator in \eqref{eq:tilted} is important.
+It lets an interval be used before its lower endpoint
+is known to lie strictly below the true height. No
+convergence rate of the upper estimates is needed.
+
+\subsection{The hierarchy}
+
+\begin{proof}[Proof of Theorem~\ref{thm:ties}]
+For necessity, the primary face is effectively closed
+in $A$ by Section~\ref{sec:faces}. The maximum of a
+computable linear function on a nonempty negatively
+described compact set in a fixed box is right c.e.\
+in the describing oracle. Test strict rational upper
+bounds by finite covers. With this value added to the
+oracle one can intersect with the new hyperplane and
+proceed by induction. Compact projection proves the
+last assertion.
+
+For sufficiency put $C_{k-1}=C$. In reverse order use
+Lemma~\ref{lem:tilted} at $h_j$ with $B=B_{j-1}$
+and $C_j$ as prescribed top. This gives $C_{j-1}$
+in one more dimension, effectively closed in
+$B_{j-1}$. Each top is proper since $h_j>0$ and
+height zero is present. Now $C_0$ is a body in the
+$(r-1)$-cube effectively closed in $A$. Use
+Theorem~\ref{thm:faces} with this body, in the same
+table for every prescription. For rational $h_j$
+one may take as finite requests the elements of the
+chosen enumeration with these rational coordinates
+prepended. Otherwise take empty requests.
+
+On the primary face the coordinates other than the
+first in $J_e(x)$ have the form
+\[
+             R_{i+1}=c_i+\lambda x_i,\qquad
+   \lambda=\delta\beta_e/(4r)>0,\qquad 1\le i<r,
+\]
+with computable $c_i$. The value of $p_1$ there is
+$h_D(w_e)+(1-a_e)R_2$. The value of $p_j$ for $j>1$
+is $h_D(w_e)-a_e R_2+R_{j+1}$ with $R_2$ now fixed.
+This proves the asserted height transformations.
+Successive maximization fixes the coordinates in
+order and gives \eqref{eq:lexface}. The primary face
+is proper since the region contains zero and has
+positive support. All requested points already lie
+on the final face, so the finite assertion follows
+from \eqref{eq:faceuniversal}.
+\end{proof}
+
+\begin{corollary}[Sharp jumps]\label{cor:lexjump}
+For computable prices on a region computable in $A$,
+the last height among $k$ successive objectives is
+computable in $A^{(k-1)}$. The entire last face has
+a Hausdorff name computable in $A^{(k)}$. It contains
+a point computable in $A^{(k-1)}$, possibly nonuniformly.
+If the last point is unique it is uniformly computable
+in $A^{(k-1)}$ given that promise.
+
+In Theorem~\ref{thm:ties} every secondary height can
+have the degree of the respective jump, and for $k<r$
+the full face can simultaneously have degree
+$\deg A^{(k)}$. For $k\ge2$ every point on it can be
+forced to compute $A^{(k-1)}$. For $k=r$ one can force a unique optimizer
+of degree $\deg A^{(r-1)}$. In particular even a
+computable region can require $r-1$ jumps to compute
+a unique lexicographic optimum. With arbitrary finite
+tables one more jump is possible and sufficient.
+\end{corollary}
+
+\begin{proof}
+The upper bounds follow by computing a right c.e.\
+real with one jump, and by the negative description,
+point and distance arguments of Corollary~\ref{cor:facejump}.
+Every finite table has region computable in $\mathbf0'$
+by Theorem~\ref{thm:degrees}.
+
+Use the positive heights
+\[
+             h_j=1-\sum_{n\in A^{(j)}}2^{-(n+2)^2}.
+\]
+They satisfy \eqref{eq:nextjump} since $A^{(j)}$ is
+c.e.\ in $A^{(j-1)}$. Each computes its source set by
+the gaps. The first secondary price therefore gives
+a height of degree $\deg A'$. For $j>1$ subtract the
+computable constants from the height at $p_j$ and
+divide by $\lambda$. This gives $h_j-a_e h_1$.
+The square positions ensure separation without knowing
+$e$ when we specify the heights. In $h_j-a_e h_1$ the two
+sequences of positions are then $(n+2)^2$ and
+$(n+2)^2+e+2$. Beyond a finite initial segment they
+are disjoint with successive gaps at least two. The
+two signed binary tails can be decoded in order,
+since the remaining absolute tail after each bit
+is at most one third of its place value. The finitely
+many initial bits can be supplied as constants for
+this degree assertion.
+
+To attain the whole-face bound in positive remaining
+dimension, use also $C=[0,h_k]\times[0,1]^{d-1}$,
+with the next height given by the same code. This
+is effectively closed in $B_{k-1}$. Inverting $J_e$
+and taking a coordinate maximum recovers $h_k$.
+Every point already contains the earlier heights,
+so for $k\ge2$ it computes $A^{(k-1)}$. Finally with $k=r$ the
+remaining space is a singleton.
+\end{proof}

@@ -1,0 +1,279 @@
+\section{One fixed table with universal optimizing faces}\label{sec:faces}
+
+An optimum can be a computable number even when its
+\emph{whole set of optimizers} is much harder to describe.
+Here a set in a closed box is effectively closed in $A$
+if its relative complement is a union of rational open
+boxes enumerated with oracle $A$. This is a negative
+description. A Hausdorff name of a compact set gives such
+a description but the converse need not hold.
+
+For orientation, suppose a capacity region has a Hausdorff
+name computable in $A$. At a price computable in $B$ the
+height is computable in $A\oplus B$, and the optimizing
+face is effectively closed in $A\oplus B$. So is its image
+by any computable affine map. Indeed one adds the equation
+of the hyperplane and the graph of the map, and projects
+over a compact box. To enumerate the complement after
+projection, test whether the closure of a small output
+box times the input box has a finite cover by enumerated
+complementary boxes. This observation applies to any of
+our three models.
+
+We use the parabolic exposing construction for quantum
+correlations in \cite[Sections 2--3]{contact} and the
+separation of countably many pieces of a support function
+in \cite[Section 5]{arithsupport}. We keep all coefficients
+strictly positive. At countably many prices we can use
+the entire tangent hyperplane for the rate data. We also
+keep a separate list of exact finite codes.
+
+\begin{theorem}[Every effective face in one table]\label{thm:faces}
+Fix $d\ge1$ and a c.e.\ set $A$. There is a finite
+deterministic unicast table with $r=d+1$ users whose
+entire region $D$ agrees for all three criteria and
+has degree exactly $\deg A$. Write
+\[
+ a_e=2^{-e-2},\qquad
+ w_e=(1,1+a_e,1,\ldots,1)\qquad(e\ge0).
+\]
+The heights $h_D(w_e)$ are uniformly computable, even
+without $A$. There are uniformly computable affine
+injections $J_e:[0,1]^d\to\mathbb R^r$ with computable
+inverses on their images, with the following property.
+
+For \emph{every} nonempty compact convex $C\subset[0,1]^d$
+effectively closed in $A$, and \emph{every} c.e.\
+$E\subset C\cap\mathbb Q^d$, there is an $e$ with
+\begin{align}
+       D(w_e)&=J_e(C),\label{eq:faceuniversal}\\
+       \{\text{perfect vectors on }D(w_e)\}
+        &=\{\text{finite information vectors on }D(w_e)\}
+           =J_e(\co_{\mathbb Q} E).\nonumber
+\end{align}
+One computes the index $e$ from indices for the two
+enumerations without running them. The number of users
+is minimal for realizing all such bodies as affine
+images of proper faces. One can impose this universality
+simultaneously on each nonsingleton projection, in the
+respective dimensions $|S|-1$.
+\end{theorem}
+
+For example take $A=\mathbf0'$, the halting set. The
+theorem applies to \emph{every} region of any finite
+deterministic $d$-sender network in any one of the three
+models, scaled into a cube. Its entire region is the
+affine image of one optimizing face of the same fixed
+$(d+1)$-user table. In fact the embedding is effective
+from the input table. The extra choice of $E$ describes
+witnesses in the host, without a claim that the original
+network's code lengths or alphabets are preserved.
+
+\subsection{One-sided approximation with prescribed zeros}
+
+\begin{lemma}\label{lem:zeros}
+Uniformly in an index $e$ for a pair of enumerators, one
+for open boxes using a c.e.\ oracle $A$, the other for
+ordinary rational points, there are
+\[
+ D_e:[0,1]^d\longrightarrow[0,1],\qquad
+                  U_e\subseteq D_e^{-1}(0)\cap\mathbb Q^d
+\]
+with the following properties.
+The function is $1$-Lipschitz in maximum norm,
+uniformly right c.e.\ at rational inputs and computable
+in $A$. Its zero set is nonempty. The set $U_e$ is
+uniformly c.e.\ without oracle. When the boxes enumerate
+the complement of a nonempty closed $C$ and the points
+enumerate a subset $E$ of $C$, the zero set is $C$
+and $U_e=E$.
+\end{lemma}
+
+\begin{proof}
+Dovetail the two computations as a stream of events,
+using a computable enumeration of $A$. For the oracle
+computation list all candidate box outputs with finite
+answer histories for which the positive answers have
+been witnessed. All true outputs appear. A candidate
+is live until one of its negative answers is refuted.
+At each finite stage only finitely many earlier
+candidates are present. Use a fixed order of arrival,
+and restrict point requests to rational points of
+the cube.
+
+Discard a candidate box permanently if it contains
+a previously requested point, even one still waiting.
+Accept a requested point into $U_e$ as soon as every
+earlier candidate containing it has been refuted or
+discarded. In particular, no permanently live,
+undiscarded candidate contains an accepted point.
+For valid inputs these rules retain every true box
+and eventually accept every requested point.
+
+At each stage go through the live undiscarded boxes
+in arrival order. Admit a box if adding it to those
+already admitted at this stage still leaves some
+point of the cube uncovered. This is a finite rational
+test, for instance by subdividing at all endpoints.
+For each index $j$ the decision to admit box $O_j$
+stabilizes, since it depends only on that finite
+prefix. Its permanent status and a stage after which
+that prefix has settled are computable in $A$ once
+the prefix has arrived. Index candidates by their
+arrival stages, allowing blanks and at most one per
+stage. The union of permanently admitted boxes cannot
+cover the cube, by compactness. For valid inputs
+every true candidate is eventually admitted since
+all earlier false candidates eventually die and the
+true ones together leave $C$ uncovered.
+
+For a box $O$ let $\phi_O$ be the positive part of the
+minimum of one and the signed distances to its defining
+coordinate walls, positive inside. Use zero for blanks.
+Take
+\[
+  D_e(x)=\sum_{s\ge0}\sum_{j\le s}
+       2^{-s-j-2}\,\phi_{O_j}(x)
+       \mathbf1\{O_j\text{ is admitted at every stage }t\ge s\}.
+\]
+Each indicator is right c.e.\ and computable in $A$
+by the finite prefix observation. The geometric bound
+gives all the asserted estimates. The positivity set
+is exactly the union of permanently admitted boxes.
+\end{proof}
+
+The point requests and the tests for complete coverage
+ensure that invalid programs can do no harm. In particular
+we will know the optimum at \emph{every} selected price
+without a promise on the index.
+
+\subsection{Separate prices for the full tangent spaces}
+
+\begin{proof}[Proof of Theorem~\ref{thm:faces}]
+Put $\beta_e=a_e/8$, $X=[0,1]^d$, and use the rational
+affine injections into $\mathbb R^{d+1}$
+\[
+ g_e(x)=(-2a_e-a_e^2,2a_e,0,\ldots,0)
+   +\beta_e\Big(-a_e x_1-\sum_{j=1}^d x_j,\ x\Big).
+\]
+In the space of rate offsets take the compact sets
+\[
+ G_e=\{g_e(x)-\beta_e z e_1:x\in X,\ D_e(x)\le z\le1\}.
+\]
+The offset $z$ is subtracted in the first coordinate.
+At prices $w_i$ the identity is
+\begin{equation}\label{eq:tangent}
+ w_i\cdot (g_e(x)-\beta_e z e_1)
+   =a_i^2-(a_i-a_e)^2+
+          \beta_e\big((a_i-a_e)x_1-z\big).
+\end{equation}
+If $i\ne e$, then $|a_i-a_e|\ge a_e/2$. The expression
+is strictly less than $a_i^2$. For $i=e$ it attains
+$a_i^2$ exactly at $z=0$ and $D_i(x)=0$.
+
+The union of zero and all $G_e$ is compact since the
+sets tend uniformly to zero. Its convex hull $K$ is
+given from below. For rational $x$ use rational $z$
+strictly above $D_e(x)$ up to one, also including one
+unconditionally, then take rational convex combinations.
+Continuity gives density. With $A$ one can compute
+Hausdorff nets by truncation, meshes in $x$ and vertical
+intervals using Lemma~\ref{lem:zeros}. The error in
+taking convex hulls is at most the error on the sets.
+The vector generators all lie in $[-r,r]^r$.
+Use
+\[
+             J(v)=\tfrac12\mathbf1+v/(4r),\qquad
+   F_{[r]}=J(K),\qquad E_{[r]}=\bigcup_e J(g_e(U_e)).
+\]
+These rational requests lie in $J(K)$ for all indices.
+
+Apply Theorem~\ref{thm:allcontacts} with $Q=2$ and
+likewise construct the bodies on every smaller
+nonsingleton subset with that subset's dimension.
+In the full projection put
+\[
+                J_e(x)=(N-b_r)\mathbf1+\delta J(g_e(x)).
+\]
+Only the full set wins at the displayed prices. By
+\eqref{eq:tangent}, at every $i$ the height is
+\[
+           (N-b_r+\delta/2)\sum_j w_{i,j}
+                            +\delta a_i^2/(4r).
+\]
+All prices are positive so taking downward closure
+adds no points to the face. Optimizers in the hull
+are convex combinations of optimizing generators.
+For a valid index the zero set is already convex.
+This proves the first identity in \eqref{eq:faceuniversal}.
+The requests from every other index are strictly below
+this hyperplane. Equation~\eqref{eq:allcontacts} therefore
+gives exactly the second identity. The same reasoning
+holds on every stated projection.
+
+The entire region is computable in $A$, by the nets
+above and the hull formula. Conversely one can request
+a singleton whose first coordinate is the ternary real
+$\sum_{j\in A}2\cdot3^{-j-1}$ and whose other coordinates
+are zero, with empty list of finite points. This
+singleton is effectively closed in $A$. From the region
+one can compute the resulting unique maximizer. Indeed
+a singleton effectively closed relative to an oracle
+in a compact box is computable in that oracle, by
+searching for a small open ball which together with
+the enumerated complement covers the box. Inversion of
+$J_e$ recovers $A$ using the gaps in the ternary code.
+Finally an exposed proper face in $r$ dimensions lies in
+a hyperplane of dimension $r-1$. The cube of dimension
+$d$ therefore requires at least $d+1$ users.
+\end{proof}
+
+\begin{corollary}[Selecting one point and computing the whole face]
+\label{cor:facejump}
+For any fixed finite unicast table with region computable
+in $A$, every face at a computable price contains a point
+computable in $A$. Uniformly in a rational price the
+whole face is computable in the jump $A'$. For the
+table in Theorem~\ref{thm:faces}, even on the displayed
+prices, computing the faces uniformly requires $A'$,
+and no $A$-algorithm selects a point on every one.
+\end{corollary}
+\begin{proof}
+For the first assertion use effective closedness in $A$.
+Project the face on as many coordinates as its affine
+dimension, choosing coordinates giving an injection on
+the affine span. The projection contains a rational
+point by relative interior and full dimension in those
+coordinates. Its fiber is a singleton effectively closed
+in $A$, hence computable in $A$. This argument makes
+nonuniform finite choices. Uniformly, the distance
+from a rational point to the face is left c.e.\ in
+$A$ by finite covers, hence computable in $A'$.
+This yields nets.
+
+For necessity code a machine with oracle $A$. Start
+with the whole cube, reducing it to $\{0\}$ if that
+machine halts. This gives a negative description in
+$A$, always valid. The diameter of the decoded face
+distinguishes the two cases. In addition, if the faces
+are supplied uniformly they first give $A$ by the
+singleton code above, so the computation requires no
+separate oracle for $A$.
+
+Suppose a uniform $A$-selector existed. A program
+enumerating the complement of a closed set can use its
+own index by the recursion theorem. With empty requests
+compute its corresponding price, run the selector and
+approximate the decoded first coordinate within $1/8$.
+If the approximation is at most $1/2$, reduce the cube
+to the point with all coordinates one. Otherwise reduce
+it to zero. Waiting forever would still give a valid
+cube, so the output must arrive, and either reduction
+contradicts correctness.
+\end{proof}
+
+The convexity of the optimizing set is essential to
+the nonuniform point assertion. The Nash fibers of
+\cite[Theorems 2.1 and 3.1]{target} may be arbitrary
+closed sets up to computable homeomorphism. Convex
+combinations of optimal rate vectors remain optimal.

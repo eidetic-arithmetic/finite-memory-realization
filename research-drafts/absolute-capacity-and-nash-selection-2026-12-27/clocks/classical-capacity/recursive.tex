@@ -1,0 +1,428 @@
+\section{Simultaneous realization with one receiver per sender}
+\label{sec:recursive}
+
+We now give the unicast inverse theorem. Here one table
+takes a convex hull. A separate set in that hull controls
+each prescribed part of the support, including prices
+with zero coefficients. The resulting unicast region
+is determined everywhere.
+
+\begin{theorem}[One table, all subsets]\label{thm:recursive}
+For every $S\subseteq[r]$ with $|S|\ge2$ specify
+independently a nonempty compact convex $K_S\subset[-D,D]^S$
+from below. Let $r\ge2$, $Q,D\ge1$ be integers.
+There is a finite deterministic channel with $r$
+independent senders and exactly one receiver per sender,
+integers $N,B,H>0$ and a log integer $L$ with the
+following properties. Put $b_j=(j-1)B$, $F=L-H$.
+For every nonempty $S$ define a compact set $P_S$
+in the full rate space by
+\begin{equation}\label{eq:patches}
+ R_i=F\quad(i\notin S),\qquad
+ \pi_S R\in
+ \begin{cases}
+    \{L\},& |S|=1,\\
+    (N-b_{|S|})\mathbf1+K_S,& |S|\ge2 .
+ \end{cases}
+\end{equation}
+Then
+\[
+ \calC_0=\calC_{\max}=\calC_{\rm av}
+    =\cldown\co\bigcup_{\varnothing\ne S\subseteq[r]} P_S .
+\]
+For any nonzero $w\ge0$ with support $S$ and ratio
+of largest to smallest positive coefficient at most $Q^2$,
+only $P_S$ wins among the displayed sets. Thus on the
+entire box $[1/Q,Q]^S$, $|S|\ge2$, the projected support is
+\[
+                (N-b_{|S|})\sum_{i\in S}w_i+h_{K_S}(w).
+\]
+The singleton points are achieved in one use. Construction
+of the table and constants is uniform.
+\end{theorem}
+
+In particular a single unicast table suffices in the
+classification of fractional data in
+Corollary~\ref{cor:all-sums}. Its integer shifts for
+the nonsingleton sums are now $|S|(N-b_{|S|})$.
+Singleton maxima are computable log integers.
+All three regions of the table agree everywhere.
+
+\subsection{Common tests and spacings}
+
+For a nonsingleton $S$ call its least user the controller
+$y$ and its next user the first sender $x$. The controller
+here is an ordinary sender with its own message.
+The other members of $S$ use the additional payments of
+Lemma~\ref{lem:many}.
+
+\begin{lemma}\label{lem:shared}
+Fix an integer $b\ge2$. There are tables for all the
+nonsingletons with the following common parameters.
+The controller receives a public field $T$ of log size
+$t$ (an integer), a function of its own input, and a
+remaining field $Z$ of log size $d$, depending only
+on $x,y$. Every public letter is possible. Each
+$i\in S\setminus\{y\}$ receives $A_i$ depending only
+on itself and $y$. All include as perfect-code limits
+\[
+               k^S+K_S,\qquad
+     k^S_i=\begin{cases}k_2&i=y,\\ k_1&i=x,\\ k_3&\text{otherwise},\end{cases}
+\]
+where the three $k_j$ are integers. The quantities
+$\Delta=t+d-k_2>0$ and $C>0$ are computable, with
+$\log|\operatorname{range}(A_i\mid\text{fixed input of }y)|
+ \le k^S_i+C$.
+
+Fix $y,x$ and any deterministic schedule of such sets
+with these two roles. Use common input spaces and the
+same public map. For arbitrary independent input words
+and prices $w_y=1$, $1/b\le w_x\le b$,
+$0\le w_i\le b$ otherwise, one has
+\begin{align}
+ H(T)+nd-H(Z\mid Y)+\sum_{i\ne y} w_i H(A_i\mid Y)
+    \le\sum_{v=1}^n\big(
+       w_{S_v}\cdot k^{S_v}+h_{K_{S_v}}(w_{S_v})\big),
+ \label{eq:subsetstrong}
+\end{align}
+where $Y$ is the controller's input word, $w_S=\pi_S w$
+and the word $A_i$ uses just positions with $i\in S_v$.
+\end{lemma}
+
+\begin{proof}
+Use $r$ local coordinates, reserving slots one and two
+for $x,y$ and putting the others in increasing order,
+with unused slots padded by zeros in the unshifted
+bodies. Use a label for $S$ as in Lemma~\ref{lem:schedules}
+and the positive payments in Lemma~\ref{lem:many}.
+Within each repaired schedule class use the price of
+the corresponding sender in each slot and zero for
+unused slots. The weighted error per changed reading is
+bounded by a uniform constant times the number of changes,
+since the prices are at most $b$. A common penalty
+absorbs the cost of the repair since the second price
+is one in every class. The comparison of reported and
+ideal fees uses the same bounded prices at their respective
+sites. The coefficient of the first deficit is the same
+$w_x$ throughout, and the proof of \eqref{eq:spend}
+applies with $\lambda=1/b$. Each additional receiver
+needs only its separate size bound. Thus we get the
+joint estimate before grouping, with common parameters
+$A^*,\delta,t_0,d_0$ just as in Lemma~\ref{lem:many}.
+
+Use the integer placement in \eqref{eq:centres}
+simultaneously. The fixed program has an additional
+argument $S$. For all the bodies it uses the same
+syntax-dependent parameters, number of grouped uses
+and integer centres for each of the three roles.
+For $m$ grouped uses enumerate the padded body translated
+by $k-m A^*$ and divided by $m\delta$ as in the proof
+of Theorem~\ref{thm:many}. One program specialized to
+its own description does this for the finite list.
+All additional slots have the same $A_i^*$, so use the
+same integer $k_3$ there. If $r=2$ set the unused
+$k_3=0$. The tests are needed only at the specified
+labels. Flattening the schedule, repeating its labels
+$m$ times each, proves \eqref{eq:subsetstrong} with
+$t=mt_0$, $d=md_0$. Truthful constructions use each
+constant label. The gap and range bounds of
+Lemma~\ref{lem:many} give the claimed constants.
+\end{proof}
+
+\paragraph{Spacing.}
+Take integers
+\[
+   c=16rQ^2,\qquad b=16rc,\qquad
+   B>16(D+C+\Delta+|k_2-t|+1),\qquad H=cB .
+\]
+Here $b$ is chosen before Lemma~\ref{lem:shared}.
+We use $L=N+\Delta$ for all remaining choices of $N$.
+These comparisons hold on any nonempty subset of
+the users, ignoring coordinates outside that subset.
+\begin{enumerate}
+\item Adding a user to a nonempty set increases its
+own rate by at least $H-rB-D-\Delta$ and reduces each
+previous member's rate by at most $B+\Delta+2D<2B$.
+Dropping a user from a nonsingleton increases every
+retained rate by at least $B-2D$ and loses at most
+$H$ on the dropped coordinate. The comparisons hold
+between \emph{any} points of the two specified sets.
+\item At nonzero prices every winning set contains every
+index of maximal price by the first comparison.
+It cannot contain a zero-price index. If the price
+ratio on the positive support is at most $Q^2$, adding
+any missing positive index is strictly beneficial.
+\item Write $M=\max_{i\ne y}w_i$. If $0<w_y\le M/b$,
+a winning set omits $y$. Indeed it must contain an
+index of price $M$ and would gain by dropping $y$.
+If $w_y\ge b M$ and $w_y>0$, the singleton $\{y\}$
+wins, by dropping all others successively.
+\end{enumerate}
+These inequalities follow from $H=cB$ and the chosen
+strict margins. In particular $H/b=B/(16r)$.
+
+\subsection{One step of the induction}
+
+\begin{proof}[Proof of Theorem~\ref{thm:recursive}]
+Work backwards over nonempty suffixes of the ordered
+list of users. We realize the region in \eqref{eq:patches}
+for each suffix with some sufficiently large integer
+$N$. Increasing $N$ by an integer is always possible
+by private bits. The number $2^\Delta=2^{t-k_2}2^d$
+has a power of two denominator, so $2^{N+\Delta}$
+and $2^{N+\Delta-H}$ are integers for large enough $N$.
+The last sender alone uses a noiseless alphabet of
+size $2^{N+\Delta}$.
+
+Consider a longer suffix and name its first sender $y$.
+Let the table already obtained for all the others have
+translation $N'$. There is one mode called off and
+one mode for each $S$ containing $y$. The off mode
+uses the recursive table. For the moment the schedule
+is fixed. Take a power of two
+\[
+                           R>b\,2^{2H}.
+\]
+Each sender other than $y$ sends an array of $R$
+entries of $H$ bits each, delivered in full at its
+own receiver in every mode. These arrays are separate
+from all other inputs. They may be correlated with
+those inputs of the same sender. Write $W_i$ for
+the array word and $W$ for their tuple.
+Choose an integer $N_0$ sufficiently large that all
+the following sizes are integers and all bit counts
+nonnegative. Put $L_0=N_0+\Delta$, $F_0=L_0-H$.
+
+\paragraph{The other receivers.}
+In addition to their arrays give these receivers the
+following outputs, together denoted by $A'_i$.
+Separate fields for all required inputs can be used.
+\begin{itemize}
+\item In the off mode run the recursive table and
+give each sender $N_0-RH-N'$ further private bits.
+\item In mode $S$ at each $i\in S\setminus\{y\}$ use
+$A_i$ from Lemma~\ref{lem:shared} and
+$N_0-RH-b_{|S|}-k_i^S$ private bits.
+At each $i\notin S$ send a free letter of size
+$2^{F_0-RH}$. This also specifies the singleton mode.
+\end{itemize}
+
+\paragraph{The controller's receiver.}
+Use the same public fields in all modes, consisting of
+$T$, an index in $[R]$, and $N_0-k_2-H-\log R$
+extra bits. An input for the common raw public field
+is supplied even in the off and singleton modes.
+The remaining alphabet has size $2^d\,2^H$.
+For a mode put
+\[
+        u_{\rm off}=H,\qquad
+        u_{\{y\}}=0,\qquad
+        u_S=b_{|S|}\quad (y\in S,\ |S|\ge2).
+\]
+Of the $H$ bits give $H-u$ as free controller bits.
+The other $u$ bits are the binary sum of the first $u$
+bits of the selected entries of \emph{all} the arrays,
+using the same public index. In the $2^d$ field give
+the raw $Z$ in a nonsingleton active mode and a free
+controller letter otherwise. Denote the full remaining
+output by $Z'$ and the full public word by $T'$. This
+receiver has total log size $L_0$.
+
+For each fixed mode these rules attain the intended
+sets in closure. The controller ignores the sums and
+uses the other letters. Its off rate is
+$L_0-H=F_0$, its singleton rate $L_0$ and its translation
+in an active nonsingleton is
+$k_2+\log R+(N_0-k_2-H-\log R)+H-b_{|S|}
+ =N_0-b_{|S|}$.
+All other rates follow by the stated sizes. The
+off mode includes the entire preceding hull with the
+new coordinate fixed at $F_0$. Singleton attainments
+are preserved in one use.
+
+\subsection{The fixed-schedule bound}
+
+Write $G(w)$ for the support of the claimed hull for
+this suffix with $N=N_0$. We first use prices in the range
+\begin{equation}\label{eq:middleprice}
+                    w_y=1,\qquad 1/b\le M\le b .
+\end{equation}
+Individual other prices may be zero. For each fixed
+schedule and arbitrary independent input words we prove
+\begin{multline}\label{eq:recursive-bound}
+ \sum_{i\ne y}w_i I(X_i;W_i,A'_i\mid Y)
+          + H(T')+n(d+H)-H(Z'\mid Y)
+                    \ \le\ nG(w).
+\end{multline}
+The controller's spelling of its mode in an extra input
+field, if any, is ignored when evaluating a fixed schedule.
+
+Let $O$ be the set of off positions and $P$ its
+complement. For $i\ne y$ use the chain rule in the
+order off, arrays, active. This gives
+\begin{equation}\label{eq:off}
+ I(X_i;W_i,A'_i\mid Y)
+ \le I(X_i;A'_i[O])+H(W_i)+H(A'_i[P]\mid Y,W).
+\end{equation}
+Indeed the off outputs are independent of $Y$ together
+with the other senders' words. In the last term we may
+drop the off observations, then add the other arrays
+to the conditioning since on active positions $A'_i$
+depends only on $Y,X_i$. Thus the off mode is charged
+only its ordinary mutual informations. They satisfy
+the inductive support bound on those positions, with
+the private bits added, by the block formula. This
+works even when the off and active inputs of a sender
+are correlated arbitrarily.
+
+Choose $i_*$ with $w_{i_*}=M$. Let $J$ be the public
+index word and put
+\[
+    D_J=n\log R-H(J),\qquad D_i=nRH-H(W_i).
+\]
+Let $S_*$ be the list of binary sums at the controller's
+receiver, of total length $u_*=\sum_v u_{\sigma_v}$.
+At fixed $Y$ the summands are independent across
+senders. Entropy of their sum is at least that of the
+selected prefixes from $i_*$, by conditioning on the
+other summands. As in Lemma~\ref{lem:outer},
+\[
+              u_*-H(S_*\mid Y)\le
+                     D_J/2+2^{2H}D_{i_*}/R .
+\]
+For prefixes, bound their deficits by the chain deficits
+of the whole corresponding entries in the full array
+word. The coefficient is strictly below $M$.
+The index deficit in $H(T')$ and the array deficit
+in \eqref{eq:off} therefore pay the whole cost. We
+may charge all arrays and indices at full size and
+subtract $u_*$, retaining also the following entropy
+subtraction.
+
+\paragraph{Grouping the active positions.}
+Call a nonsingleton active position usable if the
+first sender $x$ for its set has $w_x\ge1/b$.
+Let $P_x$ comprise all usable positions with that
+first sender, and let $Z_x$ be the raw $Z$ at those
+positions. Then
+\begin{equation}\label{eq:recursive-Z}
+ H(Z'\mid Y)\ \ge\ H(S_*\mid Y)+
+                         \sum_x H(Z_x\mid Y,W).
+\end{equation}
+Given $Y,W$ the sums are known, and the raw subwords
+for distinct $x$ use independent senders with their
+respective arrays fixed. Condition on $W$ by sender
+and use Lemma~\ref{lem:shared} on the entire set $P_x$
+for each $x$. Its public subword has the same law
+under this conditioning. Given the restricted $Y$,
+the rest of $Y$ has no effect on these conditional
+entropies. Split the public entropy of $T$ and the last
+terms of \eqref{eq:off} by subadditivity over these
+groups and remaining positions. This proves exactly
+the desired bound at every usable mode after counting
+the private bits. The singleton and off positions use
+the full raw sizes, giving their respective bounds.
+In particular the off rate charged to $y$ is $F_0$
+because $u_{\rm off}=H$.
+
+At an unusable position of set $S$, simply allow the
+raw $2^d$ field its full size. After counting the
+arrays and subtracting $b_{|S|}$ at the controller
+the rates charged are at most
+\[
+ \begin{cases}
+ N_0-b_{|S|}+\Delta &\text{at }y,\\
+ N_0-b_{|S|}+C &\text{on } S\setminus\{y\},\\
+ F_0 &\text{elsewhere}.
+ \end{cases}
+\]
+Drop $x$ from $S$ and compare with any prescribed point
+for $S\setminus\{x\}$. Every retained rate improves
+by at least $B-D-C-\Delta>B/2$, including that of $y$.
+The cost of the removed coordinate at its actual
+price is at most $H/b<B/2$. Thus even this upper
+estimate lies below the required support. These
+calculations prove \eqref{eq:recursive-bound}.
+
+\subsection{Switching and extending to all prices}
+
+Sender $y$ chooses the actual mode at each use.
+Every other sender supplies its own guess and $p$
+private bits, delivered when correct and replaced by
+ordinary zeros otherwise. Its receiver also sees
+the actual mode. Give the controller no additional
+output for this choice. With $\cA'_i$ finite common
+alphabets for the $A'_i$, choose $p$ so large that
+\[
+      (p/2-1)/b > b\sum_{i\ne y}\log|\cA'_i|+d+H .
+\]
+We check the bound for \eqref{eq:middleprice}. For
+each $i\ne y$ first disclose all of $Y$, using its
+independence of $X_i$. The actual mode word is then
+known and contributes zero conditional information.
+At each time take as fixed mode a most probable guess
+of $i_*$. For each fixed $Y$ the changed positions
+are known. At these positions the conditional entropy
+saving on this sender's extra bits is at least
+$p/2-1$ per position as in Lemma~\ref{lem:switch}.
+The increases in the conditional mutual informations
+in \eqref{eq:recursive-bound} cost at most
+$\log|\cA'_i|$ each per changed position. Indeed
+the arrays and unchanged subword are common, and
+the extra observations add at most their log sizes
+to the common information. The subtracted conditional
+entropy costs at most $d+H$ per change. The public law
+does not change. Thus \eqref{eq:recursive-bound} and
+the guard inequality give the outer support after
+adding $p$ to the rates other than $y$. Give $y$ also
+$p$ independent noiseless bits. All the intended sets
+are available with $N=N_0+p$ since constant modes
+permit constant correct guesses.
+
+For $w_y=0$ disclose the actual $Y$ and work at each
+of its values. This fixes the schedule without changing
+any other input law. Use \eqref{eq:off} and the full
+sizes of all arrays and guards. On active positions
+drop $y$ from $S$. If others remain in $S$, their
+conditional log ranges, including arrays and guards,
+are at most $N-b_{|S|}+C$, which the resulting smaller
+set dominates. The coordinates outside $S$ retain
+the common floor $F$. If $S=\{y\}$, the floor at all
+other users is dominated by any one of their singletons.
+Off positions have their inductive bound. This proves
+the support at zero. At the other extreme the individual
+alphabet bound for $y$ is exactly $L$.
+
+Fix the other prices with $M>0$. For $0\le w_y\le M/b$
+the target support is affine in $w_y$, since the winning
+sets omit $y$ and all have the same $y$ coordinate.
+Interpolate the upper bounds at zero and $M/b$.
+For $w_y\ge bM$ use the bound at $bM$ and the individual
+ceiling, since the singleton wins. The case $M=0$ uses
+just the ceiling. This finishes the induction. The
+spacing comparisons prove the assertion on each
+positive box in its own coordinate face.
+\end{proof}
+
+\begin{corollary}\label{cor:degrees}
+The possible families of nonsingleton subsets with
+noncomputable projected sums of \emph{one unicast
+table} are all families. The possible families with
+noncomputable whole projected regions are exactly the
+upward closed ones. The three error criteria can
+agree on the entire region.
+\end{corollary}
+\begin{proof}
+Use the segments in Corollary~\ref{cor:all-sums}.
+In the projection onto $S$ it suffices to take the
+sets $P_T$ with $\varnothing\ne T\subseteq S$.
+A point from any other set is dominated after
+dropping the outside indices, or by a singleton if
+none remain. Thus computability of the bodies for
+all the internal sets implies computability of this
+projection. Conversely each internal sum is obtained
+by a support evaluation in the projection. Use
+noncomputable segment ends on the desired indices
+for sums, or just on the minimal members of the
+specified upward closed family for regions.
+\end{proof}

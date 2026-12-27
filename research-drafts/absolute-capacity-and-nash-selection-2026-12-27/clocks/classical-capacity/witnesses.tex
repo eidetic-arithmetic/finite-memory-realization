@@ -1,0 +1,402 @@
+\section{Exactly which points have finite witnesses?}\label{sec:witness}
+
+Closure loses information. Even for a computable region
+there can be no algorithm to tell which of its exposed
+points can be reached on a finite block. We first give
+an inverse theorem controlling these points.
+
+Write $\co_{\mathbb Q} S$ for the finite convex combinations
+of elements of $S$ with rational coefficients. The empty
+set has empty rational convex hull. For a compact convex
+body $D$ write $D(w)$ for its maximizing face at price $w$.
+A \emph{finite information vector} is
+$n^{-1}(I(X_i^n;O_i^n))_{i=1}^r$ for some finite $n$
+and arbitrary independent input words. A \emph{perfect
+vector} is the list of log book sizes divided by $n$ for
+a perfect code at some finite $n$. Every perfect vector
+is a finite information vector, by taking the uniform books.
+
+\begin{theorem}[Finite contacts]\label{thm:contacts}
+Let $F\subset[0,1]^r$, $r\ge2$, be nonempty, compact,
+convex and given from below. Specify \emph{any} c.e.\
+set $E\subset F\cap\mathbb Q^r$, possibly empty, and
+an integer $Q\ge1$. There is one $r$-user unicast table
+as in Theorem~\ref{thm:many} with common region
+\[
+ D=\cldown\co\big((N\mathbf1+\delta F)\cup P\big),
+ \qquad P=\{L\mathbf1-Ue_i:1\le i\le r\},
+\]
+where $N,L$ are log integers, $U$ is integral and
+$\delta>0$ is a rational multiple of a log rational.
+Only the middle set wins on $W_Q$. For \emph{every}
+strictly positive $w$ the perfect vectors in $D(w)$
+and the finite information vectors in $D(w)$ are
+precisely the same set, namely
+\begin{equation}\label{eq:contact}
+ \co_{\mathbb Q}\Big(
+   D(w)\cap\big((N\mathbf1+\delta E)\cup P\big)\Big).
+\end{equation}
+All choices are effective from the data.
+\end{theorem}
+
+The scale and translation here make the arithmetic of
+finite codes possible. An arbitrary additive translation
+of a perfect vector need not be a perfect vector of any
+channel. Indeed each coordinate at length $n$ must be
+the logarithm of an integer divided by $n$.
+
+\subsection{Terminating the verification of a point}
+
+\begin{lemma}\label{lem:terminal}
+In the local theorem of \cite[Theorem 1.1]{local}, with
+target $F$ as above, we can require
+\begin{equation}\label{eq:term}
+  \{C_0\E Z:\text{finite actions with no failure}\}
+                       =\co_{\mathbb Q} E .
+\end{equation}
+The distance estimate and approximation of all of $F$
+with vanishing failure still hold. This is the full
+freedom for finite exact means. They always form a c.e.\
+rationally convex set of rational points in $F$.
+\end{lemma}
+
+\begin{proof}
+The last assertion follows from enumeration, the
+distance bound and disjoint unions with repetitions.
+We give the modifications of \cite[Sections 3--5]{local}
+for the converse. We use the polynomial-size checking
+lists for c.e.\ languages with scalar input, exact
+finite models on passing inputs and an inverse polynomial
+failure gap on the rest
+(\cite[Lemma 2.1]{local}, \cite[Theorem 3.1]{capacity}).
+Their external input is \cite[Theorem 2.31 and Remark 5.8]{bcv}.
+
+\paragraph{Two kinds of roots.}
+Use base $a=8$, digits $d_j\in\{0,\ldots,a-1\}^r$ and
+$x_n=\sum_{j=0}^n a^{-j-1}d_j$, with $x_{-1}=0$.
+In the original construction a root at level $n$ has
+a prefix of length $n+1$. An ordinary root tests that
+the open cube of radius $2a^{-n-1}$ about $x_n$ meets
+$F$. As an alternative a root may declare the end of
+the expansion. Such a root will be called final. It
+tests a rational suffix
+\[
+       \theta=(p_1,\ldots,p_r)/q,\quad
+       1\le q\le n+1,\quad 0\le p_i\le q,\qquad
+       x_{n-1}+a^{-n}\theta\in E .
+\]
+The digit at position $n$ is then unused. Permit a
+fixed number of additional bits per digit to encode
+these integers, for example by unary tracks over the
+whole prefix. Ordinary tests ignore those tracks.
+Use a final flag at the last digit only and require
+earlier flags to be zero. This flag is independent of
+the machine's halting state. The two tests together
+are a single c.e.\ language of strings of length
+$O(1+n)$ on a fixed alphabet.
+
+Use the record and list rules of \cite[Section 3]{local}
+with this language. We recall the quantitative input.
+If $e$ vertices violate any check, the total number of
+ill-formed roots is $O(e)$, and at each $n$ the number
+of well-formed roots not passing their language test is
+at most $P(n)e$ for a fixed polynomial $P$. One can
+implement a passing input with arbitrarily many copies
+of a finite group of such roots, at polynomial cost in
+vertices per root. The verifier generates a list in
+polynomial time in $1+n$. The time for the original
+enumeration to certify membership is unrestricted.
+
+\paragraph{Paying a rational suffix locally.}
+Every root has a vector of payment bits. In a final
+group with the same full prefix we require the mean of
+the payment bits to be $\theta$. Here is an explicit
+implementation, so the denominators do not change the
+uniform error estimate. In the checking machine reserve
+a bit register per coordinate initialized at the root
+to its payment bit in place of a blank bit. Preserve
+these bits until their comparison. On syntactically
+valid final inputs use a free permutation register
+and $q$ free bit columns for a partition into residues
+$0,\ldots,q-1$. Test that there is exactly one residue,
+that the permutation advances it modulo $q$, and that
+payment $i$ holds precisely on residues below $p_i$.
+A Boolean circuit with bit registers for partial tests
+can check the partition by bounded local checks.
+Each advance check uses a single permutation. These
+extra list instructions, copies and tracks are
+polynomial in $1+n$, use bounded patterns and can be
+executed by the same one-tape construction. A free
+permutation for this purpose need not agree with any
+permutation checking language membership.
+
+For detail on errors, restrict to the good rows for a
+fixed level as in the proof of \cite[Lemma 3.1]{local}.
+Complete register permutations within groups of equal
+prefix, pulling back violations along the prescribed
+paths. Each coordinate map is injective and the
+number of instructions and copy lengths is polynomial.
+The same argument applies to the new initial equality
+at the root and to the extra list. It gives at most
+$P(n)e$ failures summed over the groups, after enlarging
+$P$, including lost rows. In a group with $f$ erroneous
+rows, assign an arbitrary residue to each invalid row.
+Outside at most $3f$ sources the permutation still
+advances residues. Thus consecutive class sizes differ
+by at most $3f$, and each size is within $3qf$ of
+the group size divided by $q$. The payment count for
+any coordinate differs from its prescribed fraction
+of the group by at most $(3q^2+1)f$. Restoring excluded
+rows and counting nonpassing inputs by the language
+bound gives total error at most $P(n)e$ in each payment
+count. Conversely, repeat any perfect membership
+witness to a multiple of $q$ roots. Assign the residue
+permutation and bits directly. This gives exact counts
+with the same polynomial space per root.
+
+\paragraph{Links and payments.}
+Keep the level-zero requirement of $C_0$ slots per
+level-zero root matched to all vertices. Give each
+positive-level root two slots to be matched to roots
+at the preceding level with the last symbol dropped.
+At that preceding level only ordinary roots receive
+a match, one each. Use the reciprocal partial matching
+checks of \cite[Section 4]{local}. For a coordinate,
+at each level match the following lists.
+\begin{itemize}
+\item On the first side put $a$ slots per payment one
+at an ordinary root.
+\item On the second put the corresponding digit count
+of slots at each ordinary root and two per payment one
+at \emph{every} root of the next level, final or ordinary.
+\end{itemize}
+No prefix agreement is imposed on the payment matches.
+The level requirements are local by comparison of lists.
+Let $R_n$ count well-formed roots, and use superscripts
+$o,f$ for ordinary and final. Write $Z_n$ for the vector
+of total payment counts at these roots. With the same
+polynomial convention,
+\begin{align}
+ C_0R_0&=|\Omega|+O(P(0)e),\nonumber\\
+ \sum_{n}^{o} g(u)&=2\sum_{n+1} g(u^-)+O(P(n)e),\nonumber\\
+ a Z_n^o&=\sum_{n}^{o} d_n+2 Z_{n+1}+O(P(n)e).
+ \label{eq:finite-links}
+\end{align}
+The sums are over well-formed roots at the indicated
+levels, $u^-$ deletes the last symbol and $|g|\le1$.
+Indeed good matched contributions cancel. False list
+comparisons, missing matches and malformed endpoints
+are bounded by the local error count as in that proof.
+Output $Z$ only at level zero, with zero elsewhere.
+
+\paragraph{Signed support estimate.}
+For $\|v\|_1\le1$ put $y=h_F(v)$ and
+$w_n=[a^n(y-v\cdot x_{n-1})]_{[-2,2]}$, with brackets
+denoting clipping. At passing ordinary roots
+$v\cdot d_n+w_{n+1}\le a w_n$ by the open cube test.
+Indeed the unclipped next term is greater than $-2$,
+the preceding one cannot be below $-2$, and clipping
+a preceding term above $2$ is harmless since
+$\|d_n\|_\infty\le a-1$. At passing final roots
+$v\cdot\theta\le w_n$ directly by membership in $F$.
+The payment estimate for final groups therefore gives
+$v\cdot Z_n^f\le\sum_n^f w_n+O(P(n)e)$.
+Combining the ordinary and final estimates with
+\eqref{eq:finite-links} gives
+\[
+ v\cdot Z_n-\sum_n w_n
+  \le (2/a)\Big(v\cdot Z_{n+1}-\sum_{n+1}w_{n+1}\Big)
+                  +O(P(n)e).
+\]
+Here $w_{n+1}$ in the ordinary sum depends only on the
+prefix through $n$. Iterating sums a polynomial against
+$(2/a)^n$. Using $w_0=y$ and the level-zero match
+gives $C_0 v\cdot\E Z\le y+M e/|\Omega|$ for a uniform
+integer $M$. This proves the required distance estimate.
+
+\paragraph{Exact and limiting models.}
+In a perfect finite action the levels are bounded.
+Every branch ends at a final root. Each ordinary root has exactly one continuation, and
+each root above level zero has exactly two predecessors. Each final
+root at level $n$ accounts for $2^n$ level-zero roots
+with its successive truncated prefixes. Iterating
+\eqref{eq:finite-links} exactly and using the payment
+means within each final group gives
+\[
+ C_0\E Z=\frac{Z_0}{R_0}
+     =\sum_{n\ge0}\ \sum_{\text{final roots at }n}
+       \frac{2^n}{R_0}\big(x_{n-1}+a^{-n}\theta\big).
+\]
+The weights sum to one by the root matches.
+
+Conversely for each point of $E$ choose its base-$a$
+expansion, allowing an infinite string of maximal digits
+at an endpoint. At large enough $n$ the remaining
+suffix is rational with a common denominator at most
+$n+1$, since the original common denominator suffices.
+Use ordinary roots along the expansion through level
+$n-1$ and final roots at level $n$. Set $R_j=R_0/2^j$
+there. At level $j$ prescribe payment proportions equal
+to the remaining suffix starting at digit $j$. These
+lie in the unit cube and satisfy the payment recurrence.
+Take $R_0$ divisible enough for all counts and perfect
+groups. Labels on earlier prefixes are obtained by
+deleting the last symbols including their extra tracks.
+The slot lists now have equal cardinalities and the
+matches extend to permutations. Space and padding use
+$C_0\ge\sum_j 2^{-j} P(j)$ as in \cite[Section 5]{local},
+using here the polynomial for space per root before
+adding the level-zero matches. This realizes the
+point exactly. Finally one can always use the original
+ordinary truncations with a missing continuation at the
+top. Their error tends to zero and they approach every
+point of $F$, even when $E$ is empty.
+\end{proof}
+
+\subsection{Equality in the block bound}
+
+\begin{proof}[Proof of Theorem~\ref{thm:contacts}]
+Use Lemma~\ref{lem:terminal} in Lemma~\ref{lem:many},
+increasing the local error penalty from $M$ to $M+1$
+\emph{before} fixing all parameters of the report.
+For normalized $w$ the weighted ideal fees on the
+recovered action are at most
+\[
+            n h_F(w)/C_0-\Big(\sum_i w_i\Big)e_* ,
+\]
+where $e_*$ is its number of local failures.
+Indeed the original distance error in the unscaled
+mean is at most $(M/C_0)e_*/n$. The comparison of
+reported to ideal fees in \eqref{eq:report} still costs
+at most $K_2D_0$. In particular equality in
+\eqref{eq:many-strong} forces
+\[
+                D_0=d_3=d_4=e_*=0 .
+\]
+To see the strictness, the coefficients left over on
+$D_0,d_3,d_4$ are at least
+$(3/4-1/8-1/16)\lambda$, $(1-1/16)\lambda$, $1/2$,
+respectively, by Section~\ref{sec:prices}. The additional
+failure cost is $\gamma(\sum_i w_i)e_*$.
+
+At equality, $z=\chi=0$ in \eqref{eq:z} by the sparse
+estimate and $b_*=0$ for the pads. The comparison to
+the ideal fees holds separately in each coordinate
+with zero error term, on one recovered action. Thus
+each of the $r$ unweighted quantities in the left side
+of \eqref{eq:many-strong}, divided by $n$, is at most
+the corresponding coordinate of
+\[
+                 A^*+\delta x,\qquad x=C_0\E Z
+                    \in\co_{\mathbb Q} E .
+\]
+In the second coordinate use $H(T)+nd-H(B\mid Y)$.
+All the prices are positive, so $x$ maximizes on $F$
+and every coordinate bound is tight. Conversely on
+a perfect action all the fees are bits. The truthful
+code uses the exact log sizes for both bit values.
+There is no asymptotic loss, and the indicated vector
+is attained at that action's length.
+
+\paragraph{Preserving the finite points in completion.}
+Use the proof of Theorem~\ref{thm:many} without grouping
+or changing the input body. Its middle translations
+$k_i=A_i^*$ are log integers. In particular
+\[
+              2^{A_2^*}=2^{t+w_0}q^{l-J}(q+1)^J ,
+\]
+where $w_0$ is the mask weight and $l,J$ are the group
+parameters of Section~\ref{sec:prices}. Set
+$\beta=t+d-A_2^*>\max(1,2\delta,\gamma)$.
+The middle losses are between $\beta-\delta$ and
+$\beta$ after positioning the ceilings. Choose $C,b,U$
+as there, and use $R>b\,2^{2U}$ strictly. In place of
+the extra second bits take a noiseless letter of size
+$D_0'$ divisible by $2^{RU+U}$ and every $2^{A_i^*}$
+for $i\ne2$. Set $N_0=A_2^*+\log R+\log D_0'$ and
+append letters of integer sizes $2^{N_0-A_i^*}$ for
+$i\ne2$. These changes leave the proof intact. In
+particular the public and remaining size product is
+$2^{N_0+\beta}$, and $N=N_0+p$, $L=N+\beta$.
+Now all middle perfect vectors from the local construction
+and the $r$ corner points are available at finite length.
+Their rational combinations follow by concatenation,
+choosing a common multiple of lengths and denominators.
+
+\paragraph{No extra finite contacts.}
+First normalize so $w\in W_b$. Suppose a finite
+information vector lies on the supporting face.
+Every inequality in the switch proof is then tight.
+The strict guard implies that the actual modes equal
+the fixed schedule almost surely. Each scheduled
+mode must be maximizing. If the corner with loss at
+sender two occurs, the list of its free first letters
+must be uniform, since $2^{2U}/R<1/b$ leaves a strictly
+positive coefficient on its entropy deficit. Otherwise
+use the empty list.
+
+Condition on this list as in Lemma~\ref{lem:outer}.
+Every conditional middle bound must be tight whenever
+there are middle positions. For each value of the
+list the preceding equality argument gives a point of
+$\co_{\mathbb Q} E$ maximizing on $F$. In averaging
+these points the probabilities are rational by the
+uniformity just proved. The upper bounds used separately
+on each user's information are therefore the corresponding
+coordinates of a rational combination in
+\eqref{eq:contact}: the corner weights are their
+numbers of positions divided by the length, and the
+remaining weight is the fraction of middle positions.
+Indeed the first letter deficit and selected-entry
+deficit at the second corner have both vanished,
+and all private and public size bounds have only
+nonnegative slacks. Positivity of $w$ forces equality
+in each coordinate. In decomposing a maximizing
+rational combination only maximizing elements can have
+positive weight.
+
+For any other strictly positive $w$ divide by $w_2$
+when the ratios allow it. Otherwise truncate at
+$b\min_i w_i$ as in Theorem~\ref{thm:many}. Any
+optimal vector is still optimal after truncation,
+since losses are nonnegative and both minimum costs
+are $U\min_i w_i$. Only corners win there, with
+exactly the same set of minimum-price indices.
+This proves \eqref{eq:contact} in all cases.
+\end{proof}
+
+\begin{corollary}[All finite vectors of this table]\label{cor:finite}
+Together with \eqref{eq:contact} the following rule describes
+the two sets of rate vectors over all finite lengths. Every $v\in D$ on no face $D(w)$ with
+$w>0$ is a finite information vector. It is a perfect
+vector if and only if $2^{m v_i}$ is an integer for every
+$i$ for some common integer $m>0$.
+\end{corollary}
+\begin{proof}
+First suppose all $v_i<L$. If no vector in $D$ strictly
+dominates $v$ in every coordinate, separate $D$ from
+$v+(0,\infty)^r$ to obtain a nonzero nonnegative supporting
+price at $v$. A price with a zero coefficient attains
+the full box support, so some $v_i=L$, a contradiction.
+The remaining positive prices are excluded. Thus a perfect
+vector dominates $v$, by approximation with perfect codes.
+
+If some $v_i=L$, every point of the middle set lies strictly
+below that coordinate. Hence $v$ is dominated by a
+combination of corners, and $\sum_i(L-v_i)\ge U$.
+Equality would put $v$ on a strictly positive supporting
+face. Indeed give every saturated coordinate the same
+sufficiently large price, and each other coordinate price
+one. The middle losses are bounded below by $\beta-\delta>0$,
+so the minimum cost is $U$, attained by $v$. With strict
+inequality choose rational $t_i\ge0$ of sum one with
+$t_i\le(L-v_i)/U$, by approximation on the simplex of
+nonsaturated coordinates. The rational combination of
+corners with these coefficients is perfect and dominates $v$.
+
+In either case choose independent distributions on those
+perfect books with the desired smaller entropies by continuity.
+This realizes the information vector exactly. For the
+perfect vector repeat to a multiple of $m$ and take subsets.
+The integer condition is necessary by definition.
+\end{proof}

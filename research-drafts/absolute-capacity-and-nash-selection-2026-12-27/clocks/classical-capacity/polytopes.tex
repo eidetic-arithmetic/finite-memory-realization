@@ -1,0 +1,232 @@
+\section{Exact switching, including zero rates}\label{sec:polytopes}
+
+For an arbitrary number of senders, time sharing gives a
+simplex from the individual ceilings in \eqref{eq:individual}.
+We show that \emph{this entire lower bound is sharp for
+every tuple of ceilings}. More generally we can prescribe
+a finite list of simultaneous operating points.
+
+\begin{theorem}[No offset at the axes]\label{thm:polytopes}
+Let $r\ge2$ and $v^1,\ldots,v^k\in[0,\infty)^r$. Suppose
+every entry $v^j_i$ is an individual ceiling, allowing
+zero. There is a finite deterministic multicast table
+on precisely these $r$ senders with
+\[
+   \calC_0=\calC_{\max}=\calC_{\rm av}
+                 =\cldown\co\{v^1,\ldots,v^k\}.
+\]
+In particular every rational downward polytope occurs.
+The simplex with intercepts $c_i$ on the axes occurs
+if and only if each $c_i$ is an individual ceiling.
+\end{theorem}
+
+For three or more senders the principle of
+Theorem~\ref{thm:wiring} applies once the appropriate
+receiver groups are supplied. Two senders pose a
+different problem. On disagreement each of the two
+receivers can see the mode chosen by the other. An
+occasional use of a wrong label can transmit information
+even when a payload is erased. We first give a way to
+bound that information without reducing a prescribed
+individual maximum.
+
+\subsection{Making a missed choice costly}
+
+Consider one message and a control input supplied by
+a different sender. We include a flag at the message
+sender. The flag law is independent of the control.
+At flag one the sender may use the specified alphabet.
+At flag zero each receiver gets a fixed letter depending
+only on the control. The flag itself is not transmitted
+as a separate output.
+
+\begin{lemma}\label{lem:guarded-ceiling}
+For every positive individual ceiling $c$ there is a
+constant $0<\kappa\le1$ such that for any $\epsilon>0$
+there is a table of this kind and probability weights
+$\lambda_a$ on its receivers with these two properties.
+With flag one and a fixed schedule of controls, perfect
+codes attain $c$ in closure. At any fixed control and
+under any single-use input distribution with flag-one
+probability $p$,
+\begin{equation}\label{eq:guarded-ceiling}
+       \sum_a\lambda_a H(O_a)
+         \le c\min\{1-\kappa(1-p),\ p+\epsilon\}.
+\end{equation}
+For $c=0$ use constants.
+\end{lemma}
+
+\begin{proof}
+Start with \eqref{eq:individual}. For each control $s$
+and probability distribution $P$ on the message input
+let $b_s(P)$ be the vector of output entropies.
+The maximum of the smallest entry over the convex
+hull of these vectors is $c$. A mixture can be merged
+at each $s$ by concavity, which can only increase the
+coordinates. Separation from the open orthant strictly
+above $c\mathbf1$ gives weights $\lambda_a\ge0$ of sum
+one with
+\[
+            c_s=\max_P \lambda\cdot b_s(P)\le c .
+\]
+Fix a maximizing law for each $s$. For each positively
+weighted receiver write $Q_a$ for its output law,
+suppressing $s$. This law has full support on its
+range at $s$. If a reachable output had zero probability,
+mixing in its source letter with small weight $t$
+would gain order $t\log(1/t)$ at that receiver and
+lose at most order $t$ elsewhere by concavity.
+Differentiation toward each source letter now shows
+that its weighted sum of surprisals
+$-\log Q_a(O_a)$ is at most $c_s$. Its mean at the
+maximizing law is $c_s$.
+
+Use a most likely letter at each receiver when the
+flag is zero. The weighted sum of surprisals then is
+\[
+                     m_s=\sum_{a:\lambda_a>0}
+                           \lambda_a(-\log\max Q_a)\le c_s .
+\]
+The output tuple need not be in the old joint range.
+Cross entropy bounds the weighted entropy by
+$p c_s+(1-p)m_s$. This gives the first estimate of
+\eqref{eq:guarded-ceiling} with positive slack coefficient
+whenever $m_s<c$. It also preserves the old code at
+flag one.
+
+\paragraph{The uniform case.}
+If $m_s=c$, all positively weighted marginals are
+uniform at this state and $c_s=c$. Let $d_a$ be their
+range sizes. Thus $\sum_a\lambda_a\log d_a=c$, ignoring
+zero weights. Replace the transmission to each such
+receiver by a separate group with ceiling $\log d_a$
+and divide its weight uniformly among that group.
+If $d_a=1$ use a constant. Otherwise use $d_a$ copies.
+The input specifies one copy to receive a nonzero
+letter out of $(d_a-1)^{d_a-1}$ possibilities, with
+zeros at all other copies. At flag zero give all zeros.
+At flag one the uniform law attains entropy
+\[
+       h(1/d_a)+\frac{d_a-1}{d_a}\log(d_a-1)=\log d_a
+\]
+at each copy. At general $p$, averaging over the copies
+gives the bound
+\[
+                h(p/d_a)+\frac{p(d_a-1)}{d_a}\log(d_a-1).
+\]
+For $d_a>2$ its derivative at one is $\log(d_a-1)>0$.
+For $d_a=2$ instead implement $2\log d_a$ by the
+same construction with four copies and use it in one
+of two banks selected by the external control. The
+other bank gets a constant. Divide the weight evenly
+and time share equally between banks. This gives
+$\log d_a=1$ and a strictly positive derivative.
+All copies for zero-weight receivers can retain their
+old transmission, using an independent input in this
+state.
+
+The groups and banks can always be made common across
+states by taking a product of receiver indices with
+the indicated conditional weights. An old output in
+another state is simply repeated to all the copies.
+Extra controls for banks are available in the enlarged
+control alphabet. At the maximizing input laws the
+replacement matches the old entropies at positively
+weighted receivers. More generally it dominates the
+old entropies at every input law, after time sharing
+the banks and retaining the original law for ignored
+receivers. Thus the original maximizing schedule and
+conditional type codes still attain $c$ in closure.
+By the tangent bounds and the finite number of states
+we now have the first estimate with some $\kappa>0$.
+
+\paragraph{Reducing the cost of disclosing the flag.}
+Group $L$ copies in parallel with one common flag and
+the same control, and have a further external control
+activate one of $L$ banks of receivers, all others
+getting constants. Divide weights evenly over banks.
+The first estimate is unchanged by subadditivity,
+and cycling the selected bank with repeated messages
+gives the same lower bound. Disclosing the flag once
+in the selected bank bounds the weighted mean by
+$p c+h(p)/L$. Taking $1/L\le c\epsilon$ proves the
+second estimate without changing $\kappa$.
+\end{proof}
+
+\subsection{Pairing the two orders of a disagreement}
+
+\begin{proof}[Proof of Theorem~\ref{thm:polytopes}]
+Use the lemma for each entry with a common positive
+$\kappa$ at most $1/2$, decreasing all the constants
+if necessary. Choose $2\epsilon\le\kappa$. Each sender
+chooses a label $j\in[k]$. At the receivers of user
+$i$, if all the other labels agree at $j$, use its
+construction for $v^j_i$, with a separate control
+field of some other sender. The flag is one precisely
+when $i$ also chose $j$. If the others disagree, use
+a constant. For each user take the product of its
+receiver lists across the modes, with product weights.
+In a given mode use just that index of the tuple.
+A fixed common label and fixed control schedules
+attain the entire vector in closure with perfect codes.
+Schedules for different fields are free to coexist.
+
+For the converse disclose all other input words to each
+user's receivers. Bound the minimum information by the
+weighted mean and use subadditivity. Fix one time and
+write $p_{ij}$ for the probability of label $j$ at
+user $i$. By independence the contribution to user $i$
+is bounded by
+\[
+          \sum_j v^j_i \left(\prod_{l\ne i} p_{lj}\right)
+                      f(p_{ij}),\qquad
+             f(p)=\min\{1-\kappa(1-p),\,p+\epsilon\}.
+\]
+For each $j$ choose $i(j)$ maximizing the coefficient
+of $v^j_i$ over $i$, and call the maximum $\theta_j$.
+It suffices to prove $\sum_j\theta_j\le1$.
+
+The term $\prod_i p_{ij}$ is the probability of
+unanimity at $j$. The remaining part of $\theta_j$
+is bounded by
+\[
+       \alpha(p_{i(j)j})\Pr\{\text{all but }i(j)
+           \text{ choose }j,\ i(j)\text{ does not}\},\qquad
+ \alpha(p)=
+ \begin{cases}
+      1-\kappa,&p>1/2,\\
+      \kappa,&p\le1/2.
+ \end{cases}
+\]
+Indeed for $p\le1/2$ use $\epsilon\le\kappa(1-p)$.
+For $r\ge3$ these events for different $j$ are
+disjoint, proving the assertion.
+
+For $r=2$ pair the two outcomes $(a,b),(b,a)$ of
+each unordered pair of distinct labels. If neither
+outcome is used twice, the total charge is at most
+their combined probability. If $(a,b)$ is used twice,
+then $i(a)=2$ and $i(b)=1$, so $(b,a)$ is unused.
+The charge on $(a,b)$ has coefficient at most
+$\alpha(p_{2a})+\alpha(p_{1b})$. Since $\kappa\le1/2$,
+this coefficient is at most one unless
+$p_{2a}>1/2$ and $p_{1b}>1/2$. In that case
+\[
+               p_{1a}p_{2b}\le p_{1b}p_{2a},
+\]
+and even twice the probability of $(a,b)$ fits the
+combined budget. The same proof works in the opposite
+order. This proves the desired inequality at every
+time. Averaging gives the asserted hull by downward
+closure and the block converse. The necessity for
+simplices follows from the individual maxima.
+\end{proof}
+
+For a fixed number of users this also gives a useful
+extremal statement. Among all tables with prescribed
+individual ceilings, the smallest possible support at
+every nonnegative price is $\max_i w_i c_i$, with a
+single table attaining all these minima. The largest
+is $\sum_i w_i c_i$, attained by implementing all the
+individual controls independently as in the proof of
+Theorem~\ref{thm:absolute-region}.

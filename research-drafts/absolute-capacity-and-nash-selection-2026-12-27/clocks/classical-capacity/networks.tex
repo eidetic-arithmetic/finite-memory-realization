@@ -1,0 +1,364 @@
+\section{Which connections and alphabet sizes suffice?}\label{sec:network}
+
+An arrow specifies that the input may affect the indicated
+output. We distinguish a projection of a region from a
+subtable obtained by permanently fixing letters at the
+unused inputs. Those inputs can still follow arbitrary
+schedules. Each sender has one receiver in this section.
+
+\begin{theorem}[Projection test]\label{thm:projection}
+Let $I$ be a nonempty subset of the users of a deterministic
+unicast network. If there is no crossing arrow internal
+to $I$, its exact projected region in all three models is
+\begin{equation}\label{eq:rank}
+ \cldown\co\left\{
+      \left(\log|\{O_i(x_i,s):x_i\in\mathcal X_i\}|
+                  \right)_{i\in I}:s\in\prod_{j\notin I}\mathcal X_j
+             \right\}.
+\end{equation}
+Each generating corner is attainable in one use with
+the other messages constant.
+
+More generally, for a graph of allowed arrows, remove
+from $I$ any user missing its direct arrow, setting its
+rate to zero. If some internal crossing remains, the
+sum on the projection can be any left c.e.\ $z\in[0,1]$
+up to a computable integer shift, simultaneously for
+all three criteria. Thus this is an exact graph boundary
+for noncomputable projected sums. It also holds for
+exact arrows.
+\end{theorem}
+
+\begin{proof}
+With a missing direct arrow the intended decoder only
+guesses an independent message. For \eqref{eq:rank}
+disclose all the other words to the respective receivers.
+Independence permits this for an upper bound. At a fixed
+time the vector of conditional log ranges is one of
+the displayed vectors and does not depend on the inputs
+of $I$. Average over time and the outside words, and
+use subadditivity and Fano. For the other direction
+choose one preimage of each output independently at
+each active sender at a fixed outside letter. Use
+concatenation for the hull. In fact on any projection
+one may freeze the other messages at values minimizing
+the average error for the remaining users, preserving
+independence of their messages.
+
+An internal crossing between two users with direct
+arrows permits the one-sided range construction of
+\cite[Theorems 7.1 and 8.1]{capacity} with the others
+silent. For exact arrows add one private bit for each
+viable sender and a separate dummy bit per input.
+At every viable receiver append its private bit plus
+the dummy bits on the incoming crossings modulo two.
+At a receiver with no direct arrow use the sum of the
+incoming dummy bits. These are genuine dependencies,
+all dummy bits can be fixed to zero in the code, and
+each viable projected rate gains at most one in the
+block upper estimate. Thus the projected sum increases
+by exactly the number of viable users in it.
+\end{proof}
+
+The theorem classifies one projection at a time. A
+simultaneous assertion about overlapping subsets requires
+more. Independent encoders can correlate the inputs they
+give to several parallel tables. We address this below.
+
+\subsection{Exact finite shapes without internal crossings}
+
+Call the outside inputs \emph{controllers} when used with
+constant messages. They are ordinary senders, with a
+constant output at their own receiver if a zero rate is
+required. Write $H_i$ for the set of controller inputs
+available at receiver $i$ and $q_j$ for their respective
+alphabet sizes. Suppose $D$ is a nonempty closed convex
+downward polytope in the nonnegative orthant of the
+appropriate dimension. Take its coordinatewise maximal
+vertices
+\[
+           v^a=(\log m_i^a)_{i\in I},
+                \quad a\in[l],\qquad M_i=\max_a m_i^a .
+\]
+Here we require $m_i^a$ positive integers, as is necessary
+by \eqref{eq:rank}. These vertices generate $D$ by
+downward convex hull. Indeed a linear functional
+strictly exposing a maximal vertex can be taken positive
+by downward closure and a sufficiently small perturbation.
+
+\begin{theorem}[Controller alphabets]\label{thm:controller}
+In the absence of internal crossings the following criterion
+is necessary and sufficient for realizing $D$. Choose
+one word $s^a\in\prod_j[q_j]$ per vertex, subject to
+two conditions.
+\begin{enumerate}
+\item If $s^a$ and $s^b$ agree on $H_i$, then
+$m_i^a=m_i^b$.
+\item For any subset $J\subseteq I$ and any choice of
+indices $a_i$ for $i\in J$ such that $s^{a_i}$ and
+$s^{a_j}$ agree on $H_i\cap H_j$ for all pairs, the
+vector $(v_i^{a_i})_{i\in J}$ extended by zeros
+belongs to $D$.
+\end{enumerate}
+Whenever the conditions hold, both the active inputs and
+their outputs can have sizes exactly $M_i$, the minimum
+possible. In particular the following bounds are sharp.
+\begin{enumerate}
+\item With two active senders, exactly the inequality
+$\prod_{j\in H_1\cap H_2}q_j\ge l$ is needed.
+\item With at least two active senders and unrestricted
+finite controller sizes, all such polytopes are realizable
+exactly when the $H_i$ are pairwise intersecting.
+Alphabet size $l$ at each controller suffices. If one
+can choose the wiring, the minimum total number of binary
+controllers for $l$ maximal vertices is $\lceil\log l\rceil$.
+For a fixed wiring of binary controllers the two
+conditions above apply without change.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Each maximal vertex in \eqref{eq:rank} must be attained
+by some controller word. Equal views force equal log
+ranges. Pairwise compatible partial assignments extend
+to one word by taking their union, proving the necessity
+of the second condition. For sufficiency let receiver
+$i$ pass a letter clipped to $[m_i^a]$ when it sees
+the restriction of $s^a$ to $H_i$, and give the constant
+one otherwise. The first condition makes this well
+defined, and the second puts every resulting vector of
+log ranges in $D$. Use \eqref{eq:rank} in both directions.
+The cardinality bounds on the active inputs and outputs
+are necessary even without the scheduling restriction.
+
+For two coordinates distinct maximal vertices are
+strictly oppositely ordered. If their common views
+agree, the larger coordinate of each can be taken
+simultaneously by the second condition, which is
+impossible. Conversely use distinct common views.
+In general, it suffices to assign words pairwise
+distinct on every intersection $H_i\cap H_j$.
+With alphabet $l$ repeat the same index at every
+controller. A missing pairwise intersection would force the
+two individual maxima in that pair to be available
+simultaneously. This fails for the segment joining the
+two unit vectors, after downward closure. Finally $l$
+different vertices need $l$ distinct words in total.
+Sharing all the bits of a binary index attains that
+lower bound.
+\end{proof}
+
+The criterion uses finitely many membership comparisons
+in the specified polytope. With integer exponents of a
+common alphabet size those are rational linear programs.
+No decision procedure for arbitrary equalities involving
+products of logarithms is needed here.
+
+\paragraph{Why pairwise counts do not suffice.}
+If there are $l$ maximal vertices and $d$ active users,
+a convenient sufficient condition is
+\[
+             \prod_{h\in H_i\cap H_j} q_h>
+                         (l-1)\binom d2
+                  \quad\text{for every pair}.
+\]
+Choose words greedily. Each earlier word forbids on
+each intersection a fraction equal to the reciprocal
+of the corresponding product. The total forbidden
+fraction is less than one.
+
+In contrast, consider four distinguished binary controllers.
+For each of their six pairs make two active receivers,
+both seeing that pair. For each pair of receivers from
+different groups add two private binary controllers
+shared by those two receivers. Thus every pair of
+receivers shares at least two bits. Specify four
+vertices indexed by $a=0,1,2,3$, with rates
+$(a,9-a^2)$ in every group of two. These are all
+maximal vertices, even after projection to any group.
+The two-user necessity forces the four controller
+words to be distinct on each pair of distinguished
+bits. Each of the four columns would then be a
+balanced binary column of length four, no two equal
+or complementary. There are only three balanced
+columns up to complementation.
+
+\subsection{Using the active senders themselves}
+
+Let $H_i$ now denote the other senders whose inputs can
+affect receiver $i$, including active senders. Every
+user has its direct arrow. We use allowed arrows and
+ask for exact realization of \emph{all} downward
+convex hulls of finitely many log-integer vectors, with
+one-use generating corners.
+
+\begin{theorem}\label{thm:wiring}
+If the $H_i$ are pairwise intersecting, every such
+region is realizable with no controller outside the
+active senders. Receiver $i$ needs only $M_i$ output
+letters and sender $i$ needs at most $\sum_a m_i^a$
+input letters. All three error criteria agree.
+In particular three or more users on the complete
+graph suffice with these minimum output sizes.
+
+Conversely for universality, if $H_i\cap H_j$ is
+empty then both arrows $i\to j$ and $j\to i$ must
+be present. In particular pairwise intersection is
+necessary and sufficient for graphs without opposite
+arrows. This necessity holds even without requiring
+one-use attainment or any alphabet bounds.
+\end{theorem}
+
+\begin{proof}
+At sender $i$ take the disjoint union of the $l$
+alphabets $[m_i^a]$, keeping the component name.
+Receiver $i$ checks whether the senders in $H_i$
+all name the same component $a$. If so take the
+sender's payload clipped to $[m_i^a]$ regardless
+of its own component name. If the check fails give
+the constant one. Fixed common names yield the
+generating corners in one use, with no names
+required in any output.
+
+For any fixed input tuple, consider the log ranges
+obtained by varying one sender at a time at its own
+receiver. Simultaneously successful checks must all
+give the same component since any two see a common
+name. Thus this vector of log ranges belongs to the
+target. For arbitrary independent block inputs,
+disclose the other words to each receiver. The
+resulting coordinate bounds are the averages of
+these log ranges with respect to the \emph{same}
+law on full input tuples and a uniform time. This
+proves the result by convexity and Fano.
+
+For necessity suppose the intersection is empty and,
+say, $i$ cannot affect receiver $j$. Look at a target
+whose projection to $(R_j,R_i)$ is the downward
+convex hull of $(1,0)$ and $(0,\log 3)$. Other
+coordinates can have any independent box. A unicast
+individual maximum is the logarithm of the largest
+range with all other letters fixed. Choose the other
+letters attaining each of the two maxima. These
+requirements agree outside $i,j$ because the two
+views are disjoint. Fix those outside inputs. We
+have a one-sided table with individual maxima
+$1,\log 3$, including the specified choice of $j$'s
+letter when taking the second maximum. By
+Theorem~\ref{thm:edge-size} a positive second
+rate is available even with zero error at the
+full first rate. This contradicts the target.
+\end{proof}
+
+This leaves a genuine distinction for opposite arrows.
+The conditional range argument in the proof cannot
+give universality for a pair with disjoint views, even
+with both arrows. Indeed the two maximum conditional
+ranges then occur together on some tuple.
+This observation alone gives no converse on the
+achievable region in that case.
+
+\subsection{Independent profiles on every coordinate face}
+
+For a region $D$ define $C_S(D)=\max_{x\in D}\sum_{i\in S}x_i$.
+These are the sum optima after retaining only the rates
+in the set $S$. A support question on a coordinate
+face of the price orthant concerns the whole projection.
+
+\begin{theorem}[Simultaneous inverse]\label{thm:all-subsets}
+Fix $r\ge2$, an integer $Q\ge1$ and any family
+$\mathcal F$ of subsets of $[r]$ of size at least two.
+For each $S\in\mathcal F$ prescribe a nonempty compact
+convex $K_S\subset[-D,D]^S$ from below, with a common
+integer $D\ge1$. There is a single deterministic network
+as in Theorem~\ref{thm:subsets}, with integer individual
+maxima $N$ and the same whole region $\mathcal D$ for all
+three criteria. With $b_j=4Dj$, for every $S\in\mathcal F$
+and every $w\in[1/Q,Q]^S$,
+\begin{equation}\label{eq:simultaneous}
+  h_{\pi_S\mathcal D}(w)=(N-b_{|S|})\sum_{i\in S}w_i+h_{K_S}(w).
+\end{equation}
+The entire region is specified by $0\le R_i\le N$ and
+the corresponding upper inequalities in
+\eqref{eq:simultaneous}. On projection to any subset
+one keeps just its internal inequalities and coordinate
+bounds. All data are uniform and every sufficiently
+large common $N$ works.
+\end{theorem}
+
+\begin{proof}
+In loss coordinates impose nonnegativity and
+\[
+     w\cdot\pi_S x\ \ge\ b_{|S|}\sum_{i\in S} w_i-h_{K_S}(w)
+                      \quad (w\in[1/Q,Q]^S).
+\]
+Put $H=2+rQ^2(b_r+D)$. Any inequality involving
+a coordinate at least $H-1$ is automatic for
+nonnegative $x$. Thus cutting at $H$ gives a compact
+convex set $K$ whose upward closure is exactly the
+imposed set. Every coordinate minimum is zero by
+taking the remaining coordinates at $H$. A strict
+point exists in the open box. The strict rational
+points there are dense by mixing and enumerable by
+the mesh argument of Corollary~\ref{cor:profile}.
+Indeed each $h_{K_S}$ is uniformly left c.e.\ on
+rational vectors with a known Lipschitz bound. Apply
+Theorem~\ref{thm:subsets} with $N\ge H$.
+Setting all omitted losses to $N$ proves the assertion
+on projections.
+
+To see equality at a specified price $w$ of a given
+$S$, take $y\in K_S$ maximizing $w\cdot y$. Set
+$x_i=b_{|S|}-y_i$ on $S$ and $H$ elsewhere. On $S$
+all its own inequalities hold, with the requested one
+tight. Every strict subset $T$ of $S$ has
+$b_{|T|}+D<b_{|S|}-D$. Each of its inequalities
+therefore holds term by term. All other constraints
+are automatic. This proves \eqref{eq:simultaneous}.
+\end{proof}
+
+\begin{corollary}\label{cor:all-sums}
+Prescribe independently any left c.e.\ reals
+$z_S\in[0,1]$, one for \emph{every} subset of size
+at least two. A single $r$-sender deterministic network
+with at most $2^{r-1}$ receivers per sender satisfies
+\[
+                C_S=|S|N-4|S|^2+z_S
+\]
+simultaneously for all these subsets and all three
+criteria. Singleton maxima are $N$. In particular the
+family of subsets with noncomputable projected sums
+can be \emph{any} family avoiding the empty set and
+singletons. Without changing those maxima or error
+agreements one can also prescribe independently any
+Lipschitz convex left c.e.\ profile on a compact
+positive box of relative prices on each such face,
+modulo the translations of Theorem~\ref{thm:all-subsets}.
+\end{corollary}
+\begin{proof}
+Take $Q=D=1$ and the segments joining zero to
+$(z_S/|S|)\mathbf1$. The singleton obstruction is
+the individual maximum formula in
+Section~\ref{sec:ceilings}. For profiles use the
+minorant construction on each box and take common
+bounds. The singleton shift $N$ can be increased
+jointly after the constructions. For the converse,
+projected sums are left c.e.\ by finite-code search
+and the block formula. This classifies their possible
+fractional data without imposing relations between
+the different $z_S$.
+\end{proof}
+
+Noncomputability of a projected \emph{sum} may disappear
+on passing to more users. For the whole projected
+\emph{region} it persists, since projection of a
+computable compact set is computable. The possibilities
+here are also exact. For any upward closed family of
+subsets avoiding the empty set and singletons, use
+its minimal members as $\mathcal F$ in
+Theorem~\ref{thm:all-subsets}, with a noncomputable
+sum in each. Every projection outside the family is
+then a full cube and every one inside contains a
+noncomputable subprojection. All of these constructions
+use only separate encoders and perfect codes for
+the inner bounds.

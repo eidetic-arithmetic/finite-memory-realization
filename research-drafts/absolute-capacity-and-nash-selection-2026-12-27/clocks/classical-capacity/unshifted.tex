@@ -1,0 +1,188 @@
+
+\subsection{Covering a set in the positive orthant}
+
+\begin{proof}[Proof of Theorem~\ref{thm:unshifted}]
+Decrease $\eta$ to a positive rational and increase $D$
+to an integer. Take a large integer $l$ and set
+\[
+             q=2^l,\qquad m=q^3,\qquad
+                    P=2^{2q(D+1)} .
+\]
+We work first in $q$ times the target rates. Use
+the following positive version of Lemma~\ref{lem:schedules}
+with $O(l)$ bits of parameters. It gives
+\eqref{eq:distcore} with $k=A^*$ and an arbitrary
+common program specifying the bodies $F_j$ below.
+Increase $Q$ to at least two if needed.
+
+Here is explicitly the extension to $r$ payments.
+Use the $r$ output bits in Lemma~\ref{lem:many} with
+the common parameter tape of Lemma~\ref{lem:schedules}.
+After resetting the strings and repairing each generator,
+at most $P_0(l)e_*$ readings change if $e_*$ vertices
+failed, by the same path count, with one polynomial
+$P_0$ for the full list of readings. The repaired
+failures number at most $(1+P_0(l))e_*$. The distance
+bound in each repaired class gives
+\[
+ \sum_v w\cdot z(v)
+ \le C_0^{-1}\sum_v h_{F_{j_v}}(w)
+    +\Big(\sum_i w_i\Big)
+       \big(P_0(l)+M(1+P_0(l))\big)e_* .
+\]
+Subtract the ceiling of the last parenthesized constant
+at each failure in every payment. The reports compare
+all $r$ fees against this one action, with a total
+error at most $K_2 D_0$ as in Lemma~\ref{lem:many},
+using the enlarged penalty and $w_i\le Q$.
+No slot changes are needed. The sparse estimate
+\eqref{eq:spend} uses $\lambda=1/Q$ and proves
+\eqref{eq:distcore} with those fees. A constant string
+on the approximating actions gives the same zero-error
+codes in each constant mode. The parameters are
+polynomial for fixed $r,Q$ by the bounds of
+Lemma~\ref{lem:schedules}, since the extra coordinates
+add only a fixed number of payment bits and factors
+to the error bound.
+
+The log sizes of the output alphabets, the entries of
+$k$ and $1/\delta$ are polynomially bounded in $l$.
+For the full alphabets $\cA_i$ include the two masks,
+reported sizes and all pads, each of polynomial bit
+length. Choose $g$ by rounding up a sufficient bound
+in \eqref{eq:gcondition}, for instance by replacing
+logarithms in the positive terms by integer upper
+bounds and the factor $\log(q-1)$ on the left by one.
+It is polynomially bounded as well. Thus
+\[
+                  B_{d_T}+B_{d_Z}+gq h(1/q)
+                                    =\operatorname{poly}(l)
+\]
+as an upper bound, using $h(x)\le x\log(e/x)$ with
+$e$ the base of natural logarithms.
+
+Take grid centers $c$ of mesh $1/q$ in
+$[q\eta/2,q(D+1)]^r$. For each choose the integers in
+\eqref{eq:private-shifts} by strict search so that
+\begin{equation}\label{eq:absolute-round}
+                    \|k+l_j+\tfrac{\delta}2\mathbf1-c\|_\infty<1/q.
+\end{equation}
+For $i\ne2$ the log-integer mesh is exponentially
+small in $q$ at the required positive sizes. For sender
+two use
+\[
+ V(1)=q f_{P+1}(1/m)=o(1),\quad
+ V(m-1)\ge(1-1/m)\log P,\quad
+ |V(b+1)-V(b)|\le(\log m+\log P)/m .
+\]
+The first and last terms follow from $m=q^3$ and the
+binary entropy bounds. The last step size is $O(q^{-2})$.
+All searches therefore succeed for sufficiently large $l$.
+
+Write $U_j=k+l_j+(0,\delta)^r$. These open cubes cover
+$qK$ since $1/q=o(\delta)$. Retain those meeting $qK$
+and take
+\begin{equation}\label{eq:absolute-local}
+          F_j=\overline{\{(v-k-l_j)/\delta:v\in qK\cap U_j\}} .
+\end{equation}
+They are compact convex nonempty sets in the unit cube.
+Their enumeration uses just the strict tests on the
+given dense sequence. Their images $k+l_j+\delta F_j$
+lie in $qK$ and cover it. Apply Lemma~\ref{lem:distribution}.
+
+To spell out the parameter convention, the fixed
+program knows $r,D,\eta,Q$ and the dense sequence
+algorithm. It reads $l$, the grid indices and the
+polynomially bounded counts of the raw construction
+as in Section~\ref{sec:charts}, including the integer
+log-size upper bounds used to choose $g$. They fit
+in $O(l)$ bits after the common tests for that length
+have been constructed. Actual log sizes are computed
+from the raw counts, including the pad parameters.
+The program performs the same deterministic searches
+\eqref{eq:absolute-round} internally. Large letters
+and tuples are used only in the final table. The
+verifier needs neither their expansions in its
+description nor the list of retained modes. This
+explains why the polynomial bounds used before the
+choice of cubes apply throughout.
+\end{proof}
+
+\subsection{An exact criterion for entire absolute regions}
+
+Call a number an \emph{individual ceiling} if it has
+the form
+\begin{equation}\label{eq:individual}
+             \max_{P_S P_{X\mid S}}\ \min_j H(f_j(X,S)\mid S)
+\end{equation}
+for some nonempty finite sets of letters and a nonempty
+finite list of deterministic maps. This is a class of
+uniformly computable numbers, specified without any
+interference capacity. It includes log integers, all
+nonnegative rationals by fixed time division under
+the selector $S$, and $h(1/q)$ for $q\ge2$ by a bank
+of indicators. For a rational $a/b$ use $b$ receivers
+with one selected to get $a$ bits and the others
+constant.
+
+\begin{theorem}[No change of units]\label{thm:absolute-region}
+Let $D\subset[0,\infty)^r$, $r\ge2$, be nonempty,
+compact, convex and downward closed. Assume
+\begin{enumerate}
+\item $D=\cldown(D\cap[\eta,\infty)^r)$ for some $\eta>0$.
+\item In the nonnegative orthant, $D$ is determined by
+its coordinate ceilings and supporting inequalities
+with nonnegative coefficients having uniformly bounded
+ratio of largest to smallest \emph{positive} coefficient.
+\end{enumerate}
+Then $D$ is an entire deterministic multicast region on
+these $r$ senders exactly when it is given from below
+and every coordinate maximum is an individual ceiling
+in \eqref{eq:individual}. Necessity holds for each of
+the three criteria separately. Sufficiency gives one
+table for all three.
+\end{theorem}
+
+\begin{proof}
+Necessity follows from the block formulas and the
+individual maximum formula of Section~\ref{sec:ceilings},
+using all other senders jointly for $S$. Conversely,
+reduce $\eta$ to a strictly smaller positive rational
+$\eta'$. The closure $K$ of the part of $D$ with
+every coordinate strictly greater than $\eta'$ is
+given from below by filtering the dense sequence.
+It satisfies $\cldown K=D$. For each nonsingleton
+support $S$ in the description apply
+Theorem~\ref{thm:unshifted} to $\pi_S K$, which is
+also given from below. Normalize by the selected
+second coefficient and use a common integer $Q$
+above the ratio bound.
+
+For each individual ceiling use a separate input field
+of that sender for $X$, and a field of any other
+sender for the control $S$ of \eqref{eq:individual}.
+Disclosing the control word to its receivers gives
+the upper bound by subadditivity and concavity. A
+fixed schedule and conditional types give the same
+ceiling with perfect codes in closure, independently
+of every other field. Use the intersection proof
+of Theorem~\ref{thm:subsets}. All intended inequalities
+hold, and every point of $D$ can be approached by
+perfect codes in every constituent table. Repeating
+the messages across the separate fields gives the
+claimed exact region.
+\end{proof}
+
+For two senders the first hypothesis means that at each
+individual maximum the other rate can be positive.
+Indeed choose $\eta$ smaller than these two positive
+rates and the two maxima. Points in either excluded
+strip are dominated by the corresponding ceiling
+point. Every polygon has the second property. Thus
+we can prescribe, for example, a polygon with small
+positive rational ceilings and positive rates at both
+ends, with an otherwise arbitrary boundary given from
+below. In particular no integrality or computability of
+the other vertices is required. The first hypothesis
+matters to this proof because the fixed contributions
+in \eqref{eq:private-shifts} must fit in every cube.
