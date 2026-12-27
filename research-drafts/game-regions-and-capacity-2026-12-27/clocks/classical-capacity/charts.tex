@@ -1,0 +1,296 @@
+\section{Prescribing endpoints with two receivers}\label{sec:charts}
+
+An individual maximum in a two-user table is the logarithm
+of an integer. With logarithms of rationals for differences
+one can prescribe a one-use point along one ceiling and
+allow a noncomputable intercept along the other. The next
+theorem permits a change of units by a positive integer.
+As in the game construction of \cite[proof of Theorem 1.1]{games},
+we use overlapping squares. We need a single block bound
+even if inputs to different squares are highly dependent.
+
+\begin{theorem}[One specified end]\label{thm:charts}
+Let $U>0$ with $2^{m_0 U}$ rational for some positive
+integer $m_0$. Let $K\subset[0,D]\times[\eta,D]$ be
+compact, convex and given from below, with $\eta>0$
+and $\min_K x=0$. Put
+\[
+                D_*=\co\big(\{(U,0)\}\cup K\big).
+\]
+Suppose some finite positive price $b$ admits a minimizer
+of $b x+y$ on $D_*$ with $x=0$. For every sufficiently
+large multiple $m$ of $m_0$ there is a two-user table with
+\begin{equation}\label{eq:charts}
+       \calC_0=\calC_{\max}=\calC_{\rm av}
+        =\cldown\big((L,L)-mD_*\big),\qquad L=\log J,
+                  \quad J\in\mathbb N.
+\end{equation}
+The point $(L-mU,L)$ is achievable in one use. The
+choice of a finite list of occupied squares may be
+nonuniform. The conclusion also holds with the users
+interchanged.
+\end{theorem}
+
+For instance, take any normalized loss set as in
+Section~\ref{sec:ceilings} with a sufficient interval,
+an intercept $(U,0)$ as here and a nontrivial straight
+edge from $(U,0)$ towards the other ceiling. Keep the
+closure of the part with $y>\eta$ for a rational $\eta$
+smaller than the height of the other end of this edge.
+Filter the dense sequence by the strict test. This gives
+a suitable $K$, since in the removed strip the edge
+dominates every point. In particular one may prescribe
+both terminal edges of rational polygons and change the
+whole intervening frontier, subject to convexity and
+the stated effectivity. No polyhedral approximation is
+made in \eqref{eq:charts}.
+
+\subsection{One test for a schedule of parameters}
+
+\begin{lemma}\label{lem:schedules}
+Fix $0<a<b$ rational. Suppose a fixed program semidecides
+intersection with open rational squares for a family of
+nonempty compact convex $F_j\subset[0,1]^2$ indexed by
+strings of length $h$. This is required only for the
+strings used. There is a common family of tables as in
+the signed construction of Section~\ref{sec:ceilings}.
+All alphabets, $T$, $A_1,A_2,\delta,t,d$ are common.
+For any fixed schedule of used strings, \eqref{eq:schedule}
+holds with
+\[
+       g_j(s)=sA_1+A_2+
+           \delta\max_{(x,y)\in F_j}(-s x+y).
+\]
+Each constant mode includes
+$\{(A_1-\delta x,A_2+\delta y):(x,y)\in F_j\}$
+in its zero-error region. Its first output at fixed
+second input has at most $2^{A_1}$ values. The parameters
+$A_1,A_2,t,d,1/\delta$ are polynomially bounded in $1+h$.
+Moreover $A_1$ is the logarithm of an integer and can be
+increased by any polynomial number of bits.
+\end{lemma}
+
+\begin{proof}
+In the uniform local theorem \cite[Theorem 1.1]{local}
+use the same names, words, Boolean circuits and space
+and error bounds for all strings of this length. In the
+preliminary machine states that write the parameter
+(\cite[Section 4]{local}), take the appropriate bit
+from a string of vertex colours. This realizes the same
+tests for constant colour strings with a polynomial
+description. All computations after writing the parameter
+use the common program. The uniform bounds of
+\cite[Sections 4--6]{local} apply also to the padded
+lists of states and common choices of $C_0,M$.
+
+At a site $i$ add two conditions to the local test. The
+string must be $\sigma_i$ and every generator must
+preserve the string there. Only the first condition uses
+the external schedule and only at the root of the reading.
+Let $E$ sites fail any check including the old check.
+Reset the colours of the strings to the schedule. For
+each generator discard its arrows between different
+schedule classes. Each discarded arrow had a failing
+endpoint, hence there are at most $2E$ per generator.
+Complete the partial permutations within each class by
+matching unused sources to unused targets. The inverse
+of each generator also changes on at most $2E$ inputs.
+A word of length $l$ reads a changed arrow or a reset
+terminal at at most $(2l+1)E$ sites, by pulling back
+the changes through its prefixes. The same count works
+for fixed-point tests. Thus at most $P(h)E$ sites
+can have changed readings, for a fixed polynomial $P$.
+This repair works on every finite action, regardless
+of which strings the original colours contained.
+
+Apply the distance estimate separately in each nonempty
+class of the repaired action. Sum with weights equal to
+the class sizes. For the original bits the result is
+\[
+ \sum_i(-s z_{1,i}+z_{2,i})
+  \le \frac{1}{C_0}\sum_i\max_{F_{\sigma_i}}(-s x+y)
+       +(1+s)\big(P(h)+M(1+P(h))\big)E .
+\]
+Use the ceiling of the coefficient in parentheses
+as common penalty in both signed fees. The proof of
+\eqref{eq:report} still works. The external string is
+used literally at the site by the fee calculation, so
+correcting paths requires no additional schedule
+assumption. Use the same $V,U$ on the entire block.
+All the proofs of \eqref{eq:strong} and the signed
+payment now apply with the displayed sum in place of
+$n h_F$. For a constant schedule take the constant
+string as colour everywhere on the approximating actions.
+
+Finally use the coarse and fine tags of Section~\ref{sec:prices}.
+The number of cells, common base length, $m$ of that
+section, $L_c,K_1,K_2$ and the penalty are polynomially
+bounded. Take $q,R_0$ within a constant factor of the
+stated lower bounds, using $\log(1+1/q)\le 2/q$.
+All the asserted bounds follow, including that on
+$1/\delta$ since $\log(1+1/q)\ge 1/(2q)$.
+Appending noiseless first letters gives the last assertion.
+\end{proof}
+
+\subsection{Placing all occupied squares}
+
+\begin{proof}[Proof of Theorem~\ref{thm:charts}]
+Take rational bounds $\eta,D$ by decreasing and increasing
+them if necessary. Increase $b$ to a rational if necessary
+and choose $0<a<b$ rational with $a U<\eta$.
+At $a$ the anchor $(U,0)$ wins. At $b$ some point on
+$x=0$ wins. Thus $[a,b]$ suffices.
+
+Write $h$ for the binary length of the desired dilation
+$m$. Use Lemma~\ref{lem:schedules} with parameter fields
+of total length $O(h)$, specified below, adding $4h$
+noiseless first bits. Denote the public and remaining
+output alphabet sizes by $H=2^t$ and $B=2^d$. Put
+\[
+             \Delta=t+d-A_2,\qquad e=2^{-h}.
+\]
+We have $e=o(\delta)$ and $\Delta=o(m)$. Take grid
+centres $c=(c_1,c_2)$ of mesh $e$ in
+$[0,m(D+1)]\times[m\eta/2,m(D+1)]$.
+They have indices of $O(h)$ bits. For each such index
+$j$ choose integers $q_j,r_j\ge1$ such that
+\begin{align*}
+ u_j&=\log q_j-A_1\ge0,&
+       \abs{u_j-\max(0,c_1-\delta/2)}&<e,\\
+ v_j&=\Delta+\log r_j,&
+       \abs{v_j-(c_2+\delta/2)}&<e .
+\end{align*}
+Use $q_j=2^{A_1}$ at $c_1=0$. In all other cases
+use strict searches with $q_j\ge2^{A_1}$ imposed by
+integer comparison. The log mesh
+near the first target is $O(2^{-4h})$ and near the second
+it is exponentially small in $m$. Hence the searches
+succeed for all sufficiently large $m$.
+
+The squares are $[u_j,u_j+\delta]\times[v_j-\delta,v_j]$.
+Use both strict inequalities in the second coordinate,
+and the strict upper inequality in the first. Use a strict
+lower inequality in the first only if $u_j>0$, decidable
+by integer comparison. Denote these relative interiors
+in the half-plane $x\ge0$ by $Q_j$. They cover $mK$.
+Indeed near $x=0$ one can use the centre with $c_1=0$
+for $x\le\delta/2$. For $x>\delta/2$ take a nearest
+mesh point. The first-coordinate rounding error is
+less than $2e$ and the distance to the right side is at
+least $\delta/2-2e$, with the left side either zero or
+separated by the same margin. In the second coordinate
+nearest mesh points give both margins.
+
+Keep the finitely many indices with $Q_j\cap mK\ne\varnothing$.
+For these use
+\begin{equation}\label{eq:chartsF}
+ F_j=\overline{\left\{
+        \left(\frac{x-u_j}{\delta},\frac{v_j-y}{\delta}\right)
+                          :(x,y)\in mK\cap Q_j\right\}} .
+\end{equation}
+Each set is convex, compact and nonempty. Intersection
+with an open rational square is semidecidable by the
+strict tests on the dense sequence. Mapping back takes
+the union of these closed sets exactly onto $mK$,
+including the points on the first ceiling. Use the same deterministic
+rounding searches in the program and in making the table.
+
+\paragraph{Parameter lengths.}
+The program is fixed with the enumeration for $K$.
+It reads $m$, the two grid indices and a fixed number
+of integer fields giving the parameters in the rate
+formulas in Section~\ref{sec:prices}, with the signed
+modification. Use the counts there, including $\log L$
+and $\log R_0$ in place of $L,R_0$, the penalty, $q$
+and $C_0$. First construct the common tests for the
+field lengths, then insert their actual counts in those
+fields. Each count polynomial in $h$ fits in $h$ bits
+for all sufficiently large $h$. This is the parameter
+convention of \cite[Section 6]{profile}. The program can
+compute $2^{A_1}$ exactly from these counts. It computes
+the large $q_j,r_j$ internally, without any running time
+bound on its semidecision. Neither the long integers nor
+the list of retained indices is a parameter of the verifier.
+Thus there is no circular requirement on the polynomial
+bounds. For invalid strings the tests are still defined.
+Only the retained ones occur in a schedule.
+
+\subsection{A common output alphabet}
+
+Use one mode for each retained index and one anchor mode.
+Adjoin an independent public index field in $[R]$,
+with $R\ge\max_j r_j^2/\min(1,a)$. Choose an integer $J_0$
+so large and divisible that
+\[
+ P=\frac{J_0}{H R}\in\mathbb N,\quad
+ B r_j\mid P,\quad q_j r_j^R\mid J_0,\quad
+ J_0\,2^{-mU}\in\mathbb N .
+\]
+These are finitely many divisibility conditions. Take
+$\log J_0>m(D+U+1)$. The common public field is the old
+public letter and the index, in every mode. The common
+remaining alphabet is $[P]$. Each sender can have separate
+additional input fields for all modes.
+
+In mode $j$ receiver one gets the local table's first
+output and a free first letter of size $J_0/q_j$.
+Factor this letter to include an array of $R$ symbols
+of size $r_j$. The $[P]$ output at receiver two consists
+of the old $[B]$ output, an independent second letter
+of size $P/(B r_j)$ and the entry of the first array
+selected by the public index. Use a fixed bijection
+to $[P]$ in this mode. In the anchor mode receiver one
+gets a free first letter of size $J_0\,2^{-mU}$ and
+receiver two gets a free second letter of size $P$ in
+addition to the common public fields. All public letters
+are possible. All the first ranges at fixed second
+input have size at most $J_0$.
+
+Put $L_0=\log J_0$. Using fixed modes and at receiver
+two ignoring the selected entries gives all pairs
+\begin{align*}
+  &\big(L_0-u_j-\delta x,\ L_0-v_j+\delta y\big)
+                          &&((x,y)\in F_j),\\
+  &\big(L_0-mU,\ L_0\big) &&\text{in the anchor mode}
+\end{align*}
+in the zero-error region. In the first line the extra
+second log size is $\log R+\log(P/(B r_j))$.
+The last line is attained in one use.
+
+For \eqref{eq:schedule} use the supports of these sets.
+Let $W$ denote the entire list of free first letters,
+of both kinds, at their scheduled positions. Put $d_W$
+equal to their full log size minus $H(W)$ and let $W_*$
+be the selected entries at nonanchor positions. As in
+Lemma~\ref{lem:outer}, the deficit of $W_*$ at fixed
+second input averaged over that input is at most
+\[
+  \tfrac12\big(n\log R-H(\text{index word})\big)
+       +\frac{\max_j r_j^2}{R} d_W .
+\]
+For the other terms bound the first entropy by $H(W)$
+plus the conditional entropy of the first output of the
+old table on nonanchor positions given $W$ and the
+second input. The subtracted entropy at receiver two is
+at least $H(W_*\mid Y)$ plus the corresponding old
+conditional entropy of the $[B]$ output given $W,Y$.
+Split off the index entropy and bound the old public
+entropy on anchor positions by their log size. Now
+apply Lemma~\ref{lem:schedules} on all nonanchor positions
+\emph{together}, conditionally on $W$. This is valid by
+independence and the public law there is unchanged.
+The term $s d_W$ and the public index deficit pay for
+the displayed bound. What remains per nonanchor position
+is
+\[
+  s\log(J_0/q_j)+g_j(s)+\log R+\log(P/(B r_j)),
+\]
+as required. At an anchor position the bound is
+$s(L_0-mU)+L_0$.
+
+Apply Lemma~\ref{lem:switch} and add $p$ noiseless
+second bits to equalize the ceilings at $L=L_0+p$.
+This just multiplies $J_0$ by $2^p$. The two individual
+bounds and sufficiency of $[a,b]$ complete the converse
+as in Section~\ref{sec:ceilings}.
+\end{proof}

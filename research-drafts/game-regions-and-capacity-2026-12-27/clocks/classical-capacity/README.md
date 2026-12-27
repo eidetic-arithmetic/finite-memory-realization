@@ -1,4 +1,4 @@
-# Classical sum capacity
+# Eidetic classical information theory
 
 **Eidetic Arithmetic research programme — Jason Gray and Nick Etz.**
 
@@ -11,6 +11,25 @@ The preceding [five-sender theorem](../multicast.tex#L112) concerns an algorithm
 [The public 15 December paper](https://github.com/devinokeefe/information-theory/tree/a3a27e26e59063f78e658ed9d396414795594d3e/papers/interference-channel) already obtained a fixed example of halting degree. [Peng](https://hexagonmath.org/pdf/2612.02428v1) proved the uniform obstruction with one-sided interference. [Agora](../../../../agora/threads/classical-sum-capacity-from-one-finite-permutation-objecti-8658d66c/) identified both manuscripts. The [range theorem](range.tex#L12) and [one-sided transfer](oneside.tex#L3) give the full scalar classification already with one crossing link.
 
 The concurrent [local profiles](../local-profile.tex#L97) and [capacity profiles](../sum-profile.tex#L116) also give the scalar range via a two-sided channel. They address convex support functions and independent sum and equal-rate fractions. Here the first receiver sees only its own sender.
+
+## Complete regions of individual interference channels
+
+[Complete capacity regions (PDF)](regions.pdf) · [Source](regions.tex) · [Finite checks](check_regions.py)
+
+**What can an entire boundary look like?** [Theorem 1.1](completion.tex#L31) starts with any bounded nonempty compact convex set given by a computable dense sequence. Choose any compact rational interval of positive prices. One two-user deterministic table realizes the translated support there, with the same integer added to both rates. Its **whole region** for all three criteria is exactly the downward convex hull of the translated set and two computable points, both attained in one use. [Corollary 1.2](completion.tex#L62) gives exactly all Lipschitz convex uniformly left-c.e. functions modulo that translation. The construction is uniform with the indicated bounds. It does not classify which unmodified subsets of the quadrant are regions.
+
+* [Lemma 2.1](prices.tex#L18) strengthens the [two-sided profile](../sum-profile.tex#L116). [Sparse masks](prices.tex#L94) retain the independent forcing tests while [bounding the information lost on a selected subword](prices.tex#L154) for arbitrarily small positive weights.
+* [Lemma 3.1](switch.tex#L17) compares arbitrary choices of modes with a fixed schedule at linear cost. The mode is chosen by sender two and guessed by sender one. Even a rare deviation from the most likely guess costs a constant in conditional entropy. The [fixed-schedule inequality](switch.tex#L108) conditions the middle mode on all data in the last mode. It allows dependence across uses.
+* The [specialization and endpoint construction](switch.tex#L150) removes the scale and controls all remaining slopes. The [four-region game](../../game-theory/regions-audit.tex#L896) also uses a common completion across prices. Its matched-label probabilities alone do not control the information in mode choices. The [two-receiver broadcast construction](../../incidence/zero-broadcast.tex#L37) has a joint encoder and different zero-error constraints.
+* [Theorem 4.1](ceilings.tex#L27) prescribes the **whole shape without any added points** when a compact interval of positive prices together with the two individual ceilings suffices. One additional receiver sees only a private field of sender two. A [signed payment](ceilings.tex#L76) builds the first ceiling directly into the table. With two receivers per message the common translation can be integral. The [normalized converse](ceilings.tex#L127) uses the computable individual maxima of arbitrary deterministic multicast networks. Both intercepts along the ceilings can be independently noncomputable.
+* [Theorem 5.1](charts.tex#L12) returns to **two receivers and no added points**. In loss coordinates take the convex hull of (U,0) and a convex set separated from the horizontal axis, with a sufficient price interval. If some integral multiple of U is a log rational, all sufficiently large such changes of units work, up to a common log-integer translation. One endpoint is attained in one use. The other intercept may be noncomputable. Selecting the occupied squares can be nonuniform.
+* [Lemma 5.2](charts.tex#L50) handles a parameter that varies at every time, with rate constants polynomial in its bit length. [Local repairs](charts.tex#L83) and the [coarse and fine tag construction](prices.tex#L94) avoid a factor for the number of parameter values. [Overlapping squares](charts.tex#L135) cover even a boundary lying along the first ceiling. The [common alphabet](charts.tex#L218) hides the choice of square at receiver two.
+
+### Can every proper subset of users miss the obstruction?
+
+**Yes.** [Theorem 6.1](projections.tex#L14) prescribes the joint support on a compact positive price box for any number of independent unicast senders. All proper projections are full cubes, even at the one-use corners. The entire region is the downward convex hull of the translated target and one specified point for each user. Only a star with one reverse arrow is needed. [The vector payment](projections.tex#L41) uses the same action for all prices. [Truncating the largest prices](projections.tex#L191) determines the supports up to every coordinate hyperplane. [Corollary 6.3](projections.tex#L211) realizes exactly the Lipschitz convex functions given uniformly from below on a box of relative prices, modulo a common integer translation.
+
+[Theorem 6.4](projections.tex#L258) realizes **every polyhedral loss set given from below** after a common integer translation. Facet offsets and slopes can be noncomputable. More generally the result holds when one has a common finite bound on the ratios of positive coefficients in a defining family of supporting inequalities. Zero coefficients are allowed. Each sender repeats its message across the relevant [subset constraints](projections.tex#L242). This uses additional receivers. If a positive box and the individual ceilings suffice, one extra receiver in total gives the result with a log-integer translation. See the [checks](check_projections.py).
 
 ## A particular network
 

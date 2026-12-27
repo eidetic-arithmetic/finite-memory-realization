@@ -1,0 +1,272 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,hyperref}
+\hypersetup{pdfauthor={Jason Gray and Nick Etz},pdftitle={Nash reports and the mountain pass in a signed public game}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\Lip}{Lip}
+\newcommand{\R}{\mathbb R}
+\title{Nash reports and the mountain pass in a signed public game}
+\author{Jason Gray and Nick Etz}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Consider the public payoff arrays of the scalar game $xy$ on $[-1,1]^2$, with both players maximizing. There is a fixed rational interval $I\subset(0,1/2)$ of positive length such that every nonempty compact $V\subseteq I$ is the exact set of Nash reports apart from $0$ and $1$ in a publicly equivalent game. Both players can use the same convex body in $\R^{20}$ and maximize its dot product. Given an enumeration of the complement of $V$ and any point of $V$, the body is computable from these data. Conversely, an effective compact implementation determines a point of $V$ uniformly through a mountain-pass value. The realization problem on $I$ has the Weihrauch degree of closed choice on an interval.
+\end{abstract}
+
+\section{Public arrays and unit profiles}\label{s:public}
+
+A game consists of nonempty compact convex strategy sets in Hausdorff locally convex spaces and a jointly continuous, separately affine scalar payoff $P$. Both players maximize $P$, and the Nash report of a profile is its payoff. A raw array is the table of payoffs on any two finite strategy lists. At each pair of list sizes the public arrays are the convex hull of the raw arrays. Publicly equivalent games have the same public arrays at every size. Our base game uses $[-1,1]$ on both sides and payoff $xy$.
+
+Every game in its public class has row actions $a_+,a_-$ and column actions $b_+,b_-$ with table
+\begin{equation}\label{eq:anchors}
+\begin{pmatrix}1&-1\\-1&1\end{pmatrix}.
+\end{equation}
+All payoffs lie in $[-1,1]$ by the one-cell public array. The displayed table is extreme in the two-by-two public array set, since each cell is extreme in $[-1,1]$. An extreme point of the convex hull of raw arrays belongs to the raw arrays. The two diagonal profiles are Nash and their simultaneous midpoint has payoff zero.
+
+For any finite lists containing the anchors, public equivalence expresses the array as a finite expectation of rank-one tables $(X_iY_j)$ with $X_i,Y_j\in[-1,1]$. The four anchor products in \eqref{eq:anchors} hold almost surely. Multiplying every row and column variable by the same random sign, we can take the anchor labels to be $+1$ and $-1$ on both sides. This changes none of the products. The simultaneous midpoint of the two anchors is Nash because each deviation against either midpoint strategy has payoff zero by separate affinity and the normalized labels. The choice of a finite simulation may depend on the lists. Each argument below uses only the indicated profiles and, when required, one appended deviation.
+
+\begin{lemma}[Mixing two unit profiles]\label{l:unit}
+Let $(x,y)$ have payoff $1$. Its simultaneous midpoint with $(a_+,b_+)$ is Nash and has report $(1+P(x,b_+))/2$.
+\end{lemma}
+\begin{proof}
+In any normalized simulation of the anchors and $(x,y)$, the labels for $x,y$ equal the same sign $S$, since their expected product is $1$. Against a midpoint column, a row deviation represented by $X\in[-1,1]$ gives payoff $\mathbb E[X(1+S)/2]$ by separate affinity. This is at most $\mathbb E[(1+S)/2]$, which is the payoff at the midpoint profile because $(1+S)/2$ takes values in $\{0,1\}$. Column deviations satisfy the same bound. Finally $\mathbb E S=P(x,b_+)$.
+\end{proof}
+
+\section{The mountain-pass value}\label{s:mountain}
+
+We use the path deformation idea of the mountain-pass theorem
+\cite{ar}. Here the feasible set may have a boundary and the
+payoff need only be continuous and separately affine. A finite
+collection of unilateral gains supplies the direction of ascent.
+
+Write $Z$ for the product of the strategy spaces. For endpoints $A,B\in Z$ let
+\begin{equation}\label{eq:minimax}
+ c(A,B)=\sup_{\gamma}\,\min_{r\in[0,1]} P(\gamma(r)),
+\end{equation}
+where $\gamma$ ranges over continuous paths from $A$ to $B$. The product is convex, so the paths exist.
+
+\begin{lemma}[Deformation along unilateral deviations]\label{l:deform}
+If $c(A,B)<\min\{P(A),P(B)\}$, then some Nash profile has payoff $c(A,B)$.
+\end{lemma}
+\begin{proof}
+Put $c=c(A,B)$. Suppose the level of payoff $c$ contains no Nash profile. Nash profiles form a closed subset of $Z$ by the unilateral comparison inequalities, so their reports form a compact set. Choose $\epsilon>0$ so that the closed band $J=\{z:|P(z)-c|\le 2\epsilon\}$ contains no Nash profiles and both endpoints have payoff greater than $c+2\epsilon$. The band is nonempty since there are paths with minimum arbitrarily close to $c$ from below. At each profile in the band there is a profitable unilateral deviation. Continuity and compactness supply finitely many deviations and $\kappa>0$ such that on $J$ some deviation gains more than $\kappa$.
+
+Let $g_j(z)$ be the gain of deviation $j$ and put $h_j(z)=\max\{g_j(z)-\kappa,0\}$. On $J$ the weights $w_j=h_j/\sum_k h_k$ sum to $1$. Use the weighted deviation direction separately on each side. Explicitly, for row $x$ at $z=(x,y)$ the direction is $\sum_{j\,\text{row}} w_j(x_j-x)$, where $x_j$ denotes the action of deviation $j$. Use the corresponding expression for the column. For a step $s\in[0,1]$ both new strategies are convex combinations. Affinity gives a total gain of
+\[
+ s\sum_j w_j g_j+s^2 R,\qquad |R|\le 4\sup_Z |P|.
+\]
+Indeed the cross term consists of weighted differences of four payoffs, with total weight at most $1$. Choose $s_0>0$, at most $1$, so that any step $s\le s_0$ increases payoff by at least $s\kappa/2$. Choose the step continuously as a function of $P(z)$, equal to $s_0$ for $|P(z)-c|\le\epsilon$ and zero for $|P(z)-c|\ge 2\epsilon$. Apply the identity off $J$. The resulting map is continuous, including on its boundary where the step vanishes, and fixes $A,B$. It never decreases payoff and increases it by at least $s_0\kappa/2$ on the smaller band. Choose $0<\eta<\min\{\epsilon,s_0\kappa/4\}$. Applying the map to a path with minimum above $c-\eta$ gives a path with minimum at least $c+\eta$, a contradiction.
+\end{proof}
+
+\begin{theorem}[A forced interior value]\label{t:forced}
+In the public class of $xy$, suppose a Nash report lies in $(0,1)$ and $1/2$ is absent from the Nash reports. Then for the endpoints $A=(a_+,b_+)$ and $B=(a_-,b_-)$ one has $0<c(A,B)<1$, and $c(A,B)$ is a Nash report.
+\end{theorem}
+\begin{proof}
+Let $v=P(x,y)\in(0,1)$ be a Nash report. Opposite anchor payoffs against each strategy are negatives of one another, by the normalized array law. Nash comparisons against both anchors give $|P(x,b_+)|\le v$ and $|P(a_+,y)|\le v$. On the segment from either anchor profile to $(x,y)$, with weight $s$ on $(x,y)$, the payoff is at least
+\[
+ (1-s)^2-2s(1-s)v+s^2v
+ =(1-s-sv)^2+s^2v(1-v)>0.
+\]
+The two segments give a path whose minimum is positive. On any path from $A$ to $B$, the continuous scalar $P(x,b_+)$ crosses zero. The closed set of profiles on which it is zero is compact. If its maximum payoff were $1$, Lemma~\ref{l:unit} would give the missing Nash report $1/2$. Its maximum is therefore less than $1$ and bounds $c(A,B)$ above. Lemma~\ref{l:deform} gives the claim.
+\end{proof}
+
+\section{Uniform extraction of an interior report}\label{s:effective}
+
+An effective compact implementation has compact metric strategy spaces, with finite nets of named points available at prescribed precision. Convex interpolation and payoff evaluation are computable, with effective uniform moduli on their compact domains. This includes finite-dimensional convex bodies given in the Hausdorff metric by rational finite sets. For such a body, the nearest-point map sends rational approximants to named feasible points uniformly. To see this, for a rational $q$ the nearest point $p$ to $q$ in a convex body satisfies
+\[
+ \|u-p\|^2\le \|u-q\|^2-\|p-q\|^2
+ \quad\text{for all feasible }u.
+\]
+The norm minima on rational Hausdorff approximants approach $\|p-q\|$ with the given error, and any closest approximant is itself within that error of a feasible $u$. The inequality gives a computable convergence rate to $p$. Projecting the points of a rational Hausdorff approximant then gives a feasible net with at most twice its Hausdorff error. Effective moduli may also be obtained from computability on the effectively compact domains.
+
+\begin{lemma}[Computing the path value]\label{l:effectivepath}
+For any two named profiles in an effective compact implementation, the value \eqref{eq:minimax} is computable uniformly.
+\end{lemma}
+\begin{proof}
+Write $[u,w]_r=(1-r)u+rw$. Given $\eta>0$, choose $d>0$ from an effective uniform modulus so that if each of $u,w$ is within $d$ of a profile $z$, then $|P([u,w]_r)-P(z)|<\eta$ for all $r$. Take a finite $d/3$-net of the product and adjoin the endpoints. Give each edge in the complete graph on this list the weight $\min_r P([u,w]_r)$, a computable real by effective compactness of $[0,1]$. The greatest bottleneck is a finite maximum of the minimum edge weights of simple graph paths, hence computable. Every graph path is an actual polygonal path, so the graph value is at most $c(A,B)$.
+
+Conversely, for any continuous path choose a subdivision so that successive profiles differ by less than $d/3$. Approximate each subdivision profile by the net and keep both endpoints. On each interpolated edge both vertices are within $d$ of the preceding subdivision profile. The edge weight is therefore at least the minimum of $P$ on the original path minus $\eta$. Taking the supremum gives the reverse inequality to within $\eta$. The algorithm never needs to decide equality of real edge weights.
+\end{proof}
+
+\begin{theorem}[Effective necessity]\label{t:necessity}
+Suppose an effective compact game in the public class of $xy$ has Nash report set $\{0,1\}\cup V$, where $\varnothing\ne V\subset(0,1)$ and $1/2\notin V$. From its name one can compute a point of $V$ uniformly.
+\end{theorem}
+\begin{proof}
+Enumerate pairs of named profiles from the finite nets. For each pair dovetail the tests
+\[
+ 0<c(A',B')<\min\{P(A'),P(B')\}.
+\]
+These strict inequalities can be verified from the profile names and Lemma~\ref{l:effectivepath}. Each successful pair gives a value in $V$ by Lemma~\ref{l:deform} and $P\le1$.
+
+The search succeeds by Theorem~\ref{t:forced}. Let $A,B$ denote exact anchor profiles and write $c=c(A,B)$. Close enough named profiles $A',B'$ can be joined to $A,B$ respectively by line segments with payoff strictly above $(1+c)/2$. This follows from uniform continuity of interpolation and payoff at equal endpoints. Concatenating these segments in both directions shows $c(A',B')=c$. The endpoints $A',B'$ have payoff above $c$, and $c>0$. The search uses only named profiles from the nets.
+\end{proof}
+
+\section{A flat extension on a computable arc}\label{s:arc}
+
+Whitney \cite{whitney} exhibited a function varying on a connected
+set of critical points. For the inverse problem we need a quantitative
+version that can be constructed with only negative information about
+the prescribed values and one selected value. We first build the
+whole arc independently of that information.
+
+The realization uses $C^{1,1}$ functions, meaning continuously differentiable functions with Lipschitz gradient. All derivative norms use Euclidean norms. Define a computable arc $e:[0,1]\to\R^{17}$ using one real coordinate and eight complex coordinates.
+\begin{equation}\label{eq:arc}
+ e(s)=\frac18\left(s,\left(\sum_{\substack{k\ge0\\ k\equiv j\ (\mathrm{mod}\ 8)}} 2^{-k/2}\exp(2\pi i2^ks)\right)_{j=0}^7\right).
+\end{equation}
+The series converge with uniform effective tails. The coordinate bounds give $\|e(s)\|^2\le 49/960<1/16$. Let $d=|s-t|\in(0,1/2]$ and choose the least $k\ge0$ for which $2^kd\ge1/4$. Then $2^kd\le1/2$. The $k$th term contributes a chord of length at least $\sqrt2\,2^{-k/2}$ before the factor $1/8$. In its residue class the earlier terms contribute in total at most $\pi\,2^{-k/2}/15$, by bounding each chord by its angle. The later terms contribute at most $2\,2^{-k/2}/15$. Since $\sqrt2-(\pi+2)/15>1$, this coordinate gives $\|e(s)-e(t)\|^2\ge 2^{-k}/64\ge d/32$. When $d>1/2$, the first coordinate gives $\|e(s)-e(t)\|^2\ge d/128$. In particular
+\begin{equation}\label{eq:arcmetric}
+ |s-t|\le 128\,\|e(s)-e(t)\|^2.
+\end{equation}
+
+\begin{lemma}[Effective flat extension]\label{l:extension}
+Put $N=4\cdot9^{17}$ and $M=10^9N^2$. For any $\delta$-Lipschitz $A:[0,1]\to\R$, there is a $C^{1,1}$ function $g:\R^{17}\to[\min A,\max A]$ with $g(e(s))=A(s)$, $\nabla g(e(s))=0$ and $\Lip(\nabla g)\le M\delta$. The construction is uniform for computable $A$ and supplied $\delta$.
+\end{lemma}
+\begin{proof}
+Let $S=e([0,1])$ and let $\eta(r)=6r^5-15r^4+10r^3$ for $0\le r\le1$, continued by constants $0$ to the left and $1$ to the right. It is $C^2$, with $|\eta'|\le 2$ and $|\eta''|\le15$. Set
+\[
+ \chi(r)=\eta((r-16)/8)\,[1-\eta((r-72)/24)],\qquad
+ \theta(u)=1-\eta((\|u\|^2-9)/7).
+\]
+Thus $\chi$ is supported in $[16,96]$ and equals $1$ on $[24,72]$. The function $\theta$ is supported in the ball of radius $4$ and equals $1$ on the ball of radius $3$. The displayed formulas give $\|D\theta\|\le3$ and $\|D^2\theta\|\le21$.
+
+For each dyadic $h>0$ and $q\in h\mathbb Z^{17}$ choose $s_{h,q}$ with $\|q-e(s_{h,q})\|<\dist(q,S)+h$. This choice can be made by a strict search over rational parameters, since $S$ is computably compact. For $y\notin S$ put $d=\dist(y,S)$ and define
+\[
+ w_{h,q}(y)=\chi(\dist(q,S)/h)\,\theta((y-q)/h),\qquad
+ g(y)=\frac{\sum_{h,q}w_{h,q}(y)A(s_{h,q})}{\sum_{h,q}w_{h,q}(y)}.
+\]
+A nonzero summand, including any of its derivatives through order two, requires $12h\le d\le100h$ and $\|y-q\|\le4h$. There are at most four such scales and $9^{17}$ centers per scale. For a scale with $32\le d/h\le64$, the nearest lattice point has distance at most $\sqrt{17}h/2<3h$ from $y$. Its weight is $1$, so the denominator is at least $1$. The sums are locally finite off $S$, and the formula preserves the range.
+
+If $e(t)$ is nearest to $y$ in $S$, each contributing $e(s_{h,q})$ lies within $2d+9h\le11d/4$ of $e(t)$. By \eqref{eq:arcmetric}, with $B_0=968$,
+\[
+ |A(s_{h,q})-A(t)|\le B_0\delta d^2,
+ \qquad |g(y)-A(t)|\le B_0\delta d^2.
+\]
+Extend $g$ to $S$ by $A$. For any $e(s)\in S$ the bound just obtained and \eqref{eq:arcmetric} give $|g(y)-g(e(s))|\le (B_0+512)\delta\|y-e(s)\|^2$. This proves differentiability and zero gradient on $S$. Off $S$, each weight has first derivative of norm at most $300/d$ and second derivative of norm at most $210000/d^2$. Differentiating numerator minus $g$ times denominator gives
+\begin{align*}
+ \|Dg(y)\|&\le 600 B_0N\delta d,\\
+ \|D^2g(y)\|&\le (420000 B_0N+360000 B_0N^2)\delta\le M\delta.
+\end{align*}
+For the second estimate the two products of a first derivative of $g$ with a first derivative of the denominator each cost at most $180000 B_0N^2\delta$. The first estimate shows continuity of the gradient across $S$. A segment disjoint from $S$ gives the Lipschitz gradient bound by integration. On a segment meeting $S$, use the pieces before the first and after the last intersection, where the gradient tends to zero at the intersection. Their total lengths are at most the full segment length. This gives the global bound.
+
+For computation off $S$, a positive lower bound on the distance and a rough enclosure of $y$ give a finite list including all potentially active terms. Near $S$, choose a rational tolerance $r>0$ and dovetail the tests $d<2r$ and $d>r$. In the first case choose a rational $s$ with $\|y-e(s)\|<d+r<3r$, and use the quadratic estimate to approximate by $A(s)$. In the second case evaluate the finite list. The choice of $r$ from the desired error and the supplied Lipschitz bound is effective. This procedure covers points of $S$ as well.
+\end{proof}
+
+\section{Prescribing the exact interior reports}\label{s:realization}
+
+Fix a rational interval and a scale by setting
+\begin{equation}\label{eq:constants}
+ a=\frac1{1000},\qquad \delta=\frac{a^2}{10^8 M},\qquad b=a+\delta,
+ \qquad I=[a,b],\qquad \rho=\frac{\sqrt a}{10}.
+\end{equation}
+Here $M$ is the constant in Lemma~\ref{l:extension}. We will use $\delta<a^2$ and $\delta<a/4$.
+
+\begin{theorem}[Exact realization in dimension twenty]\label{t:realization}
+For every nonempty compact $V\subseteq I$ there is a compact convex set $K\subset\R^{20}$ such that the game with both strategy sets $K$ and payoff $P(v,w)=\langle v,w\rangle$ is publicly equivalent to the scalar game $xy$ on $[-1,1]^2$. Its Nash reports are exactly $\{0,1\}\cup V$. The construction produces a Hausdorff name for $K$ uniformly from negative information for $V$ and any named point $p\in V$, and the mountain-pass value between its opposite anchor profiles is $p$.
+\end{theorem}
+
+Fix $p\in V$ and write $E=e((V-a)/\delta)$. There is a nonnegative computable $C^2$ function $w$ on $\R^{17}$ with zero set $E$ and bounds
+\begin{equation}\label{eq:wbound}
+ \max\{\sup |w|,\sup\|Dw\|,\sup\|D^2w\|\}\le1.
+\end{equation}
+For this claim computability is relative to negative information for $V$, given by an enumeration of its relatively open complement in $I$. The complement of $E$ is the union of the complement of $S=e([0,1])$ and the inverse image of $[0,1]\setminus (V-a)/\delta$ under the first coordinate, multiplied by $8$ and truncated to $[0,1]$. This gives effective negative information for $E$. Enumerate rational balls $B(q_n,r_n)$ of radius $r_n\le1$ whose closures are disjoint from $E$ by searching for finite covers of the closures by the open complement. Their union is $\R^{17}\setminus E$. Set
+\[
+ w(y)=\sum_{n\ge1}\frac{2^{-n}r_n^2}{30}\,
+       \bigl(1-\|(y-q_n)/r_n\|^2\bigr)_+^3,
+ \qquad s_+=\max\{s,0\}.
+\]
+The unscaled bump has sup norm at most $1$, gradient norm at most $6$, and Hessian norm at most $30$, with all derivatives through order two continuous at the edge. The function and its first two derivatives converge uniformly with geometric tail bounds, proving \eqref{eq:wbound} and effectivity. Each ball makes a positive contribution throughout its interior, which gives the claimed zero set.
+
+Apply Lemma~\ref{l:extension} to $\min(p,a+\delta s)$ and $\max(p,a+\delta s)$, obtaining $g_-$ and $g_+$. Let $D=\{y\in\R^{17}:\|y\|\le1\}\times[-1,1]$, and for $X=(y,z)\in D$ put
+\begin{equation}\label{eq:LUA}
+\begin{aligned}
+ L(X)&=g_-(y)+(p-g_-(y))\frac{zw(y)+z^3}{1+w(y)},\\
+ U(X)&=g_+(y),\qquad d(X)=U(X)-L(X),\qquad
+ \alpha(X)=\frac{d(X)w(y)}{4(1+w(y))}.
+\end{aligned}
+\end{equation}
+We have $a-\delta\le L\le p\le U\le b$ and $0\le\alpha\le d/4$. The constrained stationary values of $L$ on $D$, in the sense that all feasible first directional derivatives are nonpositive, are exactly $V\cap[a,p]$. In fact
+\begin{equation}\label{eq:zderiv}
+ \partial_z L=(p-g_-(y))\frac{w(y)+3z^2}{1+w(y)}.
+\end{equation}
+The value is $p$ at $z=1$ or when $g_-=p$, and there $L$ is globally maximal. At $g_-<p$, the other endpoint $z=-1$ allows a strictly improving direction. For interior $z$ stationarity forces $z=0$, $w(y)=0$, hence $y\in E$. At such a point $L=g_-$, its $y$ derivatives vanish by Lemma~\ref{l:extension}, and \eqref{eq:zderiv} is zero. These points give all the remaining values of $V\cap[a,p]$.
+
+Let $C=a+2\delta$ and let $T$ solve $T(T-C)/(1-T)=\delta$ in $(C,2a)$. The left side increases from zero on $[C,2a]$ and at $2a$ is at least $a^2>\delta$, proving existence and uniqueness. The root is computable, for instance by the quadratic formula. On $|t|\le T$ define $f(t,X)$ by two cubic Hermite interpolations. On $0\le |t|\le T/2$ use parameter $r=2|t|/T$ and interpolate from value $L$ with slope $0$ to value $U$ with slope $\alpha$. On $T/2\le |t|\le T$ use $r=2|t|/T-1$ and interpolate from value $U$ with slope $\alpha$ to value $C$ with slope $\delta$. All slopes here are with respect to $r$. For an increment $D_0$ and endpoint slopes $l_0,l_1$, the derivative polynomial is
+\begin{equation}\label{eq:hermite}
+ l_0(1-r)^2+2(3D_0-l_0-l_1)r(1-r)+l_1r^2.
+\end{equation}
+Thus $a-\delta\le f\le C$. In the first open subinterval the interpolation increases strictly with $|t|$ whenever $d>0$. If $d=0$ the report value there is $p$. In the second open subinterval the interpolation increases strictly with $|t|$ since $C-U\ge\delta$ and $\alpha\le d/4\le\delta/2$. At $|t|=T/2$ the axial derivative vanishes precisely when $d=0$ or $w(y)=0$. The first condition gives $U=p$. In the second case $y\in E$ and $U=\max(p,v)$ for the corresponding $v\in V$. The transverse derivative is zero at all such points of $E$. At $t=0$ the axial derivative vanishes and the function reduces to $L$. It follows that the constrained stationary values in the product region $|t|<T$, $X\in D$, are exactly $V$.
+
+We next record derivative bounds to verify convexity of the strategy body. For a function on a convex domain write $\|u\|_* =\max\{\sup|u|,\sup\|Du\|,\Lip(Du)\}$. The product inequality is $\|uv\|_*\le4\|u\|_*\|v\|_*$. Throughout $D$,
+\[
+ \|g_\pm-a\|_*,\ \|g_\pm-p\|_*\le2M\delta.
+\]
+Indeed both value differences are at most $\delta$, and zero gradient on $S$ bounds the gradient everywhere in the unit ball by $2M\delta$. By \eqref{eq:wbound}, $\|(1+w)^{-1}\|_*\le3$ by differentiation. Therefore $\|(zw+z^3)/(1+w)\|_*\le120$, and
+\[
+ \|L-a\|_*\le 1000M\delta,\qquad
+ \|d\|_*\le1002M\delta,\qquad
+ \|\alpha\|_*\le13000M\delta.
+\]
+Each of the four cubic Hermite basis polynomials has $\|\cdot\|_*\le6$ on $[0,1]$. On each piece in variables $(r,X)$, the values and slopes used for $f-a$ have norm at most $2\cdot10^4M\delta$, so the product inequality bounds its norm by $2\cdot10^6M\delta$. In variables $(t,x)$ with $x=\rho X$, the rescaling has derivative norm at most $2/a$. This uses $T\ge a$ and $1/\rho\le 2/a$. The two interpolation formulas match in value and first derivatives at their joins, and reflection at $0$ matches because the initial slope is zero. Applying the piecewise Lipschitz gradient bound along segments yields
+\begin{equation}\label{eq:fcurvature}
+ \Lip(D[f(t,x/\rho)])\le 8\cdot10^6 M\delta/a^2<1
+ \qquad (|t|\le T,\ x\in\rho D).
+\end{equation}
+
+Define a graph with base coordinates $(t,x)\in\R\times\R^{18}$ and height $H$ by
+\begin{equation}\label{eq:graph}
+\begin{array}{ll}
+ H(t,x)=\sqrt{f(t,x/\rho)-t^2-\|x\|^2},
+  & |t|\le T,\quad x\in\rho D,\\[1mm]
+ H(t,x)=\sqrt{\lambda(t)^2(C-T^2)-\|x\|^2},
+  & T\le |t|\le1,\quad x\in\lambda(t)\rho D,\qquad
+    \lambda(t)=\dfrac{1-|t|}{1-T}.
+\end{array}
+\end{equation}
+On the central strip the radicand is at least $a-\delta-4a^2-2\rho^2>a/2$. It is concave by \eqref{eq:fcurvature}, since subtracting the squared Euclidean norm makes its directional derivative nonincreasing along any segment. The square root is increasing and concave, giving concavity of $H$ there. On each outer piece the hypograph of the nonnegative height is convex by the triangle inequality for the norm of $(x,H)$ and affinity of $\lambda$ there. The radicand is positive for $T\le|t|<1$ on the indicated domain, by scaling the slice at $T$. The base domain is convex because its slice at $t$ is $\rho D$ scaled by the concave function $\min\{1,(1-|t|)/(1-T)\}$ and $D$ is convex and contains the origin.
+
+The squared norm on the upper graph is $J(t,x)=t^2+\|x\|^2+H(t,x)^2$. On the central strip this is $f(t,x/\rho)$. On the outer pieces it is $t^2+\lambda(t)^2(C-T^2)$, independent of $x$. At $t=T$ both give value $C$ with zero transverse derivative. The axial derivative on the inside is $2\delta/T$ and on the outside is $2(T-C)/(1-T)$, which agree by the equation for $T$. Reflection gives the corresponding matching at $-T$. It follows from \eqref{eq:graph} that $H$ also matches in value and first derivatives, since $H>0$ at both joins. Restricting to any base segment now proves global concavity. Moreover $J$ on an outer piece is strictly increasing in $|t|$, because its derivative at $T$ is positive and its second derivative with respect to $|t|$ is positive.
+
+Let $K$ be the convex hull of $(t,x,H(t,x))$ over the displayed domain. It is compact by the finite-dimensional convex hull theorem. The outer graphs consist of segments from the slices at $\pm T$ to the two anchor points $\pm e_1=(\pm1,0,0)$. On the central strip the $\ell^1$ norm of each graph point is bounded by
+\[
+ 2a+\rho(\sqrt{17}+1)+\sqrt C<1.
+\]
+For example $\rho<1/300$, $\sqrt{17}+1<6$ and $\sqrt C<1/25$. The anchors and the entire convex hull therefore lie in the $\ell^1$ unit ball. All features defining the central graph are computable from the given data, including its compact product domain and a positive lower bound for the radicand. One obtains effective Hausdorff approximations for $K$ by taking the convex hull of a finite approximation of the central graph together with the anchors. The Hausdorff distance between convex hulls is bounded by the Hausdorff distance between the generating sets, as seen by using the same coefficients for nearby generators.
+
+We now check the claims of Theorem~\ref{t:realization}. The anchor segment embeds the base game into $K$. Conversely let $\sigma_2,\ldots,\sigma_{20}$ be independent fair signs. For each $v\in K$ put $X_v=v_1+\sum_{j=2}^{20}\sigma_jv_j$. We have $|X_v|\le1$ by the $\ell^1$ bound, and $\mathbb E X_v X_w=\langle v,w\rangle$. Using the same signs for a whole finite array represents that raw array by a finite mixture of base-game arrays. This proves public equivalence.
+
+If $(v,w)$ is Nash, unilateral substitution of the other player's action gives $2\langle v,w\rangle\ge\|v\|^2+\|w\|^2$, so $v=w$. Write its coordinates as $(t,x,h)$. For $h=0$ only convex combinations of the anchors are possible, since all other generating heights are positive. On the anchor segment the Nash condition holds at $0$ and $\pm e_1$, giving reports $0$ and $1$. A feasible point of positive height below the graph $H$ is improved against itself by going vertically to the graph. By concavity every point of $K$ lies on or below that graph.
+
+For a graph point $v=(t,x,H(t,x))$ of positive height, maximizing $v\cdot w$ over $K$ is equivalent to maximizing the concave function $(s,u)\mapsto ts+x\cdot u+H(t,x)H(s,u)$ over the base domain. Its directional derivative at $(t,x)$ is half the corresponding derivative of $J$. A concave function on a convex domain is maximal at a point exactly when its feasible directional derivatives there are nonpositive, by restricting to line segments. On the outer pieces, including the joins at $\pm T$, there is a strictly improving direction along the graph segment toward the corresponding anchor, since $J$ strictly increases in $|t|$. In the central strip with $|t|<T$ the stationary values of $J$ are exactly the values of $f$ already computed, namely $V$.
+
+Any path of profiles $(v,w)$ between the two anchor profiles gives a path of averages $(v+w)/2$ in $K$, whose squared norm is at least $v\cdot w$. Its first coordinate crosses zero. There every squared norm is at most the upper graph value $J(0,x)=L(x/\rho)\le p$, so the original path has minimum at most $p$. For the reverse inequality, take the diagonal of the upper graph path with $X=(0,1)$ on the central strip and with the corresponding straight continuation to each anchor. The squared norm along it is at least $L(0,1)=p$, with equality at $t=0$. Thus the mountain-pass value of this implementation is $p$.
+
+\section{The choice degree}\label{s:choice}
+
+Let $C_I$ denote closed choice on the fixed interval $I$. An input is negative information for a nonempty closed $V\subseteq I$ and an admissible output is a point of $V$. On the same input, let the realization problem return a name of any effective compact game in the public class of $xy$ with exact Nash report set $\{0,1\}\cup V$. Computations here act on names, so the statements also apply relative to a supplied oracle.
+
+\begin{corollary}[Closed choice]\label{c:choice}
+The realization problem is Weihrauch equivalent to $C_I$. Its restriction to symmetric dot-product games in $\R^{20}$ has the same degree.
+\end{corollary}
+\begin{proof}
+Given an output of $C_I$, use it as $p$ together with the original negative description in Theorem~\ref{t:realization} to obtain the required dot-product game. Conversely, Theorem~\ref{t:necessity} transforms any returned implementation, even one with different strategy spaces or payoff, into a point of $V$, since $I\subset(0,1/2)$. Both reductions use one call to the respective multivalued operation. The interval $I$ has rational endpoints and positive length, so affine rescaling gives the degree of closed choice on $[0,1]$.
+\end{proof}
+
+There are negatively computable nonempty closed sets $V\subset I$ with no computable point. For each program index $n\ge0$, run the program at a precision finer than $\delta 2^{-(n+4)}$. If it outputs a rational, remove the relatively open interval of radius $\delta 2^{-(n+4)}$ around the output. The removed intervals have total length at most $\delta/4$ and cover every computable real in $I$, by considering a program naming that real. Their complement in $I$ is a nonempty compact $V$ with a computable negative name. Theorems~\ref{t:necessity} and~\ref{t:realization} give compact realizations for this $V$ and rule out computable ones in the stated representation.
+
+\paragraph{Acknowledgments.}
+The use of finite normalized simulations follows the public array framework in \emph{Hidden recommendations}. OpenAI Astra identified the realization and mountain-pass arguments. OpenAI Codex developed the proofs and prepared the manuscript.
+\begin{thebibliography}{9}
+\bibitem{ar} A. Ambrosetti and P. H. Rabinowitz,
+\href{https://doi.org/10.1016/0022-1236(73)90051-7}{Dual variational
+methods in critical point theory and applications},
+\emph{Journal of Functional Analysis} \textbf{14} (1973), 349--381.
+\bibitem{whitney} H. Whitney,
+A function not constant on a connected set of critical points,
+\emph{Duke Mathematical Journal} \textbf{1} (1935), 514--517.
+\end{thebibliography}
+\end{document}

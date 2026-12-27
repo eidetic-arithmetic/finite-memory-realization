@@ -1,0 +1,298 @@
+\section{A block inequality at arbitrary positive prices}\label{sec:prices}
+
+Write $X,Y$ for the two independent input words. In this
+section the outputs are $A$ and $(T,B)$, where the public part
+$T$ is a function of $Y$ alone. Put $t=\log|\cT|$ and
+$d=\log|\cB|$ for their respective public and remaining
+second-output log sizes per use. We need the following
+stronger version of a support bound, for \emph{all}
+independent input words of length $n$,
+\begin{equation}\label{eq:strong}
+      s H(A\mid Y)+H(T)+nd-H(B\mid Y)\ \le\ n g(s).
+\end{equation}
+Indeed $I(X;A)\le H(A\mid Y)$ by disclosing $Y$, and
+$I(Y;T,B)\le H(T)+nd-H(B\mid Y)$. All entropies in
+\eqref{eq:strong} are of words. In particular nothing
+requires independent coordinates within a word.
+
+\begin{lemma}\label{lem:core}
+Fix rational $0<a<b$. Given a compact convex nonempty $F\subset[0,1]^2$ from
+below, one can obtain a table satisfying \eqref{eq:strong}
+on $a\le s\le b$, with
+\[
+           g(s)=sA_1+A_2+\delta h_F(s),\qquad \delta>0 .
+\]
+Every point of $(A_1,A_2)+\delta F$ belongs to its zero-error
+region. Here $t$ is integral,
+$A_2-t>\delta$ and $t+d-A_2>\delta$. The coefficients are
+computable from the program description without running the
+enumeration. The table and coefficients can be assigned
+even on invalid descriptions, where no conclusion is needed.
+\end{lemma}
+
+We give the details because a loss in a selected subword
+has the wrong sign at prices below one.
+
+\subsection{Facts about reports}
+
+We use the local profile theorem \cite[Theorem 1.1]{local}
+and the report construction \cite[Section 2]{profile}.
+The first gives local bits $z_1,z_2,e_0$ on finite coloured
+permutation actions and integers $C_0,M\ge1$ with
+\[
+ \operatorname{dist}_\infty(C_0\E(z_1,z_2),F)\le M\E e_0.
+\]
+Every point of $F$ is approached with $\E e_0\to0$.
+The expectation is at a uniform vertex. Thus
+$r_j=z_j-Me_0$ satisfies
+$\E(sr_1+r_2)\le h_F(s)/C_0$ for all $s\ge0$.
+
+In the report construction a letter of the second sender
+has a tag in $[L]$, $k$ probe bits, and a report specifying
+masks $C,Z$ of $w$ out of $m$ positions each. The public
+word of tags and probes will be denoted by $T_0$.
+Use the same letters for concatenated masks. For arbitrary
+joint binary words $V,U$ of length $nm$, independent of
+the reports, write
+\begin{align*}
+ d_1&=n(m-w)-\E H(V_{C^c}\mid U_Z),
+ & e&=\E H(V_C\mid U_Z),\\
+ d_2&=n(\log L+k)-H(T_0),
+ & D_0&=d_1+d_2+e.
+\end{align*}
+Expectations of subword entropies always fix the entire
+second input first. By the forest recovery of
+\cite[Lemma 4.1 and its proof]{ok} and the two reported
+fees of \cite[Section 2]{profile}, the report gives integers
+$\rho_1,\rho_2\in[-J,1]$, $J=9M+8$, with
+\begin{align}
+ H(U\mid V)&\le K_1D_0,\nonumber\\
+ \E\sum_i(s\rho_{1,i}+\rho_{2,i})
+      &\le n h_F(s)/C_0+K_2D_0 \qquad(a\le s\le b).
+ \label{eq:report}
+\end{align}
+In the truthful construction for each finite action,
+\emph{every} tag and probe word has a report with
+$Z=P_* C$ for the same slot permutation $P_*$, and
+$\rho_{j,i}=r_j(i)$ independently of that word.
+
+Here are the details concerning the parameters we change.
+The recovery proof gives an expected number of wrong
+mask positions bounded by a constant times $D_0$. Along
+each queried word these bounds add under permutations.
+The $-8(M+1)$ penalty for a failed movement test in
+\cite[Section 2]{profile} works separately for both fees.
+For a false fixed-point claim the two distinct probe bits
+differ with probability at least $1/4$ except at $O(d_2)$
+sites, by the overlap-two deficit bound there. A false
+movement claim fails its three-colour test surely. Thus the
+error estimate before weighting holds in each coordinate
+against the \emph{same} corrected action. Multiplying the
+first error by at most $b$ and adding the second suffices
+in \eqref{eq:report}.
+
+\paragraph{Making the source selection sparse.}
+Let $\lambda=\min(1,a)$. We give a version in which all
+the rate constants and $1/\delta$ stay polynomial in the
+local description length and $C_0,M$ for fixed $a,b$.
+Write the tag as one coarse tag and a separate fine index
+in $[r]$ for each cell. Thus $L=L_c r^{w/6}$. Choose $r$
+a power of two, and $\kappa>0$, with
+\begin{equation}\label{eq:sparse}
+           2^{64}/r\le\lambda/32,\qquad
+           2^{16}\kappa\le\lambda/32 .
+\end{equation}
+Only $L_c$ will enter the forest constants.
+
+Recall the cell construction of \cite[Section 2]{profile}.
+The forest has rigid trees with one branch and distinct
+arms, and paths of distinct lengths reversible for the
+declarations. Each cell has two consecutive halves. The
+required numbers of selected positions are four and two,
+or two and four, according to the bit. The number of cells
+is fixed before choosing their common base length.
+Enlarge this even length to be at least $256(r+1)$,
+retaining all lower bounds of that construction. Each
+group of coarse tags has at most four members. Keep the
+four tags per vertex, with two of them forcing that vertex,
+and the two per nonedge, with one forcing both its vertices.
+Add dummy pairs without forced vertices to make the count
+$L_c$ a power of two and the fraction of tags with any
+forced vertex at most $\kappa$. This takes polynomially
+many coarse tags.
+
+Within one group in each half of each cell, give each
+coarse tag $4r$ separate interior positions, four per
+fine index. Use disjoint positions over the whole group,
+away from forced vertices and their neighbours, and make
+all reserved positions mutually nonadjacent. There is room
+by the degree bound three, the exclusion of at most eight
+positions by the forced vertices, and the length bound.
+Avoid the endpoints of the halves. All cross-cell edges
+are between endpoints. For a given tag, start with its
+forced vertices and fill to the required counts from the
+four positions of the indicated index in each half.
+
+For any fine indices and data these tags have exactly the
+intersection properties of \cite[Section 4.2]{ok}. Within
+each group the two tags forcing one common vertex
+intersect there alone, all other distinct pairs being
+disjoint. In the uniform-mask argument in
+\cite[Section 4.3]{ok} couple only the coarse tags,
+pairing dummy tags as specified, then draw the remaining
+fields conditionally. Even the spare group in the
+all-zero pairing is unaffected by the fine indices.
+The coarse word's entropy deficit and the probe deficit
+are each at most $d_2$. Singleton and nonedge forcing
+have probabilities at least $1/L_c$ under a uniform
+coarse tag. Thus the proof uses the polynomials in
+$m,L_c$ there, giving polynomial $K_1,K_2$ by the
+calculation of \cite[Section 2]{profile}. Truthful target
+masks still allow all admissible choices. Although $L$
+can be exponential, only $\log L$ enters the rates.
+
+\subsection{A deficit estimate for sparse subwords}
+
+For one bit let its chain deficit be one minus its entropy
+given all preceding bits of $V$ in a fixed order. Write
+$d_V=nm-H(V)$ for their sum and
+$\chi=nw-\E H(V_C)$. For a fixed selection, the deficit
+of a sublist is at most the sum of its chain deficits, by
+conditioning on the full past. With $z=nw-\E H(U_Z)$,
+\begin{equation}\label{eq:z}
+ z\le \chi+e,\qquad d_V\le d_1+e+\chi .
+\end{equation}
+The first follows from $H(V_C)\le H(U_Z)+H(V_C\mid U_Z)$.
+For the second use
+$H(V_{C^c}\mid V_C)\ge H(V_{C^c}\mid U_Z)-H(V_C\mid U_Z)$.
+
+For any list $0\le x_j\le u$, $1\le j\le l$, and
+probability law $\mu$ on it, we have
+\begin{align*}
+ \sum_j\mu_j x_j
+ &\le \tfrac18(\log l-H(\mu))+
+              \tfrac18\log\left(l^{-1}\sum_j2^{8x_j}\right)\\
+ &\le \tfrac18(\log l-H(\mu))+
+              2^{8u} l^{-1}\sum_j x_j .
+\end{align*}
+The first inequality is relative entropy to the law
+proportional to $2^{8x_j}$. The second uses the derivative
+bound on the exponential and $\ln(1+y)\le y$.
+
+For the coarse tag at one time take $x_j$ to be the sum
+of the deficits at its forced vertices, with $u=2$.
+The uniform average is at most $\kappa$ times the sum
+of all deficits at that time. Conditional on that coarse
+tag use the same bound separately for each fine index,
+now summing deficits over all eight reserved positions,
+with $u=8$. The uniform average is at most $1/r$ times
+the sum in the cell by disjointness. By the chain rule
+and subadditivity the marginal coarse deficits plus
+the conditional fine deficits sum to at most $d_2$.
+Thus \eqref{eq:sparse} gives
+\[
+ \chi\le d_2/8+\lambda d_V/16
+       \le d_2/8+\lambda(d_1+e+\chi)/16 .
+\]
+Consequently $\chi\le d_2/6+\lambda(d_1+e)/12$. This
+bound is valid even if the data determining the source
+bits are chosen after seeing the entire tag word. In
+particular
+\begin{equation}\label{eq:spend}
+  s d_1+d_2+e+(s-1)z\ \ge\ \tfrac34\lambda D_0 .
+\end{equation}
+For $s<1$ use $z\le\chi+e$, leaving at least
+$s(d_1+e)+d_2-\chi$. For $s\ge1$ all the original costs
+have the desired sign.
+
+\subsection{The two payments}
+\begin{proof}[Proof of Lemma~\ref{lem:core}]
+Use the table of \cite[Section 3]{profile} with the
+enlargement just proved. We describe the rate calculation
+to retain the exact terms of \eqref{eq:strong}.
+Choose a power of two $q>J$ with
+$\gamma K_2<\lambda/8$, $\gamma=\log(1+1/q)$.
+Write $l=J+1$ and choose a power of two
+$R_0\ge 16(q+1)^2(1+K_1)/\lambda$.
+
+Besides $V,U$ the first sender supplies a bonus symbol in
+$[q+1]$ and $l$ groups of $R_0$ pairs of pads, each pair
+of sizes $q,q+1$. Write $\mathcal P$ for the pads,
+$p=lR_0\log(q(q+1))$. Receiver one sees $C,Z,q+\rho_1$,
+the lists $V_{C^c},U_Z$, all pads, and the bonus clipped
+to $[q+\rho_1]$, with out-of-range symbols replaced by one.
+Besides the report the second sender supplies $w$ bits $M'$,
+$l$ indices in $[R_0]$ and $l$ pairs of payloads of sizes
+$q,q+1$. Receiver two sees
+\begin{itemize}
+\item $T$ consisting of $T_0$ and the indices,
+\item $B$ consisting of $U_Z$, $M'\oplus V_C$ and all
+payload pairs with one symbol per pair masked by the pad
+at that group's index, by cyclic addition.
+\end{itemize}
+The first $J+\rho_2$ groups leave the larger symbol clean,
+the others the smaller. The second receiver gets no further
+indication of these choices. Put
+\begin{align*}
+ t&=\log L+k+l\log R_0,& d&=2w+l\log(q(q+1)),\\
+ A_1&=m+p+\log q,& A_2&=t+w+l\log q+J\gamma,\qquad
+ \delta=\gamma/C_0 .
+\end{align*}
+These give both strict gaps of the lemma.
+
+Let $d_3=np-\E H(\mathcal P\mid V_{C^c},U_Z)$, and
+$d_4=nl\log R_0-H(\text{indices})$. Let $b_*$ be the mean
+deficit of the selected masking pads given $U_Z,V_C$,
+computed at fixed second inputs. Directly,
+\begin{align*}
+ H(A\mid Y)
+   &\le nA_1-d_1-z-d_3+\gamma\E\sum_i\rho_{1,i},\\
+ H(T)+nd-H(B\mid Y)
+   &\le nA_2+z-d_2-d_4-e+b_*+\gamma\E\sum_i\rho_{2,i}.
+\end{align*}
+Indeed $\log(q+j)\le\log q+j\gamma$ for integers $-J\le j\le1$.
+In the second line the entropy subtracted is exactly that
+of $U_Z,V_C$ and the selected pads at fixed $Y$, averaged
+over $Y$. The clean log sizes sum to $l\log q+(J+\rho_2)\gamma$.
+
+For clarity, the full pad deficit given $V,U$ is bounded by
+$d_3+e+H(U\mid V)\le d_3+(1+K_1)D_0$. Condition the
+selected pads further on $V,U$ and take their chain deficits
+in the full pad list with that conditioning. Within one
+group and time take the larger deficit $x_j$ of the two
+pads at each index. The preceding relative entropy argument
+with exponent $2$ instead of $8$ and $x_j\le\log(q+1)$
+gives, on summing,
+\[
+ b_*\le \tfrac12 d_4+
+       \frac{(q+1)^2}{R_0}(d_3+(1+K_1)D_0)
+     \le \tfrac12 d_4+\tfrac{\lambda}{16}(d_3+D_0).
+\]
+Use \eqref{eq:spend} and \eqref{eq:report} in the two
+entropy bounds. All error terms are absorbed, proving
+\eqref{eq:strong}.
+
+For the zero-error code take every $V$ and put
+$U_{P_* i}=V_i$. Take all pads and the allowed bonus letters.
+The truthful rule determines the masks from the public word.
+The first receiver restores $V_C$ from $U_Z$. The second
+does the same and reads $M'$ and the clean payloads.
+The permitted alphabet sizes are fixed by the action,
+independently of all the messages. Use all public words.
+Along the approximating actions the fraction with $e_0=1$
+vanishes, so the mean difference between $\log(q+r_1)$
+and $\log q+\gamma z_1$ vanishes as well. This gives the
+claimed pair of rates in the limit.
+
+For the uniformity statement use one fixed interpreter
+for intersection with rational open squares, with the
+given enumeration program as a literal parameter. Use the
+uniform form of \cite[Theorem 1.1]{local}, with bounds
+chosen for all strings of a given length. The local tests,
+forest, constants and prices use only the syntax and those
+bounds. Equivalently one may fix the compiler constants
+for this universal language once for all. As in
+\cite[Sections 3--6]{capacity}, this use of the tailored
+game theorem \cite{bcv} does not supply numerical values
+for its unspecified polynomial clocks.
+\end{proof}

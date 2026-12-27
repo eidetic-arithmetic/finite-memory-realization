@@ -1,0 +1,405 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,hyperref}
+\hypersetup{pdfauthor={Jason Gray and Nick Etz},pdftitle={Prescribing Nash reports with a finite meet game}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\affdim}{affdim}
+\DeclareMathOperator{\rank}{rank}
+\title{Prescribing Nash reports with a finite meet game}
+\author{Jason Gray and Nick Etz}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For every nonempty polytope $P$ there is a finite two-player game whose
+public payoff arrays determine $P$ and whose compact convex implementations
+have exactly the compact Nash report sets $D\subseteq P$ that contain all
+vertices. A common quantile realizes any such $D$. For a finite menu the
+least affine dimension is a minimum Gram rank over joint label laws. On a
+segment that rank equals the least number of weights whose subset sums
+contain $D$. Covering the whole segment with regret at most $\varepsilon$
+and report error at most $\eta$ has dimension
+$(1+o(1))\log_2(1/\max\{\varepsilon,\eta\})$.
+\end{abstract}
+
+\section{A finite game and its public class}
+
+A game has compact convex strategy sets in Hausdorff locally convex spaces
+and a jointly continuous separately affine vector report $U$. For fixed
+finite list sizes, a raw array consists of the reports on the product of
+two strategy lists. The public arrays are the convex hull of the raw arrays
+at each size. Games are publicly equivalent when these sets agree at every
+size. Both players in this paper maximize a specified linear functional of
+the report. Affine dimension refers to the strategy body.
+
+Let $P$ have vertices $v_1,\ldots,v_m$, ordered by a linear functional
+$\ell$ strictly increasing on the vertices. The base game gives both
+players the pure actions $1,\ldots,m$ and report $v_{\min(i,j)}$ on
+$(i,j)$. Extend it by independent mixing on the two simplices. Write
+\[
+ b_k=v_k-v_{k-1},\qquad c_k=\ell(b_k)>0\quad (2\le k\le m).
+\]
+For $m=1$ there is one report, realized with dimension zero. We assume
+$m\ge2$ below.
+
+\begin{proposition}[Anchor table and finite simulations]\label{p:anchors}
+Each publicly equivalent game contains strategies $a^1_i,a^2_j$ giving
+the full vertex table. For any finite lists including these anchors, their
+reports admit a joint law of categorical labels $A_i,B_j\in\{1,\ldots,m\}$
+with cell $(i,j)$ equal to $\mathbb E v_{\min(A_i,B_j)}$. The labels for
+the anchor strategies are their indices almost surely. The base game is
+minimal and reduced. Every publicly equivalent game has all vertices as
+Nash reports.
+\end{proposition}
+\begin{proof}
+The one-cell public set is $P$. The vertex table is therefore extreme
+in the public set of its size, since each coordinate is extreme in $P$.
+An extreme point of the convex hull of raw arrays is itself raw. With
+any additional lists appended, public equivalence expresses the resulting
+array as a finite convex combination of raw arrays from the base game.
+Choose one component with its prescribed probability and independently
+sample a pure label from each base strategy in its two lists. This produces
+the desired common law. The top-top cell forces both of its labels to be
+$m$ almost surely. Comparing every other anchor with the opposite top
+forces its label to be its index. The same argument works for a list with
+repeated entries.
+
+Within the base game the table forces every vertex of both strategy
+simplices into any publicly equivalent restriction. Against successive
+column anchors, the row utility difference between columns $k-1$ and
+$k$ is $c_k\Pr(A\ge k)$, so the report signatures separate all row
+strategies. The column argument is identical. Finally, at $(a_i^1,a_i^2)$
+an arbitrary unilateral deviation can be appended to the table. Its
+simulated report has level at most $\ell(v_i)$ against the opposite
+anchor. The diagonal cell is thus a Nash profile.
+\end{proof}
+
+In any finite simulation let $A,B$ be the labels of a profile. The sum
+of its two utility gains from deviations to the top anchors is
+\begin{equation}\label{eq:top}
+ \mathbb E\bigl[\ell(v_A)+\ell(v_B)-2\ell(v_{\min(A,B)})\bigr]
+ =\mathbb E|\ell(v_A)-\ell(v_B)|.
+\end{equation}
+Each summand gain is nonnegative. Thus the two labels of any Nash
+profile agree almost surely.
+
+\section{All exact Nash report sets}
+
+For a probability space $(\Omega,\mu)$ put
+$\mathcal H=\bigoplus_{k=2}^m L^2(\Omega,\mu)$ and give it the Hilbert
+norm $\|f\|_c^2=\sum_k c_k\|f_k\|_2^2$. Each categorical label $A$ defines
+a vector $g(A)$ with $g(A)_k=\mathbf1_{A\ge k}$. For a compact family of
+such vectors containing the $m$ constant-label vectors let $K$ be its
+closed convex hull in $\mathcal H$. It is compact. Indeed a finite
+$\delta$-net of the generating family gives a finite-dimensional convex
+hull within $\delta$ of every finite convex combination, which proves
+total boundedness. Use $K$ for both players and define
+\begin{equation}\label{eq:hilbert}
+ U(f,h)=v_1+\sum_{k=2}^m b_k\langle f_k,h_k\rangle_{L^2}.
+\end{equation}
+
+This game is publicly equivalent to the base. The constant-label
+vectors provide the full base simplices by mixing. Every element of $K$
+has representatives with $1\ge f_2\ge\cdots\ge f_m\ge0$ almost
+everywhere, since these inequalities survive $L^2$ limits and convex
+combinations. At each seed those coordinates are the survival
+probabilities of a mixed base action. On any finite array,
+\eqref{eq:hilbert} gives the mean of the base raw arrays associated
+with these mixed actions. The base public array set is compact and
+convex, so it contains that mean.
+
+The total gain from top deviations in \eqref{eq:hilbert} is
+\begin{equation}\label{eq:synchrony}
+ \|f-h\|_c^2+\sum_{k=2}^m c_k\mathbb E\bigl[f_k(1-f_k)+h_k(1-h_k)\bigr].
+\end{equation}
+An equilibrium therefore has $f=h$ and all components binary. Any such
+point $f$ of $K$ is a generating vector. For every generator $g$ the
+squared distance $\|f-g\|_c^2$ equals the value at $g$ of the continuous
+affine functional
+\[
+ z\longmapsto \sum_{k=2}^m c_k\mathbb E[f_k+z_k-2f_kz_k].
+\]
+Its value at $f$ is zero. Its minimum on the compact family of generators
+is attained and is at most its value at any point of $K$. Hence some
+generator has distance zero from $f$. Conversely any generating vector
+$g$ gives a Nash profile $(g,g)$, because the top action maximizes
+payoff against every opponent and both top gains vanish there.
+
+\begin{theorem}[Exact prescription]\label{t:prescription}
+The Nash report sets in the public class of the meet game are exactly
+the compact sets $D$ with $\operatorname{vert}(P)\subseteq D\subseteq P$.
+\end{theorem}
+\begin{proof}
+In every compact implementation the Nash profiles are the intersection
+of the closed unilateral-comparison conditions, and their report image
+is compact. The anchor proposition gives the vertex inclusion.
+
+For the converse let $Q$ consist of the probability vectors $p$ on
+$\{1,\ldots,m\}$ with $\sum_i p_i v_i\in D$. This set is compact. On a
+common uniform seed $u\in[0,1]$, set
+$A_p(u)=\min\{i:u\le \sum_{j\le i}p_j\}$. Each $g(A_p)_k$ is an
+indicator of an interval with endpoint $\sum_{j<k}p_j$ and hence depends
+continuously on $p$ in $L^2$. The compact family $\{g(A_p):p\in Q\}$
+contains all constant labels. The equilibrium characterization for
+\eqref{eq:hilbert} shows that its reports are exactly
+$U(g(A_p),g(A_p))=\sum_i p_i v_i$. This ranges over $D$.
+\end{proof}
+
+\section{The cost in affine dimension}
+
+\begin{theorem}[Rank formula for a finite menu]\label{t:rank}
+Let $D$ be finite and contain all vertices. For a joint law of labels
+$(A_x)_{x\in D}$ with $\mathbb E v_{A_x}=x$ define the $D\times D$
+matrix
+\begin{equation}\label{eq:gram}
+ M_{xy}=\mathbb E\bigl[\ell(v_{\min(A_x,A_y)}-v_1)\bigr].
+\end{equation}
+The minimum rank of $M$ over these laws is a lower bound on the affine
+dimension of each side of any implementation realizing $D$ as Nash
+reports. It is attained on both sides of a game whose Nash report set
+is exactly $D$. In particular no finite-dimensional side can realize
+an infinite Nash report set in this public class.
+\end{theorem}
+\begin{proof}
+Choose an equilibrium profile $(f_x,h_x)$ for each $x\in D$ and include
+the prescribed anchor profiles at the vertices. Apply Proposition
+\ref{p:anchors} to the two resulting lists. Equation~\eqref{eq:top}
+makes the two labels of each chosen profile equal almost surely. Call
+this common label $A_x$. Its mean report is $x$, and every cross-cell
+report is $\mathbb E v_{\min(A_x,A_y)}$. All experiments against the
+bottom anchor give $v_1$, so the rows of $M$ come from evaluating the
+linear part of the report on differences from the bottom row strategy.
+Their span has dimension at most the affine dimension of the row side.
+The same bound using columns gives the assertion for the column side.
+
+Every admissible label law lives on a finite set. It has the constant
+vertex labels almost surely because their means are extreme. Matrix
+\eqref{eq:gram} is the Gram matrix of $g(A_x)$ in $\mathcal H$ with
+the weights $c_k$. Its rank is the dimension of their span, which is
+also the affine dimension because $g(A_{v_1})=0$. The convex hull of
+these vectors with \eqref{eq:hilbert} has exactly the required reports.
+There is at least one admissible law, obtained for example by using a
+categorical distribution for each target independently. Thus a minimum
+of the integer ranks exists and the stated construction attains it.
+
+For the infinite case, in a finite law of rank $r$ form the columns
+$(\mathbf1_{A_x(\omega)\ge k})_{x\in D}$ for every positive-mass seed
+$\omega$ and every $k\ge2$. Their span has dimension $r$ by the Gram
+formula. Choose a basis from these columns. The resulting $r$ bits
+in each row determine all labels in that row on all positive-mass
+seeds, hence its mean report. Thus $|D|\le2^r$. Applying this to
+arbitrarily large finite menus proves the claim.
+\end{proof}
+
+The centered vector flattening with row $x$ and vector cells
+$\mathbb E(v_{\min(A_x,A_y)}-v_1)$ has the same rank as $M$. A scalar
+row relation of the Gram matrix means $\sum_x \alpha_x g(A_x)=0$ in
+$\mathcal H$. Taking all component inner products gives the vector
+row relation, and applying $\ell$ gives the converse. Thus the rank
+formula is independent of the choice of $\ell$ within the fixed vertex
+order.
+
+\begin{corollary}[Size and generic cost]\label{c:generic}
+For a finite menu of $m+q$ reports the least dimension $d$ satisfies
+\[
+ m-1\le d\le m-1+q,\qquad m+q\le m\,2^{d-m+1}.
+\]
+For generic choices of the $q$ reports in $P$, the least dimension is
+$m-1+q$. Here generic means outside a finite union of proper affine
+subsets of $(\operatorname{aff}P)^q$.
+\end{corollary}
+\begin{proof}
+At any one positive-mass seed the $m-1$ threshold columns are
+independent on the vertex coordinates. Begin a column basis with them.
+They give only $m$ possible patterns per row and the remaining bits
+give at most $2^{d-m+1}$. The bottom row vanishes, giving the upper
+rank bound $m+q-1$.
+
+Omit the bottom row. The column spans range over finitely many
+subspaces $W$ spanned by binary columns in $\mathbb R^{m+q-1}$. Each
+projects onto all $m-1$ remaining vertex coordinates. If $W$ is
+proper, choose a nonzero vector $a$ perpendicular to it. Some extra
+report coordinate of $a$ is nonzero by the vertex projection property.
+For every realization, the coordinate vectors of $(x-v_1)_{x\in D}$
+lie in $W$ by taking the weighted means of the threshold columns.
+The relation $\sum_{x\ne v_1}a_x(x-v_1)=0$ is therefore a proper affine
+condition on the $q$ variable reports. This gives the asserted finite
+exceptional set of affine conditions.
+\end{proof}
+
+\begin{corollary}[Subset-sum formula for AND]\label{c:subset}
+For the base report $U(p,q)=pq$ on $[0,1]^2$, the minimum affine
+dimension of each side for a finite menu $D\supseteq\{0,1\}$ equals the
+least number $d$ of nonnegative weights summing to one whose subset
+sums contain $D$. Both sides attain this dimension in the same game.
+\end{corollary}
+\begin{proof}
+This is the meet game with two labels. Under an admissible law of rank
+$r$, the binary pattern columns belong to an $r$-dimensional linear
+space as in Theorem~\ref{t:rank}. The top coordinate equals one for
+every column. Their mean is the list of prescribed reports and lies
+in the convex hull of patterns in an affine space of dimension at
+most $r-1$. Carath\'eodory's theorem gives at most $r$ patterns for this
+mean. Their weights express all target reports as subset sums.
+Conversely, use one seed atom for each weight, and for each prescribed
+report use the indicator of one subset representing it.
+Equation~\eqref{eq:hilbert} then realizes exactly $D$ in dimension at most
+the number of atoms.
+\end{proof}
+
+For example, weights proportional to $1,2,4,\ldots,2^{d-1}$ give exactly
+$2^d$ distinct reports in dimension $d$, the most possible. A menu of
+$q$ interior reports such that those reports together with $1$ are
+linearly independent over $\mathbb Q$ requires dimension $q+1$.
+In any representation by fewer weights the binary pattern matrix with
+those $q+1$ rows has a nontrivial rational left kernel.
+
+\section{Approximate reports for AND}
+
+Both utilities now equal the scalar report. For $\varepsilon,\eta\ge0$
+and compact $D\supseteq\{0,1\}$, let $d_D(\varepsilon,\eta)$ be the least
+dimension bound on both sides of a publicly equivalent implementation
+in which every $p\in D$ has an $\varepsilon$-Nash profile whose report
+is within $\eta$ of $p$. An $\varepsilon$-Nash profile permits unilateral
+gains of at most $\varepsilon$. The dimension bound is infinite if no
+finite value works. This is a coverage requirement. Write $N_D(\delta)$
+for the maximum number of points in $D$ with pairwise distances at least
+$\delta>0$.
+
+\begin{theorem}[Quantitative bounds]\label{t:approx}
+For $s=\delta-2\eta-\varepsilon>4\varepsilon$, every finite affine
+dimension $d$ of a side of a covering implementation satisfies
+\begin{equation}\label{eq:packed}
+ N_D(\delta)\le \left(\frac{2}{1-4\varepsilon/s}\right)^{d}.
+\end{equation}
+For $\eta>0$ the dimension bound
+$\lceil\log_2(1+1/(2\eta))\rceil$ suffices using exact Nash profiles.
+For $\varepsilon>0$ the bound
+$1+\max\{0,\lceil\log_2(1/(4\varepsilon))\rceil\}$ suffices with exact
+reports. In particular for $\tau=\max\{\varepsilon,\eta\}\downarrow0$,
+uniformly in the two tolerances,
+\begin{equation}\label{eq:asymptotic}
+ \log_2(1/\tau)-\log_2\log(1/\tau)-O(1)
+ \le d_{[0,1]}(\varepsilon,\eta)
+ \le \log_2(1/\tau)+O(1).
+\end{equation}
+\end{theorem}
+\begin{proof}[Proof of the lower bound]
+Take a $\delta$-separated list of targets and choose one witness profile
+$(x_i,y_i)$ for each. Simulate these lists with the two anchors. Let
+$A_i,B_i$ be the binary labels, $a_i=\mathbb E A_i$, $b_i=\mathbb E B_i$
+and $r_i=\mathbb E A_iB_i$. The top gains obey
+$0\le a_i-r_i,b_i-r_i\le\varepsilon$. In particular
+$\Pr(A_i\ne B_i)\le2\varepsilon$ and
+$|a_i-a_j|\ge \delta-2\eta-\varepsilon=s$ for $i\ne j$.
+
+Put $S_i=2A_i-1$ and $T_i=2B_i-1$, and use the matrices
+$M_{ij}=\mathbb E S_iT_j$ and $Q_{ij}=\mathbb E S_iS_j$ in this proof.
+The mismatch bound gives $|M_{ij}-Q_{ij}|\le4\varepsilon$ for every
+entry. The rows $z_i$ of $M$ have affine dimension at most that of
+the row strategies, since
+\[
+ M_{ij}=4U(x_i,y_j)-2U(x_i,a^2_\mathrm{top})
+                  -2U(a^1_\mathrm{top},y_j)+1.
+\]
+For indices $i\ne j$, put $t=1-Q_{ij}=2\Pr(A_i\ne A_j)\ge2s$. The
+functional $\phi(z)=z_i-z_j$ takes values $t$ and $-t$ on the respective
+rows $i$ and $j$ of $Q$. Its absolute value on all rows of $Q$ is at
+most $\mathbb E|S_i-S_j|=t$. Thus on $C=\operatorname{conv}\{z_i\}$,
+$\phi$ has width at most $2t+16\varepsilon$, whereas
+$\phi(z_i-z_j)\ge2t-16\varepsilon$. Each pair realizes at least the
+fraction $\beta=(s-4\varepsilon)/(s+4\varepsilon)$ of the width of $C$
+in a linear direction.
+
+The translates $z_i+\beta C$ have disjoint relative interiors. Indeed
+an intersection of two interiors would place $z_i-z_j$ in the relative
+interior of $\beta(C-C)$, where the witnessing functional has absolute
+value strictly below $\beta$ times the width of $C$. The translates
+all lie in $C+\beta C=(1+\beta)C$. Comparing volumes in the common
+affine hull gives $N_D(\delta)\le(1+1/\beta)^{\affdim C}$.
+This proves \eqref{eq:packed} on the row side. Interchanging the sides
+proves it on the column side. For $D=[0,1]$ take
+$\delta=\tau\log(1/\tau)$ and use $N_D(\delta)\ge1/\delta$.
+The logarithm of the base in \eqref{eq:packed} is
+$\log 2+O(1/\log(1/\tau))$, giving the left side of
+\eqref{eq:asymptotic}.
+\end{proof}
+
+\begin{proof}[Proof of the upper bounds]
+For $d$ atoms with weights proportional to $1,2,4,\ldots,2^{d-1}$
+the subset sums fill a grid of mesh $1/(2^d-1)$. Take the nearest grid
+points to $D$, using any fixed choice in a tie. They include the
+endpoints, and the indicator hull realizes precisely those grid points
+as exact Nash reports. Mesh at most $2\eta$ suffices for coverage.
+A finite $\eta$-net $E\subseteq D$ containing the endpoints also gives
+the dimension bound $|E|-1$ using exact Nash profiles, by
+Theorem~\ref{t:rank}.
+
+For coverage with exact reports let $k\ge0$, let $h=2^{-k}$ and use
+the weights $2^{-1},\ldots,2^{-k},h$. The first $k$ weights have subset
+sums $0,h,\ldots,1-h$. For a target $p$ choose such a sum $a$ with
+$0\le p-a\le h$. Use the corresponding indicators on those atoms and
+put $u=\sqrt{(p-a)/h}$ in the last coordinate. Write the resulting
+vector as $f(p)$. Take as generators all such chosen vectors for
+$p\in D$, their limits, and the endpoint vectors. All have diagonal
+report $p\in D$, by continuity and compactness. Their convex hull in
+$\mathbb R^{k+1}$ is compact. Its report is the weighted inner product.
+The proof of public equivalence for \eqref{eq:hilbert} applies since
+all coordinates lie in $[0,1]$ and the endpoint vectors belong to the
+body. At $(f(p),f(p))$ the report is $p$ and the top action gives the
+largest utility of any deviation. Its gain is $h u(1-u)\le h/4$.
+Taking $h\le4\varepsilon$ proves the second dimension bound. Use the
+construction associated to the larger of $\eta$ and $\varepsilon$ to
+obtain the right side of \eqref{eq:asymptotic}.
+\end{proof}
+
+\begin{proposition}[Extra reports at positive regret]\label{p:extra}
+In the exact Nash grid construction of Theorem~\ref{t:approx}, every
+$\varepsilon$-Nash report lies within $\eta+3\varepsilon$ of $D$.
+In its exact-report construction with $h\le4\varepsilon$, every
+$\varepsilon$-Nash report lies within $4\varepsilon$ of $D$.
+Over the entire public class, even $D=\{0,1\}$ cannot have two-sided
+error $o(\varepsilon)$ for the set of all $\varepsilon$-Nash reports.
+\end{proposition}
+\begin{proof}
+Write $\langle\cdot,\cdot\rangle_w$ for the weighted inner product of
+either construction. If $(x,y)$ is an $\varepsilon$-Nash profile, let
+$r=\langle x,y\rangle_w$ and let $A$ be a random generating vector with
+mean $x$. The top deviations give
+$\langle x,1-y\rangle_w,\langle 1-x,y\rangle_w\le\varepsilon$.
+Each generator has $\langle A,1-A\rangle_w\le\gamma$, with
+$\gamma=0$ in the grid and $\gamma=h/4$ for the exact-report
+construction. Since $|A_i-y_i|\le(1-A_i)+(1-y_i)$ and
+$\mathbb E|A_i-x_i|\le2x_i(1-x_i)$ by convexity on $[0,1]$, we have
+\begin{align*}
+ \mathbb E|\langle A,A\rangle_w-r|
+ &\le \mathbb E\langle A,|A-y|\rangle_w
+     + \mathbb E\langle |A-x|,y\rangle_w \\
+ &\le \gamma+\langle x,1-y\rangle_w+2\langle 1-x,y\rangle_w
+ \le\gamma+3\varepsilon.
+\end{align*}
+Some generator meets this bound. Its diagonal report lies within
+$\eta$ of $D$ in the first construction and belongs to $D$ in the
+second.
+
+In every publicly equivalent game the strategies obtained by mixing
+each side's top and bottom anchors with top weight $t$ yield report
+$t^2$. Any unilateral deviation against the opposite mixture earns
+at most $t$, by the anchor table and public simulation. The top anchor
+attains $t$. For $0<\varepsilon<1/4$ let $t$ be the larger root of
+$t(1-t)=\varepsilon$. The profile is $\varepsilon$-Nash and its report
+has distance $(2+o(1))\varepsilon$ from $\{0,1\}$ as
+$\varepsilon\downarrow0$.
+\end{proof}
+
+\paragraph{Attribution.}
+Astra supplied the meet-game prescription by common quantiles. OpenAI
+Codex assisted with the proofs and writing. The public implementation
+question comes from \emph{Hidden recommendations} in this series.
+The volume comparison in the approximate rank argument adapts the
+antipodal-set argument of L.\ Danzer and B.\ Gr\"unbaum,
+\emph{Mathematische Zeitschrift} 79 (1962), 95--99.
+\end{document}

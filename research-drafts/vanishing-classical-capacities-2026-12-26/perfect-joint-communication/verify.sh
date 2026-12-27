@@ -7,7 +7,7 @@ version=$(lean --version)
 echo "$version"
 mkdir -p .build
 export LEAN_PATH="$PWD/.build"
-modules=(Pauli Recovery Incidence Variance Sampling Audit)
+modules=(Pauli Recovery Restoration Incidence Variance Sampling Collision Ports Audit)
 if grep -nE '\b(sorry|admit|axiom|native_decide|unsafe)\b' Lean/*.lean; then
   echo 'Review forbidden proof shortcuts' >&2
   exit 1
@@ -18,6 +18,7 @@ for mod in "${modules[@]}"; do
   stamp=".build/$mod.verified"
   deps=("$src" lean-toolchain verify.sh)
   if [[ "$mod" == Recovery ]]; then deps+=(.build/Pauli.olean); fi
+  if [[ "$mod" == Restoration ]]; then deps+=(.build/Recovery.olean .build/Pauli.olean); fi
   if [[ "$mod" == Audit ]]; then
     for old in "${modules[@]}"; do
       if [[ "$old" != Audit ]]; then deps+=(".build/$old.olean"); fi
@@ -39,4 +40,8 @@ for mod in "${modules[@]}"; do
   fi
 done
 if grep -Eq 'sorryAx|ofReduceBool|ofReduceNat' .build/Audit.log; then exit 1; fi
+diff -u AXIOMS.txt .build/Audit.log
+if [[ "${FRESH:-0}" == 1 ]]; then
+  leanchecker --verbose --fresh Audit
+fi
 echo 'Verified the listed Lean modules.'

@@ -1,0 +1,755 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.94in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,allcolors=blue!55!black]{hyperref}
+\hypersetup{pdftitle={The inverse problem for entire equilibrium sets},pdfauthor={Jason Gray and Nick Etz}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\N}{\mathbb N}
+\newcommand{\A}{\mathcal A}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\U}{\mathcal U}
+\newcommand{\NE}{\operatorname{NE}}
+\newcommand{\CCE}{\operatorname{CCE}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\aff}{\operatorname{aff}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Reg}{\operatorname{Reg}}
+\newcommand{\eps}{\varepsilon}
+\setlength{\emergencystretch}{2em}
+\title{The inverse problem for entire equilibrium sets}
+\author{Jason Gray and Nick Etz}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Suppose an observer knows the best price of every finite table
+of payoffs obtained by reusing each player's choices. We characterize
+the equilibrium reports that can occur together in one compact game
+with those prices. A joint law must pass tests against constants
+and against every other recommendation. Compactness is exactly
+a uniform packing condition on finite tests. The affine dimensions
+required beyond the least game are ranks of explicit matrices of
+payoff differences. We also characterize which sets are the
+\emph{entire} Nash report set, including the exclusion of all other
+reports, by finite tests on the observed public sets with common
+numerical bounds across precisions. The same method recovers the
+possible collections of unilateral menus, hence all utilities and
+all regret thresholds at once. For one binary coordination game
+there are finite menus where excluding unwanted reports raises
+the dimension from logarithmic to linear in the number of unit
+reports. Every compact game admits a single
+compact extension displaying all coarse correlated reports with
+arbitrarily prescribed positive regret tolerance. At zero tolerance
+this holds whenever those reports form a polytope and fails in general.
+\end{abstract}
+
+\section{What the observer knows}
+There are $n\ge1$ independent strategic players. A game has nonempty
+compact convex strategy bodies in Hausdorff locally convex spaces
+and a jointly continuous, separately affine report in $\R^q$.
+The report may include the entire outcome law. Its norm is fixed.
+A utility $u_i$ is a linear functional of the report, which also
+allows affine utilities after dropping a constant. We normalize
+$\|u_i\|_*\le1$ when quoting error bounds.
+
+In a test of shape $\mathbf m=(m_i)$ each player lists $m_i$ strategies.
+The raw array gives the report for each tuple of entries. The
+same entry must be used in all cells carrying its index. Write
+$\A_{\mathbf m}$ for the raw set and $\C_{\mathbf m}$ for its convex
+hull, the public set. Maximizing every signed linear price over raw
+arrays determines the public set by separation. All sets at each
+shape are compact. Games with the same public sets at all shapes
+are called implementations of the data. We assume the data have
+at least one implementation. The players do not get a public signal
+when choosing an equilibrium strategy.
+
+For an implementation $H=(L_i,U)$ put
+\[
+ B_i(z)=\{U(a_i,z_{-i}):a_i\in L_i\},\qquad
+ \Reg_u(z)=\max_i\big\{\max_{w\in B_i(z)} u_i(w)-u_i(U(z))\big\}.
+\]
+Thus $\NE_u(H)$ denotes the \emph{reports} at profiles of zero regret
+\cite{nash}. We ask both whether prescribed reports occur and whether
+they exhaust this set. These are different inverse problems, as the
+next example illustrates.
+
+\begin{example}[A third report forced by two others]\label{ex:forced}
+Take the two-player game on $[-1,1]$ with report $(x,y,xy)$ and both
+players maximizing its last coordinate. It is the least game described
+below, by the segment case of \cite[Corollary 3.6]{recovery}.
+In any implementation two reports $(a,a,1),(b,b,1)$ force a Nash report
+\[
+ \left((a+b)/2,(a+b)/2,c\right),\qquad
+ c\le1-|a-b|/2.
+\]
+Indeed the two-by-two table on the corresponding profiles is public
+in the segment game. In a simulation every diagonal product is one
+almost surely. This gives common signs $S,T$ at the two profiles,
+with means $a,b$. Mix the two actions independently with equal
+weights on both sides. The conditional mean sign is
+$Z=(S+T)/2$, so the third coordinate is
+$c=\E Z^2=\Pr(S=T)$. A unilateral deviation can give at most
+$\E|Z|=c$ because $Z\in\{-1,0,1\}$. To see this for any extra action,
+simulate the extended table. The value of $c$ stays fixed by the
+original entries. Finally $|a-b|\le2\Pr(S\ne T)$.
+With $b=1$ or $-1$ the bound is an equality. The two endpoint
+reports always occur. Thus adjoining a single interior unit report
+to the original Nash reports forces two further ones.
+\end{example}
+
+\paragraph{Two inputs from the inverse theory of arrays.}
+Identify strategies having identical reports against every opponent
+profile. In the reduced game the distance
+\[
+ d_{H,i}(z_i,z_i')=\max_{z_{-i}}\|U(z_i,z_{-i})-U(z_i',z_{-i})\|
+\]
+induces the compact topology, by the uniform continuity of the
+payoff signatures and compactness. Reduction preserves all the
+objects here, including the menus. Changing every action changes
+the report by at most the sum of the payoff distances.
+
+There is a unique least reduced game $G=(K_i,F)$ up to product
+affine isomorphism \cite[Theorem 3.3 and Corollary 3.4]{recovery}.
+Its raw arrays are determined by the public data. They are the
+closures of independent stochastic interpolations of single extreme
+public arrays over all finite shapes. In particular $G$ can be used
+in a criterion depending only on the observations. The finite tests
+in Section~\ref{s:entire} work directly with the public data.
+
+Normalized simulation \cite[Theorem 1]{hidden} supplies, in any
+implementation $H$, a law on the product of map spaces with
+pointwise evaluations such that
+\begin{equation}\label{eq:sim}
+ U(z)=\E F(h_1(z_1),\ldots,h_n(z_n)).
+\end{equation}
+For each side there is a closed convex subset $M_i\subseteq L_i$
+on which every sampled map can be taken to be the same continuous
+affine surjection $\pi_i:M_i\to K_i$. If $H$ is reduced, this
+surjection is injective too. Indeed equal deterministic images give
+equal reports against \emph{all} opponents by \eqref{eq:sim}. We call
+these actions the constants. We will only evaluate the sampled maps
+at fixed arguments.
+
+In particular the intersection of all $\NE_u(H)$ is $\NE_u(G)$ and
+the union is $\CCE_u(G)$ \cite[Theorem 2]{hidden}. The latter consists
+of the reports $\E F(X)$ of laws on $\prod_i K_i$ satisfying
+\begin{equation}\label{eq:cce}
+ \E u_i(F(a_i,X_{-i}))\le \E u_i(F(X))\qquad(a_i\in K_i).
+\end{equation}
+These are the coarse correlated inequalities of the commitment
+model \cite{mv}. A choice is made before the advice is revealed.
+Our question concerns the many recommendations that can coexist
+in one implementation.
+
+\section{The joint test and its dimension}\label{s:joint}
+Let $\Lambda$ index demands. At $\lambda$ ask for a report in a closed
+set $W_\lambda$, with player $i$ using utility $u_i^\lambda$ and
+having gain from deviation at most $\eps_i^\lambda\ge0$.
+No regularity of these data in the label is required. To include
+a prescribed set $E$ of Nash reports use one demand with
+$W_w=\{w\}$ for each $w\in E$, fixed utilities and zero tolerances.
+
+Choose a joint law of recommendations
+$X_i^\lambda\in K_i$ for every player and label. This means a Radon
+probability on the compact product, with all coordinates on the
+same space. Let $I_i=K_i\sqcup\Lambda$ be the action names for
+side $i$ and use $X_i^a=a$ for constants $a\in K_i$. Form the table
+\begin{equation}\label{eq:T}
+ T(a)=\E F(X_1^{a_1},\ldots,X_n^{a_n}),\qquad a\in\prod_i I_i .
+\end{equation}
+Use $\lambda^n$ for the profile with every name $\lambda$. The
+tests on this table are
+\begin{align}
+ T(\lambda^n)&\in W_\lambda,\label{eq:report}\\
+ u_i^\lambda(T(a_i,\lambda_{-i}))&\le
+ u_i^\lambda(T(\lambda^n))+\eps_i^\lambda
+ &&(a_i\in K_i\sqcup\Lambda).\label{eq:switch}
+\end{align}
+The second line includes switches to any other label.
+For size and compactness retain the full signature
+$s_i(a)=T(a,\cdot)$ on $\prod_{j\ne i}I_j$, with the supremum norm
+over opponents. Put $\bar x_i^\lambda=\E X_i^\lambda$ and
+\begin{equation}\label{eq:res}
+ R_i(\lambda,\cdot)=s_i(\lambda)-s_i(\bar x_i^\lambda).
+\end{equation}
+The rank of a vector-valued matrix is the dimension of its row
+span, taking each coordinate of the vector as a separate column.
+A finite bound on the rank holds if it holds on all
+finite submatrices. Barycenters exist by compact convexity.
+
+\begin{theorem}[Simultaneous implementation]\label{t:joint}
+One compact implementation meets all demands if and only if a
+joint law passes \eqref{eq:report}--\eqref{eq:switch} and, for each
+$i$, the family $s_i(\Lambda)$ is totally bounded in the supremum norm.
+If $d_i=\dim\aff K_i$ is finite and an upper bound $d_i+b_i$ on
+side $i$ is required, add exactly the condition
+\[
+                         \rank R_i\le b_i .
+\]
+On a side with such a bound the total boundedness test is automatic.
+For a fixed law the implementation constructed in the proof has
+dimension $d_i+\rank R_i$ on every finite-rank side with $d_i<\infty$.
+Thus the joint rank conditions retain the tradeoffs between players.
+\end{theorem}
+\begin{proof}
+Choose witnessing profiles $z^\lambda$ in an implementation and
+use $X_i^\lambda=h_i(z_i^\lambda)$ in \eqref{eq:sim}. For each
+constant use a lift through $M_i$. Every mixed tuple of names
+now gives the report of the corresponding tuple of actions in $H$.
+The tests follow by actual deviations. Restricting signatures to
+these opponents contracts payoff distances. This gives total
+boundedness and bounds the affine dimension of the signature set by
+that of the original side.
+
+On constants the signature map is affine and isometric in the
+payoff metric of $G$. Indeed constant opponents suffice to give
+the lower bound and taking expectations gives the reverse bound.
+Every row \eqref{eq:res} vanishes on all-constant opponents by
+separate affinity. The linear span of differences of constant rows
+restricts injectively to those opponents, by the same expectation
+identity for linear combinations. The span of all row differences
+is therefore the direct sum of the constant difference space and
+the span of the rows in \eqref{eq:res}. This proves the rank bound.
+Bounded sets in finite-dimensional spaces are totally bounded.
+
+Conversely let $P_i$ be the metric completion of the names after
+identification at zero signature distance. The constants have
+compact image, so the hypothesis makes each $P_i$ compact.
+Changing one name changes the report by at most its signature
+distance. Consequently $T$ extends continuously to $\prod_i P_i$.
+Play independently chosen probability measures on these compact
+metric spaces and integrate the extended table. This is a compact
+convex game with jointly continuous separately affine report.
+Joint continuity follows, for instance, by uniform approximation
+of the continuous table by sums of products of continuous functions.
+
+Every finite grid of names gives a public array in $G$ by
+\eqref{eq:T}. The assertion passes to completions by closedness,
+and to independent mixtures by expanding finite mixtures, then
+using density. Conversely constants realize every raw array of
+$G$. Hence the new game has exactly the same public prices.
+Each demand holds at its diagonal profile. The inequalities
+against names pass to limits and mixtures and thus test every
+deviation. On reduction the action body is the closed convex
+hull of the signatures. Equality on the dense named opponents
+is equivalent to equality against all mixtures. The direct sum
+already proved gives the claimed dimensions.
+\end{proof}
+
+\begin{corollary}[Finite submenus]\label{c:finite}
+For each side $i$ allow an integer bound $p_i(j)$ at each
+$j\ge1$. For every finite subset of labels ask for a law solving
+the joint test restricted to those labels, including any rank
+bounds. In the restricted table require at most $p_i(j)$ labels
+on side $i$ at mutual signature distances strictly greater than
+$2^{-j}$, for all $j$ up to the size of the subset.
+An implementation exists if and only if some common bounds work
+for all finite subsets. If every dimension has a finite bound,
+the packing tests may be omitted.
+\end{corollary}
+\begin{proof}
+Necessity follows by compactness in the implementing game.
+For sufficiency take the compact space of Radon laws on the full
+product of recommendations, in the weak star topology.
+Every finite test gives a closed condition. Evaluation at fixed
+names is continuous in the law. For residuals the barycenter also
+varies continuously and uniform continuity controls the change
+in the integrand. Rank bounds express the vanishing of minors.
+The forbidden strict packing is open, since finitely many opponent
+tuples witness it. Tests on a larger label set imply every test on
+a smaller one, and a law on finitely many labels extends by using
+arbitrary constants elsewhere. Compactness supplies a common law.
+If a packing in the full signatures exceeded the bound, include
+the labels witnessing the distances as well as the separated
+labels in a finite test. If the entire label set is finite,
+total boundedness holds anyway. Now apply Theorem~\ref{t:joint}.
+\end{proof}
+
+\begin{corollary}[Finite calculation]\label{c:decision}
+For a rational polytope least game with rational report table,
+a finite list of demands with rational utilities, tolerances
+and rational semialgebraic report constraints admits a decision
+procedure for every tuple of dimension bounds. In particular
+all the minimal attainable dimension tuples can be found.
+\end{corollary}
+\begin{proof}
+Each recommendation can be replaced by a lottery over vertices,
+sampled once per player and name. To do this without selection
+issues, retain the finitely many table entries with all constants
+restricted to vertices. The law produces a mean in the convex
+hull of a compact finite-dimensional image, hence a finite
+combination. Expand each term in vertices independently per name.
+This keeps the indicated entries, the barycenter of each recommendation
+if included as an additional coordinate, and by affinity the full
+table. Thus the unknowns are probabilities on the finite set of
+vertex assignments. Constant deviations and all constant arguments
+of the rank test need only be read at vertices, by affinity.
+The entries, barycenters and minors are polynomials in the unknowns.
+Real quantifier elimination decides feasibility. Each residual has
+at most $|\Lambda|$ rows, so a finite search suffices for all minimal
+tuples. Every law gives a polytope implementation in this case.
+\end{proof}
+
+For a polytope base supplied before reduction one can first use
+finite vertex deletion \cite[Theorem 3.5]{recovery}. In particular
+the switch inequalities without rank bounds and with polyhedral
+report requirements use only linear programming on the assignment
+probabilities. The number of assignments can be large.
+
+\subsection{More than one information set}
+The joint test also works for lists of decisions at which one
+action is reused. Give player $i$ an arbitrary set $J_i$ of names,
+in place of its copy of $\Lambda$. Prescribe closed conditions on
+finitely many entries of $T$ at a time. At a name $b\in J_i$
+one can impose any number of inequalities
+\[
+ \sum_{v\in V}\ell_v\big(T(a_i,v)-T(b,v)\big)\le \eps
+       \qquad (a_i\in K_i\sqcup J_i),
+\]
+where $V$ is a finite list of opponent tuples of decision names
+and the $\ell_v$ are linear. Here all occurrences of the substitute
+use the very same action. The proof of Theorem~\ref{t:joint} applies
+verbatim, since each deviation inequality is affine in the single
+replacement. For finite consistency, index tests by finite lists
+of requirements and finite sets of names containing their arguments.
+Allow arbitrarily many packing scales even for a fixed list of
+requirements. The proof of Corollary~\ref{c:finite} then applies.
+
+For example, for a finite Bayesian game use one name per private
+type per player. The $\ell_v$ are the conditional probabilities of
+opponent types times the utilities in that state, summed over any
+additional state uncertainty. The test characterizes all tables
+of conditional reports that occur at Bayes--Nash equilibrium of
+some implementation when the same action body is available at
+every type. Each type can use any other type's recommendation,
+as well as any fixed action. No player receives the random seed
+of \eqref{eq:T}. The test allows several such games to use the
+same underlying implementation.
+
+\section{Which sets are the entire answer?}\label{s:entire}
+An equilibrium constructed at each desired report leaves the
+equilibria at mixtures to be checked. We give a criterion involving
+one finite array at a time. It uses only the observed public sets,
+ordinary finite games, and numerical bounds with specified quantifiers.
+No least-game reconstruction is needed.
+
+For a finite table $T$ use its independent mixed extension.
+A name on side $i$ now means a pure index on that side. Distances
+between two pure names are the maximum report differences on pure
+opponent tuples. Write $\rho_i(T)$ for the rank of the matrix
+whose rows are the signatures of the names minus the first such
+signature. By affine interpolation it is the reduced affine
+dimension of side $i$. Write $[k]=(k,\ldots,k)$ for a balanced
+shape. Use maximum norms on arrays and Hausdorff distance $d_H$
+on nonempty compact sets.
+
+Fix positive integers $b_i(j)$ nondecreasing in $j\ge1$.
+At level $k$ consider a table $T$ satisfying
+\begin{align}
+ &T\in\C_{\mathbf b(k)},\qquad
+ d_H(\C_{[k]}(T),\C_{[k]})\le n2^{-k},\label{eq:public}\\
+ &\text{the first $b_i(j)$ names are a $2^{-j}$-net of all
+ names on side $i$}\quad (j\le k).\label{eq:nets}
+\end{align}
+Net distances are computed in the full level-$k$ table.
+If a finite dimension bound $D_i$ is desired, impose
+$\rho_i(T)\le D_i$ as well. The game on the left of the Hausdorff
+comparison is a finite mixed game formed from $T$. Its public sets
+are convex hulls of the pullbacks of $T$ by pure index assignments.
+The inclusion into the observed public sets is automatic at every
+shape, since $T$ itself is public and the same random table may be
+used for all entries of a pullback.
+
+\begin{theorem}[Exact Nash set from finite tests]\label{t:exact}
+Fix a nonempty compact $E\subseteq\R^q$ and utilities $u$. Then
+$E=\NE_u(H)$ for some compact implementation, subject to any
+specified dimension bounds, exactly under the following condition.
+There are common sequences $b_i(j)$ as above and positive rational
+numbers $a_j$ such that at every level $k$ one can pass
+\eqref{eq:public}--\eqref{eq:nets}, the specified rank tests, and
+both requirements below. Let $T(x)$ denote the mixed report.
+\begin{enumerate}
+\item For each $w\in E$ some independent mixed profile $x$ satisfies
+\[
+ \|T(x)-w\|\le n2^{-k},\qquad
+ \Reg_{u,T}(x)\le 2n2^{-k}.
+\]
+\item For every $j\le k$ and every independent mixed profile $x$,
+\[
+ \dist(T(x),E)>2^{-j}\quad\Longrightarrow\quad
+ \Reg_{u,T}(x)\ge a_j-2^{-k}.
+\]
+\end{enumerate}
+The tables at different levels may be chosen independently.
+On any side with a given dimension bound the sequence $b_i$ can
+be fixed in advance from that bound and the diameter of $\C_{[1]}$.
+\end{theorem}
+
+These conditions quantify over no unknown strategy bodies. At one
+level the variables are a single finite public array and finite
+probability vectors. The sets $\C_{\mathbf b(k)},\C_{[k]}$ and $E$
+are data. For rational semialgebraic data and a semialgebraic norm
+each level is a real quantifier test with the corresponding parameters.
+The positive sequence measures how far one must be from
+optimality at reports outside prescribed neighborhoods of $E$.
+There is no claim of a stopping rule after a fixed number of levels.
+
+\begin{proof}
+First take an implementation and use finite $2^{-j}$-nets in each
+reduced body, concatenating each new net after the preceding ones.
+At level $k$ use the prefix through $k$. This gives
+\eqref{eq:public}--\eqref{eq:nets} by rounding every strategy once
+to a net point. The error bound holds simultaneously at all shapes.
+The rank bound follows by restriction. A reduced body of affine
+dimension at most $D$ and diameter at most $L$ has a $\delta$-net
+of at most $\lceil(1+2L/\delta)^D\rceil$ points. Use a maximal
+separated family and compare volumes of disjoint balls of radius
+$\delta/2$ in the affine span with the induced signature norm.
+Take $L=\operatorname{diam}\C_{[1]}$ and sum these bounds over
+prefixes, padding with repetitions as needed.
+
+Rounding a Nash profile changes its report by at most $n2^{-k}$
+and any deviation value by at most $(n-1)2^{-k}$ if the deviating
+action is kept fixed. This proves the first requirement. On the
+compact set of profiles at report distance at least $2^{-j}$ from
+$E$ the continuous regret has strictly positive minimum, if the
+set is nonempty. Take any positive rational $a_j$ below this
+minimum, arbitrary if empty. A mixed profile of the table gives
+a profile in the original game by barycenters. Rounding the
+best deviating action costs at most $2^{-k}$. This proves the
+second requirement.
+
+For the converse take one table at each level. The entries
+all lie in $\C_{[1]}$. Pass to a diagonal subsequence on which
+every fixed prefix converges. This gives a table $T_\infty$
+on the increasing union of index sets. Its first $b_i(j)$
+indices are a $2^{-j}$-net for all pure indices in full
+signature distance. Indeed for a fixed index choose a covering
+index repeated along an infinite subsequence. Compare entries
+at every fixed opponent tuple along that same subsequence.
+Rank bounds pass to the limit by minors. Complete these index
+sets in signature distance and take the independent mixed game
+on their compact completions as in Theorem~\ref{t:joint}. Call it
+$H$. Its reduced bodies have the required dimension bounds by
+closed convex interpolation of the signatures.
+
+Here is a useful precise convergence statement. Between two games
+a correspondence on side $i$ is a relation projecting onto both
+action sets. Its product with the other relations has error at
+most $\delta$ if related profiles always have reports within
+$\delta$. Each level-$k$ game, for $k\ge j$, and the limiting game
+both admit such relations to their respective level-$j$ prefixes
+with error $\le n2^{-j}$. Relate measures coupled through names at
+distance at most $2^{-j}$. To round an action to a prefix use a
+nearest prefix name, breaking ties by index to give a Borel map.
+In the reverse direction keep each prefix name itself. Independent
+couplings prove the bound. For the two prefixes use identical
+probability weights, at cost at most their largest entry difference.
+Composing the three relations, first choosing $j$ large and then
+$k$ far along the subsequence, gives correspondences to $H$
+with errors tending to zero.
+
+Correspondences of error $\delta$ give public Hausdorff error
+at most $\delta$ at every shape by matching the lists, and
+match each unilateral menu within $\delta$ in Hausdorff distance
+by using both projections. In particular the regrets differ by
+at most $2\delta$. The balanced observation in \eqref{eq:public}
+controls all smaller shapes by projection, so $H$ implements
+the given public data. For each $w\in E$, transfer the profiles
+in the first requirement and pass to a limit in $H$. The result
+is a Nash profile reporting $w$. If a Nash profile in $H$ had
+report outside $E$, fix $j$ with $2^{-j}$ strictly less than its
+distance from $E$. Related profiles in the finite games would
+have vanishing regret and eventually regret at least $a_j-2^{-k}$,
+a contradiction.
+\end{proof}
+
+\begin{corollary}[All deviation menus]\label{c:menus}
+For nonempty coalitions $J\subseteq\{1,\ldots,n\}$ define
+\[
+ B_J(z)=\{U(a_J,z_{-J}):a_i\in L_i,\ i\in J\},\qquad
+ \D(H)=\{(U(z),(B_J(z))_J):z\in\textstyle\prod_i L_i\}.
+\]
+A coalition can replace all its actions independently. Its menu
+need not be convex. Equip each menu space with the Hausdorff metric,
+and the product with the maximum metric. A compact nonempty family
+$D$ is exactly $\D(H)$ in this public class if and only if the same
+level tests \eqref{eq:public}--\eqref{eq:nets} and any prescribed
+rank bounds hold with
+\[
+                         d_H(\D(T),D)\le n2^{-k}
+\]
+in place of the two Nash requirements. The assertion holds with
+any chosen subcollection of the coalitions.
+\end{corollary}
+\begin{proof}
+The correspondence argument matches every profile together with
+all these menus within its report error, since it allows replacing
+an arbitrary set of coordinates. Apply it first to nets of $H$,
+then to a convergent subsequence of finite tables as in the theorem.
+\end{proof}
+
+The menus determine the Nash reports for every choice of utilities
+and individual regret thresholds. They also determine whether any
+coalition can make all its members strictly better off at the same
+profile. To allow joint lotteries for a coalition, take the convex
+hull of its menu. If a before-and-after comparison involves
+\emph{several} utility tests on the very same deviation, retain
+the vector menu until making all comparisons.
+
+One can likewise prescribe a whole list of exact Nash report sets
+$E_\gamma$ at utilities $u^\gamma$. Use a separate sequence
+$a_{\gamma,j}$ for each and test any finite sublist at each
+level, with common $b_i$ and common dimension bounds. The proof
+uses the same compactness argument. More explicitly, order the
+pairs (finite sublist, level) by inclusion and increasing level.
+Choose a table for each pair and pass to a convergent subnet on
+fixed prefixes in the compact product of entry spaces, filling
+unused entries arbitrarily. Each comparison at a fixed utility
+eventually applies, and every net and correspondence estimate above
+is unchanged. The same argument handles exact sets of profiles'
+reports at given regret thresholds by replacing the scalar regret
+with $\max_i(\mathrm{gain}_i-\eps_i)_+$.
+
+\section{When all coarse reports fit together}\label{s:compact}
+We start with an invariance that helps distinguish the questions.
+For every implementation $H$,
+\begin{equation}\label{eq:invariance}
+                        \CCE_u(H)=\CCE_u(G).
+\end{equation}
+Indeed, first reduce $H$. Passing to the quotient pushes forward
+laws and tests every quotient deviation. Conversely any law on
+the quotient lifts to a Radon law by lifting finite laws and
+then using compactness of the law space. Deviations agree after
+projection. Thus a law on $G$ can be played on the constant copy
+in reduced $H$, where every unilateral deviation is equivalent
+to a constant by the one-slot assertion of \cite[Theorem 1]{hidden}.
+For the reverse direction approximate a coarse law on reduced $H$
+weakly by finite laws. Its payoffs and the expected payoffs from
+all fixed deviations converge uniformly in the deviations, since
+their continuous payoff functions form a compact family in the
+uniform norm. For each finite law first sample the profile, then
+simulate by \eqref{eq:sim}. This gives a law on $G$ preserving the
+mean and every deviation to a constant. Pass to a limit on $G$
+to get \eqref{eq:cce}. Finite approximation avoids any assumption
+of jointly measurable evaluation of the random maps.
+
+\begin{theorem}[Simultaneous coverage]\label{t:all}
+For every $\eps>0$ there is a single compact implementation in
+which every member of $\CCE_u(G)$ is the \emph{exact report}
+of an $\eps$-Nash profile. If $\CCE_u(G)$ is a polytope there is
+a single compact implementation with
+$\NE_u(H)=\CCE_u(G)$. In particular the second assertion holds
+for every polytope game.
+\end{theorem}
+\begin{proof}
+For the first assertion we need a common source of randomness.
+Let $P=\prod_i K_i$ with its maximum payoff metric. All probability
+laws $\mu$ on $P$ can be represented as random variables
+$Y_\mu$ on the unit interval so that the family of variables is
+totally bounded in expected distance. To see this, fix nested
+finite Borel partitions with diameters tending uniformly to zero
+and consistent order, the children of each cell consecutive.
+At each level divide the unit interval into consecutive intervals
+of the cell masses, and use a representative of each nonempty
+cell. Outside the countably many endpoints for the particular law,
+these functions converge by nesting and compactness. The limit
+has law $\mu$ by testing continuous functions. The approximations
+are uniform in expected distance over all laws. At any fixed level
+the functions are totally bounded, since their finite list of
+breakpoints can be rounded to a fine finite grid in the unit
+interval.
+
+Choose a coarse law for each required report. Partition the chosen
+variables into finitely many classes with expected-distance diameters
+at most $\eps$. Within each class sample using the same uniform
+variable. Use independent uniform variables for different classes.
+This gives a joint law as in Theorem~\ref{t:joint}. For uncountable
+families one can take the consistent finite laws and use compactness
+of Radon laws on the product. A constant deviation or a switch to a
+different class gives no improvement, the latter by independence
+and \eqref{eq:cce}. Within the class any switch changes the expected
+utility by at most $\eps$. The same estimate with expected distance
+in place of $\eps$ bounds the signature distance against every
+opponent tuple of names. Each of the finitely many classes remains
+totally bounded. The joint test proves the assertion.
+
+For the second assertion draw independent coarse recommendations
+for the finitely many vertices of the coarse report polytope.
+For each coefficient vector in the simplex of convex combinations,
+use a common uniform variable, independent of all these draws, to
+select a vertex by its consecutive intervals of the specified
+lengths. All players at that label take their own component from
+that vertex draw. Conditional on the uniform variable, a switched
+label either takes the same recommendation or an independent one.
+Thus every switch is unprofitable. The recommendation variables
+depend continuously in expected distance on the coefficients,
+because the probability of a changed vertex is bounded by the
+sum of changes in the cumulative weights in absolute value.
+This gives the total boundedness required by Theorem~\ref{t:joint}.
+The reverse Nash inclusion holds for every implementation. For a
+polytope game one can represent coarse laws by distributions on
+vertex profiles. For a finite law expand each sampled action
+independently into vertices, preserving the report and fixed
+deviations. Pass to the limit for a general law as above. The
+inequalities need only be tested on the finitely many vertices,
+so the reports form a polytope.
+\end{proof}
+
+No compact implementation can display all coarse reports at zero
+regret in the curved game of \cite[Theorem 3]{hidden}. The sharp
+approximate dimension there is obtained in \cite{scale}. Thus
+positive regret, however small, changes the qualitative answer.
+Even for finite base games the exact compact implementation of
+Theorem~\ref{t:all} may require infinite dimension. For example,
+take both players maximizing $xy$ on $[0,1]^2$. Every $p\in[0,1]$
+is a coarse report by a shared bit of mean $p$. In an implementation
+displaying such a report at Nash equilibrium, comparison with the
+constant $1$ on both sides and \eqref{eq:sim} force the simulated
+actions to be a common bit almost surely. For finitely many distinct
+reports the cross table is their bit Gram matrix. In dimension $d$
+its rank is at most $d+1$ by affinity. A subspace of dimension $r$
+spanned by bits contains at most $2^r$ bits up to null sets. Indeed
+take a basis, partition into its finitely many value patterns of
+positive probability, and choose $r$ coordinate evaluations on
+these patterns giving an injective map on the span. This rules
+out a fixed finite dimension for the whole interval.
+
+
+\section{The dimension price of excluding equilibria}\label{s:gap}
+
+Return to Example~\ref{ex:forced}, where the report is $(x,y,xy)$
+and both players maximize $xy$. Let $A\subseteq[0,1]$ be compact
+with $0,1\in A$. Define
+\[
+ E(A)=\{(p+q-1,p+q-1,1-|p-q|):p,q\in A\}.
+\]
+We call $A$ a Sidon set if equality of two pair sums forces equality
+of the two unordered pairs, including repetitions.
+
+\begin{theorem}[Inclusion can be exponentially cheaper]\label{t:gap}
+Every $E(A)$ is an exact Nash report set in this one public class.
+For a finite Sidon set $A$ of size $m$, the minimum affine dimension
+on each side for realizing exactly $E(A)$ is $m-1$.
+There are rational Sidon sets of every size $m\ge2$ for which
+realizing \emph{all} members of $E(A)$ while allowing additional Nash
+reports costs only $\Theta(\log m)$ on each side.
+\end{theorem}
+\begin{proof}
+On the unit interval with uniform measure let
+$S_p=2{\bf1}_{[0,p]}-1$. Use on both sides the closed convex hull
+$K$ of these functions for $p\in A$ in real $L^2$. The functions
+depend continuously in $L^2$ on $p$. The hull is compact, since
+convex combinations of any finite net give a totally bounded
+approximation, and the space is complete. Give the report
+\[
+                    (\E X,\E Y,\langle X,Y\rangle).
+\]
+This retains all constants in $[-1,1]$. Evaluating any finite lists
+on a common uniform variable simulates their table publicly.
+Every member of $K$ is the barycenter of a law on $A$ pushed
+through $p\mapsto S_p$, by compactness of the space of laws and
+continuity of the barycenter map on this compact image.
+
+At equilibrium each side can copy the other, so
+$2\langle X,Y\rangle\ge\|X\|_2^2+\|Y\|_2^2$ and $X=Y$.
+For $X=\int S_p\,d\mu(p)$, choose a median of $\mu$ in its support.
+The sign at the median agrees with the sign of $X$ wherever $X$
+is nonzero, up to a null set. Thus self-optimality gives
+$\E X^2=\E|X|$ and $X\in\{-1,0,1\}$ almost everywhere. If $p,q$
+are the minimum and maximum of the support of $\mu$, then
+$X=1$ below $p$, $X=-1$ above $q$, and $-1<X<1$ between them.
+It follows that $X=(S_p+S_q)/2$ almost everywhere. Conversely
+such an $X$ maximizes pointwise against itself. This proves
+exactness. For finite $A$ the body spans the functions constant
+on the $m-1$ successive intervals, by taking differences of signs,
+and contains zero.
+
+Now take any implementation realizing the unit reports
+$(2p-1,2p-1,1)$ for $p\in A$ finite. In a simulation of their cross
+table they give common signs $B_p$ with $\Pr(B_p=1)=p$. In particular
+the endpoint signs are opposite constants. For each pair the
+equal mixtures on both sides force the Nash report
+\[
+             (p+q-1,p+q-1,\Pr(B_p=B_q))
+\]
+by Example~\ref{ex:forced}. If $A$ is Sidon and no report outside
+$E(A)$ is allowed, necessarily
+$\Pr(B_p\ne B_q)=|p-q|$. Hence the events $\{B_p=1\}$ are nested
+up to null sets. Their successive increments have strictly
+positive probability, so the sign Gram matrix has rank $m-1$.
+The matrix consists of actual third-coordinate payoffs.
+Its row hull contains zero by the two endpoint rows, and likewise
+for columns. Its rank thus bounds both affine dimensions below.
+Even without nesting, rank $r$ implies $m\le2^r$ by the
+finite-pattern argument at the end of Section~\ref{s:compact}.
+
+For cheap inclusion take $N=2(2^k-1)$ with $k=O(\log m)$ large
+enough that $N>4m^3$. Starting with $0,N$, extend greedily to
+$m$ integers in $[0,N]$ with distinct unordered pair sums.
+At each step avoid the old elements, all $a+b-c$ and all
+$(a+b)/2$ for old $a,b,c$. This rules out every new collision
+and leaves an integer available. Divide by $N$ to obtain $A$.
+
+Use $2k$ atoms with two of each weight $2^j/N$ for $0\le j<k$.
+Every decomposition of $N$ into three nonnegative integer counts
+can be allocated among these atoms in units of $1/N$. Indeed
+there are either two odd counts or none. Give one unit to each
+odd count, or two to a count at least two if all are even.
+Halve the remaining counts and repeat. For any $p\le q$ in $A$,
+apply this to $Np,N(q-p),N(1-q)$ to obtain nested events with
+masses $p,q$. These events may be chosen separately for each
+pair. On both sides allow all functions on the atoms with values
+in $[-1,1]$ and use the same expectation and inner product report.
+Public equivalence follows as before. The midpoint of the two
+signs is pointwise optimal against itself and gives the desired
+report. All pairs fit in the one game. Its dimension is $2k$.
+\end{proof}
+
+For $A=\{0,p,1\}$ with $0<p<1$, the construction realizes precisely
+the three base reports, the new unit report and the two additional
+reports forced with the endpoints. This also applies at $p=1/2$
+where the Sidon hypothesis fails. The distinction in the theorem
+is between two requirements on the \emph{same} finite target set
+in the \emph{same} public class.
+
+\paragraph{Scope.}
+The finite criteria separate inclusion, exactness and preservation
+of the whole deviation experiment. The dimension formula in
+Theorem~\ref{t:joint} concerns inclusion. For exactness deleting
+an action can create new equilibria. Theorem~\ref{t:exact} therefore
+tests every independent mixture and retains the exclusion estimates.
+It does not give a uniform finite bound on the number of levels.
+The checks in \path{equilibrium_inverse_check.py} examine finite
+examples of the ranks, the forced additional reports, and the
+simultaneous coarse construction. OpenAI Codex assisted with the
+mathematics, writing and checks.
+
+\begin{thebibliography}{9}
+\bibitem{recovery} J. Gray and N. Etz,
+\href{strategic-recovery.pdf}{\emph{Recovering an affine game from
+payoff arrays}}, 27 December 2026.
+\bibitem{hidden} J. Gray and N. Etz,
+\href{hidden-recommendations.pdf}{\emph{Hidden recommendations}},
+27 December 2026.
+\bibitem{scale} J. Gray and N. Etz,
+\href{two-scale.pdf}{\emph{Two scales for approximate Nash menus}},
+27 December 2026.
+\bibitem{mv} H. Moulin and J.-P. Vial, Strategically zero-sum games,
+\emph{International Journal of Game Theory} \textbf{7} (1978),
+201--221. \href{https://doi.org/10.1007/BF01769190}{DOI}.
+\bibitem{nash} J. Nash, Non-cooperative games, \emph{Annals of
+Mathematics} \textbf{54} (1951), 286--295.
+\href{https://doi.org/10.2307/1969529}{DOI}.
+\end{thebibliography}
+\end{document}

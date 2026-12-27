@@ -1,0 +1,426 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,hyperref}
+\hypersetup{pdfauthor={Jason Gray and Nick Etz},
+  pdftitle={Two scales for approximate Nash menus}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\title{Two scales for approximate Nash menus}
+\author{Jason Gray and Nick Etz}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+One publicly equivalent game must realize an entire menu of approximate
+Nash reports on a specified parabola. Let $\tau$ be the larger of the
+regret and report tolerances. In each strategy body the sharp order of
+affine dimension is one plus the packing number at scale $\sqrt\tau$
+plus the logarithm of the packing number at scale $\tau$. The upper
+bound holds for arbitrary menus, including the full parabola. It uses
+exact reports when regret is allowed to absorb the error, and exact Nash
+profiles when report accuracy absorbs it.
+\end{abstract}
+
+\section{The dimension law}
+
+Both players in $G$ use the compact convex hull in $\mathbb R^5$ of
+\[
+ g(t,b)=(t,t^2,b,bt,bt^2),\qquad 1\le t\le 2,\quad b\in\{-1,1\}.
+\]
+On two generators their utility report is
+\begin{equation}\label{e:game}
+ u_1(t,b;s,c)=t-(t-s)^2-1+bc,\qquad
+ u_2(t,b;s,c)=-t^2+bc(t-s)^2.
+\end{equation}
+The coordinates of $g$ give the separate affine extension. The two
+components are the two players' utilities. For fixed finite list sizes,
+a raw array consists of the reports at all pairs of entries of two
+strategy lists. Its convex hull over all such lists is the public array
+set at those sizes. We consider compact convex games with jointly
+continuous separately affine reports. Public equivalence to $G$ means
+equality of the public array sets at every list size. Reduced strategy
+sets identify actions with identical reports against every opposing
+action, and dimension always means affine dimension.
+
+The target at $r\in[1,2]$ is $w_r=(r,-r^2)$. A menu $S\subseteq[1,2]$
+is realized with regret at most $\varepsilon$ and report error at most
+$\eta$ if, for every $r\in S$, the same game has a profile with report
+within $\eta$ of $w_r$ in the maximum norm and each unilateral gain at
+most $\varepsilon$. For $\rho>0$ let $P_\rho(S)$ be the largest
+cardinality of a subset with pairwise distances at least $\rho$.
+
+\begin{theorem}\label{t:two-scale}
+There are absolute constants $a,A>0$ with the following property.
+Let $S\subseteq[1,2]$ be nonempty and let $\varepsilon,\eta\ge 0$ with
+$0<\tau=\max\{\varepsilon,\eta\}\le1/34$. Set
+\[
+ D_\tau(S)=1+P_{\sqrt\tau}(S)+\log P_\tau(S).
+\]
+Every publicly equivalent game realizing the menu with these tolerances
+has dimension at least $aD_\tau(S)$ on each reduced strategy set. There
+is a publicly equivalent game realizing the menu with dimension at most
+$AD_\tau(S)$ on each reduced strategy set. If $\varepsilon\ge\eta$ it
+can give the exact reports $w_r$. If $\eta>\varepsilon$ it can use exact
+Nash profiles.
+\end{theorem}
+
+At $\varepsilon=\eta=0$, the exact dimension on each side for finite
+$S$ is $5+|S|$, and a compact game cannot realize an infinite menu
+\cite[Theorem~3]{gray-etz-hidden}.
+
+In particular the optimal dimension for the whole interval has
+ order $\tau^{-1/2}$. The two terms come from different incentives.
+The row can gain to first order by changing its parameter. Preventing
+this forces separation of the sign patterns, measured by a robust
+version of antipodal packing \cite{dg}. The column can gain to second
+order. Preventing this gives a one-sided bound on correlations.
+Summing the signed linear errors before estimating their size keeps
+the full dimension bound even with noisy reports.
+
+\section{What a finite cross array determines}\label{s:array}
+
+Take distinct targets $r_1,\ldots,r_m$ from $S$ and witness profiles
+$(x_i,y_i)$ in an admissible game $H$ with report $U=(U_1,U_2)$. Write
+$U_\ell(i,j)=U_\ell(x_i,y_j)$. There are jointly distributed generators
+$(t_i,B_i)$ and $(s_j,C_j)$ such that the expectations in
+\eqref{e:game} reproduce every entry of this cross array. Indeed, the
+array is in the corresponding public set of $G$, so it is a finite
+convex combination of raw arrays. In each raw array decompose each
+action into a finite convex combination of generators. Conditional on
+the raw array, one independent choice per list entry gives the desired
+array in expectation by separate affinity. In particular, a random
+generator at a given list entry is used for every test of that entry.
+
+The exposed-face identity at any parameter $r$ is
+\begin{equation}\label{e:exposure}
+ r^2-2ru_1-u_2=(t-r)^2+(2r-bc)(t-s)^2+2r(1-bc).
+\end{equation}
+At $r_i$ the mean left-hand side is at most $5\eta$ by the report bound.
+All three terms on the right are nonnegative, and $2r_i-B_iC_i\ge1$.
+Writing $\xi_i=t_i-r_i$ and $\zeta_i=s_i-r_i$ therefore gives
+\begin{equation}\label{e:moments}
+ \E\xi_i^2\le5\eta,\qquad \E\zeta_i^2\le10\eta,\qquad
+ \Pr(B_i\ne C_i)\le\tfrac54\eta,\qquad
+ |\E t_i-r_i|\le6\eta.
+\end{equation}
+For the second bound use $\zeta_i^2\le2\xi_i^2+2(t_i-s_i)^2$ and the
+joint bound on their expectations. For the last one, the first report
+differs from $\E t_i$ by the sum of $\E(t_i-s_i)^2$ and
+$\E(1-B_iC_i)$. The sum is at most $5\eta$ by \eqref{e:exposure}.
+
+Define the sign Gram matrix $Q_{ij}=\E B_iB_j$. Subtract from the first
+report matrix the matrix with entries
+\[
+ \E t_i-1-\E t_i^2+2\E t_i\,\E s_j-\E s_j^2.
+\]
+This matrix has rank at most three. The residual is
+\begin{equation}\label{e:residual}
+ R_{ij}=\E B_iC_j+2\Cov(t_i,s_j),\qquad |R_{ij}-Q_{ij}|\le17\eta.
+\end{equation}
+In fact, changing $C_j$ to $B_j$ costs at most $2\Pr(B_j\ne C_j)$,
+and the covariance is bounded by the product of the standard
+deviations controlled in \eqref{e:moments}. If either reduced strategy
+set of $H$ has finite affine dimension $d$, separate affinity implies
+that the report matrix has rank at most $d+1$ by using affine
+coordinates on that side. Consequently $\rank R\le d+4$. Also $d\ge5$
+since normalized simulation gives an affine surjection of that set
+onto the minimal five-dimensional set of $G$
+\cite[Theorem~1 and the dimension obstruction]{gray-etz-hidden}.
+
+\section{The fine scale}\label{s:fine}
+
+Let $r_i>r_j$ and write $\Delta=r_i-r_j$. The row at profile $j$ can
+switch to $x_i$, so $U_1(i,j)-U_1(j,j)\le\varepsilon$. The parameter
+cost at the switched profile satisfies
+\[
+ \E(t_i-s_j)^2\le\tfrac32\Delta^2+3\E(\xi_i-\zeta_j)^2
+ \le\tfrac32\Delta^2+90\eta.
+\]
+The first inequality follows by bounding the square of a sum and the
+second uses \eqref{e:moments}. Expansion of the report difference
+gives
+\begin{align*}
+ U_1(i,j)-U_1(j,j)
+ &=\E t_i-\E t_j-\E(t_i-s_j)^2+\E(t_j-s_j)^2
+   +\E B_iC_j-\E B_jC_j\\
+ &\ge\Delta-\tfrac32\Delta^2-105\eta-(1-Q_{ij}).
+\end{align*}
+We used $\E B_jC_j\le1$ and
+$\E B_iC_j\ge Q_{ij}-\tfrac52\eta$. For $|r_i-r_j|\le1/2$ this proves
+\begin{equation}\label{e:fine-deficit}
+ 1-Q_{ij}\ge\tfrac14|r_i-r_j|-106\tau.
+\end{equation}
+
+Start with a maximal-cardinality $\tau$-packing. Keep the larger part
+of the packing in one of the two halves of $[1,2]$, and then keep the
+first point and every thousandth point thereafter in increasing order.
+The remaining $m$ points are $1000\tau$-separated and
+$P_\tau(S)\le2000m$. For this cross array, let $v_i$ be row $i$ of $R$
+and let $K$ be the convex hull of all the rows. For a distinct pair put
+$a_{ij}=1-Q_{ij}$. By \eqref{e:fine-deficit}, $a_{ij}\ge144\tau$. The
+functional $f_{ij}(x)=x_i-x_j$ satisfies
+\[
+ |Q_{ki}-Q_{kj}|\le\E|B_i-B_j|=a_{ij}
+\]
+for every $k$. With $e=17\eta$, \eqref{e:residual} gives
+\[
+ \max_{x\in K}|f_{ij}(x)|\le a_{ij}+2e,\qquad
+ f_{ij}(v_i-v_j)\ge2a_{ij}-4e.
+\]
+Because $a_{ij}\ge6e$, the difference $v_i-v_j$ has norm at least $1/2$
+in the norm whose unit ball is $K-K$ in its linear span. In detail,
+the maximum of $f_{ij}$ on $K-K$ is at most $2a_{ij}+4e$, whereas its
+value on that difference is at least half this bound. The difference
+body is a compact symmetric convex body in its span, of dimension $k$
+at most $\rank R$. The translates of $(K-K)/4$ centered at $v_i-v_1$
+have disjoint relative interiors and lie in $5(K-K)/4$. Comparing
+$k$-dimensional volumes gives $m\le5^k$, including $m=1$ if $k=0$.
+It follows that
+\begin{equation}\label{e:fine-count}
+ \log P_\tau(S)\le\log 2000+(d+4)\log 5.
+\end{equation}
+
+\section{The coarse scale}\label{s:coarse}
+
+We use a bound on the signed reciprocal kernel on an ordered separated
+set. This is a form of Hilbert's inequality \cite{mv}. We include
+an elementary proof with a nonoptimal constant. The sign in the kernel
+is needed when summing the linear term of the parameter error.
+
+\begin{lemma}\label{l:kernel}
+Let $r_1<\cdots<r_m$ with adjacent gaps at least $h>0$. For vectors
+$v_i,w_i$ in a real Hilbert space,
+\[
+ \left|\sum_{i\ne j}\frac{\langle v_i,w_j\rangle}{r_i-r_j}\right|
+ \le \frac{\pi+4}{h}
+ \left(\sum_i\|v_i\|^2\right)^{1/2}
+ \left(\sum_j\|w_j\|^2\right)^{1/2}.
+\]
+\end{lemma}
+\begin{proof}
+Write $x_i=(r_i-r_1)/h$ and $n_i=\lfloor x_i\rfloor$. The integers
+$n_i$ are strictly increasing and both $|x_i-x_j|$ and $|n_i-n_j|$ are
+at least $|i-j|$. Thus rounding the denominator from $x_i-x_j$ to
+$n_i-n_j$ changes the kernel by at most $|i-j|^{-2}$. Both its absolute
+row sums and column sums are at most $2\sum_{k\ge1}k^{-2}\le4$.
+Cauchy--Schwarz gives the desired bilinear error bound with constant
+$4$. For the integer kernel, the Fourier coefficients of
+$i(\pi-\theta)$ on $[0,2\pi]$ are $1/k$ for $k\ne0$ and zero at $k=0$,
+by integration by parts. Multiply a trigonometric polynomial with
+coefficients supported on the $n_j$ by this function and retain the
+coefficients on the $n_i$. Parseval's identity and the sup norm
+$\pi$ bound the scalar operator norm by $\pi$. Applying the scalar
+bound componentwise in an orthonormal basis for the finite span of
+the vectors gives the same bound in the Hilbert space.
+\end{proof}
+
+Choose a $\sqrt\tau$-packing of size $m=P_{\sqrt\tau}(S)$ in increasing
+order and form its cross array. Put $h=\sqrt\tau$. The column at
+profile $i$ can switch to $y_j$. From the column regret bound and
+\eqref{e:exposure},
+\begin{equation}\label{e:column-switch}
+ \E B_iC_j(t_i-s_j)^2
+ \le\varepsilon+\E B_iC_i(t_i-s_i)^2
+ \le\varepsilon+5\eta\le6\tau.
+\end{equation}
+For $i\ne j$ define $\Delta_{ij}=r_i-r_j$ and
+\[
+ E_{ij}=\frac{2\E[B_iC_j(\xi_i-\zeta_j)]}{\Delta_{ij}},
+ \qquad E_{ii}=0,\qquad M=Q+E.
+\]
+Expand the square in \eqref{e:column-switch}. The absolute mean of
+the quadratic error is at most $\E(\xi_i-\zeta_j)^2\le30\eta$.
+Replacing $\E B_iC_j$ by $Q_{ij}$ in the constant term costs at most
+$\tfrac52\eta\Delta_{ij}^2$. Since $|\Delta_{ij}|\le1$, this gives
+\begin{equation}\label{e:coarse-entry}
+ M_{ij}\le \frac{40\tau}{\Delta_{ij}^2}\quad(i\ne j),
+ \qquad M_{ii}=1.
+\end{equation}
+Cauchy--Schwarz also gives $|E_{ij}|\le 11\sqrt\eta/|\Delta_{ij}|$.
+Since $|\Delta_{ij}|\ge h|i-j|$, these bounds give
+\[
+ \sum_{i,j}\max(M_{ij},0)=O(m),\qquad
+ \|E\|_F^2=O(m),\qquad \max_{i,j}|M_{ij}|\le12,
+\]
+where $\|\cdot\|_F$ is the Frobenius norm and the constants are absolute.
+
+Apply Lemma~\ref{l:kernel} in the real Hilbert space of square-integrable
+random variables. The first part of $E$ pairs $B_i\xi_i$ with $C_j$,
+and the second pairs $B_i$ with $C_j\zeta_j$. In each case the bound is
+$O(m\sqrt\eta/h)=O(m)$ by \eqref{e:moments}, so
+$|\sum_{i,j}E_{ij}|=O(m)$. The sign Gram matrix is positive
+semidefinite and $\sum_{i,j}Q_{ij}\ge0$. Thus $\sum_{i,j}M_{ij}$ is
+bounded below by $-O(m)$. Together with the bound on the positive
+part this yields $\sum_{i,j}|M_{ij}|=O(m)$. The entrywise bound yields
+$\|M\|_F^2=O(m)$ and hence $\|Q\|_F^2=O(m)$.
+
+By \eqref{e:residual}, $\|R-Q\|_F^2\le17^2 m^2\eta^2=O(m)$ since
+$m\le 1+1/\sqrt\tau$ and $\eta\le\tau\le1$. The same equation gives
+$\operatorname{tr}R\ge m/2$ for $\tau\le 1/34$. For any real square
+matrix, $|\operatorname{tr}R|\le\sqrt{\rank R}\,\|R\|_F$, by applying
+Cauchy--Schwarz to $R$ and the orthogonal projection onto its column
+space. Consequently $m=O(\rank R)=O(d+4)$. This proves the coarse
+lower bound for either finite side. Together with \eqref{e:fine-count}
+and $d\ge5$, it gives the lower bound in Theorem~\ref{t:two-scale}.
+
+\section{A common realization}\label{s:construction}
+
+Use $m$ equal blocks of width $h=1/m$ in $[1,2]$, with $m$ the smallest
+even integer at least $10/\sqrt\tau$. Subdivide each block into $m$
+cells of width $h^2$. Assign boundary points to the interval on their
+right, except for $2$ in the last cell. Keep the $n$ blocks that meet
+$S$ and the cells that meet $S$ within them. Let $k$ be the largest
+number of retained cells in one block. Give their distinct labels
+from $\{1,\ldots,k\}$ within each block, reusing labels across blocks.
+
+We give the block and cell pair $(j,l)$ a fair sign $Z_{jl}$ on one
+finite probability space. Its correlation with a sign in a different
+block will be nonpositive. Correlations of distinct labels in the same
+block will be at most $1-h$. Define a mixture. With probability
+$1-\alpha$, take $Z_{jl}=X_j$, where $X$ is uniform over balanced sign
+vectors of even length $N\ge n$. Each coordinate is fair and each
+distinct pair has correlation $-1/(N-1)$ since the coordinate sum is
+zero. With probability $\alpha$, take $Z_{jl}=Y_l$, where the $Y_l$
+are fair signs with correlations specified below. A cross-block
+correlation is at most $-(1-\alpha)/(N-1)+\alpha\le0$ whenever
+$\alpha\le1/N$.
+
+If $n>m/8$, use $N=m$ and $\alpha=h$, with independent $Y_l$. Within
+a block the correlation for distinct cells is $1-h$. The sign functions
+are spanned by at most $N+k\le 2m\le16n$ functions by treating the two
+branches separately.
+
+If $n\le m/8$, take $N$ to be the smallest even integer at least $n$
+and $2$, and set $\alpha=2h$. Then $N\le m/2$ since $m\ge10$.
+Choose $k$ sign vectors of a common length $L=O(1+\log k)$ with
+pairwise normalized inner products at most $1/2$. Such vectors exist
+by choosing entries independently and uniformly. For a distinct pair
+the products are independent fair signs, and the probability their sum
+exceeds $L/2$ is at most $\exp(-L/8)$ by applying the exponential
+Markov inequality with parameter $1/2$ and using
+$\cosh x\le\exp(x^2/2)$. A union bound suffices for
+$L=\lceil 16\log(2k)\rceil$. Now take $Y_l$ to be entry $I$ of vector
+$l$ times a common independent fair sign, with $I$ uniform on
+$\{1,\ldots,L\}$. Within a block the correlation for distinct cells
+is at most $1-\alpha/2=1-h$. On the code branch all $Y_l$ lie in the
+span of the $L$ functions given by the common sign times the indicator
+of each coordinate. Thus in either case the span of all $Z_{jl}$ has
+dimension $O(n+1+\log k)$.
+
+Form a game of maps from this finite probability space to $G$'s
+strategy body. Each side includes all constant maps to that body.
+The additional actions have the form $g(t,Z_{jl})$ for deterministic
+$t$, with the parameter sets chosen below. Take the compact convex
+hull of these maps on each side. The payoff is the expectation of
+\eqref{e:game} after evaluating both maps on the same outcome, using
+the separate affine extension for all maps. The selected sets of
+parameters will be finite unions of compact sets. The resulting
+strategy sets are compact by finite dimensionality, and the report is
+continuous and separately affine. The constant maps retain the old
+raw arrays, and evaluations on the finite probability space express
+each new raw array as a convex combination of old raw arrays. This
+gives public equivalence. In the first two coordinates every action
+has constant entries on the probability space. In each of the last
+three coordinates the action lies in the span of $1$ and all the
+$Z_{jl}$. Hence each affine dimension is at most
+\begin{equation}\label{e:span}
+ 2+3\bigl(1+\dim\operatorname{span}\{Z_{jl}\}\bigr)
+ =O(1+n+\log k).
+\end{equation}
+Reduction can only lower the dimension and preserves the reports and
+deviations used below.
+
+To check deviations, write $a_{jl,j'l'}=\E Z_{jl}Z_{j'l'}$. For
+additional actions the report has the form in \eqref{e:game} with $bc$
+replaced by $a_{jl,j'l'}$. For a unilateral constant generator against
+an additional action with parameter $s$ on the column side, the row
+earns at most $s-3/4$ since $t'-(t'-s)^2\le s+1/4$ and the sign is
+fair. For a unilateral constant generator against a row action with
+parameter $t$, the column earns $-t^2$. Testing these generators and
+all additional actions suffices by affinity.
+
+\subsection{Exact reports}
+
+Suppose $\varepsilon\ge\eta$. On each side include $g(t,Z_{jl})$ for
+every $t$ in the closure of its retained cell. For $r\in S$ choose $t=s=r$
+with the assigned sign on both sides. This gives $w_r$. For a row
+switch to an additional action in the same cell, its parameter changes
+by at most $h^2$ and the gain is at most $h^2$. A switch to a distinct
+cell within the block gains at most $h$ from the parameter increment
+and loses at least $h$ from the correlation. A switch to a different
+block pays at most $1$ since its parameter is at most $2$ and its
+correlation is nonpositive. Constant rows also cannot improve. A
+column switch within the block gains at most $h^2$ by the second
+utility in \eqref{e:game}. Switching blocks or using a constant column
+cannot improve on $-r^2$. Thus all regret is at most $h^2\le\tau$,
+which is $\varepsilon$ in this case.
+
+\subsection{Exact Nash profiles}
+
+Suppose $\eta>\varepsilon$. In each retained cell choose a parameter
+$t$ from its intersection with $S$. This is the parameter of its row
+action. On the column side all retained cells of block $j$ use the same
+parameter $s$, the left endpoint of the block, with the sign of their
+respective cell. For each $r$ in the cell choose its row and column
+actions. The report is $(t-(t-s)^2,-t^2+(t-s)^2)$ and
+\[
+ |t-r|\le h^2,\qquad |t^2-r^2|\le4h^2,\qquad (t-s)^2\le h^2.
+\]
+Thus the maximum report error is at most $5h^2\le\eta$.
+
+Against this column action the row earns at least $s$, because the
+value of $t\mapsto t-(t-s)^2$ on $[s,s+h]$ is at least $s$. On that
+interval the function is nondecreasing and $1$-Lipschitz since
+$h\le1/10$. A different cell in the same block can improve that
+function by at most $h$, lost in correlation. A different block pays
+at most $1\le s$, and a constant row earns at most $s-3/4$. For the
+column, switching within the block retains $s$ and can only decrease
+the coefficient of the nonnegative square. An additional column from
+another block earns at most $-t^2$, as does a constant column. The
+profile is an exact Nash profile.
+
+For the dimension estimate, a maximal-cardinality $\rho$-packing covers
+$S$ by open intervals of radius $\rho$ centered at the packing points.
+Each such interval meets at most $2\rho/u+3$ partition intervals of
+length $u$. Here $h\ge\sqrt\tau/12$ for $\tau\le1$. Applying the cover
+at scale $\sqrt\tau$ for blocks and at scale $\tau$ for cells gives
+$n=O(P_{\sqrt\tau}(S))$ and $k=O(P_\tau(S))$. Substitution in
+\eqref{e:span} proves the upper bound in Theorem~\ref{t:two-scale}.
+
+\section{Examples}\label{s:examples}
+
+Let $q$ be a positive integer tending to infinity and take
+$\tau=q^{-2}$. For the full interval $S=[1,2]$, the packing counts are
+$q+1$ and $q^2+1$ at the two scales, so the dimension on each side has
+order $q$. For the finite menu
+\[
+ S=\{1+j/q^2:0\le j\le\lfloor q/2\rfloor,\ j\text{ an integer}\},
+\]
+the coarse count is one and the fine count is $\lfloor q/2\rfloor+1$.
+Its dimension has order $\log q$. These examples apply both to
+$(\varepsilon,\eta)=(q^{-2},0)$ and to
+$(\varepsilon,\eta)=(0,q^{-2})$. The companion script checks rational
+examples of the two sign constructions and the corresponding payoff
+and deviation inequalities by exact arithmetic.
+
+\bigskip\noindent
+OpenAI Codex assisted with the mathematics and writing.
+\begin{thebibliography}{9}
+\bibitem{dg} L. Danzer and B. Gr\"unbaum,
+\"Uber zwei Probleme bez\"uglich konvexer K\"orper von P. Erd\H os
+und von V. L. Klee, \emph{Mathematische Zeitschrift}
+\textbf{79} (1962), 95--99.
+\bibitem{gray-etz-hidden}
+Jason Gray and Nick Etz.
+\newblock \emph{Hidden recommendations}.
+\newblock Eidetic Arithmetic manuscript, 27 December 2026.
+\bibitem{mv} H. L. Montgomery and R. C. Vaughan,
+\href{https://doi.org/10.1112/jlms/s2-8.1.73}{Hilbert's inequality},
+\emph{Journal of the London Mathematical Society} (2)
+\textbf{8} (1974), 73--82.
+\end{thebibliography}
+\end{document}

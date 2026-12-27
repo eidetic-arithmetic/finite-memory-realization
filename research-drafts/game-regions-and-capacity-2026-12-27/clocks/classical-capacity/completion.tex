@@ -1,0 +1,132 @@
+\section{The inverse problem}\label{sec:completion}
+
+For two finite nonempty input alphabets a table is a pair
+of maps
+\[
+                  (x,y)\longmapsto (A(x,y),O(x,y)).
+\]
+Each sender encodes its own independent uniform message by
+a fixed word. The same maps act separately at every time.
+Each receiver sees its own output word and decodes its own
+message. There is no feedback, random transition, common
+state or assistance. Use base two logarithms and the closed
+regions of rates in bits per use. Write $\calC_0,\calC_{\max},
+\calC_{\rm av}$ for zero error, vanishing maximal error and
+vanishing average probability of any error. A code here is
+deterministic, so vanishing maximal error requires eventual
+zero error. Taking subsets of perfect codes, repeating and
+concatenating gives a closed convex downward region after
+closure. The analogous properties for average error also
+follow from the block formula below.
+
+Put $h_K(s)=\max_{(x,y)\in K}(sx+y)$, and let $\cldown S$
+be all nonnegative vectors dominated coordinatewise by
+some member of $S$. A compact set is given from below when
+there is a computable dense sequence of points in it, with
+coordinates supplied by rational approximations to arbitrary
+precision. A function on a rational interval is left c.e.\
+when it has uniformly increasing rational approximations
+on the rationals there, allowing repetitions.
+
+\begin{theorem}[Completion]\label{thm:complete}
+Let $K\subset[-D,D]^2$ be nonempty, compact, convex and
+given from below, with an integer bound $D\ge1$. Fix
+rationals $0<a<u<v<b$. There is one finite two-user table,
+an integer $N$ and two points $P_-,P_+$ such that
+\begin{equation}\label{eq:whole}
+ \calC_0=\calC_{\max}=\calC_{\rm av}=
+ \cldown\co\big( ((N,N)+K)\ \cup\ \{P_-,P_+\}\big).
+\end{equation}
+Both extra points are attained in one use. Their coordinates
+are logarithms of positive integers. The support is exactly
+\[
+ \begin{cases}
+  sP_{-,1}+P_{-,2},&0\le s\le a,\\
+  (s+1)N+h_K(s),&u\le s\le v,\\
+  sP_{+,1}+P_{+,2},&s\ge b.
+ \end{cases}
+\]
+On the two intervening intervals take the maximum of the
+three expressions. The table, $N$ and the integers specifying
+$P_\pm$ can be obtained uniformly from the data.
+\end{theorem}
+
+In particular, no query to an upper approximation of $K$
+is needed to specify the two outer parts of the boundary.
+The only transformations of the prescribed rates in
+\eqref{eq:whole} are the common integer translation and
+taking the hull with the two displayed points. Some of $K$
+may be hidden inside that hull. Every exposed point of $K$
+at a price in $[u,v]$ remains exposed after translation.
+
+\begin{corollary}[Exact support profiles]\label{cor:profile}
+On any nondegenerate compact rational interval in $(0,\infty)$
+the possible support functions modulo addition of $N(s+1)$,
+$N$ integral, are exactly the Lipschitz convex left c.e.\
+functions. One realizing table has the same \emph{whole}
+region in all three models. An index for the function
+and bounds on its absolute value and Lipschitz constant
+suffice for a uniform construction.
+\end{corollary}
+\begin{proof}
+Use the interval $[u,v]$ in the theorem. For a given function
+$f$, take the compact convex set of minorants
+\[
+ K=\{(x,y)\in[-D,D]^2:sx+y\le f(s)\text{ on }[u,v]\}.
+\]
+Choose $D$ so large that it contains the coefficients of all
+interior supporting lines in the open square, by the given
+bounds, and $(0,1-D)$ is a strict minorant. Then $h_K=f$,
+including endpoints by continuity. The strict rational
+minorants in the open square are dense by mixing with the
+strict point. They can be enumerated by checking finite
+rational meshes with a margin larger than the mesh radius
+times the sum of the Lipschitz bound and $D$. A strict
+minorant eventually passes. This is the minorant argument
+of \cite[Section 4]{profile}.
+
+Conversely the rates are bounded by the output alphabet
+sizes in logarithmic units. For zero error enumerate all
+finite perfect codes and repeat them. For average error
+the support is
+\begin{equation}\label{eq:block}
+ \sup_{n\ge1}\ \sup_{P_{X^n}P_{Y^n}}
+       \frac{s I(X^n;A^n)+I(Y^n;O^n)}n .
+\end{equation}
+Fano gives the upper bound. For the lower bound draw
+independent random books on repeated blocks using the two
+specified laws. Averaging the interfering book and message
+gives an ordinary memoryless channel on blocks to each
+decoder. Use random coding for both intended rates and sum
+the mean errors, using a singleton random book at rate
+zero. This proves simultaneous achievability up to closure.
+See also \cite[Proposition 1.1]{capacity}. Enumerate rational
+laws and use continuity of finite entropy. In either case
+bounded rates give Lipschitz continuity and convexity follows
+from taking suprema of affine functions.
+\end{proof}
+
+\paragraph{What changes in passing to a region.}
+The fixed example of \cite[Theorem 1.1]{ok} prescribes a
+noncomputable arc. Peng \cite{peng} treats a uniform
+obstruction even with one-sided interference. The two
+profiles of \cite{local,profile} give the convex inverse
+theorem up to affine normalization and scale on $[1,2]$.
+Knowing one such arc still permits larger regions at other
+prices. We first obtain a form of the block inequality which
+retains the entropy of the second sender's public letters and
+is valid on $[a,b]$. Next we add two ways of using the same
+output alphabets. Giving the second receiver the name of
+the chosen mode could itself increase a rate. Our rule
+charges for changes of mode without disclosing that name
+to this receiver.
+
+The matched choices in the game construction of
+\cite[proof of Theorem 1.1]{games} suggest comparing all
+prices on a common completion. For independent encoders the
+extra difficulty is the information in the choices. The
+conditional proof below compares entire input words at the
+same fixed schedule for every price. The broadcast
+constructions \cite{broadcast,zero-broadcast} allow their
+single encoder access to all messages. Their coordination
+of payloads is unavailable here.

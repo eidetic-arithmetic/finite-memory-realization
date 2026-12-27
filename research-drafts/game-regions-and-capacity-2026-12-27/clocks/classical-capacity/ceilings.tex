@@ -1,0 +1,146 @@
+\section{Prescribing both rate ceilings}\label{sec:ceilings}
+
+We now prescribe the entire shape without adding any points.
+It is useful to measure rates relative to their individual
+maxima. If $\mathcal D$ is a compact convex downward region
+in the quadrant with maxima $b_i$, its \emph{loss set} is
+$(b_1,b_2)-\mathcal D$. It is upward closed within its box.
+Only its coordinatewise minimal part matters. For a nonempty
+compact convex $K\subset[0,D]^2$ put
+\[
+             m_K(s)=\min_{(x,y)\in K}(s x+y).
+\]
+We assume $\min_K x=\min_K y=0$. Say that $[a,b]$ suffices
+if $0<a<b<\infty$ and
+\begin{equation}\label{eq:ends}
+ \begin{aligned}
+ &\text{some minimizer at }a\text{ has } y=0,\\
+ &\text{some minimizer at }b\text{ has } x=0.
+ \end{aligned}
+\end{equation}
+Then $m_K(s)=(s/a)m_K(a)$ for $0\le s\le a$, and
+$m_K(s)=m_K(b)$ for $s\ge b$. Only these two end prices
+have to be checked. In particular the intervening boundary
+need not have straight pieces, effective derivatives or
+computable support values.
+
+\begin{theorem}[Three receivers]\label{thm:ceilings}
+Let $K$ be as above, given from below, with a known integer
+bound $D$ and a sufficient rational interval $[a,b]$.
+There are two independent senders and three receivers,
+one for the first message and two for the second. The
+entire region for all three criteria is
+\begin{equation}\label{eq:noextras}
+       \cldown\big((L,L)-K\big),\qquad L=\log J,\quad J\in\mathbb N.
+\end{equation}
+Only the first two receivers need see both inputs. With
+two receivers per message one may require $L$ integral.
+The constructions are uniform. The integer $J$ can be
+increased by any integer factor, and in the second version
+one can add arbitrarily many bits to $L$.
+\end{theorem}
+
+The two endpoints in \eqref{eq:ends} may themselves carry
+noncomputable information. For example take the segment
+between $(u,0)$ and $(0,v)$ where $u,v\in[1,2]$ are
+independently right c.e. Use the upward closure within
+$[0,2]^2$ to obtain a body given from below. Decreasing
+rational approximations to both numbers give nested inner
+polygons. The resulting region is exactly the square of
+side $L$ with its upper right corner cut off by
+\[
+                 \frac{L-R_1}{u}+\frac{L-R_2}{v}\ge1 .
+\]
+Both intercepts on the sides of the square can therefore
+be prescribed separately.
+
+\begin{proof}
+We first record a way to impose an individual upper bound.
+Give the sender a new independent input field of size $J$
+and a new receiver for its message which sees just this
+field. The old outputs ignore it. Intersecting the old
+zero-error region with $R_i\le\log J$ gives exactly the new
+zero-error region. Restrict larger books to $J^n$ messages
+at length $n$, then write their indices into the added word.
+The converse uses the old decoders and the cardinality
+bound. For average error the two upper bounds follow by
+ignoring the new receiver and by Fano at that receiver.
+In particular if the clipped inner and outer regions agree,
+so do the three criteria. Applying this twice to
+Theorem~\ref{thm:complete} with middle body $-K$, protected
+interval $[a,b]$ and caps $N$ proves the integer version.
+Indeed the desired points are already present. The supports
+on $[a,b]$ and the two caps imply every other support bound
+by \eqref{eq:ends}.
+
+\paragraph{One ceiling built into the test.}
+For three receivers change Lemma~\ref{lem:core} so the
+first coordinate is a loss. More precisely, for
+$F\subset[0,1]^2$ the included set becomes
+\[
+           \{(A_1-\delta x,A_2+\delta y):(x,y)\in F\},
+\]
+and \eqref{eq:strong} holds with its support on $[a,b]$.
+The first rate is always at most $A_1$, a logarithm of
+an integer. To see this, use $-z_1-Me_0$ for the first
+local fee and keep $z_2-Me_0$ for the other. The local
+distance estimate works for the signed price $(-s,1)$.
+The same movement penalty works, since a wrong test can
+improve either unpenalized fee by at most $M+1$.
+The reported first fee is now in $[-J_0,0]$, where one
+can use $J_0=9M+9$ for both lower bounds. Use $l=J_0+1$
+and $J_0$ in place of $J$ throughout the payment construction.
+For the first bonus use the alphabet of size $q+1+\rho_1$.
+Its log size is at most
+$\log(q+1)+\gamma\rho_1$, by discrete concavity, with
+equality at $\rho_1=0,-1$. Replace $\log q$ in $A_1$ by
+$\log(q+1)$. All deficit bounds and the zero-error proof
+are unchanged. At every fixed second letter the first
+output has at most $2^{A_1}$ possible values. This proves
+the asserted ceiling even for average error.
+
+\paragraph{Exact placement.}
+Apply the same specialization as in Section~\ref{sec:switch}.
+For a prospective description determine the two constants
+$A_1,A_2$ and $\delta$. Group $m$ copies, choosing $m\delta>D+4$.
+Add $l_1$ private first bits so that $L=mA_1+l_1$ exceeds
+$mA_2+D+2$. Choose a nonnegative integer $l_2$ such that
+\[
+                 D<L-mA_2-l_2<D+2.
+\]
+All choices can be made by strict searches. Put
+$c=L-mA_2-l_2$ and use the enumeration of
+\[
+            F=\{(x,c-y)/(m\delta):(x,y)\in K\}.
+\]
+It lies in the unit square. The specialization computes
+these constants on its own syntax, exactly as for
+\eqref{eq:centres}. Add $l_2$ private second bits.
+The included set is now $(L,L)-K$, its supports on
+$[a,b]$ are exact, and the first ceiling is $L$. A single
+new receiver with alphabet size $2^L$ imposes the second
+ceiling. Interpolation as before gives \eqref{eq:noextras}.
+The final increases use separate noiseless letters seen
+by every receiver of the intended message.
+\end{proof}
+
+\paragraph{A converse on the normalized shapes.}
+For an arbitrary deterministic network with two messages
+and finite nonempty disjoint groups of receivers, the two
+individual maxima $b_i$ are uniformly computable for all
+three criteria and agree. Namely with the other input
+called $S$, the maximum for user $i$ is
+\[
+     \max_{P_S P_{X_i\mid S}}\ \min_{j\in G_i} H(O_j\mid S).
+\]
+See \cite[Proposition 11.4]{capacity}. Disclose the other
+word for the upper bound. A fixed schedule and conditional
+type packing for the single message give the zero-error
+lower bound. The region has a computable dense sequence
+by \eqref{eq:block} with the minima over intended receivers,
+or by finite-code enumeration. Thus its loss set is given
+from below, including when some axes vanish. Within shapes
+satisfying \eqref{eq:ends}, this is also sufficient up to
+translation of the rates and downward closure. The
+statement concerns shapes. For example, a strictly positive
+individual maximum below one is impossible with unicast.

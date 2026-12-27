@@ -1,0 +1,335 @@
+\section{A tradeoff invisible in every proper projection}\label{sec:many}
+
+Consider $r\ge2$ independent senders and one receiver per
+sender. For a price vector $w\ge0$ and a compact set $K$
+write $h_K(w)=\max_{x\in K} w\cdot x$. Write $\mathbf1$
+for the vector of ones and $e_i$ for a unit vector. Use
+the price box
+\[
+     W_Q=\{w:w_2=1,\quad 1/Q\le w_i\le Q\text{ for }i\ne2\}.
+\]
+There is only one table even when we vary all $r-1$
+relative prices independently.
+
+\begin{theorem}[Full proper projections]\label{thm:many}
+Given a nonempty compact convex $K\subset[-D,D]^r$ from
+below and integers $Q,D\ge1$, one can construct an
+$r$-user deterministic unicast table, integers $N,U>0$
+and a log integer $L$ for which all three regions equal
+\begin{equation}\label{eq:many}
+ \cldown\co\left((N\mathbf1+K)
+       \ \cup\ \{L\mathbf1-Ue_i:1\le i\le r\}\right).
+\end{equation}
+The support on $W_Q$ is $N\sum_i w_i+h_K(w)$, with
+all $r$ extra points strictly below it. Every proper
+coordinate projection is a full cube of side $L$, attained
+at its top corner in one use. The only crossing arrows
+are from sender two to every other receiver and from
+sender one to receiver two.
+\end{theorem}
+
+For example, use the segment from zero to $z\mathbf1$
+for any left c.e.\ $z\in[0,1]$. The sum capacity is
+$r(N+z)$, while every proper set of users can operate
+simultaneously at their individual maxima. Even a perfect
+description of every proper projection leaves the joint
+tradeoff undetermined. We will see below how to make
+these cubes identical for a family of different targets.
+
+\subsection{One objective for all receivers}
+
+\begin{lemma}\label{lem:many}
+Lemma~\ref{lem:core} extends to any fixed $r\ge2$,
+$F\subset[0,1]^r$, and $w\in W_b$, $b\ge1$ rational.
+Write $Y$ for sender two's word and $A_i$ for the output
+word of receiver $i\ne2$. The other output is $(T,B)$ as
+before. The bound is
+\begin{equation}\label{eq:many-strong}
+   \sum_{i\ne2}w_i H(A_i\mid Y)+H(T)+nd-H(B\mid Y)
+       \le n \big(w\cdot A^*+\delta h_F(w)\big).
+\end{equation}
+Here $A^*_1,A^*_2$ are $A_1,A_2$ of Lemma~\ref{lem:core}
+and $A_i^*=\log q$ for $i>2$. Every point of
+$A^*+\delta F$ is available with zero error up to closure.
+At fixed second letter the range at each other receiver
+has log size at most $A^*_i+\gamma$. We have
+$t+d-A^*_2>\delta+\gamma$.
+\end{lemma}
+
+\begin{proof}
+Use the $r$ bits of \cite[Theorem 1.1]{local}, with the
+same failure bit and correction of all the readings.
+Use $a=1/b$ in Section~\ref{sec:prices}. The ideal fees
+satisfy the distance estimate against this one vector
+by the same $\ell^\infty$ bound. The estimate on each
+reported fee against its corrected value in
+\eqref{eq:report} is unchanged. Sum with coefficients at
+most $b$ and increase $K_2$ before choosing $q$. Use the
+same first two outputs. Each further sender $i$ has just
+a letter of size $q+1$. Its receiver sees $q+\rho_i$
+and this letter clipped to the first $q+\rho_i$ symbols.
+Thus
+\[
+              H(A_i\mid Y)
+          \le n\log q+\gamma\E\sum_v\rho_{i,v}.
+\]
+All the other terms in \eqref{eq:many-strong} are as
+before and the same deficit bound absorbs the enlarged
+error. The gap is the mask weight per use plus
+$l\log(q+1)-J\gamma$ in the notation of
+Section~\ref{sec:prices}. In particular it exceeds
+$\delta+\gamma$. On the truthful actions every extra
+sender knows the allowed sizes at all sites. Using all
+permitted words gives the new coordinates simultaneously.
+\end{proof}
+
+The same labelling of the modes as in Lemma~\ref{lem:switch}
+works here. Require its fixed-schedule hypothesis with
+the left side of \eqref{eq:many-strong}. The additional
+receivers may see the mode. With $\cA_i$ the respective
+common alphabets before adding the mode index, choose
+\begin{equation}\label{eq:multiguard}
+       (p/2-1)/b>b\sum_{i\ne2}\log|\cA_i|+d .
+\end{equation}
+The guess and extra $p$ bits are at sender one only.
+Conditioning each of the other outputs on $Y$ makes
+the mode known. At a changed position their total
+entropy comparison costs at most the right hand side
+of \eqref{eq:multiguard}, including the change in the
+subtracted entropy. The proof of Lemma~\ref{lem:switch}
+then bounds the support by $p w_1$ plus the maximum
+fixed-mode bound. All input words are independent across
+senders, as required by the $r$-user version of \eqref{eq:block}.
+
+\subsection{Placing the corners}
+
+\begin{proof}[Proof of Theorem~\ref{thm:many}]
+Fix integers
+\[
+                   C=4rQ^2,\qquad b=4(C+1).
+\]
+We first work on $W_b$. Use Lemma~\ref{lem:many} and
+the specialization of \eqref{eq:centres} with $r$
+coordinates. In detail choose an integer $m$ and integers
+$k_i$ with
+\[
+ D+1< k_i-m A_i^* <m\delta-D-1 .
+\]
+The program enumerates $(K+k-mA^*)/(m\delta)$ from
+below, using the parameters computed from its own syntax.
+Require also that
+\[
+           \beta=m(t+d)-k_2>\max(2D,m\gamma+1).
+\]
+This holds for large enough $m$ by the gap in
+Lemma~\ref{lem:many}. Grouping $m$ letters gives the
+translated set $k+K$ and its strong bound. The first
+and further log ranges at fixed second input are at
+most $k_i+m\gamma$. Choose an integer $U$ by strict
+search with
+\[
+                         C\beta<U<(C+1)\beta .
+\]
+
+Add a public index of size $R$, a power of two with
+$R\ge b\,2^{2U}$. Enlarge the remaining second output
+by $l$ noiseless bits in the middle mode. Take $l$
+large enough that
+\[
+  N_0=k_2+\log R+l\ge\max_i k_i+D+1,\quad l\ge RU+U .
+\]
+Append $N_0-k_i$ noiseless bits for each $i\ne2$ in that
+mode. Its set is now $N_0\mathbf1+K$. Its public size
+is $H=2^{mt}R$, its remaining second size is
+$P=2^{md+l}$, and the common individual bound before
+the switch is
+\[
+              L_0=\log(HP)=N_0+\beta .
+\]
+The individual range bounds at fixed second input verify
+this for all the receivers other than the second.
+
+Add a mode for each $i$ with desired rate
+$L_0\mathbf1-Ue_i$. The public output of receiver two
+is the same in every mode.
+\begin{itemize}
+\item For $i\ne2$ give receiver two a free letter of
+size $P$ in addition to the public field. Give all
+other receivers free letters of size $HP$, except for
+receiver $i$ where the size is $HP/2^U$.
+\item For $i=2$ give all other receivers free letters
+of size $HP$. In the first such letter include an array
+of $R$ entries of $U$ bits each. The remaining second
+output of size $P$ consists of a free second letter
+of size $P/2^U$ and the entry of this array selected by
+the public index.
+\end{itemize}
+All divisibilities hold because of the choice of $l$.
+These points are attainable in one use. To verify the
+joint bound for an arbitrary fixed schedule, condition
+on the entire first letters in the $i=2$ corner mode as
+in Lemma~\ref{lem:outer}. The unchanged independent second
+word and the other senders still satisfy the hypotheses
+of \eqref{eq:many-strong} on the middle positions.
+In particular the extra $A_i$, $i>2$, depend only on
+their own inputs and $Y$. The deficit of the selected
+entries is paid for by half the public index deficit on
+that corner and at most $2^{2U}/R$ times the first word
+deficit there. All other terms at corner positions are
+bounded by their log sizes. This proves the required
+fixed-schedule inequality.
+
+Use \eqref{eq:multiguard} with the updated alphabets
+and add $p$ private bits to each sender other than the
+first. We have \eqref{eq:many} as an inner region with
+$N=N_0+p$, $L=L_0+p$. On $W_b$ its support is exact,
+and the individual bounds $L$ hold everywhere.
+The specified dependencies suffice and are genuine.
+In particular the selected entry depends on sender
+one, and the other receivers see the mode of sender two.
+
+\paragraph{All remaining prices.}
+Subtract the rates from $L\mathbf1$. The middle losses
+are in $[\beta-D,\beta+D]^r$ and the other losses
+are $Ue_i$. On $W_Q$ the middle costs at most
+$rQ(\beta+D)<U/Q$, so wins strictly. Now consider
+any nonnegative $w$. If its minimum is zero a corner
+has zero cost. Otherwise put $v=\min_i w_i>0$.
+If $\max_i w_i\le b v$, divide by $w_2$ to use the
+proved bound on $W_b$. If some weight exceeds $b v$,
+truncate every weight to at most $b v$. At these prices
+a middle point costs at least $bv(\beta-D)>Uv$,
+and a corner costs $Uv$. Thus every achievable loss
+vector costs at least $Uv$ at the truncated prices.
+It has nonnegative coordinates, so the same is true at
+the original prices. This is attained by the same
+corner. The nonnegative supports give equality of the
+regions. Finally dropping any coordinate permits the
+corner with loss there alone.
+\end{proof}
+
+\begin{corollary}\label{cor:many}
+On any nondegenerate closed rational box of strictly
+positive relative prices, the support functions of
+$r$-user tables modulo addition of $N\sum_i w_i$ are
+exactly the Lipschitz convex functions uniformly left
+c.e.\ on the rational points. Here $w_2=1$. Full cubes
+on every proper projection and equality of the three
+regions may be required. For every finite family of
+targets with common bounds the same $N,L,U$ and the
+same input and output alphabet sizes can be used.
+\end{corollary}
+
+\begin{proof}
+Repeat the minorant proof of Corollary~\ref{cor:profile}
+in dimension $r-1$, using a rational mesh on the box.
+A subgradient at any interior point is bounded by the
+Lipschitz constant in the dual norm. The constant term
+is bounded using also the size of the box and the value
+bound. Interior supports and continuity suffice up to
+the boundary. Take $Q$ covering the box and apply
+Theorem~\ref{thm:many}. Conversely use the block
+formula or perfect codes. For a finite family use a
+common interpreter with a padded parameter for the
+member. Use the uniform constant choices as in
+Lemma~\ref{lem:schedules}, giving the whole family and
+the member index to the specialization program. All
+members use the same counts and searches. Take a common
+guard size and pad alphabets by copies of old inputs
+and by unused outputs if necessary.
+\end{proof}
+
+\subsection{Intersecting requirements on subsets}
+
+For $S\subseteq[r]$ let $\pi_S$ denote projection.
+For a nonempty compact convex $K\subset[0,D]^r$ write
+$K^\uparrow=K+[0,\infty)^r$. Say a collection $\mathcal F$
+of nonempty subsets and a bound $Q\ge1$ determine this set
+if $x\in[0,\infty)^r$ belongs to $K^\uparrow$ exactly when
+\begin{equation}\label{eq:subprices}
+   w\cdot\pi_S x\ \ge\ \min_{y\in K} w\cdot\pi_S y
+    \qquad(S\in\mathcal F,\quad 1/Q\le w_i\le Q,\ i\in S).
+\end{equation}
+Singletons are unnecessary if all coordinate minima
+are zero. Zero coefficients of a supporting inequality
+are allowed by taking a smaller $S$. This distinction
+matters for tradeoffs in proper projections.
+
+\begin{theorem}[Full shapes by subsets]\label{thm:subsets}
+Suppose $K$ is given from below, all coordinate minima
+are zero and \eqref{eq:subprices} determines $K^\uparrow$
+for a finite collection and integer $Q$. For all sufficiently
+large integers $N$ there is an $r$-sender deterministic
+network with
+\[
+        \calC_0=\calC_{\max}=\calC_{\rm av}
+          =\cldown(N\mathbf1-K).
+\]
+The construction is uniform given these bounds and uses
+at most $1+\#\{S\in\mathcal F:i\in S,\ |S|>1\}$ receivers
+for message $i$. In particular it works for \emph{every}
+polyhedral loss set given from below, including ones
+with noncomputable faces. If only the full set of users
+is needed, $r+1$ receivers suffice with a common
+log-integer translation.
+\end{theorem}
+
+\begin{proof}
+For each nonsingleton $S$ make the table of
+Theorem~\ref{thm:many} on those senders for $-\pi_S K$
+with price bound $Q^2$. Normalize the prices of
+\eqref{eq:subprices} by the second price in that ordering.
+For a sufficiently large common $N$ increase each
+translation to $N$ by private bits. Give each sender a
+noiseless private receiver of rate $N$ as well.
+
+Use a separate field of each input and separate receivers
+for each table. Every sender has just one message.
+The restriction to a table gives its outer bounds even
+if that sender's fields are dependent. Thus the ceilings
+and \eqref{eq:subprices} give the claimed outer region.
+Conversely every target rate vector projects inside every
+one of the zero-error regions. Choose perfect codes
+approaching the projections, repeat to a common length,
+and restrict to the smallest message count for each sender
+over its tables. Each field now encodes the same index
+of that sender, and its own receivers decode it. This
+achieves the intersection up to closure. No rate is paid
+twice. For a polyhedral upper set all defining lower
+inequalities can use nonnegative normals by its recession
+cone. There are finitely many ratios among the nonzero
+coefficients, so some $Q$ suffices. Effectivity from
+below alone need not provide this bound.
+
+For the last assertion use the signed version of
+Lemma~\ref{lem:many} with $-z_i-Me_0$ in every coordinate
+other than two and $\log(q+1)$ in place of $\log q$ for
+their bonuses. As in Section~\ref{sec:ceilings} the fixed
+second-input ranges in those coordinates are at most
+$2^{A_i^*}$, integers, and the included set has negative
+sign for those coordinates. Choose $m\delta>D+4$ and
+a common integer $J$ divisible by all $(2^{A_i^*})^m$,
+$i\ne2$, with $L=\log J>mA_2^*+D+2$. Take an integer
+$l_2\ge0$ with $D<c=L-mA_2^*-l_2<D+2$. Use the program
+enumerating the image of $K$ under
+\[
+              x\longmapsto
+           (x_1,c-x_2,x_3,\ldots,x_r)/(m\delta).
+\]
+As before, the specialization uses only the program's
+syntax. Group $m$ letters and add $l_2$ second bits and
+first or further letters of size $J/(2^{A_i^*})^m$.
+A further receiver of message two enforces the sole
+remaining ceiling. This gives the result.
+\end{proof}
+
+The normalized necessity from Section~\ref{sec:ceilings}
+also applies in any dimension, taking the tuple of all
+other letters for $S$ in the individual maximum formula.
+Consequently, within the class with a finite bound as
+in \eqref{eq:subprices}, a computable dense sequence is
+necessary and sufficient for a normalized shape up to
+the stated translation. The bound on positive prices
+is substantive. For example smooth tradeoffs with
+unbounded ratios of the nonzero normal coefficients
+can require additional arguments.

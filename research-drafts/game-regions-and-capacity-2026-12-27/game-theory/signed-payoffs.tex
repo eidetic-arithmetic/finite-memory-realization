@@ -1,0 +1,534 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,hyperref}
+\hypersetup{pdfauthor={Jason Gray and Nick Etz},pdftitle={Exact Nash payoffs at fixed signed public prices}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\DeclareMathOperator{\Bin}{Bin}
+\DeclareMathOperator{\clip}{clip}
+\DeclareMathOperator{\Cov}{Cov}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\title{Exact Nash payoffs at fixed signed public prices}
+\author{Jason Gray and Nick Etz}
+\date{27 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Fix every public price of the common payoff $xy$ on $[-1,1]^2$.
+A set is the exact Nash payoff set of a compact convex implementation
+if and only if it is a compact subset of $[0,1]$ containing $0$ and $1$.
+Every such set is realized by an inner-product game on one compact
+convex strategy body. For finite payoff sets the body can be
+finite-dimensional. The proof uses two families of bounded signals,
+one built from binomial tails and one from decreasing ramps.
+\end{abstract}
+
+\section{Public prices and equilibria}\label{s:public}
+
+A game consists of two nonempty compact convex strategy sets in
+Hausdorff locally convex spaces and a jointly continuous, separately
+affine scalar payoff $P$, which both players maximize. A raw array is
+the table of $P$ on two finite lists of strategies. At each pair of
+list sizes the public array set is the convex hull of the raw arrays.
+Equivalently, this set is determined by the supremum of every linear
+price on tables of that size. Games are publicly equivalent if their
+public array sets agree at every size. A Nash payoff is $P(x,y)$ at a
+profile at which both unilateral deviations have nonpositive gain.
+
+The signed scalar game has strategy sets $[-1,1]$ and $P(x,y)=xy$.
+Hidden-recommendation simulations describe the payoffs attainable at
+equilibrium across a public class \cite{hidden}. In this particular
+class a mountain-pass argument also extracts an interior value from
+certain effective implementations and gives a realization on a fixed
+short interval \cite{mountain}. Here we classify the entire compact
+sets of equilibrium payoffs that can occur at these public prices.
+
+\begin{theorem}[Exact Nash payoff sets]\label{t:main}
+A set $D$ is the Nash payoff set of a compact convex game publicly
+equivalent to $xy$ on $[-1,1]^2$ if and only if $D$ is a compact subset
+of $[0,1]$ containing $0$ and $1$. The realizing game can be reduced,
+with both players using the same norm-compact convex subset of a real
+Hilbert space and with payoff given by the inner product. If $D$ is
+finite, put $b=\max(D\setminus\{1\})$. For every integer $N\ge1$ with
+$N+1>2/(1-b)^2$, an affine dimension of at most
+$1+N(|D|-2)$ suffices on each side.
+\end{theorem}
+
+In any publicly equivalent game all payoffs lie in $[-1,1]$. The
+two-by-two table
+\begin{equation}\label{eq:anchors}
+\begin{pmatrix}1&-1\\-1&1\end{pmatrix}
+\end{equation}
+belongs to the public set and has every coordinate at an endpoint,
+so every raw table with positive weight in a convex representation
+equals it. Write its actions as $a_+,a_-$ and $b_+,b_-$. The diagonal
+profiles are Nash and have payoff $1$. Append an arbitrary row to the
+table, and simulate the enlarged table as a finite mixture of
+scalar-game tables. In every summand with positive weight, the two
+anchor columns have opposite signs, as follows from the first row of
+\eqref{eq:anchors}. The new row thus has opposite payoffs against
+these two columns. The same argument with an appended column gives
+opposite payoffs against the two anchor rows. Consequently the anchor
+midpoint on either side gives payoff zero against every opposing
+strategy. The two midpoints form a Nash profile, and every Nash payoff
+is nonnegative because each player can deviate to its midpoint. The
+Nash profiles form a closed subset of the compact product, since each
+unilateral comparison defines a closed set. Their payoffs form a
+compact set. This proves necessity.
+
+\begin{lemma}[Bounded signals]\label{l:signals}
+Let $G$ be a norm-compact set of signals in $L^2(\Omega)$ on a
+probability space, with values in $[-1,1]$ almost everywhere, and let
+$G$ contain the constants $1$ and $-1$. Put
+$K=\overline{\operatorname{conv}}G$. The game with body $K$ on both
+sides and payoff $\langle x,y\rangle$ is compact, reduced and publicly
+equivalent to the signed scalar game. Its Nash profiles are exactly
+$(z,z)$ with
+\begin{equation}\label{eq:self}
+ \langle w,z\rangle\le \|z\|_2^2\qquad(w\in G).
+\end{equation}
+If $z$ satisfies \eqref{eq:self}, every probability measure on $G$
+with barycenter $z$ is supported on the maximizers of
+$w\mapsto\langle w,z\rangle$.
+\end{lemma}
+\begin{proof}
+The convex hull of a finite $\epsilon$-net of $G$ lies within Hausdorff
+distance $\epsilon$ of $K$. It is compact, so $K$ is totally bounded
+and is compact by completeness. The bound by $1$ in absolute value
+persists on $K$ by convexity and norm-closedness of the set of bounded
+signals. The constants in $[-1,1]$ belong to $K$ and realize every
+raw scalar table. Conversely, for finite lists $x_i,y_j$ in $K$ the
+table $(\langle x_i,y_j\rangle)_{ij}$ is the expectation of the raw
+scalar table $(x_i(\omega)y_j(\omega))_{ij}$. The public scalar set
+at that size is a compact convex set in finite dimensions and
+contains the expectation. If $x,y\in K$ give the same payoff
+against every opponent, testing against $x$ and $y$ gives
+$\|x-y\|_2^2=0$. This is reduction on either side.
+
+At a Nash profile $(x,y)$ each side may substitute the other's action.
+Thus $2\langle x,y\rangle\ge\|x\|_2^2+\|y\|_2^2$, which gives $x=y$.
+Testing a diagonal profile against $G$ suffices by linearity and
+continuity. Every $z\in K$ is a barycenter of a probability measure
+on $G$, by taking a weak limit of finite measures along convex
+combinations converging to $z$. The expectation of
+$\langle w,z\rangle$ under such a measure is $\|z\|_2^2$. Under
+\eqref{eq:self} this is also the maximum over $G$, and the
+continuous integrand equals its maximum on the support. The same
+argument applies to representing measures on a compact parameter
+space of generators.
+\end{proof}
+
+\section{Payoffs bounded away from one}\label{s:binomial}
+
+Suppose $D_0=D\setminus\{1\}$ is bounded above by $b<1$.
+Fix $N\ge1$ and write $n=N+1$. Let $J$ be uniform on
+$\{0,\ldots,N\}$. For $0\le p\le1$ define
+\begin{equation}\label{eq:binomial}
+ F_p(j)=2\Pr(\Bin(n,p)>j)-1,
+ \qquad m_p=\E F_p(J)=2p-1.
+\end{equation}
+The mean follows by counting the $j$ below a given binomial outcome.
+Let $B,B'$ be independent $\Bin(n,1/2)$ variables. The squared mean
+at a given $j$ is the expected product of the two threshold signs.
+Their disagreement has conditional probability $|B-B'|/n$ when
+averaged over $J$. Therefore
+\begin{equation}\label{eq:scale}
+ c_N=\E F_{1/2}(J)^2
+ =1-\frac{2\E|B-B'|}{n}
+ \ge 1-\sqrt{2/n}.
+\end{equation}
+Here $\E(B-B')^2=n/2$. Choose $n>2/(1-b)^2$ so that $c_N>b$, set
+$\mathcal T=\{v/c_N:v\in D_0\}$, and write $T=\max\mathcal T$.
+With $R$ uniform on $[0,1]$ independently of $J$, take the generators
+\begin{equation}\label{eq:noise}
+ X_{p,t}=m_p+\ind_{\{R\le t\}}(F_p(J)-m_p),
+ \qquad 0\le p\le 1,\quad t\in\mathcal T.
+\end{equation}
+They are bounded by $1$ in absolute value, form a norm-compact set
+and include $1$ and $-1$. Indeed the parameter space is compact and
+the threshold map is continuous in $L^2$. By independence and
+centering their score is
+\begin{equation}\label{eq:binomial-score}
+ \langle X_{p,t},X_{q,s}\rangle
+ =m_pm_q+\min(t,s)\Cov(F_p(J),F_q(J)).
+\end{equation}
+The covariance is nonnegative, and is positive when $p,q$ are both
+interior. To see this, write the covariance as half the expected
+product of the two differences on independent draws of $J$.
+Both functions strictly decrease on $\{0,\ldots,N\}$ when their
+parameters are interior. The strict inequality uses $N\ge1$.
+
+The other ingredient is strict concavity. For fixed interior $q$,
+differentiate the binomial tail in \eqref{eq:binomial} to obtain
+\begin{equation}\label{eq:binomial-derivative}
+ \frac{\partial}{\partial p}\E[F_p(J)F_q(J)]
+ =2\E F_q(U),\qquad U\sim\Bin(N,p).
+\end{equation}
+In fact $\partial_p F_p(j)=2n\Pr(U=j)$ by cancellation in the tail
+sum. The derivative decreases strictly in $p$. Couple the increasing
+binomials by using the same $N$ uniform trials and apply the strictly
+decreasing function $F_q$. At $q=p$, let $U'$ be an independent copy
+of $U$ and write a $\Bin(n,p)$ variable as $U'$ plus an independent
+Bernoulli trial. Then
+\begin{equation}\label{eq:binomial-diagonal}
+ \E F_p(U)=2\Pr(U'>U)+2p\Pr(U'=U)-1
+ =m_p\Pr(U'=U).
+\end{equation}
+
+Let $z$ satisfy \eqref{eq:self} and represent it by a probability
+measure $\mu$ on $(q,s)\in[0,1]\times\mathcal T$. For a constant $z$,
+the constants $\pm1$ give a strict improvement unless $z=0,1,-1$.
+Each of these three constants satisfies \eqref{eq:self}. If $z$ is
+nonconstant, $\mu$ gives positive mass to interior $q$ with $s>0$,
+since all generators with $s=0$ or $q\in\{0,1\}$ are constant.
+By \eqref{eq:binomial-score}, $X_{p,T}$ scores at least as much as
+$X_{p,t}$ against $z$ for every $(p,t)$. The score of $X_{p,T}$
+is strictly concave in $p$. For each opposing $(q,s)$ the kernel is
+the sum of an affine term $(1-s)m_pm_q$ and
+$s\E[F_p(J)F_q(J)]$, which is strictly concave when $q$ is interior
+and $s>0$, and is affine in the remaining cases. Averaging preserves
+strict concavity by the positive mass just identified.
+
+It follows that all maximizing generators use the same $p=p_0$.
+The support assertion in Lemma~\ref{l:signals} gives $q=p_0$
+almost surely, with $p_0$ interior because $z$ is nonconstant.
+If $t$ lies below the essential supremum of $s$ under $\mu$, then
+replacing $t$ by $T$ increases the score at $p_0$ strictly. Indeed
+$\min(T,s)-\min(t,s)>0$ on the set $s>t$ of positive measure,
+and the covariance at $(p_0,p_0)$ is positive. Hence the threshold
+is almost surely equal to its essential supremum, say $t_0>0$,
+and $z=X_{p_0,t_0}$. The first derivative in $p$ of the score of
+$X_{p,t_0}$ against $z$, evaluated at $p_0$, is by
+\eqref{eq:binomial-diagonal}
+\[
+ 2m_{p_0}\bigl(1-t_0+t_0\Pr(U=U')\bigr).
+\]
+Since $p_0$ is an interior maximizer and the parenthesis is positive,
+we obtain $p_0=1/2$.
+
+Conversely, fix $t\in\mathcal T$ with $t>0$. Against $X_{1/2,t}$,
+the best threshold for each competing $p$ can be taken to be $t$,
+by \eqref{eq:binomial-score}. At that threshold the score is
+strictly concave in $p$ and its derivative vanishes at $1/2$.
+Thus $X_{1/2,t}$ satisfies \eqref{eq:self} and its squared norm is
+$t c_N$. Together with the constants this gives exactly $D$.
+
+If $D$ is finite, the generators lie in the sum of the constant
+line and the subspaces
+$\ind_{\{R\le t\}}\{f(J):\E f(J)=0\}$ for the $|D|-2$ strictly
+positive thresholds. Each subspace has dimension $N$, proving the
+bound in Theorem~\ref{t:main}.
+
+\section{Payoffs approaching one}\label{s:ramps}
+
+The next construction applies whenever $D$ contains a point
+$v\in[2/3,1)$. In $L^2[0,1]$ with Lebesgue probability measure, take
+the indicators $e_w=\ind_{[0,w]}$ for $w\in D$ and the ramps
+\begin{equation}\label{eq:ramp}
+ \delta=3(1-v),\qquad g(r)=\delta r(1-r),\qquad
+ f_r(t)=\clip\bigl((r-t)/g(r),[-1,1]\bigr),\quad 0<r<1.
+\end{equation}
+Set $f_0=-1$ and $f_1=1$. Write $a(r)=r-g(r)$ and $b(r)=r+g(r)$.
+Both functions are strictly increasing from $0$ to $1$, and
+$0<a(r)<b(r)<1$ for interior $r$, since $0<\delta\le1$.
+The indicators are continuous in their parameter in $L^2$. The same
+holds for the ramps by bounded convergence, including at $0$ and $1$.
+The combined family satisfies Lemma~\ref{l:signals}.
+
+Every action has a bounded nonincreasing representative, obtained
+by integrating the nonincreasing generators pointwise against a
+representing measure. This gives its $L^2$ barycenter by Fubini.
+For any subinterval on which such a barycenter is constant almost
+everywhere, almost every generator in the measure is constant there.
+Indeed the difference between the values at two ordered points is
+nonnegative for every generator, and its integral over pairs and
+generators is zero by the constancy of the barycenter.
+
+\subsection{One sign}\label{s:one-sign}
+
+Suppose $z$ satisfies \eqref{eq:self} and is nonnegative. Comparing
+against $1$ gives $\int z^2\ge\int z$, so equality and the pointwise
+bound imply $z\in\{0,1\}$ almost everywhere. Monotonicity gives
+$z=e_w$ for some $w\in[0,1]$. If $0<w<1$, almost every generator
+in any representation equals $1$ almost everywhere on $(0,w)$
+and is constant almost everywhere on $(w,1)$. The first claim follows
+from saturation of the upper bound there, and the second from the
+constancy of the barycenter on the tail. A ramp with $r$ interior
+and $a(r)\ge w$ varies on that tail, so only $1$ and $e_w$ can have
+both properties. The tail has mean zero, forcing the representation
+to use $e_w$. Thus $w\in D$. Conversely every $e_w$ in the generating
+set satisfies \eqref{eq:self} because no opponent exceeds $1$ on
+$[0,w]$. Its squared norm is $w$.
+
+If $z$ is nonpositive, comparison against $-1$ gives
+$\int z^2\ge\int (-z)$ and forces $z$ to take only the values $0,-1$.
+If both values occur on sets of positive measure, write
+$z=-\ind_{(w,1)}$ with $0<w<1$. Almost every generator equals $-1$
+on $(w,1)$ and is constant on $(0,w)$. The tail equality excludes
+all indicators. An interior ramp satisfying it has $b(r)\le w$,
+so varies on $(0,w)$. This leaves only the constant $-1$, whose
+barycenter fails to vanish on $(0,w)$. The nonpositive equilibria
+therefore use the constants $0$ and $-1$.
+
+\subsection{Both signs}\label{s:both-signs}
+
+Let $z$ be positive and negative on sets of positive measure.
+Choose $c\in(0,1)$ so that $z\ge0$ to its left and $z\le0$ to its
+right, and take the unique $r$ with $a(r)=c$. The ramp $f_r$ is $1$
+on the prefix and has tail integral $b(r)-1<0$. For two nonincreasing
+functions their average product on an interval is at least the
+product of their averages, by integrating the product of their
+differences at two points. Apply this on the tail to $f_r$ and $z$.
+Both integrals there are strictly negative, so
+\begin{equation}\label{eq:beats-indicators}
+ \langle f_r,z\rangle>\int_0^1 z_+(t)\,dt
+ \ge\langle e_w,z\rangle\qquad(w\in D).
+\end{equation}
+If $z$ is self-supporting, Lemma~\ref{l:signals} now allows only
+ramps in its representing measure.
+
+\begin{lemma}[Concavity of ramp scores]\label{l:ramp-score}
+For $s\in[0,1]$ the score $h_s(r)=\langle f_r,f_s\rangle$ is
+concave on $[0,1]$. For each $s_0\in(0,1)$ there is an open
+interval $I$ about $s_0$ such that $h_s$ is strictly concave on $I$
+for every $s\in I$. For interior $s$,
+$h_s'(s)=-2g'(s)/3$.
+\end{lemma}
+\begin{proof}
+For interior $r$ put $u=(t-r)/g(r)$ on the ramp. Differentiating
+under the integral gives $h_s'(r)=2\E_{Q_r} f_s$ where $Q_r$ is
+the probability measure on $t=r+g(r)u$, $-1\le u\le1$, with
+density $(1+g'(r)u)/2$ in $u$. Indeed $\partial_r f_r(t)$ equals
+$(1+g'(r)u)/g(r)$ in the ramp and vanishes outside. On a compact
+interior parameter interval, $g$ is bounded below and clipping is
+$1$-Lipschitz. The difference quotients are therefore uniformly
+bounded, and the derivative formula holds for every $t$ except the
+two corner points for the given $r$. The distribution function $G_r(x)$ of
+$Q_r$ on the ramp, with $u=(x-r)/g(r)$, is
+\begin{equation}\label{eq:cdf}
+ G_r(x)=\frac{1+u}{2}+\frac{g'(r)(u^2-1)}{4}.
+\end{equation}
+At fixed $x$ with $a(r)<x<b(r)$ its derivative is
+\begin{equation}\label{eq:cdf-derivative}
+ \partial_r G_r(x)=-\frac{(u+g'(r))^2+
+ (1-\delta^2+3\delta^2r(1-r))(1-u^2)}{2g(r)}<0.
+\end{equation}
+This follows from $\partial_r u=-(1+g'(r)u)/g(r)$ and
+$g''(r)=-2\delta$. Outside the ramp $G_r(x)$ equals $0$ or $1$.
+Since both endpoints increase and the distribution function joins
+continuously at them, $G_r(x)$ is nonincreasing in $r$ for every $x$.
+
+For interior $s$, integrate the formula
+$f_s(t)=-1+g(s)^{-1}\int_{a(s)}^{b(s)}\ind_{\{t\le x\}}\,dx$
+to obtain
+\begin{equation}\label{eq:ramp-score-derivative}
+ h_s'(r)=2\left(-1+\frac{1}{g(s)}\int_{a(s)}^{b(s)}G_r(x)\,dx\right).
+\end{equation}
+The monotonicity of $G_r$ proves concavity by continuity at the
+endpoints. When $s=0$ or $s=1$, the score is respectively minus
+or plus the mean $\int f_r=2r-1$ and is affine. For any interior
+$s_0$, choose $I$ small enough that all ramp intervals with
+parameters in $I$ contain a common interval of positive length
+in their interiors. On this common interval
+\eqref{eq:cdf-derivative} is strict for all $r\in I$. Consequently
+$h_s'$ strictly decreases on $I$ for every $s\in I$. Finally, at
+$r=s$ the function being averaged under $Q_s$ is $-u$, and
+$2\E_{Q_s}(-u)=-2g'(s)/3$.
+\end{proof}
+
+Now let $z$ be self-supporting with both signs and represent it by a
+measure $\nu$ on the ramps. Its ramp score
+$h(r)=\int h_s(r)\,d\nu(s)$ is concave and continuous.
+The measure has an interior point $s_0$ in its support, since the
+two endpoint ramps give only constant barycenters. This point
+maximizes $h$. By Lemma~\ref{l:ramp-score}, $h$ is strictly concave
+on an interval $I$ about $s_0$, using the positive mass $\nu(I)$.
+Any second maximizer would give a whole segment of maximizers
+by concavity, violating strict concavity near $s_0$. Thus $\nu$ is
+concentrated at $s_0$, $z=f_{s_0}$, and interior stationarity gives
+$0=h_{s_0}'(s_0)=-2g'(s_0)/3$. This forces $s_0=1/2$.
+Conversely, the score against $f_{1/2}$ is maximized among ramps
+at $1/2$ by concavity and the vanishing derivative there. Inequality
+\eqref{eq:beats-indicators} supplies a ramp that outscores all
+indicators against $f_{1/2}$, so $f_{1/2}$ is self-supporting.
+The integral of the square of the ramp is
+\[
+ \|f_{1/2}\|_2^2=1-\frac43g(1/2)=1-\frac{\delta}{3}=v.
+\]
+Thus the indicators supply all of $D$, and the additional ramp
+equilibrium supplies a payoff already in $D$.
+
+If $\sup(D\setminus\{1\})=1$, then $D$ contains a point of $[2/3,1)$,
+so the ramp construction applies. The binomial construction handles
+all remaining cases. This completes Theorem~\ref{t:main}.
+
+\section{Hausdorff data}\label{s:effectivity}
+
+A Hausdorff name gives finite rational approximations to $D$ with
+prescribed Hausdorff error. For the binomial construction, also
+supply a rational $b<1$ with $D\setminus\{1\}\subseteq[0,b]$.
+Discarding approximants above $(1+b)/2$ at sufficiently fine
+precisions gives a Hausdorff name for $D_0$. The bound on $b$ gives
+a valid $N$ and $c_N$ is a computable positive rational. A modulus
+for the parameterization in \eqref{eq:noise} is
+\begin{equation}\label{eq:binomial-modulus}
+ \|X_{p,t}-X_{q,s}\|_2\le 2(N+1)|p-q|+2\sqrt{|t-s|}.
+\end{equation}
+For the first term use $|\partial_p F_p(j)|\le2(N+1)$ and
+$|\partial_p m_p|=2$. For the second, the change is bounded by $2$
+and is confined to an $R$ interval of length $|t-s|$.
+
+For the ramp construction, supply a named $v\in D\cap[2/3,1)$.
+If $D\cap(2/3,1)$ is nonempty, a point in it can be found from the
+Hausdorff name by nesting rational intervals with closures in
+$(2/3,1)$, interiors meeting $D$ and lengths tending to zero.
+Each positive intersection test is semidecidable from the finite
+approximants and their errors.
+The indicator map has modulus $\|e_w-e_{w'}\|_2=\sqrt{|w-w'|}$.
+The map $r\mapsto f_r(t)$ is nondecreasing for each $t\in(0,1)$ by
+the derivative in Lemma~\ref{l:ramp-score} and the increasing
+endpoints of the ramp. Since $\int f_r=2r-1$ and the pointwise
+difference is bounded by $2$, we have
+\begin{equation}\label{eq:ramp-modulus}
+ \|f_r-f_s\|_2\le 2\sqrt{|r-s|}.
+\end{equation}
+In either construction the generator values are computable in the
+corresponding $L^2$ space with its rational step functions. For
+ramps, one may approximate $r$ by an interior rational using
+\eqref{eq:ramp-modulus}, after which evaluation uses the positive
+width $g(r)$. Approximating a nonincreasing function valued in
+$[-1,1]$ by sampled steps of mesh $h$ has squared $L^2$ error at
+most $4h$, by the total variation bound. The formulas and their
+moduli turn finite Hausdorff approximations of the parameter sets
+into finite approximations of the generator sets. Taking convex
+hulls preserves the Hausdorff error by matching coefficients.
+Each finite hull of rational step functions can itself be
+approximated to any given precision by a finite rational grid of
+convex coefficients. This gives a Hausdorff name for the compact
+strategy body uniformly from the specified data in each case.
+
+\section{Negative information and a quantitative obstruction}
+
+A negative name of $D$ enumerates open rational intervals covering
+its complement relative to $[0,1]$. There is a uniformly computable
+$1$-Lipschitz function $h:[0,1]\to[1/2,1]$ with $h^{-1}(1)=D$.
+Subtract from one a sum of tents. At each stage $j\ge1$ use weight
+$2^{-j-1}$ times the maximum of the tents listed at that stage,
+or zero at an empty stage. For an interval $(a,b)$ take the tent
+$\max(0,\min(1,x-a,b-x))$.
+
+\begin{proposition}[Two uniform constructions]\label{p:negative}
+Given a negative name of $D$ as in Theorem~\ref{t:main}, a computably
+compact realization relative to the input can be obtained with either
+of the following additional data.
+\begin{enumerate}
+\item A point $v\in D\cap[2/3,1)$.
+\item The maximum $b<1$ of $D\setminus\{1\}$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+In the first case keep the ramps and replace the indicators by
+$h(w)e_w$ for \emph{all} $w\in[0,1]$. Inequality
+\eqref{eq:beats-indicators} still excludes every such generator
+in the two-sign case, since each is nonnegative and at most one.
+In the one-sign proof a generator used to produce $e_w$ with
+$0<w<1$ must be one on the prefix and constant on the tail.
+The same argument forces $h(w)=1$. Nonpositive profiles are
+unchanged. These generators have an effective modulus by the
+indicator bound and the Lipschitz property.
+
+In the second case compute an $N$ with $c_N>b$. Take all
+$0\le t\le T=b/c_N$ and replace the coefficient of
+$F_p(J)-m_p$ in \eqref{eq:noise} by
+$h(tc_N)\ind_{\{R\le t\}}$. The covariance term in
+\eqref{eq:binomial-score} is now multiplied by $h(tc_N)h(sc_N)$.
+Since $h(Tc_N)=1$, moving to $T$ weakly improves every generator,
+and the strict concavity there is unchanged for a nonconstant
+opponent. Against such an opponent any interior $p$ with
+$0<t\le T$ and $h(tc_N)<1$ improves strictly on moving to $T$,
+since the covariance is positive on a set of positive measure.
+Threshold zero is also strictly worse for an interior $p$.
+Hence the proof of Section~\ref{s:binomial} applies on the
+remaining thresholds. Each retained center still maximizes,
+as the altered generators only decrease the covariance term.
+The case $T=0$ consists just of constants. The parameterizations
+and the finite-net argument of Section~\ref{s:effectivity} give
+the required compact names.
+\end{proof}
+
+We use the effective setting of \cite[Section 3]{mountain} for
+necessity. The strategy bodies have effective compact metric
+presentations, with effective interpolation and payoff evaluation
+and their moduli. Define
+\[
+ L(v)=\frac{v(1-v)}{1+3v},\qquad
+ M(D)=\max_{v\in D}L(v).
+\]
+\begin{proposition}[A computable report above the path bound]\label{p:bound}
+If a computable implementation has Nash set of reports $D$
+meeting $(0,1)$, then $D$ contains a computable $p\in(0,1)$
+with $p>M(D)$.
+\end{proposition}
+\begin{proof}
+The inequality $L(v)\le1/9$ follows from $(3v-1)^2\ge0$.
+If $1/2\in D$, use it for $p$. Otherwise take opposite anchor
+profiles $A,B$ as in \eqref{eq:anchors}. The path value
+$c=\sup_{\gamma:A\leadsto B}\min_t P(\gamma(t))$ is below one
+and is a Nash report by \cite[Section 2]{mountain}. For any Nash
+profile with report $v$, the two cross payoffs against either
+anchor lie in $[-v,v]$ by the Nash inequalities and the opposite
+anchor identities. Joining each anchor to this profile by a
+segment gives
+\[
+ c\ \ge\ \min_{0\le s\le1}
+  \big((1-s)^2-2s(1-s)v+s^2v\big)=L(v).
+\]
+In particular $c\ge M(D)>0$. Although the anchors need not be
+given effectively, there are computable profiles $A',B'$ near
+enough to them for the two short joining segments to stay above
+$c$. This follows from density and continuity of interpolation.
+Concatenation in both directions shows that their path value is
+exactly $c$. This value is computable by the finite-net path
+algorithm of \cite[Section 3]{mountain}. The conclusion about
+these particular endpoints is nonuniform.
+
+If $c>M(D)$ we are done. If $c=M(D)$ choose $v\in D$ with
+$L(v)=c$. It is a root of $v^2+(3c-1)v+c=0$, so is computable
+by the quadratic formula. Here $v\in(0,1)$ and $v>L(v)$, giving
+the strict conclusion.
+\end{proof}
+
+Thus even a negatively computable $D$ containing a computable
+interior point can fail to have a computable implementation.
+For example, take $D=\{0,1,1/20\}\cup V$, where $V$ is a
+nonempty effectively closed set without computable points in
+$[1/4,1/3]$. Such a set is obtained by embedding the binary
+diagonally noncomputable class in a Cantor subset of this interval.
+The class excludes at coordinate $i$ the bit output by the $i$th
+program on input $i$ if that computation halts with a bit. It is
+nonempty and excludes every computable sequence. Ternary coding
+by digits $0,2$ followed by rational rescaling has a computable
+inverse and preserves effective closedness by compactness.
+On the indicated interval $L(v)\ge3/28>1/20$, precluding such
+an implementation by Proposition~\ref{p:bound}.
+
+\paragraph{Acknowledgments.}
+OpenAI Astra supplied the two constructions and the quantitative
+path bound. OpenAI Sol and Codex assisted with the mathematics,
+checks and writing. The companion script
+\texttt{signed\_payoffs\_check.py} checks representative rational
+instances of the binomial and ramp identities.
+
+\begin{thebibliography}{9}
+\bibitem{hidden} J. Gray and N. Etz, \emph{Hidden recommendations},
+27 December 2026.
+\bibitem{mountain} J. Gray and N. Etz,
+\emph{Nash reports and the mountain pass in a signed public game},
+27 December 2026.
+\end{thebibliography}
+\end{document}

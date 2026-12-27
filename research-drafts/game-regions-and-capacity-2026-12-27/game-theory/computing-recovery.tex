@@ -1,0 +1,659 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.95in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,allcolors=blue!55!black]{hyperref}
+\hypersetup{pdftitle={Computing the least game from public payoffs},pdfauthor={Jason Gray and Nick Etz}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Acal}{\mathcal A}
+\newcommand{\Ccal}{\mathcal C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\Lim}{\operatorname{lim}}
+\newcommand{\LPO}{\operatorname{LPO}}
+\title{Computing the least game from public payoffs}
+\author{Jason Gray and Nick Etz}
+\date{27 December 2026}
+\setlength{\emergencystretch}{2em}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We classify the Weihrauch degree of recovering the attainable arrays
+of a least affine game from its public convexified arrays. Given
+Hausdorff oracles for all finite shapes, the problem has degree
+$\Lim$ for compact convex strategy sets with jointly continuous
+finite-vector payoffs. If the least reduced game is promised
+finite-dimensional, the degree is closed choice on the natural
+numbers. Both lower bounds use two players and one scalar payoff.
+The finite-dimensional lower bound uses simplices with rational
+vertex payoffs. Fixed dimension bounds give an exact finite number
+of parallel existence tests, determined by a multigraph capacity.
+\end{abstract}
+
+\section{Observations and oracle conventions}\label{s:problem}
+
+A game $G$ has a finite number $n$ of players with nonempty compact
+convex strategy sets $K_i$ in Hausdorff locally convex spaces. Its
+payoff $F:\prod_i K_i\to\R^q$ is jointly continuous and separately
+affine. For a shape $\mathbf m=(m_1,\ldots,m_n)$ of positive list
+sizes, the raw set $\Acal_{\mathbf m}(G)$ consists of all arrays of
+$F$ on products of lists of those sizes. The public set
+$\Ccal_{\mathbf m}(G)=\conv\Acal_{\mathbf m}(G)$ allows the lists to
+be randomized with one seed. These sets are nonempty and compact.
+A game is reduced if the payoffs against all opponent profiles
+separate each player's strategies. A game is minimal if every
+proper compact convex restriction changes some public set.
+
+For a given public family, let $G_*$ denote its least reduced game.
+We use the least game and reconstruction theorems
+of \cite[Theorem 3.3 and Corollary 3.4]{strategic}. In particular,
+$G_*$ is the unique minimal reduced game up to isomorphism. Its
+raw family is contained in the raw family of each public
+implementation. At shape $\mathbf m$, its raw set is the closure of
+\begin{gather}
+\left\{P_M T : T\in\operatorname{ext}\Ccal_{\mathbf l},\
+  \mathbf l\text{ finite},\
+  M_i\text{ rational row-stochastic of size }m_i\times l_i\right\},\notag\\
+(P_M T)_{a_1,\ldots,a_n}
+  =\sum_{b_1,\ldots,b_n} T_{b_1,\ldots,b_n}\prod_i M_i(a_i,b_i).\label{e:interpolate}
+\end{gather}
+The normalized simulation theorem of \cite{hidden} implies that
+among reduced publicly equivalent games, any with the same finite
+affine dimensions as $G_*$ is isomorphic to $G_*$.
+
+A Hausdorff name returns a nonempty finite rational set within
+$2^{-k}$ in Hausdorff distance at precision $k$. Use the maximum
+absolute coordinate norm at each shape. The input includes $n,q$
+and a uniform Hausdorff name of the public sets, promised to come
+from a game as above. The output is a uniform Hausdorff name of
+the raw sets of $G_*$. Denote the problem by $\operatorname{Recover}$,
+and its restriction to finite-dimensional $G_*$ by
+$\operatorname{Recover}_{\rm fd}$. No dimension bound is supplied.
+
+For Weihrauch reducibility $P\le_{\rm W}Q$, computable preprocessing
+converts an input of $P$ into an input of $Q$. Computable
+postprocessing uses the original input and any valid output of
+that single call to $Q$. Let $\Lim$ take coordinatewise eventual
+values of a sequence of elements of $\N^{\N}$ with each coordinate
+eventually constant. Let $\Lim_{\N}$ give the eventual value of
+an eventually constant sequence of natural numbers. Closed choice
+$\mathrm C_{\N}$ takes an enumeration of the complement of a
+nonempty subset of $\N$ and gives a member. Parallel $\LPO$
+answers, for each of countably many binary streams, whether that
+stream contains a $1$.
+
+Parallel $\LPO$ is equivalent to $\Lim$. To obtain eventual
+coordinate values, ask in parallel for each coordinate and stage
+whether a later value differs from that stage's value. To answer
+parallel $\LPO$ by $\Lim$, take the running Boolean maxima.
+Likewise $\Lim_{\N}$ is equivalent to $\mathrm C_{\N}$. For the
+first reduction, enumerate stages whose values ever differ from
+a later one and choose a stage outside this enumeration. For the
+reverse reduction take the least natural number yet to be
+enumerated into the complement.
+
+\begin{theorem}\label{t:degrees}
+\[
+\operatorname{Recover}\equiv_{\rm W}\Lim,
+\qquad
+\operatorname{Recover}_{\rm fd}\equiv_{\rm W}\mathrm C_{\N}.
+\]
+The first lower bound holds for two-player scalar games with
+infinite-dimensional least strategy sets. The second holds for
+two-player scalar games whose least strategy sets are simplices
+with rational vertex payoffs.
+\end{theorem}
+
+\section{Upper bounds}\label{s:upper}
+
+\begin{lemma}[Open-ball intersection]\label{l:positive}
+The condition $U\cap\Acal_{\mathbf m}(G_*)\ne\varnothing$ is
+uniformly semidecidable from the public name for each rational open
+ball $U$ and shape $\mathbf m$.
+\end{lemma}
+
+\begin{proof}
+At shape $\mathbf l$ enumerate rational linear functionals $\ell$,
+rational thresholds $b$, and rational balls $B(r,\delta)$. Test
+\[
+ \max_{T\in\Ccal_{\mathbf l}}\ell(T)>b,
+ \qquad
+ \Ccal_{\mathbf l}\subseteq\{T:\ell(T)<b\}\cup B(r,\delta).
+\]
+The maximum is computable from the Hausdorff name. The inclusion
+is semidecidable by compactness. One can check a sufficiently
+accurate finite approximation and require that each sample point
+lie in one of the open sets with enough slack to cover its
+approximation error. A certificate puts the maximizing face
+inside $B(r,\delta)$, so an extreme point of $\Ccal_{\mathbf l}$
+lies within $\delta$ of $r$.
+
+Conversely, if $x$ is exposed and lies in a rational ball, a
+functional uniquely maximized at $x$ has a strict gap to the
+maximum off that ball whenever the complement in
+$\Ccal_{\mathbf l}$ is nonempty. Approximate the functional by a
+rational one and choose a rational threshold in the gap.
+Arbitrarily small balls around exposed points thus have
+certificates. Straszewicz's theorem gives density of exposed
+points in the extreme points \cite[Theorem 18.6]{rockafellar}.
+
+For every certificate enumerate each rational $M$ as in
+\eqref{e:interpolate}. The map $P_M$ is $1$-Lipschitz in the
+maximum norm, so $P_Mr$ lies within $\delta$ of the desired raw
+set. Certify that $U$ meets the raw set if
+$\overline B(P_Mr,\delta)\subset U$. By \eqref{e:interpolate},
+any such $U$ contains an interpolated extreme array. Density
+gives an interpolated exposed array in $U$, and its certificates
+with small enough radii pass the test.
+\end{proof}
+
+Choose an integer $B$ from the public name at shape
+$(1,\ldots,1)$ bounding all payoff coordinates in absolute value.
+For each shape and $k$, take a rational finite $2^{-k-2}$-net of
+the corresponding box and ask which open balls of radius
+$2^{-k-1}$ centered in that net meet the raw set. Use one parallel
+$\LPO$ call for all these questions by Lemma~\ref{l:positive}.
+The centers with affirmative answers give Hausdorff names.
+
+\begin{lemma}[Recovering the dimensions]\label{l:dim}
+For each player $i$ one can compute a nondecreasing sequence of
+integers from the public name, with supremum the affine
+dimension of that reduced body of $G_*$.
+\end{lemma}
+
+\begin{proof}
+Take one row index of player $i$ in a raw array as reference.
+Form a matrix whose other rows are the differences from this
+reference, flattening the opponent indices and payoff
+coordinates into columns. Separate affineness bounds its rank
+by the affine dimension. To witness a rank $r$ at most that
+dimension, choose $r+1$ affinely independent strategies. The
+opponents' payoff evaluation functionals separate their
+$r$-dimensional difference span by reduction. These functionals
+span the dual on that subspace. A finite grid of opponent lists
+can therefore supply the columns witnessing rank $r$.
+Nonvanishing of a minor is an open condition on the array and
+admits a computable enumeration of rational balls contained in
+it. Use Lemma~\ref{l:positive} to find witnesses over all shapes
+and keep the running maximum rank found.
+\end{proof}
+
+If the dimensions $d_i$ are finite, apply $\Lim_{\N}$ once
+to the sequence of coded tuples of running ranks to obtain the
+exact dimensions. The rest of the computation uses a compact
+parameter search, as follows.
+
+In dimension $d_i$ choose an inscribed simplex of maximum volume
+and use affine coordinates taking its vertices to
+$0,e_1,\ldots,e_{d_i}$. Any point of the body has absolute
+barycentric coordinates at most $1$, since replacing one vertex
+multiplies the volume by the absolute value of the corresponding
+coordinate. The normalized body thus contains the standard simplex
+and lies in $X_i=[-1,1]^{d_i}$. For dimension zero both are points.
+The payoff is specified by the vector $V$ of values at products
+of simplex vertices, via separate affine interpolation. Each
+entry of $V$ belongs to $[-B,B]^q$.
+
+The product of the nonempty compact hyperspaces of the $X_i$ and
+the box for $V$ is a computably compact parameter space. Finite
+rational nets for each box give nets for its hyperspace by taking
+all nonempty subcollections. Completeness and effective finite
+nets allow semideciding enumerated open covers. Impose that each
+body is convex, contains the simplex vertices, and gives exactly
+the named public sets at all shapes. These conditions specify an
+effectively closed subset relative to the input. Convex hull is
+computable on compact sets in a box, by applying convex hull to
+finite Hausdorff approximations. Distance to each simplex vertex
+is computable. Raw array sets are uniformly computable on the
+parameter space. Evaluate the affine interpolation polynomial on
+products of finite strategy approximations, using a derivative
+bound on the box. The public sets follow by convex hull. Equality
+of each public set with its name is the vanishing of a computable
+Hausdorff distance. A normalized representative of $G_*$
+supplies a surviving parameter.
+
+Every surviving game has affine dimensions $d_i$ before
+reduction. Its payoff reduction has dimensions at least $d_i$
+by the least restriction theorem, so they are exactly $d_i$.
+By normalized simulation every surviving parameter thus gives
+the same raw sets as $G_*$. At each shape and precision $k$,
+search for a finite rational set $D$ such that all surviving
+parameters have raw sets at distance less than $2^{-k}$ from $D$.
+Semidecide this by covering the compact parameter space with the
+open excluded set and the open set on which the distance is less
+than $2^{-k}$. The search terminates because the surviving image
+is a singleton. This proves
+$\operatorname{Recover}_{\rm fd}\le_{\rm W}\mathrm C_{\N}$.
+
+\section{A scalar family for the lower bounds}\label{s:lower}
+
+There are three anchor strategies $p_i=(e_i,0)$ for $i=1,2,3$.
+Both players use the same body in $\R^3\oplus\ell^2$, and their
+scalar payoff is the bilinear form $M\oplus I$, where
+\[
+ M=\begin{pmatrix}-1&-1&-1\\ -1&-1&1\\ -1&1&1\end{pmatrix},
+ \qquad z=(e_1+e_3)/2,\qquad v=e_1-e_3 .
+\]
+Here $I$ is the Hilbert-space inner product. The payoff is
+jointly continuous. We have $\det M=4$, $z^TMz=-1/2$ and
+$v^TMv=2$.
+
+An input schedule activates some positive integers $j$ at stages
+$s_j\ge j$, each label at most once. Let $f_j$ be the $j$-th
+Hilbert-space unit vector and put
+\[
+ \delta_j=2^{-4j},\qquad d_j=2\delta_j^2,\qquad
+ t_j=d_j2^{-s_j-7}(1+2^{-j}),\qquad
+ a_j=(1-t_j)z+t_j^2 e_2 .
+\]
+Each active label supplies $u_j=(a_j,\sqrt{d_j}f_j)$. The strategy
+body $K$ is the closed convex hull of the anchors and these
+points. The generators together with $(z,0)$ are compact, since
+$u_j\to(z,0)$ as $j\to\infty$. The closed convex hull is
+totally bounded, since a finite net for the generators gives
+a finite polytope approximating the hull. It is also complete.
+Every point is a countable mixture of the generators, with any
+residual mass assigned to $(z,0)$ and thus split between the
+first and third anchors. Indeed, approximate by finite convex
+combinations and pass to a subsequence on which each generator
+weight converges. Replacing far tails by $(z,0)$ gives arbitrarily
+small errors and proves the representation.
+
+\begin{lemma}[Necessity of all the generators]\label{l:leastfamily}
+The scalar game on $K$ is reduced and minimal.
+\end{lemma}
+
+\begin{proof}
+The anchor opponents recover the $\R^3$ coordinate because
+$M$ is invertible. Each active opponent then recovers the
+corresponding Hilbert coordinate. This proves reduction.
+
+Every generator payoff lies in $[-1,1]$, with strict inequality
+in absolute value if either generator is activated. For pairs
+without a common active label this follows from
+$\|a_j\|_1=1-t_j+t_j^2<1$. For a common active label use
+$|a_j^TMa_j-z^TMz|\le4t_j<d_j\le1/128$.
+Thus strategies earning $1$ or $-1$ must be mixtures of anchors.
+In any public realization of the anchor table $M$, each cell
+equals a payoff bound, so every raw component gives $M$. The
+supports of the anchor mixtures at different row positions are
+disjoint. A shared anchor in two rows would force the rows to
+agree at every column, contrary to the distinct rows of $M$.
+The same holds for columns. The three nonempty disjoint
+supports on each side must therefore be singletons. The
+numbers of positive entries in the three rows are distinct,
+as are those in the columns. Hence permutations preserving
+$M$ fix all indices.
+
+The affine map $a\mapsto(1-a_1-a_3,a_2)$ sends the anchor
+coordinates to $(0,0)$ or $(1,1)$ and the active coordinates to
+$(t_j,t_j^2)$. The $t_j$ are distinct because their finite binary
+expansions have two nonzero digits separated by $j$ positions.
+The functional $(t,b)\mapsto 2t_jt-b$ uniquely maximizes at
+$u_j$ on $K$. Its gap from the maximum at a generator tagged
+$(t,t^2)$ is $(t-t_j)^2$, and the mixture representation
+extends uniqueness to $K$.
+
+Append $u_j$ to the anchor lists on both sides. In any public
+realization of this array, the anchor positions in every raw
+constituent are fixed by the preceding argument. The payoffs of
+each appended strategy against the opposite anchors recover its
+mean $\R^3$ coordinate. The maximizing tag functional therefore
+forces the appended strategy to be $u_j$ in each constituent.
+A publicly equivalent restriction contains every generator
+on both sides, so its two closed convex bodies both equal $K$.
+\end{proof}
+
+\begin{lemma}[Public name from the schedule]\label{l:publicname}
+The public family has a Hausdorff name computable from the
+schedule. The stage-$S$ finite generator game gives error at
+most $2^{-S}$ simultaneously at every shape.
+\end{lemma}
+
+\begin{proof}
+Keep the anchors and labels active through stage $S$. For
+each later active label independently choose a fair sign $\xi_j$
+and replace $u_j$ by the anchor mixture
+$(z+\delta_j\xi_jv,0)$. Use the same signs on both sides and
+throughout each table. Apply the replacements to mixtures
+with their original weights. The sums converge because the
+replacements lie in a bounded finite polytope and the weights
+sum to one.
+
+An old generator against a later one gives mean payoff with
+$z$ in place of $a_j$, with error at most $2t_j$. For two later
+generators $u_h,u_j$ the mean is
+$z^TMz+\mathbf1_{h=j}d_j$ by independence and $v^TMv=2$.
+The desired payoff differs by at most $2t_h+2t_j$. Bilinearity
+extends the bounds to strategy mixtures, and convexity extends
+them to the public set. The reverse inclusion is by restriction.
+The Hausdorff error is at most $4\sup_{s_j>S}t_j\le2^{-S}$.
+The finite-stage public sets are rational polytopes. Indeed
+they are the convex hulls of generator-list tables by separate
+affineness in every list entry, and the Hilbert contribution
+is $d_j$ on a common label and zero otherwise.
+\end{proof}
+
+\begin{lemma}[Decoding an activation]\label{l:decode}
+The raw family and the activation bits for labels less than $j$
+compute whether $j$ is active.
+\end{lemma}
+
+\begin{proof}
+If $k$ earlier labels are active, put $m=3+k+1$. For an $m$ by $m$
+matrix $A$ define
+\[
+   \kappa(A)=\min_{\|w\|_1=1}\|Aw\|_\infty .
+\]
+This is computable by optimization over a fixed rational polyhedral
+sphere and is $1$-Lipschitz in the largest absolute entry norm.
+Its maximum over the raw set at shape $(m,m)$ is therefore
+computable from that Hausdorff name.
+
+If $j$ is active, the raw set contains the square table $A$ using
+the anchors and all active labels at most $j$. Write $g_h$ for the
+coordinate vector of label $h$ in the optional block of $A$.
+Block multiplication gives
+\[
+ A^{-1}=
+ \begin{pmatrix}M^{-1}&0\\0&0\end{pmatrix}
+ +\sum_{h\,\text{active},\ h\le j}
+        d_h^{-1}(-a_h,g_h)(-a_h,g_h)^T .
+\]
+The absolute entries of $M^{-1}$ sum to $3$ and
+$\|(-a_h,g_h)\|_1\le2$. Since $d_{h+1}=d_h/256$, the absolute
+entries of $A^{-1}$ sum to at most
+$3+4(256/255)d_j^{-1}<6d_j^{-1}$. This bounds its
+$\ell^\infty\!\to\ell^1$ norm, so $\kappa(A)\ge d_j/6$.
+
+If $j$ is absent, replace every later active generator by $(z,0)$
+in the mixtures for a raw table. Every generator payoff changes
+by at most $4\sup_{h>j}t_h+d_{j+1}\le2d_{j+1}$, taking the
+supremum over active later labels and zero for an empty set.
+The bound also holds for mixtures. The new table uses at most
+$m-1$ generators on each side and has rank at most $m-1$.
+Consequently the original table has $\kappa\le2d_{j+1}=d_j/128$.
+Comparing the maximum to $d_j/16$ decides the bit.
+\end{proof}
+
+For the lower bound from parallel $\LPO$, activate label $2e+1$
+at the first stage $s\ge2e+1$ that has observed a $1$ in the
+first $s+1$ entries of binary stream $e$, starting with $e=0$.
+Activate every positive even label $j$ at stage $j$.
+Lemma~\ref{l:publicname} computes a public name, and
+Lemma~\ref{l:leastfamily} ensures that its recovered raw family
+belongs to this game. Apply Lemma~\ref{l:decode} successively in
+label order. The odd answers give the parallel $\LPO$ output.
+The even labels make both bodies infinite-dimensional because
+the corresponding Hilbert coordinates are independent.
+
+For the lower bound from $\Lim_{\N}$, read an eventually constant
+integer stream from stage $0$. Whenever its value changes,
+activate the next unused label in order starting from $1$.
+The stage is at least the label. The finitely many active labels
+form an initial segment. The anchors and active points are
+affinely independent by the distinct Hilbert coordinates, so
+the bodies are simplices with rational vertex payoffs. As before,
+compute the public name and use the raw name to find the first
+absent label. Its predecessor is the number of changes. Read
+the input stream until that many changes have occurred and
+return the current value, using the initial value if the count
+is zero. This proves Theorem~\ref{t:degrees}.
+
+\section{Finite bounds}\label{s:bounds}
+
+Write $\LPO^P$ for $P$ parallel instances of $\LPO$, with
+$\LPO^0$ the computable degree. For a tuple of dimension bounds
+$D_i$ let $c_i=(D_i-1)_+$ and define
+\[
+ p(c)=\min\left(\left\lfloor\frac{\sum_i c_i}{2}\right\rfloor,
+                       \sum_i c_i-\max_i c_i\right).
+\]
+This is the maximum number of edges in a loopless multigraph
+on the players with degrees bounded by $c_i$. Indeed each edge
+uses two units of capacity and at least one unit outside a
+largest-capacity vertex. If that vertex has at least the
+capacity of the rest, the corresponding parallel-edge star
+achieves the upper bound. Otherwise the largest capacity is
+at most half the total. Pair two largest positive capacities,
+decrementing both. Whenever the largest capacity is at most
+half the total rounded up, it is still at most half rounded
+up after this decrement. A third unchanged capacity exceeding
+that bound would require three capacities each greater than
+half the new total rounded up, which exceeds the old total
+whenever a pair can be formed. Continue to obtain half the
+total rounded down.
+
+\begin{theorem}[Bounded dimensions]\label{t:bounded}
+With fixed $n,q$ and fixed dimension bounds $D_i$ on the least
+reduced game, recovery has degree $\LPO^{p(c)}$. More generally,
+with just the bound $P$ on the edge count $p((d_i-1)_+)$ for the
+actual affine dimensions $d_i$, recovery has degree $\LPO^P$
+when $n\ge2$ and $q\ge1$.
+\end{theorem}
+
+\begin{proof}[Upper bounds]
+Put $c_i^*=(d_i-1)_+$ and $p_*=p(c^*)$.
+Lemma~\ref{l:dim} semidecides $p_*\ge h$ for each $h$ by testing
+the capacities from the running rank tuple. With an upper
+bound $P$ on $p_*$, one parallel call to $\LPO^P$ returns
+$p_*$. If dimensions may be infinite, define capacity and
+edge count as suprema of their finite counterparts. A finite
+edge count allows at most one infinite dimension. The affine
+signature against the opponents' finite affine bases then
+separates that player's strategies and makes the last dimension
+finite as well.
+
+With $p_*$ known, search over the normalized parameter spaces
+of all dimension tuples with $p((d_i'-1)_+)\le p_*$. It suffices
+to search dimensions at most
+$\max\{p_*+1, q(p_*+2)^{n-1}\}$. Indeed all but at most one
+capacity of the core are at most $p_*$, since two larger
+capacities would allow $p_*+1$ parallel edges between them.
+Their dimensions are at most $p_*+1$. The remaining reduced
+body injects by its affine signature into the vector space
+of payoffs against all opponent basis profiles, of dimension
+at most $q(p_*+2)^{n-1}$. Thus the finite union of compact
+parameter spaces contains a representative of the core.
+
+Impose the same closed conditions as in Section~\ref{s:upper}.
+A surviving game after reduction has dimensions at least the
+core dimensions by the least restriction theorem, and its
+edge count is at most $p_*$, since reduction can only decrease
+the ambient dimensions. If a core dimension is zero, every
+publicly equivalent reduced game has dimension zero there.
+Indeed, every public array with two entries for that player
+has equal payoffs at the two entries against every opponent
+profile. If two positive core dimensions strictly increased,
+their capacities would each increase by at least one. Adding
+an edge between these two players to a maximizing multigraph
+would increase the edge count, a contradiction.
+
+Hence the normalized section of the core in the surviving reduced
+game is onto in all but at most one coordinate, by equality of
+those finite dimensions and the existence of its affine left
+inverse. The normalized simulation theorem of \cite{hidden}
+preserves the payoff after applying the affine projection on
+every profile with at most one entry outside the section.
+So it preserves all payoffs for this surviving game. Section and
+projection give equality of the raw sets. The compact-parameter
+computation in Section~\ref{s:upper} now applies with $p_*$
+alone.
+\end{proof}
+
+\begin{proof}[Lower bounds]
+Coordinates with bound zero can be taken to be singleton
+players. Discard them from the construction and restore them
+with a payoff independent of their choices. A scalar payoff
+embeds in any positive payoff dimension. If $p(c)=0$ there
+is no lower reduction to show. We activate the edges of a
+fixed loopless multigraph with $p(c)$ edges and degree bounds
+$c_i$, one edge for each of the $\LPO$ inputs. Give each edge
+with a positive input a label in order of activation, using
+at most one activation per stage and delaying pending
+activations in a fixed queue if needed. If label $j$ activates
+at stage $s_j$, put $t_j=2^{-s_j-6}$. The tags are distinct and
+$s_j\ge j$. The decoder in each construction returns the
+number of activated edges. Then wait for that many positive
+inputs to be witnessed in the original streams.
+
+First suppose there are two remaining players. The common
+simplex is indexed by signs $-,+$ and the labels $1,\ldots,k$
+that activate. On sign pairs take their sign product. Set
+$T(j,j)=1$, $T(j,\pm)=t_j$, $T(\pm,j)=t_j^2$ and, for $i<j$,
+$T(i,j)=t_i$, $T(j,i)=t_i^2$. Separate affine extension
+defines the payoff. Replacing unseen labels by independent
+fair signs, common to both players, reproduces the payoff
+exactly for two equal labels and for observed optional labels
+against unseen labels. For other changed entries the error
+is at most the largest unseen tag. This gives a public name
+from the stages as in Lemma~\ref{l:publicname}.
+
+Any public realization of the full vertex table has every
+diagonal entry $1$ in every raw constituent. As all off-diagonal
+entries are less than $1$, each corresponding row and column
+strategy is pure on a common label. The entry $-1$ between
+the two signs forces their images to be the two sign vertices,
+possibly swapped. For each optional label $j$, average its
+payoffs across these two columns and across these two rows,
+respectively. In any raw constituent the resulting tag is
+$(0,0)$ for a sign or $(t_h,t_h^2)$ for label $h$. Its mean
+$(t_j,t_j^2)$ forces label $j$ in each constituent by the strict
+gap of $(t,b)\mapsto 2t_jt-b$. Thus every publicly equivalent
+restriction contains the full simplex. Reduction also leaves
+the simplex intact. In the mixed-difference matrix with both
+references equal to the sign midpoint, the $+$ coordinate
+has diagonal $1$ and zero mixed entries with all optional
+labels. On optional labels the diagonal is $1-t_j-t_j^2$,
+with entries $-t_j^2$ at $(i,j)$ and $-t_j$ at $(j,i)$ for $i<j$.
+This block is strictly row diagonally dominant, since
+$(j-1)t_j+\sum_{h>j}t_h^2<1/32$ and $t_j\le 2^{-j-6}$.
+Its full rank proves separation on both sides.
+
+The raw table is uniformly within $1/64$ of the table
+from the same strategies interpreted as convex combinations
+of $-e_1,e_1,e_2,\ldots,e_{k+1}$ with dot product.
+In the latter game $I_m$ is a raw table when $m\le k+1$.
+When $m>k+1$, suppose a dot-product table is within $1/4$ of
+$I_m$ in the maximum norm. A diagonal payoff greater than
+$3/4$ requires both vectors to have an aligned coordinate
+of absolute value greater than $3/4$. Each vector has
+$\ell^1$ norm at most $1$. Different dominant coordinates
+would bound the absolute dot product by $1/2$, and opposite
+signs at the same dominant coordinate would bound the payoff
+above by $1/4$. Two diagonal pairs must then repeat a
+coordinate. The absolute value of the off-diagonal payoff
+between them exceeds $(3/4)^2-(1/4)^2=1/2$, a contradiction.
+Thus for the constructed game the distance of $I_m$ to the
+raw set is at most $1/64$ for $m\le k+1$ and at least
+$1/4-1/64$ for $m>k+1$. Comparison to $1/8$ recovers $k$.
+Both dimensions equal $k+1$, within the bounds.
+
+Now suppose at least three players remain, cyclically indexed,
+and let $N$ be their count. Player $i$ has a simplex on the
+two signs and the active incident edges. Define affine readings
+$s_i,t_i,u_i,x_{i,e}$ on this simplex. At a sign vertex its
+$s_i$ equals that sign and the rest are zero. At edge $e$ with
+tag $t_e$ the readings are $s_i=0$, $t_i=t_e$, $u_i=t_e^2$
+and $x_{i,e}=1$, with all other edge coordinates zero.
+Define the scalar payoff
+\[
+ F=\sum_i (4N s_i+t_i+u_i s_{i+1})
+       +\sum_{i<j}s_i s_j
+       +\sum_{e=ij\text{ active}}x_{i,e}x_{j,e}.
+\]
+Replace each unseen edge vertex at its endpoints by the same
+fair sign, independently for different edges. The linear
+sign terms and the pair terms agree in mean, because the
+product for two copies of the same unseen edge is $1$
+and independent signs give zero. The only errors come from
+the tag terms of unseen vertices. They are bounded in total
+by $2N$ times the largest unseen tag. This gives a uniform
+public Hausdorff name from the rational finite-stage tables.
+
+The all-plus and all-minus profiles uniquely maximize and
+minimize $F$. For the maximum, a change from all plus at
+$r\ge1$ vertex positions loses at least $4Nr$ in the sign sum.
+Every pair contribution is at most $1$, its all-plus value,
+and the tag terms can add at most $N(1/64+1/64^2)$. For the
+minimum each change from all minus adds at least $4N$ in
+the sign sum, and can lower the pair contributions by at most
+$2(N-1)$ per changed position. The tag terms are nonnegative.
+Separate affine extension proves uniqueness on the product
+of the simplices. In each constituent of a public realization
+of the full vertex table, these extrema therefore pin all
+sign entries.
+
+Evaluate each remaining entry of player $i$ against all opponent
+sign profiles. Subtract the known opponent-only terms. As a
+function of the opponent signs the remaining expression is
+\[
+ 4N s_i+t_i+s_i\sum_{j\ne i}s_j+u_i s_{i+1}.
+\]
+The coefficient at any $j\ne i,i+1$ reads $s_i$. The constant
+and the coefficient at $i+1$ then read $t_i,u_i$. This also
+holds for means in a public realization. As above, the tag
+$(t_e,t_e^2)$ of an edge uniquely maximizes the functional
+$(t,b)\mapsto 2t_et-b$ at that player's edge vertex. Every
+constituent must therefore realize that edge at that entry.
+This proves minimality.
+
+For reduction and decoding, use raw mixed differences. Take
+player $i$'s reference at the sign midpoint, then list plus
+and the active incident edges on its other rows. The opponent
+reference tuple is all sign midpoints. Take as further opponent
+tuples one with plus only at a fixed $j\ne i,i+1$, then for
+each active edge $e$ incident to $i$ take its other endpoint
+playing $e$ and all other opponents at midpoints. Use the
+mixed differences
+$F(a,b)-F(a,0)-F(0,b)+F(0,0)$, with $0$ indicating the
+corresponding reference. The first column is $(1,0,\ldots,0)^T$.
+The block on the edge rows and columns is the identity, by the
+edge products. The sign row can have additional entries from
+the term $u_{i-1}s_i$. The resulting triangular matrix and its
+leading principal minors all have determinant $1$. Hence the
+game is reduced and its dimensions are $1$ plus the active
+degrees. For each $i$, the maximum absolute $r$ by $r$ minor of
+this mixed flattening, ranging over raw tables and the choices of
+rows and columns, is at least $1$ for $r$ at most its dimension
+and zero above it. The witnesses fit into the raw shape with
+list sizes $D_i+1$ for the remaining players. Indeed each list
+uses at most its midpoint, plus and its incident edges.
+Continuity and computability of these finitely many determinants
+give a raw decoder by a threshold $1/2$. Half the sum of the
+decoded dimensions minus one per participating player is the
+number of activations.
+
+This proves the lower bound for fixed dimensions. For the promise
+on edge count alone, use $P$ parallel edges on two players and
+singleton strategies for all the others. Each activated edge
+increases the edge count by one, so the promise holds.
+\end{proof}
+
+\paragraph{Acknowledgment.}
+ChatGPT assisted with the mathematical development, drafting and
+checking of the examples.
+
+\begin{thebibliography}{9}
+\bibitem{strategic}
+J.~Gray and N.~Etz,
+\emph{Recovering an affine game from payoff arrays},
+27 December 2026.
+\href{strategic-recovery.pdf}{Manuscript}.
+
+\bibitem{hidden}
+J.~Gray and N.~Etz,
+\emph{Hidden recommendations},
+companion manuscript.
+\href{hidden-recommendations.pdf}{Manuscript}.
+
+\bibitem{rockafellar}
+R.~T. Rockafellar,
+\emph{Convex Analysis},
+Princeton University Press, 1970.
+\end{thebibliography}
+\end{document}

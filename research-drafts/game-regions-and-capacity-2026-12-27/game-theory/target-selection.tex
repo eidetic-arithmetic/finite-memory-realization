@@ -1,0 +1,632 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.95in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,allcolors=blue!55!black]{hyperref}
+\hypersetup{pdftitle={Selecting a Nash profile at a prescribed report},
+  pdfauthor={Jason Gray and Nick Etz}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\WKL}{\mathrm{WKL}}
+\title{Selecting a Nash profile at a prescribed report}
+\author{Jason Gray and Nick Etz}
+\date{27 December 2026}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We construct two-player common-payoff games with a fixed dot product,
+a fixed public array family, and the same four rational Nash reports.
+At one prescribed report the Nash profiles are computably homeomorphic
+to an arbitrary nonempty effectively closed subset of the unit
+interval, uniformly in its negative name. The bodies are full
+dimensional and computably compact in four dimensions. Target selection
+has the strong Weihrauch degree of weak K\H{o}nig's lemma, even in
+this family. Approximate Nash profiles with the target report exactly
+are computable. A modulus that converts small regret and report error
+into proximity to a target equilibrium computes a Hausdorff name of
+the prescribed set, and conversely. A three-dimensional variant uses
+six fixed reports. In two dimensions a computable body containing zero
+and having finitely many Nash reports admits a computable Nash profile
+at each computable report it attains.
+\end{abstract}
+
+\section{Public arrays and the selection problem}\label{s:problem}
+
+Both players use the same nonempty compact convex set
+$K\subseteq\R^d$. The report and both payoffs at $(x,x')$ are
+$u(x,x')=\langle x,x'\rangle$. A raw array is the matrix of reports of
+two finite lists of actions. A public array is in the convex hull of
+the raw arrays of the given shape. Equivalently, a finite shared draw
+chooses both action lists and the array is their mean.
+The intersection and union results in \emph{Hidden recommendations}
+describe which reports can be realized at Nash equilibria over games
+with the same public arrays \cite{hidden}. Here we prescribe a report
+and ask for a Nash profile in a given presentation.
+
+Write $e_1=(1,0,\ldots,0)$. Suppose $K$ contains $\pm e_1$ and lies in
+the $\ell_1^d$ unit ball. Its public arrays agree with those of the
+signed scalar game on $[-1,1]$ with payoff $ab$. The restriction to
+the segment $[-e_1,e_1]$ already supplies the scalar raw arrays. In
+the other direction let $S$ consist of $d$ independent fair signs.
+Use the same draw for both lists, mapping an action $x$ to the scalar
+$S\cdot x\in[-1,1]$. Then
+\[
+ \mathbb E\big[(S\cdot x)(S\cdot x')\big]=\langle x,x'\rangle .
+\]
+This simulation works at all list sizes. If reports are presented as
+two payoff coordinates, apply the diagonal map $u\mapsto(u,u)$.
+
+For a compact Euclidean set, a Hausdorff name gives a finite rational
+set at Hausdorff distance at most $2^{-n}$ for every $n\in\N$. A
+negative name of a closed set is an enumeration of rational open balls
+whose union is its complement, relative to the specified ambient
+space. An effectively closed set has a computable negative name. A
+computably compact body here has a computable Hausdorff name.
+Uniform constructions also apply to names used as oracles.
+
+For $p,q\in K$ the Nash inequalities imply
+\[
+ \langle p,q\rangle\ge \|p\|_2^2,\qquad
+ \langle p,q\rangle\ge \|q\|_2^2
+\]
+by playing the opponent's action. Consequently $p=q$. The diagonal
+profile $(p,p)$ is Nash exactly when
+\begin{equation}\label{e:support}
+ \langle p,x\rangle\le \|p\|_2^2\quad(x\in K).
+\end{equation}
+We call such a point self-supporting. Its report is $\|p\|_2^2$.
+
+\section{The four-report construction}\label{s:four}
+
+Fix the positive rationals
+\begin{equation}\label{e:constants}
+ v=\frac1{64},\qquad \rho=\frac1{1024},\qquad
+ \delta=\frac{\rho^2}{16}=\frac1{16777216}.
+\end{equation}
+For a set $C\subseteq[0,1]$, its input representation is a negative
+name relative to $[0,1]$.
+
+\begin{theorem}\label{t:four}
+From a negative name of a nonempty closed $C\subseteq[0,1]$, one can
+compute a Hausdorff name of a full-dimensional compact convex body
+$K_C\subseteq\R^4$ containing $\pm e_1$ and contained in the
+$\ell_1^4$ unit ball. The public arrays of its dot-product game agree
+with the signed scalar game and its Nash reports are exactly
+\[
+ \{0,v,v+\delta,1\}.
+\]
+Its Nash fiber at $v$ is computably homeomorphic to $C$, by maps
+independent of the input name and of $C$. Each of the other reports
+has fixed computable Nash profiles. For each rational $\varepsilon>0$,
+one can compute a profile of report exactly $v$ and both regrets less
+than $\varepsilon$, uniformly in the input.
+\end{theorem}
+
+\begin{lemma}\label{l:zeros}
+From the negative name one can compute a nonnegative $C^{1,1}$
+function $w$ on $\R$ such that
+\[
+ \{y\in[0,1]:w(y)=0\}=C,\qquad
+ \|w\|_\infty\le1,\qquad \|w'\|_\infty\le1,\qquad
+ \operatorname{Lip}(w')\le1 .
+\]
+\end{lemma}
+\begin{proof}
+Read the negative name as a stream of bounded rational open intervals,
+allowing blank entries. For an interval $(a,b)$ of length $L=b-a$,
+use
+\[
+ \phi(s)=
+ \begin{cases}s^2(1-s)^2&0\le s\le1,\\0&\text{otherwise},\end{cases}
+ \qquad
+ \beta_{a,b}(y)=\tfrac12\min(1,L,L^2)\,\phi((y-a)/L).
+\]
+On $[0,1]$ the polynomial has $|\phi|\le1$, $|\phi'|\le1$,
+and $|\phi''|\le2$. Its value and first derivative vanish at the
+endpoints, so $\phi'$ is globally $2$-Lipschitz. Each bump and its first
+derivative have supremum norm at most one, and the derivative is
+$1$-Lipschitz. Sum the successive bumps with weights $2^{-j-1}$ for
+$j\ge0$, using the zero function for a blank. The tails give
+computable uniform bounds for the function and its derivative.
+Every point outside $C$ belongs to an enumerated interval and hence
+gives a positive summand. Points of $C$ give zero in every summand.
+\end{proof}
+
+\begin{lemma}\label{l:graph}
+Let $D=[0,1]\times[-1,1]$, let $Y=y-\tfrac12$, and set
+\begin{equation}\label{e:graph}
+ \begin{aligned}
+  P(y,z)&=\frac{zw(y)+z^3}{1+w(y)}-\tfrac14 z^4 Y^2,\\
+  f(y,z)&=v+\delta P(y,z),\\
+  h(y,z)&=\sqrt{f(y,z)-\rho^2(z^2+Y^2)},\\
+  b(y,z)&=(\rho z,\rho Y,h(y,z)).
+ \end{aligned}
+\end{equation}
+The height $h$ is positive and strictly concave on $D$. All points
+$b(y,z)$ have $\ell_1$ norm less than $1/2$. In
+$B=\conv(\{0\}\cup b(D))$, the nonzero self-supporting points are
+precisely the graph points at which
+\begin{equation}\label{e:stationarity}
+ \nabla f(y,z)\cdot((y',z')-(y,z))\le0
+       \quad ((y',z')\in D).
+\end{equation}
+The points satisfying \eqref{e:stationarity} are
+$(y,0)$ with $y\in C$ and the single point $(\tfrac12,1)$.
+Their squared norms are $v$ and $v+\delta$, respectively.
+\end{lemma}
+\begin{proof}
+The first term of $P$ is a convex combination of $z$ and $z^3$.
+Thus $|P|\le17/16$. Put $q=w/(1+w)$, so that
+$P=z^3+(z-z^3)q-\tfrac14z^4Y^2$. The bounds in
+Lemma~\ref{l:zeros} give $|q'|\le1$ and $|q''|\le3$ wherever
+$w''$ exists. The componentwise absolute bounds for the Hessian of
+$P$, in the order $y,z$, are
+\[
+ |P_{yy}|\le 7/2,\qquad |P_{yz}|\le3,\qquad
+ |P_{zz}|\le27/4.
+\]
+The maximum row sum is less than $10$. These bounds apply to the
+second derivative along each line almost everywhere after multiplying
+by the squared speed of the line. For a line with constant $y$ this
+uses the bound on $P_{zz}$ alone. For a line with varying $y$ the
+exceptional set for $w''$ pulls back to a null set. Along each line
+the first derivative is Lipschitz, so the bounds can be integrated.
+The radicand in \eqref{e:graph} is therefore strictly concave since
+$10\delta<2\rho^2$. The constants in \eqref{e:constants} and
+the rectangle bounds imply
+\begin{equation}\label{e:height-bounds}
+ \frac{3v}{4}
+ <v-\frac{17\delta}{16}-\frac{5\rho^2}{4}
+ \le h^2\le v+\frac{17\delta}{16}<\frac1{16},
+ \qquad
+ \|b\|_1\le\tfrac32\rho+h<\tfrac12.
+\end{equation}
+The square root is increasing and concave on this range, giving
+strict concavity of $h$.
+
+Every nonzero $a\in B$ has positive third coordinate. Indeed a finite
+convex decomposition of $a$ uses some graph point, and every graph
+height is positive. For $a$ self-supporting, the supporting functional
+$\langle a,\cdot\rangle$ has maximum $\|a\|_2^2>0$. On the graph
+it is a linear function of $(y,z)$ plus a positive multiple of the
+strictly concave height. It has a unique maximizing graph point.
+The origin is excluded by the positive value, so a convex
+decomposition forces $a$ to equal that graph point. Conversely at
+$a=b(y,z)$ the graph functional has gradient $\tfrac12\nabla f(y,z)$
+at $(y,z)$, by differentiating $\|b(y,z)\|_2^2=f(y,z)$.
+Concavity makes \eqref{e:stationarity} equivalent to maximizing
+over the graph. The positive value at $a$ then also beats the origin.
+
+For the classification, compute
+\[
+ P_z=\frac{w+3z^2}{1+w}-z^3Y^2
+     \ge \frac{w}{2}+\frac54 z^2,
+ \qquad
+ P_y(y,0)=0,\qquad P_y(y,1)=-\tfrac12 Y .
+\]
+At $z<1$ a positive $P_z$ permits an increase in the $z$ direction,
+including at $z=-1$. Its zeros occur exactly at $z=0$, $y\in C$,
+where both derivatives vanish. At $z=1$ the $z$ inequality holds
+and the $y$ inequality forces $Y=0$, including when $y$ is an endpoint.
+The claimed squared norms follow by evaluating $f$ at these points.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:four}]
+Use $B$ from Lemma~\ref{l:graph} and set
+\begin{equation}\label{e:body}
+ K_C=\{(t,(1-t^2)b): -1\le t\le1,\ b\in B\}.
+\end{equation}
+This is a compact image. Convexity follows from $0\in B$ and
+concavity of the nonnegative factor $1-t^2$. More explicitly, a
+convex combination of two slices at $t,s$ has its last three
+coordinates in $\big(\lambda(1-t^2)+(1-\lambda)(1-s^2)\big)B$,
+which is contained in the slice at $\lambda t+(1-\lambda)s$.
+The norm bound follows from
+\[
+ |t|+(1-t^2)\|b\|_1\le |t|+\tfrac12(1-t^2)\le1 .
+\]
+The body contains $\pm e_1$. It is full dimensional because $B$
+contains the origin and the three linearly independent graph points
+at $(y,z)=(\tfrac12,0),(1,0),(\tfrac12,1)$. Uniform computability
+follows by taking the computable compact images of the rectangle,
+its convex hull with the origin, and the product in \eqref{e:body}.
+For the convex hull step, replacing generators by a finite
+Hausdorff approximation changes the hull by at most the same error.
+A finite rational approximation of that hull can be computed by
+taking convex combinations on a rational coefficient grid. Compact
+images in the other steps have computable moduli of continuity from
+the formulas and bounds above. The public array claim follows from
+Section~\ref{s:problem}.
+
+For $p=(t,(1-t^2)b)$ with $-1<t<1$, maximizing the linear
+functional with normal $p$ requires stationarity on
+$s\mapsto(s,(1-s^2)b)$. At $s=t$ the derivative of the functional is
+\[
+ t\bigl(1-2(1-t^2)\|b\|_2^2\bigr).
+\]
+The parenthesis is at least $1/2$, so $t=0$. At $t=0$ the
+self-support condition reduces exactly to self-support of $b$ in
+$B$. Indeed the slice $t=0$ tests all of $B$, and the other slices
+multiply these functional values by factors in $[0,1]$. Both
+endpoints $\pm e_1$ support themselves. Lemma~\ref{l:graph} now
+gives exactly $(0,0)$ at report zero, the diagonal profile at
+$(0,b(\tfrac12,1))$ at report $v+\delta$, and the diagonal profiles at
+$\pm e_1$ at report one.
+
+At report $v$ the homeomorphism is $y\mapsto(p_y,p_y)$ with
+\begin{equation}\label{e:encoding}
+ p_y=(0,0,\rho(y-\tfrac12),\sqrt{v-\rho^2(y-\tfrac12)^2}).
+\end{equation}
+The third coordinate recovers $y$. Both maps extend computably to
+their indicated ambient domains. The profiles in \eqref{e:encoding}
+have report $v$ for every $y\in[0,1]$. Their regrets are computable
+continuous functions of $y$, because optimizing a linear functional
+over $K_C$ is computable from its Hausdorff name. Search rational
+$y$ for both regrets strictly below $\varepsilon$. The test is
+semidecidable and some rational succeeds by continuity at a point
+of $C$.
+\end{proof}
+
+\section{Exact selection and point degrees}\label{s:degrees}
+
+For any compact convex body $K$ in a fixed rational box and any
+target report $r$, let
+\begin{align}
+ H_K(p)&=\max_{x\in K}\langle p,x\rangle,\notag\\
+ R_{K,r}(p,q)&=\max\bigl(
+ H_K(q)-\langle p,q\rangle, H_K(p)-\langle p,q\rangle, |\langle p,q\rangle-r|
+ \bigr).\label{e:residual}
+\end{align}
+This residual is continuous and uniformly computable from the
+Hausdorff name of $K$ and a name of $r$, even on the surrounding
+box. Its zero set on $K^2$ is the target fiber $Z_{K,r}$. It is
+effectively closed relative to these data in the surrounding box,
+since membership outside $K^2$ and the strict inequality $R_{K,r}>0$
+are both effectively open. The same argument for a game with
+computably compact Euclidean strategy sets and computable continuous
+payoffs uses the maximum deviation gain for each player. Such
+maxima are computable by compact optimization.
+
+Define \emph{target selection} on the dot-product presentations to
+take a Hausdorff name of $K$ and a name of $r$ and return a point of
+$Z_{K,r}$, promised nonempty. Strong Weihrauch reducibility allows
+one oracle call, with computable preprocessing and a computable
+decoder that uses only the oracle output. Here $\WKL$ is the problem
+of producing a branch of an infinite binary tree given by its
+characteristic function.
+
+\begin{theorem}\label{t:wkl}
+Target selection in $[-1,1]^4$ is strongly Weihrauch equivalent to
+$\WKL$ for the dot-product games.
+The lower reduction uses only the bodies $K_C$ of
+Theorem~\ref{t:four} and the fixed report $v$. The upper reduction
+applies to every fixed finite ambient dimension.
+\end{theorem}
+\begin{proof}
+For the upper reduction, use the computable continuous surjection
+from binary streams onto the profile box that splits the stream into
+a fixed number of subsequences and reads each as the binary digits
+of an appropriately rescaled coordinate. The preimage of
+$Z_{K,r}$ is a nonempty negatively given closed subset of Cantor
+space. Enumerate the basic cylinders in its open complement.
+At length $m$, keep every binary word that has none of the forbidden
+prefixes seen by stage $m$. This is a decidable tree, and its infinite
+branches are exactly the preimage. The surjection decodes any branch
+without the original game.
+
+For the lower reduction let $T$ be an infinite binary tree and use
+the Cantor embedding
+\[
+ \iota(\alpha)=\sum_{j\ge0} 2\alpha_j3^{-j-1},\qquad
+ C=\iota([T]).
+\]
+A negative name of $C$ is computable from $T$. Enumerate the gaps of
+the Cantor set and, for each word outside $T$, an open interval
+containing its Cantor cylinder and disjoint from all other cylinders
+at that length. The intervals can be chosen rational since distinct
+cylinder intervals at any fixed positive length are separated by
+positive gaps. The empty word belongs to the infinite tree. Apply
+Theorem~\ref{t:four} to this name. From the returned profile recover
+$y$ by \eqref{e:encoding}, then decode the unique sequence
+$\iota^{-1}(y)$ by distinguishing the disjoint left and right
+cylinder intervals at each level. This gives a branch without access
+to $T$ in the decoder.
+\end{proof}
+
+\begin{corollary}\label{c:points}
+Across the constructions from computable negative names, the sets of
+Turing degrees of target profiles are exactly the degree spectra
+of nonempty effectively closed subsets of $[0,1]$. This includes
+a single computable presentation
+with no computable profile at report $v$, although it has computable
+profiles at all its other Nash reports.
+\end{corollary}
+\begin{proof}
+For the constructed family the two maps in \eqref{e:encoding} are
+computable inverses, so an oracle computes one of the corresponding
+points exactly when it computes the other. An explicit instance
+with no computable point is obtained from disjoint computably
+enumerable sets $A_0,A_1\subseteq\N$. Put $j$ in $A_0$ when the $j$th
+partial computable function on input $j$ halts with output $0$, and
+put it in $A_1$ when the output is $1$. Take the Cantor image of all
+binary streams that are $1$ on $A_0$ and $0$ on $A_1$.
+These requirements are compatible and their violations form a
+computably enumerable union of cylinders. The diagonal condition
+on its own index excludes every computable binary stream.
+\end{proof}
+
+\section{Computing a stability modulus}\label{s:modulus}
+
+A modulus for $(K,r)$ is a function $m\colon\N\to\N$ satisfying
+\begin{equation}\label{e:mod}
+ R_{K,r}(p,q)\le 2^{-m(n)}
+ \quad\Longrightarrow\quad
+ \dist((p,q),Z_{K,r})\le2^{-n}
+ \qquad ((p,q)\in K^2).
+\end{equation}
+Use the Euclidean metric, or any fixed computably equivalent norm
+with known comparison bounds. Compactness supplies a modulus as
+long as $Z_{K,r}$ is nonempty.
+
+\begin{theorem}\label{t:modulus}
+Uniformly relative to a presentation and its attained target, a
+Hausdorff name of $Z_{K,r}$ computes a modulus \eqref{e:mod}, and
+every such modulus computes a Hausdorff name of $Z_{K,r}$.
+For the family in Theorem~\ref{t:four}, the equivalent output is a
+Hausdorff name of $C$. For a computably presented pair $(K,r)$ these outputs
+have a least possible Turing degree, which is a computably enumerable
+degree. Every computably enumerable degree occurs in the family.
+\end{theorem}
+\begin{proof}
+Given the Hausdorff name of $Z=Z_{K,r}$ its distance function is
+computable. For each $n$, search for a $k$ for which the two effectively
+open sets
+\[
+ \{x:R_{K,r}(x)>2^{-k}\},\qquad
+ \{x:\dist(x,Z)<2^{-n}\}
+\]
+cover $K^2$. Coverage is semidecidable from the Hausdorff name of
+$K^2$. For instance enumerate finite rational subcovers and verify
+that a sufficiently accurate finite approximation of $K^2$ lies
+inside the proposed union with a positive margin. The search
+terminates by compactness, since $R_{K,r}$ has a positive minimum
+on the closed part of $K^2$ outside the distance neighborhood
+whenever that part is nonempty. Use the resulting $k$ as $m(n)$.
+
+Conversely use $m$ to fix $\eta=2^{-m(n+2)}$. Choose a finite rational
+Hausdorff approximation $Q$ of $K^2$ with error
+$\gamma\le2^{-n-2}$, small enough that varying the argument of $R_{K,r}$
+by at most $\gamma$ changes its value by at most $\eta/4$ on a fixed
+larger box. Formula \eqref{e:residual} gives a uniform computable
+Lipschitz bound there. Estimate $R_{K,r}$ at every point of $Q$
+within $\eta/4$ and retain points whose estimate is at most $\eta/2$.
+Each point of $Z$ has a retained point within $\gamma$. For each
+retained point there is a point of $K^2$ within $\gamma$ with
+residual at most $\eta$, and that point is within $2^{-n-2}$ of $Z$.
+The retained set is a Hausdorff approximation to $Z$ within $2^{-n}$.
+
+In the constructed family, the fixed computable maps
+\eqref{e:encoding} and its coordinate inverse yield the equivalence
+of Hausdorff names for $C$ and $Z$. Compact images under these maps
+can be approximated with their computable moduli of continuity.
+For the degree assertion consider first an effectively closed
+nonempty $C\subseteq[0,1]$. Let $(q_j)_{j\ge0}$ be a computable
+dense list of rationals that includes finite grids of arbitrarily
+small mesh. The real
+\[
+ L_C=\sum_{j\ge0}2^{-j-1}\dist(q_j,C)
+\]
+has a computable increasing rational approximation. Indeed
+$\dist(q_j,C)>s$ for a nonnegative rational $s$ is semidecidable
+by covering the closed interval $[q_j-s,q_j+s]\cap[0,1]$ with the
+enumerated complement of $C$. A Hausdorff name computes $L_C$.
+Conversely, approximate the distances from below simultaneously.
+With $L_C$ as an oracle, wait until an upper estimate of $L_C$ minus
+a current rational lower bound for the sum is smaller than a desired
+tolerance times $2^{-j-1}$. The distance at $q_j$ is then determined
+to that tolerance. Distance estimates on a sufficiently fine grid
+give a Hausdorff name by retaining the points whose estimates lie
+below a threshold larger than the mesh and evaluation error. The
+same argument on a bounded fixed Euclidean box uses rational grids
+and normalized distances, and applies to any effectively closed
+nonempty $Z$ above. A real with a computable increasing rational
+approximation has a computably enumerable degree. For irrational
+$L_C$, its computably enumerable strict rational lower cut and
+the real compute each other. A rational $L_C$ has degree zero.
+
+To realize each degree, for a computably enumerable $A\subseteq\N$
+use
+\begin{equation}\label{e:ce-example}
+ C_A=\{0\}\cup\{2^{-j-1}:j\notin A\}.
+\end{equation}
+The set consisting of zero and all the listed dyadic points is
+effectively closed. Its points other than zero can be removed
+effectively, one isolating interval for each index entering $A$.
+If $j\in A$, the distance from $2^{-j-1}$ to $C_A$ is at least
+$2^{-j-2}$. Otherwise the distance is zero, so a Hausdorff name
+decides $A$. The oracle $A$ gives a Hausdorff name by testing a
+finite dyadic prefix and using zero for the tail. Hence the degree
+of $A$ is the least degree of a Hausdorff name of $C_A$ and of a
+modulus for its game.
+\end{proof}
+
+\begin{corollary}\label{c:lim}
+The uniform task of computing a modulus from the presentation and
+attained report has Weihrauch degree $\operatorname{lim}$ for the
+family of Theorem~\ref{t:four}.
+\end{corollary}
+\begin{proof}
+Parallel answers to countably many eventual enumeration tests compute
+a Hausdorff name of a negatively given nonempty compact set in a
+fixed box. For every rational closed box in a grid, use one test
+of whether the enumerated complement eventually covers that box.
+The centers of boxes meeting the set give Hausdorff approximations.
+For the lower reduction from parallel enumeration tests, put the
+successful indices into $A$ in \eqref{e:ce-example}. Use the games
+of Theorem~\ref{t:four}, and decode the answers from any modulus by
+Theorem~\ref{t:modulus}. Parallel enumeration tests are equivalent
+to coordinatewise limits of eventually constant streams. Running
+Boolean maxima reduce the tests to limits. Given a sequence with
+eventually constant coordinates, test in parallel for each stage
+and coordinate whether any later value differs. An answer of no
+identifies a stage with the limiting value.
+\end{proof}
+
+\section{Dimension three and the planar obstruction}\label{s:dimension}
+
+\begin{theorem}\label{t:three}
+There is a three-dimensional counterpart of Theorem~\ref{t:four}
+with the same public arrays, the same target $v$, and six fixed
+Nash reports. Put $r_\pm=v\pm\delta$ and
+$J(r)=(r-\rho^2)/(1-2\rho+r)$. The reports in increasing order are
+\[
+ 0,\quad J(r_-),\quad J(r_+),\quad v,\quad v+\delta,\quad 1.
+\]
+The target fiber
+is computably homeomorphic to $C$ by fixed maps. All other reports
+have fixed computable profiles.
+\end{theorem}
+\begin{proof}
+Use $b$ from \eqref{e:graph}, and form
+\[
+ \widehat K_C=\conv(\{-e_1,e_1\}\cup b(D))\subseteq\R^3.
+\]
+The body is full dimensional and computably compact by the same
+graph spanning and finite approximation arguments as before. The
+$\ell_1$ norm bound follows from convexity of the unit ball and
+Lemma~\ref{l:graph}. It gives the public arrays by the shared signs.
+
+A self-supporting point $x$ of zero third coordinate lies on
+$[-e_1,e_1]$, since all graph heights are positive. The only
+possibilities are $0,\pm e_1$. For every other self-supporting point
+the positive third coordinate gives a unique maximizing graph
+point $b(y,z)$ for its functional. A decomposition over maximizing
+generators uses just this point or also one endpoint $\sigma e_1$
+with $\sigma\in\{-1,1\}$. Both endpoints cannot tie for the maximum
+since $\|x\|_2^2>0$.
+
+For $x=b(y,z)$ the classification in Lemma~\ref{l:graph} applies.
+At each candidate the squared norm exceeds $\rho$, whereas the
+values against the endpoints have absolute value at most $\rho$.
+Thus all these graph candidates persist, and the target graph
+profiles have $z=0$, $y\in C$.
+
+Now suppose $x=t\sigma e_1+(1-t)b(y,z)$ with $0<t<1$, and the
+two generators tie for the maximum. Then $\|x\|_2^2=|x_1|$.
+If $t<v/4$, \eqref{e:height-bounds} gives
+\[
+ \|x\|_2^2\ge(1-t)^2h^2>9v/16,\qquad
+ |x_1|\le t+\rho<5v/16,
+\]
+a contradiction. In particular $t\ge v/4$. At $(y,z)$ the
+partials of the graph functional with normal $x$ are
+\[
+ \partial_y\langle x,b\rangle=\tfrac12(1-t) f_y,\qquad
+ \partial_z\langle x,b\rangle=t\sigma\rho+\tfrac12(1-t)f_z.
+\]
+Here the derivatives act on the graph argument with $x$ held
+fixed. Since $|P_z|<4$, the $z$ partial has sign $\sigma$ by
+$2\delta<v\rho/4$. Maximization forces $z=\sigma$. There
+$P_y(y,\sigma)=-\tfrac12Y$, so $y=1/2$.
+
+Write $b_\sigma=b(\tfrac12,\sigma)$ and $r_\sigma=v+\sigma\delta$.
+The tie $\langle x,\sigma e_1-b_\sigma\rangle=0$ determines
+\[
+ 1-t=\frac{1-\rho}{1-2\rho+r_\sigma}.
+\]
+This coefficient belongs to $(0,1)$ since $r_\sigma>\rho$.
+Conversely the point with this coefficient has the tie, and
+$\sigma x_1>0$. The same height and coordinate bounds force
+$t\ge v/4$ at a tie. Its graph functional satisfies the two
+constrained derivative inequalities at $(\tfrac12,\sigma)$.
+Concavity yields the global graph maximum there. The opposite
+endpoint has smaller value, so the point is self-supporting.
+Its squared norm is the tied value
+$\sigma x_1=1-(1-t)(1-\rho)=J(r_\sigma)$.
+
+The function $J$ is increasing on the stated range, since its
+derivative is $(1-\rho)^2/(1-2\rho+r)^2$. Its two values are
+positive and at most $(v+\delta)/(1+v/2)<v$, using
+$v-\delta-2\rho>v/2$ and $\delta<v^2/2$. This gives the six reports.
+At the target the fixed encoding is obtained by deleting the first
+coordinate of $p_y$ in \eqref{e:encoding}. All remaining profiles
+described above depend only on the fixed constants.
+\end{proof}
+
+\begin{theorem}\label{t:plane}
+Let $K\subseteq\R^2$ be a computably compact convex set containing
+zero. Suppose its dot-product game has finitely many Nash reports.
+Then at every computable attained report there is a computable
+Nash profile. If a positive report has infinitely many profiles,
+its self-supporting points contain a nondegenerate circular arc of
+that radius.
+\end{theorem}
+\begin{proof}
+Report zero corresponds to the origin. Fix a positive report $r^2$.
+If its fiber is finite, it is effectively closed when $r^2$ is
+computable. Each of its points can be isolated by a closed rational
+box containing that point in its interior and no other point of
+the fiber. A negatively given singleton in a fixed compact box is
+computable. For each precision, search for a ball of that precision
+whose union with the enumerated complement covers the box. This
+semidecidable search terminates and gives a center approximating
+the singleton.
+
+Otherwise there are distinct self-supporting points of norm $r$
+at arbitrarily small angular separation $\theta$. Choose
+$0<\theta<\pi/2$ and parametrize their intervening arc by unit vectors
+$u_\phi$, $0\le\phi\le\theta$, with the first point $r u_0$.
+Let $a(\phi)$ be the largest $s$ with $s u_\phi\in K$. At the two
+endpoints $a=r$ by self-support. Each ray meets the chord between
+the points, and the line of that chord is at distance
+$r\cos(\theta/2)$ from zero. The supporting inequality at $r u_0$
+gives the upper bound, so on the entire closed angle interval
+\begin{equation}\label{e:arc-bounds}
+ r\cos(\theta/2)\le a(\phi)\le r/\cos\phi\le r/\cos\theta .
+\end{equation}
+The radial function $a$ is upper semicontinuous by compactness.
+For lower semicontinuity at $\phi$, join $a(\phi)u_\phi$ to either
+arc endpoint on the side from which the angle approaches. The
+nearby rays on that side meet the joining segment in points
+converging to $a(\phi)u_\phi$. This also works for one-sided limits
+at the endpoints, proving continuity.
+
+Every interior local extremum of $a$ gives a self-supporting point.
+At a local maximum, $x=a(\phi)u_\phi$ locally maximizes norm over
+$K$, since nearby points have angles close to $\phi$. Along the
+line from $x$ to any point in $K$ the first derivative of the
+squared norm is therefore nonpositive at $x$, giving
+\eqref{e:support}. At a local minimum, convexity and $0\in K$ imply
+that $a(\phi)u_\psi\in K$ for all $\psi$ sufficiently near $\phi$.
+A supporting normal at $x$ must be orthogonal to the tangent to
+this local circle by testing both angular directions. Its radial
+sign is outward by testing zero, so $x$ itself is a supporting normal.
+
+Choose the pair close enough that the squared interval in
+\eqref{e:arc-bounds} contains no Nash report distinct from $r^2$.
+If $a$ differs from $r$ anywhere on the interval, continuity and
+the endpoint values produce an interior local extremum at a
+different radius. This contradicts the choice of the pair.
+Hence $a=r$ across the interval and every interior point is
+self-supporting by the local minimum argument. A normalized rational
+direction lies in this arc, and multiplication by a computable $r$
+gives a computable target point.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{hidden}
+J. Gray and N. Etz, \emph{Hidden recommendations}, 27 December 2026.
+\href{https://github.com/Jason1649/Math/blob/main/research/obstructions-and-realization/game-theory/hidden-recommendations.tex}{Source}.
+\end{thebibliography}
+
+\paragraph{Acknowledgment.}
+OpenAI Codex assisted with the mathematics and writing.
+
+\end{document}

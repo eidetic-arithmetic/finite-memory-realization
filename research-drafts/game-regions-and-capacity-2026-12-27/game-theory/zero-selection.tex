@@ -1,0 +1,680 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.95in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,allcolors=blue!55!black]{hyperref}
+\hypersetup{pdftitle={Selecting a Nash strategy at a fixed zero report},
+  pdfauthor={Jason Gray and Nick Etz}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Cantor}{2^{\mathbb N}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\title{Selecting a Nash strategy at a fixed zero report}
+\author{Jason Gray and Nick Etz}
+\date{27 December 2026}
+\setlength{\emergencystretch}{2em}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+There is one computable two-player public price class in which every
+nonempty effectively closed class in Cantor space occurs as the
+Medvedev degree of choosing a Nash strategy for either player.
+All equilibria report $(0,0)$. The utilities are fixed rational
+separately affine functions and the reduced computably compact
+strategy bodies have dimensions $13$ and $10$. The column body is
+fixed. The Cantor class enters the row body through one planar face
+in its convex-hull presentation. The reductions are uniform in a
+program index for the enumeration of the complement of the class.
+\end{abstract}
+
+\section{The selection problem}\label{s:selection}
+
+We use two-player games with compact convex strategy bodies and two
+continuous separately affine utilities. The pair of utilities is the
+report. A raw array at list sizes $(m,n)$ records the report at all
+intersections of a list of $m$ row strategies and a list of $n$ column
+strategies. The public array set at $(m,n)$ is the convex hull of
+all these arrays. The maximum of a linear functional on this set is its
+public price. Equality of public array sets at every list size defines
+public equivalence \cite{recovery}. A game is \emph{reduced} if equality
+of the report against every opponent strategy implies equality of the
+strategies on the tested side.
+
+A compact Euclidean set is computably compact here if it has a
+computable Hausdorff name consisting of finite rational approximations
+at every dyadic precision. Strategies are given by fast Cauchy names
+in their ambient Euclidean spaces. For mass problems $A$ and $B$,
+write $A\le_{\mathrm M}B$ when one Turing functional takes every member
+of $B$ to a member of $A$. For subsets of Euclidean space we apply this
+definition to the sets of all names for their points. A Nash strategy
+of a player means its component in some Nash profile.
+
+\begin{theorem}\label{t:main}
+There exist fixed rational separately affine utilities on
+$\R^{13}\times\R^{10}$, a fixed computably compact convex column body
+in $\R^{10}$, and fixed computable public array sets with the following
+property. From any program index $e$ enumerating the complement of a
+nonempty effectively closed $P\subseteq\Cantor$, one can compute a
+compact convex row body in $\R^{13}$ such that
+\begin{enumerate}
+\item Both bodies are full dimensional, and the game $H_e$ using
+      these bodies and utilities is reduced.
+\item The public array sets of $H_e$ are the fixed ones at every list
+      size, and the set of its Nash reports is $\{(0,0)\}$.
+\item For each player separately, the set of names of its Nash
+      strategies is Medvedev equivalent to $P$. Both reductions are
+      uniform in $e$. The same equivalence holds for Nash profiles.
+\end{enumerate}
+The row body is the convex hull of a fixed face and a planar
+recommendation face specified using $e$.
+\end{theorem}
+
+\section{A fixed realization of binary diagonal avoidance}\label{s:fixed}
+
+Miller's fixed-point theorem in the form of
+Brattka, Le Roux, Miller and Pauly~\cite[Theorem 4.11 and
+Corollary 4.12]{bft} relates effective fixed sets to connected
+effectively closed subsets. Here we give the map explicitly.
+We will use its strict movement at the cube vertices as well as the
+three families of line segments in its fixed set.
+
+Fix an acceptable numbering $(\varphi_i)_{i\in\N}$ of the partial
+computable functions from $\N$ to $\N$, and set
+\begin{equation}\label{e:Q}
+ Q=\{q\in\Cantor:
+   \varphi_i(i)\downarrow\in\{0,1\}\ \Longrightarrow\ q(i)\ne\varphi_i(i)
+   \text{ for every }i\}.
+\end{equation}
+Each position forbids at most one bit, so $Q$ is a nonempty effectively
+closed class. A program computing a member of $Q$ would violate
+\eqref{e:Q} at its own index.
+
+\begin{lemma}\label{l:dnc}
+Given a member of $Q$ and an index for an enumeration of the
+complement of a nonempty effectively closed $P\subseteq\Cantor$, one
+can compute a member of $P$, uniformly in the member and the index.
+\end{lemma}
+\begin{proof}
+Suppose the cylinder $[w]$ given by a finite binary word $w$ meets
+$P$. For each $j\in\{0,1\}$, semidecide emptiness of $[wj]\cap P$ by
+searching for a finite cover of $[wj]$ by the enumerated complement
+cylinders. The cylinder is compact and coverage by a finite list of
+cylinders is decidable. The parameter theorem for the numbering gives
+an index $k$ for a program, ignoring its numerical input, which outputs
+the first bit whose test succeeds \cite{rogers}. At most one child is
+empty. If $[wj]\cap P$ is empty, then $\varphi_k(k)=j$ and $q(k)\ne j$. Thus
+$[wq(k)]$ meets $P$ in all cases. Start with the empty word and iterate.
+Every initial cylinder of the resulting path meets the closed set $P$,
+so the path belongs to $P$.
+\end{proof}
+
+Put $a=1/4$, $b=3/4$, $J=[a,b]$, and $D=[0,1]^3$. Define the scaled
+Cantor embedding $\iota\colon\Cantor\to J$ by
+\begin{equation}\label{e:embed}
+ \iota(q)=a+(b-a)\sum_{j\ge0}2q(j)3^{-j-1}.
+\end{equation}
+The map and its inverse on its image are computable. The inverse uses
+the rational gaps separating the two subintervals at each step of the
+construction. Write $C=\iota(Q)$ and define
+\begin{equation}\label{e:KQ}
+ K_Q=(C\times J\times\{a\})\cup(C\times C\times J)
+                 \cup(J\times C\times\{b\}).
+\end{equation}
+Any point $(x,y,z)\in K_Q$ uniformly computes a member of $Q$. Run the
+strict comparisons $z<b$ and $z>a$ in parallel. At least one comparison
+succeeds. The first certifies $x\in C$, and the second certifies
+$y\in C$. In either case apply $\iota^{-1}$ to the corresponding
+coordinate.
+
+\begin{lemma}\label{l:fixedmap}
+There exists a fixed computable continuous map $F\colon D\to D$ such
+that $\Fix(F)=K_Q$. It maps each vertex of $D$ into the interior of $D$.
+\end{lemma}
+\begin{proof}
+At stage $s$, impose the restrictions in \eqref{e:Q} from indices below
+$s$ whose computations halt with a bit within $s$ steps. For every
+allowed word of length $s$ take the convex hull of the image under
+$\iota$ of its cylinder. The union $C_s$ of these finitely many rational
+closed intervals is nonempty, is contained in $J$, and decreases to
+$C$. Indeed an element of the intersection gives a consistent sequence
+of allowed words because distinct length-$s$ intervals are disjoint,
+and every diagonal restriction is eventually imposed. Let $K_s$ be
+\eqref{e:KQ} with $C_s$ in place of $C$. Each $K_s$ is a computable finite
+union of rational closed boxes, allowing coordinates of length zero.
+They decrease to $K_Q$. To see the latter equality, a point that
+belongs to some component for infinitely many stages belongs to the
+intersection of that decreasing component sequence.
+
+Let $u_s=\min C_s$ and $q_s=(u_s,u_s,a)$. For $t$ decreasing from
+$2^{-s}$ to $2^{-s-1}$, define $q(t)$ by linear interpolation along
+the four segments from $q_s$ through
+\[
+ (u_s,u_{s+1},a),\qquad (u_s,u_{s+1},b),\qquad
+ (u_{s+1},u_{s+1},b)
+\]
+to $q_{s+1}$, using four equal time intervals. The first segment is
+in the bottom component of $K_s$, the third is in its top component,
+and the two vertical segments are in the middle component. Hence $q$
+is continuous and computable on $(0,1]$, with $q(t)\in K_s$ throughout
+this stage. Its bounded values lie in $J^3$.
+
+With distance in the maximum norm, put
+\begin{equation}\label{e:F}
+ t(x)=\sum_{s\ge0}2^{-s-2}\dist(x,K_s),\qquad
+ F(x)=x+t(x)\big(q(t(x))-x\big)
+\end{equation}
+when $t(x)>0$, and set $F(x)=x$ when $t(x)=0$. Each distance in the
+series is a computable function bounded by one on $D$, so the series
+has a computable uniform tail bound. In particular $0\le t(x)\le1/2$,
+and $F(x)$ lies in $D$. For positive $t$ bounded away from zero the
+path has only finitely many rational linear pieces. Replacing
+$q(t)$ by $q(\max(t,2^{-N}))$ gives a continuous piecewise linear
+function on $[0,1]$ with a computable Lipschitz bound. This replacement
+changes $F$ uniformly by at most $2^{-N}$. Since $t$ is computable and
+$1/2$-Lipschitz, the resulting uniform approximation gives continuity,
+a computation of $F$, and a computable modulus on $D$.
+
+Every point of $K_Q$ has $t(x)=0$. For any other point, let $m$ be the
+first index with $x\notin K_m$. Then
+\[
+ 0<t(x)\le \sum_{s\ge m}2^{-s-2}=2^{-m-1}.
+\]
+The part of the path with parameter at most $2^{-m-1}$ lies in
+$K_{m+1}\subseteq K_m$. In particular $q(t(x))\ne x$, so $F(x)\ne x$.
+Every cube vertex lies outside $K_Q\subseteq J^3$. At such a vertex the
+positive interpolation weight in \eqref{e:F} on a point of $J^3$
+makes each coordinate of the image strictly between zero and one.
+\end{proof}
+
+\section{The fixed base game}\label{s:base}
+
+All squares of vector norms below use the Euclidean norm
+$\|\cdot\|_2$. For compact convex sets we use the maximum norm for
+Hausdorff approximations. A computable continuous image of a
+computably compact set has a computable Hausdorff name, by evaluating
+on finite nets at a scale set by a uniform modulus. Convex hull
+preserves Hausdorff error in a normed vector space. The hull of a
+finite rational approximation can itself be approximated by convex
+combinations on a rational coefficient grid. In finite dimension the
+convex hull of a compact set is compact and every point of the hull
+has a finite convex representation. We apply these facts repeatedly.
+
+\begin{lemma}\label{l:anchors}
+There exists a fixed nonnegative computable tent function $\psi$ on
+$D$, with rational coefficients and support disjoint from $J^3$, such
+that the moment bodies
+\begin{align}
+ A&=\conv\{(x,\|x\|_2^2,F(x),\psi(x)):x\in D\}\subseteq\R^8,\label{e:A}\\
+ C_{\mathrm{mom}}&=\conv\{(y,\|y\|_2^2,\psi(y)):y\in D\}\subseteq\R^5\label{e:C0}
+\end{align}
+are full dimensional and computably compact. There are rational
+interior points $A_0=(a_0,r_0,a_0,d_0)$ and $C_0^*=(a_0,r_0,d_0)$,
+respectively, with $d_0>0$ and $B=r_0-\|a_0\|_2^2>0$. A common
+positive rational radius $\rho$ for maximum-norm balls about these
+points in their respective bodies can be found computably.
+\end{lemma}
+\begin{proof}
+First, the graph of $x\mapsto(x,\|x\|_2^2,F(x))$ affinely spans
+$\R^7$. To prove this, suppose that
+\[
+ c\cdot x+\theta\|x\|_2^2+v\cdot F(x)=k\qquad(x\in D).
+\]
+On $K_Q$ the left side is $(c+v)\cdot x+\theta\|x\|_2^2$. Choose any
+$u\in C$. The three segments $J\times\{u\}\times\{b\}$,
+$\{u\}\times J\times\{a\}$, and $\{u\}\times\{u\}\times J$
+are in $K_Q$. A quadratic restriction to the first segment gives
+$\theta=0$, and the three linear restrictions give $c+v=0$.
+Then $k=0$. If $v\ne0$, choose a vertex $x$ maximizing $v\cdot x$
+on $D$. Lemma~\ref{l:fixedmap} gives $v\cdot F(x)<v\cdot x$,
+contrary to the assumed identity. Thus all coefficients vanish.
+
+By density and continuity, eight rational inputs in $D$ give
+affinely independent graph points. Such inputs can be found by
+searching for a determinant certified to be nonzero. Choose a rational
+point $x_*$ in $(0,1)^3\setminus J^3$ outside this finite list, and
+a positive rational radius $\rho_*$ so its closed maximum-norm ball
+lies in $(0,1)^3\setminus J^3$ and misses the list. Set
+\[
+ \psi(x)=\max\bigl(0,1-\|x-x_*\|_\infty/\rho_*\bigr).
+\]
+The eight chosen graph points lift into the hyperplane with last
+coordinate zero. The point over $x_*$ has last coordinate one, and
+the nine points affinely span $\R^8$. The projection of $A$ onto
+its first three, fourth, and last coordinates is $C_{\mathrm{mom}}$, so the
+latter also has full dimension. Both compactness claims follow
+from the computable images and hulls above.
+
+The linear map $L(x,r,f,d)=f-x$ sends $A$ onto a convex set with
+$0$ in its interior. It contains $0$ by any point of $K_Q$.
+For each nonzero $v\in\R^3$ the vertex maximizing $v\cdot x$ has
+$v\cdot L(x,\|x\|_2^2,F(x),\psi(x))<0$. The vertex minimizing
+$v\cdot x$ gives a positive value. Hence there is no supporting
+hyperplane through $0$. To obtain an interior point of $A$ over
+$0$, take any $p$ in its interior. If $L(p)\ne0$, then some
+$p'\in A$ has $L(p')=-\eta L(p)$ for a real $\eta>0$, by the
+interior property of $L(A)$. The convex combination
+$(\eta p+p')/(1+\eta)$ is in the interior and maps to zero. The
+affine subspace $f=x$ has dense rational points. It therefore
+contains a rational point $A_0$ in the interior of $A$. Projection
+sends open balls to open balls in the retained coordinates, so
+$C_0^*$ is interior as well.
+
+For effectiveness, given a rational candidate $p$ in $f=x$, the number
+\[
+ \min_{\|v\|_1=1}\bigl(h_A(v)-v\cdot p\bigr)
+\]
+is computable. Indeed the support function $h_A$ is computable from
+Hausdorff nets and has a uniform Lipschitz bound from boundedness of
+$A$. The unit $\ell_1$ sphere admits finite rational nets. If the
+displayed minimum exceeds a positive rational $\rho$, the ball
+of maximum-norm radius $\rho$ about $p$ lies in $A$, by the support
+inequalities for a closed convex set. Searching over candidates
+and radii terminates because a rational interior point exists.
+Its projection contains the ball of the same radius about $C_0^*$.
+Finally $d\ge0$ and $r\ge\|x\|_2^2$ on $A$, the second inequality
+by convexity of the square. An interior point has strict inequalities,
+since one can decrease each of the two coordinates locally while
+holding the others fixed. This gives $d_0>0$ and $B>0$.
+\end{proof}
+
+Fix the choices in Lemma~\ref{l:anchors} and put $\gamma=B/d_0$, so
+\begin{equation}\label{e:anchors-relation}
+ \gamma d_0=B,\qquad r_0-B=\|a_0\|_2^2.
+\end{equation}
+We use a cyclic three-action game with tie payoff $B$, win payoff
+$4B$, and loss payoff $-5B$. Action $i$ beats $i-1$ modulo $3$.
+Let $M$ be one player's payoff matrix with the first index denoting
+its own action, and write $R_1(p,q)=p^\top Mq$ and
+$R_2(p,q)=p^\top M^\top q$ for the row and column payoffs. Both
+probabilities belong to the simplex $\Delta$. The matrix and the
+uniform probability $\pi$ satisfy
+\begin{equation}\label{e:rps}
+ M=B
+ \begin{pmatrix}
+  1&-5&4\\
+  4&1&-5\\
+  -5&4&1
+ \end{pmatrix},
+ \qquad
+ \pi=(1/3,1/3,1/3),\qquad M\pi=M^\top\pi=0 .
+\end{equation}
+The matrix has rank two since its first principal minor of order two
+is $21B^2$. Its left and right nullspaces are both spanned by
+$(1,1,1)$.
+
+\begin{lemma}\label{l:rps}
+The unique Nash profile of this cyclic game is $(\pi,\pi)$.
+Its payoff is $(0,0)$. A shared uniform pure action played on both
+sides pays $(B,B)$.
+\end{lemma}
+\begin{proof}
+The uniform probability makes every response yield zero. Against a
+pure action the unique best response is the action that beats it.
+Thus a singleton support in a Nash profile would force a pure
+profile, and the cycle precludes a pure equilibrium. If one support
+is full, its three pure actions must be indifferent. The sum of the
+three conditional payoffs is zero by \eqref{e:rps}, so each is zero.
+The nullspace property gives a uniform opponent. That opponent also
+has full support, forcing the first probability to be uniform.
+
+It remains to exclude two supports of size two. Relabel cyclically
+so that the opponent has support $\{0,1\}$. Subtract $B$ from each
+payoff and divide by $3B$. The three conditional scores against the
+opponent probabilities are then $-2q_1$, $q_0$, and $q_1-2q_0$.
+The first is negative and the second positive. A best-response
+support of size two must therefore be $\{1,2\}$. In general the
+two-action support shifts by one position under a two-action best
+response. Shifting in both directions would require a two-action
+support invariant under shifting by two positions, which is
+impossible. Finally both pure plays on the same action are a tie,
+which gives the last assertion.
+\end{proof}
+
+The base game $G$ has row body $\mathcal A=A\times\Delta$
+and column body $\mathcal C=C_{\mathrm{mom}}\times\Delta$. Take the first two
+probabilities as coordinates for $\Delta$, so these bodies are full
+dimensional in $\R^{10}$ and $\R^7$, respectively. Write a row action
+as $m=(x,r,f,d,p)$ and a column action as $n=(y,s,h,q)$. Set
+\begin{align}
+ u_1(m,n)&=R_1(p,q)-r-s+\gamma h+2x\cdot y,\label{e:base1}\\
+ u_2(m,n)&=R_2(p,q)-r-s+\gamma d+2f\cdot y.\label{e:base2}
+\end{align}
+The strategy factors are independent in each product. Conditional
+on the opponent's probability the cyclic game and the moment
+optimization can therefore be treated independently.
+
+\begin{lemma}\label{l:base}
+The base Nash profiles are exactly those with both probabilities
+uniform, and with both moment actions the respective generators at
+the same $x\in K_Q$. They all report $(0,0)$.
+\end{lemma}
+\begin{proof}
+Against a column first coordinate $y$ the row maximizes
+$-r+2x\cdot y$. At a generator with first coordinate $v\in D$
+this is $\|y\|_2^2-\|v-y\|_2^2$. The maximizer is the generator
+at $y$, uniquely also in the hull, since every positively weighted
+generator in a maximizing combination must itself maximize.
+Against a row with coordinate $f\in D$ the column analogously
+selects the generator at $f$. These conditions are equivalent to
+$x=y=F(x)$. The probability condition follows from
+Lemma~\ref{l:rps}. At such points $r=s=\|x\|_2^2$ and
+$d=h=\psi(x)=0$, and \eqref{e:base1}--\eqref{e:base2} give the
+claimed report.
+\end{proof}
+
+\section{The extension and its public arrays}\label{s:extension}
+
+Fix an index $e$ for the enumeration of the complement of $P$. Put
+$S=\iota(P)$. At stage $j$ take the maximum of $j$ and the lengths
+of all words enumerated by that stage. For each word of that length
+compatible with the exclusions so far,
+retain the closed interval spanned by the $\iota$-image of its
+cylinder. The resulting finite unions of rational closed intervals
+$S_j$ are nonempty, decrease to $S$, and are computable uniformly
+in $e,j$. This follows from the nested and disjoint cylinder
+intervals of \eqref{e:embed}, as in the construction of $C_s$.
+Use the function
+\begin{equation}\label{e:g}
+ g_e(t)=\sum_{j\ge0}2^{-j-5}\dist(t,S_j)\quad (0\le t\le1).
+\end{equation}
+It is computable and $1/16$-Lipschitz by the geometric tail bound
+and the $1$-Lipschitz distance functions. Its range lies in $[0,1/16]$
+and its zero set is $S$.
+
+The planar recommendation bodies are
+\begin{equation}\label{e:faces}
+ E_e=\conv\{(t,t^2+g_e(t)):0\le t\le1\},\qquad
+ E_{\mathrm{col}}=\conv\{(z,z^2):0\le z\le1\}.
+\end{equation}
+Both are computably compact and full dimensional in the plane.
+For $E_e$, the average height of the two endpoint generators is
+at least $1/2$, and the middle generator has height at most $5/16$.
+The three generators are thus affinely independent. The same
+argument with $g_e=0$ applies to $E_{\mathrm{col}}$. For any $(t,l)\in E_e$
+and $(z,k)\in E_{\mathrm{col}}$,
+\begin{equation}\label{e:defect}
+ l+k-2tz=(l-t^2)+(k-z^2)+(t-z)^2\ge0 .
+\end{equation}
+Indeed, in a convex combination for $(t,l)$, the quantity $l-t^2$
+is the average of $(t_i-t)^2+g_e(t_i)$ over the contributing abscissae
+$t_i$. It vanishes exactly when $l=t^2$ and $t\in S$.
+On the column side $k-z^2$ is the corresponding average of
+$(z_i-z)^2$ and vanishes exactly on the parabola. In particular
+\eqref{e:defect} vanishes exactly when $t=z\in S$ and $l=k=t^2$.
+
+Let $\bar A=(A_0,\pi)$ and $\bar C=(C_0^*,\pi)$ be the base
+anchors. The row body of $H_e$ is the convex hull in $\R^{13}$ of
+\begin{equation}\label{e:rowjoin}
+ \{(m,0,0,0):m\in\mathcal A\}
+ \quad\text{and}\quad
+ \{(\bar A,1,t,l):(t,l)\in E_e\}.
+\end{equation}
+The column body in $\R^{10}$ is the convex hull of
+\begin{equation}\label{e:columnjoin}
+ \{(n,0,0,0):n\in\mathcal C\}
+ \quad\text{and}\quad
+ \{(\bar C,1,z,k):(z,k)\in E_{\mathrm{col}}\}.
+\end{equation}
+Write a general row strategy as $(m,\alpha,T,L)$ and a general
+column strategy as $(n,\beta,Z,K)$. When $\alpha>0$,
+$(T,L)=\alpha(t,l)$ for a point in $E_e$, and when $\alpha=0$
+both coordinates vanish. The mean base action $m$ is a
+convex combination with weight $\alpha$ on $\bar A$ and weight
+$1-\alpha$ on a base action. The column coordinates have the
+corresponding meaning. The mass coordinates expose each of the two
+faces in \eqref{e:rowjoin} or \eqref{e:columnjoin}. The base face
+spans the first $10$ or $7$ coordinates. Modulo that span, the
+recommendation face supplies three independent directions because
+its two planar coordinates affinely span the plane at mass one.
+Hence the hulls have the claimed full dimensions. They are computably
+compact by \eqref{e:faces} and the compact hull construction. Only
+the planar face in \eqref{e:rowjoin} depends on $e$.
+
+Choose a fixed rational $\delta>0$ with $3\delta<\rho$, and let
+$v_1=(1,0,0)$. To define the relation to $G$, draw independent
+fair signs $\varepsilon,\eta,\lambda$ and, independently, a uniform
+pure cyclic action $\xi$. Use the same draw at both players and
+throughout any lists of strategies. A base action is sent to itself.
+A row recommendation $(t,l)$ and a column recommendation $(z,k)$
+are sent to the respective base actions
+\begin{align}
+ &(a_0+\delta U v_1,\ r_0,\ a_0+\delta U v_1,\ d_0,\ \xi),
+ & U&=\varepsilon t-\eta l/2+\lambda,\label{e:rowmap}\\
+ &(a_0+\delta V v_1,\ r_0,\ d_0,\ \xi),
+ & V&=\varepsilon z+\eta-\lambda k/2.\label{e:colmap}
+\end{align}
+Here $\xi$ in a probability slot means the corresponding pure
+probability. Since $0\le t,z,k\le1$ and $0\le l\le17/16$, both
+$|U|$ and $|V|$ are less than three. The moment actions thus
+belong to the fixed balls of Lemma~\ref{l:anchors}. Extend each
+map affinely over the hull. This is well defined on the stated
+coordinates. For example the displacement in each of the first and
+third row vector slots is
+$\delta(\varepsilon T-\eta L/2+\lambda\alpha)v_1$, and the
+probability displacement is $\alpha(\xi-\pi)$.
+
+Define the utilities of $H_e$ as the expected base utilities on the
+simulated actions. They have the following fixed rational separately
+affine formulas for $i=1,2$.
+\begin{align}
+ U_i\big((m,\alpha,T,L),(n,\beta,Z,K)\big)
+ &= u_i(m,n)+W, \label{e:utility}\\
+ W&=B\alpha\beta-\delta^2(\beta L+\alpha K-2TZ).\label{e:offset}
+\end{align}
+To compute the excess over the mean base actions, the cyclic term
+contributes $B\alpha\beta$. This follows by bilinearity since the
+mean probability is unchanged, uniform play against any probability
+yields zero, and the simulated pure recommendations use the same
+action. All linear moment terms retain their means. The products
+$2x\cdot y$ and $2f\cdot y$ have identical extra terms, obtained
+from the expectation of the product of the two sign displacements.
+Independence and mean zero of the signs give
+\[
+ 2\,\mathbb E[UV]=2tz-l-k .
+\]
+Multiplying by $\delta^2\alpha\beta$ gives the rest of \eqref{e:offset},
+including the cases of zero mass via the weighted coordinates.
+
+Every raw array of $H_e$ is the mean of finitely many raw arrays of
+$G$, using the shared simulation mechanism of \cite{hidden}.
+Conversely all raw arrays of $G$ appear by choosing only base
+strategies. Thus the public arrays agree at every list size. The
+fixed public arrays are computable directly from $G$. At specified
+list sizes, finite strategy nets and a uniform modulus for the
+utilities give finite rational approximations to the raw arrays.
+Taking a convex hull and a rational coefficient grid then gives
+a Hausdorff approximation to the public array set.
+
+\section{All Nash profiles}\label{s:nash}
+
+\begin{lemma}\label{l:nash}
+The Nash profiles in $H_e$ are the base Nash profiles of
+Lemma~\ref{l:base} and the pairs of recommendation
+strategies with $t=z\in S$ and $l=k=t^2$. Their reports are all $(0,0)$.
+\end{lemma}
+\begin{proof}
+We compare a recommendation with a particular base action. Fix a
+column strategy $(n,\beta,Z,K)$ whose mean action is
+$n=(\bar y,\bar s,\bar h,q)$. The row can play the base generator
+at $\bar y$ with uniform probability. By \eqref{e:base1} its
+utility is $\|\bar y\|_2^2-\bar s+\gamma\bar h$.
+Subtract the utility of an arbitrary row recommendation $(t,l)$.
+Equations \eqref{e:utility}--\eqref{e:offset} give the gain
+\begin{equation}\label{e:rowgain}
+ (1-\beta)B+\|\bar y-a_0\|_2^2
+       +\delta^2(\beta l+K-2tZ).
+\end{equation}
+The final summand is zero if $\beta=0$ and is nonnegative otherwise
+by \eqref{e:defect}, since $(Z,K)=\beta(z,k)$. Similarly, against a
+row with mass $\alpha$ and mean base vector coordinate $\bar f$ in
+the $f$ slot, replacing any column recommendation $(z,k)$ with the
+uniform base action at $\bar f$ gains
+\begin{equation}\label{e:colgain}
+ (1-\alpha)B+\|\bar f-a_0\|_2^2
+       +\delta^2(\alpha k+L-2Tz).
+\end{equation}
+This follows from \eqref{e:base2}, since the trial base utility is
+$-\bar r+\gamma\bar d+\|\bar f\|_2^2$ and the recommendation uses
+$\bar C$ as its mean action. Again the last summand is nonnegative.
+
+If a Nash row has positive recommendation mass, then $\beta=1$.
+Otherwise \eqref{e:rowgain} is strictly positive and replacing the
+recommendation component, keeping the base component, improves
+utility by affine dependence on the row. Equation \eqref{e:colgain}
+likewise shows that $\beta>0$ forces $\alpha=1$. Thus both masses
+are zero or both are one. With both zero the Nash inequalities for
+base deviations give a base Nash profile. Each base Nash profile
+remains Nash in $H_e$ because \eqref{e:rowgain} and \eqref{e:colgain}
+show that every recommendation against a base opponent is worse
+than some base deviation. All these profiles report zero by
+Lemma~\ref{l:base}.
+
+If both masses are one, the means are $\bar A,\bar C$, giving
+$u_i(\bar A,\bar C)=-B$ for $i=1,2$ by the definition of $\gamma$.
+The report of the recommendations is therefore
+$-\delta^2(l+k-2tz)$ in both coordinates. A base deviation at
+$a_0$ with uniform probability earns zero on either side, since
+$\|a_0\|_2^2-r_0+\gamma d_0=0$. It follows from \eqref{e:defect}
+that a Nash profile must satisfy $t=z\in S$ and $l=k=t^2$.
+Conversely, at such a pair the recommendation deviations pay at
+most zero by \eqref{e:defect}. Against $\bar C$ the row's utility
+from any base action is
+$-(r-\|x\|_2^2)-\|x-a_0\|_2^2\le0$ by \eqref{e:base1}
+and \eqref{e:anchors-relation}. Against $\bar A$ the column's
+base utility is $-(s-\|y\|_2^2)-\|y-a_0\|_2^2\le0$ by
+\eqref{e:base2} and \eqref{e:anchors-relation}.
+Every strategy is a convex combination of the two types of
+deviation, so neither player can improve. This proves the
+classification.
+\end{proof}
+
+\section{Payoff reduction and selection}\label{s:reduction}
+
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+We first check reduction. Against base opponents $W=0$, so the
+observations depend on a strategy through its mean base action.
+Two row strategies that agree against all base columns satisfy
+$-\Delta r+2\Delta x\cdot y=0$ for every $y\in D$, by using
+uniform-probability columns in \eqref{e:base1}. A prefixed $\Delta$
+denotes a difference of the indicated coordinates. This gives
+$\Delta r=0$ and $\Delta x=0$. By the same probes in \eqref{e:base2},
+$-\Delta r+\gamma\Delta d+2\Delta f\cdot y=0$, giving
+$\Delta d=0$ and $\Delta f=0$. Varying the column probability at
+fixed moments in \eqref{e:base1} then yields $\Delta p^\top M=0$.
+Since both probabilities have sum one, \eqref{e:rps} gives
+$\Delta p=0$.
+
+For two columns, probe with uniform-probability rows in
+\eqref{e:base1}. The identities
+$-\Delta s+\gamma\Delta h+2 x\cdot\Delta y=0$ for $x\in D$
+give $\Delta y=0$ and $-\Delta s+\gamma\Delta h=0$.
+The same probes in \eqref{e:base2} then give $\Delta s=0$,
+and hence $\Delta h=0$. Varying the row probability gives
+$M\Delta q=0$, so $\Delta q=0$ as well.
+
+After equal mean actions have been established, probe with all
+recommendations on the opposite face and subtract the mean base
+report. For a row the remaining function of $(z,k)\in E_{\mathrm{col}}$ is
+\[
+ B\alpha-\delta^2 L+2\delta^2 Tz-\delta^2\alpha k .
+\]
+Its coefficients recover $\alpha,T,L$ since $E_{\mathrm{col}}$ affinely
+spans the plane. For a column the remaining function of
+$(t,l)\in E_e$ is
+\[
+ B\beta-\delta^2 K+2\delta^2 tZ-\delta^2\beta l ,
+\]
+and likewise recovers $\beta,Z,K$. This proves reduction.
+
+Now let a name for one Nash strategy be given. Its recommendation
+mass is either zero or one by Lemma~\ref{l:nash}, so a sufficiently
+accurate approximation decides which case holds. In the
+recommendation case the coordinate $T$ or $Z$ is in $S$ and
+$\iota^{-1}$ computes a path in $P$. In the base case its first
+three moment coordinates give a point of $K_Q$. Section~\ref{s:fixed}
+extracts a path in $Q$, and Lemma~\ref{l:dnc} uses the program
+index $e$ to turn that path into one in $P$. This is a single
+uniform reduction for each player, on all names of its Nash
+strategies.
+
+Conversely, from $p\in P$ compute $t=\iota(p)$ and give the two
+strategies $(\bar A,1,t,t^2)$ and $(\bar C,1,t,t^2)$.
+They are Nash together by Lemma~\ref{l:nash}, and the computation
+gives a name for either strategy or the profile. The remaining
+claims were established in Sections~\ref{s:extension} and
+\ref{s:nash}.
+\end{proof}
+
+\paragraph{Uniformity and rationality.}
+The geometric construction in Section~\ref{s:extension} also
+applies relative to any negative name, meaning an enumeration of
+the complement cylinders supplied as an oracle. The strategy
+extraction from a base equilibrium uses a numerical program
+index in Lemma~\ref{l:dnc}. In fact no single procedure for this
+family takes an arbitrary oracle negative name and an arbitrary
+Nash strategy name and always returns a path in the input closed
+set. Fix $q\in Q$ and the fixed point
+$(\iota(q),\iota(q),a)$ of $F$. The base Nash strategies at this
+point have names computable from $q$, and are present at every
+input. Take as input a $q$-computable negative name for binary
+diagonal avoidance relative to $q$, defined as in \eqref{e:Q}
+using an enumeration of the oracle programs. This class is nonempty
+and contains no $q$-computable path, by the same diagonal argument.
+The given names and either base strategy name together are
+$q$-computable, contradicting the claimed selection procedure.
+The argument also applies when the whole base Nash profile is given.
+The companion treatment supplies a fixed-oracle uniform selection
+result for arbitrary public classes \cite{unrestricted}.
+
+For $P=Q$, neither player has any computable Nash strategy.
+For the singleton $P=\{0^\omega\}$, the recommendation profile
+above is rational. These games share all public prices and their
+only Nash report. Rational coefficients in the utilities are
+compatible with both cases. With rational polytope bodies and rational
+utilities, one always has a rational Nash profile. To see this,
+take the finite game on the rational vertices and fix the supports
+of a Nash profile in that finite game \cite{nash}. The probability
+constraints and the corresponding best-response conditions form a
+feasible rational linear system in each probability vector separately.
+Each has a rational solution, whose mixtures give a rational profile
+in the original bodies.
+
+\paragraph{Acknowledgments.}
+The authors acknowledge mathematical and writing assistance from
+OpenAI Astra, Sol and Codex. The companion script
+\path{zero_selection_check.py} checks the payoff and gain identities,
+the cyclic support comparisons and the ranks of the separating probes
+on rational data.
+
+\begin{thebibliography}{9}
+\bibitem{bft} V. Brattka, S. Le Roux, J. S. Miller and A. Pauly,
+\href{https://people.math.wisc.edu/~jsmiller8/Papers/BFT.pdf}
+{\emph{Connected choice and the Brouwer fixed point theorem}}.
+\bibitem{unrestricted}
+J. Gray and N. Etz, \emph{Choosing a Nash profile with fixed public
+prices}, manuscript, 27 December 2026.
+
+\bibitem{hidden}
+J. Gray and N. Etz, \emph{Hidden recommendations},
+manuscript, 27 December 2026.
+
+\bibitem{recovery}
+J. Gray and N. Etz, \emph{Recovering an affine game from payoff
+arrays}, manuscript, 27 December 2026.
+
+\bibitem{nash}
+J. Nash, Equilibrium points in $n$-person games,
+\emph{Proceedings of the National Academy of Sciences} \textbf{36}
+(1950), 48--49.
+
+\bibitem{rogers}
+H. Rogers, Jr., \emph{Theory of Recursive Functions and Effective
+Computability}, McGraw-Hill, 1967.
+\end{thebibliography}
+\end{document}

@@ -8,18 +8,26 @@ run_python() {
     if command -v leancap-run >/dev/null 2>&1
     then
         leancap-run python3 -B "$@"
+    elif test -x ../../../../tools/lean/leancap/leancap.sh
+    then
+        ../../../../tools/lean/leancap/leancap.sh --run python3 -B "$@"
     else
         python3 -B "$@"
     fi
 }
 
 ./build.sh
+./build-regions.sh
+pdfinfo regions.pdf | grep -F 'Jason Gray and Nick Etz'
 pdfinfo capacity.pdf | grep -F 'Jason Gray and Nick Etz'
-if pdffonts capacity.pdf | grep -E 'Type 3|[[:space:]]no[[:space:]]+(yes|no)[[:space:]]+(yes|no)[[:space:]]+[0-9]'
-then
-    echo 'Unembedded or bitmap font' >&2
-    exit 1
-fi
+for manuscript in capacity.pdf regions.pdf
+do
+    if pdffonts "$manuscript" | grep -E 'Type 3|[[:space:]]no[[:space:]]+(yes|no)[[:space:]]+(yes|no)[[:space:]]+[0-9]'
+    then
+        echo 'Unembedded or bitmap font' >&2
+        exit 1
+    fi
+done
 for program in ../multicast_check.py check_*.py instance/network.py instance/check.py instance/crosscheck.py
 do
     printf '\n%s\n' "$program"

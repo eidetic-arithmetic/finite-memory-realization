@@ -1,0 +1,499 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.95in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,allcolors=blue!55!black]{hyperref}
+\hypersetup{pdftitle={Recovering a strategic game with four correlation models},pdfauthor={Jason Gray and Nick Etz}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\aff}{\operatorname{aff}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\ten}{\mathrm{ten}}
+\newcommand{\com}{\mathrm{com}}
+\newcommand{\ns}{\mathrm{ns}}
+\newcommand{\Acal}{\mathcal A}
+\newcommand{\eps}{\varepsilon}
+\setlength{\emergencystretch}{2em}
+\title{Recovering a strategic game with four correlation models}
+\author{Jason Gray and Nick Etz}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Each strategic player supplies a finite Bell correlation. We characterize
+the reduced games with nested strategy bodies for local play, tensor
+closure, commuting play and nonsignalling play. In the inverse experiment
+each list entry specifies its own correlation model. The sets of possible
+payoff arrays determine a single product affine isomorphism class,
+which preserves the available deviations in all four models. A finite
+test uses the vertices and the automorphisms of the nonsignalling game.
+We give a linear stability bound for this test. Separate model experiments
+can give identical results for jointly different games. Even with colors,
+a square strategy body can require eight entries where the uncolored
+vertex bound gives five. In higher dimension the gap grows factorially.
+\end{abstract}
+
+\section{Independent teams and payoff reduction}\label{s:classification}
+
+There are finitely many strategic players indexed by $i=1,\ldots,n$,
+with $n\ge1$. Each player is a team of two Bell agents with finite
+questions and answers. A strategy is a conditional probability
+table, and its allowed set depends on its model. Denote the four models
+by $\loc,\ten,\com,\ns$, in that order. Local tables are mixtures of
+deterministic responses. Tensor tables are limits of finite-dimensional
+tensor correlations, commuting tables use commuting measurements between
+agents on a Hilbert space, and nonsignalling tables have question-local
+marginals. Across strategic players the input to the referee is a product
+of tables. Randomness and quantum resources within a team are permitted
+by its own model. Write $F$ for the vector of reports, including utilities
+when designated. The report is rational and separately affine on the
+product of the rational affine hulls of these tables. Rational means
+that its coefficients in rational affine coordinates are rational.
+
+Write $B_i^c$ for the tables of color $c$ of player $i$. Identify two
+tables of player $i$ if the reports agree against every opponents'
+profile. Testing just local opponents gives the same relation.
+Indeed, the deterministic local tables affinely span the nonsignalling
+tables. To see this, fix default answers for both agents. Use the
+one-question single alterations to the all-default table for independent
+directions in the two marginal families. For one question and one
+nondefault answer on each side, the double alteration minus its two
+single alterations plus the all-default table isolates the corresponding
+entry with both answers nondefault. Those entries and the two marginal
+families determine a nonsignalling table. Each color therefore has the
+same affine hull. A separately affine map is determined on a product of
+affine hulls by its values on the product of affine bases. In particular,
+testing against any fixed color of every opponent gives the same
+identification.
+
+For each player $i$, choose a rational affine basis of deterministic
+tables for each opponent. Define $s_i$ to take a table to the tuple of
+reports against the resulting finite grid of opponent profiles. This is a
+rational affine map with exactly the desired fibers. The empty opponent
+grid has one profile. Put $C_i^c=s_i(B_i^c)$ and let $N_i=C_i^\ns$.
+Replacing the inputs one at a time shows that the report descends.
+It is rational and separately affine on the affine hulls of the images.
+For example, choose rational right inverses for $s_i$ on these affine
+hulls, by solving rational linear systems, and compose with $F$.
+The descended report is independent of those choices. Write $F$ also
+for the descended report. The resulting game is \emph{reduced}, meaning
+that its reports separate each pair of distinct strategies against some
+opponent profile. The four colors of each player share their affine hull.
+
+A compact convex set is lower if it has a computably enumerable dense
+set of rational points. It is upper if its complement in a rational
+bounding box is an effectively open set.
+
+\begin{theorem}[Realization and reduction]\label{t:class}
+The reduced games of this kind are exactly the reduced rational
+separately affine reports on finite products of nested bodies
+\[
+ C_i^\loc\ \,\subseteq\ \,C_i^\ten\ \,\subseteq\ \,C_i^\com\ \,
+ \subseteq\ \,N_i,
+ \qquad \aff C_i^\loc=\aff N_i .
+\]
+All bodies are nonempty compact and convex. The two end bodies are
+rational polytopes, $C_i^\ten$ is lower and $C_i^\com$ is upper.
+In a realizing experiment each team can have a symmetric deterministic
+readout with independent uniform questions, with values among the
+vertices of $N_i$. Every strategy in each color has a synchronous
+witness in that model, with a limit allowed in tensor play.
+\end{theorem}
+
+\begin{proof}
+Both end bodies are affine images of rational polytopes. For the middle
+bodies, apply the necessity part of the four-region theorem
+\cite[Theorem 1.1]{Four} to the rational affine map $s_i$.
+The map is an expected rational vector for uniform independent
+questions. Each coefficient of a table entry can be multiplied by
+the number of question pairs to get its cell payment, and the affine
+constant is paid at every cell. The necessity argument in that theorem
+includes lower enumeration on the rational affine hull for tensor
+closure and effective compactness of the commuting image.
+
+For the converse apply the same theorem independently to each player's
+four bodies. A singleton can use a constant readout on a one-question,
+one-answer device. Denote player $i$'s vertex-valued readout by $Z_i$.
+The referee pays the value of the prescribed separately affine map
+at $(Z_1,\ldots,Z_n)$. It is a deterministic rational vector-valued
+table, whose coordinates can be signed. By independence across teams,
+its expectation is $F(\mathbb E Z_1,\ldots,\mathbb E Z_n)$. Each such
+profile of expectations is attainable by choosing the team witnesses
+independently. Reduction identifies exactly the correlations with the
+same readout expectation, by separation of the prescribed report.
+Synchronous witnesses follow from the four-region theorem and need
+only be chosen for the colors used in that profile.
+\end{proof}
+
+The assertion concerns existence with the stated effective presentations.
+Tensor witnesses on a boundary may require closure. For a realization
+as in \cite{Four}, a nonconstant supporting price in one of the first
+three colors forces equality of answers on equal questions. In
+particular this applies to every maximizing strategy when one utility
+against fixed opponents restricts to a nonconstant affine function
+on that team's body. All four colors admit synchronous maximizing
+witnesses.
+
+\section{Recovering the four bodies together}\label{s:inverse}
+
+Use a finite color list $c_{i,1},\ldots,c_{i,m_i}$ for each player, with
+$m_i\ge1$. The attainable set $\Acal_{\mathbf c}(G)$ consists of all arrays
+\[
+ \big(F(x_{1,a_1},\ldots,x_{n,a_n})\big)_{a_1,\ldots,a_n},
+ \qquad x_{i,a_i}\in C_i^{c_{i,a_i}} .
+\]
+Positions and colors are public. Within an array the same strategy is
+used every time its index occurs. Lists may repeat strategies and
+there are no strategy labels linking separate arrays. The experiment
+observes the actual arrays of expected reports for independently
+chosen lists. A common seed mixing whole arrays would give their
+convex hulls.
+
+A colored isomorphism is a tuple of affine bijections between the
+outer bodies preserving the report and carrying each color onto its
+corresponding body. In this section and the next the reduced report may
+be real and each color any nonempty compact convex body, nested inside
+the outer body. Take the outer bodies as the domains for reduction.
+
+\begin{lemma}[Self-maps]\label{l:self}
+A product self-map of a reduced outer game that preserves the report
+is an affine automorphism. If it maps each color into itself, it is
+onto each color.
+\end{lemma}
+
+\begin{proof}
+Fix a norm on the vector report. The payoff distance for player $i$ is
+\begin{equation}\label{e:distance}
+ d_i(x,x')=\max_{x_{-i}\in\prod_{j\ne i}N_j}
+          \|F(x,x_{-i})-F(x',x_{-i})\|.
+\end{equation}
+It is induced by a norm on the direction space of $N_i$ since the
+report is separately affine and separates strategies. For a preserving
+map $h$, restricting the tests in the maximum to opponent images
+gives $d_i(x,x')\le d_i(h_ix,h_ix')$. A noncontracting self-map of
+a compact metric space has dense image. If $z$ is at positive
+distance $r$ from the image, its forward orbit is pairwise at
+distance at least $r$, which contradicts compactness. By continuity
+of $F$, the dense product of the opponents' images suffices in
+\eqref{e:distance}. It follows that $h_i$ is an isometry and onto.
+Testing $h_i$ on convex combinations against all opponent images
+now proves affineness by separation. In each preserved color, the
+restriction is a noncontracting self-map of a compact space. It has
+dense image there and, by isometry, is onto.
+\end{proof}
+
+\begin{theorem}[Colored inverse and a finite test]\label{t:recover}
+Two reduced games have the same attainable sets at every colored
+pattern if and only if they are colored isomorphic. Suppose the
+outer bodies of one game $G$ are polytopes. Let $v_i$ be their
+vertex counts and $b_0=|\Aut(G^\ns)|$, where $G^\ns$ is the outer
+game. The following finite comparisons suffice against any reduced
+game $H$.
+\begin{enumerate}
+\item Compare the all-nonsignalling shape $(v_i+1)_i$.
+\item Compare the patterns containing $v_i$ nonsignalling entries
+for each player and at most $b_0$ additional entries in total,
+with their colors and players chosen arbitrarily.
+\end{enumerate}
+In particular, comparing every color pattern at shape $(v_i+b_0)_i$
+suffices.
+\end{theorem}
+
+\begin{proof}
+Suppose first all colored patterns agree. In each direction, seek
+a map on each outer body that preserves payoffs and sends each point
+to all the colors it belongs to. Work in the compact product with
+one target coordinate per source point, restricted in that coordinate
+to its smallest color. Each source profile imposes a closed equality.
+Any finitely many such equalities lie in the grid of their finite
+coordinate lists. The matching array on that grid gives a solution.
+The finite intersection property supplies color-preserving product
+maps in both directions. Their compositions are colored
+automorphisms by Lemma~\ref{l:self}. The maps are therefore onto
+each color and injective. Testing convex combinations against all
+opponent images shows they are affine. The converse follows by
+applying an isomorphism to the lists.
+
+For the finite test, the uncolored vertex theorem
+\cite[Theorem 2.5]{Strategic} applied to comparison~1 identifies
+the outer games. Its argument uses a fixed realization of the outer
+vertex table of $G$ by anchors in $H$. Interpolating the anchors
+in each strategy gives a report-preserving map from $G$ to $H$.
+To reverse it, append one arbitrary $H$ strategy per player
+to those anchors and realize the array in $G$. The old entries
+give a self-map by vertex interpolation and thus an automorphism
+by Lemma~\ref{l:self}. Normalize by its inverse. The new entry
+of each player is now determined by its reports against the
+old opponent vertices. The all-new cell gives payoff preservation.
+The maps in both directions then give the outer isomorphism as
+above.
+
+Identify the two outer games using this isomorphism and let
+$\Gamma=\Aut(G^\ns)$. Its action on the outer vertex lists is
+faithful by affineness, so $b_0\le\prod_i v_i!$. In any comparison
+anchored by the outer vertices, realizing the old vertex table
+forces the old entries to be images under an element of $\Gamma$,
+by vertex interpolation and Lemma~\ref{l:self}. Reports of an
+extra entry against old opponent vertices then force its image
+under the same element. Suppose there is no $\sigma\in\Gamma$
+with $\sigma_i(C_i^c(H))\subseteq C_i^c(G)$ for all $i,c$.
+For each $\sigma$ choose one source entry in a color in $H$ whose
+image would violate membership in that color in $G$. Append these
+at most $b_0$ entries to the $H$ vertex lists. The matching array
+in $G$ must use one element of $\Gamma$ on its old vertices,
+and the corresponding added entry makes that choice impossible.
+Thus some element gives all the indicated inclusions. The reverse
+comparison gives a map in the opposite direction, and their
+compositions yield a colored isomorphism. Copying existing entries
+and then restricting arrays proves the final shape assertion.
+\end{proof}
+
+If strategies in the outer vertex lists are kept fixed between
+experiments, a pointed version does use one extra entry. After an
+outer identification, choose corresponding vertex anchors and leave
+them fixed in both games. For any player and color, append one
+entry of that color to its fixed list. The reports against the
+fixed opponent lists recover the image of the body under an
+injective payoff signature. Thus equality of these pointed tests
+for every player and color recovers all the bodies in the given
+outer coordinates.
+
+\section{Why the experiments must mix colors}\label{s:examples}
+
+\begin{proposition}[Separate colors lose alignment]\label{p:separate}
+Even if each player can independently choose a model for its
+entire list, the attainable arrays at all shapes may agree
+for two games without a colored isomorphism.
+\end{proposition}
+
+\begin{proof}
+Take two players with outer intervals $[-1,1]$, report $xy$ and
+all four bodies of the second player equal to its outer interval.
+For the first player let local and commuting bodies be
+$[-1/8,1/4]$ and $[-3/4,3/4]$ in both games. Let the tensor
+body be $[-3/8,1/2]$ in $G$ and $[-1/2,3/8]$ in $H$.
+All common-hull and effectiveness requirements hold.
+For a homogeneous first list of tensor color the simultaneous
+reflection $(x,y)\mapsto(-x,-y)$ matches all arrays. For a first
+list of any other homogeneous color use the identity.
+The reduced outer game has just those two automorphisms.
+Preserving the local interval rules out the reflection and
+the identity fails to match the tensor intervals.
+
+A distinguishing mixed array has three first-player entries of
+local, tensor and outer color, with values $(1/4,1/2,1)$, and
+one outer second-player entry of value $1$. Its last payoff
+forces both corresponding outer entries to have modulus one.
+If the second player's sign is positive, the tensor entry of $H$
+cannot reach $1/2$. If its sign is negative, the local entry of
+$H$ cannot reach $-1/4$.
+\end{proof}
+
+\begin{theorem}[A factorial obstruction to short colored lists]\label{t:lower}
+For every $d\ge2$ there are reduced rational two-player games
+with outer strategy cubes $[-1,1]^d$ which agree at every colored
+pattern with fewer than $2^d d!$ entries for the first player.
+There is no bound on the number of entries for the second player
+in this agreement. The games are not colored isomorphic.
+\end{theorem}
+
+\begin{proof}
+Use the report $x\cdot y$. The signed permutation matrices form
+a group $W$ of size $m=2^d d!$, acting simultaneously on both
+players' strategies and preserving the report. Fix
+$v=(1,2,\ldots,d)/(2d)$ and let $D=\conv(Wv)$.
+Its orbit has $m$ distinct points, and each is exposed by its own
+inner product because all have the same Euclidean length.
+The orbit spans the space by coordinate sign changes and is
+centrally symmetric, so $D$ has $0$ in its interior.
+All bodies of the second player equal its outer cube in both
+games. For the first player use $D/2$ locally and $D$ for commuting
+play. The first tensor body in $G$ is $D$. In $H$ it is
+\[
+ C=D\cap\{x:v\cdot x\le t\},\qquad
+ M=v\cdot v,\quad
+ M_2=\max_{w\in Wv,\ w\ne v} v\cdot w,\quad
+ t=\frac{M+\max\{M_2,0\}}2 .
+\]
+Here $M_2<M$, so $C$ is a proper rational polytope and contains
+$D/2$. The cubes and all inner bodies have the same affine
+hull, and $x\cdot y$ separates each outer cube.
+
+The open caps $\{x\in D:w\cdot x>t\}$ are pairwise disjoint
+as $w$ runs through $Wv$. Indeed for distinct $w,w'$ their
+average functional is at most $(M+M_2)/2$ at every vertex of
+$D$, and hence throughout $D$. Since $v$ has trivial
+stabilizer, for a given tensor entry $x\in D$, at most one
+matrix in $W$ sends it into the deleted cap. Fewer than $m$
+first-player tensor entries leave a matrix that sends all of
+them into $C$. Apply it to both lists. All other bodies are
+invariant, so the array is realized in $H$. The reverse
+inclusion follows from $C\subset D$.
+A colored isomorphism would have to carry the same set $D$
+in $G$ to both $C$ and $D$ in $H$, which is impossible.
+\end{proof}
+
+The first cube has $2^d$ vertices. In the planar case $2^d+1=5$
+and the construction gives agreement even with seven entries for
+the first player. This obstruction applies to tests that can
+assign colors arbitrarily to their entries.
+
+\section{Stability with a fixed outer game}\label{s:stable}
+
+Equip the array space with the maximum over cells of the report norm
+and each player's affine hull with its payoff norm from
+\eqref{e:distance}. Write $e(A,B)=\sup_{a\in A}\dist(a,B)$ for
+directed distance in a fixed norm. In the following statement every
+constant in $O_G(\eps)$ depends only on the fixed reduced outer game
+and the report norm.
+
+\begin{theorem}[Stable colored alignment]\label{t:stable}
+Fix $G$ with a polytope outer game. If the sets at each pattern in
+Theorem~\ref{t:recover} have Hausdorff distance at most $\eps$
+for sufficiently small $\eps$, there are product maps in both
+directions preserving each color by inclusion and having uniform
+report error $O_G(\eps)$ on the outer product. Their compositions
+are uniformly $O_G(\eps)$ from the respective identities in payoff
+distance. Each direction admits an affine approximation with
+error $O_G(\eps)$ and with all corresponding color bodies at
+Hausdorff distance $O_G(\eps)$ from the images. Constants and the
+smallness threshold are independent of the dimensions of $H$.
+\end{theorem}
+
+\begin{proof}
+The uncolored single-shape stability theorem
+\cite[Section 5]{Strategic} gives product maps $f$ from $G^\ns$
+to $H^\ns$ and $g$ in the reverse direction with error
+$O_G(\eps)$ and compositions that are $O_G(\eps)$ from the
+identities. The maps distort payoff distances by $O_G(\eps)$.
+There are affine maps $P$ and $Q$ within $O_G(\eps)$ of
+$g$ and $f$, respectively. We use the approximate automorphism
+lemma of the same section. If the old vertex table of $G$
+is matched in $G$ to error $O_G(\eps)$, interpolating the
+old entries gives a self-map with this payoff error. The lemma
+then puts the old entries within $O_G(\eps)$ of their images
+under some $\sigma\in\Gamma=\Aut(G^\ns)$.
+
+First append any allowed batch of extras to the fixed anchors
+$f_i(p_{i,b})$ in $H$, where $p_{i,b}$ are the vertices of $N_i(G)$.
+Match this array in $G$ by the assumed Hausdorff bound. The old
+entries of $G$ match its vertex table with error $O_G(\eps)$.
+Obtain $\sigma$ as in the preceding paragraph. For each appended
+entry $z_i$ of color $c$ in $H$, let $u_i\in C_i^c(G)$ be its
+matching entry. Reports against the old opponents of the two arrays,
+the report error of $g$, and $gf$ close to the identity show
+\[
+    d_{G,i}(\sigma_i^{-1}u_i,g_i z_i)=O_G(\eps).
+\]
+Indeed after using $\sigma^{-1}$ the matching array uses opponents
+within $O_G(\eps)$ of the old $G$ vertices. In the $H$ array
+the $g$-images of the corresponding opponents are within the same
+distance of those vertices. Changing opponents costs at most the
+sum of their payoff distances. The maximum over the remaining
+opponent vertex profiles equals the payoff distance by convexity
+and separate affineness. Thus $\dist(\sigma_iP_i z_i,C_i^c(G))$
+is bounded by $D_G\eps$ with a uniform $D_G$.
+If each $\sigma$ failed this bound on some entry, append a
+witness for each of the $|\Gamma|$ group elements in one
+pattern. The successful alignment for that pattern contradicts
+its own witness. Consequently one $\sigma$ simultaneously gives
+\begin{equation}\label{e:closein}
+ e(\sigma_iP_i(C_i^c(H)),C_i^c(G))\le D_G\eps
+ \qquad\text{for every }i,c .
+\end{equation}
+
+Now append extras to the vertices in $G$ and match the array
+in $H$. Apply the maps $g_i$ to all entries of the matching
+array. The old entries then approximate the $G$ vertex table
+and are within $O_G(\eps)$ of the images of the $G$ vertices
+under some $\tau\in\Gamma$. The same vertex-signature comparison
+gives $d_{G,i}(g_i u_i,\tau_i x_i)=O_G(\eps)$ for each extra
+$x_i$ in $G$ and matching entry $u_i$ in $H$. Choosing witnesses
+for all failing $\tau$ and appending them together yields
+\begin{equation}\label{e:closeout}
+ e(\tau_i(C_i^c(G)),P_i(C_i^c(H)))\le D'_G\eps
+ \qquad\text{for every }i,c
+\end{equation}
+for one $\tau$.
+
+The automorphism $\alpha=\sigma\tau$ is an isometry in each
+payoff norm on its affine hull. Equations~\eqref{e:closein}
+and~\eqref{e:closeout} show $e(\alpha_i C_i^c(G),C_i^c(G))=
+O_G(\eps)$. Since $\alpha$ has finite order at most $|\Gamma|$,
+iteration and the triangle inequality also give
+$e(C_i^c(G),\alpha_i C_i^c(G))=O_G(\eps)$. Using
+\eqref{e:closeout} again, the Hausdorff distance between
+$\sigma_iP_i(C_i^c(H))$ and $C_i^c(G)$ is $O_G(\eps)$.
+
+Take the affine approximations $\sigma P$ and $Q\sigma^{-1}$.
+The Hausdorff assertion for the latter follows from that for
+$\sigma P$, the approximate inverse identities for $f,g$,
+and the distance distortion bound. In detail, whenever
+$x_i\in C_i^c(G)$ and $z_i\in C_i^c(H)$ satisfy
+$d_{G,i}(x_i,\sigma_iP_i z_i)=O_G(\eps)$, then
+$d_{H,i}(f_i\sigma_i^{-1}x_i,z_i)=O_G(\eps)$, by using
+$P_i$ close to $g_i$ and $f_i g_i$ close to the identity.
+Such a pair can be chosen starting from either body. Replacing
+$f_i$ by $Q_i$ gives the desired Hausdorff assertion.
+Finally round $\sigma g$ and $f\sigma^{-1}$ into the requisite
+bodies. For each source point choose a nearest point in the
+target body of its smallest color. This simultaneously preserves
+all color memberships. The required displacements are
+$O_G(\eps)$ by the Hausdorff and affine approximation bounds.
+Telescoping reports along coordinates gives the claimed report
+error. The distortion estimates and inverse identities for
+$f,g$ before rounding give the new inverse estimates.
+\end{proof}
+
+\section{Permitted deviations}\label{s:deviations}
+
+When the report contains utility $U_i$ for each player, define the
+regret for deviations of color $c$ at an arbitrary outer profile by
+\[
+ R_i^c(x)=\max_{z_i\in C_i^c}
+       \bigl[U_i(z_i,x_{-i})-U_i(x)\bigr] .
+\]
+A colored isomorphism preserves this function and carries the entire
+set of best replies in the specified color onto its counterpart.
+This also compares deviations to a different color from that of the
+current strategy. For a fixed choice of one color per player, the
+isomorphism carries the Nash profiles of the reduced games bijectively
+to one another. In the Bell implementation every allowed correlation
+in the corresponding signature fiber is a lift of a reduced
+equilibrium strategy. Every such combination is an equilibrium since
+all deviations have the same reports as their images.
+
+Theorem~\ref{t:stable} gives a corresponding $O_G(\eps)$ bound
+on the difference of each regret function at matched profiles.
+For one inequality, map every admissible deviation and use the
+uniform report error at the original and deviated profiles.
+For the other, map a target deviation back in the same color.
+Reapplying the forward map returns within $O_G(\eps)$ of that
+deviation, so the payoff distance bounds the additional utility
+error. This compares approximate equilibria for every assignment
+of colors.
+
+\section*{Acknowledgment and verification}
+OpenAI Codex assisted with the proofs, drafting and the companion
+checks. The exact arithmetic script checks the interval example and
+the disjoint caps and array symmetries in small cube instances.
+
+\begin{thebibliography}{9}
+\bibitem{Four}
+Jason Gray mathematics programme,
+\href{four-regions.pdf}{\emph{Four regions of a single game}},
+27 December 2026.
+\bibitem{Strategic}
+J. Gray and N. Etz,
+\href{strategic-recovery.pdf}{\emph{Recovering an affine game from payoff arrays}},
+27 December 2026.
+\end{thebibliography}
+\end{document}

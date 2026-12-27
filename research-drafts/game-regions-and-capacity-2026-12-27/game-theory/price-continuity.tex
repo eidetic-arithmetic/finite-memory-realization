@@ -1,0 +1,435 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.95in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,allcolors=blue!55!black]{hyperref}
+\hypersetup{pdftitle={Continuity of the least game recovered from public prices},pdfauthor={Jason Gray and Nick Etz}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Acal}{\mathcal A}
+\newcommand{\Ccal}{\mathcal C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\eps}{\varepsilon}
+\setlength{\emergencystretch}{2em}
+\title{Continuity of the least game recovered from public prices}
+\author{Jason Gray and Nick Etz}
+\date{27 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The public observations of a compact convex game are the convex hulls
+of its attainable payoff arrays. They determine a least representative
+whose raw arrays occur in every publicly equivalent game. Recovery of
+these raw arrays is continuous exactly at games with additive payoffs.
+At an additive game a single shape, with two entries per player, gives
+a linear error bound uniform over all output shapes and all competing
+strategy dimensions. At every nonadditive game finite games can converge
+uniformly in public observations while their least raw arrays stay a
+positive distance away at one fixed shape. The construction works for
+scalar payoffs and for every fixed finite payoff dimension.
+At each individual shape the largest limiting jump is the greatest
+distance from a public array to the least raw set at that shape.
+\end{abstract}
+
+\section{The continuity classification}
+
+Fix the number of players $n\ge1$, the payoff dimension $q\ge1$ and a
+norm on $\R^q$. A game $G=(K_i,F)$ has nonempty compact convex strategy
+sets in Hausdorff locally convex spaces, with a jointly continuous,
+separately affine report $F\colon\prod_i K_i\to\R^q$. A shape
+$\mathbf m=(m_1,\ldots,m_n)$ specifies one finite list per player.
+Write $\Acal_{\mathbf m}(G)$ for the set of arrays
+$(F(x_{1,a_1},\ldots,x_{n,a_n}))_{a_1,\ldots,a_n}$ obtained from those
+lists and $\Ccal_{\mathbf m}(G)$ for its convex hull. Public linear
+prices give the support function of $\Ccal_{\mathbf m}(G)$. All these
+sets are compact. On arrays take the maximum of the cell payoff norms,
+and write $d_{\mathrm H}$ for the corresponding Hausdorff distance.
+The public distance is
+\[
+ d_{\mathrm{pub}}(G,H)=\sup_{\mathbf m}
+ d_{\mathrm H}(\Ccal_{\mathbf m}(G),\Ccal_{\mathbf m}(H)).
+\]
+Define the raw distance $d_{\mathrm{raw}}$ by replacing $\Ccal$ with
+$\Acal$. Public equivalence means $d_{\mathrm{pub}}=0$.
+
+We use the least-representative theorem of \cite[Theorem 3.3]{strategic}.
+Each public equivalence class has a reduced representative $G_*$ whose
+raw arrays at every shape are the intersection of the raw arrays of
+all members of the class. It is the payoff reduction of a restriction
+of every member. Here a restriction takes a nonempty compact convex
+subset of each strategy set, and payoff reduction identifies strategies
+that give the same report against every opponent profile. In particular
+a game that admits no proper publicly equivalent restriction has the
+same raw arrays as its least representative.
+
+Call $G$ additive when $F(x)=c+\sum_i f_i(x_i)$ for continuous affine
+maps $f_i\colon K_i\to\R^q$ and a constant $c$. A mixed rectangle
+difference varies two players over two entries each and fixes the others.
+Its value is the sum at the two diagonal corners minus the sum at the
+other two corners. Additivity is equivalent to all such differences
+vanishing. Indeed, vanishing makes the payoff increment from changing
+one strategy independent of every other strategy. Telescoping changes
+from an anchor profile then gives an additive expression. Since the
+rectangle identities are linear in the array, additivity is determined
+by the public set at $\mathbf 2=(2,\ldots,2)$.
+
+\begin{theorem}[Continuity exactly at additive payoffs]\label{t:classification}
+For a fixed public equivalence class the following are equivalent.
+\begin{enumerate}
+\item Its games have additive payoffs.
+\item Recovery of its least raw arrays is continuous for uniform public
+      errors, even when the output is given the uniform raw distance.
+\item For uniform public errors, each fixed output shape of its least
+      raw arrays is continuous.
+\end{enumerate}
+If $G$ is additive and $H$ is arbitrary, then with
+$\eps=d_{\mathrm H}(\Ccal_{\mathbf 2}(G),\Ccal_{\mathbf 2}(H))$,
+\begin{equation}\label{e:bound}
+ d_{\mathrm{raw}}(G_*,H_*)\le
+ \bigl[2n+(2n+1)(1+4nq^2)\bigr]\eps.
+\end{equation}
+If $G$ is nonadditive, take a nonzero mixed rectangle difference
+$D$ in $G_*$. For every $0<r<\|D\|/8$ there is one fixed shape $\mathbf m$
+and a sequence of finite games $H_k$ with no proper publicly equivalent
+restriction such that
+\begin{equation}\label{e:jump}
+ d_{\mathrm{pub}}(G,H_k)\longrightarrow0,
+ \qquad
+ d_{\mathrm H}(\Acal_{\mathbf m}(G_*),\Acal_{\mathbf m}((H_k)_*))\ge r
+ \quad(k\ge1).
+\end{equation}
+\end{theorem}
+
+Here a finite game is the mixed extension of a finite payoff table.
+The additive conclusion also gives continuity when public convergence
+is defined separately at each shape. For $n=1$ every game is additive
+and the least arrays are products of the single-cell public set, so
+the single-cell test alone has constant one. The proof for $n\ge2$
+occupies the next three sections.
+
+\section{Two list entries suffice at additive payoffs}\label{s:positive}
+
+Let $G$ be additive, and let $U$ be the report of $H$. Fix a profile
+$b$ in $H$ and form the additive game $\widehat H$ on its strategy
+sets with report
+\[
+ V(x)=\sum_i U(x_i,b_{-i})-(n-1)U(b).
+\]
+Given $x$, form the $H$ array on lists $(b_i,x_i)$. On this array
+$U(x)-V(x)$ is the value of a linear map that takes the top corner
+with coefficient $1$, the $n$ single-change corners with coefficient
+$-1$ and the base corner with coefficient $n-1$. This map vanishes on
+the additive arrays of $G$. Its operator norm is at most $2n$.
+Consequently $\sup_x\|U(x)-V(x)\|\le2n\eps$. Pairing the same lists
+gives both $d_{\mathrm{raw}}(H,\widehat H)\le2n\eps$ and
+$d_{\mathrm{pub}}(H,\widehat H)\le2n\eps$.
+
+It remains to compare two additive games using the same test. Write
+their payoffs as sums of a constant and one affine report per player.
+Let the constants be $c_G,c_{\widehat H}$ and the compact convex
+ranges of the affine reports be $S_i$ and $T_i$, respectively. Put
+$k=c_{\widehat H}-c_G$, $h_i=h_{T_i}-h_{S_i}$ for the differences of
+the support functions, and $\eta=(2n+1)\eps$. An additive game's
+raw arrays are convex, since they are affine images of products of the
+sets of possible reports. At shape $\mathbf 2$ the public Hausdorff
+distance of these two additive games is at most $\eta$.
+
+For a linear price with coefficients $u,v$ at two cells differing
+only in player $i$'s index, the optimal score difference is
+\[
+ (u+v)(k)+h_i(u)+h_i(v)+\sum_{j\ne i}h_j(u+v).
+\]
+It has absolute value at most $\eta(\|u\|_*+\|v\|_*)$, where
+$\|\cdot\|_*$ is the dual payoff norm. The single-cell price $u+v$
+has optimal score difference $(u+v)(k)+\sum_j h_j(u+v)$ of absolute
+value at most $\eta\|u+v\|_*$. Subtraction gives
+\begin{equation}\label{e:cauchy}
+ |h_i(u)+h_i(v)-h_i(u+v)|\le
+ \eta(\|u\|_*+\|v\|_*+\|u+v\|_*).
+\end{equation}
+In particular $|h_i(u)+h_i(-u)|\le2\eta\|u\|_*$.
+
+Choose an Auerbach basis $e_1,\ldots,e_q$ in the dual space. Thus
+$\|e_j\|_*=1$ and the coordinates $u=\sum_j a_j e_j$ satisfy
+$|a_j|\le\|u\|_*$. Such a basis is given by maximizing absolute
+determinant over tuples of dual unit vectors and comparing the
+determinant after replacing one vector. Define $t_i\in\R^q$ by
+$e_j(t_i)=h_i(e_j)$. Positive homogeneity gives
+$h_i(a_j e_j)=a_j h_i(e_j)$ for $a_j\ge0$. For $a_j<0$ the
+oddness bound gives discrepancy at most $2\eta |a_j|$.
+Apply \eqref{e:cauchy} successively to the partial sums of
+$\sum_j a_j e_j$. Each of the $q-1$ steps has error at most
+$2\eta\sum_j |a_j|$. Including the sign errors gives
+\[
+ |h_i(u)-u(t_i)|\le 2q\eta\sum_j |a_j|
+ \le 2q^2\eta\|u\|_*.
+\]
+Set $B=2q^2\eta$. By separation of compact convex sets this is
+$d_{\mathrm H}(T_i,S_i+t_i)\le B$. The single-cell support bound
+then gives $\|k+\sum_i t_i\|\le\eta+nB$.
+In any shape match the players' individual reports by these translated
+sets. Each cell differs by at most $nB+\|k+\sum_i t_i\|$. This works in
+both directions, so $d_{\mathrm{raw}}(G,\widehat H)\le\eta+2nB$.
+The triangle inequality with $H$ gives the bound in \eqref{e:bound}
+for the original games. Apply it to the publicly equivalent least
+representatives, which leave the input test unchanged.
+
+If all shapes of $G$ and $H$ have public Hausdorff distance at most
+$\eps$, there is also the bound $d_{\mathrm{raw}}(G,H)\le(4n+1)\eps$.
+Indeed the public and raw arrays of $\widehat H$ coincide, and its
+public and raw distances to $H$ are at most $2n\eps$ each. The
+public and raw arrays of $G$ coincide as well.
+
+\section{Making a finite game minimal with small payoff changes}\label{s:tag}
+
+\begin{lemma}[Forcing every pure strategy]\label{l:tag}
+Fix $n\ge2$. For any finite game $P$ and any $\delta>0$ there is a
+finite game $P'$ made by adding copies of pure strategies and then
+perturbing the vertex payoffs by at most $\delta$. The roles of the
+players and the payoff dimension are the same. The game $P'$ admits
+no proper publicly equivalent compact convex restriction, and
+$d_{\mathrm{pub}}(P,P')\le\delta$ and
+$d_{\mathrm{raw}}(P,P')\le\delta$. The original mixed game embeds
+in $P'$ as a restriction.
+\end{lemma}
+
+\begin{proof}
+Choose a norm-one price $\ell\in(\R^q)^*$ and a unit vector $w$
+with $\ell(w)=1$. Fix a pure profile $a$ maximizing $\ell(F_P(a))$.
+For players 1 and 2 add four copies each of their strategies at $a$,
+and label these added vertices $0,1,2,3$. For every other player add
+one copy labeled $0$. Call these copies anchors. Until perturbation,
+the anchors give the respective original strategies at $a$.
+
+On profiles made entirely of anchors, add $\delta w$ except that in
+the cells with equal positive labels $j$ for the first two players
+add $(\delta-d_j)w$. Choose
+\[
+ 0<d_3<d_2<d_1<\delta/16.
+\]
+For each player $i$ choose a probe player $p(i)\in\{1,2\}$ distinct
+from $i$. Choose a different Euclidean unit vector $u_v\in\R^2$
+for each original vertex $v$ of player $i$. On the profiles with
+that original vertex $v$, anchors of labels $1,2,3$ in turn for
+$p(i)$ and anchors of label $0$ for everyone else, add
+$s(u_v)_1w,s(u_v)_2w,0$, respectively, where $s=\delta/4$.
+These instructions use only profiles having exactly one original
+vertex, so instructions for different players are disjoint.
+Keep the other payoffs and extend separately affinely.
+
+The largest single-cell $\ell$-score is $\ell(F_P(a))+\delta$.
+It is attained precisely at the all-anchor profiles outside the
+three positive equal-label cells. Consider the array with the
+four anchors listed in label order for each of players 1 and 2 and
+the single anchor for each remaining player. In a public realization
+expand the mixed strategies in all the lists into independent draws
+of pure strategies within each component of the common seed. The
+result is a finite combination of pure arrays. Since the off-diagonal
+entries and entry $(0,0)$ have the maximum $\ell$-score, every
+pure component attains that score at those cells. Each slot therefore
+uses an anchor. The $(1,1)$ score is the smallest possible among
+all-anchor profiles, attained only at the pair of labels $(1,1)$.
+Every pure component uses those labels there. The off-diagonal maxima
+exclude label $1$ from all other slots of these two players. In the
+remaining cells the smallest score is attained only at the pair
+$(2,2)$, which therefore occurs in every component at cell $(2,2)$.
+The same argument fixes the pair $(3,3)$ at cell $(3,3)$. The
+off-diagonal maxima now force the remaining slots to use label $0$.
+The players outside the first pair each have one anchor.
+
+For an original vertex $v$ of player $i$, append $v$ to that player's
+list in the anchor array. In every pure component of any matching
+public realization the original anchor block is fixed as above. Form
+a two-dimensional probe on the extra entry by subtracting the
+$\ell$-score against label $3$ of player $p(i)$ from those against
+labels $1$ and $2$. All other players in these cells use label $0$.
+At each candidate original vertex $z$ of player $i$ the result is
+$s u_z$, since the three probe labels were copies of the same
+original strategy. On each candidate anchor of player $i$ the probe
+has Euclidean norm at most $\sqrt{2}\,d_1<s$, since the only changes
+between the three cells come from dips. The linear price with
+coefficients $u_v$ on this probe is uniquely maximized at $v$.
+Its value in the extended anchor array forces that vertex in every
+pure component of a matching public realization.
+
+In particular any publicly equivalent restriction realizes these
+public arrays using strategies from the restriction. Expanding any
+raw component of those realizations into independent pure choices
+forces each specified slot to be the specified pure strategy. Thus
+the restriction contains every anchor and every original vertex.
+Convexity makes it the entire game. Finally the unperturbed enlarged
+game has exactly the original raw and public arrays, by merging the
+copies. Pair the same lists before and after perturbation and use
+separate affineness to bound the error by $\delta$. All changed cells
+use at least one anchor, so the original game remains as a restriction.
+\end{proof}
+
+\section{A fixed raw jump at each nonadditive game}\label{s:negative}
+
+\begin{theorem}[The exact jump at one shape]\label{t:shape}
+Fix $n\ge2$, a game $G$ and a shape $\mathbf m$. Put
+\[
+ J=\max_{T\in\Ccal_{\mathbf m}(G)}\dist(T,\Acal_{\mathbf m}(G_*)).
+\]
+Along any sequence whose public sets converge to those of $G$ at
+each input shape, the directed excess from $\Acal_{\mathbf m}(G_*)$
+to its least raw approximating sets tends to zero. The limit superior
+of the two-sided Hausdorff error is at most $J$. There is a sequence
+of finite minimal games converging uniformly in public observations
+and with least raw Hausdorff error converging to $J$. In particular
+recovery at this one shape is continuous exactly when
+$\Acal_{\mathbf m}(G_*)=\Ccal_{\mathbf m}(G)$.
+\end{theorem}
+
+\begin{proof}
+Suppose $\Ccal_{\mathbf l}(H_k)\to\Ccal_{\mathbf l}(G)$ in Hausdorff
+distance at every shape $\mathbf l$. Any extreme point $U$ of the
+limit at a fixed $\mathbf l$ can be approximated by extreme points
+of the corresponding sets of $H_k$. To prove this, approximate $U$
+by a point of each of those sets and express each approximating point
+as a convex combination of at most one more than the ambient dimension
+of extreme points. If a subsequence had all its extreme points at
+distance bounded below from $U$, pass to limits of the coefficients
+and points in these combinations. The limiting expression for $U$
+is a convex combination of points in $\Ccal_{\mathbf l}(G)$ all
+different from $U$, contradicting extremality. Thus the distance of
+$U$ to the extreme points tends to zero.
+
+By \cite[Corollary 3.4]{strategic}, every least raw array is a limit
+of arrays made by taking one extreme public array of any shape and
+mixing its entries separately on each player's list by stochastic
+matrices. At each finite step replace the extreme public array by a
+nearby extreme point for $H_k$ and use the same matrices. Their
+interpolation has norm at most one, and the result is a least raw
+array of $H_k$. This proves pointwise approximation and, by a
+finite net in $\Acal_{\mathbf m}(G_*)$, convergence of the directed
+excess from that set. In the other direction every least raw array of
+$H_k$ lies in its public set. Its distance to $\Acal_{\mathbf m}(G_*)$
+is at most $J+d_{\mathrm H}(\Ccal_{\mathbf m}(G),\Ccal_{\mathbf m}(H_k))$.
+
+To attain $J$, take a maximizing array $T$. Express it as a finite
+convex combination of raw arrays of $G_*$. Index those arrays by a
+finite set $S$ with their convex weights $p_s$. Work on the compact
+reduced strategy bodies $K_i$ of $G_*$. The payoff metrics
+\[
+ d_i(x_i,x_i')=\sup_{x_{-i}}\|F(x_i,x_{-i})-F(x_i',x_{-i})\|
+\]
+induce their compact topologies. Indeed joint continuity and
+compactness make the map to payoff functions continuous in the
+uniform norm, and reduction makes it injective.
+
+For each player take a finite $d_i$-net, including all the selected
+list entries for the raw arrays in the combination for $T$.
+Restrict to the convex hulls of the nets to obtain a finite game $Q$.
+This means that $Q$ may be modeled on simplices on the net points,
+which give the same reports by separate affineness. If every net has
+radius at most $\rho$, changing each list entry to one of its net
+points shows $d_{\mathrm{raw}}(G_*,Q)\le n\rho$ and hence
+$d_{\mathrm{pub}}(G_*,Q)\le n\rho$.
+
+Form the product game $Q^S$ by allowing each player to choose a strategy
+of $Q$ for each seed coordinate and averaging the profile payoff with
+weights $p_s$. This is again a finite game, since its strategy
+bodies are finite products of polytopes. A constant tuple gives the
+embedding of $Q$ into $Q^S$. Any raw array of $Q^S$ is an average of
+$Q$ arrays, so the two games are publicly equivalent. Moreover $T$
+is raw in $Q^S$ by choosing at every seed coordinate the very lists
+used in its construction. Apply Lemma~\ref{l:tag} to $Q^S$ with
+perturbation size $\delta$. The resulting finite game $H$ has the
+same raw arrays as $H_*$. Its public distance to $G$ is at most
+$n\rho+\delta$, and $T$ is raw in $H$, since $Q^S$ embeds as a
+restriction. Take net radii and perturbation sizes tending to zero.
+The raw Hausdorff error is at least $J$ for each such game, and the
+upper bound already proved gives convergence to $J$.
+\end{proof}
+
+We finish the proof of Theorem~\ref{t:classification}. If $G$ is
+nonadditive, so is $G_*$. Choose a nonzero mixed rectangle difference
+$D$ there for players $i,j$. At the selected fixed opponent profile
+write the four reports as $F_{++},F_{+-},F_{-+},F_{--}$, so
+$D=F_{++}+F_{--}-F_{+-}-F_{-+}$. Put
+$c=(F_{++}+F_{+-}+F_{-+}+F_{--})/4$ and $d=D/4$.
+Take length $N$ on both axes $i,j$ and length one on every other axis.
+For each of the $N$ positions, draw an independent uniform sign.
+Both players use the same sign at each matching position to choose
+between their two selected strategies. The mean array has entries
+\begin{equation}\label{e:identity}
+ T_{ab}=c+d\mathbf{1}_{a=b}\qquad(1\le a,b\le N).
+\end{equation}
+If a raw array lies within $r$ of $T$, two different rows $a,b$ of
+its $i$-list give reports separated by at least $\|d\|-2r$ within
+column $a$. Its $N$ strategies for player $i$ are therefore pairwise
+$d_i$-separated by $\|d\|-2r$. For $r<\|D\|/8$ this is positive,
+and compactness bounds such a packing. Taking $N$ larger gives
+$\dist(T,\Acal_{\mathbf m}(G_*))>r$. Equation \eqref{e:identity} is
+public, so $J>r$ at this fixed shape. Apply Theorem~\ref{t:shape} to
+obtain \eqref{e:jump}.
+
+\section{How large a discontinuity test can be necessary?}\label{s:size}
+
+\begin{proposition}[An exact threshold for Euclidean balls]\label{p:balls}
+Let two players choose from the Euclidean unit ball in $\R^d$ for
+$d\ge1$, with report $x\cdot y$. This game is minimal. Its raw and
+public sets agree at $(m_1,m_2)$ exactly when $\min(m_1,m_2)\le d$.
+\end{proposition}
+
+\begin{proof}
+Write a convex combination of raw arrays as a table of inner products
+by taking orthogonal direct sums of the corresponding vectors scaled
+by square roots of the weights. The new vectors still have norm at
+most one. Project the vectors for the longer list to the span of the
+shorter list. This preserves all entries and realizes the combination
+in $\R^d$ if the shorter list has length at most $d$. At size
+$(d+1,d+1)$ the identity matrix is public by the sign construction
+on a fixed unit axis. Its rank excludes it from the raw set. Copying
+entries extends the distinction to larger shapes.
+
+To see minimality, let $v_1,\ldots,v_M$ be unit vectors including an
+arbitrary finite sphere net together with all standard basis vectors
+and all $(e_i+e_j)/\sqrt{2}$ with $i<j$. Their outer products span
+the space of symmetric $d$ by $d$ matrices. Write $V$ for the matrix
+of these column vectors. Their Gram matrix $T=V^\top V$ is an
+extreme public array at the square shape. Indeed the entries on its
+diagonal attain the maximum one. Every raw component of a matching
+public realization therefore uses identical unit vectors on both sides
+at each index and gives a positive semidefinite Gram matrix $X$ with
+diagonal one. In a convex decomposition of $T$ each component $X$
+vanishes on $\ker V$, since for each $z\in\ker V$ the nonnegative
+values $z^\top Xz$ average to zero. Thus $X=V^\top B V$ for a
+symmetric matrix $B$. The equal diagonals give
+$v_i^\top(B-I)v_i=0$ for all $i$, so $B=I$ by the spanning property.
+This proves extremality. A publicly equivalent restriction must
+therefore realize $T$ raw. Its two lists coincide, and their Gram
+matrix gives an orthogonal image of the original list. The restriction
+on each side contains sphere nets of arbitrarily small mesh and hence
+contains the whole sphere and its convex hull. This proves minimality.
+\end{proof}
+
+Together with Theorem~\ref{t:shape} this gives an exact continuity
+threshold in the two-player Euclidean example. There is no universal
+size bound on a shape witnessing a jump, even with two players and a
+scalar report. At $d=1$ the distance of the public $2$ by $2$ identity
+from the raw arrays is exactly $1/2$. An error below $1/2$ gives a
+diagonal product greater than $1/4$ and an off-diagonal product of
+absolute value less than $1/4$, which excludes rank one. The constant
+array with all entries $1/2$ attains the bound. More generally, at
+every size $N\ge2$ the same argument on a principal $2$ by $2$ block
+gives distance $1/2$ from the identity to the interval game's raw sets.
+
+\section*{Acknowledgment and verification}
+OpenAI Codex assisted with proof development, drafting and the exact
+finite companion checks. The proofs above use the least-representative
+theorem in the cited edition of the prior manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{strategic}
+J. Gray and N. Etz, \emph{Recovering an affine game from payoff
+arrays}, 27 December 2026.
+\href{https://github.com/Jason1649/Math/blob/fd8cabe4fccd11cd909b44202c1e05f7b4106942/research/obstructions-and-realization/game-theory/strategic-recovery.tex\#L332-L432}{Least-representative theorem and interpolation formula}.
+\end{thebibliography}
+\end{document}

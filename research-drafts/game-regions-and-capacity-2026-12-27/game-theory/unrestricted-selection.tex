@@ -1,0 +1,595 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.9in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,allcolors=blue!55!black]{hyperref}
+\hypersetup{pdftitle={Choosing a Nash profile with fixed public prices},pdfauthor={Jason Gray and Nick Etz}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Cantor}{2^{\mathbb N}}
+\newcommand{\Prob}{\operatorname{Prob}}
+\newcommand{\NE}{\operatorname{NE}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\setlength{\emergencystretch}{2em}
+\title{Choosing a Nash profile with fixed public prices}
+\author{Jason Gray and Nick Etz}
+\date{27 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Fix all public prices of a single computably compact two-player game.
+Among its reduced computable implementations, choosing any Nash
+profile realizes every Medvedev degree of a nonempty $\Pi^0_1$ class
+in Cantor space. The construction is uniform in the class index and
+uses the same two strategy bodies for every index. The implementations
+also have a common rational Nash payoff vector. For an arbitrary
+fixed public class, one fixed oracle suffices to select a Nash
+profile uniformly from the presentation of each reduced member. The
+oracle names the least game and one of its invariant Nash profiles.
+\end{abstract}
+
+\section{The selection problem}
+
+A game has a finite number of players, nonempty compact convex strategy
+sets in Hausdorff locally convex spaces, and a jointly continuous
+separately affine report. Utilities are specified linear functions of the
+report, fixed throughout a public class. In the construction the report
+is the two utilities themselves. The strategy sets already include the
+mixtures used to define Nash profiles. A strategy names one point of its
+body's compact metric presentation.
+
+For a list size $m_i$ at each player $i$, take the array of reports
+on every combination of entries, keeping each list entry the same
+throughout its occurrences. The convex hull of the attainable arrays
+is the \emph{public array set} at those list sizes. Its support function
+gives all public prices. Public equivalence means equality of these
+sets at every list size. A game is \emph{reduced} if the report against
+all opponent strategies separates its strategies on each side. These
+are the public arrays and payoff reduction of \cite{recovery}. The
+finite-seed implementations below use the simulation mechanism of
+\cite{hidden}.
+
+An effective strategy presentation has a computable metric on a fixed
+dense sequence, uniformly computable finite nets drawn from
+that sequence, and computable rational barycentric operations on
+points. Strategy names are fast Cauchy names. Payoffs and utilities
+have computable evaluations and uniform moduli of continuity. A
+presentation of the public data gives finite rational approximations
+to all the public array sets in Hausdorff distance, uniformly in the
+list sizes and precision. A \emph{computable} game below carries this
+effective strategy and payoff data. Every such game's public data are
+computable. Nets for the strategy bodies give finite approximations
+to each attainable array set by the moduli. Taking convex hull in the
+finite-dimensional report space preserves the Hausdorff error. The
+convex hull of the rational approximants can itself be approximated by
+convex combinations on a rational grid.
+
+For mass problems $A$ and $B$ on names, $A\le_{\mathrm M}B$ means that
+one Turing functional takes every name in $B$ to a name in $A$.
+The Medvedev degree of Nash selection is the degree of the set of all
+names for profiles in $\NE(H)$. A $\Pi^0_1$ class in $\Cantor$ is
+specified by a computable enumeration of basic cylinders whose union is
+its complement. A class index refers to this enumeration.
+
+\begin{theorem}[Fixed public spectrum]\label{t:spectrum}
+There are computable public arrays of a reduced two-player game $G$
+with the following property. For every nonempty $\Pi^0_1$ class
+$P\subseteq\Cantor$ there is a reduced computable two-player game
+$H_P$ with the public arrays of $G$ and
+\[
+    \NE(H_P)\equiv_{\mathrm M}P .
+\]
+The presentation of $H_P$ and the two functionals are uniform in an
+index of $P$. All the $H_P$ have the same strategy bodies and
+presentations. Every computable game in this public class has a Nash
+selection degree of a nonempty $\Pi^0_1$ class in Cantor space.
+\end{theorem}
+
+\section{The upper bound for computable games}\label{s:upper}
+
+For a profile $z$, let
+\[
+ r_i(z)=\max_{w_i\in K_i}u_i(w_i,z_{-i})-u_i(z),\qquad
+ r(z)=\max_i r_i(z).
+\]
+The maximum over $K_i$ is computable uniformly in $z$. Evaluate on a
+finite net with the accuracy given by a uniform modulus for $u_i$.
+The same modulus bounds variation as $z$ varies. Thus $r$ is
+computable continuous and $\NE(H)=\{r=0\}$ is effectively closed in
+the compact profile space. It is nonempty. Play a finite normal-form
+game on fine nets in the strategy bodies and take a Nash equilibrium
+of that finite game \cite{nash}. Its mixtures give points of the bodies.
+Separate affinity gives the net deviation inequalities at these
+points, and uniform continuity bounds regret against every deviation
+by an error tending to zero. A cluster point of these profiles has
+zero regret.
+
+The following binary coding also applies to connected profile spaces.
+Use the maximum of the strategy metrics on the product. For each
+$k\geq 0$, let $N_k$ be a computable finite $2^{-k-4}$-net in the
+product, given as an indexed list. Code sequences $z_k\in N_k$ by
+fixed-length binary blocks, using at least one bit per block. The
+admissible codes obey
+\begin{equation}\label{e:codes}
+ d(z_k,z_{k+1})\leq 2^{-k-2}\quad(k\geq 0),\qquad
+ r\left(\lim_k z_k\right)=0 .
+\end{equation}
+They form a $\Pi^0_1$ class. Invalid indices and strict violations of
+the distance inequalities are enumerable by cylinders. On sequences
+satisfying these inequalities, $d(z_k,\lim_j z_j)\leq 2^{-k-1}$.
+A strict regret violation is recognized on a sufficiently long block
+by evaluating $r(z_k)$ and allowing its maximum possible change over
+this tail bound. A prefix certified by such a violation can be
+excluded regardless of whether it extends to a code satisfying the
+distance inequalities. The limit of a valid code gives a computable
+Nash name from that code. Conversely, from any Nash name, search $N_k$
+for a point $z_k$ strictly within $2^{-k-3}$ of the profile. The slack
+guarantees success and the consecutive distances are less than
+$2^{-k-2}$. This computes a valid code. These maps give the upper
+bound in Theorem~\ref{t:spectrum}.
+
+\section{Two ingredients in the fixed game}\label{s:ingredients}
+
+Write $X=\Cantor$, $[w]=\{p\in X:p\upharpoonright |w|=w\}$ and
+$\delta_p$ for the unit mass at $p$. Every effectively closed $P$ has a
+computable continuous function $g_P:X\to[0,1]$ whose zero set is $P$.
+Let $V_s$ be the finite union of the cylinders enumerated at stage $s$
+of the given complement enumeration. Use
+\begin{equation}\label{e:g}
+   g_P(p)=\sum_{s\geq 0}2^{-s-1}\boldsymbol{1}_{V_s}(p).
+\end{equation}
+Finite partial sums are locally constant, and the sum from stage $k$
+onward is at most $2^{-k}$. This gives a computable uniform modulus
+from an index of $P$.
+
+Fix an effective list $(\varphi_e)_{e\in\N}$ of the partial computable
+functions $\N\to\N$ and put
+\begin{equation}\label{e:q}
+ Q=\{q\in X:\ \varphi_e(e)\downarrow\in\{0,1\}
+             \ \Longrightarrow\ q(e)\ne\varphi_e(e)\text{ for all }e\}.
+\end{equation}
+This nonempty $\Pi^0_1$ class consists of the binary diagonally
+noncomputable sequences. From any $q\in Q$ and any index of a nonempty
+$P$, one can compute a member of $P$. Suppose $[w]$ already meets $P$.
+For each bit $j$ begin semideciding $P\cap[wj]=\varnothing$ by
+searching for a finite cover of $[wj]$ by the enumerated complement
+cylinders. Obtain uniformly an index $e$ for the program that ignores
+its input and outputs the first bit $j$ whose test succeeds. At most
+one child misses $P$. The child $[wq(e)]$ therefore meets $P$ whether
+the program halts or diverges. Iteration computes the desired path.
+
+Let $Y$ be the disjoint union of three copies $D,T_+,T_-$ of $X$ and
+two isolated points $B,C$. Write $\tau_\sigma:X\to T_\sigma$ for the
+copy maps with $\sigma\in\{+1,-1\}$. The fixed function $f$ on $Y$
+is $g_Q/4$ on $D$, $1/4$ on $T_+,T_-,B$, and $1/2$ on $C$.
+Its zero set is $Q$ inside $D$. A copy of a closed subset of $X$ inside
+$D$ will use the same symbol as the original subset.
+
+Use the kernel
+\begin{equation}\label{e:kernel}
+  k_X(p,q)=\frac14\sum_{j\geq 0}2^{-j-1}
+        \boldsymbol{1}_{p\upharpoonright j=q\upharpoonright j}
+\end{equation}
+on each of the Cantor components of $Y$. Use $1/4$ on the diagonal
+of the isolated points and zero between distinct components of $Y$.
+Denote the resulting kernel by $k_Y$ and its bilinear integration
+against signed measures by $K_Y$. Denote integration against $k_X$ by
+$K_X$. Both kernels take values in $[0,1/4]$ and attain $1/4$ exactly
+on the diagonal. To see that they separate measures, suppose
+$K_X(\theta,\delta_p)=0$ for every $p\in X$. Then
+\[
+ 0=K_X(\theta,\theta)=\frac14\sum_{j\geq0}2^{-j-1}
+                    \sum_{|w|=j}\theta([w])^2.
+\]
+All cylinder masses vanish, so $\theta=0$. The same property holds
+for $K_Y$ by its block decomposition, including the singleton blocks.
+
+The fixed base game $G$ has both strategy sets $\Prob(Y)\times[-1,1]$.
+At row $(\mu,b)$ and column $(\nu,c)$ its report is
+\begin{equation}\label{e:base}
+    u_1=bc-\int_Y f\,d\mu,\qquad u_2=bc+K_Y(\mu,\nu).
+\end{equation}
+It is reduced. Against column signs $\pm1$ at the same measure,
+variation of $u_1$ recovers the row sign, and the corresponding row
+sign probes recover the column sign. Against sign-zero opponents,
+$u_2$ with point-mass probes recovers the measures by separation.
+
+\section{Adding joint recommendations}\label{s:construction}
+
+Fix a nonempty class $P$ and write $g=g_P$. Denote the mass of a
+positive measure $\eta$ by $|\eta|$. Use one common strategy body $J$
+on both sides. Its elements are triples $(a,x,\eta)$, where $a$ is a
+positive subprobability measure on $Y$, $\eta$ is one on $X$, and
+\begin{equation}\label{e:join}
+ |a|+|\eta|=1,\qquad |x|\leq |a|.
+\end{equation}
+The topology is weak convergence of measures and the ordinary real
+topology on $x$. This is a compact convex body in a locally convex
+space of measures and a real coordinate. It is the convex join of
+the base body and the recommendation simplex $\Prob(X)$. At positive
+base mass its conditional base strategy is $(a/|a|,x/|a|)$. At positive
+recommendation mass its conditional recommendation is $\eta/|\eta|$.
+
+To evaluate a profile $z=(a,x,\eta)$ and $w=(d,y,\lambda)$, use a
+fair shared sign $\sigma$. Put $t=|\eta|$, $s=|\lambda|$ and write
+$\tau_{\sigma *}\eta$ for the pushforward of $\eta$ by $\tau_\sigma$.
+Define measures of mass $t$ and $s$ respectively by
+\begin{align}
+ R_\sigma\eta
+  &=\tfrac12\left(\tau_{\sigma *}\eta+(t-\textstyle\int_X g\,d\eta)\delta_B
+                                      +(\textstyle\int_X g\,d\eta)\delta_C\right),
+       \label{e:rowmap}\\
+ C_\sigma\lambda&=\tau_{\sigma *}\lambda.\label{e:colmap}
+\end{align}
+Play $(a+R_\sigma\eta,x+\sigma t)$ and
+$(d+C_\sigma\lambda,y+\sigma s)$ in $G$, and take the mean report.
+Each map into the corresponding base body is affine and continuous.
+The coefficient bounds in \eqref{e:join} ensure that the simulated
+signs lie in $[-1,1]$. The maps act as the identity on base strategies.
+Each whole raw array of $H_P$ is a mean of two arrays of $G$, using the
+same sign throughout. As all base arrays occur in $H_P$, the public
+sets agree at every list size.
+
+For explicit formulas, put
+\[
+ \mu_\sigma=a+R_\sigma\eta,\quad \nu_\sigma=d+C_\sigma\lambda,
+ \qquad \overline\mu=\E\mu_\sigma,\quad \overline\nu=\E\nu_\sigma.
+\]
+The two utilities in $H_P$ are
+\begin{align}
+ U_1(z,w)&=xy+ts-\int_Y f\,da-\tfrac14 t-\tfrac18\int_X g\,d\eta,
+                   \label{e:u1}\\
+ U_2(z,w)&=xy+ts+K_Y(\overline\mu,\overline\nu)
+                          +\tfrac14 K_X(\eta,\lambda).\label{e:u2}
+\end{align}
+For the first identity, each unit of recommendation mass incurs a
+cost of $1/4$ before the transfer from $B$ to $C$ and the transfer
+adds $1/8$ times the integral of $g$. For the second, the excess of
+$\E K_Y(\mu_\sigma,\nu_\sigma)$ over
+$K_Y(\overline\mu,\overline\nu)$ comes from the product of the centered
+measures. They are $\tfrac{\sigma}{4}(\tau_{+*}\eta-\tau_{-*}\eta)$
+and $\tfrac{\sigma}{2}(\tau_{+*}\lambda-\tau_{-*}\lambda)$
+respectively. There are two equal diagonal terms and both mixed terms
+vanish by the block structure.
+
+\paragraph{Payoff reduction.}
+Against base opponents, the sign probes recover $x$ or $y$ and
+$U_2$ against sign-zero point masses recovers $\overline\mu$ or
+$\overline\nu$. Consider rows first. Given the mean measure and $x$,
+$U_1$ against a column with $s=1$, $y=0$ recovers $t$. In fact the
+cost in \eqref{e:u1} is $\int_Y f\,d\overline\mu$, so the report is
+$t-\int_Y f\,d\overline\mu$. Given $t,x,\overline\mu$, testing $U_2$
+against pure recommendations $\lambda=\delta_q$ recovers every
+$K_X(\eta,\delta_q)$ by \eqref{e:u2}. These identify $\eta$, and hence
+$a$. For columns, test $U_1$ against a row with $t=1$, $x=0$.
+The row cost is fixed, so the observed payoff recovers $s$. Then
+$U_2$ against rows $\eta=\delta_p$ recovers every $K_X(\delta_p,\lambda)$
+and hence $\lambda$ and $d$. Thus the stated presentations are
+presentations of reduced games.
+
+\paragraph{Effective compactness.}
+For $X$, let $\mathcal P_j$ be the clopen partition by words of length
+$j$. For $Y$ use the same partitions in each Cantor component and keep
+$B,C$ as singletons. On positive subprobability measures use the metric
+\[
+ d_Z(\alpha,\beta)=
+    \sum_{j\geq 0}2^{-j-1}\sum_{A\in\mathcal P_j}|\alpha(A)-\beta(A)|,
+       \qquad Z\in\{X,Y\}.
+\]
+It induces the weak topology because continuous functions are uniformly
+approximable by functions constant on finite clopen partitions. It has
+an effective tail bound since each inner sum is at most two. Finite
+nets for the probability simplices follow by retaining the masses on
+a sufficiently fine partition, rounding the mass vector by a rational
+probability grid in finite dimension and placing each mass at the
+computable representative of its cell (a word continued by zeros or a
+singleton). Use the maximum of the coordinate distances for the base
+body and $J$. For $J$, take rational grids of convex weights in the
+join and nets in each of its two faces. Scaling and adding finite
+measures and taking barycentric combinations are computable in these
+metrics. This gives the required nets and barycentric operations,
+including at zero mass. All the integrals in the utilities have
+computable moduli from the uniformly convergent clopen sums for
+$f,g,k_X,k_Y$. In particular $G$ is computable, and so is $H_P$
+uniformly in the complement enumeration of $P$. Their public data
+are computed once from $G$.
+
+\section{Recovering a path from every Nash profile}\label{s:degrees}
+
+Suppose $((a,x,\eta),(d,y,\lambda))$ is Nash in $H_P$. In
+\eqref{e:u1}, keep the masses $|a|$ and $t$ and the real coordinate $x$
+fixed and replace the base measure by a measure of mass $|a|$ on $Q$.
+This is feasible and costs zero. The Nash inequality gives
+$\int f\,da=0$. As $f$ is nonnegative with zero set $Q$, $a$ is
+supported on $Q$. The row can also keep its masses and $x$ fixed
+and replace $\eta$ by a measure of mass $t$ on $P$. That substitution
+gives $\int g\,d\eta=0$, so $\eta$ is supported on $P$.
+
+From a row name, search in parallel for a certificate that $|a|>0$
+or that $t>0$. At least one succeeds. A name of a positive measure
+supported on a closed subset of $X$ computes a point of that subset.
+Start in the full cylinder and work downwards. At a cylinder of
+positive mass, dovetail the strict positivity tests on both children.
+Cylinder evaluations are computable, so a positive child is found.
+The nested cylinders define a path in the support. If the
+recommendation mass is positive, this gives a point of $P$ directly.
+If the base mass is positive, it gives a point of $Q$ in the component
+$D$. Apply the procedure following \eqref{e:q} using the index of $P$.
+This gives the reduction $P\le_{\mathrm M}\NE(H_P)$ on all names
+of all Nash profiles.
+
+Conversely, for any $p\in P$ choose the pure recommendation
+$(0,0,\delta_p)$ on both sides. Row utility is $3/4$ at the profile.
+Against this column, $U_1\leq (3/4)t\leq3/4$ by \eqref{e:u1}.
+For a column recommendation against the pure row recommendation, the
+sign term is one, and the kernel expectation is at most $1/8$. In
+fact the row puts exactly half its measure on the appropriate
+$T_\sigma$ and the other half on $B$ or $C$. The matching pure
+recommendation attains the bound. A base column against this row
+has zero expected sign term and kernel expectation at most $1/4$.
+Every mixed column is a convex combination of these two cases, by
+\eqref{e:join}. Thus the profile is Nash, with payoff
+$(3/4,9/8)$. The map from $p$ to these strategies is computable by
+cylinder approximations of its point mass. This gives the reverse
+Medvedev reduction and finishes Theorem~\ref{t:spectrum}.
+
+\paragraph{Examples and approximation.}
+For $P=X$ the recommendation at the all-zero path is computable.
+For $P=Q$ no Nash profile is computable, since a computable binary
+sequence violates its own diagonal constraint \eqref{e:q}.
+Both games have the same public arrays and the same rational Nash
+report $(3/4,9/8)$. Another common Nash report is $(1,5/4)$.
+For any $q\in Q$ use base strategies $(\delta_q,1)$ on both sides.
+Both utilities at this profile attain their respective global upper
+bounds in $G$, hence also in $H_P$ by simulation.
+
+Write $P_k=X\setminus\bigcup_{s<k}V_s$ and use in the construction the
+truncation $g^{(k)}=\sum_{s<k}2^{-s-1}\boldsymbol{1}_{V_s}$.
+The resulting payoffs converge uniformly to those of $H_P$ with a
+computable error bound. Only the transfer from $B$ to $C$ changes.
+Increasing its coefficient by a real amount $h$ in the row
+recommendation changes the expected cost by $h/8$ and the kernel
+term by at most $|h|/8$. Here $|h|\leq 2^{-k}$ after integrating
+against $\eta$. All public prices stay fixed, and each truncation
+admits a computable Nash profile with payoff $(3/4,9/8)$. One obtains
+it from any computably found cylinder inside the nonempty clopen
+$P_k$. When $P=Q$, this computable uniform sequence of games has a limit
+with no computable Nash profile.
+
+\section{An invariant choice in a fixed public class}\label{s:uniform}
+
+The least-game theorem of \cite[Theorem 3.3]{recovery} gives a common
+minimal reduced representative $G_*=(K_i,F)$ for any public class.
+Use its topology and the topology of every reduced implementation
+interchangeably with the corresponding payoff metrics. For instance,
+the payoff metric of $G_*$ on side $i$ is
+\begin{equation}\label{e:payoffmetric}
+ d_{*,i}(x_i,x_i')=
+   \max_{x_{-i}}\|F(x_i,x_{-i})-F(x_i',x_{-i})\|_\infty .
+\end{equation}
+This is a metric by reduction, and it induces the compact topology
+by continuity. Write $d_{H,i}$ for the analogous metric on a reduced
+implementation $H=(L_i,U)$.
+
+An automorphism of $G_*$ is a tuple of affine bijections preserving
+$F$. Each of its coordinate maps is an isometry of the corresponding
+payoff metric. A profile is invariant if all its coordinates are
+fixed by every automorphism.
+
+\begin{theorem}[Uniform selection with fixed advice]\label{t:advice}
+The least game of a public class has an invariant Nash profile $x$.
+For every reduced member $H$, all affine isometric report-preserving
+embeddings $b:G_*\to H$ send $x$ to the same profile $b(x)$, which
+is Nash in $H$. Given the compact metric presentations of $G_*,H$ and
+a name of $x$, this profile is computable uniformly. Thus a single
+oracle suffices for uniform Nash selection throughout a fixed public
+class. When the least game is a rational polytope game with rational
+payoffs and rational utility coefficients, a computable selector
+exists for that class.
+\end{theorem}
+
+\begin{proof}
+The automorphism group is compact in the product of the uniform
+topologies. Isometries form an equicontinuous family. A uniform limit
+of surjective isometries of a compact metric space is surjective.
+Affinity and report preservation are closed conditions. The fixed
+strategy set on each side is nonempty, compact and convex. It
+contains the barycenter of any orbit under Haar probability on the
+compact automorphism group. Barycenters here exist by compactness
+and approximation by finite convex combinations, and they are fixed
+by the invariance of Haar probability. The restricted game on the
+fixed strategy sets has a Nash profile $x$ by the compactness
+argument in Section~\ref{s:upper}. Against invariant opponents, a
+deviation and its orbit average give the same report by affinity and
+report preservation. Thus $x$ is Nash in the full least game.
+
+The normalized simulation of \cite[Theorem 1]{hidden} gives a law
+of tuples of maps $h_i:L_i\to K_i$ with
+$U(z)=\E F(h_1(z_1),\ldots,h_n(z_n))$. Its maps are deterministic
+on compact convex subsets $M_i\subset L_i$, where they agree with
+affine surjections $\pi_i|_{M_i}:M_i\to K_i$. Since two points of
+$M_i$ with the same image agree in the report against all opponents
+in $H$, reduction makes $\pi_i|_{M_i}$ a bijection. Its inverse
+$b_i^0$ is affine, and $b^0$ preserves reports. The expectation
+formula gives $d_{H,i}(b_i^0u,b_i^0v)\leq d_{*,i}(u,v)$.
+Testing against the opponents' embedded strategies gives the
+reverse inequality. Thus $b^0$ is an affine isometric
+report-preserving embedding. The one-slot identity of the
+simulation preserves every unilateral comparison at $b^0(x)$, so
+this profile is Nash.
+
+For uniqueness, use the countable extreme-prefix grid $a=(a_{i,j})$
+of the least game from the proof of \cite[Theorem 1]{hidden}. Its
+finite prefixes have extreme public arrays, and the closed convex
+hull of each coordinate list is $K_i$. Every realization of the
+whole grid in $G_*$ is obtained from $a$ by an automorphism. The grid
+is built by appending a countable dense set of extreme arrays of
+each shape in disjoint blocks. The constraints fixing the old
+prefix and the new block cut out a nonempty face of the enlarged
+public set. An extreme point of that face supplies the next prefix,
+and compactness yields the grid. Its closed convex restriction
+retains the public sets, so minimality gives the generating
+property. For two realizations, the correspondence between their
+finite convex combinations preserves reports by separate affinity.
+Taking the opponent combinations as dense probes gives equality
+of payoff distances, so the correspondence extends to an
+automorphism.
+
+Let $b$ be any affine isometric report-preserving embedding
+and fix the same simulation law $h$. The random arrays
+$F(hb(a))$ at each prefix have means equal to the corresponding
+extreme public arrays. They equal those means almost surely. Indeed,
+any nonconstant coordinate would split the mean into two distinct
+conditional means in the public set. Intersect the countably many
+events. For each $h$ there, $hb(a)$ is a realization and is therefore
+$\alpha(a)$ for some automorphism $\alpha$ of $G_*$. Fix $i$ and
+opponents $z_{-i}$ of $H$. For a finite convex combination
+$v_i=\sum_j c_j a_{i,j}$, affinity of $b_i$ and the report, followed
+by simulation, gives
+\[
+ U(b_i v_i,z_{-i})
+     =\E F\biggl(\sum_j c_j h_i(b_i a_{i,j}),h_{-i}(z_{-i})\biggr).
+\]
+The first argument on the right is $\alpha_i v_i$ almost surely.
+Its distance from $x_i$ is $d_{*,i}(v_i,x_i)$ because $x_i$ is
+invariant. This uniform bound allows $v_i\to x_i$ and gives
+\[
+ U(b_i x_i,z_{-i})=\E F(x_i,h_{-i}(z_{-i})).
+\]
+The bound works for every realization and uses no measurable choice
+of automorphism. The right side is independent of $b$. Reduction in
+$H$ implies that $b_i x_i=b_i^0 x_i$ for every $i$.
+
+For computability, choose enumerated dense lists of points in each
+$K_i$, include $x_i$, and close the lists under rational barycentric
+operations. Use each point's expression as a list index. In the
+countable product of copies of the $L_i$, specify the candidates
+for the images of these lists. Require preservation of all payoff
+distances, all reports on products of list entries and all listed
+rational barycentric identities. The payoff distances in
+\eqref{e:payoffmetric} and their $H$ counterparts are computable
+by finite nets. Thus these requirements form an effectively closed
+subset of a computably compact product. Each candidate extends by
+payoff isometry and density to an affine report-preserving embedding.
+The distance conditions take care of repeated names of an identical
+point. Restricting an embedding gives a candidate, so the set is
+nonempty. For the product metric, weight the component metrics
+truncated at one by a summable geometric sequence. Finite products
+of the nets in its leading coordinates give effective nets.
+
+The coordinate projection to the images of the $x_i$ is computable
+and takes one value on the candidate set. To compute that value,
+enumerate rational balls of the desired radius in $\prod_i L_i$.
+For each, test whether the inverse image of the ball together with
+the open complement of the candidate set covers the compact product.
+Effective compactness semidecides this coverage. Some ball passes
+and gives the required approximation. This algorithm is uniform in
+the presentations and the name of $x$. For any fixed class the
+presentation of its least game and a name of one invariant Nash
+profile can be supplied by one fixed oracle.
+
+For the rational polytope case, the automorphisms permute the
+vertices in each body. Check each tuple of permutations for
+preservation of the rational affine relations and the vertex
+reports, which decides whether it defines an automorphism. The
+fixed bodies are the convex hulls of the averages of the vertices
+under this finite group, so they are rational polytopes. On them,
+the Nash conditions are polynomial inequalities with rational
+coefficients, tested on the finitely many deviation vertices.
+Existence over the reals implies existence over the real algebraic
+numbers by the theory of real closed fields. Hence the advice for
+this fixed class can be computable.
+\end{proof}
+
+\begin{corollary}[Uniform limits on common strategy bodies]\label{t:limit}
+Fix a public class and an invariant Nash profile of its least game.
+Suppose the reports on common compact metric strategy bodies
+converge uniformly, and every approximating game and the limiting
+game are reduced. If the approximating games belong to this class,
+their profiles selected by Theorem~\ref{t:advice} converge to the
+profile selected in the limiting game.
+\end{corollary}
+
+\begin{proof}
+At each list shape, the Hausdorff distance of the two raw array sets
+is bounded by the uniform report difference, as is the distance of
+their convex hulls. Thus the limiting game is in the same class.
+Take embeddings from the least game into the approximating games.
+On the countable lists of the proof of Theorem~\ref{t:advice}, any
+subsequence of their images has a pointwise convergent subsequence
+by compactness. Payoff distances in the common strategy bodies
+converge uniformly since their difference is bounded by twice the
+uniform report difference. Consequently all the distance, affinity
+and report identities pass to the pointwise limit. This limit
+defines an embedding into the limiting game. Uniqueness of the
+images of the invariant profile identifies every cluster point,
+which gives convergence.
+\end{proof}
+
+\begin{corollary}[Closed choice and a fixed class]\label{t:nochoice}
+Let $\mathcal C$ be any fixed public class and let
+$\operatorname{Nash}_{\mathcal C}$ take a presentation of a reduced
+member and return any Nash profile. Then
+\[
+  \mathrm C_{2^{\mathbb N}}\not\leq_{\mathrm W}
+       \operatorname{Nash}_{\mathcal C},
+\]
+where $\mathrm C_{2^{\mathbb N}}$ is closed choice on Cantor space.
+\end{corollary}
+
+\begin{proof}
+Suppose such a uniform reduction were available and fix an oracle
+$A$ giving the advice of Theorem~\ref{t:advice}. Closed choice accepts
+arbitrary names of nonempty closed subsets of Cantor space and
+returns a member. Use as input the class of binary diagonally
+noncomputable sequences relative to $A$, defined as in \eqref{e:q}
+with an oracle-$A$ list of programs. This class has an
+$A$-computable negative name and contains no $A$-computable path.
+The preprocessing would give an $A$-computable presentation of a
+member of the public class. The selector with advice $A$ gives an
+$A$-computable Nash name for it. Postprocessing these names would
+produce an $A$-computable path in the chosen class, a contradiction.
+\end{proof}
+
+The uniformity in Theorem~\ref{t:spectrum} concerns a computable
+index of $P$. Its base branch uses such an index to choose a point
+of $P$ from a path in the single fixed class $Q$. Corollary~\ref{t:nochoice}
+accounts for the distinction when the input is an arbitrary
+negative name. The companion realization problem in \cite{pass}
+takes a negative name of an entire target set of reports and asks
+for a game implementing that set. It has the degree of closed choice
+on an interval in a fixed rational public class. The invariant lift
+in Theorem~\ref{t:advice} starts from a named implementation and
+selects a Nash strategy profile.
+
+The input model matters here. For comparison, Crook and
+Pauly~\cite[Theorem 1]{crook} give Weihrauch bounds for finite
+normal-form games with real payoffs. Here even two players have
+access to compact convex sets with arbitrarily many extreme points.
+Every change of the game in our lower bound preserves the public
+prices at all list sizes.
+
+\paragraph{Acknowledgments.}
+OpenAI Astra supplied the fixed-class construction and the invariant
+lifting argument. OpenAI Sol and Codex assisted in developing and
+checking the proofs, the exact tests and the manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{crook} T. Crook and A. Pauly, \emph{The Weihrauch degree
+of finding Nash equilibria in multiplayer games},
+\href{https://arxiv.org/abs/2109.00972v4}{arXiv:2109.00972v4}, 2025.
+\bibitem{recovery} J. Gray and N. Etz, \emph{Recovering an affine game
+from payoff arrays}, 27 December 2026.
+\bibitem{hidden} J. Gray and N. Etz, \emph{Hidden recommendations},
+27 December 2026.
+\bibitem{pass} J. Gray and N. Etz, \emph{Nash reports and the mountain
+pass in a signed public game}, 27 December 2026.
+\bibitem{nash} J. Nash, Non-cooperative games, \emph{Annals of
+Mathematics} 54 (1951), 286--295.
+\end{thebibliography}
+\end{document}

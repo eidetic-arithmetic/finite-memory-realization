@@ -1,0 +1,653 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.95in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,allcolors=blue!55!black]{hyperref}
+\hypersetup{pdftitle={The Nash profiles of public AND},pdfauthor={Jason Gray and Nick Etz}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\NE}{\operatorname{NE}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\affdim}{\operatorname{affdim}}
+\newcommand{\Cube}{\mathcal Q}
+\newcommand{\Cantor}{2^{\mathbb N}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\WKL}{\mathsf{WKL}}
+\setlength{\emergencystretch}{2em}
+\title{The Nash profiles of public AND}
+\author{Jason Gray and Nick Etz}
+\date{27 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Fix every public array of the common-payoff game $xy$ on $[0,1]^2$.
+In each reduced compact convex implementation, equilibrium cross reports
+give a canonical metric equal to the probability of disagreement in a
+joint law of binary labels. The resulting spaces are exactly the compact
+metric spaces that lie between two unit-distance anchors and meet every
+finite cut-polytope constraint. The two individual payoff distances are
+determined by this metric and the reports. The cross-report Gram rank is
+the minimum affine dimension on either side. At the topological level
+the entire equilibrium set over its report can be any compact subset
+of the interval times the Hilbert cube with singleton endpoint fibers.
+The effective prescription is uniform from negative names. Selection
+at one prescribed interior report reaches closed choice. The endpoint
+profiles are computable uniformly from the implementation.
+\end{abstract}
+
+\section{Public arrays and synchronized profiles}\label{s:sync}
+
+A game $H=(K,L,U)$ has compact convex strategy bodies in Hausdorff
+locally convex spaces. The scalar common payoff $U$ is jointly
+continuous and separately affine. A raw $m$-by-$n$ array lists
+$U(x_i,y_j)$ for two strategy lists, reusing each strategy through its
+whole row or column. Its public array set is the convex hull of all such
+raw arrays. The public prices are the support functions of these sets.
+An implementation of public AND has at every size the same public
+set as the base game $U(a,b)=ab$ on $[0,1]^2$. The implementation is
+\emph{reduced} if the report against all opponents separates the
+strategies on each side. These are the public equivalence and payoff
+reduction of \cite{recovery}. The meet-game prescription classifies
+the report images of equilibria in this public class \cite{meet}.
+
+\begin{lemma}[Anchors and finite simulation]\label{l:sim}
+There are strategies $x_0,x_1\in K$ and $y_0,y_1\in L$ with
+$U(x_a,y_b)=ab$ for $a,b\in\{0,1\}$. Every finite array from $H$
+including these anchors has a joint law of binary row and column
+labels $A_x,C_y$, indexed by the distinct listed strategies, with
+\[
+ U(x,y)=\E A_x C_y.
+\]
+The labels of the two anchors on each side are their indicated bits
+almost surely. In particular the top anchors are best replies to
+every opponent.
+\end{lemma}
+\begin{proof}
+The public AND array set is the convex hull of the binary matrices
+$(a_i b_j)_{ij}$. Indeed independent Bernoulli labels with means
+$a_i,b_j$ give the raw array of those means. The displayed anchor
+table is a binary point of this public polytope and hence extreme,
+so some raw table of $H$ gives it. Express any finite array of $H$
+with the anchors as a convex combination of the binary matrices.
+The top-top entry forces both top labels to be one almost surely,
+and the two off-diagonal anchor entries then force the bottom labels
+to be zero. Thus $U(x,y)\le U(x,y_1)=\E A_x$ and
+$U(x,y)\le U(x_1,y)=\E C_y$. The two bottom anchors give zero
+against every opponent.
+\end{proof}
+
+The Nash set $S=\NE(H)$ is compact because it is defined by closed
+unilateral comparison inequalities. Both anchor pairs are Nash.
+By Lemma~\ref{l:sim}, a pair $(x,y)$ is Nash exactly when
+\begin{equation}\label{e:eq}
+ U(x,y)=U(x,y_1)=U(x_1,y).
+\end{equation}
+In a finite simulation, the two gains in \eqref{e:eq} sum to
+$\E(A_x+C_y-2A_xC_y)=\Prob(A_x\ne C_y)$. The labels at any
+listed Nash profile therefore agree almost surely. This is the AND
+case of the normalized hidden simulation of \cite{hidden}, obtained
+here with finite lists of probes.
+
+In a reduced implementation each equilibrium strategy has a unique
+equilibrium partner. If $(x,y)$ and $(x,y')$ are Nash, list all three
+strategies with any row probe. Both column labels agree with the
+single label of $x$. The two columns have equal payoff against that
+probe, so reduction gives $y=y'$. The row claim follows by probing
+with columns. When an equilibrium report is $0$ or $1$, its common
+label is the corresponding constant bit. Append an arbitrary probe
+to compare each strategy with its anchor. Reduction then identifies
+both strategies with their anchors. Write $s_0,s_1$ for these unique
+endpoint profiles.
+
+\section{The metric carried by the Nash set}\label{s:metric}
+
+Write $s=(x_s,y_s)$ for a Nash profile, $p_s=U(x_s,y_s)$ for its
+report, and $Q_{st}=U(x_s,y_t)$ for the cross report of two profiles.
+Any finite simultaneous simulation gives common binary labels $B_s$
+with
+\begin{equation}\label{e:cross}
+ p_s=\E B_s,\qquad Q_{st}=\E B_sB_t=Q_{ts},\qquad
+ d(s,t):=p_s+p_t-2Q_{st}=\Prob(B_s\ne B_t).
+\end{equation}
+For each strategy side use its payoff metric
+\[
+ \rho_K(x,x')=\max_{y\in L}|U(x,y)-U(x',y)|,\qquad
+ \rho_L(y,y')=\max_{x\in K}|U(x,y)-U(x,y')|.
+\]
+These maxima are continuous by compactness of the opponent bodies.
+Reduction makes them metrics, and compactness gives the original
+topologies.
+
+\begin{theorem}[Exact payoff distances]\label{t:dist}
+In every reduced implementation of public AND, the equilibrium
+projections on the two strategy spaces have identical payoff distances.
+\begin{equation}\label{e:metric}
+ \rho_K(x_s,x_t)=\rho_L(y_s,y_t)
+ =\max(p_s-Q_{st},p_t-Q_{st})
+ =\frac{d(s,t)+|p_s-p_t|}{2}.
+\end{equation}
+The canonical metric $d$ is compact and induces the topology of $S$.
+\end{theorem}
+\begin{proof}
+Append an arbitrary column probe $y$ to a finite simulation of $s,t$.
+The signed row-payoff difference is
+$\E[(B_s-B_t)C_y]$. Its upper bound is
+$\Prob(B_s=1,B_t=0)=p_s-Q_{st}$ and its lower bound is
+$-\Prob(B_s=0,B_t=1)=-(p_t-Q_{st})$. The partner probes $y_s,y_t$
+attain the respective ends. Appending a row probe gives the same
+argument for the column distance. This proves \eqref{e:metric}.
+The finite disagreement laws give the triangle inequality for $d$.
+Since $|p_s-p_t|\le d(s,t)$, the maximum of the two payoff distances
+is between $d/2$ and $d$. This also separates the profiles and gives
+the stated topology and compactness.
+\end{proof}
+
+For a finite set $F$ the \emph{cut polytope} is the convex hull of
+the distances $\delta_A(s,t)=|\one_A(s)-\one_A(t)|$,
+$A\subseteq F$. In particular its coefficients are probabilities
+summing to one. Let an anchored metric space carry two designated
+points $s_0,s_1$.
+
+\begin{theorem}[Classification by finite cuts]\label{t:cut}
+The canonical metric spaces of Nash profiles of reduced compact
+implementations of public AND are precisely the compact anchored
+metric spaces $(S,d,s_0,s_1)$ with
+\[
+ d(s_0,s_1)=1,\qquad d(s_0,s)+d(s,s_1)=1\quad(s\in S)
+\]
+whose distance vector on every finite subset belongs to its cut
+polytope. The report and cross reports are recovered by
+\[
+ p_s=d(s_0,s),\qquad Q_{st}=\frac{p_s+p_t-d(s,t)}2.
+\]
+Every such space has an implementation with identical Hilbert
+strategy bodies and the inner product as common payoff.
+\end{theorem}
+
+Necessity follows from \eqref{e:cross} with the anchor labels
+$B_{s_0}=0,B_{s_1}=1$. For sufficiency we use the following
+construction twice.
+
+\begin{lemma}[A Hilbert implementation]\label{l:hilbert}
+Let $G\subset L^2(\Omega,\mu)$ be compact for a probability space
+$(\Omega,\mu)$. Suppose its elements take values in $[0,1]$ almost
+everywhere and $0,\one\in G$. On the closed convex hull
+$K_G=\overline{\operatorname{conv}}(G)$, the game with both strategy
+bodies $K_G$ and report $\langle f,h\rangle$ is a compact reduced
+implementation of public AND. Its Nash profiles are exactly $(f,f)$
+for the binary elements $f$ of $G$.
+\end{lemma}
+\begin{proof}
+A finite net of $G$ yields a convex hull of finitely many points within
+the same error of every finite mixture. This proves total boundedness
+of $K_G$, and completeness gives compactness. Its elements take values
+in $[0,1]$ almost everywhere because these inequalities define a
+closed convex subset of $L^2$. The constants in $K_G$ give each base
+raw array. On any finite lists of $K_G$, evaluation at a common seed
+gives base raw arrays almost everywhere. Their mean belongs to the
+compact convex public array set. To see reduction, if $f-f'$ is
+orthogonal to all of $K_G$, test against $f$ and $f'$ and subtract
+to obtain $\lVert f-f'\rVert_2^2=0$.
+
+The top deviations have total gain
+\[
+ \E[f+h-2fh]=\lVert f-h\rVert_2^2+
+     \E[f(1-f)+h(1-h)].
+\]
+Every term on the right is nonnegative. The top strategies are
+always best replies, since all functions take values in $[0,1]$.
+Thus Nash profiles are the diagonal binary elements of $K_G$.
+For such an element $f$, the continuous affine functional
+$g\mapsto\E[f+g-2fg]$ is nonnegative on $K_G$ and vanishes at $f$.
+Its infimum on $G$ equals its infimum on $K_G$, and compactness of $G$
+attains the infimum. For $0\le g\le1$ the functional vanishes
+exactly at $g=f$ almost everywhere. Hence $f\in G$, proving the
+claim.
+\end{proof}
+
+\begin{proof}[Proof of sufficiency in Theorem~\ref{t:cut}]
+Take a countable dense set $S'\subseteq S$ containing the anchors.
+On any finite subset containing both anchors the cut law separates the
+anchors almost surely since their distance is one. Orient each cut so
+that the two labels are $0$ and $1$, respectively. For all pairs of
+$S'$ these conditions on laws in $\{0,1\}^{S'}$ have the finite
+intersection property by the finite-cut hypothesis. Each condition
+is closed in the compact space of probability laws on this compact
+product, since it tests a clopen cylinder. Thus there is a joint law
+of binary coordinate functions $B_s$ on all of $S'$ with
+$\lVert B_s-B_t\rVert_2^2=d(s,t)$. The map from $S'$ to $L^2$
+extends to $S$ by completeness. Binary functions are closed in
+$L^2$, for example by the Lipschitz pointwise distance to $\{0,1\}$,
+so the extended family is binary as well. It contains $0,\one$ and
+is compact. Apply Lemma~\ref{l:hilbert} to this generating family.
+The specified reports and distances follow from the $L^2$ identity.
+\end{proof}
+
+The cut hypothesis carries joint information beyond the metric
+inequalities and positive semidefiniteness of $Q$. For example take
+three interior points, each at distance $1/2$ from both anchors,
+and put all three distances between them equal to $3/4$.
+The anchored metric conditions hold. The Schur complement of the
+top anchor in $Q$, with the zero row omitted, is
+$\tfrac38 I-\tfrac18 J$ on the three interior points, where $J$ is
+the all-ones matrix. It is positive semidefinite. Any binary cut
+contributes at most two to the sum of the three interior distances.
+Here that sum is $9/4$, which excludes a joint law.
+
+\begin{corollary}[Minimum affine dimension]\label{c:rank}
+For a space in Theorem~\ref{t:cut} put
+\[
+ r=\sup\{\rank Q_{F\times F}:F\subseteq S\text{ finite}\}.
+\]
+Each side of every reduced implementation of this equilibrium metric has
+affine dimension at least $r$, with infinite dimension recorded as
+$+\infty$. The Hilbert construction attains $r$ on both sides.
+If $r$ is finite then $|S|\le 2^r$.
+\end{corollary}
+\begin{proof}
+On a finite list the rows of $Q$ are evaluations against column
+strategies of the affine report, centered at the zero row strategy.
+Their rank is at most the affine dimension of the row body. Centering
+at the zero column gives the column bound. In the construction $Q$
+is the Gram kernel of the generators, one of which is zero.
+Therefore the supremum of the finite Gram ranks gives exactly the
+dimension in the stated sense.
+
+For the cardinality bound use any finite $F$ with its two anchors
+adjoined and fix a joint binary law. The vectors of bits indexed by
+$F$ on its positive-mass patterns form a column matrix. Its column
+span has dimension $\rank Q_{F\times F}\le r$. Select a basis
+from the columns. A row is determined by its bits on these basis
+columns. Distinct points have positive distance so their rows
+differ. This bounds $|F|$ by $2^r$ for each finite $F$.
+\end{proof}
+
+\section{Effective prescription of the whole Nash graph}\label{s:effective}
+
+Write $\Cube=[0,1]^{\N}$ with metric
+$\sum_{k\ge1}2^{-k}|z_k-w_k|$, and use the sum metric on
+$[0,1]\times\Cube$. A negative name of a closed set enumerates basic
+open balls covering its complement. A computably compact metric
+presentation supplies a computable dense sequence and computable
+finite nets with prescribed radii. For a computable game we use such
+presentations of both strategy bodies, computable rational mixtures,
+and a computable payoff with an effective uniform modulus. Point
+names are fast Cauchy names in the indicated metric. These data can
+also be supplied as oracle names for the uniform problems on names.
+
+\begin{lemma}[Effective compactness and negative names]\label{l:compact}
+Let $X$ be computably compact, let $A\subseteq X$ be negatively given
+closed, and let $F:X\to Y$ be a computable map to a computable metric
+space. Then $F(A)$ has a uniform negative name in $Y$. If $F$ is
+injective on $A$, the inverse on $F(A)$ is computable uniformly from
+these data. A negatively given singleton in $X$ has a uniformly
+computable point.
+\end{lemma}
+\begin{proof}
+For each basic ball $V$ of $Y$, semidecide the open cover
+\[
+ X=(X\setminus A)\cup F^{-1}(Y\setminus \overline V),
+\]
+where $\overline V$ denotes the corresponding closed ball. This
+enumerates balls disjoint from $F(A)$ and covers its complement by
+compactness. Cover semidecision uses finite nets in $X$ and strict
+margins in the enumerated balls. To invert at $y\in F(A)$, take
+each requested precision in turn and search balls $W$ in $X$ of
+at most that radius. Semidecide the cover
+\[
+ X=W\cup(X\setminus A)\cup\{x:F(x)\ne y\}.
+\]
+The unique preimage belongs to every successful $W$, and at least
+one ball succeeds. The centers give the inverse name. Taking $F$
+constant gives the singleton claim.
+\end{proof}
+
+\begin{theorem}[The whole graph over the report]\label{t:effective}
+Let $D\subseteq[0,1]\times\Cube$ be closed, with exactly one point in
+each of its fibers over $0$ and $1$. From a negative name of $D$ one
+can uniformly compute a compact reduced Hilbert implementation
+$H_D$ of public AND and a computable homeomorphism
+\[
+ D\longrightarrow\NE(H_D)
+\]
+over the report, with a computable inverse relative to the same
+input. The strategy bodies have Hausdorff names in a fixed separable
+$L^2$ space. Conversely, from any reduced computable implementation
+of public AND one can uniformly compute a negative name of such a
+$D$ and the two homeomorphism maps. The same classification holds
+topologically, with homeomorphisms over the report.
+\end{theorem}
+\begin{proof}
+For the realization use the probability space
+$\Omega=\N_{\ge1}\times\mathbb T$, where the $k$th component has
+mass $2^{-k}$ and $\mathbb T=\mathbb R/\mathbb Z$ has normalized
+length measure. For $(p,z)\in[0,1]\times\Cube$ define
+\begin{equation}\label{e:arc}
+ B(p,z)(k,u)=\one_{[z_k/2,z_k/2+p)\bmod 1}(u).
+\end{equation}
+Every section has mean $p$. Changing length from $p$ to $q$ at a
+fixed start changes arc measure by $|p-q|$. Translating a fixed arc
+changes its indicator in squared $L^2$ norm by at most twice the
+distance translated. Consequently
+\begin{equation}\label{e:arcmod}
+ \lVert B(p,z)-B(q,w)\rVert_2^2
+ \le |p-q|+\sum_{k\ge1}2^{-k}|z_k-w_k|.
+\end{equation}
+This map is computable in the fixed Hilbert presentation by rational
+simple functions on finitely many of the components. The tail
+after $k$ components contributes at most $2^{-k}$ to squared norm
+for these arc indicators.
+
+For $0<p<1$, the symmetric difference of two arcs of length $p$
+with circular start distance $\delta\le1/2$ has measure
+$2\min(\delta,p,1-p)$. For $p\le1/2$ this follows by rotating
+the first start to zero and using the overlap
+$\max(0,p-\delta)$. For $p>1/2$ apply that calculation to the
+complementary arcs. Thus two different $z$ at an interior report
+give distinct functions. At either endpoint all the functions
+are the corresponding constant. Equality of functions determines
+the report by the mean, so the restriction of $B$ to $D$ is
+injective.
+
+From the negative name, construct a computable continuous
+$g:[0,1]\times\Cube\to[0,1]$ whose zero set is $D$. For each open
+ball $B(c,r)$ use the function $\min(1,\max(0,r-d(\cdot,c)))$.
+At stage $n\ge1$, let $h_n$ be the maximum of these functions over
+the balls listed at that stage, with $h_n=0$ at an empty stage.
+Then $g=\sum_{n\ge1}2^{-n}h_n$ is $1$-Lipschitz, has an effective
+uniform tail bound, and is positive exactly on the listed balls'
+union. Define
+\begin{equation}\label{e:damping}
+ X(p,z)=(1-g(p,z))B(p,z)+g(p,z)p\one.
+\end{equation}
+The mean is still $p$. For an interior report, $g(p,z)>0$ makes
+both section values strictly between zero and one. Thus the binary
+elements of the compact image $G_D$ of $X$ on the full parameter
+space are precisely $B(D)$, including the endpoint constants.
+
+Use the closed convex hull $K_D$ of $G_D$ on both sides.
+Lemma~\ref{l:hilbert} gives the exact Nash set and the public AND
+arrays. The full parameter space has uniform finite nets.
+For two parameters at distance $\delta$, the triangle inequality
+in \eqref{e:damping}, the bounds $0\le B,g,p\le1$, and
+\eqref{e:arcmod} give an $X$-distance at most $\sqrt\delta+2\delta$.
+This gives finite nets of the image.
+A rational grid of convex coefficients of a finite image net then
+gives nets of $K_D$. The points of these nets are computable
+as finite mixtures, and their approximations by rational
+simple functions give a Hausdorff name. Rational mixture operations
+are computed in the ambient Hilbert space. This proves computable
+compactness and the effectiveness of the strategy presentation.
+The homeomorphism sends $(p,z)$ to $(B(p,z),B(p,z))$ on $D$.
+Lemma~\ref{l:compact} computes its inverse from a name of the
+profile. At interior reports the inverse can also be computed
+independently of $D$. Compute $p$ from the mean of one strategy,
+find $\epsilon>0$ with $\epsilon<p<1-\epsilon$, and invert $B$
+on the computably compact domain
+$[\epsilon,1-\epsilon]\times\Cube$.
+
+For the converse, let $Y=K\times L$ be the full profile space,
+with a computable compatible metric $d_Y\le1$. Use a computable
+dense sequence $(a_k)$ of $Y$ and the map
+\begin{equation}\label{e:converse}
+ \Phi(y)=\bigl(U(y),(d_Y(y,a_k))_{k\ge1}\bigr).
+\end{equation}
+The distances separate points, so this map is a computable
+continuous injection on $Y$. The Nash set is negatively given in
+$Y$. For example the two maximal unilateral deviation gains are
+computable by compact optimization over the strategy bodies, using
+the payoff modulus and finite nets. The maximum of the two is a
+computable nonnegative function with zero set $\NE(H)$.
+Apply Lemma~\ref{l:compact} with $A=\NE(H)$ to obtain a
+negative name of $D=\Phi(A)$ and the inverse on it. The unique
+anchor profiles give singleton endpoint fibers. In the
+topological setting $Y$ is compact metrizable by the payoff
+metrics, and the same continuous embedding uses an ordinary
+dense sequence. The realization of any closed $D$ uses its
+negative name as an oracle, or a continuous $g$ given by its
+distance function.
+\end{proof}
+
+In particular, a compact metrizable space with a continuous report
+to $[0,1]$ occurs exactly when the report has a singleton fiber at
+each endpoint. To see sufficiency, apply the distance coordinates of
+\eqref{e:converse} to the space itself and retain its given report
+as the first coordinate. The image has the required endpoint fibers.
+
+\begin{corollary}[Exact Nash report sets]\label{c:reports}
+The exact report sets of reduced computable implementations of
+public AND are the effectively closed subsets of $[0,1]$ containing
+both endpoints. The two directions are uniform for negative names.
+\end{corollary}
+\begin{proof}
+The projection of the graph in Theorem~\ref{t:effective} has a
+negative name by Lemma~\ref{l:compact}. Given a report set $R$
+with the stated properties, take $D=R\times\{\mathbf0\}$ in the
+theorem, where $\mathbf0$ is the zero point of $\Cube$.
+\end{proof}
+
+\section{Prescribed reports and closed choice}\label{s:choice}
+
+At a given report $r$ the set of possible Nash outputs is a single
+closed fiber of the whole graph. This permits both an exact
+selection degree and simultaneous prescriptions over compact
+families of inputs.
+
+\begin{theorem}[Target selection and unrestricted selection]\label{t:selection}
+Given a presentation of a reduced implementation of public AND and
+a name of a report $r$ promised to occur at Nash equilibrium, the
+uniform problem of selecting a Nash profile at $r$ is Weihrauch
+equivalent to $\WKL$.
+The lower reduction uses just the implementations of
+Theorem~\ref{t:effective} and one fixed rational $r_*\in(0,1)$.
+On that Hilbert family with ambient Hilbert names the equivalence
+is strong. At each of the reports $0$ and $1$, the unique profile
+is uniformly computable from the implementation. In particular
+unrestricted Nash selection is uniformly computable.
+\end{theorem}
+\begin{proof}
+For the upper bound take the negative name of $D$ from
+Theorem~\ref{t:effective}. Pull back $D$ to the slice over $r$.
+For closed choice on $\Cube$, take a computable continuous
+surjection from Cantor space by splitting a binary stream into
+countably many streams and reading each as the binary digits of
+one coordinate. Pull the
+negative closed set back along this map. From the resulting
+forbidden cylinders, form the decidable tree retaining words of
+length $m$ that avoid all forbidden prefixes seen through stage
+$m$. Its infinite paths give exactly the admissible inputs to the
+surjection. Decoding a point of the fiber and applying
+\eqref{e:converse} in reverse gives a profile.
+
+For the lower bound, embed a nonempty negatively given closed
+$C\subseteq\Cantor$ into $\Cube$ by regarding its bits as
+coordinates. Write $C'$ for its image. Use
+\[
+ D=\bigl(\{0,1\}\times\{\mathbf0\}\bigr)\cup
+       \bigl(\{r_*\}\times C'\bigr).
+\]
+Lemma~\ref{l:compact} supplies the negative name of $C'$.
+Any equilibrium at $r_*$ yields a point of $C'$ using the
+input-independent interior inverse of \eqref{e:arc}, then yields
+a binary path by reading its coordinates. Thus the lower decoder
+uses the ambient Hilbert name of the returned profile alone.
+For a strong upper reduction on the Hilbert family, apply closed
+choice to the negatively given set
+\[
+ \{(p,z):p=r,\ B(p,z)\in K_D\}.
+\]
+The distance to $K_D$ is computable from its Hausdorff name.
+The set is nonempty, and its chosen point decodes by
+$(p,z)\mapsto(B(p,z),B(p,z))$ alone, even at the endpoint reports.
+The same Cantor construction performs closed choice on the
+interval times the cube.
+
+The public arrays bound the report above by $1$, so every profile
+in $\{U=1\}$ is Nash. This level set is the unique top profile
+and has a computable negative name in the full profile space.
+Lemma~\ref{l:compact} computes its point $(x_1,y_1)$. The zero
+set of $U(x,y_1)+U(x_1,y)$ then singles out the bottom profile
+by \eqref{e:eq} and nonnegativity, so the lemma also computes it.
+\end{proof}
+
+\begin{corollary}[Compact graphs of choices]\label{c:graph}
+Let $R\subseteq E\times Z$ be a negatively given closed graph in
+computably compact metric spaces. A name of an input $x\in E$
+uniformly gives a target report in a fixed compact subinterval of
+$(0,1)$ in a reduced computable public AND implementation,
+relative to the graph name. The Nash profiles at that report are
+computably homeomorphic to the fiber $R_x$, uniformly in these
+data. If $E$ is a negatively given closed subspace of Cantor space,
+one may use a direct report for each input. For a general $E$,
+the report can encode a fast Cauchy code for the input.
+\end{corollary}
+\begin{proof}
+Embed $Z$ into $\Cube$ by the bounded distances to its dense
+sequence. Lemma~\ref{l:compact} transfers the negative graph
+name and gives a computable inverse on the image. It therefore
+suffices to prescribe outputs in $\Cube$.
+
+Choose finite $2^{-n-4}$-nets of $E$. Encode choices $a_n$ of net
+points by finite binary blocks of prescribed lengths, and keep
+the codes that use valid indices and satisfy
+$d_E(a_n,a_{n+1})\le 2^{-n-2}$. The valid codes form a negatively
+given closed set $P\subseteq\Cantor$. Their limits give a
+computable surjection $\pi:P\to E$, with tail error at most
+$2^{-n-1}$ at block $n$. From a name of $x\in E$ one can choose
+$a_n$ within $2^{-n-3}$ of $x$ by search on the finite net. The
+consecutive bounds then hold, and this produces a code for $x$.
+The set
+\[
+ R'=\{(a,z):a\in P,\ (\pi(a),z)\in R\}
+\]
+is negatively given in $\Cantor\times\Cube$. Invalid codes are
+enumerated by cylinders. On valid extensions the tail bound
+certifies membership of $\pi(a)$ in any specified open ball
+once a long enough prefix has sufficiently small error. This
+enumerates the remaining complement from the open complement
+of $R$.
+
+Use the computable Cantor embedding
+\[
+ \iota(a)=\frac14+\frac12\sum_{k\ge1}2a_k3^{-k}
+ \quad\text{in }[1/4,3/4]
+\]
+and take as $D$ the image of $R'$ under $(a,z)\mapsto(\iota(a),z)$
+with the two endpoint points adjoined. Its negative name follows
+from Lemma~\ref{l:compact}. Theorem~\ref{t:effective} realizes the
+graph and identifies the fiber over $\iota(a)$ with $R_{\pi(a)}$.
+If $E$ is presented as a closed Cantor subspace, take $P=E$ and
+$\pi$ the identity. This gives a direct report via $\iota$.
+\end{proof}
+
+The same finite-net coding applied to a nonempty effectively
+closed set in a computably compact space gives a nonempty
+effectively closed Cantor class of the same Medvedev degree.
+A code computes its limit and a name of a point computes a code
+by the net search. Consequently, for computable games at a fixed
+computable interior report, the degrees of Nash choice are exactly
+the Medvedev degrees of nonempty effectively closed Cantor classes.
+Here a degree compares the problems of naming one element by a
+single computable translation in each direction. The lower
+construction in Theorem~\ref{t:selection} realizes every such
+degree with the three exact Nash reports $0,r_*,1$.
+This is a public class with uniformly computable unrestricted
+selection and arbitrary closed-choice complexity at an interior
+report. For prescribed reports in a signed public class, see
+\cite{target}.
+
+\begin{theorem}[One game for all targets]\label{t:one}
+There is a single computable reduced implementation of public AND
+whose Nash reports fill $[0,1]$ and for which the following hold.
+\begin{enumerate}
+\item Given only the target report, selecting a Nash profile has
+      strong Weihrauch degree $\WKL$.
+\item At a computable list of rational reports, the selection problems
+      realize all the Medvedev degrees of nonempty effectively closed
+      Cantor classes, uniformly in their enumeration indices.
+\end{enumerate}
+Either equilibrium strategy by itself suffices for these assertions.
+\end{theorem}
+\begin{proof}
+Fix an enumeration of the binary strings in order of length, then
+lexicographically. Regard binary streams as membership tables of
+binary trees in this order. Let $T$ be the set of prefix-closed
+trees with nodes at every depth. It is computably compact. All
+finite restrictions through depth $n$ are decidable by prefix closure
+and the presence of a node at depth $n$. Each valid restriction
+extends computably by continuing one such node with zeros. The
+relation that a stream $z$ is a path of a tree in $T$ is closed
+with enumerable open complement. Use the embedding $\iota$ from
+Corollary~\ref{c:graph} on $T$, and use the bits of $z$ as
+coordinates of $\Cube$. The resulting graph in
+$[1/4,3/4]\times\Cube$ has a computable negative name by
+Lemma~\ref{l:compact}.
+
+For the rational targets put $a=1/8$, $r_e=a+2^{-e-5}$ for $e\ge0$.
+Simulate program $e$ enumerating forbidden cylinders, ignoring
+malformed outputs and rejecting a proposed additional cylinder if
+the finite union would then cover Cantor space. This test is decidable.
+The remaining closed class $C_e$ is nonempty by compactness, and
+equals the intended class on every valid nonempty input. Adjoin
+the sets $\{r_e\}\times C_e$ to the graph and put all binary streams
+over $a$, still viewing bits as cube coordinates. This second graph
+is effectively closed. Restrict first to the computably compact
+product of $\{a,r_0,r_1,\ldots\}$ with the binary cube. Each $r_e$
+is isolated there by a computable open interval, so the excluded
+cylinders give the relative open complement. The union of our two
+graphs, denoted by $G$, has a computably compact projection
+$A=\iota(T)\cup\{a,r_0,r_1,\ldots\}$.
+
+To supply the missing reports without changing any prescribed fiber,
+put $\tau(p)=\min(1,8p,8(1-p))$ and take
+\[
+ D=\{(p,\tau(p)z):0\le p\le1,\ (r,z)\in G,\
+                       |p-r|=\operatorname{dist}(p,A)\}.
+\]
+Distance to $A$ is computable, so another application of
+Lemma~\ref{l:compact} gives a computable negative name. Every $p$
+has a nearest point of $A$, and every element of $A$ has a nonempty
+fiber. On $A$ the fiber is unchanged, since $r=p$ is necessary
+and $\tau(p)=1$. Each endpoint has just the zero vector as its label.
+
+Fix the game from Theorem~\ref{t:effective} for this $D$. A tree in
+$T$ gives its report computably, and the inverse of the arc map on
+the interior recovers a path from either returned strategy alone.
+The upper reduction is that of Theorem~\ref{t:selection} with this
+one body fixed. At $r_e$ the same two maps translate between
+strategies and paths in $C_e$. The binary path to strategy map
+uses just $r_e$ and the path. This proves both assertions.
+\end{proof}
+
+\paragraph{Acknowledgments.}
+OpenAI Sol and Codex assisted with the mathematics, writing and
+accompanying rational checks.
+
+\begin{thebibliography}{9}
+\bibitem{recovery}
+J. Gray and N. Etz,
+\emph{Recovering an affine game from payoff arrays},
+Eidetic Arithmetic manuscript, 27 December 2026.
+
+\bibitem{hidden}
+J. Gray and N. Etz,
+\emph{Hidden recommendations},
+Eidetic Arithmetic manuscript, 27 December 2026.
+
+\bibitem{meet}
+J. Gray and N. Etz,
+\emph{Prescribing Nash reports with a finite meet game},
+Eidetic Arithmetic manuscript, 27 December 2026.
+
+\bibitem{target}
+J. Gray and N. Etz,
+\emph{Selecting a Nash profile at a prescribed report},
+Eidetic Arithmetic manuscript, 27 December 2026.
+\end{thebibliography}
+\end{document}

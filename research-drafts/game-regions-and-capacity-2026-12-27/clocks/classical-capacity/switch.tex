@@ -1,0 +1,251 @@
+\section{Eliminating the information in the switch}\label{sec:switch}
+
+\subsection{A fixed schedule suffices}
+
+Consider a finite list of modes. Both inputs to the following
+maps are drawn from common alphabets, permitting unused fields.
+In mode $j$ write the outputs as
+\[
+           A_j(X,Y),\qquad (T(Y),B_j(X,Y)),
+\]
+where $T$ is the same map in all modes and $B_j$ has a
+common alphabet $\cB$ of log size $d$. Embed the $A_j$ in
+a common alphabet $\cA$. Write $A_\sigma,B_\sigma$
+for the words obtained using a schedule $\sigma$ of modes.
+The schedule in the next hypothesis is fixed in advance.
+
+\begin{lemma}[Switch]\label{lem:switch}
+Suppose that for every fixed schedule, every independent pair
+of input words and every $a\le s\le b$,
+\begin{equation}\label{eq:schedule}
+ sH(A_\sigma\mid Y)+H(T)+nd-H(B_\sigma\mid Y)
+            \le \sum_{i=1}^n g_{\sigma_i}(s).
+\end{equation}
+Take an integer $p$ with
+\begin{equation}\label{eq:guard}
+             a(p/2-1)>b\log|\cA|+d .
+\end{equation}
+A two-user table admits every fixed-mode zero-error region
+shifted by $(p,0)$ and has average-error support at most
+$ps+\max_j g_j(s)$ on $[a,b]$. If $A_j(\cdot,y)$ takes
+at most $2^{c_j}$ values for every $y$, the first rate
+is at most $p+\max_j c_j$. The second is at most
+$\log|\cT|+d$.
+\end{lemma}
+
+\begin{proof}
+The second sender chooses the mode $J$. The first sender
+supplies a guess $I$ and a further $p$-bit letter $W$.
+The actual outputs are
+\[
+            (J,A_J, W\one_{I=J}),\qquad (T,B_J).
+\]
+A failed guess gives the ordinary all-zero letter. Any
+fixed mode can be used with the correct guess and the entire
+extra word. For the converse include \emph{all} extra fields
+in $X,Y$. Disclose $Y$ to receiver one, which costs nothing
+as an upper bound since the messages are independent. The
+individual bounds follow immediately.
+
+At each time fix $\sigma_i$ to be a most probable value of
+$I_i$. Put $m(Y)=\#\{i:J_i\ne\sigma_i\}$. At each of these
+positions, after fixing the full word $Y$, the guess is
+correct with probability at most $1/2$ by independence. The
+entropy of the extra symbol is at most $1+p/2$, by giving
+the success bit. At all other positions use $p$. Thus the
+additional conditional entropy is at most
+\[
+                   np-(p/2-1)\E m(Y).
+\]
+For each fixed $Y=y$ the two first output words
+$A_J,A_\sigma$ agree outside a fixed set of $m(y)$ places.
+Their entropies differ by at most $m(y)\log|\cA|$, by
+conditioning on the common subword. The corresponding cost
+for $B_J,B_\sigma$ is $m(y)d$. The bound on unconditional
+entropy at receiver two is just $H(T)+nd$ in both cases.
+Inserting these estimates into \eqref{eq:block}, then using
+\eqref{eq:schedule} and \eqref{eq:guard}, proves the assertion.
+No entropy of the random set of changed positions is paid.
+\end{proof}
+
+The use of the most probable \emph{guess} matters. A rare mode
+can be chosen according to a long public word. Conditioning
+the report estimates on this choice could destroy their
+entropy hypotheses. Here the comparison changes neither
+input law.
+
+\subsection{The two outer points}
+
+Let the middle mode satisfy \eqref{eq:strong} for $g_0$,
+with every public letter possible. Adjoin a public index
+in $[R]$ to the second input and output, where $R$ is a
+power of two with $|\cB|^2/R\le\lambda=\min(1,a)$.
+Write $t$ now for the enlarged public log size and increase
+$g_0$ by $\log R$. The bound follows by subadditivity,
+and an independent index message realizes the shift.
+One may also append any private first alphabet, counting
+its log size in the first rate.
+
+Fix integers $M_-,M_+\ge1$. Supply the first sender with
+separate extra letters in $[M_-]$ and
+$\cB^R\times[M_+]$. Write
+\[
+       x_-=\log M_-,\qquad x_+=Rd+\log M_+.
+\]
+The second sender has a further free $\cB$ letter.
+All modes pass the same public letters at receiver two.
+\begin{itemize}
+\item In mode $-$ the first receiver gets the first extra
+letter. The second gets the free $\cB$ letter.
+\item In mode $+$ the first receiver gets the entire
+second extra letter. The nonpublic part of receiver two
+is the entry of its $\cB^R$ array selected by the public index.
+\end{itemize}
+These modes achieve respectively $(x_-,t+d)$ and $(x_+,t)$
+in one use. In the latter case the second receiver simply
+ignores the selected entry.
+
+\begin{lemma}\label{lem:outer}
+The three modes satisfy \eqref{eq:schedule} with
+\[
+        g_-(s)=s x_-+t+d,\qquad g_+(s)=s x_++t .
+\]
+\end{lemma}
+\begin{proof}
+Fix the three sets of positions $-,0,+$, of sizes
+$n_-,n_0,n_+$. Let $W$ be all the first sender's second
+extra letters at $+$, and $W_*$ their selected entries.
+At fixed $Y$, $W_*$ is a function of $W$. Thus
+\begin{align*}
+ H(A_\sigma\mid Y)&\le n_-x_-+H(W)+H(A_0\mid Y,W),\\
+ H(B_\sigma\mid Y)&\ge H(W_*\mid Y)+H(B_0\mid Y,W).
+\end{align*}
+Here $A_0,B_0$ are the words restricted to the middle
+positions. Conditional on $W$, the first input is still
+independent of $Y$. Given the second inputs at the middle
+positions and $W$, the other second inputs have no effect
+on the conditional law of either middle output. We may
+therefore apply \eqref{eq:strong} conditionally there, with
+the unchanged entropy of the public middle subword.
+Subadditivity separates the three public subwords.
+The $-$ positions cost at most $n_-g_-(s)$.
+
+On $+$ write $D_I=n_+\log R-H(\text{indices on }+)$,
+$D_W=n_+x_+-H(W)$. The same chain deficit argument as
+for the pads in Section~\ref{sec:prices} gives
+\[
+          n_+d-H(W_*\mid Y)\le
+                 D_I/2+|\cB|^2 D_W/R .
+\]
+Indeed the chain deficits at the array entries are at most
+$d$ and independent of the indices. For each position use
+the marginal index law in the relative entropy bound with
+exponent two. The extra $[M_+]$ entries can be included
+in the full chain. The public entropy is at most $n_+t-D_I$.
+Since $s\ge\lambda$, all remaining terms total at most
+$n_+g_+(s)$. This proves the fixed schedule estimate without
+assuming additivity of interference channels in parallel.
+\end{proof}
+
+\subsection{Removing the scale and positioning the endpoints}
+
+\begin{proof}[Proof of Theorem~\ref{thm:complete}]
+Choose each of the rational numbers $c_-\in(a,u)$ and
+$c_+\in(v,b)$ once. First we arrange the prescribed
+middle set with integer translations, leaving large gaps
+to both second-rate endpoints. Use Lemma~\ref{lem:core}
+on a program description $i$ for a set $F$ to be specified.
+Use $m$ grouped letters. For $j=1,2$ take integers $k_j$
+satisfying
+\begin{equation}\label{eq:centres}
+            D+1< k_j-mA_j < m\delta-D-1 .
+\end{equation}
+Choose $m$ as large as needed by strict searches. Program
+$i$ gives from below the body
+\[
+       F=\frac{K+(k_1-mA_1,k_2-mA_2)}{m\delta}
+                    \subset(0,1)^2 .
+\]
+This simultaneous specification is effective. The table
+parameters and the searches in \eqref{eq:centres} use the
+description $i$ as a string. A two-input program on $(x,l)$
+computes them for the specialization of $x$ with first
+argument $x$, then outputs the requested entry or
+approximation $l$ of the transformed dense sequence. Take
+$i$ to be this program specialized to its own text. This
+is the same self-reference as in \cite[Theorem 6.1]{capacity}.
+It requires no execution of $i$ to compute the parameters.
+
+Flattening grouped words proves the grouped inequality
+\eqref{eq:strong}. Repeating a perfect code $m$ times
+permits grouping, so the middle set is now $(k_1,k_2)+K$.
+Let $t_0,d_0$ be the original public and nonpublic log
+sizes. Write
+\[
+       D_-=m(t_0+d_0)-k_2,\qquad D_+=k_2-mt_0.
+\]
+Both grow at least linearly in $m$ by the two strict
+gaps in Lemma~\ref{lem:core}. In the search above require
+both so large that
+\begin{equation}\label{eq:margin}
+ \min\{1-a/c_-,\,u/c_--1,\,1-v/c_+,\,b/c_+-1\}
+       \min(D_-,D_+)>(b+1)(2D+5).
+\end{equation}
+
+More explicitly, the first log range at fixed second input
+is at most $m(A_1+\gamma)$, by the sizes in
+Lemma~\ref{lem:core}. One may add any integer $l\ge0$
+of noiseless second bits to the nonpublic output, with
+independently usable input bits, increasing $d=md_0+l$ and $k_2$
+by $l$, hence $D_+$ by $l$ and leaving $D_-$ unchanged.
+Do this \emph{after} \eqref{eq:centres} and
+\eqref{eq:margin} so that
+\[
+         D_+/c_+> D+3+\max(0,m(A_1+\gamma)-k_1).
+\]
+This preserves \eqref{eq:strong} by the alphabet bound.
+Adjoin the index of Lemma~\ref{lem:outer} for the resulting
+$d$. Write $t=mt_0+\log R$ and $y=k_2+\log R$ with
+the updated $k_2$, so $t+d=y+D_-$ and $t=y-D_+$.
+
+Append sufficiently many private first bits to the middle
+mode, writing $x$ for its new first translation. Choose
+$M_\pm$ in Lemma~\ref{lem:outer} with
+\[
+ \abs{x_--(x-D_-/c_-)}<1,\qquad
+ \abs{x_+-(x+D_+/c_+)}<1 .
+\]
+This is possible even with powers of two for $M_\pm$,
+by taking $x$ large compared with $D_-/c_-$ and $Rd$
+and using strict search. Thus $x_+$ bounds all first log
+ranges at fixed second letter. Before the extra bits of
+Lemma~\ref{lem:switch}, the middle support is
+$sx+y+h_K(s)$. Subtract $sx+y$ from the two outer
+expressions. They differ by less than $s$ for $s>0$
+from
+\[
+        D_-(1-s/c_-),\qquad D_+(s/c_+-1)
+\]
+respectively, and equal these at zero. Since
+$|h_K(s)|\le(s+1)D$, \eqref{eq:margin} makes the first
+outer point win at $a$, the last at $b$, and both lose
+strictly to the middle on $[u,v]$.
+
+Use Lemma~\ref{lem:switch}. All claimed points shifted by
+$(p,0)$ are available with zero error up to closure.
+On $[a,b]$ the support of their downward convex hull is
+the upper bound of that lemma. At $a$ the winning point
+also has the greatest possible second coordinate $t+d$.
+Interpolation with price zero determines the support down
+to zero. At $b$ the winning point has the greatest possible
+first coordinate $p+x_+$, so adding $(s-b)(p+x_+)$ gives
+the exact support for $s\ge b$. Finally $x+p$ and $y$
+are integers. Append private bits to equalize them at $N$.
+Such bits add at most their count to each respective
+mutual information and their full rates are available
+independently. Thus $P_\pm$ are precisely the two one-use
+points with these final shifts, including the $p$ bits.
+The nonnegative supports determine a closed convex downward
+region in the quadrant, since negative coefficients may
+be replaced by zero. This proves \eqref{eq:whole}.
+\end{proof}

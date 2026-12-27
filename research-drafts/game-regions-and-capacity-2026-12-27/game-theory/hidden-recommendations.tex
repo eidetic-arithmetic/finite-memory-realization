@@ -1,0 +1,167 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,hyperref}
+\hypersetup{pdfauthor={Jason Gray and Nick Etz},pdftitle={Hidden recommendations}}
+\newtheorem{theorem}{Theorem}
+\title{Hidden recommendations}
+\author{Jason Gray and Nick Etz}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+Let players have compact convex strategy sets in Hausdorff locally
+convex spaces and a jointly continuous separately affine vector report.
+Each utility is a linear functional of that report. A raw array records
+the report on the product of finite lists of strategies. Public arrays
+are their convex hull at each list size. Fix a class with identical
+public arrays. Write $G=(K_i,F)$ for its minimal reduced game, given by
+\emph{Recovering an affine game from payoff arrays}, Theorem 3.3.
+Thus no proper closed convex restriction retains the public arrays,
+and a strategy is identified by its report against all opponents.
+
+\begin{theorem}[Normalized simulation]\label{t:normal}
+For every member $H=(L_i,U)$ there are closed convex subsets
+$M_i\subset L_i$, continuous affine maps $\pi_i:L_i\to K_i$ with
+$\pi_i(M_i)=K_i$, and a law of maps $h_i:L_i\to K_i$ such that
+\[
+ U(z)=\mathbb E F(h_1(z_1),\ldots,h_n(z_n)),\qquad
+ h_i|_{M_i}=\pi_i|_{M_i}.
+\]
+In particular $U(z)=F(\pi z)$ if at most one entry lies outside
+its respective $M_i$. When the two finite dimensions on side $i$
+agree, $\pi_i$ is bijective and $M_i=L_i$.
+\end{theorem}
+\begin{proof}
+Choose a countable dense subset of extreme points within the extreme
+points of each public set. Form one infinite grid by successively
+appending these arrays in disjoint diagonal blocks. At each step
+retain the preceding entire grid and complete the enlarged grid to
+an extreme public array. Indeed the two prescribed blocks are extreme,
+hence individually raw. Concatenating their realizations gives a
+nonempty face defined by fixing both blocks. Any extreme point of
+this face works. Compactness supplies simultaneous realizations
+$a$ in $G$ and $b$ in $H$ of all prefixes. Every realization in $G$
+generates each $K_i$ by closed convex hull, since the resulting
+restriction contains the chosen extremes and thus retains all public sets.
+
+Any two such realizations in $G$ differ by an automorphism. Match finite
+convex combinations with identical coefficients. Separate affinity gives
+equal reports on all products of these combinations. Taking the supremum
+of report differences over the dense opponent combinations shows that
+the correspondence preserves payoff distance, hence is well defined.
+These distances induce the compact topology by uniform continuity
+of the payoff signatures and reduction. Extension by density gives
+affine bijections preserving all reports.
+
+By randomized simulation in the same paper, Proposition 3.1, there is
+a Radon law on the compact product of map spaces with pointwise topology
+giving the first identity. Each prefix on $b$ has extreme mean, hence
+equals that mean almost surely (otherwise conditioning on a separating
+coordinate splits it). Intersect these countably many events. For
+each resulting map, composition with an automorphism sends its images
+of $b$ to $a$ without changing any report. To avoid a measurable
+choice, restrict the map space to the closed set sending $b$ to $a$.
+On any finite set of profiles the original random report vector lies
+almost surely in the compact image of this set. Its mean belongs to
+the convex hull. Compactness of Radon laws and the finite intersection
+property therefore give a law on this closed set satisfying every identity.
+
+Take $\pi_i(z_i)$ to be the barycenter of $h_i(z_i)$ in $K_i$
+(obtain it by compactness from finite approximations to the law).
+Against every tuple of opponent anchors $a_{-i}$ its signature is
+$U(z_i,b_{-i})$. These signatures separate points by density and
+affinity, so $\pi_i$ is affine and continuous by compactness.
+It maps the closed convex hull $M_i$ of the corresponding $b$ list
+onto $K_i$. Replace each map on $M_i$ by $\pi_i$ simultaneously.
+This operation is continuous in the pointwise topology. For any fixed
+profile, the resulting mean identity holds first for finite combinations
+of anchors in the replaced slots by expansion, then on their closures
+by uniform continuity of $F$ on the compact product and continuity of
+$U$. With only one random slot left take its barycenter. Finally an
+affine surjection in equal finite dimensions is injective.
+\end{proof}
+
+\begin{theorem}[Which Nash reports survive?]
+The intersection of Nash report sets over the class is the Nash
+report set of $G$. The union is the coarse correlated report set
+of $G$. Every finite subset of the union occurs together.
+\end{theorem}
+\begin{proof}
+Lift each Nash strategy through $M_i$. The one-slot identity preserves
+all unilateral comparisons. Conversely at any Nash profile of $H$
+the law of $h(z)$ has that same mean report. Each player can substitute
+any constant $x_i\in K_i$ by choosing a lift in $M_i$, leaving the
+joint law of the others unchanged. These are precisely the coarse
+correlated inequalities, which test deviations before seeing advice.
+
+For finitely many such laws draw independent profiles $X^j$ with
+the specified laws. Enlarge each strategy body to the convex join
+with one new vertex per index $j$. Explicitly use
+$(\alpha x_i,\lambda)$ with $\lambda\ge0$ and
+$\alpha=1-\sum_j\lambda_j\ge0$. Send this action to
+$\alpha x_i+\sum_j\lambda_j X_i^j$ and take expected reports.
+The maps are affine for each draw and the expected report is continuous
+by compactness and passage through the displayed quotient.
+This game retains every old array and simulates all new ones publicly.
+At the profile choosing index $j$ throughout, a different index gives
+an independent deviation, hence no improvement by the coarse inequalities.
+Old actions and mixtures cannot improve either. Inclusion of $G$ itself
+in the class completes the intersection assertion.
+\end{proof}
+
+\section*{A dimension obstruction}
+Both players use the convex hull of $(t,t^2,b,bt,bt^2)$ for
+$1\le t\le2$, $b=\pm1$. On generator pairs $(t,b),(s,c)$ set
+\[
+ u_1=t-(t-s)^2-1+bc,\qquad u_2=-t^2+bc(t-s)^2.
+\]
+These extend separately affinely by expansion. Both bodies have
+dimension five by independence of the six coordinate functions including
+one. Comparing the coefficients in the opponent parameter and sign
+in both reports separates all five moments on either side.
+For $1\le r\le2$ the identity
+\[
+ r^2-2ru_1-u_2=(t-r)^2+(2r-bc)(t-s)^2+2r(1-bc)
+\]
+forces synchronized pure generators at $r$ at equality, also for mixed
+actions by independent finite decompositions. The two-by-two table
+using both signs at $r$ forces both signs in any equivalent restriction.
+Indeed each diagonal saturates the bound in every component almost surely
+and the off-diagonal first reports $r-2$ require opposite signs.
+Thus this game is minimal. A shared fair sign at $r$ gives a coarse
+correlated report $(r,-r^2)$ since a fixed row earns at most
+$r+1/4-1$ and a fixed column earns $-r^2$.
+
+\begin{theorem}
+For $m$ distinct such targets the minimum affine dimension on each
+side of a publicly equivalent game realizing them as Nash reports
+is $5+m$. No compact implementation realizes infinitely many.
+\end{theorem}
+\begin{proof}
+The join gives the upper bound. By normalized simulation the target
+profiles must use synchronized random signs $B_j$ at $r_j$. Fixed
+column deviations with parameter different from $r_j$ and either sign
+force $\mathbb E B_j=0$. Switching columns from $j$ to $k$ gives
+$(r_j-r_k)^2 C_{jk}\le0$ where $C_{jk}=\mathbb E B_jB_k$.
+Thus distinct target rows differ by at least one in first payoff
+against the column matching the larger row parameter, comparing
+the larger row with the smaller. Compactness in payoff distance
+excludes infinitely many.
+
+Subtract from each target action a lift in $M_i$ of its mean image.
+These differences lie in the kernel of the linear part of $\pi_i$.
+Evaluating them against opposite target actions gives the two
+matrices $C$ and $D_{jk}=(r_j-r_k)^2 C_{jk}$, transposed if needed.
+They have no common null vector except zero. Indeed if $Ca=0$ then
+$|a|^TC|a|\le a^TCa=0$ by the off-diagonal signs, so $C|a|=0$
+by positive semidefiniteness. Equality excludes negative entries
+joining opposite signs of $a$. For any nonzero $a_j$, the unit
+diagonal requires a negative entry joining it to another nonzero
+coordinate of the same sign. Hence $a^TDa<0$ for nonzero such $a$.
+The differences are independent, giving the asserted extra dimensions.
+\end{proof}
+\paragraph{Context.}
+The coarse inequalities follow Moulin and Vial, International Journal
+of Game Theory 7 (1978), 201--221. The additional restriction here is
+preservation of every public array. OpenAI Codex assisted with the
+mathematics and writing.
+\end{document}
