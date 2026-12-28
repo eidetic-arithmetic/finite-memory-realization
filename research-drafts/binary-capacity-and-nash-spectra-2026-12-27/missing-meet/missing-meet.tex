@@ -1,0 +1,488 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.94in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor}
+\usepackage[colorlinks=true,allcolors=teal!65!black]{hyperref}
+\hypersetup{pdftitle={A missing meet in Nash selection spectra},pdfauthor={Jason Gray and Nick Etz}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\X}{2^{\mathbb N}}
+\newcommand{\M}{\mathrm M}
+\newcommand{\D}{\mathcal D}
+\newcommand{\T}{\mathsf T}
+\newcommand{\C}{\mathsf C}
+\newcommand{\NS}{\mathsf N}
+\newcommand{\Loc}{\mathsf L}
+\newcommand{\co}{\operatorname{conv}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\pa}{\mathcal U}
+\newcommand{\NE}{\operatorname{NE}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\aff}{\operatorname{aff}}
+\newcommand{\Q}{\mathbb Q}
+\setlength{\emergencystretch}{2em}
+\newcommand{\spec}{\operatorname{Spec}}
+\newcommand{\dg}{\operatorname{deg}_{\M}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\Si}[1]{\Sigma^0_{#1}}
+\newcommand{\PiC}[1]{\Pi^0_{#1}}
+\newcommand{\cl}{\operatorname{cl}}
+\title{A missing meet in Nash selection spectra}
+\author{Jason Gray and Nick Etz}
+\date{28 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A single family of colored public arrays has a Nash selection
+spectrum containing a reverse copy of inclusion on all $\PiC{2}$
+sets of integers. The ambient Medvedev meet of two such labels
+occurs anywhere in the spectrum exactly when the sets are comparable
+modulo finite differences. Every implementation has just the zero
+Nash report in both middle colors. The obstruction is a discrete
+choice which cannot survive at a common limit. We construct the greatest attainable lower bound for these pairs and prove that recognizing ambient meet attainment is $\Si{4}$-complete.
+\end{abstract}
+
+\section{Statement}
+Write $P\le_\M Q$ if one ordinary Turing functional takes every
+solution of $Q$ to a solution of $P$. Write $\dg P$ for its
+degree. The meet is represented by the disjoint union with a tag
+naming the summand. Points use rational names of maximum norm
+error at most $2^{-k}$ at position $k$. A computably solvable
+problem has degree $\mathbf0$.
+
+We work with the reduced geometric games of \cite{fixed,decision}.
+For each player the local, tensor, commuting and outer bodies
+$\Loc\subseteq\T\subseteq\C\subseteq\NS$ are compact convex
+with common full affine span in rational coordinates. Endpoints
+are rational polytopes. Tensor has a c.e.\ dense set of rational
+points and commuting is effectively closed in a rational box.
+The two rational separately affine utilities together separate
+strategies against all opponents. The public data $\cA$ give
+the convex hull of report tables at every pair of finite lists
+of colors, one color per position, with each strategy reused
+in its entire row or column. The spectrum consists of pairs of
+degrees of selecting Nash profiles in tensor and commuting play
+over all implementations of those data in arbitrary finite dimension.
+
+Finite amalgamation \cite[Theorem 7.1]{decision} gives an attainable
+common lower bound. Even changing the construction cannot always
+give the greatest lower bound in the ambient lattice.
+Write $A\subseteq^* B$ when $A\setminus B$ is finite.
+\begin{theorem}\label{main}
+There is a single $\cA$ with pairs $(\mathbf d_A,\mathbf0)$
+for all $\PiC{2}$ sets $A$ of positive integers, realized
+uniformly from predicate indices in dimension twelve per side
+with fixed rational utilities, endpoints and commuting bodies.
+In every implementation both middle Nash reports are zero at
+every equilibrium and commuting selection is computable. Moreover
+\begin{align*}
+ \mathbf d_B\le_\M\mathbf d_A
+ &\iff A\subseteq B,\\
+ (\mathbf d_A\wedge\mathbf d_B,\mathbf0)\in\spec(\cA)
+ &\iff A\subseteq^* B\ \text{or}\ B\subseteq^* A .
+\end{align*}
+In the affirmative case the meet is $\mathbf d_{A\cup B}$.
+\end{theorem}
+Thus even and odd integers give an unattainable meet. Already
+one projection fails meet closure, although the spectrum is
+rectangular.
+
+\paragraph{Transfer.}
+We use rational splitting \cite[Lemma 2.1]{fixed}. For a reference
+implementation $E$ and any competitor $H$ there are rational
+affine color-preserving maps $\pi_i:H_i\to E_i$ and
+$\ell_i:E_i\to H_i$. Every finite colored table in $H$ has a
+joint simulation in $E$ with expected report table equal to the
+given one and mean strategies $\pi_i$ of the entries.
+Against $b$ of $H$, the deviation $\ell_1 a$ gives the report
+of $a$ against $\pi_2 b$, and similarly on the other side.
+Indeed compose projection and section through the common smaller
+game, lifting its law to $E$. We never assume $\pi_i\ell_i=1$.
+The rational maps may be hard-coded for each competitor.
+
+\section{A constraint on the mean}
+\begin{lemma}\label{line}
+There are limit computable $\alpha,\beta\in(0,1/4)$ such that
+for $q_n=2^{-n}$ and $z_n=\beta+q_n\alpha$, no $z_n$ computes
+$\alpha$ or $\beta$.
+\end{lemma}
+\begin{proof}
+Build nested closed rational rectangles of positive area and
+diameters tending effectively to zero inside the open square,
+using $0'$ to make each choice. Avoid every dyadic line
+$\beta+q_n\alpha=r$ in turn for dyadic $r$. Interleave one
+requirement for each $n$ and each ordinary program reading the
+binary expansion of $z_n$ and attempting to name $\alpha$.
+The union of open regions where a finite computation on a
+binary cylinder interior returns a rational at some position $k$
+with error strictly greater than $2^{-k}$ is c.e.\ open.
+If it meets the current interior, as decidable by $0'$, shrink
+inside that intersection. Otherwise no interior point with
+nondyadic $z_n$ can give a correct total computation. Indeed
+vary $\alpha$ slightly keeping $z_n$ fixed and use a sufficiently
+precise output to obtain a strict error. Always choose the next
+rectangle strictly inside the preceding one.
+The limit has a $0'$-computable name, hence computable rational
+approximations converging without a prescribed rate (simulate
+nested choices with the stage approximation to $0'$, keeping
+only valid nested initial segments). Nondyadic expansions and
+point names compute one another. Computing $\beta$ from $z_n$
+would also give $\alpha$.
+\end{proof}
+Consequently if a $z_n$-computable pair $(q,z)$ lies on
+$z=\beta+\alpha q$, then $q=q_n$. Otherwise the slope is
+computable from the two distinct points. This applies even to
+barycenters of many parameters.
+
+\section{One family of arrays}
+Use identical bodies for both players. The reference has eleven
+coordinates $(p,v,x,w,h)$ where $w=(q,z,y,d)$ and $h\in\R^4$.
+An extension adds a scalar $s$, taken to be zero in the reference.
+Put $X=(x,s)$. With primes indicating the opponent, each utility is
+\begin{equation}\label{pay}
+ X\cdot X'-\tfrac12(vp'+pv')-p(1-p')
+                  -h\cdot(3\mathbf1+w').
+\end{equation}
+The coefficients against $x',s',v',p',w'$ recover $x,s,p,v,h$
+from one's own report, omitting $s$ in the reference. The
+opponent's coefficients against $h'$ recover $w$. Thus full
+local span ensures reduction.
+
+Outer bounds are $p,v,q,z,d\in[0,1]$, $|y|\le1$,
+$|x|+|s|\le1$ and $h\in[0,2]^4$. For commuting impose also
+\[
+                    (|x|+|s|)^2\le pv .
+\]
+This is convex by the rotated quadratic cone condition and
+effectively closed. For local take the outer bounds with
+$p,v\in[1/3,1/2]$, $|x|+|s|\le1/8$ and $h\in[1/4,1/2]^4$.
+Endpoints are full dimensional rational polytopes.
+In both middle games \eqref{pay} is nonpositive by Cauchy--Schwarz
+and the arithmetic-geometric mean inequality. The commuting
+origin guarantees zero against every opponent.
+
+\subsection{Lower presentations without a convergence rate}
+Fix computable rational sequences $\alpha_k,\beta_k$ in
+$[0,1/4]$ converging to the reals of Lemma~\ref{line}.
+In the reference $E$ take the closed convex hull of the local
+body and the following generators. All at stage $k\ge1$ have
+$h=2^{-k}\mathbf1$. Unspecified coordinates are zero.
+\begin{itemize}
+\item A safe approximant has $z=d=\beta_k$.
+\item For $q\in\{0,q_1,\ldots,q_k\}$, both signs $\sigma=\pm1$
+and every $m\ge k$, take
+\[
+ p=1,\quad v=q^2,\quad x=\sigma q,\quad
+ z=\beta_k+q\alpha_k,\quad y=\sigma q\alpha_m ,
+\]
+with the indicated $q$ coordinate.
+\end{itemize}
+Dovetail the infinite tails in $m$. Holding $k$ fixed allows
+$y=\sigma q\alpha$ in the closure even though $z$ still uses
+stage $k$.
+
+For a $\PiC{2}$ set $A$ schedule computable events in row $n$
+at stages $k\ge n$, infinitely often exactly for $n\in A$.
+For $\forall i\,\exists j\,R(n,i,j)$ issue events at increases
+in the length of the verified initial segment using stage bounds.
+In $H_A$ take the closed convex hull of the extended local body,
+the zero lifts of the reference tensor body and, for every event,
+the point
+\[
+ p=1,\quad q=q_n,\quad v=q^2,\quad z=\beta_k+q\alpha_k,
+ \quad s=q,\quad h=2^{-k}\mathbf1,\quad x=y=d=0 .
+\]
+All generators satisfy the commuting bounds. Rational convex
+combinations give the required lower presentations.
+
+\begin{lemma}
+All $H_A$ and $E$ have the same colored public sets.
+\end{lemma}
+\begin{proof}
+Zero lifts give one inclusion. For the converse use one common
+fair sign $\sigma$ for the entire table. In the reference
+replace $x$ by $x+\sigma s$ and discard $s$. On added tensor
+event generators also replace $y$ by $\sigma s\alpha$. Keep
+$y$ fixed on the other generators and in other colors.
+These images are feasible by the tail construction for events,
+by the endpoint bounds for local and outer, and by the commuting
+cone for commuting entries. For a tensor convex combination use
+the corresponding combination of images with this same sign.
+Take limits by compactness of the two images. In each case $h$
+is deterministic, $y$ has unchanged expectation and the expected
+product of the two new $x$ coordinates is $xx'+ss'$. This gives
+both utilities on every cell simultaneously.
+\end{proof}
+
+\section{The actual solutions}
+The safe point $S$ is given by $z=d=\beta$ and all other
+coordinates zero. It guarantees zero. Write $P_0$ for the point
+$p=1,z=\beta$ with remaining coordinates zero. For $q=q_n$
+write $P_n^\pm$ for the two reference points with
+\[
+ p=1,\quad v=q^2,\quad z=z_n,\quad x=\pm q,\quad
+ y=\alpha x,\quad d=0,\quad h=0 .
+\]
+Here and below the displayed $q$ is a coordinate. Let $R_n$
+be the corresponding point with $x=y=0,s=q$.
+\begin{lemma}\label{solutions}
+In $H_A$ the tensor Nash profiles are the diagonal pairs at
+\[
+ S,\quad P_0,\quad P_n^\pm\ (n\ge1),\quad R_n\ (n\in A).
+\]
+For $E$ omit all $R_n$. In particular $z_n$ computes a tensor
+solution of $H_A$ exactly when $n\in A$.
+\end{lemma}
+\begin{proof}
+The face $h=0$ is the convex hull of exactly the listed
+generating points. Indeed close the bounded generators before
+taking their convex hull. A limit with zero $h$ requires stages
+tending to infinity. Either $q$ tends to zero or a subsequence
+has fixed positive $q_n$, in which case an event limit requires
+infinitely many events in that row. The tail indices $m\ge k$
+give the stated $y$ coordinates. Nonnegativity of $h$ proves
+the face assertion.
+
+At Nash both payoffs must be zero. Thus $h=h'=0$ and
+$p(1-p')=p'(1-p)=0$. Either both points are $S$ or both have
+$p=1$. In the latter face $\|X\|_2\le q\le\sqrt v$ by convexity
+and the second moment inequality. Equality in
+\[
+ X\cdot X'\le \|X\|_2\|X'\|_2\le qq'\le (v+v')/2
+\]
+forces equal $q$ and zero variance on each side. At positive
+$q$ strict convexity forces a single common vector $X$ of length
+$q$, hence a single listed point. Conversely each listed diagonal
+earns zero. Finally $z_n$ cannot compute $S$ or $P_0$ or a raw
+positive point, since the latter reveals $\alpha=y/x$.
+The slope argument excludes $R_m$ for $m\ne n$, and $z_n$
+computes $R_n$.
+\end{proof}
+
+Let $\mathbf d_A$ denote this tensor degree. The inclusion
+and separation assertions of Lemma~\ref{solutions} prove the
+order equivalence in Theorem~\ref{main}. For every competitor
+the zero upper bound passes by simulation and the guarantees
+pass by $\ell$, including the computable commuting guarantee.
+Thus the commuting solution given by lifting the two origins
+is computable and all middle Nash reports are zero.
+
+\section{Why the tag cannot survive}
+\begin{lemma}[Forced common limit]\label{limit}
+Fix any competing reduced implementation $H$. For any unbounded
+set of indices $n$ with $z_n$-computable tensor Nash profiles in
+$H$, every choice of such profiles converges as $n\to\infty$
+to one and the same profile $L_H$.
+\end{lemma}
+\begin{proof}
+Simulate each chosen pair in $E$. The two expected utilities
+are zero and both are pointwise nonpositive. Thus almost surely
+both vanish, giving precisely a reference Nash pair. On each
+side its mean, the rational projection of the chosen strategy,
+therefore satisfies
+\[
+ h=0,\quad d=(1-p)\beta,\qquad z=\beta+\alpha q .
+\]
+The mean is $z_n$-computable, so $p=1$ and $q=q_n$.
+The remaining coordinates satisfy $v,|x|,|y|\le q$ and $d=0$.
+In particular both projected means converge to $P_0$. No
+determinism of the positive parameters in the joint law was
+assumed.
+
+Every cluster strategy in $H$ now projects to $P_0$. This is
+an extreme tensor point in $E$, uniquely specified by the
+simultaneous equalities $h=0,p=1,q=0$ among feasible strategies.
+Simulate such a strategy with any fixed opposite strategy in the
+outer color. Its own image must be deterministic, so the report
+is that of $P_0$ against the opposite projected mean. This
+determines the strategy uniquely by reduction on $H$. Compactness
+proves the claim, since Nash profiles form a closed set.
+\end{proof}
+
+\begin{proof}[Conclusion of Theorem~\ref{main}]
+Suppose $H$ realizes the meet. From a solution of either summand
+one can supply its tag and obtain an $H$ solution. Thus for each
+$n\in A\cup B$ there is a $z_n$-computable solution in $H$.
+If both differences are infinite, take such solutions along
+each difference. They converge to the same limit by
+Lemma~\ref{limit}. A reduction back to the tagged choice must
+produce a tag on a name of that limit with strict slack at each
+precision. Its finite computation fixes a tag on a finite prefix.
+Every sufficiently close point admits that prefix. For each
+selected point one can complete it to a $z_n$-computable name,
+hard-coding just the finite rational prefix. On $A\setminus B$
+only the first tag is possible by Lemma~\ref{solutions}, and on
+$B\setminus A$ only the second. This contradicts the fixed tag.
+
+Conversely suppose $A\setminus B$ finite. The union problem
+is below both. On a union solution test whether $s$ belongs
+to the finite list of $q_n$ for $n\in A\setminus B$. These
+values are isolated with rational gaps among all possible
+$s$ values, so this is a decidable test on names. If yes return
+the first tag and the same solution, otherwise the second.
+Interchange the roles for the other case.
+\end{proof}
+
+\section{The greatest lower bound within the spectrum}
+
+There is a third operation here besides a tagged union and an
+ordinary union. Keep a separate copy of each new sequence but
+identify its limit with the limits of the others. The following
+result establishes its universal property against all competing
+implementations.
+
+\begin{theorem}\label{internal}
+For any finite nonempty list $A_1,\ldots,A_m$ as in
+Theorem~\ref{main}, the corresponding pairs have a greatest
+lower bound inside $\spec(\cA)$. Their ambient coordinatewise
+meet is attainable exactly when some $A_j$ contains
+$U=\bigcup_i A_i$ modulo a finite set. In that case the internal
+and ambient answers both have tensor degree $\mathbf d_U$.
+If the $A_i$ are c.e., the internal answer always has tensor
+degree $\mathbf d_U$.
+\end{theorem}
+\begin{proof}
+For the ambient criterion, any reduction from a proposed realizing
+game back to the tagged union fixes one tag $j$ on a finite
+prefix at the common limit, if $U$ is infinite. The proof of
+Theorem~\ref{main} forces every sufficiently large $n\in U$
+to belong to $A_j$. Conversely, hard-code tags on the finitely
+many exceptional values of $s$ and use $j$ elsewhere in the
+union game. This includes finite $U$.
+
+To construct the internal answer replace $s$ by a vector $t\in\R^m$,
+$|s|$ by $\|t\|_1$ in the body bounds and $ss'$ by $t\cdot t'$
+in the utility. For events in $A_i$ use $t=q_ne_i$. The public
+simulation uses independent fair signs $\sigma_i$ shared across
+the table, replacing $x$ by $x+\sum_i\sigma_i t_i$ and taking
+$y=\alpha\sigma_i q_n$ on the corresponding event generator.
+All the bounds and the expectation calculation still hold.
+The local span and opposite coefficients of $t'$ give reduction.
+The proof of Lemma~\ref{solutions} with $X=(x,t)$ gives exactly
+the common old solutions and $R_{n,i}$ for $n\in A_i$, where
+$R_{n,i}$ denotes $R_n$ with $s$ replaced by $q_ne_i$.
+Write $D$ for this game. Each summand maps computably into $D$
+by coordinate inclusion, making its pair a lower bound.
+
+Let $H$ be any other attainable lower bound and let $\Phi_i$
+take names of summand $i$ solutions to names of tensor solutions
+in $H$. If $U$ is finite the ambient criterion already gives
+a greatest lower bound, and $D$ can select a summand by its
+finitely many isolated nonzero $t$ values. Suppose $U$ infinite.
+Use only indices $i$ with $A_i$ infinite in the following
+parallel computation. Nonzero tips of finite summands can be
+handled first by a finite clopen test on $t$, with their own
+$\Phi_i$. All these choices are nonuniform finite constants.
+
+For a remaining input solution of $D$, project to each retained
+summand by keeping $s=t_i$ and dropping the other coordinates of
+$t$. Tighten the input name by reading two positions ahead so
+each projected name has strict slack. At least one projection
+is valid. At the diagonal of $P_0$ every retained computation
+outputs the same point $L_H$ of Lemma~\ref{limit}. Indeed, for
+each $i$ and each finite prefix of the projected name there are
+arbitrarily large $n\in A_i$ with a $z_n$-computable name of
+the diagonal of $R_n$ extending that prefix. For every output
+precision, the same rational answer is therefore within the
+required error of $L_H$ by passing to the limit.
+
+Off that diagonal one can semidecide a valid branch. If $p<1/2$
+or $|x|>0$, choose the first retained branch. If $t_i>0$ use
+branch $i$. In parallel, for each requested precision $k$ run
+all retained computations to position $k+3$. If they all return
+rational vectors of pairwise distance at most $2^{-k-1}$,
+use the first of these vectors. If a branch has been identified,
+one can instead use its answer at that precision. At the limit
+the agreement test succeeds.
+
+To check coherence, on old points off the limit use a fixed first retained index as the designated
+output, and on new tips designate the unique valid index. The
+branch tests above choose precisely this index, taking the first
+in the old case. Every successful agreement lies within
+$2^{-k-1}+2^{-k-3}$ of the designated solution, even when the
+other valid computations differ. At the limit use $L_H$.
+This yields one fast name and proves the universal property.
+
+Finally, for c.e.\ sets one can convert a union solution into
+a $D$ solution. Keep all common coordinates and route $s=q_n>0$
+to $q_ne_i$ by enumerating the sets until $n$ appears. At
+precision $k$ one can output zero for the vector part as soon
+as $s<2^{-k-1}$ is certified, in parallel with isolating a
+positive $s$ and routing it by the same deterministic search.
+This works at zero too. The reverse map sums the vector entries.
+\end{proof}
+
+For two sets the internal construction even fits the original
+twelve dimensions. Use $s=q_n$ for the first set and $s=-q_n$
+for the second. For a negative event generator take $y=\sigma s\alpha$ after simulation, using the opposite reference sign. Equality in the norm bound again forces a single direction.
+In the preceding algorithm the two projections keep $s$ and
+$-s$ respectively, and the branch tests use the sign of $s$.
+For even and odd integers this gives the strict inequality
+\[
+ \mathbf d_{\N_{>0}} <_\M
+       \mathbf d_{\rm even}\wedge\mathbf d_{\rm odd}.
+\]
+The two problems here are equivalent under nonuniform Muchnik
+reducibility. Each individual union solution belongs to some
+summand, and each tagged solution gives a union solution.
+Only uniform recovery of the tag is lost.
+
+\clearpage
+\section{Recognizing an attainable meet}
+\begin{theorem}\label{complexity}
+Given indices of two implementations of the same public family,
+deciding if their coordinatewise Medvedev meet occurs in its
+spectrum is $\Si{4}$-complete under promise-preserving computable
+many-one reductions. Hardness holds for the single family above
+with one input implementation fixed.
+\end{theorem}
+\begin{proof}
+By \cite[Section 2]{decision} the two equilibrium problems in
+each color have uniform nonempty $\PiC{1}(0')$ Cantor codes
+with ordinary conversions. Prefixing the codes by different
+bits gives the meet code. The membership upper bound there gives
+$\Si{4}$.
+
+For the lower bound, a $\Si{4}$ predicate is $\Si{3}(0')$.
+Using $0'$ schedule rows so some row is infinite exactly in
+the positive case, by the initial segment test of Section 3
+applied to the predicate after its first existential quantifier.
+Uniformly produce a $0'$-c.e.\ set $W$ of positive integers.
+Maintain one marker per initialized row, initializing the next
+row at each stage. On an event in row $i$ enumerate into $W$
+all current markers of rows $j\ge i$ and give them fresh values.
+Issue all new marker values in consecutive order starting at one.
+If some row is infinite only finitely many earlier markers can
+survive permanently. If all rows are finite every row eventually
+has a distinct permanent marker. Every number is issued, so
+$V=\N_{>0}\setminus W$ is finite exactly in the positive case.
+
+The set $V$ is uniformly $\PiC{2}$ without an oracle. Indeed
+a witnessed enumeration into $W$ requires only a finite transcript
+with witnessed positive halting answers and universally verified
+negative answers. Use $A=\{2n:n\in V\}$ and fix $B$ to be all
+odd integers. Theorem~\ref{main} gives ordinary implementation
+indices and their meet occurs exactly when $V$ is finite.
+\end{proof}
+
+The construction settles ambient closure. The internal universal
+property proved here concerns the displayed suborder tested against
+the full spectrum. Whether arbitrary pairs in arbitrary spectra
+always have a greatest attainable lower bound is a separate question.
+
+\paragraph{Acknowledgments.}
+OpenAI Codex and three parallel readers assisted with the construction, proofs and writing.
+
+\begin{thebibliography}{9}\small\setlength{\itemsep}{1pt}
+\bibitem{fixed} J. Gray and N. Etz,
+\emph{Nash selection within a fixed family of colored public arrays},
+\path{fixed-spectrum.tex}.
+\bibitem{decision} J. Gray and N. Etz,
+\emph{The decision problem for Nash selection spectra},
+\path{spectrum-decision.tex}.
+\end{thebibliography}
+\end{document}

@@ -169,15 +169,21 @@ def interpolation():
             x = Fraction(2 ** (b*(k-u)), rank)
             for s in range(b//2+1):
                 assert min(1, x)**b <= x**(2*s)
-    for ell in range(8, 121):
+    for ell in [*range(8, 121), 160, 320, 640, 1280, 2560]:
         b = 1 << ell
-        K = 1 << ((ell**3 - 1).bit_length())
-        for f in (1, ell):
-            t = 1 << (((b*ell*f-1).bit_length()+7)//8)
+        for f in {1, ell, 1 << (ell//40)}:
+            K = 1 << ((f*f*ell - 1).bit_length())
+            d = f*ell
+            t = 1 << (((8*b*f-1).bit_length()+7)//8)
             q = t**8
-            assert b*ell*f <= q < 256*b*ell*f
+            assert 8*b*f <= q < 2048*b*f
+            r = (q*q*f-1).bit_length()
+            assert 2**(r-1) < q*q*f <= 2**r
+            assert d*f <= K < 2*d*f
+            if f**40 <= b and ell >= 1280:
+                assert t > K*K and t > f*f*ell*ell
             if t > K*K:
-                assert t*t//K >= t and t*t > K*ell*ell and q//2 >= 2*b+1
+                assert t*t//K >= t and t*t > K*d and q//2 >= 2*b+1
                 assert (t**6//2)*(t+1)*(t*t//K) > 2*b*K+1
     print("Reference-rank interpolation and finite tower parameters passed.")
 

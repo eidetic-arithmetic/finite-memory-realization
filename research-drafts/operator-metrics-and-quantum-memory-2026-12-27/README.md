@@ -37,3 +37,7 @@ This dated collection exports written source manuscripts and their accompanying 
 ## Verification and credit
 
 Use `sha256sum -c SHA256SUMS` in this directory. Finite checker scripts are copied alongside the source; they supplement mathematical proofs, not replace them. Source manuscripts retain their own exact bylines and dates. Publication guide supplies provenance only. No prior paper, Lean library, tag or archival edition is replaced.
+
+## 28 December 2026 UTC — full-grid threshold
+
+**Jason Gray and Nick Etz — research draft.** [Full Schatten grids and linear dimension reduction](arithmetic/full-grid.md) gives an equivalence of computable distortion-exponent thresholds for full Auerbach grids and real-linear subspaces, with small exponent loss. [Graph-energy paper](arithmetic/schatten-energy.pdf) ([TeX](arithmetic/schatten-energy.tex)) supplies the earlier upper range and tensor-line barrier. Exact original author wording is preserved for that supporting paper. Positive full-grid threshold and unrestricted metric lower exponents remain open. Exact source pin `4836a0bd8c5d3ce4abf49aa7256fa888f4ece010`, [ledger](SOURCE-UPDATE-0649.tsv); no new full proof or Lean audit.

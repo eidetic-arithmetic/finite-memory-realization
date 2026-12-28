@@ -1,4 +1,11 @@
 import PJCGram
+import PJCDual
+import PJCReverse
+import PJCSpin
+import PJCBinary
+import PJCResolvent
+import PJCAbsolute
+import PJCTrace
 import PJCTypes
 import PJCMixture
 import PJCSectors
@@ -81,3 +88,50 @@ import PJCOverlap
 #print axioms PerfectJoint.Types.discount
 #print axioms PerfectJoint.Types.concave
 #print axioms PerfectJoint.Types.measured
+#print axioms PerfectJoint.Absolute.swap
+#print axioms PerfectJoint.Absolute.overlap
+#print axioms PerfectJoint.Absolute.convolution
+#print axioms PerfectJoint.Trace.norm_le_trace
+#print axioms PerfectJoint.Trace.hs_product
+#print axioms PerfectJoint.Trace.single
+#print axioms PerfectJoint.Trace.gram
+#print axioms PerfectJoint.Trace.signed
+#print axioms PerfectJoint.Resolvent.compare
+#print axioms PerfectJoint.Resolvent.inverse_order
+#print axioms PerfectJoint.Resolvent.spectral
+#print axioms PerfectJoint.Binary.strict
+#print axioms PerfectJoint.Binary.mono
+#print axioms PerfectJoint.Binary.upper
+#print axioms PerfectJoint.Binary.posterior
+#print axioms PerfectJoint.Binary.separate
+#print axioms PerfectJoint.Binary.sylvester
+#print axioms PerfectJoint.Binary.calibration
+#print axioms PerfectJoint.Binary.exact_score
+#print axioms PerfectJoint.Binary.measured
+#print axioms PerfectJoint.Binary.attained
+#print axioms PerfectJoint.Binary.sign_bound
+#print axioms PerfectJoint.Spin.split
+#print axioms PerfectJoint.Spin.at_two
+#print axioms PerfectJoint.Spin.power_at_two
+#print axioms PerfectJoint.Spin.log_sobolev
+#print axioms PerfectJoint.Spin.sum_flips
+#print axioms PerfectJoint.Spin.pauli
+#print axioms PerfectJoint.Spin.affinity
+#print axioms PerfectJoint.Spin.entropy
+#print axioms PerfectJoint.Reverse.coefficient
+#print axioms PerfectJoint.Reverse.dyadic
+#print axioms PerfectJoint.Reverse.pinch
+#print axioms PerfectJoint.Reverse.dual
+#print axioms PerfectJoint.Reverse.small_slice
+#print axioms PerfectJoint.Reverse.reverse
+#print axioms PerfectJoint.Reverse.interpolate
+#print axioms PerfectJoint.Reverse.johnson
+#print axioms PerfectJoint.Reverse.support
+#print axioms PerfectJoint.Dual.same_flag
+#print axioms PerfectJoint.Dual.spatial
+#print axioms PerfectJoint.Dual.frequency
+#print axioms PerfectJoint.Dual.positive
+#print axioms PerfectJoint.Dual.synthesis
+#print axioms PerfectJoint.Dual.spectrum
+#print axioms PerfectJoint.Dual.compare
+#print axioms PerfectJoint.Dual.exact_support

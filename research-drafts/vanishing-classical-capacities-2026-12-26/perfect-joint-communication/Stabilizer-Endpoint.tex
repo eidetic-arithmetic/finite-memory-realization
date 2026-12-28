@@ -1,0 +1,509 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\hypersetup{pdftitle={An exact all-length capacity bound for stabilizer signals},pdfauthor={Jason Gray and Nick Etz}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathbb F}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\rad}{\operatorname{rad}}
+\setlength{\emergencystretch}{2em}
+\title{An exact all-length capacity bound for stabilizer signals}
+\author{Jason Gray and Nick Etz\thanks{Eidetic Arithmetic research programme.
+Research and checking assisted by OpenAI Astra, Codex and Luna.}}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every fixed positive integer $m$ we construct pairs of quantum
+channels whose separate unrestricted classical capacities tend to zero.
+At every length $n$ the largest Holevo information of ensembles of
+stabilizer signals, allowing arbitrary correlations and mixtures, is
+exactly $nm$ bits. A one-use perfect code attains the rate. We count
+repeated projections of one isotropic space, then compare their cost
+with the rank of random field tests. This removes the maximal
+entanglement and Bell support restrictions for stabilizers.
+\end{abstract}
+
+\section{Channel and result}
+All label dimensions are binary and logs are base two.
+Fix $m\ge1$, take $s=2b$ large, a power of two $q$ in $[s^4,2s^4)$,
+$M=2q^2$, and $N=Ms/2$. The symplectic space $V$ of Pauli labels on
+$N$ qubits is a vector-space direct sum of $M$ blocks of dimension
+$s$. We require two properties.
+\begin{enumerate}
+\item Each block is nondegenerate. Within each of two halves, index
+blocks by points of the affine plane of order $q$. Assign distinct
+directions to the $s$ coordinates. Different blocks pair only in
+the matching coordinate of their joining direction, with entry one
+if assigned. There is no prescription between halves.
+\item Every sum $V_T$ of blocks satisfies
+$\dim\rad V_T\le s\min(|T|,|T^c|)/32$. The same bound follows for
+sets of blocks in orthogonal sums of copies by addition.
+\end{enumerate}
+A subspace $B$ defines the channel retaining exactly its Pauli
+coefficients, by averaging conjugations from $B^\perp$. The first
+channel $P$ retains a uniform block. The second $Q$ uses the conjugate
+representation and retains the sum of independent $m$-spaces $H_j$,
+one per block. Both report their independent settings. In dual
+coordinates put $l=s-m$ and take $H_j$ to annihilate the graph
+$(u,\pi(hu))$ for a uniform $h\in\F_{2^l}$ and fixed surjective
+binary linear $\pi:\F_{2^l}\to\F_2^m$. The conditional error is uniform
+on this graph. Thus for every nonzero vector $v$ or functional $f$
+on a block,
+\begin{equation}\label{law}
+ \Pr(v\in H_j)\le 2^{-l},\qquad \Pr(f|_{H_j}=0)\le 2^{-m}.
+\end{equation}
+In the first test a nonzero suffix functional induces a uniform
+prefix functional under multiplication, and zero suffix cannot work.
+In the second test membership in the dual error graph requires a
+prescribed suffix for a uniform product if the prefix is nonzero,
+and otherwise fails.
+
+\begin{theorem}\label{main}
+The forms exist with $C(P)+C(Q)=o(1)$ for unrestricted unassisted
+classical capacity as $s$ grows. On $n$ paired uses let
+$\Lambda\subset V^n\oplus V^n$ be the Lagrangian of a pure stabilizer
+signal, and $d$ the dimension of its subgroup supported on the
+first half alone. For all $n$ simultaneously its mean output deficit
+from maximal entropy conditional on the settings satisfies
+\[
+ \Delta\le nm-\frac{m d}{2Ms}.
+\]
+Consequently the largest Holevo information for ensembles of convex
+mixtures of stabilizer states is exactly $nm$, and their largest
+balanced perfect code has $2^{nm}$ messages.
+\end{theorem}
+
+A stabilizer projection has a Pauli expansion on its signed group.
+Retaining a subgroup of dimension $k$ leaves the normalized joint
+sign projection of rank $2^{2nN-k}$ by tracelessness. Thus if $G$
+is the sum of one selected block per site and $H$ the retained second
+space, the deficit is $\E\dim(\Lambda\cap(G\oplus H))$.
+The two projections of $\Lambda$ lie in the orthogonal complements
+of its local subspaces $X,Y$ respectively. Counting dimensions using
+$\dim\Lambda=2nN$ gives $\dim X=\dim Y=d$ and projections
+$X^\perp,Y^\perp$. The entropy of either input half is $nN-d$.
+
+\section{Testing a subspace by the field law}
+For a subspace $W$ of the second label space choose a block set
+$T$ maximizing
+\[
+ \dim(W\cap V_T)-(s-k)|T|,\qquad k=\lfloor s/32\rfloor .
+\]
+Write $h=s|T|-\dim(W\cap V_T)$ and
+$u=\dim W-\dim(W\cap V_T)$.
+\begin{lemma}\label{test}
+For $s$ sufficiently large depending only on $m$,
+\[
+ \E\dim(W\cap H)\le m|T|-16mh/s+\epsilon u,\qquad
+ \epsilon=2^{1+m-k}.
+\]
+\end{lemma}
+\begin{proof}
+If a space $B$ satisfies $\dim(B\cap V_S)\le c|S|$ on every subset
+of blocks, there are $\dim B$ scalar coordinates giving a bijection
+on $B$, at most $c$ per block. Indeed use the linear matroid on
+coordinate restrictions to $B$ and the partition matroid of capacity
+$c$. For any set of coordinates $J$, the rank on $J$ plus the
+partition rank on its complement is at least $\dim B$: a vector
+zero on $J$ has fewer than $c$ free coordinates in each block with
+fewer than $c$ complementary coordinates, and the kernel after fixing
+those lies on the remaining blocks, where the hypothesis applies.
+Matroid intersection \cite{Edmonds} proves the assertion.
+
+The projection of $W$ outside $T$ satisfies this condition with
+$c=s-k$, by comparing $T$ with $T\cup S$. The annihilator of
+$W\cap V_T$ in $V_T^*$ satisfies it with $c=k$, by comparing $T$
+with $T\setminus S$: its dimension supported on $S$ is
+$s|S|-\dim(W\cap V_T)+\dim(W\cap V_{T\setminus S})$.
+For the outside projection, choose bijective coordinates with counts
+$c_j$. By \eqref{law} the expected number of vectors surviving the
+outside tests is at most
+$\prod_j(1+(2^{c_j}-1)2^{-l})$, since nonzero chosen coordinates
+force nonzero blocks. Its log is at most $\epsilon u$ by
+$\log(1+t)\le 2t$ and $\sum c_j=u$. Jensen bounds the mean dimension.
+
+Inside $T$, restrict the $h$-dimensional annihilator to the sampled
+spaces. With bijective coordinate counts $b_j\le k$, the same count
+bounds the expected kernel size by
+$\prod_j(1+(2^{b_j}-1)2^{-m})$. The function
+$\log(1+(2^z-1)2^{-m})$ is convex and vanishes at zero. At $k$
+it is at most $k-m/2$ for large $s$. Hence the expected rank is
+at least $hm/(2k)\ge16mh/s$. Subtract this rank from $m|T|$
+and add the outside bound by projecting $W\cap H$ to the outside.
+\end{proof}
+
+\section{The cost of repeated blocks}
+Partition the first space into $M$ selections $G_i$, one block from
+each site per selection, by independent uniform permutations at the
+sites. Each selection has the desired law. Fix this partition and put
+\[
+ x_i=\dim(X\cap G_i),\quad r_i=\rk[X,G_i],\quad
+ R=\sum_i r_i\ge d,\quad x=\sum_i x_i ,
+\]
+where the rank is that of the commutation pairing. The inequality
+uses nondegeneracy and the fact that the selections span.
+Let $W_i$ be the second projection of
+$\Lambda\cap(G_i\oplus V^n)$. Then
+\[
+ \dim W_i=ns-r_i+d-x_i,\quad Y\subset W_i\subset Y^\perp.
+\]
+Indeed the first projection is $G_i\cap X^\perp$ with kernel $Y$.
+Apply Lemma~\ref{test} with parameters $T_i,h_i,u_i$. Set
+\[
+ h=\sum_i h_i,\quad D=s\sum_i(|T_i|-n),\qquad
+ O=s\left(\sum_i |T_i|-\left|\bigcup_iT_i\right|\right).
+\]
+Here $O$ counts repeated coordinates with multiplicity. Let
+$y_i=\dim(Y\cap V_{T_i})$ and $y=\sum_i y_i$.
+\begin{lemma}\label{overlap}
+For every partition,
+\[
+ D\le4h-\tfrac34R,\qquad
+ \sum_i u_i=Md-R-x-D+h .
+\]
+\end{lemma}
+\begin{proof}
+The lift of $W_i\cap V_{T_i}$ in $\Lambda$ with first component
+in $G_i$ has dimension $s|T_i|-h_i+x_i$. Its first projection
+has kernel of dimension $y_i$ and image dimension at most $ns-r_i$.
+Summing yields
+\[
+                         D\le h+y-R-x .
+\]
+Those first projection images are in direct sum. The sum of the lifts
+has second projection supported on the union and kernel dimension
+at most $d$. Comparing dimensions gives $O\le d+h+y-x$.
+
+Write $U=\bigcup T_i$. Restriction of the pairing of $Y$ to $V_U$
+has rank at most $h$, since it vanishes on each $W_i\cap V_{T_i}$,
+whose sum has codimension at most $h$ in $V_U$. Thus
+$\dim(Y\cap V_U)\le h+\dim\rad V_U\le h+(O-D)/32$.
+In summing the spaces $Y\cap V_{T_i}$ in order, the overlap with
+earlier terms is supported on $S_i=T_i\cap\bigcup_{j<i}T_j$.
+The pairing of $Y$ on $V_{S_i}$ has rank at most $h_i$, so this
+overlap has dimension at most $h_i+s|S_i|/32$. Hence
+\[
+ y\le 2h+(2O-D)/32,\qquad
+ 30y\le66h+2d-D.
+\]
+Substitution gives $31D\le96h+2d-30R$ and proves the bound.
+The identity follows by summing the dimensions of $W_i$.
+\end{proof}
+
+\begin{lemma}\label{pivot}
+$\E x\le s\,\E R/(q-1)$.
+\end{lemma}
+\begin{proof}
+Consider one random selection. Filter $X\cap G$ by vectors supported
+in the first $j$ sites, and filter the image of $X$ in $G^*$ under
+the pairing by the same support condition. Denote their increments
+by $a_j,c_j$. At a fixed site $j$ and coordinate $z$ couple $q$
+selections as follows. At each site choose a uniform half and a
+uniform line, independently. At site $j$ use direction $z$ and
+elsewhere an unused direction. Order each line uniformly and use
+the same list position at all sites. Each position gives the correct
+law. At most one position admits a vector of $X\cap G$ supported
+through $j$ with coordinate $z$ there equal to one. Two such vectors
+would pair to one, contradicting isotropy. If one exists, that vector
+pairs nontrivially at site $j$ with every other position and vanishes
+on their later sites. Thus $c_j\ge1$ at every other position.
+Averaging bounds the probability of the coordinate event by
+$\E c_j/(q-1)$. The dimension $a_j$ is at most the number of possible
+nonzero coordinates. Sum over coordinates, sites and selections.
+\end{proof}
+
+\begin{proof}[Dimension bound in Theorem~\ref{main}]
+At fixed selection $i$ the retained dimension equals
+$x_i+\dim(W_i\cap H)$. Summing its mean over $i$ and subtracting
+$Mnm$ gives at most
+\[
+ x+(m/s-\epsilon)D-(16m/s-\epsilon)h+\epsilon Md.
+\]
+For sufficiently large $s$, $\epsilon M\le m/(16s)$,
+$s/(q-1)\le m/(16s)$. Apply Lemma~\ref{overlap}, then average
+using Lemma~\ref{pivot} and $R\ge d$. The result is at most
+$-md/(2s)$. Divide by $M$. All requirements on $s$ are independent
+of $n$.
+\end{proof}
+
+\section{Existence and ordinary marginal capacities}
+Choose independent uniform nonsingular alternating diagonal blocks.
+For either half alone and every nonempty subset $T$ within it, the
+expected kernel size is at most $4^{|T|-1}$. Indeed on adjoining a
+block, for each fixed last vector $v$ the old equations have at most
+the old kernel size in solutions. For $v\ne0$ the independent diagonal
+block sends $v$ uniformly to the nonzero functionals killing $v$ by
+change of basis. Thus the factor in expectation is at most
+$1+(2^s-1)/(2^{s-1}-1)\le4$. This argument also works across halves
+conditional on any fixed cross matrix. By the union bound
+$\sum_{j\ge1}\binom Mj4^j2^{-sj/32}=o(1)$, all restrictions have
+nullity at most $s|T|/32$ with probability tending to one.
+In particular fix good diagonal halves for the next calculation.
+
+Choose an independent uniform binary cross matrix $C$ and its
+transpose in reverse order. The full form is nonsingular with
+probability bounded below. Indeed for fixed nonzero $x,y$ on the
+two halves of dimension $D_0=sM/2$, specifying $Cy$ and $C^tx$
+costs $2D_0-1$ independent bits by changing bases. The compatibility
+equation holds by alternation. The mean kernel size is at most
+$3+2^{1-s}$ including vectors with one zero component, since the
+two halves have rank at least $s$. Singularity would give kernel
+size at least four by even rank.
+
+We need the complementary bound only for $|T|>M/2$. If one half
+contains fewer than $M/8$ blocks of $T$, the other has at least
+$3M/8$. In this case we use a stronger initial choice: throughout
+the preceding small-nullity union bound replace $32$ by $256$.
+Then for $|T^c|\ge M/8$ the required bound already follows.
+It remains to consider $1\le j=|T^c|<M/8$. The two restricted halves
+have dimensions $a,b'$ at least $3D_0/4$ and forms $A,B$ of ranks
+at least $D_0/2$. The cross rectangle is still uniform. The chance
+of a nonzero kernel vector confined to one half is at most
+$2^{1-D_0/2}$ by the half nullity bounds and independent opposite
+equations.
+
+Put $k'=\min(\lfloor sj/32\rfloor+1,\lfloor\sqrt{D_0}/4\rfloor)$.
+Absent such a confined vector, a kernel of dimension at least $k'$
+has a basis of a $k'$-subspace whose projections $X',Y'$ both have
+full column rank. The equations prescribe $CY'=AX'$ and
+$C^tX'=BY'$ on the restricted rectangle. They require
+\[
+               (X')^t A X'=(Y')^t B Y'
+\]
+and then cost $(a+b')k'-(k')^2$ independent bits by bases starting
+with the prescribed columns. For fixed $Y'$ the fraction of all
+$X'$ satisfying the compatibility is at most
+$2^{-\binom{k'}2}+2^{k'-D_0/2}$. Indeed dependence of the columns
+modulo $\ker A$ costs the second term by a union bound. While
+independent modulo the kernel, the next uniform column must meet
+one independent equation per preceding column. Count all ordered
+matrix pairs and divide by at least $2^{(k')^2}/4$ ordered bases
+per subspace (use $\prod_{i\ge1}(1-2^{-i})>1/4$). The probability
+of the indicated subspace is therefore at most four times the last
+fraction. This is summable over the restrictions: before the cutoff
+the quadratic exponent dominates $j\log M$, and at the cutoff
+the exponent is $\Omega(sM)$ against at most $2^M$ restrictions.
+Together with the initial union bound and positive full-rank
+probability this proves simultaneous existence.
+
+For $P$, condition on the string of halves. The affine-plane spin
+estimate \cite[Proposition 5.3]{Sharp} gives deficit at most
+$4nb/(q\ln 2)$ for any state across the $n$ sites. To justify the
+transfer, the plane model uses independent target generators times
+anticommuting line signs with precisely our commutation relations
+within a half. Ordered monomials in either realization are trace
+orthogonal and obey identical multiplication and adjoint rules.
+Thus the generated algebras are isomorphic with normalized traces,
+also on tensor products. Restricted states extend by the trace
+conditional expectation, and the maximally mixed spectators do
+not affect deficit. This transfers the estimate for every string.
+For $Q$, Parseval bounds mean normalized purity by
+\[
+ \left(\sum_T 2^{-l|T|+(s|T|+\dim\rad V_T)/2}\right)^n
+ \le (1+2^{m-31s/64})^{Mn}.
+\]
+Indeed a label of exact support $T$ survives with probability at
+most $2^{-l|T|}$. Adding dual partners to the radical embeds all
+labels supported there in a Pauli factor on
+$(s|T|+\dim\rad V_T)/2$ qubits, bounding the sum of squared
+expectations by its dimension. This proof multiplies dimension
+bounds across sites without factoring the state. Jensen and the
+collision entropy bound give the desired vanishing rate. Mean
+deficit bounds Holevo information by entropy subtraction, hence
+the regularized capacity by the classical coding theorem.
+
+Finally displace the first half of a Bell vector by the dual label
+$(0,w)$ in every block, $w\in\F_2^m$. The Bell measurement reads
+the displacement plus both errors. The selected block has first
+error zero and its observed prefix determines the second suffix
+given the multiplier. Thus $w$ is recovered exactly. These signals
+are stabilizers. Convexity of deficit extends the upper bound to
+mixtures, and orthogonality bounds the perfect count. This completes
+Theorem~\ref{main}.
+
+\section{Unbounded rectangles and exact erasure of local stabilizers}
+
+For these consequences use $m=1$. Write $M_{\rm st}$ for the largest
+perfect count with each input a convex mixture of pure stabilizer
+states, with no common stabilizer basis required. One can keep one
+pure component per message since output supports only shrink.
+For the same channels we strengthen the radical bound to
+\[
+              \dim\rad V_T\le \delta s\min(|T|,|T^c|),
+              \qquad \delta=(\log s)^{-2}.
+\]
+This holds for all sufficiently large $s$ by the same proof: replace
+$1/32$ by $\delta$, $1/256$ by $\delta/8$ and $sj/32$ by
+$\delta sj$ in the existence argument. Both union bounds still hold
+since $\delta s/\log M\to\infty$.
+
+\begin{theorem}\label{rect}
+For $A=\lfloor\log s\rfloor$, simultaneously for all $0\le a\le A$
+and all $c\ge a$,
+\[
+           M_{\rm st}(P^{\otimes a}\otimes Q^{\otimes c})=2^a.
+\]
+Grouping $m$ copies of each binary channel gives alphabet $2^m$,
+with the corresponding rectangular result whenever $ma\le A$.
+\end{theorem}
+\begin{proof}
+Suppose there are $B=2^a+1$ pure stabilizer messages. For each
+first local subgroup $X$ the proof of Lemma~\ref{pivot} applies
+on $a$ sites. Since $r_i\le as$, it gives
+$\E\dim(X\cap G)\le as^2/(q-1)$. A union bound gives one first
+selection with every intersection zero since $B\le s+1$.
+For each Lagrangian let $W$ be the second projection after
+restricting to that selection. The form on $W$ has rank at most
+$as$: lift a basis to the Lagrangian and compute its Gram matrix
+using the first components in $G$ by isotropy.
+
+Put $k_0=\lceil 3\log s\rceil$. Choose for each $W$ its own maximizing
+set $T$ as in Lemma~\ref{test} with $k_0$ replacing $k$. Then
+\[
+ as\ge \rk(W\cap V_T)\ge (s-\delta s-2k_0)|T|,
+\]
+where the rank refers to the form, since restriction loses at most
+twice the codimension. Thus $|T|\le a$ as
+$(A+1)(\delta+2k_0/s)<1$. The projection $B_W$ outside $T$ satisfies
+$\dim(B_W\cap V_S)\le(s-k_0)|S|$ for all outside sets $S$.
+
+We choose the second lines simultaneously so that each $B_W$
+meets their outside sum trivially. Here are details allowing
+arbitrarily many sites. Process one block at a time. For each
+message ignore blocks in its own $T$. Maintain a space $B'$ on
+the remaining outside blocks, initially $B_W$, with the same
+inequalities. On processing block $j$ require its coordinate to
+lie on the chosen line, then drop that coordinate. We will preserve
+the inequalities and make the drop injective. On the other
+remaining blocks call $S$ tight if
+$\dim(B'\cap V_S)=(s-k_0)|S|$. The union $S_*$ of tight sets is
+tight by supermodularity, including the empty set. The projection
+to $j$ of $B'\cap V_{S_*\cup\{j\}}$ has dimension at most $s-k_0$
+by subtraction. Avoid this subspace when choosing the line. This
+ensures injectivity by the empty set and prevents any increase of
+the dimension supported on any tight $S$. On all other sets the
+increase is at most one, permitted by integral slack. The failure
+probability for a given message is at most $2^{s-k_0}2^{1-s}$
+by \eqref{law}. Since $B2^{1-k_0}<1$, a common choice exists
+at each step. At termination injectivity proves the desired avoidance.
+
+At this joint flag every message retains dimension at most $a$,
+since its second projection lies within its own $T$ and the first
+local kernel vanishes. Each output therefore occupies at least
+$2^{-a}$ of the quantum output dimension. Orthogonality contradicts
+$B>2^a$. The Bell code gives the lower bound. Grouping uses preserves
+the stabilizer class and scales the unrestricted separate capacities
+by $m$ by regularization.
+\end{proof}
+
+\section{A necessary condition on arbitrary violating signals}
+
+Let $\rho$ now be any input on $n$ pairs. Choose any complete
+stabilizer basis with Lagrangian $\Lambda$, and label its vectors by
+the characters of $\Lambda$ after fixing an origin. Let $Z$ be
+distributed as its diagonal measurement. For flags $F=(G,H)$ put
+$B=G\oplus H$,
+\[
+       J_F=\Lambda\cap B,\qquad
+       U_F=Z|_{J_F},\qquad V_F=Z|_{\Lambda\cap B^\perp}.
+\]
+Use $\mathsf H$ for classical entropy, conditioned on the flags in
+all averages. Let $\mathcal D_\Lambda$ be basis dephasing, and
+$\mathcal P_F$ pinching by the value of $V_F$. Put
+$C_\Lambda(\rho)=S(\mathcal D_\Lambda\rho)-S(\rho)$.
+
+\begin{theorem}\label{coherence}
+With $d$ the local dimension of the chosen $\Lambda$, every state
+satisfies
+\begin{align*}
+ \Delta(\rho)-nm+\frac{md}{2Ms}
+ &\le C_\Lambda(\rho)-
+     \E_F\left[\mathsf H(U_F)+D(\rho\Vert\mathcal P_F\rho)\right]\\
+ &\le\mathsf H(Z)-\E_F[\mathsf H(U_F)+\mathsf H(V_F)].
+\end{align*}
+In particular, a fixed signal with excess $\xi>0$ requires, in
+\emph{every} stabilizer basis of $j$ copies, coherence at least
+$j\xi+md_j/(2Ms)$, where $d_j$ is the local dimension of that
+basis. This holds even when the basis mixes all $jn$ uses.
+\end{theorem}
+\begin{proof}
+At fixed flags the Pauli projection $E_B$ commutes with basis
+dephasing. All retained Pauli observables commute with the tests
+in $\Lambda\cap B^\perp$, so $E_B\mathcal P_F=E_B$.
+For the dephased input the deficit is
+$\dim J_F-\mathsf H(U_F)$ by uniformity within each retained
+eigenspace. The extra deficit is
+\[
+ D(E_B\mathcal P_F\rho\Vert E_B\mathcal D_\Lambda\rho)
+ \le D(\mathcal P_F\rho\Vert\mathcal D_\Lambda\rho)
+ =C_\Lambda(\rho)-D(\rho\Vert\mathcal P_F\rho).
+\]
+Use Theorem~\ref{main} on the basis vectors. Since the pinched
+entropy is at least $\mathsf H(V_F)$, the second bound follows
+directly. Deficits add on independent repeated inputs, giving the
+claim for $j$ copies.
+\end{proof}
+
+Thus coherent superpositions of at most $2^{md/(2Ms)}$ vectors of
+one such basis satisfy the exact upper bound, even when each vector
+itself has a dense Bell expansion. For example take the computational
+product basis, where $d=nN$. There is no restriction on phases,
+amplitudes, entanglement, or placement of the nonzero entries in a
+support of size at most $2^{nm/4}$. More generally the same conclusion
+holds whenever $C_\Lambda(\rho)\le md/(2Ms)$, allowing full support.
+In particular a witness is excluded if along independent repetitions
+there exist bases with $C_\Lambda(\rho^{\otimes j})=o(j)$.
+
+\section{Why the coordinate argument cannot simply use entropy}
+
+For stabilizer inputs the conditional deficit of a second block
+given a retained first factor is the dimension of the corresponding
+projected stabilizer space on that block. There is a concrete
+obstruction to substituting this conditional deficit for dimension
+in Lemma~\ref{test}, even on a marginal of an allowed pure input.
+
+Take one first and one second block factor of dimension $D=2^{s/2}$,
+and on the two factors put
+\[
+           \omega=\tfrac12|\Phi\rangle\langle\Phi|
+                         +\tfrac12 I/D^2 .
+\]
+These factors exist since the blocks are nondegenerate. The remaining
+first registers have room to purify $\omega$, with the remaining
+second factor fixed pure. Here factors are taken in symplectic bases
+adapted to the chosen individual blocks.
+For a second label subspace $J$ put
+$F(J)=\log D-S(B_J\mid A)$ with the second projection restored
+to dimension $D$ and the first chosen factor as memory.
+Then $F(V_{\rm block})\le s/2$ by convexity, and the one-block
+maximizing set in the entropy version of Lemma~\ref{test} is empty.
+Yet every nonzero $J$ satisfies
+\[
+                      F(J)\ge1-h_2(3/4)>0 .
+\]
+Indeed a matching Bell sign has expectation $1/2$ and is fair at the
+reference state. Measure that sign and apply data processing.
+The predicted outside bound $\epsilon F(V_{\rm block})$ tends to
+zero. The example is itself a mixture of stabilizers on those factors.
+It refutes the local entropy substitution, leaving open a comparison
+that uses the other first selections and the purifying registers
+simultaneously.
+
+\section{Scope}
+A violating signal must lie outside the convex hull of stabilizer
+states and pass the coherence lower bounds in every stabilizer basis. In particular it cannot arise from any stabilizer choice of
+Schmidt support, quotient correspondence and signs. The step using
+a bijective coordinate basis for a subspace has no immediate analogue
+for general quantum states. The unrestricted joint capacity and the general rectangular upper count remain open.
+\begin{thebibliography}{9}
+\bibitem{Sharp} J. Gray and N. Etz, Perfect joint communication within
+a vanishing additive gap of classical capacity, companion manuscript,
+December 2026.
+\bibitem{Edmonds} J. Edmonds, Matroid intersection, Annals of Discrete
+Mathematics 4 (1979), 39--49.
+\end{thebibliography}
+\end{document}

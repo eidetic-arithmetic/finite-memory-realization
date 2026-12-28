@@ -1,0 +1,400 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\hypersetup{pdftitle={Simultaneous entropy bounds for quantum selectors},pdfauthor={Jason Gray and Nick Etz}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathbb F}
+\newcommand{\rk}{\operatorname{rank}}
+
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\rad}{\operatorname{rad}}
+\setlength{\emergencystretch}{2em}
+\title{Simultaneous entropy bounds for quantum selectors}
+\author{Jason Gray and Nick Etz\thanks{Eidetic Arithmetic research programme.
+Research and checking assisted by OpenAI Astra, Codex and Luna.}}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove the repeated-block and pivot inequalities of the stabilizer
+endpoint argument for arbitrary quantum inputs. The first proof
+uses complementary observable algebras of a common purification.
+The second compares information on one selection with entropy
+production on other selections via anticommuting predictors.
+We prove exponential relative entropy contraction for the second marginal and isolate the remaining comparison of mutual informations.
+\end{abstract}
+\section{Setup and duality}
+Use the doubled plane of \cite{Stab}, with $s=2b$, $s^4\le q<2s^4$
+a power of two, $M=2q^2$ and $2N=Ms$.
+The binary Pauli label space $V$ on $N$ qubits is a vector-space
+direct sum of $M$ nondegenerate blocks of dimension $s$. In either
+half the blocks index the affine plane of order $q$, with distinct
+directions for the $s$ coordinates. Between different blocks in
+the half the only nonzero pairing is at the matching coordinate
+of the joining direction, with no pairing for unused directions.
+Assume $\dim\rad V_T\le s\min(|T|,|T^c|)/32$ for every block sum,
+also valid on orthogonal sums of copies. Such forms exist by
+\cite[Sec.~4]{Stab}.
+
+At length $n$ the two input label spaces $A,B$ are copies of $V^n$.
+Write $E_L$ for the projection retaining Pauli coefficients in $L$,
+the uniform twirl by $L^\perp$. The first channel retains one
+uniform block per site and the second retains $H\le B$. Both report
+the settings. In each second block retain the annihilator of the
+dual error graph $(u,\pi(hu))$ with independent uniform multipliers
+in $\F_{2^{s-m}}$ and fixed binary linear surjection onto $m$ bits.
+Use conjugate Paulis on the second side. For pure joint input $\rho$
+put $f(L)=2nN-S(E_L\rho)$ in bits with discarded factors restored
+maximally mixed. Write $f(C,J)=f(C\oplus J)$ for spaces on opposite
+sides, identifying block sets with their spans. Write $g(T)=f(0,V_T)$.
+\begin{lemma}
+The function $f$ is increasing, supermodular, zero at zero and
+$f(L)-f(L^\perp)=\dim L-2nN$. Each dimension costs at most one bit.
+\end{lemma}
+\begin{proof}
+For $J\subset L$ the difference is $D(E_L\rho\Vert E_J\rho)$ by
+trace projection. Apply data processing by $E_K$ to the pair for
+$J\subset J+K$, using $E_KE_J=E_{K\cap J}$. For duality choose
+symplectic coordinates in which $L$ contains the full algebra of
+$u$ qubits and the diagonal algebra of $v$ qubits, with $w$ remaining
+qubits. Its complement exchanges $u,w$ and keeps the diagonal algebra.
+Conditional on each diagonal outcome the other two factors are jointly
+pure, hence have equal entropy. The deficit difference is $u-w$.
+Apply monotonicity to complements for the last assertion.
+\end{proof}
+
+\section{Simultaneous projection bound}
+Partition $A$ into selections $G_i$ by permuting the $M$ blocks at
+each site. For any such partition put
+\[
+ d=f(A)=f(B),\quad x_i=f(G_i),\quad r_i=d-f(G_i^{\perp_A}),
+ \quad R=\sum_i r_i,\quad x=\sum_i x_i.
+\]
+The complement here is internal to $A$. The cost $r_i$ is the
+entropy gained by twirling the first marginal with the selected
+Pauli group. Thus $R\ge d$ by applying these twirls successively:
+each gain can only decrease under preceding commuting twirls
+by data processing, and together they depolarize. Define
+$F_i(J)=f(G_i,J)-x_i$. Duality gives $F_i(B)=ns-r_i+d-x_i$.
+For arbitrary second block sets $T_i$ put
+\[
+ h_i=s|T_i|-F_i(V_{T_i}),\quad u_i=F_i(B)-F_i(V_{T_i}),
+ \qquad y_i=g(T_i).
+\]
+Write $h,u,y$ for the sums. All are nonnegative.
+With $U=\bigcup_iT_i$ put
+\[
+ D=s\sum_i(|T_i|-n),\qquad O=s(\sum_i|T_i|-|U|).
+\]
+\begin{theorem}\label{lift}
+For every pure input and every choice of sets,
+\[
+ 31D\le96h+2d-30R,\qquad D\le4h-\tfrac34R,\qquad
+ u=Md-R-x-D+h .
+\]
+\end{theorem}
+\begin{proof}
+Supermodularity gives
+$f(G_i,T_i)-y_i\le f(G_i,B)-d=ns-r_i$.
+Hence $D\le h+y-R-x$. On adding the spaces $G_i\oplus V_{T_i}$
+in order their intersections with preceding sums lie in $V_{T_i}$.
+Consequently
+\[
+ \sum_i(f(G_i,T_i)-y_i)\le f(A,U)\le d+s|U|,
+ \qquad O\le d+h+y-x.
+\]
+For a second label space $J$ define
+\[
+ p(J)=d-f(J^{\perp_B})=\dim J-[f(A,J)-d].
+\]
+This entropy production is increasing and subadditive under sums
+by duality and supermodularity. Since $f(A,J)-d\ge F_i(J)$, we have
+$p(V_{T_i})\le h_i$. Moreover
+\[
+ f(J)+f(J^{\perp_B})\le d+f(\rad J),
+ \qquad f(J)\le p(J)+\dim\rad J .
+\]
+Thus $g(U)\le h+(O-D)/32$, using the bound on the complement
+of the union. For $S_i=T_i\cap\bigcup_{j<i}T_j$ we have
+$g(S_i)\le h_i+s|S_i|/32$. Supermodularity now gives
+\[
+ y\le g(U)+\sum_i g(S_i)\le 2h+(2O-D)/32 .
+\]
+Substitution gives $30y\le66h+2d-D$ and the claimed bounds.
+Sum the identities for $u_i$ to finish.
+\end{proof}
+
+\section{A relative spin estimate}
+\begin{theorem}\label{pivot}
+For a random partition with uniform independent permutations at the
+sites, for every first marginal $\sigma$,
+\[
+                  \E x\le \frac{4s}{q-1}\E R .
+\]
+The estimate includes arbitrary correlations across sites.
+\end{theorem}
+\begin{proof}
+For one selection let $\omega$ be its density matrix on the selected
+factor. For each of the $ns$ coordinates write $\omega'$ for the
+conjugate flipping that Pauli coordinate. With
+$F(\omega,\omega')=\|\sqrt\omega\sqrt{\omega'}\|_1$ the spin
+inequality of \cite[proof of Proposition 5.3]{Sharp} gives
+\[
+ \log\dim\omega-S(\omega)
+ \le \frac{2}{\ln2}\sum_{\rm coordinates}(1-F(\omega,\omega')).
+\]
+Here $\dim\omega$ refers to the factor dimension. In detail,
+for normalized trace and $L=\sqrt{(\dim\omega)\omega}=\sum c_vW_v$,
+iteration of the Ricard--Xu conditional expectation inequality gives
+$\|L\|_p^2\ge\sum(p-1)^{|v|}|c_v|^2$ for $1<p\le2$, by splitting
+successive even and odd parts. Differentiate at two from the left.
+Each coordinate contributes $(1-\tr\sqrt\omega\sqrt{\omega'})/2$
+to the weighted sum of squared coefficients. Use
+$F^2\le\tr\sqrt\omega\sqrt{\omega'}$ by Schatten H\"older.
+
+Write $T=(\omega+\omega')/2$ and $D_0=(\omega-\omega')/2$.
+Solve $(TK+KT)/2=D_0$ on the support of $T$, extending by zero.
+The Hermitian solution is odd under the flip by uniqueness. Hence
+\[
+ \beta=\tr\omega K=\tr\omega K^2=\tr T K^2,\qquad 1-F\le\beta .
+\]
+Indeed the variational maximum of $2\tr D_0 Z-\tr T Z^2$ over
+Hermitian $Z$ is $\beta$ by completing the square. For any projective
+measurement with probabilities $p_j,q_j$ the diagonal optimization
+gives $\sum_j(p_j-q_j)^2/[2(p_j+q_j)]$, at least
+$1-\sum_j\sqrt{p_jq_j}$. A measurement attaining root fidelity
+exists: for faithful states diagonalize
+$\omega^{-1/2}(\omega^{1/2}\omega'\omega^{1/2})^{1/2}\omega^{-1/2}$,
+which conjugates $\omega$ to $\omega'$. General states follow by
+compactness of bases and continuity, with zero denominators omitted.
+
+Fix a pivot site $j$ and coordinate $z$. At each site choose a random
+half, then a random line with independent uniform ordering, in direction
+$z$ at $j$ and an unused direction elsewhere. Use the same list index
+at all sites. Each of the $q$ alternatives has the correct law.
+Lift its $K_a$ back into the input algebra. Its Pauli expansion has
+only terms having pivot coordinate one. For different alternatives
+all terms therefore anticommute across the two expansions.
+For a fixed alternative $i$ put $L_i=\sum_{a\ne i}K_a$ and
+$B_i=\sum_{a\ne i}\beta_a$. Twirl $\sigma$ by the selected blocks
+of $i$ at sites strictly preceding $j$, obtaining $\tau$.
+They commute with all these other observables. Thus
+\[
+ \tr\tau L_i=\tr\tau L_i^2=B_i.
+\]
+The single pivot Pauli of $i$ conjugates $L_i$ to $-L_i$.
+The entropy gain $c_i$ from twirling the entire next selected block
+on $\tau$ dominates the gain from averaging just this involution.
+Measure $L_i$ on the equiprobable pair of states related by that
+involution. For outcome laws $p,q'$ let $t=(p+q')/2$ and
+$z_k=(p_k-q'_k)/(2t_k)$. The measured information is at least
+$\sum_k t_k z_k^2/(2\ln2)$ by the binary entropy series. For
+eigenvalues $\lambda_k$,
+\[
+ B_i^2=(\sum_k t_k z_k\lambda_k)^2
+ \le B_i\sum_k t_k z_k^2 .
+\]
+Data processing gives $B_i\le2(\ln2)c_i$ including the zero case.
+Sum over $i$ and average the lists. The mean $\beta$ at the pivot
+is at most $2(\ln2)/(q-1)$ times the mean entropy gain at site $j$.
+The latter law is independent of $z$. Summing over coordinates
+and telescoping the successive twirls proves the theorem.
+\end{proof}
+
+\section{The remaining field estimate}
+Write $\lambda=m/s$ and take $s$ large with $m$ fixed.
+The selected field spaces on a block obey
+$\E\dim(H_j\cap L)\le\lambda\dim L$. Indeed for dimension $w$
+between $1$ and $s-1$, Jensen and the survival probability
+$2^{m-s}$ for a nonzero suffix give an upper bound
+$\log(1+2^{w+m-s})$. This convex function lies below $\lambda w$
+at both endpoints for large $s$, since $\log(1+2^{m-1})<m$
+for $m>1$. At $m=1$ use the sharper count at $w=s-1$:
+a hyperplane containing the random line with probability one would
+contain all vectors of suffix one. In fact its probability is at
+most $1/2$, and for the other dimensions use the endpoints $1,s-2$.
+The test passes to direct sums by filtering $L$ along successive
+coordinate prefixes. In each quotient the projected intersection
+lies in the intersection of the projected space and the chosen block.
+Consequently for any increasing supermodular $F$ vanishing at zero,
+\[
+                   \E F(H)\le\lambda F(B).
+\]
+To see this, starting at zero successively extend the current subspace
+by a strict inclusion maximizing the increment in $F$ per added
+dimension. The slopes decrease by comparing a two-step extension.
+By supermodularity the increments of $F$ on intersections of this
+chain with $H$ are bounded by the slopes times the intersection
+dimension increments. Sum by parts and use the dimension test.
+
+For each $i$ put $H_i^-=H\cap V_{T_i}$ and define
+\[
+ a=\sum_i(m|T_i|-\E_H F_i(H_i^-)),\qquad
+ c=\sum_i\E_H[F_i(H)-F_i(H_i^-)] .
+\]
+These are nonnegative. Sampling inside gives $a\ge\lambda h$.
+Outside, supermodularity allows replacing the conditioning space
+$H_i^-$ by $V_{T_i}$, hence $c\le\lambda u$.
+The mean joint deficit satisfies the exact equation
+\[
+ M(\Delta-nm)=\E[x+\lambda D-a+c].
+\]
+Here the last average is over first partitions. The unrestricted
+endpoint requires the right side to be nonpositive on every pure
+input: the local Pauli orbit of any signal has uniform average
+output at every flag and achieves its deficit as Holevo information.
+Conversely deficit bounds Holevo information by entropy subtraction.
+
+\begin{theorem}\label{criterion}
+It suffices for each input to find sets $T_i$, allowed to depend
+on the first partition, with
+\[
+ \E(c-a)\le\lambda\,\E[\tfrac12 R-4h].
+\]
+For a partition of the second blocks into $M$ sets of $n$ blocks
+each it suffices instead that $\E c\le\lambda\,\E h/2$.
+\end{theorem}
+\begin{proof}
+Apply Theorems~\ref{lift} and \ref{pivot}, using
+$4s/(q-1)\le\lambda/8$. In the partition case $D=O=0$ and
+$y\le d$ by supermodularity. Then $d\le h$ by the union production
+bound and $R\le h+y\le2h$. Use $a\ge\lambda h$.
+\end{proof}
+This second criterion is an unrestricted sufficient condition and
+allows a positive outside contribution. It is not automatic for a
+fixed partition: even the optimal Bell correspondence may pair
+different blocks. The estimates $a\ge\lambda h$, $c\le\lambda u$
+alone leave a charge $\lambda Md$ on using Theorem~\ref{lift}.
+The stronger exponentially small outside coefficient from the
+coordinate count for stabilizers fails locally on the half-Bell,
+half-uniform marginal of \cite[Sec.~7]{Stab}. Thus the simultaneous
+projection and pivot estimates hold without restriction, while the
+required aggregate sampling comparison and the unrestricted rectangle
+counts remain open.
+\section{Exponential relative contraction for the second marginal}
+
+The preceding argument did not use the full strength of field
+sampling. We now give a contraction estimate relative to the actual
+input deficit. In particular there is no additive constant per site.
+All norms in this section are Schatten norms for normalized trace.
+On flagged outputs take the direct sum trace weighted by the flag law.
+
+\begin{theorem}\label{hyper}
+Suppose every block sum has radical dimension at most $\alpha s|T|$
+and the probability that a Pauli label of exact block support $T$
+survives is at most $2^{-(s-m)|T|}$. Write
+\[
+ \theta=2^{m-(1-\alpha)s/2}<1,\qquad
+ p=1+\theta,\qquad \eta=\frac{2\theta}{1+\theta}.
+\]
+For $\mathcal Q X=(E_H X)_H$ at any length,
+\[
+ \|\mathcal Q X\|_2\le\|X\|_p,\qquad
+ \E_H D(E_H\sigma\Vert I/D_B)
+ \le\eta D(\sigma\Vert I/D_B)
+\]
+for every input state $\sigma$, with $D_B=2^{nN}$. Both conclusions
+hold on any prescribed subset of blocks, with maximally mixed
+spectators. For the doubled plane one can use $\alpha=1/32$.
+\end{theorem}
+\begin{proof}
+Let $X_T$ be the part of the Pauli expansion with exact support $T$.
+The projection dropping one entire block is a trace conditional
+expectation, even for blocks that fail to commute with one another.
+The projections commute as maps. Iterating the Ricard--Xu
+inequality \cite{RX} on retained parts and remainders gives
+\[
+            \|X\|_p^2\ge\sum_T(p-1)^{|T|}\|X_T\|_p^2 .
+\]
+Enlarge the labels on $T$ by dual partners to the radical. Then
+$X_T$ belongs to a matrix factor of dimension at most
+$2^{(1+\alpha)s|T|/2}$ tensored with a spectator identity.
+Comparison of normalized norms gives
+\[
+ \|X_T\|_2^2\le
+ 2^{(1+\alpha)s|T|(2/p-1)/2}\|X_T\|_p^2 .
+\]
+Orthogonality of the individual retained coefficients and the
+survival bound now give
+\[
+ \|\mathcal Q X\|_2^2
+ \le\sum_T 2^{-(s-m)|T|}\|X_T\|_2^2
+ \le\sum_T\theta^{|T|}\|X_T\|_p^2 .
+\]
+In the field law a nonzero suffix survives with probability
+$2^{-(s-m)}$, a pure nonzero prefix never survives, and blocks are
+independent. The conditions thus persist across all lengths.
+
+Interpolate the norm contraction with the trace-norm contraction
+of the channel. For $0\le t\le1$ the input and output exponents have
+reciprocals $1-t(1-1/p)$ and $1-t/2$, respectively. This is the usual
+finite-dimensional Schatten interpolation theorem, including direct
+sums with fixed trace weights. At $t=0$ the positive matrix
+$X=D_B\sigma$ gives equality. Differentiation of the log norms there
+gives the second claim since the derivative in the exponent at one
+is normalized trace of $X\ln X$ for trace-one densities relative to
+that trace. Zero eigenvalues contribute zero.
+\end{proof}
+
+\begin{theorem}[Cost of information shared by the two outputs]\label{MI}
+Put $I_i(J)=f(G_i,J)-x_i-f(J)$ for second subspaces $J$, the mutual
+information of the corresponding outputs. Then
+\[
+ M(\Delta-nm)
+ \le \E\sum_i\E_H I_i(H)-Mnm+
+             \left(\frac{4s}{q-1}+M\eta\right)\E R .
+\]
+For a partition into $M$ sets of $n$ blocks as in
+Theorem~\ref{criterion}, it suffices to prove
+\[
+ \E\sum_i \E_H [I_i(H)-I_i(H_i^-)]
+                         \le \tfrac12\lambda\,\E h
+\]
+for sufficiently large $s$. This comparison needs to hold for one
+choice of partition per input and first setting partition.
+\end{theorem}
+\begin{proof}
+Use Theorems~\ref{hyper} and \ref{pivot}, $d\le R$, and
+$f(G_i,H)=x_i+f(H)+I_i(H)$. For the second claim,
+$c$ is the indicated sum before averaging the first settings, plus
+at most $M\eta d$ by monotonicity and Theorem~\ref{hyper}.
+Now $d\le h$, $R\le2h$, $D=0$, $a\ge\lambda h$ and
+$8s/(q-1)+M\eta\le\lambda/2$ for large $s$. Substitute in the
+exact equation.
+\end{proof}
+
+\paragraph{An unrestricted consequence for a reference.}
+For a memory $K$ and any state $\omega_{KB}$ let $E_f(K:B)$ denote
+the infimum of the mean entropy of the $K$ marginal over pure
+decompositions. Then
+\[
+ nN-S(Q_{\rm qu}\mid K,H)
+ \le \eta nN+E_f(K:B).
+\]
+Indeed on a pure component of marginal entropy $e$, the joint
+entropy after a flag is the entropy of its complementary channel
+on the second input. Concavity bounds this from below by the
+minimum pure output entropy at that flag. To use the averaged
+bound, refine the second marginal into the same pure states for
+every flag. On each pure state the mean output entropy is at least
+$(1-\eta)nN$. This gives $\eta nN+e$. Average using concavity
+of conditional entropy and take the infimum. Thus a violating signal
+must have average entanglement of formation across the selected
+first factor and the full second input exceeding
+$nm-\eta nN-\E x/M$. This necessary condition cannot be obtained
+by simply keeping $K$ untouched in Theorem~\ref{hyper}: a Bell
+input has conditional deficit $2nN$ before sampling and $nMm$
+afterward, a ratio $m/s$ much larger than $\eta$.
+
+\begin{thebibliography}{9}
+\bibitem{Stab} J. Gray and N. Etz, An exact all-length capacity bound
+for stabilizer signals, companion manuscript, December 2026.
+\bibitem{Sharp} J. Gray and N. Etz, Perfect joint communication within
+a vanishing additive gap of classical capacity, December 2026.
+\bibitem{RX} E. Ricard and Q. Xu, A noncommutative martingale
+convexity inequality, Ann. Probab. 44 (2016), 867--882.
+\end{thebibliography}
+\end{document}

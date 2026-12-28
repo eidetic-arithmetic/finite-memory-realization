@@ -20,3 +20,7 @@ Read the earlier [absolute region and independent selection collection](../absol
 ## Reproduction
 
 [Exact source-blob manifest](SOURCE-BLOBS.tsv) and SHA256SUMS identify every included original and the guide. All five TeX entry points identify both authors; the supplied PDF author entries identify them too. No credit-only modification was necessary. The component TeX inputs and all imports used by the supplied finite checkers are present. [Fresh finite replay](REPLAY.txt) was performed without modifying the source bytes, by compiling the exact Python files in memory and loading the named import modules; all thirteen passed. To reproduce as files, run in each respective directory `python3 -B check_*.py` individually (the shell does not iterate automatically when given the glob as arguments). See source build scripts for the three capacity papers. No fresh LaTeX rebuild, Lean replay or full independent proof reconstruction was performed.
+
+## 28 December 2026 UTC
+
+[Missing meet in Nash selection spectra](missing-meet/README.md): reverse inclusion of Π⁰₂ sets in one fixed zero-report family, with exact ambient meet criterion modulo finite differences and Σ⁰₄-complete recognition. Dated exact-source ledger: [SOURCE-UPDATE-0649.tsv](SOURCE-UPDATE-0649.tsv).

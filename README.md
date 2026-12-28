@@ -116,3 +116,9 @@ The [MIT license](LICENSE) covers the code. The manuscript and PDF use [CC BY 4.
 ## Two-schedule all-length communication and minimal self-complementary helper — 28 December 2026 UTC
 
 - [Updated Sharp Communication](research-drafts/vanishing-classical-capacities-2026-12-26/perfect-joint-communication/README.md): improved size O(b³ log⁴ b), exact simulation of joint channels while removing individual perfect bits, sharp four-input self-complementary helper (eight outputs within the flagged class), explicit hybrid success exponents and constrained coherence gain. New results are written research drafts; [65 source-reported Mathlib axiom checks and fresh finite sector diagnostics](research-drafts/vanishing-classical-capacities-2026-12-26/perfect-joint-communication/SHARP-PROVENANCE.md) do not constitute full theorem certification.
+
+## 28 December 2026 UTC — sharp communication and selection updates
+
+- [Exact all-length stabilizer endpoint and one-logical-qubit extension](research-drafts/vanishing-classical-capacities-2026-12-26/perfect-joint-communication/SHARP-PROVENANCE.md): restricted-class equality, tight Schmidt deficit penalty, sharper unrestricted vanishing-gap construction, and a separate two-logical-qubit obstruction. Unrestricted finite-pair exact equality remains open; earlier collision correction is preserved.
+- [Missing Medvedev meet](research-drafts/binary-capacity-and-nash-spectra-2026-12-27/missing-meet/README.md): fixed reduced Nash selection spectrum fails ambient meet closure; precise modulo-finite criterion.
+- [Full Schatten grid criterion](research-drafts/operator-metrics-and-quantum-memory-2026-12-27/arithmetic/full-grid.md): computable distortion-exponent threshold compared with linear subspaces, with the unrestricted lower problem open.
