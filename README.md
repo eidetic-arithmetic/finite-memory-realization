@@ -104,3 +104,7 @@ The [MIT license](LICENSE) covers the code. The manuscript and PDF use [CC BY 4.
 ## Noncommutative Lp embedding continuation — 27 December 2026 UTC
 
 - [Above-two expected copies, matrix recovery and flow embeddings](research-drafts/noncommutative-lp-embeddings-2026-12-27/README.md): three dated research drafts claiming an injective-target implication without complementability, scalar or matrix-level expected-copy theorems under their stated hypotheses, and a hyperfinite type III flow criterion across finite positive p≠2. Includes exact historical sources, separately credited PDFs/TeX, comparative references and three fresh finite diagnostics. Independent specialist proof review and priority review remain outstanding.
+
+## Communication proof continuation — 28 December 2026 UTC
+
+- [Independent vanishing-capacity reconstruction and exact joint alphabet](research-drafts/vanishing-classical-capacities-2026-12-26/perfect-joint-communication/INDEPENDENT-AUDIT.md): the source audit reconstructs the all-length ordinary-capacity proof and exact decoding; a switched pair achieves exactly `L^min(a,c)` perfectly distinguishable messages across arbitrary use counts with both individual zero-error capacities zero and arbitrarily small ordinary capacities. [Publication provenance](research-drafts/vanishing-classical-capacities-2026-12-26/perfect-joint-communication/AUDIT-PROVENANCE.md) separates the already-replayed partial Lean and written analytic proofs.

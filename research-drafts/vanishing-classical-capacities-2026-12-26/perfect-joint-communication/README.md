@@ -4,6 +4,8 @@
 
 [Read the paper](Perfect-Communication.pdf) · [LaTeX](Perfect-Communication.tex) · [Proof and verification map](VERIFICATION.md) · [Lean entry point](Lean/Audit.lean)
 
+**28 December continuation.** The [independent audit](INDEPENDENT-AUDIT.md) records the checked public and private revisions, the full chain of estimates, the different coding and game models and an [exact alphabet at every length](INDEPENDENT-AUDIT.md#prescribing-an-exact-alphabet) for a switched pair. The 27 December manuscript below remains the historical edition. Work continues on unrestricted joint capacity and the smallest admissible resources. The next test is to isolate the effect of degenerate support forms on the all-length upper bound.
+
 Two channels can have arbitrarily small individual **unassisted classical capacities** while a single use of their product delivers an arbitrarily long message with **exactly zero error**. The sender entangles the two inputs locally. There is no entanglement shared in advance with the receiver.
 
 The construction puts the same word in every check block. The first channel chooses a random affine line. The second supplies a visible prefix from which the receiver can compute and cancel the entire error on the selected check block. The capacity proof has a different task. It must bound every input to arbitrarily many uses, including encodings entangled across uses. The first channel uses incompatible measurements with disjoint side registers. The second uses a bound on the sum of squared Pauli coefficients.
