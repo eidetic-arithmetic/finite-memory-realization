@@ -156,12 +156,12 @@ end Johnson
 /-- First estimate the two single factors. For the second estimate the
 trace is taken in the *one* enlargement of their union, whose size
 uses k+u. The last factor comes from k-u labels in the intersection. -/
-theorem two_bounds {a k u : ℕ} (hu : u ≤ k) {b α G : ℝ} (hα : 0 ≤ α)
-    (single : G ≤ (2:ℝ) ^ (b*a + b*k + α*(a+k)/2))
-    (common : G ^ 2 ≤ (2:ℝ)^(b*a) *
+theorem two_bounds {a k u : ℕ} (hu : u ≤ k) {b α G d : ℝ} (hα : 0 ≤ α)
+    (single : G ≤ (2:ℝ) ^ (d + b*k + α*(a+k)/2))
+    (common : G ^ 2 ≤ (2:ℝ)^d *
        (2:ℝ)^(b*((k:ℝ)+u) + α*(a+(k:ℝ)+u)/2) *
        (2:ℝ)^(2*b*((k:ℝ)-u))) :
-    G ≤ entry a k u b α := by
+    G ≤ entry a k u b α d := by
   have hp : (0:ℝ) < 2 := by norm_num
   unfold entry
   rw [mul_min_of_nonneg _ _ (by positivity), mul_one]
@@ -179,24 +179,24 @@ theorem two_bounds {a k u : ℕ} (hu : u ≤ k) {b α G : ℝ} (hα : 0 ≤ α)
 /-- From the weighted coefficient majorization and two trace estimates to
 the scalar majorant at a fixed block length. -/
 theorem major_from_squares {V : Type} [DecidableEq V] (U : Finset V)
-    (a : ℕ) {b α r X : ℝ} (hα : 0 ≤ α)
+    (a : ℕ) {b α r X d : ℝ} (hα : 0 ≤ α)
     (A : Finset V → E →L[ℂ] E)
     (self : ∀ T ⊆ U, ∀ x y, ⟪A T x, y⟫_ℂ = ⟪x, A T y⟫_ℂ)
     (single : ∀ k, ∀ T ∈ U.powersetCard k, ∀ S ∈ U.powersetCard k,
-      ‖(A T).comp (A S)‖ ≤ (2:ℝ) ^ (b*a + b*k + α*(a+k)/2))
+      ‖(A T).comp (A S)‖ ≤ (2:ℝ) ^ (d + b*k + α*(a+k)/2))
     (common : ∀ k, ∀ T ∈ U.powersetCard k, ∀ S ∈ U.powersetCard k,
-      ‖(A T).comp (A S)‖ ^ 2 ≤ (2:ℝ)^(b*a) *
+      ‖(A T).comp (A S)‖ ^ 2 ≤ (2:ℝ)^d *
         (2:ℝ)^(b*↑(#(T ∪ S)) + α*(a+↑(#(T ∪ S)))/2) * (2:ℝ)^(2*b*↑(#(T ∩ S))))
     (coeff : X ≤ ∑ k ∈ range (#U+1),
       (2:ℝ)^(-(b+r)*k) * ‖∑ T ∈ U.powersetCard k, (A T).comp (A T)‖) :
-    X ≤ major a #U b α r := by
+    X ≤ major a #U b α r d := by
   apply le_trans coeff
   apply sum_le_sum
   intro k _
   have bound : ‖∑ T ∈ U.powersetCard k, (A T).comp (A T)‖ ≤
-      ∑ u ∈ range (k+1), entry a k u b α * k.choose u * (#U-k).choose u := by
+      ∑ u ∈ range (k+1), entry a k u b α d * k.choose u * (#U-k).choose u := by
     refine support_norm U k A (fun _ h => self _ (mem_powersetCard.mp h).1)
-      (fun u => entry a k u b α) (fun u => ?_) ?_
+      (fun u => entry a k u b α d) (fun u => ?_) ?_
     · unfold entry; positivity
     intro T ht S hs
     have et := (mem_powersetCard.mp ht).2
