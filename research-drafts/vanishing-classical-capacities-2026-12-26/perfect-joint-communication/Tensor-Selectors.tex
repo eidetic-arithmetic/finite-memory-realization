@@ -1,0 +1,636 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\hypersetup{pdftitle={Tensor rows and columns for perfect joint communication},pdfauthor={Jason Gray and Nick Etz}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathbb F}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\rad}{\operatorname{rad}}
+\setlength{\emergencystretch}{2em}
+\title{Tensor rows and columns for perfect joint communication}
+\author{Jason Gray and Nick Etz\thanks{Eidetic Arithmetic research programme.
+Research and checking assisted by OpenAI Sol, Astra, Luna and Codex.}}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The affine tensor construction sends a perfect bit. A single choice of
+alternating form makes the one-use Holevo information on stabilizer
+mixtures exponentially small for each factor and exactly one for
+the pair. We prove a gap below one for pure stabilizers with any
+Schmidt deficit. The unrestricted capacity and rectangular converses remain open.
+At every length we prove the exact balanced bound for arbitrary
+logical states entangled across paired-site stabilizer codes with
+at most $d/1000$ logical qubits each. We also give necessary
+rank conditions on any form for the
+unrestricted problem.
+\end{abstract}
+\section{The channels}
+Let $X,Y$ be binary vector spaces of the same sufficiently large
+even dimension $d$, and $V=X\otimes Y$. Fix nonzero linear
+functionals $f,g$ on $X,Y$. Choose a nonsingular alternating
+form $\beta$ on $V$. Identify $V$ by a symplectic basis with
+Pauli labels on $d^2/2$ qubits. The channels independently
+choose uniform $a,b$ with $f(a)=g(b)=1$ and report their
+choices. The first retains the Pauli coefficients on
+$G_a=a\otimes Y$ and the second those on $H_b=X\otimes b$
+in conjugate coordinates. These trace-preserving projections
+are uniform twirls over the respective symplectic complements.
+We use the same notation for rows and columns outside the slices.
+
+For each pair of flags the intersection is precisely the line of
+$a\otimes b$. On a Bell vector the sole surviving nonidentity
+coefficient is therefore the matched pair of those labels.
+A displacement of the first input by the label representing the
+functional $f\otimes g$ reverses its sign at every pair of flags.
+This gives two orthogonal normalized half-rank projections with
+uniform average. Repetition gives $2^{\min(u,v)}$ perfect messages
+on $u,v$ uses. Throughout this paper logarithms are binary.
+
+For any fixed length the ensemble of all Pauli translates of a
+signal attains its mean deficit (log dimension minus output entropy,
+averaged over flags) as Holevo information. The average conditional
+output is uniform by the Pauli twirl. Conversely entropy subtraction
+bounds Holevo information by mean deficit. For a pure stabilizer
+with Lagrangian $\Lambda$, the deficit at a given flag is
+$\dim(\Lambda\cap J)$ for the retained space $J$. Indeed the
+retained commuting tests define a uniform sign projection of
+relative rank $2^{-\dim(\Lambda\cap J)}$. Convexity permits mixtures
+when proving upper bounds.
+
+\section{A uniform restriction on simple tensors}
+\begin{lemma}\label{random}
+One can choose $\beta$ satisfying the following simultaneously.
+Every nonzero row and column has rank at least $d-4\sqrt d$.
+For every subspace $W\le V$ on which the restricted form has rank
+at most $d$, the simple tensors in $W$ span a space of dimension
+at most $6d$. At most one nonzero $x$ satisfies
+$\dim(W\cap G_x)\ge 0.9d$, and likewise for columns.
+\end{lemma}
+\begin{proof}
+Choose a uniform alternating form. Its restriction to any fixed
+$r$-space is uniform. Nullity at least $j$ there has probability
+at most $4\cdot 2^{-\binom j2}$, since there are at most
+$4\cdot 2^{j(r-j)}$ possible $j$-subspaces and vanishing against
+one costs $j(r-j)+\binom j2$ bits. The subspace count follows by
+counting ordered bases and $\prod_{i\ge1}(1-2^{-i})>1/4$.
+The row and column claim follows by a union bound.
+There are at most $2^{12d^2}$ ordered lists of $6d$ independent
+simple tensors. For rank at most $d$ on their span we need nullity
+at least $5d$, so the total failure probability tends to zero.
+
+Two different nonzero rows are in direct sum. Choose a subspace
+of dimension $r=\lceil0.9d\rceil$ in each. Including the choice of
+rows gives at most $16\cdot2^{2d+2r(d-r)}$ possibilities. Rank at
+most $d$ on their sum costs nullity at least $2r-d$, and the
+quadratic exponents are $0.18d^2$ versus $0.32d^2$ up to $O(d)$.
+Apply the same calculation to columns. All these conclusions persist
+simultaneously with nonsingularity, which has probability above
+$2/3$ since the expected number of nonzero kernel vectors is
+$(2^{d^2}-1)2^{1-d^2}<2$ and a nontrivial kernel has at least three.
+\end{proof}
+
+\begin{lemma}\label{color}
+Use Lemma~\ref{random} and let the rank on $W$ be at most $d$.
+Call the exceptional row of the lemma heavy, taking the zero
+space if it does not exist. For uniform $b$ on $Y$ or the affine
+slice, except with probability at most $2^{-d/12}$,
+$W\cap H_b$ is contained in the heavy row. The transpose assertion
+holds as well.
+\end{lemma}
+\begin{proof}
+Otherwise choose, for each offending $b$, one $x_b\otimes b\in W$
+outside the heavy row. Under the conditional uniform distribution
+on these $b$, each $x_b$ has mass at most
+$2^{0.9d}/2^{d-1-d/12}=2^{1-d/60}$. Apply a uniform binary
+linear map $T:X\to\F_2^{10}$. For each target vector the expected
+mass mapped to it is $2^{-10}$. The variance is at most
+$2^{-10}2^{1-d/60}$ by pairwise independence on distinct nonzero
+vectors. Chebyshev and a union bound give one map for which each
+of the ten coordinate vectors receives mass at least $2^{-11}$.
+For each such vector the corresponding $b$ span a space of
+dimension at least $11d/12-12$ by cardinality. The images under
+$T\otimes I$ thus span at least $10(11d/12-12)>6d$ dimensions,
+contradicting Lemma~\ref{random}.
+\end{proof}
+\section{One-use stabilizer bound for the tensor grid}
+\label{sec:grid-stabilizer}
+Use Lemmas~\ref{random} and \ref{color} with $C_0=4$ and
+$\varepsilon=2^{-d/12}$.
+\begin{theorem}\label{thm:grid-one-stabilizer}
+For all sufficiently large $d$, the joint one-use Holevo
+information of ensembles of convex mixtures of stabilizer
+states is exactly one bit. A pure stabilizer signal with
+nontrivial local stabilizer has mean joint output deficit at most
+$0.9$ bits. Each separate one-use output of a stabilizer input
+has mean deficit at most $d\,2^{-d/12}$ bits.
+\end{theorem}
+
+\begin{proof}
+For any pure stabilizer, restriction to a label space leaves a
+deficit equal to the dimension of the retained group. Indeed a
+group of dimension $k$ gives a normalized sign projection of
+rank $2^{D-k}$ on a $D$-qubit system. First let $W\le V$ be
+isotropic. An isotropic subspace of $G_x$ has dimension at most
+\[
+ \frac{d+\dim\rad G_x}{2}\le \frac{d+C_0\sqrt d}{2},
+\]
+by quotienting out the radical and applying the symplectic
+isotropic dimension bound. The same holds in $H_y$. Thus $W$
+has no heavy direction in either orientation for large $d$.
+The color estimates give $W\cap G_a=W\cap H_b=0$ outside
+the corresponding exceptional sets of flags. Each intersection
+has dimension at most $d$, proving the single-side estimate.
+Concavity of entropy extends this estimate to stabilizer mixtures.
+
+For the joint input, let $\Lambda\le V\oplus V$ be its
+Lagrangian and let $A_0,B_0$ be its local subgroups, both of
+dimension $t$. Its full projections are $A_0^\perp,B_0^\perp$:
+isotropy gives the inclusions and the Lagrangian dimension
+gives equality. Define, for each $a$ in the first flag slice,
+\[
+ x_a=\dim(A_0\cap G_a),\qquad r_a=\rank[A_0,G_a],
+ \qquad
+ W_a=\operatorname{proj}_2\bigl(\Lambda\cap(G_a\oplus V)\bigr),
+\]
+where the rank is that of the commutation pairing.
+The first projection of the restricted lift is
+$G_a\cap A_0^\perp$ with kernel $B_0$. Its second projection
+has kernel $A_0\cap G_a$. In particular
+\begin{equation}\label{eq:grid-lift-dims}
+ \begin{gathered}
+ B_0\subset W_a\subset B_0^\perp,\qquad
+ \dim W_a=d-r_a+t-x_a,\\
+ \dim\bigl(\Lambda\cap(G_a\oplus H_b)\bigr)
+   =x_a+\dim(W_a\cap H_b).
+ \end{gathered}
+\end{equation}
+Isotropy of $\Lambda$ makes the pairing on the restricted lift
+equal to the pullback of the pairing from either projection.
+The first image has dimension at most $d$, so the rank on
+$W_a$ is at most $d$.
+
+Call $a$ good if $W_a$ contains a full $G_x$. Such an $x$ is
+unique by the heavy-direction hypothesis. For any $a$, at a
+nonexceptional flag $b$, the dimension of $W_a\cap H_b$ is at
+most one, since $G_x\cap H_b=\langle x\otimes b\rangle$.
+If $a$ is not good but has a heavy direction $x$, this
+one-dimensional hit requires $b$ to belong to the proper
+linear subspace $\{z\in Y:x\otimes z\in W_a\}$.
+A proper linear subspace meets the affine slice $g(b)=1$
+in at most half its points. Indeed a hyperplane containing the
+subspace either has defining functional $g$, giving empty
+intersection, or has one independent equation on the slice.
+If $W_a$ has no heavy direction the nonexceptional intersection
+is zero. Hence, writing $\gamma$ for the fraction of good $a$,
+\[
+ \E_{a,b}\dim\bigl(\Lambda\cap(G_a\oplus H_b)\bigr)
+ \le \frac{1+\gamma}{2}+2d\varepsilon .
+\]
+The second error term includes $\E_a x_a\le d\varepsilon$,
+the separate estimate for the isotropic space $A_0$.
+If the joint mean exceeds $0.9$, then
+$\gamma>0.8-4d\varepsilon\ge0.79$ for large $d$.
+
+For a good $a$ with direction $x$, \eqref{eq:grid-lift-dims}
+and the inclusion $G_x+B_0\subset W_a$ yield
+\[
+ r_a+x_a\le y_x,\qquad y_x=\dim(B_0\cap G_x).
+\]
+Moreover $B_0$ is orthogonal to $G_x$, so $B_0\cap G_x$
+lies in $\rad G_x$, and $y_x\le C_0\sqrt d$. Any set of more
+than half the points in $f(a)=1$ spans $X$, by the hyperplane
+argument above. Choose a basis of good $a$. The associated
+$G_a$ span $V$, so the joint pairing of $A_0$ against those
+spaces has rank $t$. Summing the ranks gives
+$t\le C_0d^{3/2}$.
+
+For a fixed direction $x$, take $k$ linearly independent good
+$a$ with this direction. The lift $\Lambda\cap(G_a\oplus G_x)$
+surjects under the second projection onto $G_x$, with kernel
+$A_0\cap G_a$. Under the first projection its kernel is
+$B_0\cap G_x$. Thus its first image has dimension
+$d+x_a-y_x\ge d-C_0\sqrt d$. These first images are in direct sum
+because the $a$ are independent. All the lifts lie in
+$\Lambda\cap(V\oplus G_x)$, of dimension at most $d+t$ by
+projecting onto $G_x$. Hence
+\[
+ k(d-C_0\sqrt d)\le d+t .
+\]
+The span of all good $a$ with a fixed direction has dimension
+$O(\sqrt d)$, so their multiplicity is at most $2^{O(\sqrt d)}$.
+The color estimate in the opposite orientation, applied to the
+isotropic space $B_0$ and uniform $x$, gives at most
+$\varepsilon 2^d$ directions with $y_x>0$. It follows that
+the fraction of first flags that are good with $y_x>0$ is at
+most $2^{1+O(\sqrt d)}\varepsilon=o(1)$. Thus a fraction
+strictly greater than one half of all first flags have $r_a=0$.
+They span $X$, so their $G_a$ span $V$ and the nonsingularity
+of $\beta$ forces $A_0=0$. This proves that every signal with
+$t>0$ has joint mean at most $0.9$.
+
+If $t=0$, then $x_a=r_a=0$ and $\dim W_a=d$ for all $a$.
+There exists a basis of $Y$ all of whose vectors satisfy
+$g(b)=1$: start with $b_1$ in the slice and add $b_1$ to
+each element of a basis of $\ker g$. Apply a uniform invertible
+linear transformation preserving $g$ to such a basis.
+This group acts transitively on the slice, so each resulting
+basis vector is a uniform second flag. For any such basis
+$(b_j)_{j=1}^d$, the spaces $H_{b_j}$ are in direct sum,
+and $\sum_j\dim(W_a\cap H_{b_j})\le d$. Averaging yields
+$\E_b\dim(W_a\cap H_b)\le1$. Together with
+\eqref{eq:grid-lift-dims} this is the joint bound for $t=0$.
+
+For achievability take a Bell stabilizer with label space
+$\{(v,v):v\in V\}$ in the conjugate Pauli representation on
+the second copy. The joint retained group is the line on
+$a\otimes b$ at every pair of flags. Translate the first
+input by a Pauli whose commutation functional is $f\otimes g$,
+which exists by nonsingularity. This flips the retained sign
+at every flag, since $(f\otimes g)(a\otimes b)=1$.
+The two stabilizers therefore have orthogonal outputs for
+every flag and achieve one bit. For the converse the joint
+mean deficit bounds the Holevo information because the flags
+are independent of the signal and the output entropy at
+each flag is bounded by the logarithm of the restored
+output dimension. Concavity of entropy again extends the
+deficit bound to convex mixtures of pure stabilizer states.
+\end{proof}
+
+\section{Two uses of the same factor}
+\begin{theorem}
+The same choice of form can make the two-use Holevo information
+of either factor at most $4d\,2^{-d/12}$ on stabilizer mixtures,
+allowing entanglement between uses.
+\end{theorem}
+\begin{proof}
+We impose one further property on the random form. For four
+independent $a_i\in X$ and four independent $b_i\in Y$, there
+cannot be four isomorphisms from $r=\lfloor0.74d\rfloor$ dimensional
+subspaces of $G_{a_i}$ to subspaces of $H_{b_i}$ whose direct sum
+preserves all pairings and whose total source and target are
+disjoint. In fact, the choices of vectors cost at most $8d$ bits.
+For each map choose its source and its images on a fixed basis
+there, at cost at most $2+r(d-r)+rd$ bits. Since the total spaces
+are disjoint, equality of their two restricted forms has probability
+$2^{-\binom{4r}2}$. The exponent of the union bound divided by
+$d^2$ tends to $4(0.74)(2-0.74)-8(0.74)^2<0$. We can also
+impose the transpose condition.
+
+Consider two uses of the first channel with notation as in
+\eqref{eq:grid-lift-dims}. Now the second flag retains a row.
+Call $a$ rich if $W_a$ contains a subspace of some column $H_b$
+of dimension at least $0.9d$. Write $C_a$ for such a subspace,
+with its column uniquely determined. It has restricted rank at
+least $0.8d-4\sqrt d$ by deleting at most $0.1d$ dimensions.
+Also
+\[
+ r_a+x_a\le d-\dim C_a+\dim(B_0\cap C_a).
+\]
+Here $B_0\cap C_a$ lies in the radical of $C_a$ and has dimension
+at most $0.1d+4\sqrt d$, since
+$\dim\rad C_a\le d-\dim C_a+\dim\rad H_b$.
+Thus $r_a\le0.2d+4\sqrt d$.
+
+Suppose the rich flags have fraction greater than $2^{-d/12}$.
+They span at least $11d/12-1$ dimensions. Complete an independent
+set of rich flags to a basis, charging at most $d$ for each
+added rank. This gives $t\le0.3d^2$ for large $d$.
+For a fixed column, $j$ independent rich flags using that column
+have first lift images in direct sum of dimensions at least
+$0.8d-4\sqrt d$ each, by subtracting the second local kernel.
+All lifts have second image inside the same column. Hence
+$j(0.8d-4\sqrt d)\le d+t$, so their entire flag set has size at
+most $2^{0.4d}$ for large $d$.
+
+We can therefore choose four rich flags independent on the first
+side and with independent column directions on the second.
+At each step exclude both previously spanned sets, losing at most
+$8+8\cdot2^{0.4d}$ flags. On each $C_a$ take a complement of
+$B_0\cap C_a$ and choose a linear section lifting it into $\Lambda$
+with first coordinates in $G_a$. The first projection of this
+section is injective by the choice of complement. The resulting
+four maps from first images to second images together preserve
+all pairings by isotropy. The sum of the four ambient rows and
+the sum of the four ambient columns intersect in dimension $16$,
+since the intersection is the tensor product of the two direction
+spans. In each first image take a subspace avoiding this intersection
+by intersecting with a common complement of it in the row sum.
+This loses at most $16$ dimensions per image, leaving at least
+$0.8d-4\sqrt d-16\ge r$. Restrict each to $r$ dimensions, in
+contradiction to the extra property.
+
+Thus rich flags have probability at most $\varepsilon$. Outside
+them Lemma~\ref{color} gives mean second intersection dimension
+at most $d\varepsilon$. Including the rich flags and the local
+kernel $x_a$ costs at most another $2d\varepsilon$. The argument
+with the two orientations reversed gives the other channel.
+\end{proof}
+
+\section{Rigidity and exceptional flags}
+The random choice in Lemma~\ref{random} can impose its two
+subspace conclusions for restricted rank at most $1.01d$.
+Indeed the two negative quadratic terms in the union bounds
+become $(4.99)^2d^2/2$ and $(0.79)^2d^2/2$ up to $O(d)$,
+still larger than $12d^2$ and $0.18d^2$. Lemma~\ref{color}
+then holds with this larger rank threshold, since its proof
+uses only those two conclusions.
+
+Write $J=G_a\oplus H_b$ and let $L$ be the stabilizer tests
+of a code on one paired site with $h=d^2-\dim L\le d/1000$
+logical qubits. We claim
+\begin{equation}\label{eq:bad}
+ \Pr\{\dim(L^\perp\cap J)>1\}\le\delta,\qquad
+ \delta=2^{-d/13}.
+\end{equation}
+Indeed the form on $L^\perp$ has rank $2h$. Its first-only
+subspace has rank at most $2h$, so meets a random row trivially
+outside probability $\varepsilon$ by Lemma~\ref{color} in
+the opposite orientation. It cannot have a heavy column, since
+restriction to a subspace of codimension at most $0.1d$ of a
+column leaves rank at least $0.8d-4\sqrt d$. At fixed $a$ take
+the second image of $L^\perp\cap(G_a\oplus V)$. It has rank
+at most $2h+d$, since the pullback of the second form is the
+sum of the total and first forms. Lemma~\ref{color} bounds its
+intersection with a random column by one dimension outside
+probability $\varepsilon$. Add the first-only kernel and use
+$2\varepsilon\le\delta$.
+
+\begin{lemma}\label{dense}
+If a Lagrangian $\Lambda\le V\oplus V$ meets $J$ nontrivially
+with probability above $0.99$, then it meets every $J$ in a line.
+Any nonzero character difference on $\Lambda$ is nontrivial on
+the sampled line with probability at least $1/4$.
+\end{lemma}
+\begin{proof}
+The mean intersection dimension exceeds $0.99$, so by
+Theorem~\ref{thm:grid-one-stabilizer} the Lagrangian is the graph
+of an isometry $F:V\to V$. The estimate with $\gamma$ in that proof
+shows that for more than $0.97$ of the first flags $F(G_a)$ is a
+full row. For each fixed $y$, view $F(a\otimes y)$ as a matrix.
+Its two-by-two minors are polynomials of degree at most two in
+the affine coordinates of $a$. They vanish for those flags and
+therefore vanish everywhere on the slice. Indeed a nonzero
+multilinear binary polynomial of degree at most two is nonzero
+on at least a quarter of its arguments, by fixing the variables
+outside a highest-degree monomial and varying its variables.
+Reduce squares before applying this observation.
+
+A stronger version forces the same first direction for all $y$.
+For each pair of basis vectors $y,y'$ concatenate the two matrices
+horizontally. Each two-by-two minor still vanishes at all the
+specified flags and hence on the full slice. Therefore every
+$F(G_a)$ on the slice is a row. On a basis $a_1,\ldots,a_d$
+from the slice we have $F(a_i\otimes y)=x_i\otimes B_i y$
+with each $B_i$ invertible and the $x_i$ independent since $F$
+is invertible. Every sum of three distinct basis vectors belongs
+to the slice. For every nonzero $y$ the three corresponding
+$B_i y$ must thus coincide, by rank one and independence of
+the $x_i$. Hence $F=A\otimes B$ with $A,B$ invertible.
+The first component of the intersection line is
+$a\otimes B^{-1}b$. These span $V$ since both affine slices
+span their spaces. A nonzero character difference thus evaluates
+as a nonzero binary polynomial of degree at most two in the
+two independent affine arguments, giving the assertion.
+\end{proof}
+
+\section{All-length bound on products of paired codes}
+\label{sec:grid-coded-tensor}
+
+Fix the form used in Lemma~\ref{dense} and
+\eqref{eq:bad}. Let $L_i$ be a stabilizer test space on site $i$,
+where one site consists of the two paired channel inputs. Each site
+code has at most $d/1000$ logical qubits, and each test has a fixed
+sign. We allow an arbitrary mixed state supported on the product of
+the code spaces, including entanglement among the logical inputs.
+Flags are independent at all sites. Write $J_i=G_{a_i}\oplus H_{b_i}$
+for the retained space at a flag. Call that flag good for site $i$
+if $\dim(L_i^\perp\cap J_i)\le1$, and bad otherwise. By
+\eqref{eq:bad} its bad probability is at most $\delta=2^{-d/13}$.
+
+\begin{theorem}\label{thm:grid-coded-tensor}
+For sufficiently large $d$, every such state at every length $n$
+has mean joint deficit at most $n$ bits. The largest Holevo
+information among ensembles of convex mixtures of these signals
+is $n$, and the largest balanced perfect count is $2^n$.
+\end{theorem}
+
+\paragraph{Two types of site codes.}
+Call a site type I if there is a Lagrangian $\Lambda_i$ containing
+$L_i$ with $\dim(\Lambda_i\cap J_i)=1$ for every flag, such that a
+uniform flag detects any two distinct characters of $\Lambda_i$
+with probability at least $1/4$. Detection means their restrictions
+to $\Lambda_i\cap J_i$ differ. Fix one such $\Lambda_i$ on each
+type I site. Call the remaining sites type II. By Lemma~\ref{dense},
+each Lagrangian containing the test space of a type II site has
+nonzero intersection with the retained space on at most $0.99$
+of its flags.
+
+Any coefficient outside $L_i^\perp$ vanishes on a coded state.
+On a good flag the output thus carries either a single binary
+Pauli outcome or a constant. More precisely, if the intersection
+is a line generated by a Hermitian Pauli $P$, the output records
+the sign of $P$ into two orthogonal normalized half-rank
+projections. In the presence of other sites it is the same
+measurement followed by preparing the corresponding projection.
+Its one-site deficit is
+$1-H_2((1+z)/2)$, where $z=\tr(P\rho_i)$ for the one-site state
+$\rho_i$. If the intersection is zero, the output is maximally
+mixed and independent of the other sites. We regard the outcome
+as constant in that case, with deficit zero.
+
+For a fixed one-site state on a type II code consider the nonzero
+labels in $L_i^\perp$ whose squared Pauli expectation exceeds
+$1/2$. They commute pairwise. Indeed for anticommuting Hermitian
+Paulis $P,Q$ the operator $uP+vQ$ has norm $\sqrt{u^2+v^2}$,
+which bounds $\tr(P\rho_i)^2+\tr(Q\rho_i)^2$ by $1$.
+They commute with $L_i$ by their membership in $L_i^\perp$,
+so their span together with $L_i$ extends to a Lagrangian.
+The good flags having one of these labels as generator have
+probability at most $0.99$. At every other good flag the deficit
+is at most $1/2$. To see this for a line, use
+\[
+ 1-H_2((1+z)/2)
+ =\frac{1}{\ln 2}\sum_{r\ge1}\frac{z^{2r}}{2r(2r-1)}
+ \le z^2 .
+\]
+The positive coefficients sum to one by evaluation at $z=1$.
+The average of the deficit times the indicator of a good flag
+is therefore at most $0.99+0.01/2\le0.999$, uniformly in the
+one-site state.
+
+\paragraph{Entropy recorded at type I sites.}
+Consider any coded state $\tau$ on $n_{\mathrm I}$ type I sites.
+Let $Z_i$ be its label in the stabilizer basis of $\Lambda_i$
+and write $Z=(Z_i)_i$ for the joint basis outcomes. There are at
+most $2^{d^2}$ possible labels on one paired site. For the
+dephased state, each type I flag, including a bad flag, reads
+one binary function of $Z_i$: its character value on the unique
+line $\Lambda_i\cap J_i$. Denote the flag by $F_i$ and the bit
+by $B_i(F_i)$, with any fixed convention for the Pauli sign.
+
+Set $r=8d^2$. For a single site, $r$ independent flags
+distinguish all its labels with probability at least $1/2$:
+each distinct pair is missed with probability at most $(3/4)^r$,
+and $2^{2d^2}(3/4)^r\le1/2$. Conditional on the $r$ flags,
+these bits are an injective encoding on the success event. For
+any distribution of the label, the conditional entropy of the
+$r$ bits, averaged over their flags, is at least half the label
+entropy. Entropy subadditivity, independence of the flags from
+the label and equality in law of each flag-bit pair then give
+\[
+ H(B_i(F_i)\mid F_i)\ge \frac{1}{2r}H(Z_i).
+\]
+The estimate holds for every conditional distribution of the
+label given earlier labels. With $F=(F_i)_i$ and $B=(B_i(F_i))_i$,
+the chain rule and conditioning give
+\[
+ H(B\mid F)
+ \ge\sum_i H(B_i(F_i)\mid Z_{<i},F)
+ \ge\frac{1}{2r}\sum_i H(Z_i\mid Z_{<i})
+ =\frac{1}{2r}H(Z).
+\]
+The first inequality uses that $B_{<i}$ is a function of $Z_{<i}$
+and $F$. For the dephased state the surviving Pauli expansion
+lies on the direct sum of the retained lines. At each flag the
+joint output is a mixture of the normalized sign projections
+indexed by $B$. They are orthogonal and all have the same rank,
+a fraction $2^{-n_{\mathrm I}}$ of the restored output
+dimension. Its mean deficit is therefore
+$n_{\mathrm I}-H(B\mid F)$.
+
+\paragraph{Coherence at type I sites.}
+Let $\mathcal D$ dephase all type I sites in their chosen
+stabilizer bases. For each flag string let $K$ be the good type I
+sites, and let $\mathcal D_K$ dephase only $K$. Write $J$ for the
+total retained space at that flag. Both kinds of dephasing
+commute with $E_J$ since they are Pauli projections. Also
+$E_J\mathcal D_K\tau=E_J\tau$: on a good site the retained labels
+with possibly nonzero coefficients lie in $\Lambda_i$, so the
+partial dephasing leaves every surviving coefficient unchanged.
+The excess deficit over the dephased signal at that flag equals
+\[
+ D(E_J\tau\Vert E_J\mathcal D\tau)
+ \le D(\mathcal D_K\tau\Vert\mathcal D\tau)
+ =S(\mathcal D\tau)-S(\mathcal D_K\tau)
+ \le H(Z_{K^c}\mid Z_K).
+\]
+Here the first equality between excess deficit and relative
+entropy uses dephasing of the output, the inequality is data
+processing, and the last step uses
+$S(\mathcal D_K\tau)\ge H(Z_K)$ from its classical block
+decomposition. Fix the site order used above. For any $K$,
+the chain rule and conditioning show
+\[
+ H(Z_{K^c}\mid Z_K)\le\sum_{i\in K^c}H(Z_i\mid Z_{<i}).
+\]
+Indeed conditioning on $Z_K$ and the earlier labels in $K^c$
+includes all earlier labels. Averaging over flags thus bounds
+the coherence cost by $\delta H(Z)$. The mean type I deficit
+on any coded state satisfies
+\[
+  \Delta_{\mathrm I}(\tau)
+   \le n_{\mathrm I}-\bigl(1/(2r)-\delta\bigr)H(Z)
+   \le n_{\mathrm I}
+\]
+for large $d$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:grid-coded-tensor}]
+At any fixed flag string, initially omit the bad type II output
+registers, replacing them by maximally mixed registers. Order the
+good type II outputs first, in a fixed site order. Their entropy
+chain rule charges the deficit of each binary outcome conditioned
+on the earlier outcomes, with its maximally mixed spectators
+restored. Conditional on the earlier flags and outcomes, the
+input on the next site is a one-site coded state and its flag is
+still independent. Later flags do not affect those outcome
+probabilities, since all later measurements are local
+trace-preserving operations when outcomes are ignored.
+Consequently the expected sum of the good type II deficits is
+at most $0.999 n_{\mathrm{II}}$. Conditional on these classical
+outcomes and the type II flags, the type I sites are in a coded
+state independent of their own flags. The type I bound just
+proved charges at most $n_{\mathrm I}$. The sum of the two
+charges is the mean joint deficit with the bad type II outputs
+omitted, by the entropy formula for classical blocks with
+conditional quantum states.
+
+Restoring a bad type II output adds at most $2d$ bits to this
+deficit even given all the other outputs. In fact adding $t$
+retained Pauli dimensions increases deficit by at most $t$:
+for retained spaces $U\subseteq U'$ with dimension difference
+$t$, $E_U$ on the output of $E_{U'}$ averages over $2^t$
+Pauli conjugations representing $U^\perp/(U')^\perp$.
+Such a mixture increases entropy by at most $t$ bits.
+The dimension of $J_i$ on each omitted site is $2d$.
+The full deficit is therefore at most
+\[
+ n_{\mathrm I}+(0.999+2d\delta)n_{\mathrm{II}}\le n
+\]
+for large $d$. Convexity extends the upper bound to mixtures
+across the codes, and entropy subtraction gives the Holevo
+bound. Equiprobable perfectly distinguishable outputs have
+Holevo information equal to the logarithm of their count.
+The product Bell displacement code uses only stabilizer signals
+and attains both claims.
+\end{proof}
+
+\section{Unrestricted tests}
+For every pure maximally entangled input at every balanced length
+the joint deficit is at most $n$. Indeed at fixed second settings
+partition the first space into $d$ selections by a uniform affine
+basis at each site as in the proof of
+Theorem~\ref{thm:grid-one-stabilizer}. The sum of the projected
+deficits is at most the deficit with the first side untouched.
+This follows by supermodularity of Pauli deficit, since all
+intersections have only the second space in common, whose
+marginal deficit vanishes. For nested spaces the increment is
+relative entropy between the two projections, and applying
+another commuting projection gives supermodularity by data
+processing. The second twirl has $2^{nd^2-nd}$ equiprobable
+errors. Acting on a maximally entangled vector they are orthogonal
+by Pauli orthogonality, so the untouched-first deficit is $nd$.
+Divide by $d$ and average. Bell words attain equality.
+
+For an arbitrary form the rank on \emph{each} $H_y$, $y\ne0$,
+also gives a lower bound on the unrestricted first capacity.
+If this rank is $2u$, choose a maximal isotropic subspace of
+$H_y$ containing some $a\otimes y$ with $f(a)=1$. It has dimension
+$d-u$ by symplectic reduction. Assign its commuting signs in two
+ways differing by the character $x\otimes y\mapsto(-1)^{f(x)}$.
+The first flag lies in the corresponding direction subspace with
+probability $2^{-u}$, and then reads the bit perfectly. Thus
+$C(P)\ge2^{-u}$, with the analogous row bound for $C(Q)$.
+
+In particular the tensor rank of $\beta$ as an element of
+$(X^*\otimes X^*)\otimes(Y^*\otimes Y^*)$ must be at least $d$
+to avoid an individual perfect bit. Here are details in characteristic
+two. Let $r$ be this rank. The two minimal factor spaces of bilinear
+forms are invariant under transpose by symmetry of $\beta$.
+On the first space choose a basis of swapped pairs and fixed
+vectors for transpose. Indeed take a basis of the image of
+$1+\mathrm{transpose}$, lift its vectors and pair each lift
+with its transpose, then complete using fixed vectors.
+By invariance the corresponding second factors are swapped
+or fixed in precisely the same way. Thus
+\[
+ \beta=\sum_{i=1}^t(A_i\otimes B_i+A_i^T\otimes B_i^T)
+      +\sum_{j=1}^{r-2t}S_j\otimes T_j
+\]
+with symmetric $S_j,T_j$. The equations $B_i(y,y)=0$ and
+$T_j(y,y)=0$ have total degree at most $r$, since the latter
+are linear over the binary field. If $r<d$ the number of common
+zeros is even: sum the product of one plus each polynomial over
+the binary cube modulo two. Each monomial misses a variable.
+Thus a nonzero $y$ solves all equations and $H_y$ is isotropic.
+
+These estimates leave open the regularized capacities on arbitrary
+quantum inputs. In particular a two-use estimate does not bound
+a supremum over lengths. Even within stabilizers, projecting a
+multisite isotropic space to one site may produce a space of full
+rank, beyond the hypothesis of Lemma~\ref{color}.
+\end{document}

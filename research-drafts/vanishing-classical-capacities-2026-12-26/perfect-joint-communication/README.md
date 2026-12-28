@@ -1,5 +1,7 @@
 # Perfect joint communication with vanishing classical capacities
 
+**28 December 10:49 UTC:** [Tensor rows and columns](TENSOR-SELECTORS-PROVENANCE.md) — exact paired-code bound and restricted stabilizer estimates; unrestricted endpoint still open.
+
 **Jason Gray and Nick Etz · Eidetic Arithmetic research programme · 28 December 2026**
 
 [All-length paper](Sharp-Communication.pdf) · [LaTeX](Sharp-Communication.tex) · [Verification](VERIFICATION-SHARP.md) · [Independent audit and literature](INDEPENDENT-AUDIT.md) · [Historical consolidation](Perfect-Communication.pdf)

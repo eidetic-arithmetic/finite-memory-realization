@@ -1,0 +1,779 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,allcolors=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ph}{\varphi}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\fl}{\operatorname{fl}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\one}{\mathbf 1}
+\setlength{\emergencystretch}{2em}
+\title{Two convex regions on a common Bell section}
+\author{Jason Gray mathematics programme}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+One symmetric binary Bell experiment has a vector of rational scores
+and a nonnegative rational cost. In the tensor and commuting models,
+the zero-cost payoff regions are respectively any prescribed lower
+and upper compact convex sets in a box, with a computably enumerable
+dense rational set for the lower set and negative information for the
+upper set. The construction works for all signed supporting directions
+at once, with a common linear bound on the excess from nonzero cost.
+The number of questions and coefficient norms are polynomial in the
+length of a literal input to fixed enumeration routines.
+\end{abstract}
+
+\section{The two regions}
+
+Write $\mathcal C_*$ for the closure of finite tensor correlation
+tables and $\mathcal C_{\rm co}$ for commuting tables. Both refer to
+the same finite question sets when used together. A table is synchronous
+if equal questions give equal answers with probability one. For a nonempty
+compact $A\subset\RR^d$ let $h_A(\theta)=\max_{x\in A}\theta\cdot x$.
+
+\begin{theorem}\label{thm:main}
+Fix $d\ge1$ and two enumeration routines that take a binary literal
+$z$ of length $h$. On the literals under consideration the first
+lists a dense set of rational points of a compact convex set $E_z$,
+and the second enumerates a relatively open complement of a nonempty
+compact convex set $F_z$ in $[0,1]^d$ by rational open boxes. Assume
+$E_z\subseteq F_z$ and allow $E_z=\varnothing$.
+
+There are rational symmetric Bell functionals $R=(R_1,\ldots,R_d)$
+and $Z$ on one common two-output scenario, with a polynomial bound
+in $h+1$ on the question count and on the sums of absolute coefficients.
+In both models $Z\ge0$. For every $\|\theta\|_1=1$,
+\[
+ \theta\cdot R\le h_{E_z}(\theta)+Z\quad\text{on }\mathcal C_*,
+ \qquad
+ \theta\cdot R\le h_{F_z}(\theta)+Z\quad\text{on }\mathcal C_{\rm co},
+\]
+where the first inequality is omitted when $E_z$ is empty. The images
+of the zero sets of $Z$ under $R$ are $E_z$ and $F_z$ respectively.
+For every point in either image there is a single synchronous table
+in the respective model giving its entire vector and $Z=0$.
+If $E_z=\varnothing$, $Z$ is bounded below by a positive number on
+$\mathcal C_*$. The rational functionals can be chosen uniformly from
+$z$ for the fixed routines and $d$.
+\end{theorem}
+
+Fix a literal and suppress the subscript $z$ on the sets. Put
+$q=d+1$, $\gamma=1/(4d)$ and define the lift $J$ by
+\[
+ J(x)_i=\tfrac14+\gamma x_i\quad(1\le i\le d),\qquad
+ J(x)_q=\tfrac34-\gamma\sum_{i=1}^d x_i.
+\]
+It takes values in the open unit cube and has constant coordinate sum
+$c=(d+3)/4$. Use $a=2^B$ with $B$ fixed sufficiently large, write
+$m=4$ for the number of cross-level links, and let $\lambda=m/a$.
+A length $n+1$ prefix has $q$ base-$a$ digit tracks. It is represented
+by $qB$ bit tracks with positions $j=0,\ldots,n$, and denotes the
+vector
+\[
+       x_n=\sum_{j=0}^n a^{-j-1}d_j,\qquad
+       d_j\in\{0,\ldots,a-1\}^q.
+\]
+All comparisons of vectors below are coordinatewise. The two c.e.
+tests are
+\begin{align*}
+ A&:\quad x_n<J(v)\ \text{strictly in every coordinate for some }v\in E,\\
+ D&:\quad x_n\not\le J(v)\ \text{for every }v\in F.
+\end{align*}
+For $A$, search the rational enumeration, which suffices by strictness
+and density. For $D$, form the rational compact polytope
+$\{v\in[0,1]^d:J(v)\ge x_n\}$ and search for a finite cover by the
+enumerated complementary boxes. Coverage of this compact polytope
+by a specified finite family is decidable by rational linear
+inequalities, including the empty polytope. The tests are disjoint
+since $E\subseteq F$. Use a self-delimiting pair of the literal and
+prefix bits as input. Concatenate the binary digits by decreasing
+significance, writing the $q$ bits of that significance in track
+order before moving to the next significance. Equivalently the
+order of array indices is position $j$, then bit $b$ within the digit
+from most significant to least significant, then track $i$. The
+tests split the payload into $q$ binary fractions by stride $q$,
+so their routines are fixed independently of $B$.
+Over all literals, dovetail the two semidecisions
+and accept only the first success, with a fixed tie convention. This
+ensures globally disjoint tests without any decision about validity
+of the metadata. It changes neither test on the promised literals.
+
+Apply the three-case test of \cite[Theorem~1.1, p.~1]{Three} to this
+fixed pair of c.e. sets. After specializing the literal and header
+bits, a single list at level $n$ has $qB(n+1)$ variable input bits.
+The list size, generation time and inverse gap are bounded by one
+fixed polynomial in $h+qB(n+1)+1$. The equation templates have bounded
+length. The positive specializations in matrices are $A$ and in
+arbitrary tracial algebras are the complement of $D$. Every negative
+specialization has the indicated inverse polynomial gap, including
+when projections are relaxed to positive contractions with their
+idempotence defects counted.
+
+\section{One weighted verifier and its links}
+
+We specify the prefix apparatus used below so that its simultaneous
+inputs and quantitative assumptions are explicit. The ambient algebra
+is a matrix algebra or a finite von Neumann algebra with a faithful
+normal tracial state $\tau$. Write
+$\ph(X)=\tau(S^2X)$ and $\|X\|_\ph=\|XS\|_2$, where $S\ge0$ is
+bounded and $\tau(S^2)=1$. All polynomial defects, their adjoints and
+commutators of the named generators with $S$ are bounded in their
+respective norms by $\delta$. Let $O_{h,n}(u)$ denote a bound
+$p(h+1)2^{C n}u$. The polynomial and $C$ may grow through a fixed
+number of estimates, with $C$ independent of $B$ and the literal.
+The notation $X\simeq_n Y$ means an $O_{h,n}(\delta)$ error in
+$\|\cdot\|_\ph$ for bounded variables that commute with $S$ up to
+this precision. Products are compared by telescoping. In particular,
+for projections $P,Q$,
+\begin{equation}\label{eq:proj}
+   P\simeq_n Q\quad\Longrightarrow\quad
+   |\ph(P)-\ph(Q)|=O_{h,n}(\delta^2).
+\end{equation}
+Indeed in the two blocks of $P$ the absolute diagonal difference
+sums to $(P-Q)^2$ in expectation. The off-diagonal expectations cost
+at most the product of the weighted off-diagonal norm with
+$\|[S,P]\|_2$, plus a quadratic commutator error, by cyclically
+moving $P$ past $S$. This is the projection estimate of
+\cite[Lemma~2.1]{One}.
+
+\paragraph{Clock, addresses, array.}
+Use the level and address equations of
+\cite[Section~3, Lemmas~3.1--3.3]{Left}. In a two-piece partition
+$A_j$, $j=1,2$, let $W_j=V_jA_j$ for unitaries $V_j$. Install positive
+contractions $R_{\rm clk},M,K$ by the initial range-complement rule
+$(X-X_0I)(I-W_jW_j^*)=0$ and the transition rules $XW_j=W_j L_X$,
+where
+\[
+ L_{R_{\rm clk}}=R_{\rm clk}/2,
+ \quad L_M=(M+R_{\rm clk}/T_0)/2,
+ \quad L_K=\lambda K.
+\]
+The initial scalars are $(1,1/T_0,1)$. Put $r=R_{\rm clk}/T_0$.
+The intended scalars at level $n$ are $2^{-n},(n+1)/T,\lambda^n$
+with $T=T_0 2^n$. Ordinary level variables are required to commute
+with $R_{\rm clk}$. The cross-level unitaries have their own equations.
+Spectral projections $e_n$ for
+$|R_{\rm clk}-2^{-n}|<2^{-n}/8$ are used only in the analysis. The
+level lemma gives scalar replacement at precision $\simeq_n$,
+commutation of ordinary variables with each $e_n$ at that precision,
+and $\| (K-K_*)S\|_2=O(\delta)$ for
+$K_*=\sum_n\lambda^n e_n$. Here the constant is allowed a polynomial
+factor in $h+1$. Include the root projection $E_0$ of that lemma,
+with $E_0\simeq_0 e_0$. The lemma follows by iterating the two-branch
+positive map $X\mapsto\tfrac12\sum_jW_jXW_j^*$, whose iterates on
+$I$ have traces $2^{-n}$. The weighted squared level errors sum by
+contraction of the three clock updates. Spectral separation and the
+Hilbert--Schmidt Lipschitz estimate for the tapered level indicators
+then give the stated replacements.
+
+The four cyclic addresses $x,t,x',t'$ each have coordinate $X$, shift
+$U$ and zero projection $P$ satisfying $X\le I-r$, $XP=0$, and
+$X-UXU^*=r-P$. Distinct triples commute. The translates of $P$ at
+level $n$ give the $T$ cells to precision $\simeq_n$. Half-step
+masks compare cells at inverse separation at most $2T$. The two
+primed addresses enforce the pairwise commutations of entries read
+from the unprimed arrays. In what follows $X,U,P$ denote the $x$
+triple and $P_n$ is the rounded compression of $P$ to $e_n$.
+
+Use one computation tableau on $x,t$, on the unary input $n+1$ and
+a separate track for the literal and its end mark. The fixed
+interpreter enumerates the specialized list, visits its variables
+using the $x$ address, loads a fixed number of registers, and
+performs the selected bounded-word equation. Its instructions depend
+only on the list it generates. The initial unary track uses the
+$X<M-r/2$ mask. The $h+1$ entries of the literal track use the fixed
+masks with cutoffs $(j+1/2)r$, $0\le j\le h$, and the blank tail.
+Choose even $T_0$ polynomial in $h+1$ so all level computations fit
+in space and time $T$ with the last position and time unused. This is
+possible because the cost is polynomial in $h+qB(n+1)+1$ and a
+fixed power of $n+1$ divided by $2^n$ is bounded. The input bits use
+$qB$ separate tracks $D_{i,b}(x)$, and the bits at address $n$ are
+read into the current registers $C_{i,b}$, for $1\le i\le q$ and
+$1\le b\le B$. This is the literal-track construction in
+\cite[Section~2, pp.~2--4]{Scale} and
+\cite[\emph{Polynomial cost of a supplied literal}, items~1--2]{Exact}.
+
+Here is the output of this apparatus. The rounded bits in $P_n$
+obtained from the conjugates $U^{-j}D_{i,b}U^j$ approximately commute
+pairwise and with $S$ to precision $\simeq_n$. The current bits agree
+to that precision with the compressed $C_{i,b}$. In the $P_n$ corner
+let $K_u$ be the product of the indicated answer projections for the
+whole joint prefix $u$ in a fixed order, using $P_n-D$ for a negative
+answer. Write
+\[
+      \VV_n f=\sum_u f(u)K_u^*K_u,\qquad
+      \mu_n(u)=\|K_u S\|_2^2 .
+\]
+In the appropriate model let $\mathcal B_n$ denote all strings outside
+$A$ in matrices, and the strings in $D$ in a tracial algebra. Then
+\begin{equation}\label{eq:bad}
+                   \sum_{u\in\mathcal B_n}\mu_n(u)=O_{h,n}(\delta^2).
+\end{equation}
+The estimate tests the whole input jointly. To check the adaptation
+of \cite[Section~2, Lemmas~2.1--2.2,
+and Section~3.3, Lemma~3.3]{Left}, the number of outcome factors is
+now $qB(n+1)$. The column and row identities
+$\sum_u K_u^*K_u=\sum_u K_uK_u^*=P_n$ are unchanged. Moving one test
+operator past the factors and reading one bit at a time costs a
+polynomial in the number of factors in root sum of squares. The
+classical tableau has $O(T^2)$ symbol positions. The union bound on
+incorrect deterministic local rules controls its total exceptional
+mass, and deleting guards and copying a loaded register add at most
+$T$ times the local error. These are the estimates in the proof of
+Lemma~3.3 of \cite{Left} at the classical-tableau and register steps.
+After this, pathwise specialization has total squared weighted error
+$O_{h,n}(\delta^2)$. For a string of mass $v>0$ with squared error
+$r_u$, cut the density $(K_u S^2 K_u^*)^{1/2}$ at positive spectral
+levels. Normalized compression produces a test model of error at
+most a fixed polynomial in the list size times
+$(r_u/v)^{1/2}+(r_u/v)^{1/4}$, as in Lemma~2.2 of \cite{Left}.
+The negative gap gives $v\le\mathrm{poly}(h+B(n+1)+1)r_u$. Sum over
+the strings to obtain \eqref{eq:bad}. The Hilbert--Schmidt
+commutator and cut estimates use the joint spectral calculus of
+left and right multiplication by a self-adjoint element, and work
+in both tracial settings. The transfers across the four axes and
+from an individual cell to $P_n$ add at most a fixed power of $T$.
+Thus the proof counts positions and word lengths and never counts
+all strings separately. These costs have the form $O_{h,n}$ above.
+
+For real bounded $f$ we will use
+\begin{equation}\label{eq:column}
+ \ph(\VV_n f)=\sum_u f(u)\mu_n(u),\qquad
+ \|\VV_n f S\|_2^2\le\sum_u f(u)^2\mu_n(u).
+\end{equation}
+Also changing the array bits or the corner to $\simeq_n$-close ones,
+reordering the factors, and adding ignored bits changes $\VV_n f$ by
+$O_{h,n}(\delta)\|f\|_\infty$ in weighted norm and its expectation
+by $O_{h,n}(\delta^2)\|f\|_\infty$. These are the uniform function
+estimates of \cite[Lemma~2.1]{Left}. For the quadratic estimate, the
+mismatched bit mass for two outcome columns is quadratic by moving
+the differing bit to their common interface. For an indicator $f$
+this also bounds the expectation of the idempotence defect of
+$\VV_n f$. Round to a projection, apply \eqref{eq:proj}, and
+integrate the indicators of a bounded real function. The constants
+therefore require no continuity or prescribed arithmetic form for $f$.
+
+\paragraph{Links.}
+Use the four-link equations of \cite[Section~4, pp.~9--10]{Left}.
+The $J_k$ form a four-piece projection partition and commute with
+the shared address, the bit arrays and the anchor. For unitaries $L_k$
+put $Y_k=L_kJ_k$. Their common range is the first half of the $x$
+addresses outside the root. Require
+\[
+ R_{\rm clk}Y_k=Y_kR_{\rm clk}/2,\quad XY_k=Y_kX/2,
+ \quad (UY_k-Y_kU)(I-P_{\rm end})=0,\quad
+ D_{i,b}Y_k=Y_kD_{i,b}.
+\]
+Here $P_{\rm end}$ is the last-address mask. Name the root and
+nonroot anchors $P^{(0)}=E_0P$ and $P^+=(I-E_0)P$, and require
+$L_kJ_kP L_k^*=P^+$. Write $\LL X=\sum_k L_k^* X L_k$.
+Applying a rescaled tapered level indicator to the first link rule
+and then replacing it by the sharp cut gives
+\[
+                 L_k^*P_{n+1}L_k\simeq_n J_kP_n.
+\]
+This uses the joint spectral estimate for the two actions of
+$R_{\rm clk}$, with the same rescaled taper on both sides. Old bits
+through position $n$ are carried by the links to the corresponding
+bits at level $n+1$, since the shifts intertwine on all intermediate
+addresses. The extra last digit can be ignored. More precisely, for
+any bounded real $f$ of the prefix through $n$,
+\begin{equation}\label{eq:old}
+  \LL(\VV_{n+1} f)\simeq_n\VV_n f,
+  \qquad
+  |\ph(\LL(\VV_{n+1} f)-\VV_n f)|=O_{h,n}(\delta^2)\|f\|_\infty .
+\end{equation}
+Repair the compressed $J_k$ to a partition of $P_n$ of fixed size.
+Compress and round the bits in its four blocks. The indicated bit
+commutations give changes of order $\simeq_n$. Compare the outcome
+columns after this change block by block with the transported ones,
+and use the ignored-bit rule. This proves \eqref{eq:old} including
+its expectation estimate. The applications of the estimates at
+$n+1$ have the same $O_{h,n}$ form.
+
+\section{A payment on each track}
+
+Keep the entire verifier just described, with its one clock and one
+family of links. Make $q$ copies of the payment variables and
+equations of \cite[Section~5, pp.~10--13]{Left}, one for each current
+digit. We give the list to distinguish the shared anchors from the
+separate payment projections. On track $i$ use a projection $F_i$
+and a positive contraction $H_i$ supported on $P$ and commuting with
+$R_{\rm clk},E_0$. For either $A=F_i,H_i$ write $A^+$ and $A^{(0)}$
+for its compressions to $P^+$ and $P^{(0)}$, naming them as projections
+for $F_i$. Put $c_b=2^{B-b}$ for $1\le b\le B$ and $c_{B+1}=1$.
+Use projections $T_{i,b}$ supported in $P$ and commuting with the clock,
+with
+\[
+  T_{i,b}=PC_{i,b}P\quad(b\le B),\qquad
+  T_{i,B+1}=\LL F_i^+.
+\]
+Impose $[P,C_{i,b}]=0$ and name the mutually orthogonal summands in
+$T_{i,B+1}$ as projections supported in $P$ and commuting with the
+clock. Split $F_i$ into $B+1$ orthogonal projections $F_{i,b}$. Split
+$T_{i,b}$ into $a/c_b$ projections $T_{i,b,v}$ and use a unitary
+$V_{i,b,v}$ with $V_{i,b,v}T_{i,b,v}V_{i,b,v}^*=F_{i,b}$. These
+splits and unitaries commute with the clock. Require
+\begin{equation}\label{eq:back}
+               aH_i=\sum_{b=1}^B c_b T_{i,b}+\LL H_i^+ .
+\end{equation}
+There are no cross-track constraints on these payment variables.
+Finally use \emph{one} common set of unitaries $Z_1,\ldots,Z_\ell$,
+where $\ell=2T_0$, with the $Z_j P^{(0)} Z_j^*$ partitioning $I$.
+The $Z_j$ have no clock commutation requirement.
+Encode the root partition by a binary tree of two-child disjoint
+projection sums. At each node one may compress one child into the
+complement of the other and round, so \eqref{eq:proj} compares the
+parent's expectation with their sum to $O(\delta^2)$. Sum over nodes
+without propagating repairs. This gives an $O(\ell\delta^2)$ estimate
+on the total, as in \cite[item~3 of the literal-cost proof]{Exact}.
+
+Write $F_i(n),H_i(n),T_{i,b,v}(n)$ for the restrictions to $P_n$,
+rounding projection compressions there. All the partitions that must
+be repaired at a level have sizes fixed once $B$ is fixed. Define
+\[
+ \fl_V(X)=\ph(VXV^*-X),\qquad
+ \Lambda(X)=\sum_{k=1}^m\fl_{L_k^*}(X),\qquad
+ \Psi_{i,n}=\sum_{b,v}c_b\fl_{V_{i,b,v}}(T_{i,b,v}(n)).
+\]
+Let $D_{i,n}^{\rm val}$ be the sum of the rounded current bits of
+track $i$ with coefficients $c_b$. Restricting the rank equations
+and using \eqref{eq:proj} for the close projections gives
+\begin{align}
+ a\ph(F_i(n))&=\ph(D_{i,n}^{\rm val})+m\ph(F_i(n+1))
+       +\Psi_{i,n}+\Lambda(F_i(n+1))+O_{h,n}(\delta^2),\label{eq:rank}\\
+ aH_i(n)&\simeq_n D_{i,n}^{\rm val}+\LL H_i(n+1).\label{eq:localback}
+\end{align}
+In the first line each part is compared with its conjugate in
+$F_{i,b}(n)$, and the $a/c_b$ parts supply the factor $a$. The last
+partition uses $L_k^*F_i(n+1)L_k$ to precision $\simeq_n$ by the
+anchor link relation. In the second line the same anchor relation
+restricts the $H_i^+$ summands. The coordinate assertion of the
+column estimates gives $D_{i,n}^{\rm val}\simeq_n\VV_n(d_{i,n})$
+and its expectation error is $O_{h,n}(\delta^2)$.
+
+\section{A uniform bound for every positive price}
+
+Fix one tracial model and let $K_0$ be its target, either $E$ or $F$,
+with $K_0\ne\varnothing$. Fix any real vector $\beta\ge0$ with
+$\sum_i\beta_i=1$, and let $y=h_{J(K_0)}(\beta)$. We take convex
+combinations of the variables and identities above, writing $F_\beta(n)$,
+$H_\beta(n)$, $D_{\beta,n}^{\rm val}$ and $\Psi_{\beta,n}$ for the
+results. No projection repair or rank equation is imposed on these
+convex combinations. They have been formed \emph{after} applying
+\eqref{eq:proj} to the individual projections. All estimates are
+uniform in $\beta$ because the coefficients sum to one.
+
+On a prefix define $X_n=\beta\cdot x_n$ and $d_n=\beta\cdot d_n^{\rm vec}$,
+where $d_n^{\rm vec}$ is the joint digit. The real digits satisfy
+$0\le d_n\le a-1$ and $X_n=X_{n-1}+a^{-n-1}d_n$. Write
+\[
+ w_n=[a^n(y-X_{n-1})]_0^1,\quad X_{-1}=0,
+ \quad W_n=\VV_n w_n,
+ \qquad [t]_0^1=\min(1,\max(0,t)).
+\]
+In particular $W_0=yP_0$, because $0<y<1$. A prefix outside
+$\mathcal B_n$ is dominated by some point of the appropriate lifted
+set, so $X_n\le y$. If $t=a^n(y-X_{n-1})$ and $d=d_n$, put
+$z_n=a[t]_0^1-d-[at-d]_0^1$. If $0\le t\le1$, this is
+$(at-d)-[at-d]_0^1$. If $t<0$, it equals $-d$. If $t>1$, it equals
+$a-d-[at-d]_0^1$. It follows that $|z_n|\le a$ on all prefixes and
+$0\le z_n\le a$ whenever $X_n\le y$. This proof uses real digits and
+applies without any separation of $y$ from a prefix value.
+
+Set $s_n=\sum_{u\notin\mathcal B_n}z_n(u)\mu_n(u)\ge0$ and
+$s=\sum_n\lambda^n s_n$. The exact expectation and norm bounds
+\eqref{eq:column}, the bad mass estimate \eqref{eq:bad}, and the
+link comparison \eqref{eq:old} yield
+\begin{align}
+ \ph(D_{\beta,n}^{\rm val})+\ph(\LL W_{n+1})
+      &\le a\ph(W_n)-s_n+O_{h,n}(\delta^2),\label{eq:avail}\\
+ \|(aW_n-D_{\beta,n}^{\rm val}-\LL W_{n+1})S\|_2^2
+      &\le 2a s_n+O_{h,n}(\delta^2).\label{eq:squares}
+\end{align}
+Indeed before replacing the digit and linked operators the difference
+is $\VV_n z_n$. On the passing set its squared value is at most
+$a z_n$. On the failing set its absolute value is at most $a$.
+The first replacement uses the quadratic expectation comparisons,
+and the second the squared two-term norm inequality. This is the
+available-payment argument of \cite[Lemma~4.1]{Left} with the whole
+prefix and with the projected real digits. All constants are uniform
+in the price.
+
+Subtract \eqref{eq:avail} from \eqref{eq:rank} after taking the convex
+combination. Use $\ph(\LL X)=m\ph(X)+\Lambda(X)$. Multiply by
+$\lambda^n/a$ and sum. The next-level term has coefficient
+$m\lambda^n/a=\lambda^{n+1}$, which cancels at the next step. All
+boundary terms vanish by boundedness. With $O_h(u)$ denoting a
+polynomial in $h+1$ times $u$, this gives
+\begin{equation}\label{eq:unpaid}
+ \ph(F_\beta^{(0)})\le y\ph(P_0)-s/a
+ +a^{-1}\sum_n\lambda^n\{\Psi_{\beta,n}
+              +\Lambda(F_\beta(n+1)-W_{n+1})\}+O_h(\delta^2).
+\end{equation}
+Here $B$ is fixed large enough to sum the finitely many exponents in
+all $O_{h,n}$ estimates. These exponents arose from fixed powers of
+$T$ and of $h+qB(n+1)+1$, and a fixed number of later comparisons.
+They do not increase with $B$.
+
+Let $r_n=\|(H_\beta(n)-W_n)S\|_2^2$. Subtract the available expression
+from \eqref{eq:localback}. Moving $S$ across the fixed number of
+$L_k$ and using \eqref{eq:squares} gives
+\[
+        r_n\le (6/a)s_n+(6m^2/a^2)r_{n+1}+O_{h,n}(\delta^2).
+\]
+For the link term this uses
+$\|\LL(Y)S\|_2^2\le2m^2\|YS\|_2^2+O_h(\delta^2)$ for uniformly
+bounded $Y$. The three-term squared norm inequality gives the stated
+constants. Sum against $\lambda^n$ and absorb $6m/a$ of the sum,
+choosing $a>12m$. We obtain
+\begin{equation}\label{eq:RMS}
+                        \sum_n\lambda^n r_n=O_h(s+\delta^2).
+\end{equation}
+This proves the backward estimate in the form of
+\cite[Lemma~5.1]{Left} for every simplex price.
+
+For a named unitary $V$ and bounded self-adjoint $X$, cyclicity and
+$[S^2,V]=S[S,V]+[S,V]S$ give
+\begin{equation}\label{eq:flux}
+     |\fl_V(X)|\le C\delta\|XS\|_2+C\delta^2\|X\|_{\op}.
+\end{equation}
+For example, in the trace pairing with $[S,V]$ the factor $XV^*S$
+has norm at most $\|XS\|_2+\|X\|_{\op}\|[S,V]\|_2$, and the other
+term uses $\|SX\|_2=\|XS\|_2$. The root partition gives
+\[
+       \ell y\ph(P_0)=y-\sum_{j=1}^\ell\fl_{Z_j}(yP_0)
+                                    +O_h(\delta^2).
+\]
+Replace $yP_0$ in these fluxes by $H_\beta^{(0)}$, and replace
+$W_{n+1}$ inside the fluxes of \eqref{eq:unpaid} by $H_\beta(n+1)$.
+The cost in \eqref{eq:unpaid}, including its root term, is
+$O_h(\delta\sqrt{s}+\delta^2)$ by \eqref{eq:RMS}, \eqref{eq:flux}
+and weighted Cauchy--Schwarz. The root uses $r_0$ and the shifted
+sum uses $\lambda^{-1}\sum_n\lambda^n r_n$. Since $a$ is fixed,
+this cost is at most $s/a+O_h(\delta^2)$ by the product inequality.
+
+These corrected differences are finite observables. For a named
+anchor operator $X$ commuting with $R_{\rm clk}$ to the prescribed
+precision, put $K\circ X=(KX+XK)/2$. The clock estimate and summation
+of the compressed level errors give
+\[
+            \left\|\left(K\circ X-\sum_n\lambda^n X(n)\right)S\right\|_2
+                         =O_h(\delta).
+\]
+For $X^+$ the root term is absent to the same precision. This follows
+by replacing $K$ by $K_*$, using the commutator of $X$ with $S$ in
+right products, and comparing each $e_nX$ with the indicated
+compression. By \eqref{eq:flux}, replacing these weighted sums inside
+the fluxes incurs only a quadratic error. Thus define a finite raw
+score on track $i$ by
+\begin{align*}
+ M_i^{\rm raw}={}&\ell\ph(F_i^{(0)})+\sum_j\fl_{Z_j}(H_i^{(0)})\\
+ &-\frac\ell a \sum_{b,v}c_b\fl_{V_{i,b,v}}(K\circ T_{i,b,v})
+ -\frac\ell{a\lambda}\,\Lambda\big(K\circ(F_i^+-H_i^+)\big).
+\end{align*}
+The last factor $1/\lambda$ shifts the level weights. Inserting the
+preceding replacements in \eqref{eq:unpaid} proves the single bound
+\begin{equation}\label{eq:raw}
+                       \beta\cdot M^{\rm raw}
+                    \le h_{J(K_0)}(\beta)+O_h(\delta^2).
+\end{equation}
+The polynomial majorant of the error works for every simplex price.
+
+\section{Simultaneous witnesses and the binary scores}
+
+\paragraph{Projection readouts.}
+To represent each flux, use the fixed scalar-decomposition list of
+\cite[Lemma~4.2]{One}. For a uniformly bounded $X=X^*$, name
+projections $B_t,B'_t$ with $X=\sum_t b_t B_t$ and $B'_t=VB_tV^*$,
+and read $\sum_t b_t\ph(B'_t-B_t)$. The replacement error in the
+first equality is inside \eqref{eq:flux}. The second equality has
+quadratic expectation error by \eqref{eq:proj}. The norm bounds
+are fixed for these $X$. For completeness, for a rational scalar
+$x$ in a fixed bounded interval, rescale to $x'\in[0,1]$ and take
+on a denominator of $x'$ the cyclic shift $U$, the diagonal
+$D_{jj}=\{jx'\}$ and the diagonal projection recording
+$\lfloor(j+1)x'\rfloor-\lfloor jx'\rfloor$. The scalar is this
+projection plus $U^*DU-D$. The block $\diag(D,-D)$ is a difference
+of two projections with respective diagonal blocks $(I\pm D)/2$,
+$(I\mp D)/2$ and common off-diagonal block $\sqrt{I-D^2}/2$.
+Subtract its difference from the conjugated difference under
+$\diag(U,I)$ to isolate $U^*DU-D$ in one block, then add the swapped
+copy. This uses a fixed rational list independent of the denominator.
+Approximate finitely many diagonal entries by rationals and use a
+common amplification. Consequently we can use rational projection
+marginal scores $M_i$ in \eqref{eq:raw}, with all the additional
+errors bounded by $O_h(\delta^2)$.
+
+\paragraph{All coordinates of a point.}
+Fix $v\in E$ for matrix witnesses or $v\in F$ for commuting witnesses.
+Give each coordinate of $J(v)$ the base-$a$ expansion that is not
+ultimately zero, using a tail of $a-1$ digits at terminating values.
+Every finite prefix is strictly below the point in every coordinate.
+It is in $A$ in the first case and outside $D$ in the second case.
+Use one model of the joint test at each level for that whole prefix.
+
+Here are the finite tracial witnesses before the binary conversion.
+On a truncation $0\le n<L$ use levels of relative sizes $2^{-n-1}$
+and a remainder of relative size $2^{-L}$. Use the standard four
+cyclic coordinates of length $T=T_0 2^n$, at the fixed level values
+of the clock. Choose a common matrix amplification for the level
+sizes and all finite rational subdivisions. In the commuting case
+use in addition a tensor product of the finitely many tracial test
+algebras, with a separate factor for each level, while the clock,
+addresses and ranks are on the matrix factor. The array is filled
+with the actual tableau, joint input bits, and test models. Unused
+$x$ addresses also carry the full specified digit sequence so old
+bits copy across the whole shared half of the next level.
+
+The two clock parts of a level each map onto the next level. Each
+$x$ fiber is split into four equal parts for the $L_k$, each part
+mapping onto its corresponding next-level fiber, since
+$2^{-n-1}/(4T)=2^{-n-2}/(2T)$. Use the same identifications across
+adjacent fibers where the shift relation is imposed. On the anchor
+of each level put $H_i=h_{i,n}I$ and let $F_i$ have relative rank
+$h_{i,n}$, where
+\[
+               h_{i,n}=\sum_{j=n}^{L-1}a^{n-1-j}d_{i,j}.
+\]
+These are rational numbers, and $a h_{i,n}=d_{i,n}+h_{i,n+1}$.
+The linked $F_i^+$ pieces have total relative rank $h_{i,n+1}$ on
+this anchor. Thus the partitions and unitary identifications of
+$T_{i,b,v}$ can be made by matching ranks in each level. The same
+ambient dimension works for all $q$ tracks by finite amplification.
+The final level uses $h_{i,L}=0$. The root anchor has relative size
+$1/(2T_0)$, so its common conjugates partition the identity exactly.
+The unfinished clock and link equations are supported on terminal
+source or target subspaces of vanishing trace. All other defects
+can be made arbitrarily small, including the projection decompositions
+of the flux arguments, which are on the matrix factor. With $S=I$
+each flux is zero and $\ell\ph(F_i^{(0)})=h_{i,0}\to J(v)_i$.
+This exhibits a single sequence for the entire payoff vector. It is
+the truncation in \cite[Sections~5.2 and~6]{Left} with independent
+rank choices on each track and common addresses and links.
+
+\paragraph{Affine equations on projections.}
+We give the precision and simultaneous form of the conversion. Use
+\cite[Section~5.1]{One}, \cite[Section~3]{Two}, and the multiplication
+construction in \cite[Lemma~4]{Duman}. Write a projection as $(I+u)/2$
+for a unitary sign and an effect as $(2I+u+u^*)/4$. The latter is
+possible by functional calculus on twice the effect minus the identity.
+Name unitary letters, inverse letters and all prefixes of the finitely
+many words. Name an identity symbol $1$. Explicitly include
+multiplication triples $(u,u^{-1},1)$ and $(u^{-1},u,1)$, and
+$(u,u,1)$ for each sign. Include $(1,1,1),(u,1,u),(1,u,u)$.
+
+Use a three-corner projection partition. With $E_{ij}=e_i+e_j$ and
+$D_{ij}=e_i-e_j$, for each symbol name two projections supported in
+$E_{ij}$ by conflicts, with affine relations
+\[
+ T_{ij}(u)=2P_{ij}(u)-E_{ij},\qquad
+           (3T_{ij}(u)+4D_{ij})/5=2Q_{ij}(u)-E_{ij}.
+\]
+Here $T_{ij}$ is an affine expression. A triple $(u,v,w)$ requires
+$(I+T_{12}(u)+T_{23}(v)+T_{13}(w))/3$ to be a projection by an affine
+row. Expanded real linear equations use the $T_{12}$ symbols. In the
+reverse, exact direction, amplify any exact polynomial model to
+three corners and use $u$ as the $(i,j)$ entry and $u^*$ as its
+opposite entry. Then $T_{ij}^2=E_{ij}$, $T_{ij}D_{ij}+D_{ij}T_{ij}=0$,
+and the multiplication $uv=w$ gives the triangle projection by
+squaring. These verify every affine row, including the inverse and
+placement triangles.
+
+In the approximate direction repair the partition of three corners.
+To make its pieces equivalent in either algebra, place the original
+model in the first diagonal block of a threefold amplification,
+extend other projections by zero and extend the corner $e_i$ by the
+cyclically permuted other two corners. Put all weight on the old
+block, multiplying $S$ by $\sqrt3$ there for normalized trace.
+The estimates are preserved and the extended corners are equivalent.
+Squaring the two affine signs gives vanishing diagonal blocks and
+an off-diagonal block $A$ with $A^*A\simeq e_j$ and $AA^*\simeq e_i$.
+Here $\simeq$ means norm error $O(\eta)$ with state commutator
+$O(\eta)$, for $\eta$ bounding the affine and conflict defects and
+commutators. Polar extension to a unitary between the equivalent
+corners has squared errors on the two sides bounded by
+$(A^*A-e_j)^2$ and $(AA^*-e_i)^2$. The extension exists also in a
+finite von Neumann algebra by matching residual projections of equal
+center-valued trace, as in \cite[Section~3]{Two}. These weighted
+bounds also preserve the commutator with $S$. The $(1,3)$
+idempotence equation in a triangle now gives its multiplication to
+$O(\eta)$. Identify the corners by the identity blocks and use the
+placement triples. The inverse triples allow replacing inverse letters
+by adjoints, and a sign is rounded to $\{-1,1\}$ using
+$\min(|u-1|,|u+1|)\le|u^2-1|$ on the unit circle. Make diagonal
+copies of each recovered generator on all three corners. The original
+polynomial equations then have errors at most $O_h(\eta)$, using
+telescoping on their bounded-length words and the coefficient bounds.
+
+Read a reward projection $L=(I+u)/2$ by the two affirmative joint
+cells on each pair of corners, one for $P_{ij}(1),P_{ij}(u)$ and one
+for their complements inside $E_{ij}$. Enforce products by four-cell
+partitions with prescribed marginals. In the exact model these
+cells are $\tfrac12\left(\begin{smallmatrix}L&\pm L\\\pm L&L\end{smallmatrix}\right)$
+on the two corners. Their sum cancels the off-diagonal blocks, and
+half the summed expectation over the three pairs is the expectation
+of the diagonal copies of $L$ in the original padded state. In the
+approximate model the marginal rows and orthogonality compare each
+cell with its recovered projection to $O(\eta)$. Its expectation is
+therefore preserved to $O(\eta^2)$ by \eqref{eq:proj}. There is no
+first-order change of state. This argument works for every projection
+in every score at once. Exact witnesses for the affine system can
+be obtained by applying the reverse conversion to a tracial
+ultraproduct of the preceding witnesses. In the matrix case lift
+the finitely many projections by spectral rounding to obtain finite
+approximants. In the commuting case the left and right actions of
+the exact tracial algebra give the desired synchronous table.
+
+\paragraph{One penalty for all coordinates.}
+Use one binary question for each affine projection. Write $M_i^{\rm B}$
+for the rational combination of the two players' averaged affirmative
+marginals from the readouts. For a real affine row $r=\sum_j a_j P_j$,
+including $P_0=I$, take its score $\sum_{j,k}a_j a_k p(1,1\mid j,k)$,
+with the identity terms interpreted as marginals or normalization.
+For a conflict use the averaged probabilities $p(1,1\mid j,k)$ and
+$p(1,1\mid k,j)$. Let $L$ denote the sum of these row and conflict
+scores and $D_{\rm eq}$ the sum of equal-question disagreements.
+
+For completeness, in a pure finite projective strategy one writes
+$p(1,1\mid j,k)=\tau(SP_j S Q_k)$, where the second list uses the
+transpose convention and $\tau(S^2)=1$. In the commuting model these
+are the weighted tracial tables dense by \cite[Definition~3.1 and
+Theorem~3.2]{Lin}, as applied in \cite[Section~3]{Two}. Separate
+ancillary bits dilate the two lists of effects to projections and
+leave the probabilities intact. The disagreement at $j$ is
+$\|P_j S-S Q_j\|_2^2$ and bounds the squares of each commutator
+with $S$ up to factor two. In a simultaneous spectral representation
+of left and right multiplication by $S$, use
+$|y u-x v|^2+|x u-y v|^2\ge(x-y)^2|u|^2$ for $x,y\ge0$, and use
+adjoints for the second term and for the other list.
+
+Let $E_P,E_Q$ be the full sums of squared commutator, affine and
+both ordered conflict defects of the two lists. Row polarization
+bounds its score below by half the two squared row norms minus
+$\tfrac12(\sum_{j>0}a_j^2)D_{\rm eq}$. For conflicts the same
+polarization uses the real inner products between $P_jS$ and
+$P_kS$, or $S Q_j$ and $S Q_k$, and loses $O(D_{\rm eq})$.
+For two projections $A,B$ on the same side,
+\[
+                \operatorname{Re}\ph(AB)
+                    \ge \tfrac12\|AB S\|_2^2-O(D_{\rm eq}).
+\]
+In the blocks of $B$, its diagonal term is $\ph(BAB)$ and the
+other term is the expectation of $(I-B)AB$. The latter term is
+bounded by $C\sqrt{D_{\rm eq}}(\|AB S\|_2+\sqrt{D_{\rm eq}})$
+by commuting $B$ past $S$ in the trace, and absorbed by half the
+squared norm. Apply this in both orders. It follows that
+\[
+                 L\ge c_0(E_P+E_Q)-C_0D_{\rm eq}
+\]
+with absolute $c_0>0$ and polynomial $C_0$ in $h+1$, allowing
+commutators by increasing $C_0$. The weighted bound and the
+readouts give $\beta\cdot M^{\rm B}\le h_{J(K_0)}(\beta)+C_1(E_P+E_Q)$
+with polynomial $C_1$ independent of $\beta$. Choose common integers
+$k,l$ with $kc_0\ge C_1+1$, $l\ge kC_0+1$, and set
+\begin{equation}\label{eq:G}
+         G_i=M_i^{\rm B}-kL-lD_{\rm eq}\qquad(1\le i\le q).
+\end{equation}
+All these scores are rational and symmetric. Since a simplex price
+sums to one, on the models used above we have
+\begin{equation}\label{eq:strong}
+             \beta\cdot G\le h_{J(K_0)}(\beta)-(E_P+E_Q+D_{\rm eq}).
+\end{equation}
+The inequalities without the defect terms extend to mixed states and
+to the full closures by linearity and continuity of table scores.
+The synchronous witnesses have vanishing penalties and simultaneously
+read $G=J(v)$.
+
+The estimates have used only polynomially many bounded-word rows
+of polynomial magnitude and the polynomial coefficient $O_h(1)$ in
+\eqref{eq:raw}. In particular the constant-size corner, sign and
+cell repairs are performed once per symbol. Word evaluation uses
+only bounded-length induction. There is no successive repair of a
+large projection partition. Each row polarization squares coefficients
+at most once, and $C_0$ grows by sums of such terms and fixed conflict
+costs. The root readouts and their multipliers use $O(T_0)$ terms
+with polynomial magnitudes. Thus the question count and the full
+coefficient $\ell^1$ norms, including the integers $k,l$, are
+polynomial in $h+1$. These are the conversion estimates of
+\cite[Section~2, \emph{Polynomial cost of the conversion}]{Scale}
+and \cite[items~3--4 of the literal-cost proof]{Exact}. All choices
+can be made by fixed sufficiently large integer majorants for the
+two routines and $d$. They do not depend on oracle decisions about
+the listed points or valid literals.
+
+\section{The signed bound and the zero-cost section}
+
+The inequality for all positive prices is homogeneous by normalizing
+a nonzero price to the simplex. Apply it at price $\one$ to get
+$\sum_i G_i\le c$ in the commuting model, hence also in its tensor
+subset. Define
+\[
+                 R_i=(G_i-1/4)/\gamma\quad(1\le i\le d),
+          \qquad Z=(c-\textstyle\sum_{i=1}^q G_i)/\gamma\ge0 .
+\]
+A constant in these functionals multiplies the sum of the four
+outcome probabilities at one equal question pair.
+For a signed direction $\|\theta\|_1=1$, put
+$t=\max(0,-\min_i\theta_i)\le1$ and
+$\alpha=(\theta,0)+t\one\ge0$. Since the coordinate sum of a lift
+is $c$,
+\[
+ h_{J(K_0)}(\alpha)=\tfrac14\textstyle\sum_i\theta_i
+                                 +\gamma h_{K_0}(\theta)+tc.
+\]
+The positive bound at $\alpha$ therefore says
+$\theta\cdot R\le h_{K_0}(\theta)+tZ\le h_{K_0}(\theta)+Z$.
+By separation, on $Z=0$ this implies inclusion of the payoff in
+$K_0$. The constructed witnesses give the opposite inclusion with
+all coordinates on the same synchronous table.
+
+If $E=\varnothing$, every specialization fails in the matrix model.
+At level zero \eqref{eq:bad} gives $\ph(P_0)=O_h(\delta^2)$.
+The root partition and \eqref{eq:flux}, using
+$\|P_0 S\|_2=\sqrt{\ph(P_0)}$, now imply $1\le p(h+1)\delta^2$.
+Consequently affine recovery on either side of a tensor strategy
+forces $E_P,E_Q$ to be bounded below by a positive inverse
+polynomial. Apply \eqref{eq:strong} using the upper-set price bound
+(which holds also in matrices) at the uniform simplex price.
+It follows that $Z$ is bounded away from zero on pure projective
+tensor strategies, hence also after dilation, mixing and closure.
+This proves all parts of Theorem~\ref{thm:main}.
+
+\paragraph{Exact checks.}
+The companion \path{joint_prefix_check.py} checks joint prefix
+domination and dyadic endpoint expansions, available payment for
+convex combinations of digits, the discounted telescope, and the
+signed support reduction with common cost. The infinite verifier
+and all operator estimates are the arguments above.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Left} Companion \path{../arithmetic/left-values.tex},
+\emph{Which reals occur as quantum Bell values?}
+\bibitem{Three} Companion \path{../separable/three-tests.tex},
+\emph{A single test for three possibilities}.
+\bibitem{Scale} Companion \path{../arithmetic/scaling.tex},
+Section~2, \emph{Keeping a finite input to the verifier}.
+\bibitem{Exact} Companion \path{../separable/Exact-Games.md},
+\emph{Polynomial cost of a supplied literal}, source lines 124--234.
+\bibitem{One} Companion \path{../separable/one-game.tex},
+\emph{One finite game with a noncomputable quantum value}.
+\bibitem{Two} Companion \path{../separable/two-values.tex},
+\emph{Two independent values of one game}.
+\bibitem{Duman} A. Duman, \emph{Forced probabilities and computability
+on faces of synchronous quantum correlations},
+\href{https://hexagonmath.org/pdf/2612.04832v2}{Hexagon 2612.04832v2},
+20 December 2026.
+\bibitem{Lin} J. Lin, \emph{Tracially embeddable strategies},
+\href{https://arxiv.org/abs/2304.01940v3}{arXiv:2304.01940v3}.
+\end{thebibliography}
+\end{document}

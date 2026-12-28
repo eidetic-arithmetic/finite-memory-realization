@@ -1,5 +1,7 @@
 # Binary classical capacity, two error regions and Nash spectra
 
+**28 December 10:49 UTC:** [One ambient game, finite witnesses, exposed selection and joint realization](game-theory/FINITE-WITNESSES-2026-12-28.md). New exact manuscripts and checkers; unrestricted classification remains open.
+
 **Jason Gray and Nick Etz — Eidetic Arithmetic research programme.** Research drafts dated 27 December 2026 UTC. Exact source snapshot `4c989cf17f095dfa4f5caf850b7fc9fbb03e8486` (27 December 2026, 12:42 UTC). Five authored manuscripts are reproduced with their unchanged PDFs, authors and AI acknowledgments. The manuscript proofs are research claims, not end-to-end Lean certificates or independently established theorems.
 
 ## Classical information theory

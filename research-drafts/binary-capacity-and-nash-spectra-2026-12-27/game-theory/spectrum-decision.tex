@@ -33,7 +33,7 @@
 \newcommand{\cl}{\operatorname{cl}}
 \title{The decision problem for Nash selection spectra}
 \author{Jason Gray and Nick Etz}
-\date{27 December 2026}
+\date{28 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -47,7 +47,7 @@ full domain of degree indices. We give a terminating test with one
 fourth-jump query and a family of exact spectra with independently
 specified comparable maxima. Recognizing independence is undecidable
 even on the original ordered examples. The reductions use ordinary Turing
-functionals throughout.
+functionals throughout. Every spectrum is downward directed. Attainment of the zero pair is $\Si{3}$-complete even for three-dimensional zero-sum games.
 \end{abstract}
 
 \section{Data and results}\label{sec:data}
@@ -710,12 +710,329 @@ a collection of shapes and proves no exhaustion claim. In particular,
 a family-specific terminating decision rule on numerical labels
 cannot be expected merely from a simple structural description.
 
-\paragraph{Acknowledgments.}
-OpenAI Codex assisted with the proofs and manuscript. Two OpenAI
-Luna readers checked related index results and the effective
-hypotheses of the earlier constructions.
+\section{What can be attained together?}\label{sec:sum}
 
-\begin{thebibliography}{9}\raggedright
+A useful reversal of the independence question is to ask for two
+upper bounds on difficulty instead of two exact degrees. In this
+order the answer always separates. We allow the dimensions of the
+implementation to vary, as in the definition of the spectrum.
+
+\begin{theorem}[Finite amalgamation]\label{th:sum}
+Every nonempty finite list of pairs in $\spec(\cA)$ has a common
+lower bound in $\spec(\cA)$. In particular, for any downward closed
+sets $L_1,L_2$ of degrees,
+\[
+ \spec(\cA)\cap(L_1\times L_2)\ne\varnothing
+ \quad\Longleftrightarrow\quad
+ \pi_i\spec(\cA)\cap L_i\ne\varnothing\quad(i=1,2).
+\]
+If both projections have least elements they occur together.
+Every finite spectrum has both a least and a greatest pair.
+\end{theorem}
+\begin{proof}
+Choose implementations $H^1,\ldots,H^m$ witnessing the list.
+By rational splitting \cite[Lemma 2.1]{fixed}, use the same
+smaller game $G$ with report $F$ and write each report as
+\[
+ U^j((x,s),(y,t))=F(x,y)+B^j(s,t).
+\]
+Here the first coordinates are the projected means, the remaining
+ones belong to rational kernel spaces, and $B^j$ is a pair of
+bilinear forms. Indeed the splitting identities annihilate the
+two mixed terms. In each color a feasible mean has a feasible
+zero lift in every block.
+
+Keep one copy of each mean space and take the direct sum of the
+kernel spaces on each side. Write $I_j$ for padding the residual
+coordinates by zeros. For each player $i$ and color $c$ take
+\[
+ D_i^c=\co\bigcup_{j=1}^m I_j(H_i^{j,c}),\qquad
+ U=F(x,y)+\sum_{j=1}^m B^j(s_j,t_j).
+\]
+Nesting and rational endpoints persist. The local hull spans by
+the separate block spans. Rational convex combinations give the
+lower enumeration. The upper hull is a computable image of an
+effectively closed subset of a compact box, using one point per
+block and simplex weights, hence effectively closed by compact
+projection. Testing against zero lifts separates means. Testing
+against each padded block then separates its residuals by
+reduction of that block.
+
+First take finite lists of padded entries, with arbitrary colors.
+For each block use the joint simulation in $G$ from the splitting
+lemma on its entire sublists on both sides. Take these laws
+independently across blocks. Within a block this gives exactly
+its reports in expectation. Across blocks independence and
+separate affinity give $F$ of the means, exactly the required
+cross entries. For convex combinations, sample the block for
+each position independently before this simulation, once per
+position throughout the table. The expected array is correct
+by separate affinity. Zero lifts give the reverse inclusion at
+every pattern.
+
+A Nash profile of block $j$ stays Nash under $I_j$. Against
+its opponent any deviation in another block pays exactly what
+its zero-lifted mean pays in $j$, and convex combinations cannot
+improve the maximum. The inclusions are rational and work also
+on individual strategies. This proves the lower bound with the
+same implementation in both colors. Apply it to two marginal
+witnesses for the equivalence, or to all pairs for a finite
+spectrum. The greatest pair is supplied by $G$.
+\end{proof}
+
+Thus a top and two incomparable points alone cannot be a spectrum.
+In particular, two separate witnesses of computability always
+give a joint witness. The dimension on side $i$ in this proof is
+$\dim G_i+\sum_j(\dim H_i^j-\dim G_i)$. The argument provides
+no countable amalgamation in finite dimension.
+
+\begin{proposition}[Cost of forgetting blocks]\label{prop:loss}
+Fix either color and a Nash profile of $D$. Let $u_i$ be its
+payoffs, $r_{ij}=B_i^j(s_j,t_j)$, and $h_{ij}$ the best payoff
+in $H^j$ against the opponent projected to $j$ by deleting the
+other residuals. Then
+\[
+ r_{ij}\ge0,\qquad u_i=\max_j h_{ij},\qquad
+ \operatorname{regret}_i(j)=\sum_{k\ne j}r_{ik}-(u_i-h_{ij}),
+\]
+where regret is measured at the projected profile in $H^j$.
+If $r_{ij}>0$ then $h_{ij}=u_i$.
+\end{proposition}
+\begin{proof}
+Deleting any subset of one's own residuals is feasible by replacing
+the corresponding summands by their zero-lifted means. Deleting
+just $j$ loses $r_{ij}$, proving its sign. A padded deviation
+gets exactly its payoff against the projected opponent, which
+proves the maximum formula. The projected payoff is
+$u_i-\sum_{k\ne j}r_{ik}$, giving the identity. A positive term
+requires positive weight on one's block $j$ in any convex
+decomposition. Every positive-weight summand of a best reply
+is a best reply.
+\end{proof}
+
+For example, two positive terms for the same player rule out
+both corresponding projections. Conversely suppose that at
+every equilibrium at most one block has $r_{1j}+r_{2j}>0$ and
+all positive such sums exceed a fixed rational $\epsilon>0$.
+Then in this color the degree of $D$ is exactly the Medvedev
+meet of the block degrees. The meet is the tagged choice of
+one block solution. Inclusion forgets the tag. In reverse,
+approximate the sums within $\epsilon/4$, choose the block
+above $\epsilon/2$ or the first block if there is none, and
+project. Both regrets vanish by the formula and nonnegativity
+of regret. Without the gap this test need not decide when to
+issue a tag. Applying the criterion separately to the two colors
+suffices for a coordinatewise meet.
+
+
+\subsection{A sharp test at the bottom}
+
+\begin{theorem}[Independent rigid coordinates]\label{th:rigidpair}
+Let $a\in[0,1]$ be the limit of a computable rational sequence
+and $b\in[0,1]$ the limit of an nondecreasing computable
+rational sequence. There is a uniform construction of a family
+whose entire spectrum is
+\[
+               \{(\dg\{a\},\dg\{b\})\},
+\]
+using real names. Both players have dimension three, the same
+fixed endpoints and fixed rational zero-sum utilities. The only
+Nash report in either middle color in any implementation is zero.
+\end{theorem}
+\begin{proof}
+Clip both sequences to the unit interval. Use coordinates $(p,z,h)$
+on both sides and row utility
+\[
+           p-p'+zh'-hz',
+\]
+with its negative for the column. The local box is
+$[0,1/8]\times[1/4,3/8]\times[-1/16,1/16]$,
+the outer box $[0,1]^2\times[-1,1]$. Variation on the local
+box separates all three coordinates for each player.
+Take as tensor body the closed convex hull of the local box and
+\[
+     (1/2-2^{-n-3},\ 1/4+a_n/4,\ 0),\qquad n\ge0.
+\]
+For the commuting body intersect the outer box with
+\[
+          z\ge b/4,\qquad z+p\le1,\qquad
+          p+2|h|\le 1-b/4 .
+\]
+Use all lower approximants $b_n$ in the first and last
+inequalities. This gives the required upper presentation.
+The local box and every tensor generator satisfy all these tests.
+
+In either body the maximum $P$ of $p$ has a unique point
+$(P,Z,0)$. For tensor play it is $(1/2,1/4+a/4,0)$ since
+adjoining the single limit makes the generating set compact,
+and only the limit maximizes $p$. For commuting play it is
+$(1-b/4,b/4,0)$ by the inequalities. Throughout each body
+$2|h|\le P-p$, checked on generators in the first case.
+Against this point any other row earns at most
+$-(P-p)/2<0$, and skew symmetry gives the opposite strict
+inequality for column deviations. The displayed point on both
+sides is therefore the unique saddle, since optimal strategies
+must also be optimal against this saddle opponent. Its name
+degree recovers the chosen real and conversely.
+
+The zero-sum identity holds on every competing implementation
+by the one-entry public sets. Under rational splitting the two
+gains over the projected means at Nash are nonnegative by
+deviation to one's lifted mean and sum to zero. Hence the means
+are Nash against all deviations in $G$ by testing zero lifts.
+Conversely the sections lift every Nash profile of $G$. Composing
+through $G$ in both directions proves the claim, including the
+report statement. No uniform recovery of the sections is used.
+\end{proof}
+
+\begin{corollary}\label{cor:existzero}
+Deciding whether $(\mathbf0,\mathbf0)$ belongs to the spectrum
+is $\Si{3}$-complete. So is deciding whether a specified single
+projection contains $\mathbf0$. Hardness holds on the rigid
+examples above with the other real fixed at zero.
+\end{corollary}
+\begin{proof}
+In Section~\ref{sec:upper} the candidate checks are $\PiC{1}(J)$.
+Guess also ordinary programs for the desired paths in the
+equilibrium codes. Total binary output is $\PiC{2}$ and hitting
+a forbidden prefix is enumerable in $J$. The existential guesses
+thus cost $\Si{3}$ in all.
+
+For hardness use the ordinary event rows of
+Theorem~\ref{th:shape}. Uniformly form a c.e.\ set $A$ computable
+exactly when some row is infinite. At stage $s$ process events
+among rows $i\le s$ (schedule finitely many per stage). On an
+event in row $i$, put all numbers through $s$ into $A$ except
+current witnesses of requirements $e<i$, and cancel all witnesses
+for $e\ge i$. After the events give every unassigned $e\le s$
+a fresh distinct witness $w_e>s$ larger than all previously used.
+For each assigned $e\le s$, if the ordinary computation
+$\varphi_e(w_e)$ returns zero within $s$ steps, enumerate $w_e$
+into $A$. Keep its assignment until cancellation.
+
+If every row is finite each requirement stabilizes, and its
+final witness disagrees with $\varphi_e$ whenever the latter
+is a total characteristic function. If $i$ is the least infinite
+row the finitely many earlier assignments stabilize. Its events
+make $A$ cofinite outside those witnesses. Now
+$\sum_{n\in A}2\cdot3^{-n-1}$ has computable increasing rational
+approximants and is computable exactly when $A$ is, by the
+separated ternary cylinders. Use it as either real of
+Theorem~\ref{th:rigidpair}.
+\end{proof}
+
+The existential test is different from collapse of the entire
+spectrum in Theorem~\ref{th:shape}. Their lower bounds can already
+coincide on singletons. Together with the earlier collapse upper
+bound this also gives third-level completeness for collapse on
+the three-dimensional zero-sum examples.
+
+\section{Research directions from the December work}\label{sec:ideas}
+
+The point of comparison is what information must survive when
+several implementations are replaced by one. The following notes
+use paths relative to \path{research/} at revision
+\texttt{6066656eb9a2}, except where indicated. We distinguish
+tests proved here from proposals for the remaining shape problem.
+
+\paragraph{Pin the old solutions during the comparison.}
+The discussion of pinned pricing in
+\path{marked-coloring-costs/stahl-next/HANDOFF.md}
+(lines 7863 ff.) keeps an independent subset while changing
+the surrounding graph. The analogue in Theorem~\ref{th:sum} is
+the family of padded embeddings. The essential calculation is
+that each new deviation against an old profile has an old
+representative. This preserves every old solution. To prove
+meet closure one must also extract an old solution from
+\emph{every new one}.
+
+Here is a small failure of that extraction by projection.
+Start with $[-1,1]$ in all colors on both sides, both utilities
+$xy$. Take two copies of the extension $|x|+|s|\le1$,
+$|y|+|t|\le1$ with both utilities $xy+st$. One common fair
+sign $\sigma$ sends every entry to $x+\sigma s$ or $y+\sigma t$,
+preserving means and expected reports. The extended game is
+reduced by the coordinate probes. Combine the copies as in
+Section~\ref{sec:sum}, using independent signs. In the resulting
+unit $\ell^1$ balls the common strategy $(0,1/2,1/2)$ is Nash
+since the best payoff is $1/2$. Either projection earns $1/4$
+against its projected opponent while $1/2$ remains available.
+All these games have computable solutions. This refutes the
+projection argument alone.
+
+\paragraph{Choosing a projection.}
+Theorem 13 of
+\path{eidetic-synthetic-cohomology-comparison/FORCING.md}
+compares the identifications forced by operations with those
+allowed by all terminal readings. For the present operation,
+let $K$ be the compact Nash set of the sum in one color and
+$K_j$ its closed subset on which projection to $j$ is Nash.
+A tag locally valid at every point exists exactly when
+\[
+                   K=\bigcup_j\operatorname{int}_K K_j .
+\]
+Under this condition a single ordinary reduction obtains the
+meet. Cover $K$ by rational open balls each meeting $K$ only
+inside its assigned $K_j$, take a finite subcover, and hard-code
+it. Wait for certified membership in any ball, then return its
+tag and projection. Conversely any such open test implies the
+interior cover. This uses no effective compactness assumption
+and produces no uniform compiler from indices. Different names
+may return different valid tags. The test covers the gap case
+and identifies a concrete next question. Can an alternative
+amalgamation enforce this cover, or can one force every
+amalgamation to have solutions strictly easier than the meet?
+
+\paragraph{Which demands can conflict?}
+At revision \texttt{83e396899533} the file \path{action-principle/Action.lean}
+proves \path{successful_iff_hits_inconsistent}, which
+expresses repair as hitting every inconsistent family of demands.
+Take admissible performances to be implementations of $\cA$.
+For an exact pair $(t,c)$ use four demands, the upper and lower
+inequalities for each coordinate. If each label occurs separately,
+every minimal inconsistent subset crosses the colors and contains
+a lower inequality by Theorem~\ref{th:sum}. In the ordered
+examples with $c\le_\M t$ required, a failed comparison already
+has a two-demand obstruction, namely commuting degree at least
+$c$ and tensor degree at most $t$. Can a minimal obstruction
+require all four? The abstract repair theorem imposes no bound
+below four. The finite question concerns the number of inequalities,
+not decidability of consistency.
+
+\paragraph{The rank cost.}
+Section 5.4 of
+\path{intrinsic-eidetic-renormalization/Renormalization.md}
+distinguishes repeating one choice from summing independent
+choices. Here independent laws work between blocks, while one
+joint law inside each block preserves all repeated uses.
+A concrete obstruction to iterating this construction is rank.
+Choose a nonzero scalar residual entry from each nontrivial
+block, passing to one of the two utilities on at least half the
+blocks. Subtract the mean reports on the chosen row and column
+lists. The resulting scalar matrix on that sublist is diagonal
+with nonzero diagonal. Any bilinear representation preserving
+these entries and cross means needs at least its rank on each
+side. Thus even arbitrarily small nonzero rescalings cannot
+pack infinitely many such blocks into a fixed dimension.
+
+For the fifth-level upper bounds the tempting reduction would
+place one fourth-level membership question at each of infinitely
+many distinguishable labels. The rank calculation rules out the
+literal independent-block implementation of that plan. Try
+instead exposed faces accumulating at a computably controlled
+limit, with shared residual directions. Three obligations remain.
+Cross-face deviations must preserve the designated equilibria,
+the limiting face must introduce no undesired easy solution,
+and the exclusion proof must constrain all competing realizations
+of the public arrays. Solving only the first two would classify
+a particular game. Neither general fifth-level hardness nor an
+exhaustive list of abstract spectra follows from the present tests.
+
+
+\paragraph{Acknowledgments.}
+OpenAI Codex assisted with proofs and writing. Two Luna readers checked the index arguments and earlier hypotheses. Three surveyed related work for Section~\ref{sec:ideas}.
+
+\begin{thebibliography}{9}\small\raggedright\setlength{\itemsep}{1pt}
 \bibitem{colored} J. Gray and N. Etz,
 \emph{Independent Nash selection in tensor and commuting play},
 \path{colored-selection.tex}.

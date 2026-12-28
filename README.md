@@ -1,5 +1,7 @@
 # Undecidable finite memory for stationary stochastic processes
 
+**28 December 10:49 UTC continuation:** [Tensor rows and columns](research-drafts/vanishing-classical-capacities-2026-12-26/perfect-joint-communication/TENSOR-SELECTORS-PROVENANCE.md) · [Finite Nash witnesses](research-drafts/binary-capacity-and-nash-spectra-2026-12-27/game-theory/FINITE-WITNESSES-2026-12-28.md).
+
 **Current dated research drafts: Jason Gray and Nick Etz — Eidetic Arithmetic research programme.** The four December 26–27 quantum-information and game/capacity draft collections carry both names on their manuscripts; each has an attribution-only edition record preserving the original public source and priority/AI credits.
 
 [Eleven-page paper](paper.pdf) · [LaTeX](paper.tex) · [Lean library](Lean/FiniteMemory.lean) · [Proof map](PROOF-AUDIT.md) · [Exact examples](verify.py)

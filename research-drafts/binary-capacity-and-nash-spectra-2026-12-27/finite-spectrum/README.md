@@ -1,5 +1,7 @@
 # Finite Nash selection spectra and local parity tests — 28 December 2026 UTC
 
+**Later continuation:** [Finite witnesses and one ambient game](../game-theory/FINITE-WITNESSES-2026-12-28.md) extends scope to segments and overlap without settling unrestricted classification.
+
 **Jason Gray and Nick Etz — Eidetic Arithmetic research drafts.** Source pin `b673abfb6d65dc5e9bad40878b8c191d556ead77`. [Exact source ledger](../SOURCE-UPDATE-0849.tsv). The original source credits and PDF author metadata are unchanged.
 
 - [Rational lotteries and finite Nash selection spectra](rational-lotteries.pdf) ([TeX](rational-lotteries.tex)): in a simplex model with finitely many limit-computable labels, the finite spectra are nonempty upper sets of finite join semilattices with a greatest element, ordered by reverse inclusion. Explicit small-label counterexamples rule out coordinatewise Medvedev join closure and a least element for general families. Zero-report families admit join closure.

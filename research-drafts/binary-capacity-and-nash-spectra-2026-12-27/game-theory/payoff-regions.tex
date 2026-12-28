@@ -1,0 +1,714 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.96in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,allcolors=blue!55!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\aff}{\operatorname{aff}}
+\newcommand{\relint}{\operatorname{relint}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\ten}{\mathrm{ten}}
+\newcommand{\com}{\mathrm{com}}
+\newcommand{\dis}{\operatorname{dis}}
+\newcommand{\dist}{\operatorname{dist}}
+\setlength{\emergencystretch}{1.8em}
+\title{What payoffs can the same two players realize?\\
+\large The three regions of one finite game}
+\author{Jason Gray mathematics programme}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A finite rational table pays a vector. We prescribe exactly its three
+closed regions of expected payoffs under shared randomness, tensor
+strategies and commuting strategies. They are arbitrary nested compact
+convex sets with a common rational affine hull, subject only to rational
+polyhedrality, enumeration from within and effective closedness,
+respectively. There is no side condition on play. Inside the open cube,
+in full dimension, we can use simultaneous deterministic symmetric
+synchronous win tests with independent uniform questions. Inside a
+simplex we can prescribe the laws of a single public outcome.
+Every supporting price forces agreement on equal questions. We prove a
+conditional strategy estimate that pays for a change of branch even on
+a coherent state, and a conversion from rational lotteries to deterministic
+outcomes preserving every supporting inequality at once.
+\end{abstract}
+
+\section{One strategy for the whole list}
+
+Let $X,Y,A,B$ be finite, with a rational distribution of questions
+$x,y$ and a rational vector $f(x,y,a,b)$ in $\R^d$. A correlation
+$p(a,b\mid x,y)$ gives the expected payoff $f[p]$. A signed rational
+linear functional of a conditional table is equivalent to such a
+payoff with uniform independent questions, by absorbing the question
+probabilities in the coefficients. Include constants using normalization.
+The three models are
+\begin{itemize}
+\item local strategies, allowing shared randomness,
+\item tensor strategies, the closure of finite-dimensional strategies
+with arbitrary states and local measurements,
+\item commuting strategies, arbitrary Hilbert space and state vector,
+with measurements commuting between players.
+\end{itemize}
+We take the full images of the three compact convex sets of tables.
+Write $P,K,L$ for these regions, respectively. A device facing a price
+$\theta$ earns $\theta\cdot f[p]$. For a compact set $C$ write
+$h_C(\theta)=\max_{x\in C}\theta\cdot x$.
+
+In a rational bounding box, call a nonempty compact convex set
+\emph{lower} if it has a computably enumerable dense set of rational
+points, and \emph{upper} if its complement is a computably enumerable
+union of relatively open rational boxes. Equivalently for upper sets
+one may enumerate all strict rational upper support bounds in rational
+directions. Indeed emptiness of the intersection with a rational closed
+half-space is certified by a finite cover, and strict separation gives
+the converse. An affine subspace is rational if it has a rational point
+and a rational basis of directions.
+
+\begin{theorem}\label{t:three}
+The triples of regions of finite rational two-player games are exactly
+the nonempty compact convex sets
+\[
+     P\subseteq K\subseteq L,\qquad
+     \aff P=\aff K=\aff L,
+\]
+where $P$ is a rational polytope, $K$ is lower and $L$ is upper.
+Independent uniform questions from a common finite set and a symmetric
+payoff table suffice.
+\end{theorem}
+
+There is a stronger form for a prescribed alphabet of public outcomes.
+Take a full-dimensional rational polytope $T$ in $\R^d$, $d\ge 1$,
+with a finite rational list of points generating it by convex hull.
+Choose two entries $t_+,t_-$ of that list.
+
+\begin{theorem}\label{t:det}
+If the triple in Theorem~\ref{t:three} has full dimension and
+$L\subset\operatorname{int}T$, the payoff can take values in that
+list alone. It equals $t_+$ at equal questions and equal answers, and
+$t_-$ at equal questions and unequal answers. For each model with
+target $C$, every point of $C$ is approached by synchronous play.
+For some $\gamma>0$, every strategy in that model and every
+$\|\theta\|_1=1$ satisfy
+\begin{equation}\label{e:strict}
+ h_C(\theta)-\theta\cdot f[p]\ \ge\
+      \gamma\dis(p),\qquad
+ \dis(p)=\sum_x\Pr_p[a\ne b\mid x,x] .
+\end{equation}
+The statements include limits of tables. Thus every optimal table
+at a nonzero price is synchronous.
+\end{theorem}
+
+Taking $T=[0,1]^d$ with the binary vertices, $t_+=\mathbf1$ and
+$t_-=0$, gives $d$ simultaneous win predicates. With $T$ a probability
+simplex (omit the last coordinate), full dimension means full relative
+dimension. A vertex-valued rule gives a single deterministic public
+outcome. Its attainable \emph{laws} are exactly the prescribed sets in
+the three models, with closure for tensor play. For Theorem~\ref{t:three},
+choose rational coordinates on the common affine hull and put the entire
+triple inside an open cube by a rational affine map. Apply
+Theorem~\ref{t:det} and invert the map on the payoffs. Dimension zero
+uses a constant rational vector. A price constant on the hull need not
+force any agreement.
+
+These are existence statements. A lower presentation of $K$ need
+not decide which small open cubes miss it. The proof uses only a
+finite choice of that kind, but makes no uniform assertion about the
+choice. Nor do we assert finite attainment of a boundary point.
+
+\paragraph{Necessity.}
+The convex hull of deterministic tables is a rational polytope.
+The affine span of those tables contains every nonsignalling table.
+Choose default answers. Start with the constant default table and
+use differences obtained by altering one answer at one question to
+set all nondefault one-party marginals. For two questions and two
+nondefault answers, take the double alteration minus the two single
+alterations plus the default table. This sets one nondefault joint
+entry without changing any marginal or any other joint entry with
+both answers nondefault. Normalization and nonsignalling determine
+the rest. Both quantum models are nonsignalling.
+
+In each finite dimension the attainable vectors form a compact rational
+semialgebraic set by real quantifier elimination. Adjoining a shared
+finite lottery keeps the strategy finite-dimensional. In particular
+every relatively interior point of the closed tensor image belongs
+to the finite-dimensional image, by the simplex argument for a dense
+convex subset. The common rational affine hull makes the relatively
+interior rational points dense. Enumerating dimensions and rational
+vectors and deciding membership therefore gives the lower condition.
+For commuting play use the decreasing compact moment bounds of
+\cite[Section 4, proof of the main theorem]{Two}. At order $n$ impose
+projection, partition and cross-commutation identities inside words
+through length $2n$, normalized positive moment matrix through $n$,
+and the unit bound on word moments. The intersection gives commuting
+tables by a diagonal limit and the cyclic representation. Each projection
+acts contractively there by the orthogonal decomposition into it and
+its complement. The images of the truncations are computably compact
+by real quantifier elimination, and their intersection is the image
+by compactness. This proves the upper condition.
+
+\section{Two estimates for choosing a branch}
+
+Here and below a synchronous table has zero disagreement on equal
+questions. A symmetric payoff is invariant under exchanging the two
+question-answer pairs. The strategy need have neither property.
+
+\begin{lemma}[Selective play, \cite{All}]\label{l:select}
+In a free game (independent questions), let the value in one of the
+three models be at most $\eta$. Allow abstention as an extra output.
+If the two probabilities of participating are $\alpha,\beta$, then
+\[
+ \Pr[\text{both participate and win}]
+ \le \sqrt{\eta\alpha\beta}\le\sqrt{\eta}\,(\alpha+\beta)/2 .
+\]
+\end{lemma}
+\begin{proof}
+Fix measurements. Let $A,B$ denote the two participation effects
+averaged over the respective questions. The operator $W$ of joint
+success is dominated by $AB$ by independence. It is dominated by
+$\eta I$ by completing abstentions arbitrarily and varying the state.
+Thus $W^2\le\eta W\le\eta AB$. Operator monotonicity of the square root
+gives $W\le\sqrt\eta\sqrt A\sqrt B$, and Cauchy--Schwarz gives the
+assertion. For classical play condition on all seeds and use
+Cauchy--Schwarz again on averaging. Pass to closures by continuity.
+A winning rectangle independent of answers gives equality in the first
+bound when both play precisely on their respective sides.
+\end{proof}
+
+We use two fixed finite symmetric synchronous games with independent
+uniform questions from a common set within each game. For any $\eta>0$
+we may arrange
+\begin{align*}
+ G_1 &: \quad \text{perfect synchronous finite tensor play, local value }
+                   \le\eta ,\\
+ G_2 &: \quad \text{perfect synchronous commuting play, tensor value }
+                   \le\eta .
+\end{align*}
+For $G_2$ this is \cite[Section 3, first lemma]{All}, using
+the free-game threshold estimate of \cite[Lemma 2.1]{Threshold}.
+For $G_1$ take the six lines of the magic square, with line signs
+positive except for the last column. A report is a sign assignment
+of the required parity, indexed by four answers. Test equality on
+the same line and agreement at intersections. The standard square
+of Pauli observables is
+\[
+ \begin{pmatrix}
+ X\otimes I & I\otimes X & X\otimes X\\
+ I\otimes Z & Z\otimes I & Z\otimes Z\\
+ X\otimes Z & Z\otimes X & Y\otimes Y
+ \end{pmatrix}.
+\]
+Each line commutes with the indicated product sign. Measuring lines
+and their transposes on a maximally entangled state wins. A classical
+perfect table would give a common assignment, impossible by multiplying
+the signs. All-win parallel repetition reduces the classical value
+arbitrarily. For clarity, an elementary proof of this last fact for
+any full-support free game with no perfect deterministic strategy
+follows.
+
+\begin{lemma}\label{l:rep}
+For a finite free game on its question supports without perfect
+classical play, the classical all-win values tend to zero.
+\end{lemma}
+\begin{proof}
+Fix deterministic strategies on $n$ coordinates. If the winning
+relation between the question strings has product measure $p$,
+then $s$ independent strings on each side form a complete winning
+rectangle with probability at least $p^{s^2}$, by applying Jensen's
+inequality to the common neighbourhood and then to vertex degrees.
+Take $s$ at least both question alphabet sizes. At any coordinate
+there is a fixed positive probability that all questions on each
+side occur among those strings. This event is independent across
+coordinates. If it occurred on a winning rectangle, selecting one
+string per question and using its answer in that coordinate would
+win the original game perfectly. Thus $p^{s^2}\le(1-c)^n$ for
+some $c>0$. A maximum over deterministic strategies suffices.
+\end{proof}
+
+We next extract a strategy behind a label. Merely conditioning on its
+occurrence on both sides is unsafe. In particular, the conditional
+marginals might depend on the other question. An error of square-root
+order in the probability of a label mismatch would also be too large.
+
+\begin{lemma}[A matched label]\label{l:branch}
+Take any tensor or commuting strategy with common questions $Q$,
+$|Q|=q$. Each answer specifies a label and, for one particular label
+$j$, a bit, possibly with further data. Put
+\[
+\begin{split}
+ u_{xy}^{ab}&=\Pr[j,a\ ;\ j,b\mid x,y],\qquad
+ w=q^{-2}\sum_{x,y,a,b}u_{xy}^{ab},\\
+ \Delta&=\sum_{x,y}\Pr[\text{exactly one label is }j\mid x,y],\\
+ D&=\sum_x\Pr[\text{both labels }j,\ \text{full answers differ}\mid x,x].
+\end{split}
+\]
+There exists a binary strategy $p'$ in the same model satisfying
+\begin{equation}\label{e:branch}
+ \max_{x,y,a,b}|u_{xy}^{ab}-w p'(a,b\mid x,y)|
+            \le 32\big(\Delta+\sqrt{\Delta D}\big).
+\end{equation}
+For a finite tensor input the output can be finite tensor.
+\end{lemma}
+
+\begin{proof}
+Use projective measurements and a vector $\psi$. For general effects
+use the isometry $V\xi=(\sqrt{M_a}\xi)_a$ and the unitary
+$\left(\begin{smallmatrix}0&V^*\\V&I-VV^*\end{smallmatrix}\right)$
+on the original plus the output space. Conjugate the coordinate
+projections, grouping the extra summand with one answer. The initial
+ancilla is the original summand. Separate local ancillas and matrix
+entries in the respective algebras preserve cross commutation. States
+can be purified, or represented by their cyclic vectors.
+
+Write $A_x,B_y$ for the label projections and $E_{xa},F_{yb}$ for
+their two summands. Fix one reference question $o$ on both sides,
+put $A=A_o$, $B=B_o$, $\phi=AB\psi$ and $\chi=\psi-\phi$.
+For every pair,
+\[
+ \|(A_x-B_y)\psi\|^2\le\Delta,\quad
+ \|(E_{yb}-F_{yb})\psi\|^2\le\Delta+D .
+\]
+The first bound is on a mismatch of labels, the second on a mismatch
+of events that include the bit. The joint label probabilities at any
+two cells differ by at most $4\Delta$, by comparing along a row and
+then a column to the corresponding single marginals. In particular
+$|\|\phi\|^2-w|\le4\Delta$.
+
+Abbreviate $E=E_{xa},F=F_{yb}$. Splitting
+$\chi=(I-B)\psi+(I-A)B\psi$, we get
+$\|E\chi\|\le2\sqrt\Delta$. The reverse splitting gives
+$\|F\chi\|\le2\sqrt\Delta$. Moreover
+\[
+ \|(I-B)F\phi\|\le
+ \|F\chi\|+\|(F-E_{yb})\psi\|+\|(I-B)E_{yb}\psi\|
+ \le 4\sqrt\Delta+\sqrt D ,
+\]
+and likewise $\|(I-A)E\phi\|\le4\sqrt\Delta+\sqrt D$.
+This extra use of the opposite player's answer on the same question
+controls the first variation. Indeed
+\begin{align*}
+ |\langle EF\phi,(I-B)\psi\rangle|
+   &\le\|(I-B)F\phi\|\,\|E(I-B)\psi\|,\\
+ |\langle EF\phi,(I-A)B\psi\rangle|
+   &\le\|(I-A)E\phi\|\,\|(I-A)B\psi\|.
+\end{align*}
+The second factor on each line is at most $\sqrt\Delta$. The quadratic
+term is bounded by $\|E\chi\|\|F\chi\|\le4\Delta$. Consequently
+replacing $\psi$ by $\phi$ in the joint bit probability costs at most
+$20\Delta+4\sqrt{\Delta D}$.
+
+Complete other labels to bit zero. On $\phi$ this costs at most
+$8\Delta$ in unnormalized probability. For example,
+$\|(I-A_x)\phi\|\le\|(I-A_x)B\psi\|+\|(I-A)B\psi\|\le2\sqrt\Delta$,
+and similarly on the other side. Normalize $\phi$, using any table
+if it vanishes, and replace its weight by $w$. This proves
+\eqref{e:branch}. For limiting tensor inputs take a convergent
+subsequence of the binary tables.
+\end{proof}
+
+
+\section{Fitting the regions together}\label{s:fit}
+
+The arithmetic input is the following form of the joint prefix result
+\cite{Prefix}. Fix the dimension. For data of binary length $h$ in
+fixed presentations, let $E\subseteq F\subseteq[0,1]^d$ be compact
+convex, $F$ nonempty and upper, $E$ lower or empty. Then on a common
+set of binary-answer questions there are symmetric rational functionals
+$R$ (a vector) and $Z$ (a scalar) such that
+\begin{align}
+ Z[p]&\ge0,\qquad
+ \theta\cdot R[p]\le h_U(\theta)+Z[p]\qquad(\|\theta\|_1=1)
+                  \label{e:local}
+\end{align}
+with $U=E$ in the tensor model and $U=F$ in the commuting model.
+For empty $E$ omit the tensor assertion. Every point of $U$ is
+approached by synchronous strategies with $Z$ tending to zero.
+Question count and total absolute coefficient mass are at most
+polynomial in $h+1$. The exponents and constants may depend on the
+fixed presentations. Here the test asks about a whole vector of
+prefixes at once. Having a separate scalar verifier for each
+$\theta$ would supply neither the common $Z$ nor the joint witnesses.
+We now prove the rest of the inverse theorem using just this input.
+
+\subsection{Small cubes and the roles of the labels}
+
+Take $b\in\Q^d\cap\operatorname{int}P$, and choose rational $r>0$
+so $b+[-r,r]^d\subset P$. Write
+$h=h_{C-b}(\theta)\ge r$ for any of the three targets and unit prices,
+where throughout this proof unit means $\|\theta\|_1=1$.
+Let $\eps=2^{-k}$. Take the finite list of cubes
+$C_j=o_j+\eps[0,1]^d$ on the grid of mesh $\eps/2$ whose interiors
+meet $L$. Their interiors cover $L$. For large $k$ they are a
+uniform positive distance inside $T$. Put
+\[
+   F_j=(L\cap C_j-o_j)/\eps,\qquad
+   E_j=(\cl(K\cap\operatorname{int} C_j)-o_j)/\eps .
+\]
+Here intersections are taken before translation. Their presentations
+are uniform with $O(k+1)$ bits of data, since the grid corners have
+that size. For $E_j$ simply filter the enumeration by an open test.
+For $F_j$ pull back the complementary open boxes. Thus the same
+polynomial bounds hold for every label. The finite choice of which
+interiors meet $L$ and which meet $K$ is made externally.
+
+Give a cube meeting $K$ in its interior a copy of $G_1$, and every
+other cube a copy of $G_2$. We call a cube available in a model
+precisely when its game has perfect play there. Thus none is available
+locally, the first kind is available for tensor play, and both are
+available for commuting play. Add a label for each vertex of $P$.
+For a cube put $v_j=o_j-b$, and for a vertex put $v_j$ equal to the
+vertex minus $b$. Choose $M>0$ bounding all $\|v_j\|_\infty$, independent
+of $k$, and use the two games with
+$M\sqrt\eta<r/4$ and $\eta<1$.
+
+There is one set $Q$ of $q=\poly(k+1)$ questions. Take a product of the
+two fixed question sets of $G_1,G_2$ and an interval of indices long
+enough for the largest prefix question set. Both players draw
+independently and uniformly. For each cube use a fixed injection of
+its prefix questions into $Q$, for instance keeping the other two
+coordinates at a constant. Restrict to these indices when evaluating
+its functionals $R_j,Z_j$, with constants expanded by normalization.
+The restriction of a binary strategy is a legitimate strategy for
+the prefix test. To write these functionals as payments per uniformly
+sampled cell costs a factor $q^2$. In the reverse direction the
+binary measurements extend to all indices by a fixed common default.
+An independent strategy for the game $G_i$ uses its own coordinate
+on \emph{every} question. These conventions avoid a product of
+question sets over all the cubes.
+
+\subsection{One rational rule}
+
+A vertex answer gives just its label. A cube answer gives the label,
+a bit and an answer for its game. For a table $p$ write
+$\alpha_j,\beta_j$ for the mean marginal probabilities of the label
+and $m_j=(\alpha_j+\beta_j)/2$. Use $w_j$ for the mean probability
+that both labels are $j$. Put $\Delta_j,D_j$ as in
+Lemma~\ref{l:branch}, with $D_j=0$ at a vertex. Then
+\begin{equation}\label{e:budget}
+ \sum_j m_j=1,\qquad
+ 0\le w_j\le m_j,\qquad
+ \Delta_j=2q^2(m_j-w_j),\qquad
+ \dis(p)\le\sum_j(\Delta_j+D_j).
+\end{equation}
+For a cube let $t_j$ be the mean probability that both labels are $j$
+and its game is won. Let $u_j$ be the (unnormalized) matched bit table
+of Lemma~\ref{l:branch}. Every expression here is linear in $p$.
+
+Choose a rational $c\ge 2/r$ and a positive integer $H=H(k)$ to be
+specified. Pay in expectation
+\begin{equation}\label{e:rule}
+ b+\sum_{\rm vertices} w_j v_j+
+ \sum_{\rm cubes}\big\{ t_j v_j+
+   \eps\big(R_j[u_j]-c v_j Z_j[u_j]-H v_j D_j\big)\big\}.
+\end{equation}
+For polynomially bounded $H$ this table takes values strictly inside
+$T$ for large $k$. Indeed each cell with specified answers has at
+most one matched label. Its value without the terms in $\eps$ is $b$,
+a vertex of $P$, or one of the $o_j$. Each is uniformly interior.
+The perturbation on that cell is at most $\eps\poly(k+1)$, including
+the factor $q^2$ for converting sums into payments. The total
+number of cubes never occurs in this bound. All rules are symmetric.
+
+For the lower inclusions, always choose one label. Vertices are exact.
+On an available cube play the two strategies independently, winning its
+game perfectly and approaching a prescribed point of $E_j$ or $F_j$
+with $Z_j\to0$. On unused indices use the binary default. This is
+synchronous play, so $D_j=0$. The resulting limiting vector is the
+desired point in original coordinates. The open-cover property and
+convexity give all lower inclusions. Products of the two commuting
+implementations on separate spaces are legitimate commuting strategies.
+
+\subsection{No gain from selective reporting}
+
+Fix a price and a model. Bound each summand of the offset from $b$
+by $h m_j$, retaining a uniform surplus for disagreement. A vertex
+contributes at most $h w_j$. In an unavailable cube
+Lemma~\ref{l:select} gives $t_j\le\sqrt\eta\,m_j$, since the extra
+independent local questions can be averaged out. In any model the
+terms multiplied by $\eps$ have absolute price at most
+$\eps\poly(k+1)m_j$ for polynomial $H$. Indeed even a single
+matched entry is at most $q^2 w_j$ and $D_j\le q^2 w_j$.
+Thus for all sufficiently large $k$ an unavailable cube contributes
+at most $h m_j-r m_j/4$. So does an available cube with
+$\theta\cdot v_j<r/2$, using $0\le t_j\le m_j$.
+
+In the remaining case $\theta\cdot v_j\ge r/2$. On an honest binary
+strategy $p'$ we have by \eqref{e:local}
+\[
+ \theta\cdot R_j[p']-c(\theta\cdot v_j) Z_j[p']
+ \le h_U(\theta)\le (h-\theta\cdot v_j)/\eps .
+\]
+The last bound uses the inclusion $b+v_j+\eps U\subseteq C$.
+Apply Lemma~\ref{l:branch} to this scalar functional, whose coefficient
+mass is polynomial independently of $H$. Since $t_j\le w_j$, the
+whole contribution is at most
+\begin{equation}\label{e:price}
+ h w_j+\eps A(k)(\Delta_j+\sqrt{\Delta_jD_j})
+             -\eps H rD_j/2
+\end{equation}
+for a polynomially bounded $A(k)\ge1$ independent of label and price.
+Take $H$ an integer with $1+A(k)^2/4\le Hr/2<1+A(k)^2/4+r$.
+Then $A(k)\sqrt{\Delta_jD_j}\le\Delta_j+A(k)^2D_j/4$.
+Now choose $k$ large enough for all earlier requirements and for
+$\eps(A(k)+1)\le r/(4q^2)$. The bound in \eqref{e:price} is at most
+\[
+        h m_j-\frac{r}{4q^2}\Delta_j-\eps D_j .
+\]
+In the crude cases $\Delta_j+D_j\le3q^2m_j$, so the surplus pays
+at least $r(\Delta_j+D_j)/(12q^2)$. Summing and using
+\eqref{e:budget} proves \eqref{e:strict} for the rational rule with
+$\gamma=\min(\eps,r/(12q^2))$. The estimate is simultaneous in
+all prices and all three models. Closed convex sets are determined
+by these support inequalities.
+
+The sign in front of $Z_j$ illustrates the role of localization.
+A fixed vector penalty hurts at some prices and helps at the opposite
+ones. Within a sufficiently small cube the latter prices already
+leave room to spare. Only the others need the sharp conditional bound.
+
+
+\section{Replacing private probabilities by a deterministic rule}
+\label{s:det}
+
+The argument works for any interior rational payoff table with
+synchronous lower witnesses and a uniform margin as in \eqref{e:strict}.
+It requires no description of the target bodies.
+
+\begin{lemma}\label{l:colour}
+Fix finitely many strictly positive rational probability vectors
+on a finite set of colours. For any $\zeta>0$ and all sufficiently
+large even multiples $N$ of a common denominator, each vector $\pi$
+is the exact density vector of a colouring of $\mathbb Z/N$ invariant
+under negation. The colour of zero can be prescribed. For every
+colour $l$ and nonzero frequency $s$ the colouring satisfies
+\[
+ \left|\frac1N\sum_t 1_{\{\mathrm{colour}(t)=l\}}
+                  \exp(2\pi\mathrm i st/N)\right|\le\zeta .
+\]
+\end{lemma}
+\begin{proof}
+Give $0,N/2$ the prescribed colour, so each requested residual
+count is nonnegative and even. First colour the other opposite pairs
+independently with law $\pi$. For a fixed colour and frequency, the
+centered unnormalized sum is a sum of independent centered real
+variables bounded by two. Its fourth moment is $O(N^2)$, since any
+index occurring just once contributes zero. With probability tending
+to one all these sums, including frequency zero, have magnitude at
+most $N^{7/8}$, by the fourth moment bound and a union bound over
+$O(N)$ choices. At a nonzero frequency the mean is $O(1)$, by
+cancellation on the entire group. At zero the counts therefore
+differ from the required counts by $O(N^{7/8})$. Move opposite pairs
+from surplus to deficit colours until the counts are exact. Each
+unnormalized sum changes by $O(N^{7/8})$. Division by $N$ gives the
+claim.
+\end{proof}
+
+For each ordered cell $(x,y,a,b)$ express the payment as a strictly
+positive rational mixture of the listed $t_l$. To see this, first
+give a sufficiently small equal weight to every entry. The required
+remaining average still belongs to $T$, and is a rational point of
+a rational convex hull, so has rational barycentric coefficients.
+Use identical mixtures and colourings for transposed cells.
+Enlarge each question by an independent uniform letter in
+$\mathbb Z/N$. On letters $s,t$, pay the listed vector whose colour
+is assigned to $t-s$ in this cell. On $x=y$ prescribe colour at zero
+to give $t_+$ for $a=b$ and $t_-$ otherwise. Thus the rule on the
+expanded diagonal is as asserted, and the rule is symmetric.
+
+Given any strategy for this rule, average each local measurement over
+its extra letter, producing a table $\bar p$ for the rational rule.
+Realize the original measurements by projections and a unit vector
+$\psi$, including the local case by a diagonal shared-randomness
+realization. Write $u_{xa,s}=A_{xa,s}\psi$, $v_{yb,t}=B_{yb,t}\psi$,
+with bars denoting means over letters, and put
+\[
+ V_{xa}=\EE_s\|u_{xa,s}-\bar u_{xa}\|^2,\qquad
+ W_{yb}=\EE_t\|v_{yb,t}-\bar v_{yb}\|^2 .
+\]
+For a fixed cell and colour, the difference between its actual joint
+contribution conditional on $x,y$ and its prescribed density times
+$\bar p(a,b\mid x,y)$ has magnitude at most
+$\zeta\sqrt{V_{xa}W_{yb}}$. Indeed, subtract the density from the
+indicator kernel. This kills the constant in either variable. The
+normalized convolution on the centered vectors has norm at most
+$\zeta$ by finite Fourier diagonalization, also with Hilbert space
+coefficients. Apply Cauchy--Schwarz.
+
+The variances themselves are paid at identical base questions. For
+$\bar d_x=\Pr_{\bar p}[a\ne b\mid x,x]$,
+\begin{align*}
+ \sum_a(V_{xa}+W_{xa})
+ &=2-\sum_a\big(\|\bar u_{xa}\|^2+\|\bar v_{xa}\|^2\big)\\
+ &\le 2-2\Re\sum_a\langle\bar u_{xa},\bar v_{xa}\rangle
+   =2\bar d_x .
+\end{align*}
+Let $m$ be the answer count, and $J=\sum_l\|t_l\|_\infty$. The
+absolute error at any unit price is therefore at most
+\[
+ \frac{\zeta J}{2q^2}\sum_{x,y,a,b}(V_{xa}+W_{yb})
+                \le\frac{\zeta Jm}{q}\dis(\bar p).
+\]
+Take $\zeta$ so the coefficient is less than half the margin of the
+rational rule. Thus every upper bound survives, with at least
+$\gamma\dis(\bar p)/2$ to spare using the old $\gamma$.
+In particular the new disagreement sum is at most
+$N^2\dis(\bar p)$, since all the corresponding identical-letter
+terms occur in these averages. Strategies ignoring the letters
+preserve exactly every expected vector of the rational rule and
+preserve synchrony. This proves Theorems~\ref{t:det} and~\ref{t:three}.
+
+\section{Two limits and a forced operation}
+
+\begin{proposition}\label{p:alphabet}
+For any rational payoff table with answer counts $m,n$ with $mn>1$,
+the three regions have a \emph{common rational point} $b_0\in P$
+such that, for each region $C$,
+\[
+       b_0-\frac{C-b_0}{mn-1}\ \subseteq C .
+\]
+In particular a simplex of dimension $d$ as any one of the three
+regions requires $mn\ge d+1$. Equal one-bit answers cannot realize
+all regions, even with signed payoffs. For a nonnegative scalar
+table, the local maximum is at least $1/\min(m,n)$ times the commuting
+maximum.
+\end{proposition}
+\begin{proof}
+Use the point of independent uniform answers. Cyclically shift the two
+outputs independently. The mean over all $mn$ shifts is this same
+point for every strategy. The mean omitting just the unshifted pair
+gives the inclusion. In a simplex apply it to each vertex. Its own
+barycentric coordinate in $b_0$ must be at least $1/(mn)$, so their
+sum gives the bound. For the scalar bound retain one player's marginal
+and answer independently uniformly on the other side. Each resulting
+joint entry dominates the old one divided by the randomized side's
+answer count. This local procedure works on either side.
+\end{proof}
+
+The interior provision for deterministic tests has content. For
+example, in a synchronous win test with the full uniform question law,
+every synchronous table wins on the diagonal. In the realization of
+Theorem~\ref{t:det} even a minimizer of any individual coordinate
+is synchronous, so no coordinate can reach zero. The classification
+for rational payoffs has no such restriction.
+
+\begin{corollary}\label{c:normal}
+For the games of Theorem~\ref{t:det}, a boundary point earned by a
+normal spatial strategy is a finite convex combination of points
+earned by synchronous finite-dimensional strategies in the same
+supporting face. In particular the boundary points attainable in
+normal spatial play are exactly those attainable in finite dimensions.
+\end{corollary}
+\begin{proof}
+Choose a nonzero supporting price for $K$. Normal spatial strategies
+give points in $K$ by finite-rank approximation, hence must agree on
+equal questions at equality. Decompose a density matrix into countably
+many pure states. Each component of positive weight is optimal.
+After local projective dilation, in Schmidt bases the equalities for
+each outcome are $A_{xa} S=S B_{xa}^{\mathsf T}$ with diagonal Schmidt
+matrix $S$. Restrict first to the supports, which are invariant by
+these equalities and their adjoints. Each measurement commutes there
+with $S^2$. Every positive eigenvalue has finite multiplicity. All
+payoffs are therefore a countable mixture of the synchronous finite
+blocks, each on the supporting face. In finite-dimensional payoff
+space this mean belongs to the ordinary convex hull. Indeed an interior
+point relative to the closed hull is enclosed by a simplex from the
+ordinary hull, and at a relative boundary point one intersects with
+a supporting hyperplane carrying all the mass and inducts on dimension.
+Finite lotteries are finite tensor strategies. The argument applies
+unchanged to a rational change of coordinates on the affine hull.
+\end{proof}
+
+\begin{corollary}\label{c:graph}
+Let $U=[0,1]^s$, $s\ge1$, and $g:U\to[-1,1]^l$ be a computable
+continuous map. There is one rational vector game paying $(u,t,v)$
+such that for every $x\in U$ the price
+\[
+                       2x\cdot u-t
+\]
+has the unique optimal payoff $(x,\|x\|_2^2,g(x))$ in \emph{both}
+quantum models. If the game is played within $\rho$ of optimality,
+then $\|u-x\|_2\le\sqrt{\rho}+\sqrt{s}\rho$ and for any $a>0$
+\[
+  \|v-g(x)\|_\infty\le
+         \omega_g(a)+2\rho/a^2+2\rho ,
+\]
+where $\omega_g$ is any modulus bounding variation at distance $a$.
+The optimal value is just $\|x\|_2^2$.
+\end{corollary}
+\begin{proof}
+Use $K=L$ the convex hull of the displayed graph together with a
+full-dimensional rational simplex in $U\times[2s+1,2s+2]\times[-1,1]^l$.
+Use that simplex for $P$. The graph and the hull are computably
+compact, by effective uniform continuity on the cube and the finite
+convex combination bound. Thus the hull is upper. Strict inclusion
+of a small rational box about a rational point in its interior is
+semidecidable by support inequalities on the compact unit sphere
+(with a strictly positive margin). This enumerates dense rational
+points, so the hull is lower. Theorem~\ref{t:three} applies.
+At a graph point the regret is exactly $\|u-x\|_2^2$, and on the
+extra simplex it is at least one. Hence the latter has weight at most
+$\rho$, and graph points farther than $a$ have weight at most
+$\rho/a^2$. Average and use Cauchy--Schwarz.
+\end{proof}
+
+Thus an entire operation can be forced even when the scalar optimum
+is the same elementary polynomial for every choice of the operation.
+The input is a price on a fixed device. At a rational input the price
+itself is rational. The same proof works for blind absorbing play
+by the closed-region theorem of \cite{Blind}. No assertion that a
+finite strategy computes the exact output is needed.
+
+\paragraph{Earlier scalar classifications.}
+The December 15 manuscripts \cite{Single,Four} give all individual
+tensor values with one-bit answers and all ordered quadruples of
+classical, tensor, commuting and nonsignalling values for one win
+predicate, subject to their respective arithmetic and endpoint
+conditions. See also the independent two-value proof in \cite{All}.
+Prescribing scalar optima does not specify the set of vectors
+earned with one common strategy. For example, a square and a
+triangle can have the same two coordinate maxima. Theorems
+\ref{t:three} and \ref{t:det} prescribe the support function in
+every signed direction for the same list of readings.
+
+\paragraph{Finite checks.}
+\path{payoff_regions_check.py} verifies the conditional bound on
+rational projective strategies including zero matched weight, the
+absorption of the mixed square-root term, and centered cyclic
+covariances by an exact Gram estimate.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{Prefix} Jason Gray mathematics programme,
+\emph{Two convex regions on a common Bell section}, \path{joint-prefix.tex}.
+\bibitem{All} Same programme,
+\emph{Exactly which pairs of values can one finite game have?},
+\path{../separable/all-values.tex}, Section 3.
+\bibitem{Threshold} Same programme,
+\emph{A fixed deterministic interference channel with}
+\emph{a noncomputable capacity region}, \path{../clocks/interference.tex}.
+\bibitem{Two} Same programme, \path{../separable/two-values.tex},
+Section 4.
+\bibitem{Blind} Same programme, \emph{Payoff regions of finite blind games},
+\path{blind-play.tex}, Theorem 1.1.
+\bibitem{Single}
+\href{https://github.com/devinokeefe/information-theory/blob/1aec2545366ec3b8e649400b77f8d8216b22c91b/papers/values-of-nonlocal-games/src/results.tex}
+{\emph{The values of finite nonlocal games with independent uniform
+questions and binary answers}}, Theorem 1.1, 15 December 2026.
+\bibitem{Four}
+\href{https://github.com/devinokeefe/information-theory/blob/f027426738a75b87ba94372480d203f7fc124bed/papers/joint-values-of-nonlocal-games/src/results.tex}
+{\emph{Joint values of nonlocal games and pairs of norms in free
+group algebras}}, Theorem 1.1, 15 December 2026.
+\end{thebibliography}
+\end{document}

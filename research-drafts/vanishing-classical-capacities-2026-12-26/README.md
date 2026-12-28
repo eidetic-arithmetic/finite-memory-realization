@@ -1,5 +1,7 @@
 # Vanishing classical capacities and perfect joint communication — research draft, 26 December 2026 UTC
 
+**28 December 10:49 UTC:** [Tensor-grid continuation](perfect-joint-communication/TENSOR-SELECTORS-PROVENANCE.md), exact paper and checker.
+
 **Eidetic Arithmetic research programme — Jason Gray and Nick Etz.**
 
 **27 December 2026 UTC — credit-only edition.** The present manuscript PDFs carry both names visibly on the first page, with matching PDF author metadata. Standalone TeX bylines and written research-note headers likewise carry both names; original AI assistance and priority acknowledgments are preserved. The PDFs use incremental non-overlapping title-page credit overlays, not rebuilt mathematical content. All original pages and mathematical text are preserved. [Original public edition](https://github.com/eidetic-arithmetic/finite-memory-realization/tree/913d6b85beec44ff85512d737bb4cfb5b9a35986/research-drafts/vanishing-classical-capacities-2026-12-26) and `SOURCE-BLOBS.tsv` retain the exact original source snapshots; [ATTRIBUTION-EDITION.tsv](ATTRIBUTION-EDITION.tsv) maps changed source blobs to their credit-only versions, and `SHA256SUMS` inventories current bytes. Historical descriptions below refer to those earlier source editions. No new proof or LaTeX certification is claimed.
