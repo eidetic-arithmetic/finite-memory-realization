@@ -1,0 +1,923 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.94in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor}
+\usepackage[colorlinks=true,allcolors=teal!65!black]{hyperref}
+\hypersetup{pdftitle={Local information and finite Nash selection spectra},pdfauthor={Jason Gray and Nick Etz}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\X}{2^{\mathbb N}}
+\newcommand{\M}{\mathrm M}
+\newcommand{\D}{\mathcal D}
+\newcommand{\T}{\mathsf T}
+\newcommand{\C}{\mathsf C}
+\newcommand{\NS}{\mathsf N}
+\newcommand{\Loc}{\mathsf L}
+\newcommand{\co}{\operatorname{conv}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\pa}{\mathcal U}
+\newcommand{\NE}{\operatorname{NE}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\aff}{\operatorname{aff}}
+\newcommand{\Q}{\mathbb Q}
+\setlength{\emergencystretch}{2em}
+\newcommand{\spec}{\operatorname{Spec}}
+\newcommand{\dg}{\operatorname{deg}_{\M}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\Si}[1]{\Sigma^0_{#1}}
+\newcommand{\PiC}[1]{\Pi^0_{#1}}
+\newcommand{\cl}{\operatorname{cl}}
+\title{Local information and finite Nash selection spectra}
+\author{Jason Gray and Nick Etz}
+\date{28 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A local selection degree records what one program can solve on
+a neighborhood of an equilibrium. With finitely many degrees and
+no Nash segments in any implementation, simultaneous attainment
+is governed by a finite matching condition. We prove this for
+one color and for two colors with a common positively weighted
+player. With computable product lifting, each constrained label
+has a unique center. In the finite-profile case an independent
+two-color cut gives a lower bound of fifteen on the size of a
+finite spectrum outside the rational lottery orders. Finally
+we give an obstruction to visible Nash segments using incomplete oracles below the halting degree.
+\end{abstract}
+
+\section{The problem}
+Fix all public sets of colored report arrays in the geometric
+model of \cite{fixed}. Each side has nested compact convex
+local, tensor, commuting and outer bodies of common full span
+in finite rational affine coordinates. The endpoints are rational
+polytopes, tensor has a c.e.\ dense rational list and commuting
+is effectively closed in a rational box. The two utilities are
+rational separately affine and jointly separate strategies by
+their reports against all opposite outer strategies. A public
+set is the convex hull of all tables at a fixed pair of finite
+colored lists, with one strategy reused throughout each row
+and column. Allow all reduced implementations in all finite
+dimensions giving these same sets.
+
+The spectrum records the pairs of degrees of finding a Nash
+profile in tensor and commuting play. Use ordinary Medvedev
+reducibility on fast rational names, so $a\le b$ means a single
+program converts every solution name of $b$ into one of $a$.
+Meet means tagged choice and join requires both answers.
+Finite data for fixed games can be hard-coded. Rational splitting
+\cite{fixed} gives a common smaller game $G$ with color-preserving
+section and projection. In mean and residual coordinates the
+report is $F(x,y)+B(s,t)$ with $B$ bilinear, and every finite
+array admits a joint simulation in $G$ with the indicated means.
+The section sets residuals to zero.
+
+The difficulty with tagged choice is concentrated at shared
+section solutions. Even a union of two compact sets may give
+no way to name the summand. We keep track of what can be solved
+near each point, including at such intersections.
+Theorem~\ref{thm:germhall} gives the one-color matching rule.
+Theorem~\ref{jointtest} uses a single matching for both colors.
+Theorem~\ref{th:commoncut} treats finite profile sets even when
+the positive weights fall on opposite players. The last section
+drops the prohibition on segments and studies a computational
+obstruction to their occurrence. We do not obtain a classification
+for arbitrary families with segments or an algorithm extracting
+the incidence data from an index of the public family.
+
+
+\section{Local degrees and the matching condition}\label{sec:germhall}
+Fix one middle color throughout this section. Suppose the projection
+$D$ of the spectrum in this color is finite and no reduced implementation
+of this public family contains a nonconstant line segment of Nash
+profiles in this color. Equilibrium sets may be infinite. Use one
+fixed smaller game $G$ and allow every rational splitting through it
+as in \cite{fixed}. Put $K_H=\NE(H)$ in the chosen color and
+$T=\dg K_G$. Write $S_H$ for the embedded copy of $K_G$ in $K_H$,
+called the section solutions. Thus $T$ is greatest in $D$.
+
+For a point $z\in K_H$, consider the ordinary problems
+\[
+             S_H\cup(K_H\cap V)
+\]
+as $V$ ranges over open neighborhoods of $z$ in profile space.
+A problem here asks for a name of a point of the union, with no
+tag. No description of $V$ is supplied to the solver.
+We first prove that the degree stabilizes for all sufficiently
+small neighborhoods. Denote the stable value by $g_H(z)$.
+
+\begin{lemma}\label{lem:germcut}
+The stable value exists and belongs to $D$. It can be realized
+by restrictions of $H$ whose solution sets contain a relative
+neighborhood of $z$ and $S_H$, with all remaining solutions in
+any prescribed neighborhood of $z$. In particular for arbitrarily
+small open balls $B$ about $z$ the problem $S_H\cup(K_H\cap B)$
+has this same degree.
+\end{lemma}
+\begin{proof}
+We give details of the restriction because the section can meet
+the closure of the other solutions. By \cite[Section 3]{rigidity},
+each equilibrium strategy is extreme, distinct equilibria share
+neither strategy, and a section strategy in an equilibrium implies
+that the profile belongs to $S_H$. Projection of $K_H$ to either
+one of its strategy coordinates is therefore a homeomorphism onto
+its image, by compactness. The same reference gives fixed deviations
+in $G$ and weights $\lambda,1-\lambda$ in $[0,1]$ such that
+the weighted sum of the two gains from those deviations is
+nonnegative everywhere. This holds in $H$ for their lifts by
+joint simulation. Fix a player of positive weight.
+
+On that player's side take a rational open box $W$ about the selected
+strategy of $z$. Replace the body $A$ in the selected and all
+smaller colors by $(A+L)/2$, where $L$ denotes the embedded
+smaller body in the corresponding color. In the selected color
+convexify this replacement together with a patch of the original
+body. For tensor use the closure of the old dense rational list
+inside $W$, and for commuting use $A\cap\overline W$. These patches
+contain $A\cap W$ and are contained in $A\cap\overline W$.
+All other bodies stay unchanged. The halfway bodies retain full
+span, sections and nesting. Rational operations on lower lists
+give the required tensor presentation, and compact projection gives
+the upper presentation for commuting, including convexification.
+The local body remains rational polytopal. Full span preserves
+strategic separation. Containment in $H$ and retention of $G$
+give the two public inclusions at every pattern.
+
+At any new equilibrium the deviation gains are nonpositive.
+The positively weighted player's specified deviation must therefore
+be optimal. A strict improvement in the old game would improve
+halfway towards this deviation as well. The opponent has lost
+no deviations, so the equilibrium is old. By extremality, its
+selected strategy is in the patch or the halfway body. In the
+latter case it is a section strategy, since both constituents of
+a midpoint representing an extreme point coincide. Conversely
+every old equilibrium retained is optimal. The cut therefore
+contains $S_H$ and all old solutions with selected strategy in $W$,
+and its extra solutions have selected strategy in $\overline W$.
+
+Take nested boxes shrinking to the selected strategy, each closure
+in the preceding interior. Their solution sets decrease, so their
+degrees increase weakly and eventually stabilize in $D$.
+Each cut contains a relative neighborhood of $z$, and the extra
+solutions eventually lie inside any prescribed neighborhood by
+the homeomorphism above. Every sufficiently small neighborhood
+problem is thus sandwiched by two stable cuts, which proves
+the assertion independently of all choices.
+\end{proof}
+
+For any mass problem $a\le T$, the inequality $a\le g_H(z)$
+therefore means exactly that one program solves $a$ on all names
+of solutions in some relative neighborhood of $z$. Indeed the
+forward implication uses a stable box. Conversely take an open
+rational box $U$ about $z$ inside the domain of local validity
+on $K_H$, and a stable box $V$ with closure inside $U$.
+On the stable problem use the local program inside $U$ or the
+section reduction outside $\overline V$, racing the open tests.
+
+\begin{lemma}\label{lem:germprime}
+Each $\dg K_H$ is a nonempty finite ambient meet of values $g_H(z)$.
+For any finite nonempty list $d_j\le T$ of mass problem degrees,
+\[
+       \bigwedge_j d_j\le g_H(z)
+       \quad\Longleftrightarrow\quad
+       (\exists j)\ d_j\le g_H(z).
+\]
+\end{lemma}
+\begin{proof}
+Choose a finite subcover of $K_H$ by sufficiently small rational
+open boxes about points $z$, each giving a stable neighborhood
+problem. From a solution wait for strict membership in a covering
+box and output its tag and the same solution. The reverse reduction
+forgets the tag.
+
+For the forward implication run a reduction to the tagged choice
+on a name of $z$ with strict slack at every precision, using a
+stable neighborhood problem. A finite prefix decides a tag $j$.
+All points in a sufficiently small rational open box $U$ about $z$
+admit this prefix, and we may take $U$ inside the original
+neighborhood. Choose a smaller stable rational box $V$ with
+$z\in V$ and $\overline V\subset U$. On a solution of
+$S_H\cup(K_H\cap V)$ wait for membership in $U$ or outside
+$\overline V$. In the first case attach the prefix to the input
+tail and use the chosen reduction. In the second case the input
+is a section solution, which solves $d_j$ by $d_j\le T$.
+Either test suffices on their overlap. Only finite rational data
+and individual programs have been fixed. The converse follows
+by giving the indicated tag.
+\end{proof}
+
+Let $P$ consist of the proper values $g_H(z)<T$ across all
+implementations and splittings, ordered by Medvedev reducibility.
+Call a label \emph{free} if it occurs outside $S_H$ somewhere.
+For a remaining label $p$, called \emph{section-bound}, let
+$C(p)\subseteq K_G$ consist of the centers $c$ at whose embedded
+profile the label occurs in some implementation. Put
+\[
+              U(d)=\{p\in P:d\le p\}.
+\]
+\begin{theorem}\label{thm:germhall}
+The map $U$ identifies $D$ with the following upper sets of $P$
+ordered by reverse inclusion. Among the minimal elements of the
+upper set, the section-bound labels must admit distinct representatives
+from their sets $C(p)$. The empty upper set represents $T$.
+Equivalently every subcollection of these required labels must have
+at least its cardinality many centers in union. Each center list
+can be truncated arbitrarily to $|P|$ entries if longer.
+\end{theorem}
+\begin{proof}
+By Lemma~\ref{lem:germprime} each $d\in D$ is the meet of $T$
+and its labels in $U(d)$, proving order reflection. In a finite
+decomposition for a particular $H$, every minimal member of
+$U(\dg K_H)$ occurs among its actual local labels by the same
+lemma. Distinct section-bound labels in this list must occur
+at distinct points of $S_H$.
+
+Conversely choose witnesses for the minimal labels of a nonempty
+upper set with the specified matching, using off-section witnesses
+for free labels. Take stable cuts as in Lemma~\ref{lem:germcut}.
+In the finite amalgamation of \cite[Section 7]{decision} each cut
+uses the common mean coordinates and its own padded residual block.
+The solution set is exactly the union of the padded solutions.
+Indeed each old equilibrium remains optimal since a deviation in
+a different block gives the report of its section mean. Conversely
+both strategies are extreme in the amalgamation, so each lies in
+a single padded body. In different blocks the residual contribution
+vanishes. Resetting either strategy to its section leaves its payoff
+unchanged, and every deviation against the reset strategy has the
+report previously available by a section deviation. No sharing
+then forces both residuals to vanish. In a common block restriction
+gives an equilibrium of that block.
+
+In this common space the chosen centers are distinct, since
+nonsection points have nonzero private blocks and the remaining
+centers were matched. Choose disjoint rational open boxes around
+them and smaller closed rational boxes inside with centers in
+their interiors. Make the cuts so small that each block's
+nonsection solutions lie inside its smaller box. These choices
+can be made before cutting because the splitting coordinates and
+full spans are unchanged. On the union wait for entry in a larger
+box or for being outside all smaller closed boxes. In a larger
+box project to that block and output its tag. This works also
+on section solutions. Outside all smaller boxes the point belongs
+to the common section and any tag works. The opposite reduction
+pads the tagged solution. The ambient meet of the minimal labels
+is therefore realized, and its upper set is the required one by
+Lemma~\ref{lem:germprime}. The matching equivalence is Hall's
+theorem. Truncation preserves every Hall inequality involving a
+truncated list since that list alone then has size $|P|$.
+\end{proof}
+
+The finite description is intrinsic to the given family. It does
+not compute the labels or center lists from an index of the family.
+
+\section{What computable lifting adds}\label{sec:germprod}
+Continue with the same hypotheses. Form the equal-weight reduced
+product $J$ of two implementations $H,H'$ as in
+\cite[Section 6]{lotteries}. Write $\pi$ for the quotient on profiles.
+Use the diagonal section of $G$ and the average of the two projections.
+The latter descends to the quotient, since testing against diagonal
+section strategies distinguishes the averaged means. These maps
+give a splitting with the required simulations by mixing the two
+block simulations with a common fair choice of block.
+
+We say that products lift computably in this color if for each
+such product a single ordinary functional takes names of quotient
+equilibria to names of their equilibrium lifts. A lift always
+exists since the unreduced Nash set is $K_H\times K_{H'}$ and
+equivalence preserves all deviation tests. It is unique under
+our no-segment hypothesis. Indeed the fiber is convex, and every
+lift is an equilibrium, so distinct lifts would project a nontrivial
+segment of equilibria to a factor. Thus the inverse on solution
+sets is continuous by compactness. In particular $\pi(z,w)$ is
+on the diagonal section exactly when both inputs are section
+copies of the same solution of $G$.
+
+\begin{proposition}\label{prop:germlift}
+Products lift computably in the commuting color under the hypotheses
+above. The same holds in tensor play if the smaller game has no
+nonzero passive direction on either side.
+\end{proposition}
+\begin{proof}
+In commuting play the feasible product fiber over the given name
+is effectively closed relative to that name in a known rational
+compact box. The fiber is a singleton by uniqueness, since all
+feasible lifts are Nash. At any requested precision search for
+a rational open box of smaller diameter containing the fiber,
+certifying coverage of the ambient box by this open box and the
+enumerated complement. This gives the lift. For tensor the
+no-passive-direction inversion of \cite[Section 6]{lotteries}
+recovers the block strategies themselves from any quotient solution.
+\end{proof}
+
+\begin{theorem}\label{thm:germprod}
+Assume products lift computably. Then
+\[
+       g_J(\pi(z,w))=g_H(z)\vee g_{H'}(w).
+\]
+The section-bound labels form a lower ideal in $P$. Each has a
+unique center, and comparable section-bound labels have the same
+center. The free labels form the complementary upper ideal.
+\end{theorem}
+\begin{proof}
+To compute a stable neighborhood solution at $\pi(z,w)$, choose
+small open boxes at the inputs whose product projects into the
+specified neighborhood. Use stable input problems with still
+smaller boxes whose closures are contained in the chosen boxes.
+If both inputs are in the chosen boxes project the pair.
+If either lies outside its smaller closed box, that input is a
+section solution and gives a diagonal section answer. These are
+open tests covering the domain. Conversely choose the product
+neighborhood so small that all lifts there lie in the desired
+factor neighborhoods, by continuity of the inverse. A section
+solution lifts to section solutions, so computable lifting gives
+the opposite inequality.
+
+Let $r$ be section-bound at $z$, the lift of $c\in K_G$ in $H$,
+and take any $p\in P$ with $p\le r$. Choose any witness
+$g_{H'}(w)=p$. If $w$ differs from the section copy of $c$,
+choose a stable neighborhood of $w$ with closure avoiding that
+copy. Reduce a stable problem at $z$ to this problem at $w$.
+On a strict-slack name of $z$ let the output point be $v$.
+We claim $g_{H'}(v)\le r$. For any stable open neighborhood
+of $v$, a finite prefix of the input suffices to ensure the output
+lies there on valid names, by strict membership and finite use.
+Shrink the input neighborhood and attach this prefix as in
+Lemma~\ref{lem:germprime}, using the section fallback outside
+the smaller closed box. This proves the claim.
+If $v$ were the section copy of $c$, the output near it would
+necessarily belong to the section because the chosen target patch
+avoids a neighborhood of that point. The same prefix argument
+would then give $T\le r$, impossible. Consequently
+$\pi(z,v)$ lies off the diagonal section and by the product formula
+its label is $r\vee g_{H'}(v)=r$, a contradiction. Thus every
+occurrence of $p$ is at the section copy of $c$. Taking $p=r$
+also proves uniqueness.
+\end{proof}
+
+\begin{corollary}\label{cor:germstructure}
+Under computable lifting the projected spectrum is closed under
+ambient joins and is internally a lattice. For each occurring
+center $c$ let $P_c$ consist of its section-bound labels.
+The order $P_c$ with a formal greatest element added is a finite
+lattice. In Theorem~\ref{thm:germhall} the permitted upper sets
+are exactly those meeting each $P_c$ in a principal upper set
+of $P_c$ or the empty set. Ambient binary meet closure holds
+exactly when every $P_c$ is a chain.
+\end{corollary}
+\begin{proof}
+Products yield the ambient join of the global problems by lifting
+and projection. Finite amalgamation supplies a common lower bound
+of any two degrees. Joining all their lower bounds gives the
+internal meet. Each $P_c$ is a lower ideal, and the matching
+condition now requires at most one minimal label there.
+
+For $p,q\in P_c$ take witnesses centered at $c$ and amalgamate
+them. The label at the common section point in the amalgamation
+is below both $p$ and $q$, by padding sufficiently small
+neighborhood problems. It is proper and belongs to $P_c$ by
+Theorem~\ref{thm:germprod}. If $p,q$ have an upper bound in
+$P_c$, their ambient join is a label by the product formula and
+lies in $P_c$ by downward closure. Otherwise the formal top is
+their least upper bound in the enlarged order. Finiteness and
+common lower bounds now give meets there as well.
+
+The upper set of an ambient meet is the union by
+Lemma~\ref{lem:germprime}. If every $P_c$ is a chain such
+unions are permitted, and the construction in
+Theorem~\ref{thm:germhall} realizes the meet since redundant
+larger factors may be dropped. Conversely two incomparable labels
+at a common center have a union of principal upper sets with two
+minimal elements there, which the matching test excludes.
+\end{proof}
+\section{One matching for both colors}
+Assume finite projections and no Nash segments in either color.
+Suppose some player $i$ has positive weight in a certificate for
+each color. The certificates may differ. At every strategy $u$
+of player $i$ used at equilibrium in at least one color record
+\[
+       \tau_H(u)=(g_{\T}(u),g_{\C}(u)).
+\]
+Each entry is the local label at the unique corresponding
+equilibrium, or the greatest degree for that color if absent.
+Ignore the greatest pair. Collect all distinct pairs over all
+implementations. Call a pair free if it occurs off the section.
+For every other pair list its possible section strategies in
+the common coordinates of player $i$ in $G$.
+
+\begin{theorem}\label{jointtest}
+The full spectrum consists exactly of coordinatewise ambient
+meets of subsets of these pairs whose nonfree members admit
+distinct representatives from their lists. The empty subset
+gives the greatest pair. Lists can be truncated to the number of pairs.
+\end{theorem}
+\begin{proof}
+Every implementation gives such a subset by local decomposition.
+Different pairs occupy different strategies.
+Conversely choose one occurrence per pair, using off-section
+occurrences for free pairs. At each chosen strategy take a
+common small rational open box $V$ in its implementation.
+For player $i$ take the halfway local body and the halfway
+bodies in both middle colors, adjoining in tensor the closure
+of the dense entries in $V$ and in commuting the intersection
+of the original body with $\overline V$, convexifying separately.
+Nesting holds because the tensor patch lies inside the commuting
+patch. Keep the outer body and the opponent.
+The halfway deviation argument applies separately in both
+colors. For a present color take the box small enough for
+stabilization. For an absent color take its closure disjoint
+from that compact equilibrium strategy set. The cut has the
+recorded pair.
+
+In the amalgam the chosen strategies on side $i$ are distinct
+by matching and padding. Apply the open tag tests of
+Theorem~\ref{thm:germhall} in those strategy coordinates alone,
+shrinking the cuts first. In either color all extra solutions
+lie over the corresponding small boxes on that side. Thus the
+meet is attained. Truncation again follows from Hall's theorem.
+\end{proof}
+
+Represent marginal labels by principal upper sets, and greatest
+degrees by empty sets. Enumerate subsets passing the matching
+test and take unions in each coordinate by Lemma~\ref{lem:germprime}.
+Independence is equality with the product of the resulting
+projections. This finite procedure presupposes the incidence data.
+
+
+\section{Keeping a single profile across two colors}\label{sec:forced}
+In this section suppose that every reduced implementation has
+finitely many equilibria in each middle color. The first result
+does not require finiteness of the degree spectrum. Write $T,C$
+for the two degrees of the smaller game and $[z]$ for the
+degree of naming a specified profile $z$.
+
+\begin{theorem}\label{th:commoncut}
+For any tensor equilibrium $z$ of any implementation $H$, the
+following pair occurs in the same public family:
+\[
+ \left(T\wedge[z],\
+ \begin{cases}
+ C\wedge[z] &\text{if $z$ is also commuting Nash in $H$},\\
+ C &\text{otherwise}.
+ \end{cases}\right)
+\]
+In fact the new solutions in each color are exactly the section
+solutions together with $z$ if it was Nash in that color.
+\end{theorem}
+
+\begin{proof}
+Use rational split coordinates as in \cite[Section 2]{fixed}.
+We use three conclusions of \cite[Section 3]{rigidity}. First,
+each equilibrium strategy is extreme in its own body. Second,
+if one strategy is on the section, so is the other. Third, in
+each color there are fixed section deviations with weights
+$\lambda,1-\lambda$ such that at every old profile the weighted
+sum of their deviation gains is nonnegative. The last assertion
+passes from the smaller game by joint simulation. These geometric
+conclusions apply separately in the two colors, with possibly
+different weights and deviations.
+
+Write $K$ for an old body on one side and $S$ for the section
+of the smaller body of its color. Start by taking $(K+S)/2$
+in the local color, on each side. Keep the outer bodies.
+Work first in tensor and then in commuting. In each step the
+new smaller-color body on the same side has already been fixed.
+
+\paragraph{Cut construction.}
+On side $i$ of the current color mark for exclusion every
+nonsection equilibrium strategy of this color different from
+$z_i$. In the tensor step also mark all nonsection commuting
+equilibrium strategies on that side different from $z_i$ which
+belong to the old tensor body. These extra points are extreme
+in the tensor body by extremality in the larger body.
+Every marked point is therefore extreme in $K$. Preserve
+\[
+ (K+S)/2,\qquad \{z_i\},\qquad
+ \text{the new smaller-color body}.
+\]
+These compact subsets of $K$ avoid every marked point. For the
+halfway body this follows from extremality and exclusion of the
+section. For the smaller-color body it follows in tensor from
+the local halfway construction, and in commuting from the extra
+marks at the tensor step. Here and below a strategy of $K$
+lying in the section subspace belongs to $S$, by projection.
+
+The convex hull of the protected sets also misses each marked
+point by extremality. Strictly separate each such point from
+this compact hull by a rational closed halfspace containing the
+hull in its interior. Perturb its threshold, keeping strictness,
+so its boundary misses every old equilibrium strategy on that
+side in the current color. Let $L$ be the intersection of $K$
+with all the chosen halfspaces. For a rational interior point
+$u$ of $K$ and a small positive rational $\delta<1$, use
+\[
+ K_\delta=\co\bigl(L\cup ((1-\delta)K+\delta u)\bigr).
+\]
+Use the same $\delta$ on both sides within a step. The second
+set lies in the interior of $K$. Hence no marked extreme point
+returns. These bodies contain everything protected and converge
+in Hausdorff distance to the old bodies as $\delta$ decreases.
+
+In tensor, the dense rational list filtered by the strict
+halfspaces is dense in $L$. Indeed every point of $L$ can be
+moved slightly toward a section point to make the inequalities
+strict. In commuting we intersect with closed halfspaces and
+use compact projection for the convex hull. Thus both
+presentations are valid. All intermediate restrictions retain
+full span, reduction and the entire public family, by inclusion
+between the sections and the old bodies. In particular the
+finite-profile hypothesis applies to every rational trial.
+
+\paragraph{Why the cuts introduce no solutions.}
+At a restricted equilibrium each of the two fixed deviation
+gains is nonpositive. Every positively weighted deviation
+therefore ties the current payoff. On that side any profitable
+old deviation could be played halfway toward the fixed
+deviation, still giving a strict improvement. This settles
+both sides if the weights are positive.
+
+At an endpoint suppose the row has weight one. Its fixed
+deviation $x_*$ is weakly dominant on the old bodies. Every
+restricted equilibrium row is an old best reply. A restricted
+equilibrium on the section is old by the projection identities.
+For a nonsection equilibrium $(x,y)$, the column $y$ cannot
+be interior to the old column body. Indeed the nonnegative
+affine function
+\[
+              v\longmapsto U_1(x_*,v)-U_1(x,v)
+\]
+vanishes at $y$. An interior zero would make $x$ weakly dominant
+as well. The midpoint of $x$ and $x_*$, paired with any old
+column best reply to that midpoint, would then be an old
+equilibrium with a nonextreme row. The two rows are distinct
+since $x$ is off the section.
+
+Thus $y$ belongs to the fixed column truncation $L$, since
+any positive contribution from the interior copy gives an
+interior point. For all sufficiently small rational $\delta$,
+every such equilibrium column satisfies every cutting
+inequality strictly. Otherwise along a sequence $\delta\to0$
+take a convergent subsequence of equilibria on a fixed cutting
+boundary. The limit is old Nash by convergence of both bodies
+and continuity of the payoffs, contradicting the choice of
+threshold. With strict slack, any profitable old column deviation
+can be approached by moving a small positive distance from $y$
+toward it inside $L$, already giving a strict improvement.
+This proves the assertion for either endpoint by symmetry.
+
+Choose a sufficiently small rational parameter in the tensor
+step before beginning the commuting step. No effective search
+for parameters or separating planes is required. In each color
+the surviving equilibria are exactly those stated, since old
+solutions that remain feasible stay optimal. The asserted
+degrees follow by disjoint rational neighborhoods of the
+finitely many distinct profiles and the rational section maps.
+\end{proof}
+
+\section{Which tensor choices force commuting choices?}
+Now assume also that the joint spectrum is finite. We recall
+the coordinates of \cite[Sections 4 and 6]{rigidity}. Let $P,Q$
+be the finite join semilattices consisting respectively of
+$T\wedge[z]$ for tensor equilibria and $C\wedge[w]$ for
+commuting equilibria across all implementations. They have
+tops $T,C$. Their joins are ambient Medvedev joins. Write
+$P_0=P\setminus\{T\}$ and $Q_0=Q\setminus\{C\}$. A projected
+degree is represented by the set of nontop generators above
+it. Thus a generator corresponds to its principal upper set
+with the top deleted. The joint spectrum is the upper sets
+in reverse inclusion of an order $R$ on $P_0\sqcup Q_0$
+preserving both individual orders, with cross comparisons
+only from tensor to commuting.
+
+\begin{theorem}\label{th:forcedmap}
+There is a monotone map $f:P\to Q$ with $f(T)=C$ such that
+\[
+ p\le_R q\quad\Longleftrightarrow\quad f(p)\le_Q q
+ \qquad(p\in P_0,\ q\in Q_0).
+\]
+On the lower set $D=\{p:f(p)\ne C\}$ the map is an order
+embedding. For every $p\in D$ and every tensor equilibrium
+$z$ representing $p=T\wedge[z]$, the same $z$ is commuting
+Nash and $f(p)=C\wedge[z]$. If $p\vee_P p'\in D$, then
+\[
+           f(p\vee_P p')=f(p)\vee_Q f(p').
+\]
+\end{theorem}
+\begin{proof}
+For $p\in P_0$ realize the principal upper set of $p$ in $R$.
+Its tensor degree is $p$. Among its finite tensor solution list
+some $z$ satisfies $p=T\wedge[z]$. Indeed the upper set
+representing the tensor degree is the union of the upper sets
+of the individual generators, so one contains $p$ and is
+contained in its principal upper set. Apply
+Theorem~\ref{th:commoncut}. The tensor part stays fixed while
+the commuting solution set can only shrink, so the commuting
+upper set can only shrink. Minimality of the principal upper
+set forces equality. Its commuting part is therefore empty
+or principal. Define $f(p)$ to be $C$ in the empty case and
+the principal generator otherwise. The comparison rule and
+monotonicity follow by inclusion of upper sets.
+
+For $p\in D$ the preceding witness $z$ satisfies
+$f(p)=C\wedge[z]$. Any other tensor representative $z'$ of
+$p$ is Turing equivalent to $z$. Indeed neither can compute a
+solution of $T$, since $p<T$, and reductions between the two
+tagged choices on singleton inputs must therefore give the
+other singleton. Theorem~\ref{th:commoncut} applied to $z'$
+rules out failure of commuting Nash, since $p$ forces a
+nonempty commuting upper set. This proves the assertion for
+every representative.
+
+For $p,p'\in D$ choose representatives $z,z'$. If
+$f(p)\le f(p')$, then $z'$ computes $z$, since it cannot
+solve $C$. Hence $p\le p'$. Finally if $r=p\vee_P p'\in D$,
+then both inputs are in $D$ and distributivity gives
+$r=T\wedge[(z,z')]$. A tensor representative of $r$ is
+therefore Turing equivalent to $(z,z')$ by the same singleton
+argument. Applying the commuting formula gives the join identity.
+\end{proof}
+
+\begin{corollary}\label{cor:fifteen}
+Under these hypotheses every spectrum of fewer than fifteen
+elements is abstractly realizable by a rational lottery family.
+In particular the seven-element lattice of upper sets of two
+incomparable points below two incomparable points cannot occur.
+\end{corollary}
+\begin{proof}
+By the lottery classification \cite[Section 5]{lotteries}
+it suffices that $R$ with one fresh greatest element have
+binary joins. Identify the tops of $P,Q$ with this new element.
+Commuting joins are unchanged and mixed joins are
+$f(p)\vee_Q q$. For two tensor inputs $a,b$ the least tensor
+bound is $c=a\vee_P b$ and the least commuting bound is
+$d=f(a)\vee_Q f(b)$. Failure of a joint join requires both
+bounds proper and $f(c)\ne d$. By Theorem~\ref{th:forcedmap}
+we must have $f(c)=C$. The inputs are incomparable and in
+$D$, so $A=f(a)$ and $B=f(b)$ are incomparable. The six
+distinct points induce exactly the order generated by
+\[
+               a,b<c,\qquad A,B<d,\qquad a<A,\quad b<B .
+\]
+Its upper sets with tensor parts $\varnothing,\{c\},\{a,c\},
+\{b,c\},\{a,b,c\}$ number respectively $5,5,2,2,1$.
+Every upper set of an induced suborder extends by upward
+closure. Thus failure requires at least fifteen elements in
+the degree spectrum. The seven-element example fails the
+lottery criterion by recovery of the principal upper sets,
+since its two lower points have no join even after adjoining
+a top.
+\end{proof}
+
+The six-point order gives a necessary pattern at the first
+remaining size. Its geometric realization is a separate question.
+\section{Visible segments and the information in one solution}
+\label{sec:visible}
+Here we study tensor play. Let $G$ be the common smaller game.
+Use the weighted deviation inequality of \cite[Theorem 2.1]{rigidity}
+on $G$, with deviations $x_0,y_0$ and row weight $\lambda$.
+Write its left side as
+\[
+ D(x,y)=\lambda\big(U_1(x_0,y)-U_1(x,y)\big)
+ +(1-\lambda)\big(U_2(x,y_0)-U_2(x,y)\big)\ge0.
+\]
+This is available whenever the tensor projection is finite and
+nonconstant. In any implementation $H$ the same formula with
+lifted deviations and the report of $H$ defines $D_H\ge0$ by
+joint simulation. Write $p_1,p_2$ for the projections to $G$
+and use its rational sections throughout.
+
+Call a tensor Nash profile $(x,y)$ of $H$ together with a
+vector $v$ a \emph{visible row split} if $x+v,x-v$ are tensor
+feasible and at least one of the two bilinear parts $B_i$ of
+the report of $H$ has $B_i(v,\cdot)\ne0$. Only the midpoint
+has to be Nash. All statements have versions with the players
+interchanged. Use either of the following hypotheses for a row split.
+\begin{enumerate}
+\item $0<\lambda<1$.
+\item $\lambda=1$ and for every tensor opponent in $G$ the
+linear part of the row utility in the row variable is nonzero.
+\end{enumerate}
+An oracle computes a point if it computes a fast rational name.
+Write $J=0'$ and use $\oplus$ for Turing join. 
+
+\begin{theorem}\label{th:visible}
+Suppose an oracle $A$ computes a visible row split under one
+of the two hypotheses and computes no tensor Nash profile of $G$.
+\begin{enumerate}
+\item If $A<_T J$, the tensor projection contains an infinite
+antichain. The witnessing games can have identical commuting
+bodies, rational reports and endpoints.
+\item If $A\le_T J$ and the tensor projection is finite, then
+\[
+ I_A=\{Z\le_T J: A\oplus Z \text{ computes no tensor Nash profile of }G\}
+\]
+is a finite union of principal Turing ideals. Their generators can
+all be taken above $A$ and in $I_A$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Fix the split in $H$. We construct, for each binary $Z\le_T J$,
+a game $H_Z$ in the family with the following properties.
+\begin{enumerate}
+\item $A\oplus Z$ computes a tensor solution of $H_Z$.
+\item Each tensor solution name of $H_Z$ computes a tensor
+solution of $G$ or computes $Z$.
+\end{enumerate}
+The second assertion is pointwise. It does not assert a computable
+choice between the two outputs.
+
+Embed $Z$ in a rational Cantor copy inside $(1/4,1/2)$ with
+computable inverse, obtaining $\theta$. Take a computable sequence
+of rationals $\theta_n$ in $[1/4,1/2]$ converging to $\theta$,
+using the limit lemma. Use four copies of $H$ with averaged report.
+Write $\Delta$ for diagonal embedding. The column tensor body is
+the convex hull of the diagonal tensor body of $H$ and a
+full-dimensional rational box $L_2$ inside the product of the four
+local interiors of $H$, chosen so that
+\[
+ B_2(v,y_1-y_2)+t B_2(v,y_3-y_4)\le0
+ \quad ((y_j)_{j=1}^4\in L_2,\ 1/4\le t\le 1/2).
+\]
+If $B_2(v,\cdot)$ vanishes this is automatic. Otherwise make the
+first term strictly negative by opposite perturbations at a local
+interior point, take $y_3=y_4$ initially, and use openness and
+compactness of the parameter interval. Choose any full-dimensional
+rational row box $L_1$ inside the corresponding local interiors.
+
+Fix a rational functional $h(w)=B_i(w,d)$ and a rational $c>0$
+with $h(v)>c$, using a signed coordinate direction $d$.
+Take a computable sequence of pairs $(u_n,w_n)$ with
+$u_n\pm w_n$ both rational tensor interior points of $H$ and
+$h(w_n)>c$, dense with every tail dense among all pairs satisfying
+the same strict conditions with real interior points. Indeed one
+can mix the given rational dense list with a fixed rational local
+interior point in positive rational proportions tending to zero,
+take all ordered pairs of the resulting points, form their
+half-sums and half-differences, filter and repeat. In particular
+$(x,v)$ is a subsequential limit by the same mixing argument.
+The row tensor body is the closed convex hull of $L_1$, the
+diagonal section of the tensor body of $G$, and all
+\[
+ (u_n+w_n,\ u_n-w_n,\ u_n+\theta_n w_n,\ u_n-\theta_n w_n).
+\]
+Each displayed generator lies in the interior of the full tensor
+product body. Every subsequential limit has the same form with
+$(u,w,\theta)$ in place of $(u_n,w_n,\theta_n)$ and $h(w)\ge c$.
+
+On both sides take the local hull of $L_i$ and the corresponding
+diagonal local section of $G$. Use the full Cartesian products
+of the commuting and outer bodies of $H$. These choices are
+nested, have rational polytopal endpoints, full local spans and
+the required presentations. Each public table is an average of
+four tables in $H$, and diagonal sections give the opposite
+inclusion. Reduce by the rational affine coordinates recording
+both reports against all opposite outer vertices as in
+\cite[Section 6]{lotteries}. The images retain the required
+presentations. Equilibria descend and every feasible lift of
+a reduced equilibrium is Nash by the definition of the quotient.
+
+Before reduction play the row
+$(x+v,x-v,x+\theta v,x-\theta v)$ against $\Delta y$.
+The row is optimal in each copy by affinity and optimality at
+the midpoint. Against any diagonal column the column receives
+its original payoff against $x$. On the box the column receives
+its payoff against $x$ at the mean column plus one fourth of
+the expression bounded above by zero in the box condition.
+This proves equilibrium and the first assertion.
+
+Now lift an arbitrary reduced equilibrium to tuples $(a_j),(b_j)$. The projected
+means $\bar x=\frac14\sum_j p_1(a_j)$ and
+$\bar y=\frac14\sum_j p_2(b_j)$ are computable from the
+reduced strategies. Indeed tests against diagonal sections give
+their reports in $G$, which determine them by rational affine
+inversion. Each averaged utility is at least its value in $G$
+at the projected means by deviation to the corresponding diagonal
+section. Also
+\[
+                   \tfrac14\sum_j D_H(a_j,b_j)=0,
+\]
+since the sum is nonnegative and the two diagonal deviations
+cannot improve. If $D(\bar x,\bar y)=0$ and both weights are
+positive, the two nonnegative gains over the means vanish by
+subtracting the two deficit identities. Diagonal deviations
+then prove that the means are Nash in $G$.
+
+Decompose the row tuple as a finite convex combination from the
+closure of its bounded generating set, using compactness
+of the convex hull of the closure. If it uses a positive share of
+an interior generator of the full tensor product, the averaged
+deficit against the fixed column vanishes at that generator by
+nonnegativity. As an affine nonnegative function on the full
+product it therefore vanishes identically. Substituting the
+diagonal section of any row $u$ gives $D(u,\bar y)=0$.
+For interior weights this yields the projected solution above.
+For the second hypothesis it would make the row payoff against
+$\bar y$ constant, which was excluded.
+
+Otherwise only diagonal sections and limit tuples are used.
+The reduced row name determines
+\[
+             r=h((a_1-a_2)/2),\qquad s=h((a_3-a_4)/2).
+\]
+Indeed take differences of report $i$ against outer tuples
+perturbing columns one and two in opposite rational directions
+proportional to $d$, and do likewise for columns three and four.
+The known averaging and perturbation factors can be divided out.
+If the combination uses any limit tuple, $r>0$ and $s=\theta r$,
+so the name computes $Z$. If it uses none, the row is a diagonal
+section. Both reports already equal those at the projected means,
+which therefore solve $G$ by diagonal deviations, including in
+the endpoint case. This proves the second assertion.
+
+For the antichain assume $A<_T J$. Let $K$ be the union of
+$\{J\}$ and a $\Pi^0_1(J)$ class coding tensor solutions of $G$
+with ordinary name conversions \cite[Section 2]{decision}.
+No member is computable from $A$. Write $K$ as the path set
+of a $J$-computable binary tree, by excluding at length $n$
+the cylinders enumerated by stage $n$. Use a computable
+pointwise convergent approximation to this tree by the limit
+lemma, testing all prefixes for membership at each stage.
+
+We adapt the Sacks splitting argument. Build countably many
+$Z_i\subseteq J$ with $Z_i\cup Z_j=J$ for $i\ne j$, so that
+no $A\oplus Z_i$ computes a path. List requirements for
+all machines and columns in order type $\mathbb N$. Start
+with zero records and restraints. At stage $s$ visit the first
+$s$ requirements. With exact $A$ and the current column,
+find the greatest $n\le s$ such that the first $n$ binary
+outputs converge within $s$ steps and all prefixes pass the
+stage tree tests, using zero by default. At a new record
+protect the entire initial segment of the column used by
+these computations, retaining any longer previous restraint.
+
+For each fresh number entering the ordinary enumeration of
+$J$ at this stage (at most one), put it into every column except one.
+Omit the column of the highest priority restraint covering
+the number, defaulting to column zero. Clear records and
+restraints of requirements whose restraints were violated.
+Only finitely many requirements are active. The finite history
+of omitted indices suffices to simulate every stage with $A$.
+
+Inductively higher priority restraints eventually stabilize.
+Only finitely many fresh numbers can then cause an injury to
+the present requirement. After its last injury, unbounded records
+would give an $A$-computable path. Hard-code a stage after that
+injury and simulate until each requested length is protected.
+The protected computations persist. Every fixed prefix belongs
+to the true tree since it passes at arbitrarily late records.
+This contradicts the choice of $K$. Thus the record stabilizes.
+If the final computation were a path, every fixed length would
+eventually converge correctly and pass the tests, contradicting
+boundedness. This completes the induction.
+
+Each $Z_i\le_T J$ since $J$ decides whether a number ever
+enters and can simulate its assignment using $A$ if so.
+Now $A\oplus Z_i$ cannot compute $Z_j$ for $j\ne i$, since
+together the columns compute $J$. It also cannot solve $G$.
+The two properties of $H_{Z_i}$ therefore rule out every
+reduction between distinct games in the list.
+
+Finally if the projection is finite, choose one $Z_r\in I_A$
+for each tensor degree represented by the games indexed by
+$I_A$. For $Z\in I_A$ with the same degree as $Z_r$, the
+oracle $A\oplus Z_r$ solves $H_Z$ and cannot solve $G$.
+It follows that $Z\le_T A\oplus Z_r$. Conversely every real
+below $A\oplus Z_r$ belongs to $I_A$. This proves the ideal
+assertion.
+\end{proof}
+
+\begin{corollary}\label{cor:visible}
+Assume a finite tensor projection and an interior certificate.
+Fix an oracle $A<_T J$ computing no solution of $G$. For two tensor
+equilibria $(x,y),(x',y')$ in the same implementation computable
+from this oracle, either both cross deficits $D_H(x,y')$ and
+$D_H(x',y)$ are strictly positive, or the differences on
+both sides annihilate both bilinear forms.
+\end{corollary}
+\begin{proof}
+If $D_H(x,y')=0$, the two lifted deviations are best replies
+against $y'$ and $x$ respectively, by the original equilibria
+and positivity of both weights. Thus both deviation gains
+at the crossed pair are nonnegative and their weighted sum
+vanishes. The crossed pair is Nash. Two equilibria sharing
+one strategy give a whole segment by separate affinity. Apply
+Theorem~\ref{th:visible} at the midpoint of each of the two
+segments through the crossed pair, with the corresponding
+half-difference. The other crossing is symmetric.
+\end{proof}
+
+\paragraph{Acknowledgments.}
+OpenAI Codex assisted with the proofs and writing.
+\begin{thebibliography}{9}
+\bibitem{rigidity} J. Gray and N. Etz, \emph{When finite Nash spectra force a payoff inequality}, \path{finite-rigidity.tex}.
+\bibitem{fixed} J. Gray and N. Etz, \emph{Nash selection within a
+fixed family of colored public arrays}, \path{fixed-spectrum.tex}.
+\bibitem{decision} J. Gray and N. Etz, \emph{The decision problem
+for Nash selection spectra}, \path{spectrum-decision.tex}.
+\bibitem{lotteries} J. Gray and N. Etz, \emph{Rational lotteries
+and finite Nash selection spectra}, \path{rational-lotteries.tex}.
+\end{thebibliography}
+\end{document}

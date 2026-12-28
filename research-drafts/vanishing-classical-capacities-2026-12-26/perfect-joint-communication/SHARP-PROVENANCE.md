@@ -16,3 +16,7 @@ Source pin `4836a0bd8c5d3ce4abf49aa7256fa888f4ece010`; comparison against [the p
 Independent exact enumeration of 35 binary two-dimensional subspaces, 15 isotropic stabilizer spaces and the five specified flags: total stabilizer deficits have maximum 3 bits over five equally likely branches (3/5 per use). Numerical evaluation of the claimed unrestricted optimum (8−3 log₂3)/5 is about 0.649. This checks only the finite stabilizer bound, not the analytic attaining or converse proofs.
 
 The source reports exact checks on 2,825 subspaces and 7,298 maximizing cuts; the logical-code and 67 restriction checks and the other specialist checks are source-reported, not freshly replayed by the publisher. No fresh Lean or LaTeX build or full analytic reconstruction. Older proofs and priority notes remain in history.
+
+## 08:49 continuation
+
+This provenance describes the earlier pinned 06:49 edition. See the [new dated continuation and scope](CONTINUATION-2026-12-28-0849.md) and [its exact source ledger](SOURCE-UPDATE-0849.tsv) for current files.

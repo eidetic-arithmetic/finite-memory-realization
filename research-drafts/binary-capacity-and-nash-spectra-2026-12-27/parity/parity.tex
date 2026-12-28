@@ -1,0 +1,421 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,microtype}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{194A70}
+\usepackage[colorlinks=true,allcolors=ink,bookmarksnumbered=true,pdfauthor={Jason Gray and Nick Etz},pdftitle={Which player knows the parity?}]{hyperref}
+\setlength{\emergencystretch}{1.8em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\E}{\mathbb E}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\src}[2]{\href{https://github.com/Jason1649/Math/blob/3e80ad763880bdfc2149fe58726d29a19887edde/research/obstructions-and-realization/separable/prescription/#1}{#2}}
+\newcommand{\lin}{\href{https://arxiv.org/pdf/2510.07162v1}{Lin, arXiv:2510.07162v1}}
+\title{Which player knows the parity?\\[2pt]\large Loss and dimension in a two-basis test}
+\author{Jason Gray and Nick Etz\\[2pt]\small with assistance from OpenAI Astra}
+\date{28 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A parity bit chooses between commuting and anticommuting
+tests. We bound the unavoidable loss up to absolute factors by
+the error of predicting this bit from each of two individual
+questions. This holds for arbitrary finite seed laws, with a
+lower bound even against commuting play and an upper bound by
+finite matrices. For uniform linear seeds we determine the cost
+in bits of revealing information separately about each seed.
+With the branch visible and rectangular support we compute the
+minimum dimension for perfect play from the rank of the binary
+pairing. These results distinguish three issues in applying a
+published compression argument. We specify the version and
+the individual claims to which the conclusions apply.
+\end{abstract}
+
+\section{The game and the loss}
+
+We isolate the comparisons on printed pp.~72--73, Figures~5--6
+of \lin. We allow the referee to remember the sampled seeds when
+checking answers. In this formulation a rule can be studied even
+when it fails to be a deterministic predicate of the two
+questions and answers alone.
+
+Sample $(u,v)$ from a finite law on $\F^n\times\F^n$.
+Extra randomness, if used in the question labels below, may be
+included in the sample. Write $u_X=u$, $u_Z=v$ and $h=u\cdot v$.
+Use the following vertices. A sign is given by $(-1)^b$ for an
+answer bit $b$. Question labels at different vertices are distinct.
+\begin{itemize}
+\item A whole basis $P_W$ has no seed data and returns $n$ bits,
+for $W=X,Z$. A coordinate question $C_W$ contains $u_W$ and
+returns $n$ bits. Compare these reports on the positions selected
+by $u_W$. Write $c_W$ for the parity of the coordinate report
+against $u_W$. Extra information in $C_W$ is allowed.
+\item A single bit $D_W$ is asked on a question $d_W$ containing
+$u_W$ and possibly further data. A joint question $J$ sees both
+seeds and returns two bits. For $h=0$ compare $D_W$ to $c_W$
+and to the corresponding bit of $J$ on separate edges. For
+$h=1$ require the $D_W$ and $J$ answers present on these edges
+to be zero. The coordinate answer there is unrestricted.
+\item Nine entry questions and six line questions see both seeds.
+For $h=1$ compare entry 1 to $c_X$, entry 5 to $c_Z$, and each
+entry to each incident line. Number entries in row order.
+A line must report three signs with product $+1$ except for
+the last column, whose product is $-1$. For $h=0$ require the
+square answers present on these edges to be zero bits.
+\item Include an equal-answer loop at each vertex. Sample the
+ordered edges independently of the seeds with a fixed law
+positive on each edge and loop, in both orientations.
+\end{itemize}
+All comparisons above are symmetric on interchanging the two
+ends. Padding of reports can be fixed to zeros. In particular,
+when the square is disabled there is no product constraint on
+its zero answers.
+
+For $W=X,Z$ define
+\[
+ D_W^{\rm err}
+ =\sum_d \min\{\Pr(d_W=d,h=0),\Pr(d_W=d,h=1)\}.
+\]
+This is the least possible error of guessing the branch from
+the question at the single-bit vertex alone. Let $\omega_*$ and
+$\omega_{\rm co}$ be the finite tensor and commuting suprema.
+\begin{theorem}\label{t:predict}
+For a constant $c>0$ depending only on the edge law,
+\[
+ c(D_X^{\rm err}+D_Z^{\rm err})\le 1-\omega_{\rm co}
+ \le 1-\omega_*\le D_X^{\rm err}+D_Z^{\rm err}.
+\]
+The last bound is achieved as an inequality by a single
+finite-dimensional strategy. Thus perfect play is possible
+precisely when both errors vanish. Even giving both seeds to the
+coordinate vertices leaves the lower bound unchanged.
+\end{theorem}
+
+\subsection{The square and a fixed obstruction}
+In any perfect commuting play of a finite game with all equality
+loops one can use a single list of projection-valued measures
+(PVMs) with a faithful trace. Indeed dilate locally to projections
+using separate answer registers. For instance the column of
+positive square roots of a POVM is an isometry $V$, and
+$\left(\begin{smallmatrix}0&V^*\\V&1-VV^*\end{smallmatrix}\right)$
+is a self-adjoint unitary in the local matrix amplification.
+Conjugate the outcome blocks by it, assigning the spare
+summand to a fixed outcome before conjugation.
+With a vector state the loop identities give $A_a\psi=B_a\psi$
+for each matched pair of projections, by summing squared
+differences. Moving a generator to its opposite copy and back
+shows that the vector state on Alice's algebra is tracial.
+Pass to the trace quotient and weak closure. A rejected pair
+has zero product there since $\tau(EF)=\|EF\|_2^2$ for
+projections. Perfectly compared bits thus have identical signs.
+
+Write $a,b,c',d$ for the first two entries of the first two
+rows of a perfect square in this tracial algebra. Each line
+consists of commuting signs, since the three entry measurements
+are its marginals. The bottom right sign satisfies
+\[
+              ac'bd=-(ab)(c'd)=-(c'd)(ab).
+\]
+The left side is $c'adb$. Cancelling against the last product
+gives $ad=-da$. Cancelling against the middle product gives
+$c'b=-bc'$. Each sign in one of these pairs commutes with both
+signs of the other. Neither $a$ nor $d$ can be scalar.
+
+Consider the following fixed game. Include a complete active
+square and compare its first entry to a bit $C^+$. Compare
+$C^+$ to a bit $P$, and compare a second bit $C^-$ to the same
+$P$. On $(C^-,D)$ demand equality, and on $(C^+,D)$ demand
+$D=0$. Include every loop. The sum of the losses on this finite
+list of edges and loops is at least a constant $\rho>0$ for
+any commuting strategy. Indeed a perfect strategy would give
+$a=C^+=P=C^-=D=1$ in signs. The commuting correlation set is
+compact. One proof takes limits of vector moments of all words
+in the two PVM lists. The projections give bounded moments,
+and in the limiting cyclic representation each projection acts
+contractively by idempotence and self-adjointness. Cross
+commutations and positivity persist. The same argument with
+entry 5 gives a common $\rho$ by taking a minimum.
+
+\begin{proof}[Proof of Theorem~\ref{t:predict}]
+Fix one side $W$. At each $d$ with both branches possible, pair
+one odd and one even sample by the product of their conditional
+laws at $d$. Weight this coupling by the smaller of the two
+unconditional masses there. Its two marginals are dominated by
+the corresponding parts of the original law.
+
+Use the odd sample for the square and $C^+$, the even sample for
+$C^-$. Use the same $D_W$ at both, and the common $P_W$.
+Reduce each coordinate report and the basis report to parity
+against the \emph{same} $u_W$, fixed by $d$. The original
+strategy gives a commuting strategy on the fixed game for each
+paired sample. If two vertices there use the same question,
+use the same measurement twice. Coarsening to parity can only
+decrease losses on loops and basis comparisons. Every check in
+the fixed game comes from one of the two samples, including the
+two distinct checks of $D_W$. Thus the integral of the sum of
+losses is at least $\rho D_W^{\rm err}$ and at most a constant
+times the original loss. The number of checks divided by the
+smallest edge probability suffices for this constant, by marginal
+domination. Add the two bounds, one for each side.
+
+For the upper bound take the two full Pauli bases on $n$ qubits
+and one auxiliary qubit. Use the tracial strategy, implemented
+with a maximally entangled state and transposes on the second
+side. Coordinates report the whole basis outcome. The parity
+signs $x=X(u)$ and $d=Z(v)$ are tensor products of bit flips and
+phase signs respectively, with $xd=(-1)^h dx$. The even joint
+role measures the two commuting signs, and the odd joint role
+answers zero bits. For an odd sample take anticommuting signs
+$b,c'$ on the auxiliary qubit and use
+\[
+ \begin{pmatrix}
+ x & b & xb\\
+ c'& d & c'd\\
+ xc' & bd & xc'bd
+ \end{pmatrix}.
+\]
+The last row and last column commute internally by two sign
+reversals. Their products are $+1$ and $-1$, respectively.
+All entries are measured as signs and each line jointly. For
+an even sample the square is deterministic zero. At $D_W$ use
+a best prediction from $d_W$. Answer zero for predicted odd
+and measure the corresponding parity for predicted even.
+Every comparison passes when both predictions are right. The
+union bound gives the claim. On each supported pair the
+measurements commute in the one tracial algebra even when
+a prediction is wrong.
+\end{proof}
+
+\section{How many bits must be sent?}
+
+Suppose first that $u,v$ are independent uniform vectors in
+binary subspaces $U,V\le\F^n$. Put
+\[
+ r=\rank(U\times V\longrightarrow\F,\ (u,v)\longmapsto u\cdot v).
+\]
+Equivalently $r=\dim V-\dim(V\cap U^\perp)$. Giving $D_X$ a
+single extra bit $h$ suffices on that side. If the additional
+message about $v$ has to be prepared without knowing $u$, the
+cost can be much greater.
+
+\begin{corollary}\label{c:bits}
+With $d_X=u$ and $d_Z=v$, each prediction error equals
+$(1-2^{-r})/2$. Suppose $d_X=(u,M)$ where $M$ has at most $L$
+values and depends only on $v$ and independent randomness.
+Then
+\[
+ D_X^{\rm err}\ \ge\ \tfrac14(1-L\,2^{-r}).
+\]
+In particular fewer than $r$ fixed-length bits on just this side
+force a constant loss against commuting strategies. Exactly $r$
+bits on each side suffice for perfect play under this restriction.
+\end{corollary}
+\begin{proof}
+For each $u$ outside the left radical the parity is fair over
+$v$. The radical has relative size $2^{-r}$. For the message
+bound, draw two conditionally independent $v,v'$ given the
+same $M$, and take the same independent $u$ for both.
+Their parities disagree with probability at most twice the
+prediction error, and with probability exactly one half when
+their classes in $V/(V\cap U^\perp)$ differ, zero otherwise.
+The mean coincidence probability of the two classes is at most
+the mean largest conditional class probability, which is bounded
+by $L2^{-r}$ since every class has prior mass $2^{-r}$.
+Conversely a class label gives the parity for every $u$. Send
+the corresponding class label in the other direction and use
+Theorem~\ref{t:predict}.
+\end{proof}
+
+For a linear extra message $M=T v$ one can be more precise.
+Conditional on the message, $v$ is uniform on an affine coset
+of $V\cap\ker T$. Thus $D_X^{\rm err}=(1-2^{-r'})/2$ with
+$r'$ the pairing rank of $U$ with $V\cap\ker T$.
+The general lower bound allows nonlinear messages too.
+
+\section{Exact dimension at visible parity}\label{s:rank}
+Suppose that the seed support is a rectangle $A\times B$ with
+arbitrary positive weights and $D_X^{\rm err}=D_Z^{\rm err}=0$.
+Use $U=\operatorname{span} A$, $V=\operatorname{span} B$
+and the same pairing rank $r$. We count the local dimension of
+a perfect finite tensor strategy. We also count the dimension
+of a matrix PVM witness, meaning a single list with zero
+forbidden products and commuting projections on supported pairs.
+
+\begin{theorem}\label{t:rank}
+Both minima are
+\[
+   m(r)=
+   \begin{cases}
+       1 & r=0,\\
+       2^{\max(2,r)} & r>0 .
+   \end{cases}
+\]
+Every pure perfect finite tensor strategy has Schmidt rank
+divisible by $m(r)$. In an optimal construction each whole basis
+uses only $2^r$ possible reports. If $r=n$ the two whole bases
+in every pure perfect finite tensor strategy on its Schmidt
+support are the
+standard complementary Pauli bases up to a common change of
+coordinates and multiplicity.
+\end{theorem}
+
+\begin{proof}
+For a mixed perfect state each pure component of a spectral
+decomposition is perfect. For a pure state compress POVMs to
+the Schmidt supports and write $S$ for the positive invertible
+Schmidt matrix there, $\tr S^2=1$ in ordinary matrix trace.
+Transpose Bob. Twice the loop disagreement
+on one question is
+\[
+ \sum_i\big(\|A_i S-S B_i\|_{\rm HS}^2+
+           \tr S(A_i-A_i^2+B_i-B_i^2)S\big).
+\]
+It vanishes, so both lists consist of projections and agree
+by commuting with $S^2$ and then $S$. The weighted trace is
+faithful on their algebra. We can use all the identities from
+Section~1 on this space.
+
+The two whole bases give sign representations $X$ and $Z$ of
+$\F^n$ by taking parities. The comparison with $C_W$ gives
+equality of the tested parity operators. In the even case
+these are marginals of $J$ through the two single bits, hence
+commute. In the odd case they anticommute by the square. Thus
+\[
+             X(u)Z(v)=(-1)^{u\cdot v}Z(v)X(u)
+                       \qquad(u\in A,\ v\in B).
+\]
+Multiplying extends the identities to all $u\in U,v\in V$,
+using rectangular support. Choose $r$ dual pairs of vectors
+there. The corresponding $X$ signs commute with each other,
+and their $Z$ partners flip the $r$ joint eigenvalue bits
+independently. All $2^r$ joint sectors have the same dimension.
+Translate a basis of the all-plus sector by the commuting
+flips to exhibit the full Pauli factor. For $r=n$ take the
+standard dual bases and use binary Fourier inversion to
+recover both PVMs. Also, if $r>0$ some sampled pair is odd.
+Its two commuting pairs of anticommuting signs give divisibility
+by four by the same sector argument. This proves the lower
+bounds, including for a matrix witness by taking $S$ scalar.
+
+For the construction choose linear quotient coordinates
+$\alpha:U\to\F^r$, $\beta:V\to\F^r$ with
+$u\cdot v=\alpha(u)\cdot\beta(v)$. Extend the maps linearly to
+$\F^n$. Use the two Pauli bases on $r$ qubits and apply
+$\alpha^{\mathsf T}$ and $\beta^{\mathsf T}$ to the respective
+outcome strings. These injections give the claimed counts.
+The parity operators are now $X(\alpha(u)),Z(\beta(v))$.
+For $r=0$ all reports may be zero. For $r=1$ use one auxiliary
+qubit for an odd pair. For $r\ge2$ and an odd pair put
+$a=\alpha(u)$ and $d=\beta(v)$. The pairing of $d^\perp$ with
+$a^\perp$ is nondegenerate since $a\cdot d=1$. Choose
+$z\in d^\perp,w\in a^\perp$ with $z\cdot w=1$.
+The signs $X(z),Z(w)$ commute with both designated signs and
+anticommute with one another, so serve as $b,c'$ in the square.
+They can be selected separately for each odd pair, since the
+square sees both seeds. The rest is the perfect case of the
+construction in Theorem~\ref{t:predict}.
+\end{proof}
+
+\section{Consequences for the calibration sources}
+
+\paragraph{The printed question labels.}
+We read Figures~5--6 and Theorem~7.2 of \lin\
+with $C_W=(\text{Coordinate},W)$, $D_W=(\text{Commutation},W)$,
+and $J=\text{Commutation}$. We give each player its vertex
+label. We follow the drawing and the decisions in Figure~6
+where the prose on pp.~72 and 75--76 interchanges the colours.
+We use the individual bit comparisons
+in Figure~6, ignoring any unused padding, and the rule that a
+disabled auxiliary reports zero. The linear maps displayed on
+p.~74 send only $s_X$ to both $C_X,D_X$ and only $s_Z$ to
+$C_Z,D_Z$. The uniform code space on p.~71 is a binary subspace
+of dimension $\lfloor\log_2 n\rfloor$. Use $U=V$ equal to that
+space. There is a dichotomy.
+\begin{enumerate}
+\item If $r>0$, fix a $u$ with an odd partner. The red
+$(C_X,D_X)$ edge receives exactly the same questions with this
+partner as with $v=0$. A coordinate report of parity one and a
+single report of one pass only the even branch. Thus the
+decision on this edge is not a function of the two questions
+and answers. Even retaining the seeds at the referee gives a
+constant commuting gap by Corollary~\ref{c:bits} and
+Theorem~\ref{t:predict}. In particular the perfect strategy
+asserted in Theorem~7.2(2) cannot exist for this test. The two
+assignments to the same single-bit question on p.~75 depend on
+the other seed.
+\item If $r=0$, all-zero answers win perfectly, in dimension
+one. For $n\ge1$ this is incompatible with the perfect-case
+extraction of $n$ entangled pairs in Theorem~7.1. Take the scalar algebra with weight one.
+Its trace Hilbert space is one-dimensional, so even the
+successive isometries in the formulation there produce a
+product across the two new registers. Its squared overlap with
+such a target is at most $2^{-n}$, also with an auxiliary state.
+\end{enumerate}
+The dichotomy needs no choice between different conventions
+for constructing a Justesen code. The division is by the
+restricted bilinear form. Changing just the middle sign in
+Figure~4 on p.~70 from $I\otimes Z$ to $I\otimes X$ corrects
+the second row there, leaving the two issues above untouched.
+
+\paragraph{Revealing the branch.}
+Give $D_X,D_Z$ the branch bit, or both seeds. Then even in the
+presence of the coordinate comparisons Theorem~\ref{t:rank}
+gives a perfect strategy with whole-basis reports supported on
+at most $2^{\lfloor\log_2 n\rfloor}$ strings. The two bases
+need not be the intended $n$-qubit PVMs. The same obstruction
+appears in the invocation of
+\href{https://arxiv.org/pdf/2304.01940v3}{Lin, arXiv:2304.01940v3},
+Section~6.1 and Theorem~6.4. A proper binary subspace has a
+nonzero annihilating character. The generating hypothesis in
+the displayed Poincar\'e estimate there fails. Indeed choose
+a missing nonzero character $t$ trivial on the challenge
+space and let the first sign representation be
+$X(a)=(-1)^{t\cdot a}I$. Restriction to the challenges cannot
+distinguish it from the trivial representation. A code's
+distance between its own words gives no bound on this failure.
+
+\paragraph{Small seeds without a subspace.}
+In the independent construction
+\src{introspect.tex\#L53-L167}{\texttt{introspect.tex}, lines 53--167},
+all auxiliary roles see both seeds. With $q=2^p\ge4n$ and
+independent uniform $A,B\in\mathbb F_q$, output
+$\Tr(AB^j)$, $0\le j<n$, with absolute trace to $\F$.
+For any nonzero binary mask $t$, averaging over $A$ makes the
+character average equal to the probability that
+$\sum_j t_j B^j=0$, at most $(n-1)/q$. The trace pairing
+is nondegenerate. The degree bound proves generation as well
+as the average estimate. In fact if this law were used with
+the old single-bit visibility, then for each nonzero $u$ the
+conditional prediction error would be at least $3/8$.
+The probability of nonzero $u$ is at least $3/8$ by testing
+one nonzero character. Theorem~\ref{t:predict} would still
+force a constant gap.
+
+For applications requiring an \emph{injective} seed map, choose
+$p$ the least power of two at least $\log_2(4n)$. When $2p<n$,
+begin the report with the $2p$ bits of $A,B$ and append
+\[
+               \Tr(AB^j),\qquad 1\le j\le n-2p .
+\]
+An initial-only nonzero mask is balanced. For a mask involving
+the tail, the $A$-part of the initial mask adds a constant to
+a nonconstant polynomial in $B$. The $B$-part contributes a
+unit sign. Thus the absolute bias is at most $(n-2p)/q$.
+For the finitely many remaining $n$ use a uniform $n$-bit
+seed. A quadratic field tower as in the cited construction
+gives polynomial-time evaluation. This produces short seed
+labels, with all endpoint data for comparisons available by
+ordinary decoding when the indicated seeds are sent.
+
+The statements here concern the specified test and the stated
+changes to it. They do not decide the general compression theorem
+of that source. The
+\src{compression.tex\#L97-L178}{coordinate-restriction theorem}
+uses its own test, rounding, locality and recursion arguments.
+\end{document}

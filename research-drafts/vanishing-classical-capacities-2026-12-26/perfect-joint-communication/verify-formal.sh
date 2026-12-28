@@ -13,7 +13,7 @@ cache="$PWD/.build/formal"
 mkdir -p "$cache"
 mathlib="$shared/.lake/packages/mathlib"
 export LEAN_PATH="$cache:$PWD/.build:$(cd "$shared" && lake env printenv LEAN_PATH)"
-modules=(PJCGram PJCOverlap PJCEntropy PJCSandwich PJCParseval PJCGrid PJCDrift PJCDirections PJCKernel PJCSchur PJCVariance PJCTilt PJCMarginal PJCLift PJCSectors PJCTypes PJCMixture PJCAbsolute PJCTrace PJCResolvent PJCBinary PJCSpin PJCReverse PJCDual PJCAudit)
+modules=(PJCGram PJCOverlap PJCEntropy PJCSandwich PJCParseval PJCGrid PJCDrift PJCDirections PJCKernel PJCSchur PJCVariance PJCTilt PJCMarginal PJCLift PJCSectors PJCTypes PJCMixture PJCAbsolute PJCTrace PJCResolvent PJCBinary PJCSpin PJCReverse PJCDual PJCRado PJCStabLoss PJCPacked PJCWindow PJCNormalization PJCRankLift PJCAudit)
 if grep -nE '\b(sorry|admit|axiom|native_decide|unsafe|implemented_by)\b' Formal/*.lean; then
   echo 'Review forbidden proof shortcuts' >&2
   exit 1

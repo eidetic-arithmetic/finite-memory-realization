@@ -24,3 +24,7 @@ Read the earlier [absolute region and independent selection collection](../absol
 ## 28 December 2026 UTC
 
 [Missing meet in Nash selection spectra](missing-meet/README.md): reverse inclusion of Π⁰₂ sets in one fixed zero-report family, with exact ambient meet criterion modulo finite differences and Σ⁰₄-complete recognition. Dated exact-source ledger: [SOURCE-UPDATE-0649.tsv](SOURCE-UPDATE-0649.tsv).
+
+## 28 December 2026 UTC — 08:49 continuation
+
+[Finite spectra, rational lotteries and local selection](finite-spectrum/README.md) classify particular finite-profile and lottery orders, plus matching-based obstructions; unrestricted order classification remains open. [Two-basis parity test](parity/README.md) states the loss and dimension claims with their precise branch and support hypotheses. [Exact source ledger](SOURCE-UPDATE-0849.tsv).

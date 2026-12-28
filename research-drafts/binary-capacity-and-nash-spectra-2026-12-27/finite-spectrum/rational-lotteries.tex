@@ -1,0 +1,911 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.94in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor}
+\usepackage[colorlinks=true,allcolors=teal!65!black]{hyperref}
+\hypersetup{pdftitle={Rational lotteries and finite Nash selection spectra},pdfauthor={Jason Gray and Nick Etz}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\X}{2^{\mathbb N}}
+\newcommand{\M}{\mathrm M}
+\newcommand{\D}{\mathcal D}
+\newcommand{\T}{\mathsf T}
+\newcommand{\C}{\mathsf C}
+\newcommand{\NS}{\mathsf N}
+\newcommand{\Loc}{\mathsf L}
+\newcommand{\co}{\operatorname{conv}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\pa}{\mathcal U}
+\newcommand{\NE}{\operatorname{NE}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\aff}{\operatorname{aff}}
+\newcommand{\Q}{\mathbb Q}
+\setlength{\emergencystretch}{2em}
+\newcommand{\spec}{\operatorname{Spec}}
+\newcommand{\dg}{\operatorname{deg}_{\M}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\Si}[1]{\Sigma^0_{#1}}
+\newcommand{\PiC}[1]{\Pi^0_{#1}}
+\newcommand{\cl}{\operatorname{cl}}
+\title{Rational lotteries and finite Nash selection spectra}
+\author{Jason Gray and Nick Etz}
+\date{28 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We determine the entire selection spectrum of a simplex game with
+a passive coordinate carrying finitely many limit computable labels.
+Every implementation yields a finite menu of rational averages of
+the labels, and every such menu containing the original labels occurs.
+Three labels suffice to disprove closure under coordinatewise Medvedev
+joins. Two suffice to preclude a least element. Within this class the
+finite spectra are exactly the nonempty upper sets of finite join
+semilattices with a greatest element, ordered by reverse inclusion.
+In particular every finite chain and every finite Boolean lattice
+occurs. Rational affine slices characterize which of these orders fit each simplex dimension. We prove join closure for families forcing zero reports.
+For arbitrary games we give jump bounds for finite order
+recognition and abstract occurrence.
+\end{abstract}
+
+\section{The model and the formula}
+Use the geometric model of \cite{fixed,decision}. Each player has
+nested compact convex local, tensor, commuting and outer strategy
+bodies $\Loc\subseteq\T\subseteq\C\subseteq\NS$ in rational
+coordinates with common full affine span. The endpoints are rational
+polytopes. The tensor body has a c.e.\ dense sequence of rational
+points, and the commuting body is effectively closed in a rational
+box. Two rational separately affine utilities give the report.
+We require reduction, meaning that equal reports against every
+opponent identify a strategy uniquely. At every pair of finite
+lists of colors the public set is the convex hull of the report
+tables, each position using one strategy in its color throughout
+its row or column. The spectrum $\spec(\cA)$ of such a family
+$\cA$ consists of all pairs of degrees of selecting a tensor and
+a commuting Nash profile over all its implementations, of arbitrary
+finite dimensions.
+
+Write $P\le_\M Q$ when an ordinary Turing functional solves $P$
+on every solution of $Q$. Points use rational names with error
+at most $2^{-n}$ in maximum norm at position $n$. Write $\dg P$
+for the degree, $\mathbf0$ for computable solvability and
+$[a]=\dg\{a\}$. The meet $\wedge$ is tagged choice, and the
+join $\vee$ is simultaneous solution. For a fixed finite set
+of distinct real points the choice of a point is equivalent
+to tagged choice of its singletons, by hard-coding disjoint
+rational neighborhoods. For singletons the order is just Turing
+reducibility of the points. In using this assertion one may fix
+a binary expansion for a real, since a nondyadic real has uniformly
+recoverable digits, and for any fixed dyadic real its expansion
+can be hard-coded.
+
+Let $d\ge1$, $m(x)=\sum_{i=1}^d x_i$, and
+$\Delta=\{x\in\R^d:x\ge0,\ m(x)\le1\}$.
+Its vertices are $e_0=0,e_1,\ldots,e_d$, the latter the standard
+basis vectors. Fix limit computable reals $a_0,\ldots,a_d$
+in $[-1,1]$ with convergent computable rational approximations
+$a_{i,n}$ in that interval. The column uses $t\in\Delta$ in all
+colors. The row uses $(x,l,y)$ with outer and commuting body
+$\Delta\times[0,1]\times[-1,1]$ and local body given by the
+additional bound $l\ge1/2$. Take the row tensor body to be the
+closed convex hull of the local body and
+\[
+                 (e_i,2^{-n},a_{i,n})\qquad(0\le i\le d,\ n\ge1).
+\]
+The reference game $E$ has report
+\begin{equation}\label{eq:report}
+     (x\cdot t-m(x)-l,\quad x\cdot t-m(t)-y).
+\end{equation}
+The passive coordinate $y$ affects only the column payoff, and
+does so by the same amount against all columns. Both sides are
+reduced by varying the opposite coordinates. The public family
+is denoted $\cA$. Let $\Lambda$ be the rational probability
+vectors on $\{0,\ldots,d\}$. Write
+\[
+  a(\lambda)=\sum_i\lambda_i a_i,\qquad
+  T=\bigwedge_{i=0}^d[a_i],\qquad
+  b_\lambda=T\wedge[a(\lambda)] .
+\]
+
+\begin{theorem}[Rational lottery formula]\label{th:lottery}
+The entire spectrum is
+\[
+ \spec(\cA)=
+ \left\{\left(T\wedge\bigwedge_{\lambda\in F}[a(\lambda)],
+             \mathbf0\right):F\subseteq\Lambda\ \text{finite}\right\},
+\]
+with the empty choice giving $(T,\mathbf0)$. Every reduced
+implementation has only finitely many tensor Nash profiles.
+\end{theorem}
+
+\section{What every implementation must reveal}
+
+We use rational splitting \cite[Lemma 2.1]{fixed}. The common
+smaller game $G$ has a rational affine section $b^H:G\to H$
+and projection $p^H:H\to G$ for each implementation $H$, on
+both sides, preserving all colors. A finite colored table of $H$
+can be simulated jointly in $G$ with the same expected table and
+means $p^H$ of the entries. The report of a lifted entry against
+any opponent equals the report in $G$ against the projected
+opponent. In particular a Nash profile of $G$ lifts to a Nash
+profile of $H$.
+
+Using $E$ as reference, put $\pi=b^E p^H$, $\ell=b^H p^E$.
+Thus every finite colored table of $H$ has a joint simulation in
+$E$ with means $\pi$. A deviation $\ell u$ against a strategy
+in $H$ gives the report of $u$ against its projected opponent in
+$E$. The maps are rational and may be hard-coded, separately for
+each competitor.
+
+For all outer pairs the two quantities
+\[
+         x\cdot t-m(x)-l,\qquad x\cdot t-m(t)
+\]
+are nonpositive. Call these the adjusted payoffs. In $H$ make
+the same adjustment by adding the $y$ coordinate of the projected
+row to the second utility. This leaves column incentives unchanged,
+and the adjusted payoffs are expectations of those in $E$.
+The tensor deviations $(0,0,a_0)$ and $t=0$ in $E$ guarantee
+zero adjusted payoff for their respective players. They transfer
+via $\ell$. Thus tensor Nash is precisely simultaneous equality.
+For commuting play use the rational guarantees $(0,0,0)$ and
+$t=0$, so every implementation has commuting degree $\mathbf0$.
+
+Simultaneous equality on the outer bodies of $E$ requires
+$l=0$ and $x=t=e_i$ for a common $i$. Indeed each positive
+coordinate of $x$ requires that coordinate of $t$ to be one,
+and conversely. In tensor play the face $l=0$ is the convex
+hull of the $(e_i,0,a_i)$, by first closing the bounded set of
+generators. Thus at equality $y=a_i$.
+
+\begin{lemma}\label{lem:original}
+Each original tensor pair $((e_i,0,a_i),e_i)$ belongs to the
+image of $b^E$ and lifts through $G$ to a tensor Nash profile of
+every $H$ computable from $a_i$.
+\end{lemma}
+\begin{proof}
+Simulate the entire tensor table of these $d+1$ pairs in $G$
+and lift to $E$. In the first payoff, the diagonal entries and
+the whole row zero (the row indexed by $0$) have expected value
+zero. They attain the upper bound almost surely. In particular
+all $l$ vanish. All off-diagonal entries of rows $1,\ldots,d$
+then have lower bound $-1$ and expectation $-1$. Hence these
+equalities hold simultaneously in each draw outside a null set.
+
+Each positive-index row has mass one by an off-diagonal equality,
+and its diagonal equality forces it and its corresponding column
+to be the same nonzero vertex. The vertices are distinct by the
+off-diagonal equalities. Consequently column zero must be the
+origin and then so is the $x$ of row zero. The tensor face fixes
+every $y$. This one draw contains all the required entries,
+possibly permuted. Their preimages are Nash in $G$ by restriction,
+and rational projection and lifting give the assertion.
+\end{proof}
+
+\begin{lemma}\label{lem:saturation}
+Every tensor Nash profile in $H$ is equivalent as a singleton
+to some $a(\lambda)$ for rational $\lambda\in\Lambda$. There
+are only finitely many such profiles in each $H$.
+\end{lemma}
+\begin{proof}
+Write the two strategies as convex combinations of the vertices
+of their respective outer polytopes. Include the original tensor
+pair and all those positive-weight vertices, colored outer, in
+one joint simulation in $E$. The adjusted expectations at every
+pair of active vertices vanish, by separate affinity and the
+upper bounds. This holds also when either vertex is replaced by
+the original tensor entry from that side. Pointwise nonpositivity
+therefore forces simultaneous equality almost surely on this
+whole table.
+
+All the row $x$ and column $t$ coordinates in the draw are
+the very same random vertex $X$, and all row $l$ vanish.
+The law $\lambda$ of $X$ is determined by its mean, which is
+read from $\pi$ of any active outer vertex. Thus $\lambda$ is
+rational and belongs to a fixed finite list. The projected $y$
+of the tensor row is $a(\lambda)$, giving one reduction.
+
+For the converse, append all opposite outer vertices on both
+sides to the simulation. Against any such opposite vertex the
+original entry has the same adjusted reports as any one of its
+active vertices, since their $x$ or $t$ coordinates coincide
+almost surely and row $l=0$ on the active list. For a column
+entry undoing the adjustment uses only the fixed opposite
+vertex. For the original row entry the required correction is
+$a(\lambda)$. Hence the unadjusted reports of the two strategies
+against all opposite outer vertices are determined by a pair of
+active vertices and $a(\lambda)$, computably from these data.
+Rational affine inversion recovers the strategies by reduction.
+This also proves finiteness since there are finitely many vertex
+pairs and each determines the law.
+\end{proof}
+Together these lemmas prove the necessary half of
+Theorem~\ref{th:lottery}, including uniformity of the finite choice
+by separating neighborhoods of the profiles.
+
+\section{Simultaneous realization of a finite menu}
+Take a finite menu of laws $\lambda^1,\ldots,\lambda^h$,
+discarding deterministic laws. Let $V_j$ be independent vertices
+of $\Delta$ with these laws, and put
+\[
+ \mu_j=\E V_j,\quad D_j=V_j-\mu_j,\quad
+ c_j=\E\|D_j\|^2=m(\mu_j)-\|\mu_j\|^2>0 .
+\]
+These means and variances are rational. Let $u_j$ denote the
+$j$-th coordinate vector in $\R^h$. Form the rational polytope
+\[
+ R=\left\{(x,s)\in\Delta\times[-1,1]^h:
+           x+\sum_j s_j D_j\in\Delta
+           \text{ for every joint outcome in the support}\right\}.
+\]
+This has full dimension by taking $x$ interior and $s$ small.
+It includes the zero lifts and each $(\mu_j,u_j)$.
+
+Replace $x$ by $(x,s)\in R$ in the reference outer, commuting
+and local row bodies, and $t$ by $(t,r)\in R$ for all column
+bodies. Add $\sum_j c_js_jr_j$ to each utility.
+Use as tensor row body the closed convex hull of the extended
+local body, the original tensor row body with $s=0$, and
+\[
+      (x,s)=(\mu_j,u_j),\qquad l=2^{-n},\qquad
+             y=\sum_i\lambda_i^j a_{i,n}\quad(n\ge1).
+\]
+All requirements hold, including reduction by the nonzero
+coefficients $c_j$ and the old probes.
+
+Simulate each table with the common random vertices, using
+$x+\sum_j s_jD_j$ and $t+\sum_j r_jD_j$ in the reference.
+Leave $l,y$ fixed except that the added tensor row generator
+uses $y=a_{i,n}$ on $V_j=e_i$. This preserves all means.
+Extend on tensor combinations and take limits by compactness
+on the finite outcome space. By independence the expected
+dot product is $x\cdot t+\sum_j c_js_jr_j$. The other terms
+average by affinity, proving the required inclusion of public
+sets. Zero lifts give the reverse.
+
+Again the adjusted payoffs must vanish at equilibrium. Thus
+$l=0$, and the two random simplex entries must be identical
+vertices almost surely. On this face the row is a convex
+combination of the original limit points and the new limits
+at $(\mu_j,u_j)$ with $y=a(\lambda^j)$. Its random simplex
+entry is the corresponding convex combination of deterministic
+vertices and the $V_j$. A convex combination equal to a vertex
+almost surely has all positive summands equal almost surely.
+Independence and nondegeneracy make the listed random variables
+pairwise distinct modulo null sets. Hence only one row limit
+can occur. The opposite entry is then forced: the map
+$(t,r)\mapsto t+\sum_jr_jD_j$ is injective by taking means
+and then using $\E\|\sum_jr_jD_j\|^2=\sum_j c_jr_j^2$.
+Conversely each matched pair attains equality. This proves the
+sufficiency in Theorem~\ref{th:lottery}.
+
+\section{A missing join and absence of a minimum}
+\begin{lemma}\label{lem:generic}
+The labels can be chosen limit computable so that for all distinct
+$\lambda,\nu\in\Lambda$, $a(\lambda)$ does not compute
+$a(\nu)$.
+\end{lemma}
+\begin{proof}
+Choose the tuple in $(0,1)^{d+1}$ meeting or locally avoiding
+every c.e.\ open set. Use $0'$ to decide successively whether
+each such open set meets the interior of the current closed
+rational box, and choose a smaller closed rational box of
+positive volume inside the intersection if possible, otherwise
+strictly inside the old one. Take diameters tending effectively
+to zero. The resulting point is computable in $0'$ and thus
+limit computable. Each rational average avoids the dyadics by
+the dense open complements of the corresponding hyperplanes.
+
+Suppose an ordinary program computes a name of $a(\nu)$ from
+the binary digits of $a(\lambda)$. The set of coefficient tuples
+on which a finite computation returns a rational at a position
+$n$ in strict error by more than $2^{-n}$ is c.e.\ open, using
+the interiors of binary cylinders and taking the union over
+$n$. The chosen tuple avoids this set, hence so does an entire
+neighborhood. But $\lambda$ and $\nu$ are linearly independent
+since both sum to one and they differ. Vary the tuple slightly
+within this neighborhood keeping $a(\lambda)$ fixed while
+changing $a(\nu)$. A sufficiently precise output now witnesses
+a strict error, a contradiction.
+\end{proof}
+
+\begin{theorem}\label{th:negative}
+With the labels of Lemma~\ref{lem:generic}, the spectrum is
+the reverse inclusion order of finite subsets of the
+nondeterministic rational laws. It has no minimal element.
+For $d\ge2$ it fails closure under ambient coordinatewise
+Medvedev joins.
+\end{theorem}
+\begin{proof}
+Inclusion gives the reductions and the singleton tests give
+their converses by the lemma. One can always add another law.
+For join failure use
+$\lambda=(1/2,1/2,0)$ and $\nu=(0,1/2,1/2)$, with extra
+zeros if needed. The only attainable upper bound of
+$b_\lambda,b_\nu$ is $T$ in the tensor coordinate.
+The pair $a(\lambda),a(\nu)$ solves the ambient join but
+computes none of the original $a_i$. Indeed the proof of the
+lemma applies with both input averages fixed since none of the
+coordinate vectors belongs to their linear span. Thus the ambient
+join lies strictly below $T$.
+\end{proof}
+
+More generally in this generic example the ambient join of
+$b_\lambda,b_\nu$ for two distinct nondeterministic laws is
+attained precisely when the real span of the laws contains a
+coordinate vector. For sufficiency its expression uses rational
+coefficients, and any choice involving an original label already
+solves $T$. The proof above gives necessity.
+
+\section{Classification of finite spectra in the lottery family}
+For a partially ordered set $P$ with greatest element write
+$\mathcal U^+(P)$ for the nonempty upward closed subsets ordered
+by reverse inclusion.
+
+\begin{theorem}\label{th:finite}
+For arbitrary limit computable labels in Theorem~\ref{th:lottery},
+the spectrum is finite exactly when the collection
+$P=\{b_\lambda:\lambda\in\Lambda\}$ is finite. In that case
+$P$ is a join semilattice with greatest element $T$ under the
+ambient join and the spectrum is order isomorphic to
+$\mathcal U^+(P)$. This isomorphism realizes intersection and
+union by ambient join and meet respectively. Conversely every
+nonempty finite join semilattice $P$ gives such a spectrum.
+\end{theorem}
+\begin{proof}
+The formula proves the finiteness equivalence. For a label
+$b_\lambda<T$, the real $a(\lambda)$ cannot compute a solution
+of $T$. Hence for nontop labels,
+\[
+            b_\nu\le_\M b_\lambda
+       \quad\Longleftrightarrow\quad
+            a(\nu)\le_T a(\lambda).
+\]
+Indeed on the singleton input the only possible output type
+is the other singleton. More generally a finite meet of labels
+is below a nontop label precisely when one of its factors is
+below that label, by the same test. Thus the finite meets are
+ordered exactly by reverse inclusion of the upper sets generated
+by their factors. Every nonempty upper set is finitely generated
+when $P$ is finite.
+
+Consider two nontop labels represented by $u=a(\lambda)$,
+$v=a(\nu)$. By distributivity of Medvedev degrees their join is
+$T\wedge[(u,v)]$: in the product of the two tagged choices,
+either some tag gives a solution of $T$ or both singletons
+are supplied. Conversely one solution of $T$ handles both
+factors. For rational $0<t<1$ let $w_t=tu+(1-t)v$. Then
+$T\wedge[w_t]$ belongs to $P$ and is below this join. If any
+is $T$, the join is $T$. Otherwise two distinct parameters give
+the same nontop label by finiteness. Their two real values
+compute each other, hence each computes both $u,v$ by rational
+inversion. This proves closure of $P$ under the ambient join.
+Distributing joins over finite meets now gives intersection of
+the upper sets, since the common upper bounds of two elements
+are the upper set generated by their join.
+
+For the converse let $P$ have greatest element $1$.
+The one-point case uses all labels zero. Otherwise choose
+limit computable binary sequences $B_p$ for $p\in P\setminus\{1\}$,
+no one computable from all the others together. Such a finite
+tuple is obtained by the nested-box construction of
+Lemma~\ref{lem:generic}, now taking binary expansions of the
+coordinates and varying the omitted coordinate while keeping
+all others fixed.
+
+Assign distinct positive integer slots to triples $(i,p,n)$,
+$i\in P$, $p\ne1$, $n\ge0$, using a computable bijection,
+and additional disjoint slots $(\ast,p,n)$ in the same enumeration.
+A bit in slot $m$ contributes its value times $2^{-(m+2)^2}$.
+Let $u_i$ have the bits $B_p(n)$ in its own slots exactly for
+$p$ such that $i\not\le p$, with all other bits zero.
+Let $v$ have all $B_p(n)$ in the star slots. These reals and
+their sums and differences used below are limit computable
+and have absolute value less than one.
+
+In any fixed rational linear combination of these numbers
+one recovers exactly the joint degree of the sequences in
+the nonzero terms. To see this clear denominators. The integer
+digits in distinct slots have a fixed bound $M$. Beyond a
+finite initial segment, the rescaled tail after any slot has
+absolute value less than $1/4$ by the increasing square gaps.
+Hard-code the initial digits, subtract earlier terms and
+rescale to recover successive digits by nearest integer rounding
+with precision $1/8$. Division by each known nonzero coefficient
+recovers its bits. Conversely the bits compute the sum by the
+effective tail estimate.
+
+Use the safe label $v$ and one pair of labels $u_i+v,u_i-v$
+for each $i\in P$ on the nonzero vertices. All original labels
+have the degree of $v$, so this is $T$. The midpoint of each
+pair supplies $[u_i]$. An arbitrary rational lottery either
+retains a nonzero coefficient of $v$, giving $T$, or yields
+the joint degree of some nonempty list of the $u_i$. That
+joint degree is $[u_{\bigvee i}]$, since
+$\bigvee i\not\le p$ exactly when one listed $i\not\le p$.
+Finally $[u_i]\le_\M[u_j]$ exactly when $i\le j$, using the
+independence of $B_j$ if $i\not\le j$ (then $j\ne1$).
+This realizes precisely the required $P$ as the one-lottery
+labels.
+\end{proof}
+
+Taking $P$ a finite chain gives a chain of the same cardinality.
+Taking an antichain of $n$ points with one new greatest element
+gives the Boolean lattice of subsets of an $n$-element set. The classification above concerns
+the simplex model. An unrestricted finite spectrum need not be
+assumed to have such a representation.
+
+\section{When averaging preserves joins}\label{sec:join-positive}
+
+For each player $i$ let $K_i$ be the subspace of strategy
+directions annihilated by both bilinear parts of the report
+against every opposite direction. A direction in $K_i$ changes
+each utility by a constant independent of the opponent.
+The map $L_i:K_i\to\R^2$ of these two changes is injective by
+reduction. Call $r\in K_i$ \emph{passive} when $(L_i r)_i=0$.
+Such a direction is visible only in the other player's utility.
+
+\begin{theorem}\label{th:join-positive}
+Consider a nonempty finite list of implementations of one
+family of colored public arrays. Their coordinatewise join is
+attainable under either of the following hypotheses.
+\begin{enumerate}
+\item The smaller game has no nonzero passive direction on
+either side.
+\item For each implementation in the list and each middle color,
+its Nash reports lie in a finite set of computable vectors.
+\end{enumerate}
+In particular any family forcing the single Nash report $(0,0)$
+in both middle colors is closed under nonempty finite joins.
+\end{theorem}
+
+\begin{proof}
+For the first hypothesis the subspaces and maps above can be
+computed in any implementation. Indeed by rational splitting
+\cite[Lemma 2.1]{fixed}, writing points as lifted means plus
+kernel variables, the report has the form
+$F(x,y)+B(s,t)$ where $F$ is the smaller report and $B$ a pair
+of bilinear forms. A direction annihilating both bilinear parts
+against all opposite directions must have residual component
+zero, since otherwise this component alone would be completely
+invisible, contrary to reduction. Thus $K_i$ and $L_i$ are
+identified with their smaller counterparts.
+
+Index the games by $j$. Choose positive rational weights
+$\lambda_j$ summing to one. In case 2 choose them so that
+weighted addition is injective on the product of the report
+menus in each color. For two distinct tuples, coincidence
+defines a proper affine subset of the weight simplex, since
+some vertex distinguishes them. Finitely many such subsets
+can be avoided simultaneously. This choice and the finite
+menus can be hard-coded for the individual instances.
+
+Take the product bodies and the weighted average of reports.
+At every color pattern each resulting raw array is a convex
+combination of arrays in the specified public set. Conversely
+the convex hull of independent block choices contains the
+weighted sum of their convex hulls, which is the same public
+set. Before reduction, Nash profiles are precisely tuples of
+block Nash profiles since every weight is positive and
+deviations can be made separately.
+
+Here is the exact reduction. For each side and block choose a
+rational affine origin and a rational linear complement to
+$K_i^j$. Write a strategy as $(a_i^j,r_i^j)$ with $a_i^j$
+in that complement and $r_i^j\in K_i^j$. Write $U^j$ for
+the report and $F^j$ for its restriction to the complements,
+so that
+\[
+ U^j=F^j(a_1^j,a_2^j)+L_1^j r_1^j+L_2^j r_2^j .
+\]
+The quotient on side $i$ keeps exactly
+\[
+             (a_i^j)_j,\qquad
+             d_i=\sum_j\lambda_j L_i^j r_i^j .
+\]
+Indeed varying an opposite strategy in one block at a time
+forces equal complementary coordinates for equivalent points,
+by full span and the definition of $K_i^j$. The remaining test
+is equality of the two constant changes in aggregate. Conversely
+these data determine every report. In rational coordinates on
+the image span this quotient is an admissible game. Endpoints
+are rational polytopes, local spans are full, lower enumerations
+pass through products and rational images, and upper bodies
+pass through compact projection in rational boxes. Each colored
+strategy has a lift and all lifts have identical reports against
+every opponent. Consequently the reduced Nash profiles are
+exactly the images of the product Nash profiles. This already
+gives a computable map from tuples of solutions to the quotient.
+
+Consider a quotient Nash profile in either middle color. For
+player $i$ write $o$ for the opponent, and let $f_i^j$ denote
+$F_i^j$ with the own argument written first. Put
+\[
+ M_i^j=\max_{(a,r)\text{ feasible for }i\text{ in }j}
+       \bigl(f_i^j(a,a_o^j)+(L_i^j r)_i\bigr).
+\]
+These maxima omit the constant change coming from the opponent.
+For any lift of the profile, block optimality gives
+\[
+ M_i^j= f_i^j(a_i^j,a_o^j)+(L_i^j r_i^j)_i,\qquad
+ \sum_j\lambda_j M_i^j
+   =\sum_j\lambda_j f_i^j(a_i^j,a_o^j)+(d_i)_i .
+\]
+The last expression is computable from the quotient name.
+In tensor play each $M_i^j$ is lower semicomputable from that
+name by the dense rational enumeration. In commuting play it
+is upper semicomputable by testing strict upper bounds using
+finite covers of the ambient box by the open complement of
+the feasible set and the strict sublevel set. In each case
+subtract the other one-sided bounds from the known sum and
+divide by the positive weight to obtain the opposite bounds.
+Thus all the $M_i^j$ and all own changes $(L_i^j r_i^j)_i$
+are computable without a jump oracle.
+
+In case 1 the own changes already recover $r_i^j$ by rational
+linear inversion. In case 2 the quotient report is the weighted
+sum of the block reports. Find the unique tuple of reports by
+eliminating all unequal candidate sums, possible by the finite
+separation of the menus. The opponent's contribution to each
+block utility is its reported value minus $M_i^j$. Thus both
+components of each $L_i^j r_i^j$ are known, and injectivity
+recovers each $r_i^j$ rationally. Either way the quotient name
+uniformly yields block Nash profiles in the given color. This
+proves the reverse reduction in both colors.
+\end{proof}
+
+\begin{theorem}[Finite spectra with finite report sets]\label{finitejoin}
+Suppose the spectrum is finite and each pair has some representative
+whose Nash reports form a finite set in each middle color.
+Then the spectrum is closed under coordinatewise Medvedev joins
+and is internally a lattice. No computability of the individual
+reports is required.
+\end{theorem}
+\begin{proof}
+Take two representatives. Use the preceding reduced product for
+all weights $(t,1-t)$ with rational $0<t<1$, discarding the
+finitely many weights that fail to distinguish the ordered report
+tuples in either color. By finiteness there are infinitely many
+remaining weights giving the same pair of quotient degrees.
+Fix one of those quotients $Q$. Choose from this collection more
+distinct weights than there are possible ordered report tuples
+in either color, and fix ordinary reductions from $Q$ solutions
+to each of these quotient problems separately in each color.
+Only finitely many programs are needed.
+
+For each selected weight hard-code disjoint rational open boxes
+around its finitely many weighted reports, labeled by their
+ordered tuples using a common numerical indexing. This identifies
+the tuple index from a quotient solution without computing the
+listed real constants in advance. On input a $Q$ solution one
+therefore obtains solutions for two distinct weights $t,t'$
+with the same tuple index. From their two weighted reports
+recover the actual two block reports by inverting
+\[
+             \begin{pmatrix} t&1-t\\t'&1-t'\end{pmatrix}.
+\]
+Apply the preceding recovery of the own changes and then both
+constant changes to the solution for weight $t$. This gives
+both original solutions. Conversely a pair of solutions gives a
+$Q$ solution by projection. This proves the join assertion.
+The common lower bounds of two elements form a nonempty finite
+set by finite amalgamation \cite[Theorem 7.1]{decision}. Their
+join is their greatest element, giving the internal meet.
+\end{proof}
+
+In particular any finite spectrum that is not a lattice would
+have an element for which every representative has infinitely
+many equilibrium reports in at least one middle color.
+
+\section{Finite shapes in arbitrary families}\label{sec:tests}
+Here is a uniform arithmetical classification procedure, independent
+of the simplex hypothesis. It uses jumps. We give the quantifiers
+since a procedure on one promised finite family and a test of
+abstract realizability have different inputs.
+
+\begin{theorem}\label{th:shapealgorithm}
+For arbitrary geometric indices, the following statements hold.
+\begin{enumerate}
+\item Given a family and a finite nonempty poset $P$, equality
+of its spectrum up to order isomorphism with $P$ is a difference
+of two $\Sigma^0_5$ predicates. With $0^{(5)}$ one can recover the
+whole order of any promised finite spectrum, together with an
+implementation for each element.
+\item Finiteness of the spectrum is in $\Sigma^0_6$.
+Given an abstract finite poset, occurrence as the entire spectrum
+of some family is also in $\Sigma^0_6$. A $0^{(6)}$ test decides
+each question and can return witnesses in positive cases.
+\item Finiteness is $\Sigma^0_3$-hard, even for the two-label
+simplex problem with the promise that the alternatives are the
+singleton zero spectrum and an infinite spectrum. On this promise recognizing
+the singleton is $\Sigma^0_3$-complete.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Use the numerical enumeration of \cite[Section 2]{decision}.
+One can range over indices of geometric games by finite rational
+data and two streams per side. The tensor stream adds rational
+generators to the closed hull of the local vertices. The commuting
+stream cuts the outer polytope by rational closed halfspaces
+containing the local vertices. Discard generators outside the
+outer body and invalid cuts. Full local span, reduction and
+endpoint checks are rational tests. Nesting requires that no
+generator violate a cut. This enumeration covers all admissible
+descriptions by separation and compactness.
+
+Write $V(e,h)$ for validity of both descriptions and equality of
+their colored arrays. This is $\Pi^0_2$: with $0'$ one computes
+Hausdorff nets of each body and detects any positive discrepancy
+at any pattern. Write $R(h,j)$ for the pair of ordinary reductions
+from solutions of $j$ to solutions of $h$, meaning existence of
+one functional per color. It is $\Sigma^0_4$ on valid indices.
+Indeed the equilibrium codes are effectively closed relative to
+$0'$, and for specified functionals, producing arbitrarily long
+correct prefixes is a $\Pi^0_2(0')$ condition by compactness.
+These tests do not give $0'$ to the reductions.
+
+For $P$ on $1,\ldots,n$, form the following two tests:
+\begin{align*}
+ B_P(e)&:\quad \exists h_1,\ldots,h_n\quad
+ \bigwedge_i V(e,h_i)\ \land\
+ \bigwedge_{i,j}\big(R(h_i,h_j)\leftrightarrow i\le_P j\big),\\
+ D_m(e)&:\quad \exists h_1,\ldots,h_m\quad
+ \bigwedge_i V(e,h_i)\ \land\
+ \bigwedge_{i<j}\neg\big(R(h_i,h_j)\land R(h_j,h_i)\big).
+\end{align*}
+Here each existential quantifier scopes over its entire line.
+Both predicates are $\Sigma^0_5$ uniformly. The exact shape
+criterion is $B_P(e)\land\neg D_{n+1}(e)$, since the first test
+already ensures $n$ distinct elements. For a promised finite
+spectrum, find the first false cardinality test and scan all
+orders of the resulting size. Witness tuples can be found by
+search using the fourth jump. Without the promise, finiteness on
+valid indices is $\exists n\,\neg D_{n+1}(e)$. Abstract occurrence
+is $\exists e\,(B_P(e)\land\neg D_{n+1}(e))$. This proves the two
+sixth-level upper bounds. The empty poset never occurs.
+
+For the lower bound start with a computable event schedule
+in which some row is infinite exactly for a given $\Sigma^0_3$
+predicate, by signaling increases in verified initial segments
+of a $\forall i\exists j$ test in each row. We uniformly build
+two limit computable labels in the open unit square. With $0'$
+maintain a nested sequence of positive-area closed rational boxes,
+shrinking to diameter at most $2^{-s}$ by step $s$. Process the
+rows in order. While waiting to certify that the current row is
+finite, shrink about the same rational center. Finiteness is
+semidecidable in $0'$ by searching for a stage after which no
+event occurs. On certification process the next c.e.\ open set
+in an enumeration of all such sets. If it meets the interior
+of the current box, shrink strictly inside that intersection,
+otherwise strictly inside the current interior. This choice is
+decidable with $0'$. Move to the next row. Rational centers may
+be chosen anew after each certification. The limit is uniformly
+computable in $0'$, hence has ordinary uniformly computable
+rational approximations without a rate by the limit lemma.
+More explicitly simulate the first $s$ steps with the stage-$s$
+halting set and keep only a valid nested initial segment. Every
+fixed prefix eventually stabilizes.
+
+If some row is infinite the final point is rational, giving
+a singleton. Otherwise the label pair meets or locally avoids
+every c.e.\ open set. Its distinct rational weighted averages
+are pairwise Turing incomparable. Indeed, a putative computation
+of one from another is correct on a neighborhood along the line
+fixing the input, by avoiding the c.e.\ open set of strict finite
+errors and observing that all averages are nondyadic. The second
+average varies along that line. The rational lottery formula
+then gives infinitely many elements. On the stated promise the singleton test is
+collapse to the zero pair, in $\Sigma^0_3$ by
+\cite[Theorem 6.2]{decision}.
+\end{proof}
+
+The jump procedure decides abstract occurrence relative to its
+oracle. A structural characterization without indices for arbitrary
+finite spectra remains open. In particular the order classification
+of Theorem~\ref{th:finite} does not assert that all finite spectra
+are distributive.
+
+
+\section{The exact dimension test for finite lottery spectra}\label{sec:dimension}
+
+We can also fix the dimension $d$ of the column simplex in the
+reference game. This is different from bounding the dimensions of
+the competing implementations. Write $\Delta_\Q=\Delta\cap\Q^d$
+and identify $\lambda$ with $x=\sum_i\lambda_i e_i$.
+A rational affine slice is the intersection of $\Delta_\Q$ with a
+rational affine subspace. Its dimension is the affine dimension of
+the intersection. In particular a supporting line meeting a
+triangle only at a vertex gives a zero-dimensional slice.
+
+The order of $\mathcal U^+(P)$ already determines $P$. Its elements
+which cannot be written as a meet of two strictly larger elements
+are exactly the principal upper sets, including the greatest
+element. Indeed a principal upper set has a least member and
+cannot be a union of two proper upper subsets. An upper set with
+at least two minimal members is such a union. The map
+$p\mapsto\{q:p\le q\}$ preserves and reflects order with the
+reverse inclusion convention.
+
+\begin{theorem}[Affine slices]\label{th:slices}
+Let $P$ be a nonempty finite join semilattice with greatest element
+$1$. The order $\mathcal U^+(P)$ occurs as the entire spectrum
+of a lottery reference with column simplex dimension $d\ge1$ if
+and only if there are nonempty rational affine slices $F_p$,
+$p\in P$, satisfying the following conditions.
+\begin{enumerate}
+\item $F_1=\Delta_\Q$, and every $F_p$ for $p<1$ avoids all
+simplex vertices.
+\item $F_p\subseteq F_q$ if and only if $p\le q$.
+\item If $p,q$ have a common lower bound then
+$F_p\cap F_q=F_{p\wedge q}$, and otherwise $F_p\cap F_q$
+is empty.
+\end{enumerate}
+Here the meet in the third condition exists whenever there is
+a common lower bound, by joining the finite nonempty set of all
+such bounds.
+\end{theorem}
+\begin{proof}
+For necessity identify $P$ with the one-lottery labels by
+Theorem~\ref{th:finite} and the order recovery just proved.
+Take $F_p=\{x:b_\lambda\le_\M p\}$. For $p<1$ choose a
+representative $p=b_\nu$. Membership means exactly that
+$a(\lambda)$ is computable from $a(\nu)$, since the latter
+cannot compute a solution of $T$. The rational vectors
+$w\in\Q^{d+1}$ for which $\sum_i w_i a_i$ is computable from
+$a(\nu)$ form a rational vector subspace. Intersect with the
+probability simplex to obtain the asserted affine slice.
+The original labels all give $T$ after meeting with $T$, so
+no proper slice contains a vertex. Order reflection follows
+by taking a representative of $p$, and intersections follow
+from the definition.
+
+Conversely, each $x\in\Delta_\Q$ lies in a unique smallest
+slice $F_{p(x)}$, by the intersection condition. Every $p$ occurs
+as $p(x)$. Indeed the strictly smaller slices are intersections
+with proper affine subspaces in the affine hull of $F_p$. They
+cannot cover its relative interior over $\Q$, since a rational
+simplex of full relative dimension in $F_p$ has rational points
+dense in its relative interior.
+
+Take the independent sequences $B_p$, $p<1$, and sparse digit
+construction of Theorem~\ref{th:finite}. For each $p<1$ write
+$F_p$ as the common zero set in $\Delta_\Q$ of finitely many
+rational affine functions $L_{ph}$. Use disjoint slots for one
+copy $u_{ph}$ of $B_p$ per equation. For a sufficiently small
+positive rational $c$ take vertex labels
+\[
+                 a_i=c\sum_{p<1,h} L_{ph}(e_i)u_{ph}.
+\]
+The empty sum is zero. These are limit computable and can be
+kept in $[-1,1]$. By affinity the coefficients of the average
+are $cL_{ph}(x)$. The digit argument, valid for signed rational
+coefficients, says that the average computes and is computable
+from the joint list of $B_p$ for which $x\notin F_p$.
+These are exactly the $p$ with $p(x)\not\le p$. Every vertex
+therefore computes all the sequences, so meeting with $T$ leaves
+each average degree unchanged. Independence gives precisely
+the order $P$ on these labels, as required.
+\end{proof}
+
+This is a finite rational incidence criterion. A proposed list
+of slices can be verified by linear programming, testing inclusions
+on the vertices of the bounded rational intersections. Searching
+for the defining subspaces is a separate existence problem.
+
+\begin{corollary}[Height and small dimensions]\label{cor:small}
+Let $h$ be the maximum cardinality of a chain in $P$ and
+$n=|P|-1$. Then $d\ge h-1$ is necessary, and
+$d=\max(1,n)$ suffices. If $P$ has at least two maximal proper
+elements then $d=n-1$ suffices. In particular the minimum for
+a chain of $h\ge2$ elements is $h-1$.
+\begin{enumerate}
+\item For $d=1$ the finite spectra are exactly the finite
+Boolean lattices, including the one-element order.
+\item For $d=2$ the test is precisely a diagram of distinct
+rational points and nondegenerate rational line sections of the
+triangle, none containing a vertex, together with the whole
+triangle as top. Use inclusion as the order. Every intersection
+of distinct sections inside the closed triangle must be one
+of the listed points.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+Strict containment of nonempty slices increases the dimension,
+since each is the intersection of its own affine hull with the
+simplex. For sufficiency when $n>0$, take $n$ affinely independent
+rational interior points $v_i$ indexed by the proper elements.
+For $p<1$ use the slice of the affine span of all $v_i$ with
+$i\le p$. Intersections of such spans are the spans of their
+common points in the defining list, with the empty span taken
+as empty, by uniqueness of affine coordinates. Choose the points
+so no proper span used contains a simplex vertex. This is possible
+when every defining list has size at most $d$, by avoiding finitely
+many proper determinant zero sets in the open product of simplex
+interiors. The size bound holds for $d=n$, and for $d=n-1$
+when no proper element dominates all other proper elements.
+
+In dimension one every proper slice is a single interior point.
+The proper elements thus form an antichain of any prescribed finite
+size. In dimension two the only proper possibilities are points
+and sections of lines. Distinct lines meet in at most one point,
+which is rational when present. The stated closure of intersections
+gives the slice conditions, and conversely these conditions force
+that closure. The resulting finite intersection diagram with top
+has joins by intersecting all common upper bounds.
+\end{proof}
+
+\begin{proposition}[A height-three obstruction]\label{prop:fano}
+Let $P$ consist of the seven points and seven lines of the Fano
+plane ordered by incidence, with one greatest element adjoined.
+Then $\mathcal U^+(P)$ cannot occur for $d=2$, although $h=3$. Its minimum simplex dimension is three.
+\end{proposition}
+\begin{proof}
+Any such diagram would give a rational projective realization
+of the Fano incidences. Each point and line must have the indicated
+dimension since it lies in a three-element chain. A noncollinear
+triple remains noncollinear because the line through any two is
+in the diagram and contains just its designated points among the
+seven. Choose a projective frame $A,B,C,G$ of four Fano points
+with no three collinear, for instance the three binary coordinate
+vectors and their sum. Normalize their rational images to the
+three coordinate points and $(1,1,1)$. The three remaining
+points are
+\[
+ AB\cap CG=(1,1,0),\quad AC\cap BG=(1,0,1),\quad
+ BC\cap AG=(0,1,1).
+\]
+They must be collinear in the Fano diagram, while the determinant
+of these three vectors is $-2$ over $\Q$. This is impossible.
+\end{proof}
+
+For the matching construction use barycentric coordinates
+$x_1,\ldots,x_4$ on a tetrahedron. Take the six edge midpoints
+$p_{ij}$ and the center as the seven point slices. Four line
+objects are represented by the plane slices $x_i=1/2$ and
+three by the sections joining opposite edge midpoints. Two
+planes meet in the simplex precisely at $p_{ij}$. Each plane
+meets each section at its unique endpoint in that plane.
+The three sections meet pairwise at the center. Thus no other
+intersection is needed. These are the Fano incidences: label the
+four planes in the dual binary plane by $100,010,001,111$.
+The third label on each joining line is the binary sum of the
+corresponding pair, the same for complementary pairs. The three
+remaining labels lie on a line, corresponding to the center.
+All slices avoid the simplex vertices. Theorem~\ref{th:slices}
+therefore gives the upper bound.
+
+\begin{corollary}[Finite recognition with unrestricted simplex dimension]
+There is a terminating ordinary algorithm on finite order tables
+for occurrence in the rational lottery family in some dimension.
+\end{corollary}
+\begin{proof}
+Reject the empty order or an order without a greatest element.
+Extract the induced order $P$ on the elements which are not the
+greatest lower bound of any two strictly larger elements.
+Check that $P$ has joins. List its nonempty upper sets and test
+whether their reverse inclusion order is isomorphic to the input
+by checking all bijections. Necessity follows from the recovery
+of principal upper sets and Theorem~\ref{th:finite}. Sufficiency
+follows by its converse. If the test succeeds, the dimension
+bound in Corollary~\ref{cor:small} gives a finite search for
+explicit rational slices in the sufficient dimension in the
+sense that enumeration of rational candidates with the indicated
+tests is guaranteed to terminate.
+\end{proof}
+
+\paragraph{Acknowledgments.}
+OpenAI Codex and parallel readers assisted with the constructions,
+proofs and writing.
+
+\begin{thebibliography}{9}
+\bibitem{fixed} J. Gray and N. Etz,
+\emph{Nash selection within a fixed family of colored public arrays},
+\path{fixed-spectrum.tex}.
+\bibitem{decision} J. Gray and N. Etz,
+\emph{The decision problem for Nash selection spectra},
+\path{spectrum-decision.tex}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,643 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\hypersetup{pdftitle={Coherent pairings and the exact capacity bound},pdfauthor={Jason Gray and Nick Etz}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathbb F}
+\newcommand{\rk}{\operatorname{rank}}
+
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\rad}{\operatorname{rad}}
+\setlength{\emergencystretch}{2em}
+\title{Coherent pairings and the exact capacity bound}
+\author{Jason Gray and Nick Etz\thanks{Eidetic Arithmetic research programme.
+Research and checking assisted by OpenAI Astra, Codex and Luna.}}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The proposed mutual information comparison for the doubled plane
+fails on coherent superpositions of two pairings, even after optimizing
+the assignment of blocks. We give a different criterion that controls
+the entire linear span of a family of signals under every tensor
+power. It allows entangled coefficients and nonorthogonal generators.
+For the selector channels it yields exact capacity on subspaces
+containing a full perfect code and both direct and crossed pairings.
+The ratio of the allowed to ambient log dimensions tends to one.
+All permutations may be superposed within exponentially long blocks.
+At fixed channel parameters the same purity test eventually fails
+even on permutations of a single perfect word.
+The ambient unrestricted capacity remains open.
+\end{abstract}
+
+\section{A purity bound stable under adjoining a quantum system}
+
+Consider a channel family $T_f$ with independent input-blind flag
+$f$, and a scale $r>0$. Write $T(X)=(T_f(X))_f$, with inner product
+$\langle B,C\rangle=r\,\E_f\tr(B_f^\dagger C_f)$. Use product laws
+and multiply the scales for tensor products. We call the bound
+$\|T(zz^\dagger)\|^2\le\|z\|^4$ the purity bound.
+All input vector inner products are conjugate linear on the left.
+
+\begin{theorem}\label{product}
+Let $u_i$ be finitely many unit vectors. Suppose every
+$D_{i,f}=T_f(u_i u_i^\dagger)$ is a normalized projection of rank $r$.
+Let $D_i=T(u_i u_i^\dagger)$, $C_{ij}=T(u_i u_j^\dagger)$, and suppose
+\[
+ \langle D_i,D_j\rangle\le1-\delta\quad(i\ne j),\qquad
+ e=\max_i\sum_{j\ne i}\|C_{ij}\|,\qquad
+ 4e+13e^2\le\delta,\quad 0<\delta\le1.
+\]
+Then $T$ satisfies the purity bound on the span of the $u_i$.
+More generally if another flagged channel $S$ satisfies its purity
+bound on a subspace $W$, then $T\otimes S$ satisfies the product
+purity bound on $\operatorname{span}\{u_i\}\otimes W$.
+\end{theorem}
+
+\begin{proof}
+Two elementary inequalities apply to $S$. For unit vectors $v,w$
+in $W$,
+\[
+ \|S(vw^\dagger)\|\le1,\quad
+ |\langle S(vv^\dagger),S(vw^\dagger)\rangle-\langle w,v\rangle|
+ \le\sqrt{1-\|S(vv^\dagger)\|^2}.
+\]
+For the first, at each flag the squared Hilbert--Schmidt norm of
+the cross output is the trace product of the two complementary
+outputs by a Stinespring representation. Cauchy--Schwarz and equality
+of complementary purities on pure inputs give the claim on averaging.
+For the second, compress the positive operator
+$S^* S(vv^\dagger)$ to $W$, with the adjoint using the scaled output
+inner product. It is at most identity by testing on unit vectors
+and using Cauchy--Schwarz. For this compression $B$,
+$\|(I-B)v\|^2\le1-\langle v,Bv\rangle$.
+The same support argument for $T$ gives the exact identities
+\[
+ \langle D_i,C_{ij}\rangle=\langle D_j,C_{ij}\rangle
+ =\langle u_j,u_i\rangle .
+\]
+Indeed each cross output is supported on the two respective
+projections on the left and right, and trace is preserved.
+
+By homogeneity write the input as
+$\psi=\sum_i\sqrt{p_i}\,u_i\otimes v_i$ with $v_i$ unit in $W$
+and $\sum p_i=1$, absorbing phases into the vectors. Its norm need
+not be one. Put
+\[
+ X=1-\sum p_i^2,\quad
+ L=\sum_i p_i^2(1-\|S(v_i v_i^\dagger)\|^2),\quad
+ z=\|\psi\|^2-1.
+\]
+The output of $\psi\psi^\dagger$ is $D+C$ where $D$ sums the
+diagonal terms and $C$ sums the ordered off-diagonal terms.
+We have $\|D\|^2\le1-\delta X-L$ by Cauchy--Schwarz.
+
+Write $e_{ij}=\|C_{ij}\|$ off diagonal and zero on the diagonal.
+This symmetric matrix has norm at most $e$. With
+$b_i=\sum_j e_{ij}\sqrt{p_j}$, Cauchy--Schwarz gives
+$b_i\le e\sqrt{1-p_i}$ and $\sum_i p_i b_i^2\le e^2 X$.
+Taking a largest atom $1-t$, the off-diagonal sum satisfies
+\[
+ \|C\|\le\sum_i\sqrt{p_i}b_i\le2e\sqrt t+et\le3e\sqrt X
+\]
+by separating that atom and using $t\le X$.
+
+In $\langle D,C\rangle$ compare each ordered pair $i,j$ with its
+contribution to $z$, distributing that contribution over the
+diagonal indices $k$ with weights $p_k$. For $k=i,j$ the exact
+identities and the second inequality for $S$ bound the total absolute
+difference by
+\[
+ 2\sum_i p_i^{3/2} b_i\sqrt{1-\|S(v_i v_i^\dagger)\|^2}
+ \le 2e\sqrt{LX}.
+\]
+For $k=j$ use adjoints. For other indices both terms have modulus
+at most $e_{ij}$ before weights. Their total difference is at most
+\[
+ 2\sum_{i\ne j}e_{ij}\sqrt{p_i p_j}(1-p_i-p_j)\le2eX
+\]
+using $2\sqrt{p_i p_j}\le p_i+p_j$. Therefore
+\[
+ \|D+C\|^2\le 1+2z-(\delta-4e-9e^2)X-L+4e\sqrt{LX}
+ \le (1+z)^2 .
+\]
+Use $4e\sqrt{LX}\le L+4e^2X$. Taking $S$ trivial or iterating
+proves the assertions.
+\end{proof}
+
+\section{Two ways to pair the sites}
+Take the binary doubled-plane family of \cite{Lifts} with fixed
+$m$, $s=2b$ large, $q$ a power of two in $[s^4,2s^4)$, $M=2q^2$
+and $2N=Ms$. We need only that the full Pauli space $V$ is
+symplectic and is a vector-space direct sum of $M$ blocks of
+dimension $s$. The first channel retains the Paulis on one uniform
+block $G$, the second the conjugate Paulis on $H=\bigoplus_j H_j$
+for independent uniform linear sections $H_j$ of fixed surjections
+$G_j\to\F_2^m$. Both report their settings. Write $E_J$ for retention
+of a subspace $J$ by the uniform Pauli twirl on $J^\perp$.
+The first channel is $E_G$, the second the conjugate of $E_H$.
+The underlying separate capacities tend to zero as in \cite{Lifts}.
+We allow the surjections to vary: changes of block coordinates do
+not change the first channel, and the second marginal estimate uses
+only the survival probability and dimensions of radicals.
+
+Fix a Bell vector $\Phi$ on two $2^N$-level systems. Its translates
+$\Phi_v=(W_v\otimes I)\Phi$ use Hermitian Paulis labelled in $V$.
+In dual coordinates on each block split off the $m$ suffix digits
+dual to the section coordinates. Applying the same dual suffix $w$
+in every block and zero prefix gives a label $v(w)$ by nondegeneracy.
+The diagonal tests $W_z\otimes\overline W_z$, $z\in G\cap H$, read
+exactly $w$. On two sites take words of two translated Bell vectors
+with either the direct or crossed pairing of first and second sites.
+The conditional output of each such word is a normalized projection
+of rank $r=2^{4N-2m}$: its retained stabilizers are the $2m$
+independent matched diagonal tests, and their joint eigenspaces
+have equal size by trace orthogonality.
+
+\begin{theorem}\label{large}
+Fix $0<\epsilon<1$. For all sufficiently large $s$ there exists a
+subspace $\mathcal C$ on two paired uses of dimension at least
+$\lfloor 2^{(2-\epsilon)N}\rfloor$ containing the full perfect
+$2^{2m}$-word code in both pairings. On $\mathcal C^{\otimes k}$
+the maximum Holevo information is $2km$ bits and the maximum
+perfect count is $2^{2km}$ at every $k$. There is no restriction
+on the input state within these spaces. One may also take the convex
+hull of signals from different admissible spaces and reorder the
+first and second uses independently in each signal.
+\end{theorem}
+\begin{proof}
+First consider two distinct words of the same pairing. Their
+conditional projections are identical or orthogonal. In a site
+where the labels differ, at least one block pairs nontrivially with
+the difference. This block is selected with probability $1/M$.
+A nonzero functional on it restricts nontrivially to the random
+section with probability at least $1-2^{-m}$ by the graph law.
+Hence the diagonal overlap is at most $1-1/(2M)$.
+
+For different pairings the normalized trace overlap of their
+projections is at most $1/2$. Indeed their retained stabilizer
+label spaces have the same dimension but differ: a nonzero test
+supported on just one direct pair cannot belong to the crossed
+group. Trace orthogonality bounds the overlap by the ratio of
+the intersection size to the group size, even with different signs.
+
+Put $B_0=2^{-2N+s+Mm-m}$. For different pairings every cross
+output has scaled norm at most $B_0$. In fact every Pauli matrix
+element between the input words has modulus at most $2^{-N}$.
+Contraction against the two Bell vectors gives the trace of a
+tensor product of two unitaries times a swap divided by $2^{2N}$,
+and the swap trace is the trace of the product. There are
+$2^{2s+2Mm}$ retained Pauli coefficients. Parseval with the scale
+$r/2^{4N}=2^{-2m}$ gives the claim.
+
+For equal pairings, a retained matrix element between the words
+can be nonzero only when the difference at each matched site
+belongs to $G+H$. This follows since $W_x\otimes\overline W_y$
+moves a Bell label by $x+y$. Thus if one word has independent
+uniform labels at the two sites, the mean squared scaled norm
+is at most $B_0^2$, since $\dim(G+H)=s+Mm-m$ and each conditional
+scaled cross norm is at most one by the complementary-output
+Cauchy--Schwarz inequality. The latter bound uses flat individual
+outputs at every flag. The mean norm is therefore at most $B_0$.
+
+We also need the deterministic pairs inside the perfect codes.
+Choose the surjections independently uniformly among full-rank maps.
+For each fixed nonzero $w$, the dual label has independent uniform
+nonzero components. Its primal image under the inverse symplectic
+matrix has at least $M/2$ nonzero blocks simultaneously for all
+such $w$ for some choice: the failure probability is bounded by
+\[
+ (2^m-1)2^M 2^{sM/2}/(2^s-1)^M=o(1).
+\]
+Fix that choice. A nonzero vector belongs to a random section with
+probability at most $2^{m-s}$. Thus a nontrivial perfect-code
+difference in one site survives the $G+H$ test with probability at
+most $2^{-(s-m)(M/2-1)}$. Its scaled cross norm is at most the
+square root of this number. The total off-diagonal row sum among
+the $2\cdot 2^{2m}$ designated words is consequently $o(1/M)$.
+
+Adjoin $2K$ independent uniform direct words, $K=\lfloor
+2^{(2-\epsilon)N}\rfloor$. The expected sum of new cross norms
+incident to the designated words is $O_m(KB_0)=o(1/M)$, and the
+expected sum of all new row sums is $O_m(K^2 B_0)=o(K/M)$.
+By Markov's inequality there is a choice for which the designated
+rows have sum at most $1/(100M)$ and at least $K$ new rows have
+sum at most $1/(100M)$. Remove the other new words. Repetitions
+in the remaining list are impossible since identical signals have
+cross norm one. The direct words alone are orthogonal. Apply
+Theorem~\ref{product} with $\delta=1/(2M)$ and iterate.
+
+For a unit signal in the resulting tensor power, mean output purity
+at fixed flags is at most $r^{-k}$. Jensen's inequality and the
+collision entropy bound give mean entropy at least $k\log r$.
+Subtracting from the log output dimension gives the stated upper
+bound, preserved by convexity of the deficit and relabelling of
+independent settings. Repetition of the perfect code attains it.
+\end{proof}
+
+\section{Why a fixed fraction of the missing information cannot suffice}
+
+We use the notation of \cite[Theorems 4.1 and 5.2]{Lifts}. On an
+even number $n$ of sites let $\pi$ interchange the two members of
+each consecutive pair. Write $P_0$ for the vector of $n$ direct Bell
+pairs and $P_1$ for the vector with second halves permuted by $\pi$.
+Consider
+\[
+                  \psi=(P_0+iP_1)/\sqrt2 .
+\]
+This is maximally entangled since the permutation is a self-adjoint
+unitary. Each marginal is maximally mixed. Independent of this fact,
+the two vectors belong to the same span in Theorem~\ref{large}
+tensored $n/2$ times.
+
+Partition the first blocks into $M$ selections $G_i$ by independent
+uniform permutations at every site. Conditional on this partition
+let $T_i$ be any assigned second block sets. Write $A_i$ for the
+$n$ block indices selected in $G_i$, identified with their direct
+second partners. Define
+\[
+ l_i(T)=\tfrac12(|A_i\cap T|+|\pi A_i\cap T|),\qquad
+ b_i=|A_i\cap\pi A_i|.
+\]
+Then $\E\sum_i b_i=n$. Let $I_i(J)$ be the mutual information of
+the two retained algebras $G_i,J$, and put
+\[
+ h=\sum_i(s|T_i|-I_i(V_{T_i})),\quad
+ D=s\sum_i(|T_i|-n),\quad
+ c=\sum_i\E_H[I_i(H)-I_i(H\cap V_{T_i})].
+\]
+Here $V_T$ denotes the full block sum on $T$. Marginal deficits
+vanish, so the loss $a$ of \cite{Lifts} satisfies
+$a=\sum_i(m|T_i|-\E_H I_i(H\cap V_{T_i}))$.
+Write $\lambda=m/s$.
+
+\begin{theorem}\label{false}
+For every assignment with $|T_i|=n$, as $n$ tends to infinity
+through even lengths with the channel fixed,
+\[
+                        \frac{\E c}{\lambda\,\E h}\longrightarrow 1
+\]
+uniformly over the assignment rules. In particular the factor $1/2$
+in the sufficient condition fails. Even allowing arbitrary sizes,
+the other sufficient condition $\E(c-a)\le\lambda\E(R/2-4h)$
+fails for all sufficiently large $n$, where $R=0$ here.
+The assertions concern the hypotheses of those implications.
+The exact capacity bound on these signals holds.
+\end{theorem}
+
+\begin{proof}
+For $|T|\le 2n$ the cross output of $P_0P_1^\dagger$ on $G_i,V_T$
+has trace norm at most $2^{(3s-N)n/2}$. Indeed there are at most
+$2^{3sn}$ retained coefficients, each of modulus at most
+$2^{-Nn/2}$ by multiplying the swap calculation. Use Parseval and
+the square root of the output dimension to pass to trace norm.
+For $G_i,H$ or $G_i,H\cap V_T$ the analogous bound is
+$2^{(s+Mm-N)n/2}$ with no restriction on $T$.
+Both bounds decay exponentially for our parameters.
+Entropy continuity in dimension $2^{2nN}$ therefore permits replacing
+the superposition by the equal mixture with error $o(1)$ in each
+deficit, uniformly over the flags. The entropy of a two-state mixture
+lies between the mean entropy and that mean plus one bit.
+For each individual pairing the matched tests count the deficit.
+Thus
+\[
+ I_i(V_T)=s l_i(T)+O(1),\qquad
+ I_i(H\cap V_T)=m l_i(T)+O(1),\qquad I_i(H)=nm+O(1)
+\]
+with the stated size restriction only on the first formula.
+
+For $|T_i|=n$, put $L=\sum_i(n-l_i(T_i))$. Since
+$2l_i(T_i)\le n+b_i$, we have $\E L\ge n(M-1)/2$.
+The formulas give $h=sL+O(M)$ and $c=mL+O(M)$, proving the limit.
+For arbitrary sizes, the contribution of $i$ to $4h-D$ is at least
+$s(n-b_i)-O(1)$: for $|T|\le2n$ use
+$4 l_i(T)\le3|T|+b_i$ by counting the blocks with multiplicity two.
+For larger sets use $I_i(V_T)\le ns$ by the dimension of the first
+factor. Consequently $\E(4h-D)\ge sn(M-1)-O(M)$.
+But $c-a=-\lambda D+O(M)$ by the full-field formula, contradicting
+the second proposed comparison.
+\end{proof}
+
+The obstruction persists on nonmaximally entangled signals. At each
+sufficiently large fixed even length the inequalities fail strictly
+for all assignments, a finite collection. By continuity they still
+fail under a sufficiently small change of the relative phase away
+from $\pi/2$ (after normalization), which changes the Schmidt spectrum
+on the two swap eigenspaces. These perturbations also lie in the
+span covered by Theorem~\ref{large}.
+
+\section{Retaining almost all of the log dimension}
+
+The preceding row estimate charged all cross terms by their norms.
+Inside one pairing different Bell differences are orthogonal in
+output operator space. Keeping that orthogonality gives a much larger
+space with the same all-length guarantee.
+
+\begin{theorem}\label{larger}
+For the channels in Theorem~\ref{large} and the same choice of
+surjections, put
+\[
+       t=s+Mm-m,\qquad k=2N-t-\lceil 12\log M\rceil .
+\]
+For sufficiently large $s$ one can replace the dimension lower
+bound in that theorem by $2^{2k}$. The new space contains the span
+of all direct Bell strings on a $k$-dimensional binary label space
+per site, as well as the full crossed perfect code. Its log dimension
+divided by the full log dimension $4N$ tends to one for fixed $m$.
+\end{theorem}
+
+\begin{proof}
+For a difference $v$ at one site let
+$w(v)=\Pr(v\in G+H)$, so $w(0)=1$ and
+$\sum_v w(v)=2^t$. Let $L$ be the $m$-space of designated perfect
+labels. As above $\sum_{v\in L\setminus0}w(v)\le
+(2^m-1)2^{-(s-m)(M/2-1)}$. For a uniform $k$-space $K$ containing
+$L$, each label outside $L$ is included with probability
+$(2^k-2^m)/(2^{2N}-2^m)\le2^{k-2N}$. Hence we can fix such a $K$
+with
+\[
+                   \sum_{v\in K\setminus0}w(v)\le 2M^{-12}.
+\]
+Use all direct labels from $K^2$ and all crossed labels from $L^2$.
+The scaled diagonal overlap gap is still $\delta=1/(2M)$.
+
+We repeat the proof of Theorem~\ref{product}, with exactly the same
+arbitrary partner $S$ and variables $X,L,z$ there (write $L_0$
+for its nonnegative loss to avoid conflict with the label space).
+Split the off-diagonal output into $C_{\rm same}$ for pairs of
+the same pairing and $C_{\rm diff}$ for different pairings.
+For an ordered pair of words in one pairing whose labels differ
+by $v=(v_1,v_2)$ the squared scaled norm is at most $w(v_1)w(v_2)$.
+Indeed the flags at the two matched pairs are independent and the
+cross output vanishes unless both difference tests pass. At each
+flag its Pauli coefficients have labels $(x,y)$ with $x+y=v$
+in matched coordinates, by the Bell shift formula. Consequently
+different differences in one pairing remain orthogonal after
+tensoring with arbitrary partner operators. Nonzero differences
+are also orthogonal to every diagonal output in that pairing.
+
+For a fixed nonzero difference the sum of $\sqrt{p_i p_j}$ on
+the corresponding ordered pairs is at most $3\sqrt X$. The pairs
+are a partial permutation, so the largest-atom argument of
+Theorem~\ref{product} applies with norm one. If we sum over just
+one pairing with total input weight $P$, the bound $P$ also holds
+by Cauchy--Schwarz. Put
+\[
+ b_0=\sqrt{(1+2M^{-12})^2-1}.
+\]
+By orthogonality and the partner cross bound, the contribution to
+$C_{\rm same}$ from each pairing has norm at most
+$b_0\min(3\sqrt X,P)$. The input norm correction $z$ has no terms
+within one pairing. Pairing each of these two contributions against
+the opposite diagonal output and writing $P_1,P_2$ for the two
+weights gives
+\[
+ \|C_{\rm same}\|\le 6b_0\sqrt X,\qquad
+ |\langle D,C_{\rm same}\rangle|\le 2b_0P_1P_2\le b_0X .
+\]
+
+For different pairings let $E$ have entries $\|C_{ij}\|$ on those
+pairs and zero elsewhere. Its spectral norm is at most
+$e_0=2^{k+m}B_0\le 2^m M^{-12}$, using the dimensions of its
+rectangular off-diagonal block and $B_0=2^{-2N+t}$.
+The estimates in Theorem~\ref{product} for $\|C\|$ and the two
+matching diagonal indices use only the spectral norm: each row
+has Euclidean norm at most $e_0$. For the remaining indices the
+bound needed is
+\[
+ \sum_{i\ne j} E_{ij}\sqrt{p_i p_j}(1-p_i-p_j)
+ \le e_0 X .
+\]
+Indeed $1-p_i-p_j\le\sqrt{(1-p_i)(1-p_j)}$, so apply the spectral
+bound to the vector with entries $\sqrt{p_i(1-p_i)}$.
+Thus $\|C_{\rm diff}\|\le3e_0\sqrt X$ and
+$|\langle D,C_{\rm diff}\rangle-z|\le
+2e_0\sqrt{L_0 X}+2e_0X$. In particular the entire squared output
+norm is bounded by
+\[
+ 1+2z-\left[\delta-2b_0-4e_0-(6b_0+3e_0)^2-4e_0^2\right]X .
+\]
+The bracket is positive for large $s$. This gives the product
+purity bound and hence the assertion by iteration. The direct
+words alone have dimension $2^{2k}$.
+\end{proof}
+
+The dimension statement is logarithmic. The construction does not
+allow replacing an arbitrary input by one supported on these spaces.
+In particular these are joint subspaces of the two input halves,
+not independent choices of two local input subspaces.
+
+\section{Coherent sums over all permutations}
+
+We now let both pairings use the large label space, and allow many
+more sites. The relevant suppression depends on the number of sites
+moved by the relative permutation. This avoids a factorial loss.
+
+\begin{theorem}\label{cycles}
+Write $t=s+Mm-m$. Choose any integer $n\ge2$ and even $d$ with
+\[
+ t+12\log(Mn)\le d\le N,\qquad k=2N-d .
+\]
+For sufficiently large $s$ there is a nondegenerate $k$-space $K$
+containing the perfect labels such that the following holds.
+Let $U_n$ be the span of all Bell strings with labels in $K^n$
+and \emph{all} permutations of the second sites. Then
+$\dim U_n=n!\,2^{kn}$. On $U_n^{\otimes j}$ for every $j\ge1$
+the exact Holevo maximum is $jnm$ and the exact perfect count is
+$2^{jnm}$. The same $K$ works for every smaller block size.
+\end{theorem}
+
+\begin{proof}
+Use the random space of Section~4 with the new $k$. The expected
+number of nonzero radical vectors outside the perfect label space
+$L$ is at most
+\[
+ 2^{2N-m}\,2^{-d}\,2^{-(k-m-1)}=2 .
+\]
+Indeed a candidate must annihilate $L$ and belong to $K$. Conditional
+on membership the remaining $k-m-1$ independent directions modulo
+$L$ and that vector must lie in a fixed hyperplane, with each
+successive probability at most $1/2$. Inside $L$ the expected count
+is at most $(2^m-1)2^{-(k-m)}$ by the same argument. A nonzero
+radical has at least three nonzero vectors by parity. Thus with
+probability at least $1/4$ the space is nondegenerate. By the
+expectation estimate of Section~4 and Markov's inequality we may
+also require
+\[
+ A=\sum_{v\in K}w(v)\le 1+10(Mn)^{-12}.
+\]
+Here the designated differences contribute $o((Mn)^{-12})$ uniformly
+since $12\log(Mn)\le N-t$ and $(s-m)(M/2-1)=N-Mm/2-s+m$.
+
+Use scale $r=2^{2Nn-mn}$. For a permutation $\pi$ write $U_\pi$
+for the isometry from its orthonormal label basis to the physical
+space. For a retained Pauli $W$ let $B_{\sigma\pi}(W)=
+U_\sigma^\dagger W U_\pi$. Write $h$ for the number of cycles
+of $\sigma^{-1}\pi$, including fixed points. Then
+\[
+ 2^{-mn}\E_f\sum_{W\ {\rm retained}}\|B_{\sigma\pi}(W)\|_{\rm op}^2
+ \ \le\ A^h 2^{-(d-t)(n-h)} .                                      \tag{1}
+\]
+To see this, take symplectic coordinates splitting $K$ and $K^\perp$,
+with conjugate coordinates on the second side. On the $K$ factors
+each basis spans the entire space. On the $K^\perp$ factors there
+is only one vector per permutation, a product of Bell pairs of
+local dimension $2^{d/2}$. Contracting these pairs around a cycle
+of length $l$ gives the trace of a product of $2l$ Pauli matrices
+(up to phases and transposes) divided by $2^{dl/2}$, by summing
+the shared basis indices. Thus the squared modulus is $2^{-d(l-1)}$
+if the sum of the $2l$ labels belongs to $K$, and zero otherwise.
+
+For each matched pair in $\pi$, the sum of its two retained labels
+runs over $G+H$ with multiplicity $2^m$, canceled by the scale.
+On a cycle, fix the first $l-1$ sums. The last sum must belong to
+a given coset of $K$, which meets its linear space in at most
+$|K\cap(G+H)|$ points. The expectation of this quantity is $A$.
+There are $2^{t(l-1)}$ choices before the last step and the cycles
+use independent flags. This proves (1).
+
+We detail how to keep the operator norm in (1) in the presence of
+an arbitrary partner as in Theorem~\ref{product}. Give each word
+$i$ a vector $a_i=\sqrt{p_i}v_i$ in the partner space. In any two
+distinct permutation classes take arbitrary subsets of indices,
+of respective masses $P,Q$. Their ordered cross output has norm
+at most
+\[
+       E_{\sigma\pi}\sqrt{PQ},\qquad
+       E_{\sigma\pi}=A^{h/2}2^{-(d-t)(n-h)/2}.
+\]
+Indeed at each Pauli coefficient the partner operator before applying
+$S$ is a product of the matrix with columns $a_i$, the transposed
+submatrix of $B_{\sigma\pi}(W)$, and the adjoint of the other
+column matrix. Its trace norm is at most
+$\sqrt{PQ}\|B_{\sigma\pi}(W)\|_{\rm op}$ by Schatten
+Cauchy--Schwarz. On partner operators supported on the allowed
+space, $S$ maps trace norm to scaled norm with constant one by
+singular value decomposition and the first cross estimate in
+Theorem~\ref{product}. Now apply Parseval and (1). The corresponding
+input inner product is bounded by the same expression since
+$\|B_{\sigma\pi}(I)\|_{\rm op}=2^{-d(n-h)/2}$.
+
+Set $E_{\pi\pi}=0$. The maximum row sum $e$ of $E$ satisfies
+\[
+ e\le A^{n/2}\sum_{l=2}^n n^l 2^{-(d-t)l/4}=O(M^{-6}),
+\]
+since moving $l$ sites costs at least $l/2$ in $n-h$. The input
+Gram matrix therefore differs from identity in operator norm by
+at most $e$, by applying the row bound to the vector of norms in
+the classes. This proves linear independence.
+
+Use $X,z,D$ and the loss $L_0$ as in Section~4. All diagonal
+overlap gaps are at least $\delta=1/(2M)$ as in Section~2.
+Write $P_\pi$ for the class masses. The sum $C_{\rm diff}$ of
+cross outputs between classes has norm at most $3e\sqrt X$ by
+the largest-atom argument on the classes, since
+$1-\sum P_\pi^2\le X$. In comparing $\langle D,C_{\rm diff}\rangle$
+with $z$, distribute $z$ over diagonal words as before. For a fixed
+diagonal word $i$, first omit that word from both cross indices.
+The remaining masses sum to $1-p_i$, so the output and input
+terms each cost at most $e(1-p_i)$ before the diagonal weight.
+This costs at most $2eX$ altogether. For matches at $i$, use the
+exact support identities of Theorem~\ref{product} and combine
+the opposite vectors first. Their linear combination with coefficients
+$\langle u_j,u_i\rangle$ has norm at most
+$\sum_{\sigma\ne\pi}E_{\sigma\pi}\sqrt{P_\sigma}
+\le e\sqrt{1-p_i}$ for $i$ in class $\pi$, by the input Gram
+bound on each block. The second partner estimate by homogeneity
+therefore costs at most $2e\sqrt{L_0X}$ after summing, exactly as
+in Theorem~\ref{product}.
+
+Finally set $b_*=\sqrt{A^n-1}$. Within a class the difference
+argument of Section~4 bounds the off-diagonal norm by $b_*P_\pi$
+and also by $3b_*\sqrt X$. Use the second bound on the largest
+class and the first on the rest, of total mass at most $X$.
+Thus $\|C_{\rm same}\|\le4b_*\sqrt X$. Its inner product with
+$D$ costs at most $b_*\sum P_\pi(1-P_\pi)\le b_*X$ by same-class
+orthogonality. The proof now closes as in Section~4 since
+\[
+ 2b_*+4e+(4b_*+3e)^2+4e^2<\delta
+\]
+uniformly for large $s$. Iteration and the direct perfect code
+give both equalities.
+\end{proof}
+
+For example, $d$ the next even integer at or above $2t$ permits
+$n=\lfloor 2^{t/12}/M\rfloor$ and still retains a fraction tending
+to one of the ambient log dimension. The permutation choices can
+be superposed coherently within each block. For fixed channels the
+block length in this argument is bounded.
+
+\begin{theorem}\label{limit}
+For fixed large $s$ and any nondegenerate $K$, the spaces $U_n$
+formed with all permutations violate the scaled purity bound for
+all sufficiently large $n$, even if $K$ is zero.
+\end{theorem}
+\begin{proof}
+They contain the span of the permuted unshifted Bell strings.
+Choose a unit vector $x$ pure on one fixed first block $G_0$,
+meaning a product across that matrix factor and its commutant.
+Put $D_0=2^N$, $y=x^{\otimes n}$ and let $\Pi$ project onto the
+symmetric tensors of degree $n$ on $\mathbb C^{D_0}$. Its rank
+is $R=\binom{n+D_0-1}{D_0-1}$. The normalized vectorization
+$\psi=\operatorname{vec}(\Pi)/\sqrt R$ belongs to this span
+because $\Pi$ is the average of permutation operators. Since
+$\Pi y=y$, its squared overlap with $y\otimes\bar y$ is $1/R$.
+
+When all first flags select $G_0$, the probability of the rank-one
+test for the selected factors of $y$ is at least $1/R$ on the first
+output, regardless of second settings. This test tensored with
+identity contains $y\otimes\bar y$ in its range and is fixed by
+the adjoint twirls. Its rank on the full restored output is
+$2^{2Nn-bn}$. Cauchy--Schwarz against this projection gives
+\[
+ 2^{2Nn-mn}\E_f\tr(T_f(\psi\psi^\dagger)^2)
+ \ge R^{-2}\left(\frac{2^{b-m}}M\right)^n.
+\]
+The base exceeds one and $R$ grows polynomially at fixed $s$.
+\end{proof}
+
+In fact the same witness lies strictly below the ordinary endpoint
+for all sufficiently large lengths. Write $\Delta$ for the log
+dimension of the restored quantum output minus its mean entropy
+conditional on flags. For any pure signal of Schmidt rank $R'$ across
+the two species,
+\[
+ \Delta\le n(C(P)+C(Q))+2\log R'.
+\]
+Indeed the two marginal deficits are each bounded by the corresponding
+$n$-use Holevo maximum. The uniform input Pauli orbit gives an
+ensemble with that deficit as its Holevo information, since the
+twirls commute with Pauli conjugations and preserve normalized
+identity. The difference between the joint deficit and the sum of
+these marginal deficits is the mutual information between the
+flagged outputs by independence of settings. Data processing bounds
+it by twice the input entanglement entropy. For the displayed
+witness $R'=R$ and $2\log R=o(n)$ at fixed channel parameters.
+Thus the scaled purity grows exponentially while $\Delta/n$ has
+limsup at most $C(P)+C(Q)$, which can be made arbitrarily small.
+The same entropy conclusion holds for arbitrary signals supported
+on the symmetric tensors of just the first species, by convexity
+and the same rank estimate.
+
+\section{Remaining issue}
+For the unrestricted problem the exact comparison is
+$\E(a-c-\lambda D)\ge\E x$ in the notation of \cite{Lifts}.
+The example has two extensive terms that cancel to within a bounded
+error per selection. Discarding a fixed fraction of the inside loss
+cannot handle it. The purity theorem handles these cancellations
+directly, but it cannot hold on the full input space for the plane
+selector. Indeed choose a product input pure on one first block and
+maximally mixed elsewhere. With probability $1/M$ that selection
+alone gives normalized purity $2^b$, larger in the mean than $2^m$
+for large $b$. This rules out the full-space purity certificate,
+without implying any violation in von Neumann entropy. The full
+ordinary capacity and all rectangular perfect counts remain open.
+
+\begin{thebibliography}{9}
+\bibitem{Lifts} J. Gray and N. Etz, Simultaneous entropy bounds for
+quantum selectors, companion manuscript, December 2026.
+\end{thebibliography}
+\end{document}

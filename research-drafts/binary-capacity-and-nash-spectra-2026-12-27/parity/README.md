@@ -1,0 +1,5 @@
+# Which player knows the parity? — 28 December 2026 UTC
+
+**Jason Gray and Nick Etz — Eidetic Arithmetic research draft.** [PDF](parity.pdf) · [TeX](parity.tex). Original pin `b673abfb6d65dc5e9bad40878b8c191d556ead77`; [exact public-source ledger](../SOURCE-UPDATE-0849.tsv).
+
+For the specific two-basis test, upper and lower loss bounds are comparable to the sum of individual errors in predicting the branch; the lower bound holds even for commuting play and the upper bound uses finite matrices. With uniform independent subspace seeds, the separately revealed bit cost is the pairing rank. Once the branch is visible and support rectangular, the perfect dimension for this test is 1 at rank zero and 2^max(2,r) otherwise. The comparison with Lin arXiv:2510.07162v1 concerns particular source-version checks on pp. 70–76, not a claim that the entire compression result is invalid. The parity proof allows the referee to retain hidden seeds; it is not automatically a deterministic predicate of visible questions and answers. Original source bibliography and cross-source pins retained. No fresh external specialist audit or formal replay performed.

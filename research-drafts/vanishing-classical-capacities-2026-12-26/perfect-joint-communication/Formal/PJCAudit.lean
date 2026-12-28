@@ -1,4 +1,10 @@
 import PJCGram
+import PJCNormalization
+import PJCRankLift
+import PJCPacked
+import PJCWindow
+import PJCRado
+import PJCStabLoss
 import PJCDual
 import PJCReverse
 import PJCSpin
@@ -135,3 +141,41 @@ import PJCOverlap
 #print axioms PerfectJoint.Dual.spectrum
 #print axioms PerfectJoint.Dual.compare
 #print axioms PerfectJoint.Dual.exact_support
+#print axioms PerfectJoint.Rado.largest
+#print axioms PerfectJoint.Rado.step
+#print axioms PerfectJoint.Rado.representatives
+#print axioms PerfectJoint.Rado.spanning
+#print axioms PerfectJoint.Rado.quota
+#print axioms PerfectJoint.Rado.block_tests
+#print axioms PerfectJoint.StabLoss.site_cut
+#print axioms PerfectJoint.StabLoss.counts
+#print axioms PerfectJoint.StabLoss.mix
+#print axioms PerfectJoint.StabLoss.stabilize
+#print axioms PerfectJoint.StabLoss.relative
+#print axioms PerfectJoint.StabLoss.thin
+#print axioms PerfectJoint.StabLoss.companions
+#print axioms PerfectJoint.StabLoss.rectangle
+#print axioms PerfectJoint.Packed.expand
+#print axioms PerfectJoint.Packed.dot_product
+#print axioms PerfectJoint.Packed.right_inverse
+#print axioms PerfectJoint.Packed.independent
+#print axioms PerfectJoint.Window.diagonal_vanish
+#print axioms PerfectJoint.Window.rank9
+#print axioms PerfectJoint.Window.rank22
+#print axioms PerfectJoint.Window.rank23
+#print axioms PerfectJoint.Window.rank32
+#print axioms PerfectJoint.Window.rank33
+#print axioms PerfectJoint.Window.rank34
+#print axioms PerfectJoint.Window.rank43
+#print axioms PerfectJoint.Window.rank44
+#print axioms PerfectJoint.Normalization.dominance
+#print axioms PerfectJoint.Normalization.positive
+#print axioms PerfectJoint.Normalization.solved₁
+#print axioms PerfectJoint.Normalization.solved₃
+#print axioms PerfectJoint.Normalization.pd₁
+#print axioms PerfectJoint.Normalization.pd₃
+#print axioms PerfectJoint.Normalization.lift
+#print axioms PerfectJoint.Normalization.independent11
+#print axioms PerfectJoint.Normalization.independent13
+#print axioms PerfectJoint.Normalization.independent31
+#print axioms PerfectJoint.Normalization.independent33

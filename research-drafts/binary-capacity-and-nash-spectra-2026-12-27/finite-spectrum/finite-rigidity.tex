@@ -1,0 +1,593 @@
+\documentclass[11pt]{article}
+\usepackage[margin=.94in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,xcolor}
+\usepackage[colorlinks=true,allcolors=teal!65!black]{hyperref}
+\hypersetup{pdftitle={When finite Nash spectra force a payoff inequality},pdfauthor={Jason Gray and Nick Etz}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\X}{2^{\mathbb N}}
+\newcommand{\M}{\mathrm M}
+\newcommand{\D}{\mathcal D}
+\newcommand{\T}{\mathsf T}
+\newcommand{\C}{\mathsf C}
+\newcommand{\NS}{\mathsf N}
+\newcommand{\Loc}{\mathsf L}
+\newcommand{\co}{\operatorname{conv}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\pa}{\mathcal U}
+\newcommand{\NE}{\operatorname{NE}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\aff}{\operatorname{aff}}
+\newcommand{\Q}{\mathbb Q}
+\setlength{\emergencystretch}{2em}
+\newcommand{\spec}{\operatorname{Spec}}
+\newcommand{\dg}{\operatorname{deg}_{\M}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\Si}[1]{\Sigma^0_{#1}}
+\newcommand{\PiC}[1]{\Pi^0_{#1}}
+\newcommand{\cl}{\operatorname{cl}}
+\title{When finite Nash spectra force a payoff inequality}
+\author{Jason Gray and Nick Etz}
+\date{28 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+If the tensor spectrum is finite and nonconstant then a weighted
+sum of the gains from two fixed deviations is nonnegative at
+every profile. Otherwise a two-coordinate extension of each
+strategy space realizes an infinite antichain with all commuting
+data fixed across the extensions. When every implementation has finitely many tensor equilibria we classify the finite tensor orders. If the corresponding hypothesis holds in both colors, every finite spectrum is distributive. Without any finiteness hypothesis the greatest tensor degree occurs with every attainable commuting degree.
+\end{abstract}
+\section{Setup}
+We use the reduced geometric model of \cite{fixed}. Each player
+has nested local, tensor, commuting and outer compact convex
+bodies $\Loc\subseteq\T\subseteq\C\subseteq\NS$ of full dimension
+in rational coordinates, with rational polytopal endpoints.
+Tensor admits a c.e.\ dense list of rational points. Commuting
+is effectively closed in a rational box. The report $U=(U_1,U_2)$
+is rational separately affine and distinguishes each strategy
+against the opposite body. Public sets are convex hulls of the
+complete report tables on pairs of finite lists, with one color
+per position and each strategy used throughout its row or column.
+A family $\cA$ specifies all these sets. The spectrum is the set
+of pairs of Medvedev degrees of choosing tensor and commuting
+Nash profiles over all implementations of that family. We allow
+arbitrary finite dimensions. A reduction $P\le_\M Q$ sends every
+solution name of $Q$ to a solution name of $P$ by one ordinary
+Turing functional. Use rational names with maximum norm error
+at most $2^{-n}$ at position $n$.
+
+Rational splitting \cite[Lemma 2.1]{fixed} gives a common smaller
+game $G$, itself admissible. In each competitor there are rational
+affine sections and projections preserving colors. Playing a section
+against any opponent gives the report in $G$ against the projected
+opponent. A finite colored table in the competitor has a joint
+simulation in $G$ with the same expected reports and with expected
+strategies equal to the projections. In particular solutions
+of $G$ lift computably and give the greatest degree pair.
+These assertions are nonuniform in the family.
+
+\section{A strict alternative}
+Use $X,Y$ for the tensor bodies of a reference implementation
+$E$. A probability law of $(P,Q)\in X\times Y$ is strictly
+obedient against constant deviations if
+\begin{equation}\label{strict}
+ \E U_1(P,Q)>\max_{x\in X} U_1(x,\E Q),\qquad
+ \E U_2(P,Q)>\max_{y\in Y} U_2(\E P,y).
+\end{equation}
+This is the strict form of the coarse correlated equilibrium
+inequalities, including all constant deviations.
+
+\begin{theorem}\label{alternative}
+Suppose $E$ has no computable tensor equilibrium. If
+\eqref{strict} holds then the tensor projection of the spectrum
+contains an infinite antichain. The witnessing games use just
+two extra coordinates on each side, with fixed rational reports,
+endpoints and commuting bodies. Thus if the tensor projection is
+finite and nonconstant, in the smaller game there are $x_0\in X$,
+$y_0\in Y$ and $\lambda\in[0,1]$ such that everywhere on $X\times Y$
+\begin{equation}\label{certificate}
+ \lambda\big(U_1(x_0,y)-U_1(x,y)\big)
+ +(1-\lambda)\big(U_2(x,y_0)-U_2(x,y)\big)\ge0 .
+\end{equation}
+In this last formula $X,Y,U$ refer to the smaller game.
+\end{theorem}
+
+\begin{lemma}[Avoidance]\label{avoid}
+For any nonempty $\Pi^0_1(0')$ class $K$ in Cantor space
+without computable members, there is a uniformly limit computable
+sequence of reals $\theta_i\in(1/4,1/2)$ pairwise Turing
+incomparable, none computing a member of $K$.
+\end{lemma}
+\begin{proof}
+Construct countably many binary strings by finite extension with
+$0'$, scheduling all requirements and padding for unbounded
+length in each coordinate. For a functional on coordinate $i$
+attempting to output a path, search in parallel for a finite
+extension forcing entry into an excluded cylinder, or a finite
+extension and a length for which no further extension gives
+that much binary output. The first search is c.e.\ in $0'$ and
+the negative finite-computation test in the second is decidable
+in $0'$. One search succeeds. Otherwise, without an oracle,
+successively extend the current finite string to produce longer
+and longer output. The resulting computable output belongs to
+$K$, a contradiction. For a computation of another coordinate
+$j$ from $i$, try to force a bit beyond the current length of
+$j$. Existence of a finite computation is decidable with $0'$.
+If possible prescribe the opposite bit on $j$, otherwise the
+computation fails already. Interleaving the requirements
+produces the desired sequences. Map the strings into a rational
+Cantor copy in the specified interval with computable inverse.
+The limit lemma gives ordinary computable rational approximations,
+which may be clipped to $[1/4,1/2]$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{alternative}]
+Choose a finitely supported law in \eqref{strict} with rational
+probabilities at rational interior points. This is possible by
+strictness, continuity, approximation by finite laws and full
+dimension. Write $p=\E P$, $q=\E Q$, and
+\[
+          c_i=\E U_i(P,Q)-U_i(p,q)>0 .
+\]
+Take an independent copy $(\widehat P,\widehat Q)$.
+On row strategies $(x,s,a)$ and columns $(y,t,b)$ use the report
+\[
+                 U_i(x,y)+c_i(st+ab).
+\]
+The new coordinates are distinguished by varying opposite
+coordinates and the old ones by zero lifts. For simulation use
+one shared pair of draws at every position, sending the two sides to
+\begin{align*}
+ x+s(P-p)+a(\widehat P-p),\\
+ y+t(Q-q)+b(\widehat Q-q).
+\end{align*}
+Separate affinity and independence give precisely the new
+expected reports.
+
+Here are the bodies, with convex hulls and inclusion of the
+reference zero lifts understood in every color. Choose a small
+rational $\eta>0$, at most one, so all row images of
+$(p,1,a)$ for $0\le a\le\eta$ are tensor feasible. This uses
+the interior support. The column point $(q,1,0)$ is also feasible
+under the substitution. Add to local on each side a small
+full-dimensional closed rational box with old coordinates in
+the local interior, $0<a<s$ or $0<b<t$, respectively.
+Choose these boxes so every sampled image is local. Moreover
+for a fixed rational $\epsilon\in(0,1)$ require on the boxes
+\[
+  2s<\epsilon,\quad (x-\epsilon p)/(1-\epsilon)\in X,\qquad
+  2t<\epsilon,\quad (y-\epsilon q)/(1-\epsilon)\in Y
+\]
+on the respective sides. First choose compact old boxes in the
+local interior, then $\epsilon$ small by uniform slack, then
+the tiny positive residual boxes. Include these boxes at every
+higher color. At commuting and outer include the entire row
+segment and column point specified above. This gives rational
+endpoints and upper commuting bodies by compact projection.
+
+At tensor include the column point. On the row side use the
+closed hull adding just the sequence
+\[
+      (p,1-2^{-n},\eta\theta_{i,n}),\qquad n\ge1 ,
+\]
+where $\theta_{i,n}\to\theta_i$ comes from Lemma~\ref{avoid}.
+Here $K$ codes tensor equilibria of $E$ by the ordinary name
+conversions of \cite[Section 2]{decision}. Include at commuting
+and outer also the rectangle $(p,s,a)$, $0\le s\le1$,
+$0\le a\le\eta$. For small enough $\eta$ its sampled images
+are feasible by the uniform interior slack on the segments
+from $p$ to the support points. This ensures nesting and all
+colored simulations. The tensor description is lower. The
+reverse public inclusion is by zero lifts.
+
+All feasible tensor residuals are nonnegative with $a\le s$
+and $b\le t$. At a Nash profile with $st=0$ both residual
+products vanish. By the zero-lift deviations the means solve
+$E$. Suppose instead $st>0$. Against $s>0$ each column box
+point is strictly worse than a mixture with the same mean and
+residuals $(\epsilon,0)$, obtained from the column point and
+a zero lift. Indeed $st+ab\le 2st<\epsilon s$ here with
+$t,b$ the box coordinates. No positive weight on a box point
+is possible in a best reply, so $b=0$. The analogous replacement
+using the row limit point excludes the row box. Every finite
+sequence term loses strictly to the limit point at the same
+mean. Closing the generators before convexifying now gives
+$a/s=\eta\theta_i$. Thus each tensor solution either computes
+a solution of $E$ or computes $\theta_i$. This dichotomy is
+pointwise. No uniform zero test is asserted.
+
+Conversely the pair $(p,1,\eta\theta_i),(q,1,0)$ is Nash.
+Zero lifts lose by \eqref{strict}, box deviations are dominated
+by the indicated mixtures, and the finite terms lose. This pair
+is computable from $\theta_i$. Hence a reduction to a different
+game in the sequence would compute either a path in $K$ or
+the other parameter from $\theta_i$, both impossible.
+
+Finally, either \eqref{strict} holds or \eqref{certificate}
+holds. For completeness, the first player in a zero-sum auxiliary
+game chooses a law on $X\times Y$, receiving the expected gain
+of obedience over a deviation. The adversary chooses a convex
+mixture of the two kinds of constant deviations. This is a
+finite-dimensional bilinear minimax problem after recording the
+two means and the two expected utilities of the law, and taking
+the convex hull of the two compact sets of affine deviation
+functionals. Any adversary mixture reduces by affinity to one
+deviation on each side with weights $\lambda,1-\lambda$.
+A positive value gives \eqref{strict}. Otherwise an optimal
+adversary gives \eqref{certificate} by testing point masses.
+The smaller game cannot have a computable tensor solution if
+the tensor projection is nonconstant, since it lifts everywhere.
+\end{proof}
+
+\begin{corollary}
+If the tensor projection is finite and nonconstant and neither
+player has a weakly dominant strategy in the smaller tensor game,
+then $0<\lambda<1$ in \eqref{certificate}. In every competitor
+the two lifted deviations are best replies at every tensor
+equilibrium, and the entire simulating law of such a pair lies
+on the equality set of \eqref{certificate}.
+\end{corollary}
+\begin{proof}
+An endpoint weight asserts weak dominance for one player.
+At Nash the expectations of the two summands before weighting
+are nonpositive by the two deviation identities. The weighted
+sum is pointwise nonnegative. Both expectations must vanish,
+and the weighted sum vanishes almost surely.
+\end{proof}
+\section{The obstruction from segments}\label{orders}
+Fix one middle color. Say the family has the segment property
+in this color if \emph{no} reduced implementation has a
+nontrivial line segment of Nash profiles there. In particular
+this holds if all its equilibrium sets in that color are finite.
+The condition quantifies over all finite dimensions.
+
+\begin{lemma}\label{extreme}
+Under this condition every equilibrium strategy is an extreme
+point of its strategy body. No two distinct equilibria share
+one strategy. In split coordinates, if one strategy of an
+equilibrium is on the section then so is the other.
+\end{lemma}
+\begin{proof}
+Sharing one strategy gives a segment by separate affinity.
+If one is on the section, resetting the other to its section
+mean leaves both reports unchanged. For the player facing
+the reset strategy every new deviation report was available
+before by using the section of its projection. Hence resetting
+gives an equilibrium and the no-sharing assertion applies.
+
+Suppose a row strategy $x$ at equilibrium $(x,y)$ has
+$x\pm v$ feasible for $v\ne0$. Both endpoints are best replies.
+Write $B_i$ for the bilinear parts of the two utilities of this
+implementation. If both $B_i(v,\cdot)$ vanish, changing $x$
+along this segment changes the column payoff by an opponent-only
+constant. Thus the original game already contains a segment
+of equilibria.
+
+Otherwise take two equally weighted copies of the game. Give
+the row the full product in every color. Give the column in
+each color the convex hull of the diagonal copy of that body
+and one fixed full-dimensional rational polytope inside the
+product of the local interiors, chosen so
+\[
+                  B_2(v,y_1-y_2)\le0
+\]
+throughout the polytope. If the functional is nonzero, strict
+inequality is available by moving in opposite directions near
+a local interior point, so a rational box works even for
+noncomputable $v$. If it vanishes any such box works.
+The bodies have the required descriptions by convexification
+and compact projection. The averaged reports preserve the public
+sets since every table is an average of two old tables and the
+diagonal copies are present.
+
+For $0\le t\le1$ play $((x+tv,x-tv),(y,y))$. The row is
+optimal separately in both copies. Against any allowed column
+pair, the column receives its original payoff against $x$ at
+the mean column plus $t B_2(v,y_1-y_2)/2$, no improvement.
+Thus we have a segment of equilibria. Reduce by the rational
+affine maps recording reports against opposite outer vertices,
+which preserve the bodies' presentation types, public sets
+and equilibrium images. The segment survives since at least
+one $B_i(v,\cdot)$ is nonzero and the opposite strategy pairs
+span the product. This contradiction proves row extremality.
+The column proof exchanges the players.
+\end{proof}
+
+\begin{lemma}\label{strictsegment}
+Under the same condition the weighted certificate
+\eqref{certificate} holds for the smaller game in this color.
+\end{lemma}
+\begin{proof}
+The minimax argument applies in either color. If both gains
+are strict, use the two-draw construction of
+Theorem~\ref{alternative} with the selected color in place of
+tensor. Replace the single row limit point by the whole segment
+$(p,1,a)$ for $0\le a\le\eta$, omitting the approximating
+sequence. At that color use just the sections (here zero lifts
+of the reference), small local boxes, this row segment and
+the column point. Use the same additions at all larger colors
+and only the zero lifts and small local boxes below. All
+additions are rational polytopes. Against the column point
+every segment point gives the same optimal row payoff.
+The column point remains optimal throughout by the box
+comparison. This gives a forbidden segment in a reduced game.
+\end{proof}
+
+\section{Classification for finite equilibrium sets}
+\begin{theorem}\label{shape}
+Fix either middle color and assume every reduced implementation
+has only finitely many Nash profiles in this color. If its
+degree projection is finite, that projection is the order
+of nonempty upper sets of a finite nonempty join semilattice,
+ordered by reverse inclusion. It is closed under the ambient
+nonempty finite meets and joins. For tensor play every listed
+order occurs, even with constant commuting degree.
+\end{theorem}
+\begin{proof}
+Write $T$ for the degree of the smaller game $G$ in the selected
+color. We first show that, for any equilibrium $z$ of any
+implementation $H$, the degree $b_z=T\wedge[z]$ is attainable
+in this color. Here $[z]$ is the degree of naming that one
+point, and the meet is tagged choice. An equilibrium on the
+section already gives $b_z=T$. Otherwise neither member is
+on the section by Lemma~\ref{extreme}.
+
+\paragraph{Keeping deviations while restricting solutions.}
+For each side and color with old body $K$ and embedded smaller
+body $S$, replace the body initially by
+\[
+                       \tfrac12 K+\tfrac12 S .
+\]
+It lies inside $K$, contains $S$, has full span and preserves
+nesting. In the selected color also include a small neighborhood
+of the corresponding strategy of $z$ cut out of $K$. Use a
+closed rational box with that strategy in its interior excluding
+all other equilibrium strategies on that side. In tensor play
+use the closure of the old rational dense sequence inside the
+open box. This contains the target strategy. In commuting play
+use intersection with the closed box. Convexify the resulting
+union and keep the original bodies in strictly larger colors.
+All bodies have the required presentations by rational operations
+and compact projection. Full span preserves reduction, and keeping
+the sections preserves every public array set.
+
+Every equilibrium of this restriction is an old equilibrium.
+Indeed lift the two deviations of Lemma~\ref{strictsegment}
+through the sections in $H$. The weighted inequality holds on
+$H$ by joint simulation. At a restricted equilibrium each
+deviation gain is nonpositive, so each positively weighted
+deviation is a best reply there. If a weight is zero, the other
+player has a dominant deviation. In this endpoint case modify
+the construction by leaving the zero-weight player's bodies
+unchanged in all colors. For each side actually restricted, the
+halfway point between the lifted best reply and any old deviation
+is feasible. Any strict improvement in the original game would
+therefore improve in the restriction as well.
+
+At least one side was restricted. By Lemma~\ref{extreme} an old
+equilibrium strategy on that side is extreme in $K$. If in the
+halfway body, it must belong to the section since both summands
+must equal it. Otherwise it must be the chosen strategy by the
+box condition and extremality. By no sharing, the only solutions
+are the section solutions and $z$, all of which remain feasible
+and optimal. Disjoint rational neighborhoods of finitely many
+distinct profiles prove the degree assertion.
+\paragraph{Combining finitely many profiles.}
+Use finite amalgamation \cite[Theorem 7.1]{decision} on any
+finite list of implementations. In split coordinates this takes
+a single mean space and separate residual blocks, convexifying
+the union of the padded bodies on each side. The report is the
+smaller report plus the sum of the within-block residual forms.
+Independent simulations of the different blocks preserve all
+colored arrays. Each old equilibrium stays Nash since a deviation
+from another block gives the payoff of its zero-lifted mean.
+
+By extremality in the amalgamation each equilibrium strategy
+lies in a single padded body. If they lie in different blocks,
+resetting one residual leaves the report unchanged. Against
+the reset strategy any deviation has the same report as its
+zero lift did before the reset. Hence this too gives an equilibrium
+and by no sharing both residuals were zero. In the same block the profile is Nash in that block by restriction.
+Thus the amalgamation realizes the ambient meet in this color, since
+the resulting finite union of solution sets can be tagged by
+disjoint rational neighborhoods of the distinct profiles.
+
+\paragraph{The generating order.}
+Let $P$ consist of all $b_z$ over all competitors and their
+equilibria in the chosen color. It contains $T$ and is finite if the degree
+projection is finite. Each projected degree is the finite meet of
+its $b_z$ since it is at most $T$ and its solution set is finite.
+Conversely all such meets occur by the preceding paragraphs.
+
+For $b_z<T$ the point $z$ cannot compute a solution of $T$.
+Consequently a nonempty finite meet of members of $P$ is below
+$b_z$ exactly when at least one factor is below $b_z$. Indeed
+on the singleton input $z$ a reduction must choose a factor,
+and the $T$ input already solves all the factors. The same test
+at $T$ is immediate. Thus the meets are ordered as the nonempty
+upper sets of $P$ by reverse inclusion.
+
+\paragraph{Why $P$ has joins.}
+Fix two nontop members $b_z,b_w$, with their original implementing
+games. Take the product of these games with report weights
+$t,1-t$ for rational $0<t<1$, and reduce. This preserves the
+public sets by convexity and gives an admissible implementation
+by \cite[Section 6]{lotteries}. The image $v_t$ of the particular
+equilibrium pair $(z,w)$ remains an equilibrium. An explicit
+name-equivalent representation of each reduced strategy is its
+weighted report against all pairs of opposite outer vertices.
+These are separating rational affine coordinates on the quotient.
+
+Thus $b_{v_t}\in P$ is below
+\[
+                  b_z\vee b_w=T\wedge[(z,w)] .
+\]
+Indeed one solution of $T$ handles both factors, and otherwise
+both singletons are required. If any $b_{v_t}=T$ this proves the
+assertion. Otherwise two distinct weights have equal nontop
+labels by finiteness. Each of the two image points computes
+the other, since neither can solve $T$. Together their reports
+against each opposite vertex pair recover both original reports
+by inversion of the two weight rows. Rational separation in the
+original games recovers $z,w$. Thus either repeated label is
+the required ambient join in $P$. Distributing finite tagged
+choices over simultaneous solution now gives ambient join closure
+of the whole projection, with joins corresponding to intersection.
+
+\paragraph{Sharpness.}
+Every asserted order occurs by \cite[Theorem 5.1]{lotteries}.
+The lottery reference and all its
+implementations have finitely many tensor solutions, and constant
+computable commuting degree.
+\end{proof}
+
+\begin{corollary}
+If the full spectrum is finite and all implementations have finite
+equilibrium sets in both colors, it is a distributive lattice with
+the ambient meets and joins. In particular, with one degree
+coordinate constant, finiteness of the profile sets is required
+only in the other color for the upper-set classification.
+\end{corollary}
+\begin{proof}
+The same amalgamation realizes both coordinate meets. Simultaneous
+join closure follows from \cite[Theorem 6.2]{lotteries}.
+Distributivity is inherited from the Medvedev lattice, where
+simultaneous solution distributes over finite tagged choice.
+\end{proof}
+
+\section{Preserving the commuting degree while resetting tensor play}
+The next statement has no finiteness or payoff hypotheses.
+\begin{theorem}\label{reset}
+Let $(T,C)$ be the greatest pair of a realizable public family.
+Whenever $(a,b)$ occurs, $(T,b)$ occurs. One can keep the entire
+commuting and outer bodies and the report of the witness for
+$(a,b)$ unchanged.
+\end{theorem}
+\begin{proof}
+Use split rational coordinates on the witness $H$. Write the
+tensor bodies of the smaller game as $X,Y$. A strategy has
+a projected mean and a residual vector. The report is
+\[
+                  U(x,y)+B(s,t),
+\]
+where $B$ is a pair of bilinear forms, since the difference
+vanishes whenever one residual vanishes. If $T=\mathbf0$
+there is nothing to prove. Otherwise there is no computable
+tensor equilibrium of the smaller game.
+
+Write $g(y)$ for the linear coefficient vector of the row
+payoff in the row variable, and $f(x)$ for the column analogue.
+At least one of $0\notin\operatorname{ri}g(Y)$ and
+$0\notin\operatorname{ri}f(X)$ holds. Indeed affine maps send
+relative interiors onto relative interiors. For the direction
+needed here, start with an interior point and extend the segment
+from its image through the desired relative interior value
+slightly beyond, then lift by a convex combination. Thus if
+both relative interiors contained zero, each rational affine
+system of indifference would have a solution in the interior
+of the opposite body. Rational solutions are dense in its
+affine solution space, giving a rational equilibrium.
+
+Suppose $0\notin\operatorname{ri}g(Y)$, interchanging sides
+if necessary. By separation there is a unit vector $v$ with
+$v\cdot g(y)\ge0$ for all $y\in Y$ and strictly positive on
+the interior. Use strict separation if zero is outside the
+image, and a relative supporting hyperplane otherwise.
+Choose small full-dimensional closed rational boxes $D_1,D_2$
+inside the respective original local interiors of $H$.
+Their mean images lie in the interiors of $X,Y$ since projection
+is open. Hence $v\cdot g$ is at least some $c>0$ on the
+second mean box, and a ball of some radius $\rho>0$ about
+every point of the first mean box lies in $X$.
+
+Shrink only the residual coordinates in both boxes by a positive
+rational factor $\epsilon\le1$. The shrunken boxes remain
+local by the zero lifts and convexity. For local and tensor
+play take the convex hull of the respective smaller sections
+and these shrunken boxes. The resulting bodies are admissible,
+including full local span. Keeping the larger colors gives
+public equality by the two inclusions through $G,H$.
+
+At a tensor equilibrium write the two strategies as mixtures
+with box weights $r,s$. The column mean $y$ satisfies
+$\|g(y)\|\ge cs$. The row loss at the means relative to a
+best zero lift is at least $r\rho\|g(y)\|$, since the row
+box component can improve by at least $\rho\|g(y)\|$ at the
+means. The absolute row residual payoff is at most
+$M\epsilon^2rs$ for a fixed finite $M$ by bilinearity on
+the original boxes. Choose $M\epsilon^2<\rho c$. Then $rs>0$
+is impossible. Both residual payoffs therefore vanish, and
+the projected means are Nash by the zero-lift tests. The
+sections give the reverse reduction. The commuting degree is
+unchanged because its entire reduced game is unchanged.
+\end{proof}
+
+\begin{corollary}\label{corners}
+The spectrum of any family with at least two commuting degrees
+contains the full commuting projection over the greatest tensor
+degree. The opposite assertion with the colors exchanged fails
+in the ordered examples of \cite{fixed}.
+\end{corollary}
+
+\section{The remaining order obstruction in two colors}
+Assume again that the full spectrum is finite and that all
+implementations have finite equilibrium sets in both colors.
+Write its two projections as $\mathcal U^+(P)$ and
+$\mathcal U^+(Q)$ by Theorem~\ref{shape}, for tensor and
+commuting respectively. Here $\mathcal U^+$ denotes nonempty
+upper sets ordered by reverse inclusion. Delete the two greatest
+elements from $P,Q$ to get $P_0,Q_0$. Removing the always
+present greatest element from each upper set allows empty sets.
+
+\begin{proposition}
+There is a uniquely determined order $R$ on the disjoint union
+of $P_0,Q_0$ extending the two given orders without changing
+either restriction, with all cross comparisons directed from
+$P_0$ to $Q_0$. The spectrum is exactly the upper sets of $R$
+in reverse inclusion. In particular there is no joint restriction
+requiring three or more individual membership tests to express
+it. In these coordinates independence means absence of cross
+comparisons.
+\end{proposition}
+\begin{proof}
+Identify each pair with the union of the two sets on disjoint
+carriers. The resulting family contains the empty set and the
+whole carrier by surjectivity on each coordinate and closure
+under union and intersection. Define $i\preceq j$ if every
+attainable set containing $i$ contains $j$. This is a preorder,
+and by surjectivity the two internal restrictions are exactly
+the prescribed orders. Theorem~\ref{reset} realizes the whole
+of $Q_0$ with no member of $P_0$, ruling out comparisons back
+to $P_0$ and hence all nontrivial cycles. The intersection of
+all attainable sets containing $i$ is its principal upper set.
+Every upper set is a finite union of these, so is attainable.
+This also proves uniqueness and the independence test.
+\end{proof}
+
+Adjoin one greatest element to $R$. By the principal upper set
+recovery in \cite[Section 8]{lotteries}, the resulting joint
+order of degrees is realizable by a single lottery family exactly
+when this enlarged indexing order has binary joins. Within
+$Q_0$ the joins are already determined. A failure would require
+a pair with at least one member in $P_0$ and two incomparable
+minimal common upper bounds, at least one in $Q_0$. The proposition
+does not assert that every pattern of cross comparisons is
+geometrically realizable.
+
+\paragraph{Acknowledgments.}
+OpenAI Codex assisted with the proofs and writing.
+\begin{thebibliography}{9}
+\bibitem{fixed} J. Gray and N. Etz, \emph{Nash selection within a
+fixed family of colored public arrays}, \path{fixed-spectrum.tex}.
+\bibitem{decision} J. Gray and N. Etz, \emph{The decision problem
+for Nash selection spectra}, \path{spectrum-decision.tex}.
+\bibitem{lotteries} J. Gray and N. Etz, \emph{Rational lotteries
+and finite Nash selection spectra}, \path{rational-lotteries.tex}.
+\end{thebibliography}
+\end{document}
