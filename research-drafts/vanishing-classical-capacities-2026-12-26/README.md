@@ -55,3 +55,7 @@ Source snapshot `b71a940e35119edcd0ad578a45dc7c83e4923d1b`. All distributed byte
 ## 28 December 2026 UTC — 08:49 continuation
 
 [Latest scope and proof receipt](perfect-joint-communication/CONTINUATION-2026-12-28-0849.md) · [updated paper](perfect-joint-communication/Sharp-Communication.pdf). Exact private/quantum capacity and finite helper alphabets under their different hypotheses; coherent pairing and unrestricted perfect counts on selected growing rectangles. The unrestricted exact ordinary joint endpoint remains open. Both authors credited; prior paper remains at the historical public pin. [Prior checksum correction](perfect-joint-communication/PUBLIC-d31a550-SHA256SUMS) is historical; the live parent manifest is now updated.
+
+## Hidden entanglement-breaking branches — 28 December 2026 UTC
+
+[Research draft, source and finite verification](perfect-joint-communication/HIDDEN-BRANCHES-PROVENANCE.md). A sharp capacity obstruction even when the component is unflagged. The fixed-positive-weight infimum and rectangular count conclusions do not settle the unrestricted endpoint.

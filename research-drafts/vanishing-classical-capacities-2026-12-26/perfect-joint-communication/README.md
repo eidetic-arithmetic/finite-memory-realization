@@ -113,3 +113,7 @@ pdflatex -halt-on-error -interaction=nonstopmode Perfect-Communication.tex
 ```
 
 The checksum manifest covers the distributed bytes. A local PDF rebuild can differ through timestamps, fonts or the TeX distribution. The source is standalone and has an embedded bibliography.
+
+## Hidden entanglement-breaking branches — 28 December 2026 UTC
+
+[Entanglement-breaking branches and perfect joint codes](Hidden-Branches.pdf) · [source](Hidden-Branches.tex) · [scope and verification](HIDDEN-BRANCHES-PROVENANCE.md). The draft establishes the ordinary joint capacity lower bound `(1+pq) log₂ L` for two no-perfect-pair channels with positive entanglement-breaking component weights, without requiring branch flags. It asserts the sharp infimum under fixed weights and rectangular counts, not a finite optimizer or a resolution of unrestricted exact equality. This publisher's index note was appended to the earlier exact-source README; the original remains preserved at the prior immutable public pin.

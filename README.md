@@ -127,3 +127,7 @@ The [MIT license](LICENSE) covers the code. The manuscript and PDF use [CC BY 4.
 
 - [Communication, privacy and finite helper alphabets](research-drafts/vanishing-classical-capacities-2026-12-26/perfect-joint-communication/CONTINUATION-2026-12-28-0849.md): separate zero-error and ordinary-capacity restrictions, exact private alphabet with arbitrarily small positive quantum capacity, restricted coherent spans and selected growing rectangular counts. The unrestricted exact ordinary endpoint remains open.
 - [Finite Nash spectra and local selection](research-drafts/binary-capacity-and-nash-spectra-2026-12-27/finite-spectrum/README.md): finite-profile classification and Hall obstructions under their stated hypotheses. [Which player knows the parity?](research-drafts/binary-capacity-and-nash-spectra-2026-12-27/parity/README.md): loss and dimension in a specific two-basis test.
+
+## 28 December 2026 UTC — hidden branches capacity obstruction
+
+- [Entanglement-breaking branches and perfect joint codes](research-drafts/vanishing-classical-capacities-2026-12-26/perfect-joint-communication/HIDDEN-BRANCHES-PROVENANCE.md): sharp restricted-class ordinary capacity infimum, no receiver access to branch flags required; unrestricted finite-pair equality remains open.

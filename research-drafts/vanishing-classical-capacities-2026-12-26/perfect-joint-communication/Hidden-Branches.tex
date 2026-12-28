@@ -1,0 +1,331 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\hypersetup{pdftitle={Entanglement-breaking branches and perfect joint codes},
+pdfauthor={Jason Gray and Nick Etz}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\setlength{\emergencystretch}{2em}
+\title{Entanglement-breaking branches and perfect joint codes}
+\author{Jason Gray and Nick Etz\thanks{Eidetic Arithmetic research programme.
+Research and checking assisted by OpenAI Astra, Sol, Luna and Codex.}}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Suppose two channels with no individual perfect pair admit a perfect
+joint code of size $L$. If they dominate entanglement-breaking
+channels with weights $p$ and $q$ in completely positive order, their
+unassisted ordinary joint capacity is at least $(1+pq)\log L$.
+The receiver needs no record of either branch. More generally,
+rank-one Kraus operators active on different words forbid an event
+that has positive weight under the product of the mean marginals.
+This gives a strict capacity penalty for a single mismatched event.
+For prescribed positive weights below one the capacity bound is the
+exact infimum even with every rectangular perfect count prescribed.
+\end{abstract}
+
+\section{Support of a rank-one component}
+All channels are finite dimensional, all logarithms are binary, and
+inputs may be mixed. A channel has no perfect pair if the outputs
+on any two density operators have nonorthogonal supports. For a
+perfect joint code $\rho_1,\ldots,\rho_L$ on $P\otimes Q$, write
+$\omega_i=(P\otimes Q)(\rho_i)$. The $\omega_i$ have pairwise
+orthogonal supports. Write $\omega_{i,A},\omega_{i,B}$ for their
+marginals, and $\sigma_A,\sigma_B$ for the marginals of the
+uniform joint average $\sigma=L^{-1}\sum_i\omega_i$.
+
+Write $P\ge p E$ if $P-pE$ is completely positive. The Kraus span
+of a channel is the span of any Kraus representation, equivalently
+its Choi support under vectorization. Suppose a nonzero rank-one
+operator $K=|u\rangle\langle a|$ lies in the Kraus span of $P$, with
+$\|u\|=1$. It is active on word $i$ if
+$\langle a|\rho_{i,A}|a\rangle>0$, where $\rho_{i,A}$ is the first
+input marginal. A positive multiple of the map
+$\operatorname{Ad}_K(X)=KXK^\dagger$ lies below $P$ in completely
+positive order. Indeed the vectorization of $K$ lies in the support
+of the Choi matrix of $P$, which is positive definite on that
+support. Conversely, a map below $P$ in this order has Choi support
+contained in that of $P$.
+
+\begin{lemma}\label{exclusive}
+Suppose $Q$ has no perfect pair. If $K=|u\rangle\langle a|$ lies in
+the Kraus span of $P$ and is active on word $i$, then $u$ belongs
+to $\supp\omega_{i,A}$ and is orthogonal to $\supp\omega_{j,A}$
+for every $j\ne i$.
+\end{lemma}
+\begin{proof}
+For some $\lambda>0$, the output $\omega_i$ dominates
+$\lambda |u\rangle\langle u|\otimes Q(\tau_i)$, where
+$\tau_i=\langle a|\rho_i|a\rangle$ is positive with nonzero trace.
+Thus $u\in\supp\omega_{i,A}$. Orthogonality of the output supports
+implies
+\[
+ \tr\bigl[Q(\tau_i)\langle u|\omega_j|u\rangle\bigr]=0
+ \qquad (j\ne i).
+\]
+The compression $\langle u|\omega_j|u\rangle$ equals $Q(\tau_j)$
+for a positive operator $\tau_j$. More explicitly, sandwich
+$\rho_j$ on the first input by the square root of the effect
+$P^*(|u\rangle\langle u|)$ and trace that input out. If $\tau_j$
+had nonzero trace, normalizing $\tau_i,\tau_j$ would give a
+perfect pair for $Q$. Hence the compression is zero and
+positivity gives $u\perp\supp\omega_{j,A}$.
+\end{proof}
+
+The same lemma with the sides exchanged holds if $P$ has no
+perfect pair. The conclusion concerns the full outputs, including
+all contributions outside the rank-one component.
+
+\section{A quantitative bound without branch flags}
+The independent permutation lemma of \cite[Lemma 1.1]{Exact}
+gives, for a uniform perfect code on $P\otimes Q$,
+\begin{equation}\label{permutation}
+ C(P\otimes Q)\ge \log L+D(\sigma\Vert\sigma_A\otimes\sigma_B)
+                 =\log L+I(A:B)_\sigma .
+\end{equation}
+This is an ordinary unassisted capacity bound, obtained by
+permuting the two species of inputs independently over many
+repetitions. The permutations are included in the encoding.
+
+\begin{theorem}\label{hidden}
+Let $P,Q$ each have no perfect pair and let $P\otimes Q$ have a
+perfect code of size $L$. Suppose $P\ge p E$ and $Q\ge q F$ for
+entanglement-breaking channels $E,F$ and $0\le p,q\le1$. Then
+\[
+ I(A:B)_\sigma\ge pq\log L,\qquad
+ C(P\otimes Q)\ge (1+pq)\log L .
+\]
+\end{theorem}
+\begin{proof}
+The case $pq=0$ follows from nonnegativity of mutual information
+and \eqref{permutation}. Otherwise take rank-one Kraus
+representations of $E,F$. For each word $i$ let $\Pi_i$ be the
+orthogonal projection onto the span of output vectors of the
+Kraus operators of $E$ active on $i$. Define $\Gamma_i$ from $F$ on
+the other side. The positive weights $p,q$ put these operators
+in the corresponding Kraus spans. Lemma~\ref{exclusive} shows
+that the $\Pi_i$ are pairwise orthogonal, as are the $\Gamma_i$.
+Measuring them, with their orthogonal complement as the erasure
+outcome, gives classical variables $X,Y$. Conditional on the
+uniform word $Z=i$, each nonerasure outcome is $i$.
+
+Let $B_1$ be the indicator of a nonerasure on $Y$ and put
+$b_i=\Pr(B_1=1\mid Z=i)$. Every contribution of $F$ to the
+second marginal on word $i$ belongs to $\Gamma_i$: inactive
+Kraus operators contribute zero. Hence
+$\tr(\Gamma_i\omega_{i,B})\ge q$ by complete positivity.
+Similarly all of $(E\otimes Q)(\rho_i)$ is supported on the
+range of $\Pi_i$ in the first factor. Consequently
+\begin{align*}
+ \Pr(X=i,Y=i\mid Z=i)
+ &=\tr[(\Pi_i\otimes\Gamma_i)(P\otimes Q)(\rho_i)]\\
+ &\ge p\,\tr[(\Pi_i\otimes\Gamma_i)(E\otimes Q)(\rho_i)]
+   =p\,b_i .
+\end{align*}
+The last equality uses trace preservation of $E$ and $P$.
+In particular $X$ still succeeds with probability at least $p$
+conditional on the word and the success of $Y$.
+
+Set $t=\Pr(B_1=1)$. Data processing under the two measurements and
+the chain rule give
+\[
+ I(A:B)_\sigma\ge I(X:Y)\ge t\,I(X:Z\mid B_1=1).
+\]
+In the conditional law given $B_1=1$, thin each successful $X=i$
+by retaining it with probability $p/\Pr(X=i\mid Z=i,B_1=1)$.
+The label needed for the thinning is already in $X$. This
+postprocessing is an erasure channel on $Z$ with success
+probability $p$ on every word, so
+$I(X:Z\mid B_1=1)\ge pH(Z\mid B_1=1)$. Finally the conditional
+probabilities are $b_i/(Lt)\ge q/(Lt)$. Their distribution is a
+mixture containing the uniform law with weight $q/t$, hence
+$t H(Z\mid B_1=1)\ge q\log L$ by entropy concavity. Substitution
+proves the information bound, and \eqref{permutation} proves
+the capacity bound.
+\end{proof}
+
+\section{A mismatched event and restrictions to code supports}
+\begin{theorem}\label{mismatch}
+For a perfect $L$-code as above suppose $P,Q$ have no individual
+perfect pair. Suppose $|u\rangle\langle a|$ belongs to the first
+Kraus span and is active on word $i$, and $|v\rangle\langle b|$
+belongs to the second and is active on word $j\ne i$. Take $u,v$
+to be unit vectors and define
+\[
+ w=\langle u|\sigma_A|u\rangle\,\langle v|\sigma_B|v\rangle.
+\]
+Then $0<w<1$ and $C(P\otimes Q)\ge \log L-\log(1-w)>\log L$.
+\end{theorem}
+\begin{proof}
+Each factor in $w$ is positive by activity. The effect
+$|u\rangle\langle u|\otimes |v\rangle\langle v|$ has zero
+probability on each word: for any word other than $i$, the
+first factor already has probability zero by
+Lemma~\ref{exclusive}, while on $i$ the second factor has
+probability zero by the same lemma with sides exchanged.
+Each marginal expectation in $w$ is at most $1/L$, also by
+that lemma. The effect has probability $w$ under
+$\sigma_A\otimes\sigma_B$. Data processing by the binary
+measurement gives
+\[
+ D(\sigma\Vert\sigma_A\otimes\sigma_B)
+ \ \ge\ D((0,1)\Vert(w,1-w))=-\log(1-w).
+\]
+Combine with \eqref{permutation}.
+\end{proof}
+
+Both theorems apply to channel inputs restricted to the code
+marginal supports
+\[
+ \mathcal S_A=\supp\Bigl(\frac1L\sum_i\rho_{i,A}\Bigr),\qquad
+ \mathcal S_B=\supp\Bigl(\frac1L\sum_i\rho_{i,B}\Bigr).
+\]
+The code lies in $\mathcal S_A\otimes\mathcal S_B$ by positivity
+and the marginals. Restrict a channel by precomposing with the
+isometric inclusion of the subspace. Its Kraus span then consists
+of the restrictions of the operators in the original span.
+Some restrictions can be rank one even when the original
+operators have higher rank. A no-perfect-pair hypothesis on the
+restricted channel suffices, since the positive operators used
+in Lemma~\ref{exclusive} lie on the restricted input space.
+Likewise an entanglement-breaking branch need only be dominated
+in completely positive order after restriction. Each proof bounds
+the relative entropy of the actual uniform code average, so its
+capacity consequence applies to the full channel as well.
+
+For a code on $n$ uses of each factor, the same arguments apply with
+$P^{\otimes n},Q^{\otimes n}$ and the marginal supports of the block
+code. The hypotheses are then on the block channels or their
+restrictions. Absence of a perfect pair for the one-use factors
+alone does not enter the block argument. If the block code has
+$K$ words and a mismatch of mass $w$, the bound is
+$nC(P\otimes Q)\ge \log K-\log(1-w)$. In particular $K=L^n$
+gives a strict excess over $\log L$ for any fixed such block.
+The analogous block bound for two entanglement-breaking components
+of weights $p,q$ is $nC(P\otimes Q)\ge (1+pq)\log K$.
+These follow also by applying the ordinary capacity statements
+to the block factors, since regularized classical capacity of
+$(P\otimes Q)^{\otimes n}$ is $nC(P\otimes Q)$.
+
+\begin{corollary}\label{product}
+Suppose $L\ge2$, the restricted channels on $\mathcal S_A,\mathcal S_B$
+have no perfect pair, and $\sigma=\sigma_A\otimes\sigma_B$.
+If the restricted first channel dominates a positive multiple
+of a trace-preserving entanglement-breaking channel, then the
+restricted second Kraus span contains no nonzero rank-one operator.
+The assertion also holds with the sides exchanged.
+\end{corollary}
+\begin{proof}
+A nonzero rank-one operator in the restricted second Kraus span
+must be active on at least one word $j$, since the mean second
+input marginal is positive definite on $\mathcal S_B$. Choose
+another word $i$. Trace preservation of the first
+entanglement-breaking component implies that some rank-one Kraus
+operator in its representation is active on $i$. Complete
+positivity puts it in the restricted first Kraus span. The proof
+of Theorem~\ref{mismatch} constructs a product effect of positive
+mass under $\sigma_A\otimes\sigma_B$ and zero mass under $\sigma$,
+contradicting the product assumption.
+\end{proof}
+
+\section{Comparison with independent letter switches}
+The independent-letter construction in \cite[Prop.~8.2]{Sharp}
+adds separate letter registers and reports the settings. Its
+Holevo identity separates the contribution of the independently
+encoded letters from the original erasure channel. In that
+model the lower bound $n(1+pq)\log L$ is already a bound on the
+$n$-use Holevo information. Theorem~\ref{hidden} uses the given
+perfect code and local support projections for the same labels
+on both sides. Its hypothesis is a completely positive order
+relation on the actual output spaces, without any receiver
+access to a branch setting. The lower bound on ordinary capacity
+comes from the correlation of the uniform code average and the
+independent permutation lemma. The mismatched-event bound tests
+individual rank-one Kraus operators even in the absence of a
+trace-preserving entanglement-breaking component.
+
+\section{The exact infimum at prescribed weights}
+\begin{theorem}
+Fix $L\ge2$ and $0<p,q<1$. Among the pairs of Theorem~\ref{hidden}
+with every perfect count equal to $L^{\min(a,c)}$ on rectangles
+$(a,c)$, the infimum of ordinary joint capacity is $(1+pq)\log L$.
+One may simultaneously approach the individual lower bounds
+$p\log L,q\log L$.
+\end{theorem}
+\begin{proof}
+The local measurements above reveal the uniform letter with probability
+at least $p$ or $q$ respectively, and thinning to constant probability
+gives the claimed individual lower bounds on using the code marginals
+as inputs.
+
+For the upper bound take cores $U,V$ from \cite[Theorem 1.2]{Sharp}
+with those perfect counts, separate capacity sum below $\delta$ and
+joint capacity below $\log L+\delta$. Append an independent input
+letter register of size $L$ to each. With probability $p$ on the
+first side or $q$ on the second side, read the letter and discard the
+core input. Otherwise discard the letter and run the core.
+Report the choices. The letter branches are entanglement breaking.
+Setting all flags to core bounds each perfect count from above.
+Writing the matched messages in both letter registers as well as
+encoding them on the core gives the reverse bound.
+
+Here is a uniform estimate on the core information that survives
+random erasures. For any ensemble of inputs on $n$ paired uses
+let $\omega_z$ be the full core outputs with probabilities $w_z$
+and mean $\omega$. For a subset $J$ of the $2n$ output sites put
+\[
+ g(J)=\sum_{j\in J}S(\omega_j)-\sum_z w_z S((\omega_z)_J).
+\]
+Subadditivity bounds the restricted Holevo information by $g(J)$.
+Strong subadditivity makes $g$ supermodular, with $g(\varnothing)=0$.
+If $A,B$ are the sets of first and second sites, respectively,
+\[
+ g(A)\le n C(U),\qquad g(B)\le n C(V),\qquad
+ g(A\cup B)\le n C(U\otimes V).
+\]
+Indeed concavity bounds each species' sum of entropies by $n$
+times the entropy of its mean one-site output. Apply the permutation
+lemma of \cite{Exact}, using a trivial partner for the single species.
+
+For random surviving subsets $S\subseteq A,T\subseteq B$, independent
+between species, supermodularity gives
+$\mathbb E_S g(S\cup T)\le p g(T)+(1-p)g(A\cup T)$
+at fixed $T$. Expand in a fixed order on $A$, enlarge the preceding
+set for each increment to the entire preceding prefix and use the
+survival probability $1-p$. Doing the same on $B$ gives
+\[
+ \mathbb E g(S\cup T)\le (1-p)(1-q)g(A\cup B)
+       +(1-p)q g(A)+p(1-q)g(B).
+\]
+Refine the original input ensemble by measuring all appended letter
+registers before flag choices, as in \cite[Sec.~8]{Sharp}. This
+preserves the unrefined output on averaging, and the visible letters
+are deterministic on each refined input. Their additional information
+conditional on core outputs costs at most $n(p+q)\log L$ on average.
+Apply the preceding bound to the refined core ensemble and divide by
+$n$. Uniformly at all lengths the total rate is at most
+\[
+ (p+q)\log L+(1-p)(1-q)C(U\otimes V)
+       +(1-p)q C(U)+p(1-q)C(V)
+ \le (1+pq)\log L+\delta .
+\]
+The separate rates are at most $p\log L+(1-p)C(U)$ and
+$q\log L+(1-q)C(V)$ by the same argument. Let $\delta$ decrease
+to zero. This proves sharpness of the infimum without assuming a
+finite optimizing core.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{Exact} Jason Gray and Nick Etz.
+\emph{The exact capacity of a perfect joint code}.
+December 2026. Companion manuscript, \texttt{Exact-Endpoint.tex}.
+\bibitem{Sharp} Jason Gray and Nick Etz.
+\emph{Perfect joint communication within a vanishing additive gap of classical capacity}.
+December 2026. Companion manuscript, \texttt{Sharp-Communication.tex}.
+\end{thebibliography}
+\end{document}
