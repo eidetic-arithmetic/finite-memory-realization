@@ -1,0 +1,2597 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.05in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,xcolor,booktabs}
+\usepackage[colorlinks=true,allcolors=blue!52!black]{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+\hypersetup{pdftitle={Perfect joint communication within a vanishing additive gap of classical capacity},pdfauthor={Jason Gray and Nick Etz},pdfsubject={Quantum information theory}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\F}{\mathbb F}
+\newcommand{\E}{\mathbb E}
+\newcommand{\C}{\mathbb C}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle #1|}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\hh}{h_2}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\bP}{\widehat P}
+\newcommand{\VL}{\mathcal V}
+\setlength{\emergencystretch}{1.8em}
+\title{Perfect joint communication within a vanishing\\ additive gap of classical capacity}
+\author{Jason Gray and Nick Etz\thanks{Eidetic Arithmetic research programme.
+Research and verification assisted by OpenAI Astra and Codex, including
+independent readings by GPT-6 Luna.}}
+\date{28 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We construct finite quantum channels with both unassisted classical
+capacities tending to zero. One use of their product transmits $m$
+bits with certainty, and arbitrary joint codes at arbitrary block
+lengths gain only $o(1)$ bits per use over this code. The integer
+$m$ tends to infinity. A receiver reads a random target whose
+Pauli error is specified by a visible prefix. To prove the converse
+we retain several targets temporarily. Sampling one target divides
+the cost of large kernels in the commutation forms. We construct
+the forms by imposing commutation along selected affine lines
+and randomizing a selected set of the other pairings. A support argument controls
+all their restrictions at once. For any integer $L\ge2$, including two, a second construction
+has exact message count $L^{\min(a,c)}$ on $a$ uses of the
+first channel and $c$ of the second. With the separate capacities
+arbitrarily small, the ordinary joint capacity can equal any
+prescribed finite value above $\log_2 L$ and approach that lower
+endpoint. Another pair transmits a classical label $i$ with
+an unknown quantum state of dimension $d_i$ whenever
+$\sum_i d_i^2\le L$. We obtain a converse for this sum at
+all block lengths. Finally, when only the individual zero-error
+capacities have to vanish, we determine the smallest input
+dimensions. These are four and four for sending a classical
+bit, and four and five for transmitting an unknown qubit.
+\end{abstract}
+
+\section{The separation}\label{sec:main}
+
+One sender uses two channels in parallel. The sender may entangle
+both inputs locally and may entangle arbitrary numbers of uses.
+One receiver measures all the outputs. There is no preshared
+entanglement, feedback or side communication. We first study
+classical messages. We then allow each message to carry an
+unknown quantum state.
+
+All dimensions are finite and all logarithms are binary unless
+written $\ln$. For a channel $T$ with output dimension $d_T$ let
+\[
+ \Delta_T(n,\rho)=n\log d_T-S(T^{\otimes n}(\rho)),\qquad
+ \chi_n(T)=\sup_{\{p_x,\rho_x\}} I(X:B^n).
+\]
+Here $S$ is von Neumann entropy in bits and the supremum is over
+finite input ensembles with output $B^n$. The unassisted classical
+capacity with vanishing error is $C(T)=\sup_{n\ge1}\chi_n(T)/n$
+by the classical coding theorem \cite{HSW}. The average and
+maximal error definitions agree by expurgation. Write $M_0(T)$ for
+the largest alphabet transmissible in one use with zero error and
+$C_0(T)=\sup_{n\ge1}\log M_0(T^{\otimes n})/n$. We use
+\begin{equation}\label{eq:basic}
+ \log M_0(T^{\otimes n})\le\chi_n(T)
+ \le\sup_\rho\Delta_T(n,\rho).
+\end{equation}
+Orthogonal supports prove the first inequality, and the entropy
+bound on an average proves the second. A nonconstant channel has
+two distinct outputs and hence positive ordinary capacity.
+
+\begin{theorem}[Uniform additive accuracy]\label{th:main}
+For every sufficiently large integer $b$, set $\ell=\log b$.
+There are quantum channels $P,Q$ and an integer
+$m=b-2\ell-O(\log\ell)$ such that a single joint use sends
+$m$ bits with zero error. For every $n\ge1$,
+\begin{align}
+ \sup_\rho\Delta_P(n,\rho)+\sup_\rho\Delta_Q(n,\rho)
+     &\le O(n/\ell),\label{eq:individual}\\
+ nm\le\log M_0((P\otimes Q)^{\otimes n})
+ \le\chi_n(P\otimes Q)
+ \le\sup_\rho\Delta_{P\otimes Q}(n,\rho)
+     &\le nm+O(n/\ell).\label{eq:joint}
+\end{align}
+The constants are absolute. In particular $C_0(Q)=0$ for this
+construction and
+\[
+ 0\le C(P\otimes Q)-\log M_0(P\otimes Q)\le O(1/\log b).
+\]
+The first output uses $b+2\ell+O(\log\ell)$ qubits including
+its flag. Each input, output and a minimal environment uses
+$O(b^3\ell^8)$ qubits.
+\end{theorem}
+
+A bound on each fixed $n$, even on a growing interval of $n$,
+would not give \eqref{eq:joint}. We first prove inequalities at
+fixed channel parameters for all $n$. A single finite list of
+matrices serves for every $n$ and every state. We give existence
+proofs for these forms, with finite searches available. We make
+no efficiency claim.
+
+
+\begin{theorem}[Prescribed exact and ordinary rates]\label{th:rates}
+Let $L\ge2$ be an integer, $R\ge\log L$ finite, and $0<\delta<1$.
+There are two finite quantum channels $T_1,T_2$ with
+$C(T_1)+C(T_2)<\delta$ and
+\begin{equation}\label{eq:rectmain}
+ M_0(T_1^{\otimes a}\otimes T_2^{\otimes c})=L^{\min(a,c)}
+ \qquad(a,c\ge0).
+\end{equation}
+In particular $C_0(T_i)=0$. If $R>\log L$, they can satisfy
+\[
+ R-\delta<\chi_1(T_1\otimes T_2)\le C(T_1\otimes T_2)=R.
+\]
+For $R=\log L$ they can satisfy
+\[
+ \log L\le\chi_1(T_1\otimes T_2)\le C(T_1\otimes T_2)<\log L+\delta.
+\]
+In the latter assertion each input, output and environment needs
+only polynomially many qubits in $\log L+1/\delta$.
+\end{theorem}
+
+Thus the infimum ordinary joint capacity under the exact
+requirements is $\log L$, even for $L=2$. No assertion of
+attainment at that endpoint is needed. For the equality at
+larger $R$ we allow real branch probabilities. The parameter
+is selected by continuity. The proof in \cref{sec:rates}
+first averages over commuting conditional expectations. It
+then uses the fact that every positive-probability flag matters
+for an exact code, however small its contribution to ordinary
+capacity.
+
+\begin{theorem}[Classical labels with quantum states]\label{th:hybrid}
+Let $L\ge2$ be an integer and $0<\delta<1$. There is a pair of finite
+channels with $C_0(T_i)=0$ and $C(T_1)+C(T_2)<\delta$
+having the following two properties.
+\begin{enumerate}
+\item For \emph{every} list of positive integers $d_1,\ldots,d_c$
+with $\sum_i d_i^2\le L$, one joint use transmits a classical
+index $i$ and an unknown state of dimension $d_i$ exactly.
+This includes states entangled with an arbitrary reference.
+\item Every such exact code at length $n$, with arbitrary
+encoding and jointly decoded outputs, satisfies
+\begin{equation}\label{eq:hybrid}
+                \log\sum_i d_i^2\le n(\log L+\delta).
+\end{equation}
+The same asymptotic upper bound per use applies with vanishing
+error in the entanglement transmission test of \cref{sec:hybrid}.
+\end{enumerate}
+The numbers of qubits per system are polynomial in
+$\log L+1/\delta$.
+\end{theorem}
+
+Only the classical index may be dephased. No coherence between
+different indices is required. The sum of squares is the vector
+space dimension of the corresponding direct sum of matrix
+algebras. By choosing $\delta<\log(1+1/L)$ the one-use
+criterion becomes necessary and sufficient. For $L=d^2$ the
+same channels transmit $2\log d$ classical bits or $\log d$
+qubits perfectly. Time sharing attains the triangle of rates
+$R_{\rm cl}+2R_{\rm qu}\le2\log d$ in the nonnegative quadrant.
+Even allowing vanishing error enlarges its right side by at
+most $\delta$. In particular the unassisted quantum capacity
+is within $\delta/2$ of the exact quantum code.
+
+
+\paragraph{Minimal dimensions.}
+Two further questions have different answers. Under the
+vanishing ordinary capacity requirement, both physical inputs
+must have unbounded dimension even for a single bit
+(\cref{th:physical}). Under the individual condition $C_0=0$
+alone, the following minima hold simultaneously. Dimensions
+within each pair are sorted increasingly.
+\begin{center}
+\begin{tabular}{lccc}
+ \toprule
+ Exact joint transmission & Inputs & Environments & Proof\\
+ \midrule
+ One classical bit & $4,4$ & $3,3$ & \cref{th:four}\\
+ One unknown qubit & $4,5$ & $3,3$ & \cref{th:extreme}\\
+ \bottomrule
+\end{tabular}
+\end{center}
+The second construction uses two overlapping four-coordinate
+windows in a five-dimensional space. A polynomial representation
+of their three correction equations permits independent tests
+of the two individual zero-error obstructions.
+
+\paragraph{Earlier constructions.}
+A simpler plane construction \cite{GrayEtz} sends
+$b-2\ell-O(\log\ell)$ bits with $O(b^3\ell^4)$ qubits per system.
+Its earlier bound within $o(1)$ \emph{total} bits holds on
+growing blocks. With greater noise overhead, a different choice
+gives an $O(\sqrt{\ell})$ regularized excess. We give a new
+construction for the vanishing regularized excess.
+These earlier joint bounds use the corrected collision
+calculation in \cref{sec:correction}. We also reconstruct both
+extraction arguments with quantum memory in \cref{app:original}.
+
+\paragraph{Proof outline.}
+The first channel has a larger version $\bP$ returning $K$ targets.
+Its entropy is controlled bit by bit by using disjoint memories
+for competing settings. The partner acts by Pauli displacements.
+At $n$ sites a support of $k$ target blocks can contribute a
+factor $2^{a/2}$ to a collision estimate, where $a$ is its
+restricted nullity. Our target is a uniform bound
+$a\le\alpha(nK+k)$ with $\alpha=o(1)$. A random completion of
+the commutation form will give this bound, allowing the
+conditional collision estimate to charge $\alpha$ per retained
+target. The actual channel samples one of the $K$ outputs.
+Strong subadditivity transfers the estimate with the required
+normalization.
+
+\section{Capacity bounds and priority}\label{sec:priority}
+
+\begin{proposition}[One charge for the partner]\label[proposition]{pr:dim}
+If $P$ has an input-independent flag $j$ of law $p$ and a
+conditional output of dimension $d_j$, then
+\[
+ \chi_n(P\otimes Q)\le n\sum_j p_j\log d_j+\chi_n(Q).
+\]
+For a perfect code the first term can be replaced by
+$n\min_{j:p_j>0}\log d_j$. With one flag and $P=\id_d$ the
+Holevo bound is attained at every length.
+\end{proposition}
+\begin{proof}
+Fix a flag string and absorb the powers into the channels. After
+applying $P$, decompose each message state on the retained $A$
+and the remaining input as a mixture of pure $\psi_{xi}$.
+Let $\lambda_{xi}=\tr_A\psi_{xi}$ and refine each $\lambda_{xi}$
+into pure states $\phi_{xik}$. If $B$ is the output of $Q$ and
+$Q^c$ a complement, concavity and purification give
+\[
+ S(AB)_x\ge\sum_i p_{i|x}S(Q^c(\lambda_{xi}))
+ \ge\sum_{i,k}p_{i|x}p_{k|xi}S(Q(\phi_{xik})).
+\]
+The refined ensemble has the original average $B$ output. Use
+$S(AB)_{\rm av}\le\log\dim A+S(B)_{\rm av}$, subtract and
+average over the flags. Every supported string permits perfect
+decoding if the original code does. For equality use product
+encoding with an orthogonal alphabet on $A$.
+\end{proof}
+
+For later use, a channel with Kraus operators $K_i$ has
+operator system $\cS(T)=\operatorname{span}\{K_i^\dagger K_j\}$.
+Two unit input vectors $v,w$ give orthogonal output supports
+exactly when $\bra v X\ket w=0$ for every $X\in\cS(T)$.
+This follows by expanding the trace of the output product as a sum
+of squares. For mixed states choose any pure components.
+These spaces multiply by tensor product. Call a matrix space
+\emph{transitive} if no such nonzero vectors exist, and
+\emph{strongly transitive} if every tensor power is transitive.
+Thus $C_0(T)=0$ exactly when $\cS(T)$ is strongly transitive.
+
+\paragraph{Wang's mask and dilation channels.}
+Wang \cite[Theorem 1 and Corollary 2]{Wcap} gives a deterministic
+pair with an extensive classical-capacity gap, at least $m/(2p)$
+for fixed prime $\ln p\ge336$ and all sufficiently large even $m$
+in his notation. The one-use maximal error bound is exponentially
+small. His definitions \cite[Eq.~(3) and Definition S1]{Wcap}
+also imply $C_0(P\otimes Q)=0$. The empty mask has positive
+probability and permits every Weyl displacement on the first side.
+On the second side, for each desired nonzero coordinate difference
+choose that value as the common multiplier and use interval entries
+$1,0$. For zero use $0,0$. Independent choices realize every
+difference at a common flag. Thus both operator systems are full
+and so are all powers of their product. Also one Weyl sign survives
+whenever its coordinate is retained, giving $C(P)\ge\lambda\log p$
+at retention probability $\lambda$. If just the second system is
+full, tensoring with it preserves the other channel's exact message
+count. Test a perfect code against matrix units on the second
+input and keep one nonzero slice per message.
+
+\paragraph{Wang's binary channels.}
+The subsystem selection and field noise of
+\cite[Lemma 5 and Appendix A.2, A.4--5]{Wcost} supply the
+starting point for our construction. They already imply a perfect
+code. In Wang's notation the eight widths $b_i$ are $b$ or $b/2$.
+Put a common $b/2-3$ bit word into every $b_i-3$ bit suffix by
+an injection. As in \cref{sec:graph}, the selected Bell block is
+$(u_i,e_i(w)+L_i(h_i u_i))$ with $h_i$ visible. This observation
+is a deduction from the channels. However two independent
+computational control words are each returned with probability
+$1/4$. Their values also let the sender precompensate the
+displacement in branch $(0,0)$ and write a further independent
+$b/2$ bits there. That branch has probability $1/12$. The
+resulting mutual information is at least $13b/24$. The least
+favourable branch in \cref{pr:dim} therefore gives
+\[
+ C_0(P_b\otimes Q_b)\le b/2+C(Q_b)<C(P_b)+C(Q_b).
+\]
+
+\paragraph{Zero-error activation.}
+Cubitt, Chen and Harrow \cite{CCH} obtained joint zero-error
+classical communication with both separate zero-error capacities
+zero. Cubitt and Smith \cite{CS} obtained perfect quantum
+transmission. Grouping powers of a fixed pair multiplies the
+ordinary capacities. The issue here is simultaneous decay of
+both ordinary capacities in absolute bits and growth of a
+one-use perfect alphabet. Wang's delayed violations \cite{Wdelay}
+also illustrate the need to control arbitrary lengths.
+We claim no exhaustive priority search.
+
+\section{The common Pauli construction}\label{sec:graph}
+
+On $N$ qubits, labels of Pauli operators modulo phases form a
+$2N$-dimensional binary space with nonsingular alternating form
+whose value gives the commutation sign. Distinct labels are
+Hilbert--Schmidt orthogonal. Any nonsingular alternating matrix
+can be used as the coordinate matrix by a choice of symplectic
+basis. Unless a phase matters we use Hermitian representatives.
+
+Place $M$ distinct targets of $b$ qubits beside a control register.
+Write $J_i$ for a nonsingular alternating $2b$ by $2b$ matrix
+on target $i$, with Pauli representation $W_i$. In branch $i$
+measure commuting control Paulis for a column of $2b$ signs $X$
+in bits, apply $W_i(J_i^{-1}X)$ and retain that target.
+A linear map of a longer string of commuting signs is allowed.
+Return the branch index. Coherent control by the outcome
+projections followed by partial trace gives the same channel.
+The pullback of target Pauli $v$ acquires the sign $(-1)^{v^TX}$,
+so its primal label has the form $(L_i v,0,\ldots,v,\ldots,0)$.
+The control image of $L_i$ is isotropic. Projection to physical
+targets proves that these graph blocks and the control form a
+direct sum of label spaces. Their cross pairings are independent
+of the $J_i$.
+
+Write $W(v)$ in this new basis, $J$ for its full commutation
+matrix and $V_z=W(J^{-1}z)$. Conjugation of $W(v)$ by $V_z$
+has sign $(-1)^{v^T z}$. In branch $i$ append the discarded
+systems maximally mixed and undo the coherent control. The
+result is exactly
+\begin{equation}\label{eq:restore}
+    \rho\longmapsto\E_{z:z_i=0} V_z\rho V_z^\dagger.
+\end{equation}
+Both maps are the orthogonal projection onto the Pauli span of
+graph $i$, by partial trace in the controlled coordinates and by
+character orthogonality, respectively. This is an identity of
+channels on all operators and persists with an arbitrary reference.
+The constraint concerns a dual coordinate. The recovery operation
+itself has a left inverse.
+
+\paragraph{The second channel.}
+Take integers $0\le r<b$, $m=b-r$ and $l=b+r$.
+In each dual target block use $F\oplus\F_2^m$ with
+$F=\F_{2^l}$. Fix a binary linear surjection $\pi:F\to\F_2^m$.
+Choose uniform independent field elements $h_i,u_i$, independently
+also of a uniform dual control word $y_0$. Put
+\[
+ y_i=(u_i,\pi(h_iu_i)),\qquad
+ Q(\rho)=\E_{h,u,y_0}\ket h\bra h\otimes
+             \overline{V_y}\rho\,\overline{V_y}^{\,\dagger}.
+\]
+The flags are $h=(h_i)_i$ and $\log d_Q=N+Ml$.
+
+\begin{proposition}[Bell alphabet]\label[proposition]{pr:Bell}
+For an arbitrary function $f_i$ of the prefix known at fixed flags,
+replace the suffix by $f_i(u_i)$, keeping the prefixes uniform and
+independent. Over $n$ uses, Bell labels and classical mixtures of
+them have maximum Holevo information and maximum perfect log
+alphabet size exactly $nm$. For $D$ equiprobable such messages
+the optimal success probability is $\min(1,2^{nm}/D)$.
+\end{proposition}
+\begin{proof}
+Let $\Phi$ be the normalized maximally entangled vector on the
+two inputs in the conjugation basis. The vectors $(V_a\otimes I)\Phi$
+are orthonormal by Pauli orthogonality. Set $a_0=0$ and
+$a_i=(0,w)$ on every target for message $w$. After
+\eqref{eq:restore}, a Bell measurement returns $a+z+y$ since
+$(I\otimes\overline{V_y})\Phi=(V_y^\dagger\otimes I)\Phi$.
+At the selected block the receiver sees $(u_i,w+f_i(u_i))$.
+The readout works at every hidden draw.
+
+Given the flags, each Bell word produces a uniform translate
+of a set of size $2^{n(2N-m)}$. The free coordinates of $z$
+randomize everything outside the selected blocks. Restored
+outputs are diagonal in one common basis and restoration is
+reversible on those outputs. Entropy subtraction gives the
+information bound. The likelihood of each observation for each
+message is at most $2^{-n(2N-m)}$. Sum the maximum likelihood
+over the $2^{2Nn}$ observations and divide by $D$. Restrict
+or duplicate the perfect code to attain the bound.
+\end{proof}
+
+\section{Noise on arbitrary entangled inputs}\label{sec:noise}
+
+For $T\subseteq[M]$ let $U_T$ be the primal labels supported
+on these graph blocks, with zero control coordinate. Let $a_T$
+be the nullity of the form on $U_T$, and put
+\[
+   Z_\kappa=\sum_{T\subseteq[M]}(\kappa 2^{-r})^{|T|}2^{a_T/2},
+   \qquad Z=Z_1.
+\]
+The following calculation extends the support estimate in
+\cite[Appendix A.4--5]{Wcost}.
+
+\begin{lemma}\label[lemma]{le:noise}
+If the squared Pauli multiplier averaged over flags vanishes on
+nonzero control labels and is at most $(\kappa 2^{-l})^{|T|}$
+on exact target support $T$, then for every $n,\rho$
+\begin{equation}\label{eq:pur}
+ d_Q^n\tr\big(Q^{\otimes n}(\rho)^2\big)\le Z_\kappa^n,\qquad
+ \Delta_Q(n,\rho)\le n\log Z_\kappa .
+\end{equation}
+The flags here are uniform and the conditional maps are diagonal
+on the conjugate Pauli basis. Linear field noise permits $\kappa=1$.
+Given arbitrary cross pairings, independent uniform nonsingular
+alternating diagonal blocks satisfy
+\[
+ \E(Z_\kappa-1)\le\tfrac12\big[(1+2\kappa 2^{-r})^M-1\big].
+\]
+\end{lemma}
+\begin{proof}
+Uniform hidden control noise kills all nonzero control labels.
+For the linear law, the conditional multiplier on one block is
+the mean sign of $f(u)+g(\pi(hu))$ for binary linear functionals
+$f,g$. It is zero or one. If $g=0$ and $f\ne0$ it vanishes.
+Otherwise, for $g\ne0$ averaging also over $h$ leaves exactly
+$u=0$, with mass $2^{-l}$. Different blocks have independent
+noise.
+
+A label subspace of dimension $s$ and nullity $a$ extends to
+a symplectic space of dimension $s+a$. Split off a nondegenerate
+part and adjoin dual partners to the radical in its orthogonal
+complement. A symplectic basis gives a full Pauli algebra on a
+factor of dimension $2^{(s+a)/2}$. Indeed the joint eigenspaces
+of one commuting half are identified by the flips in the other
+half. Parseval on this factor gives the sum of squared Pauli
+expectations as the factor dimension times its marginal purity.
+Restricting to the original subspace only reduces that sum.
+The argument is unchanged by complex conjugation.
+
+Expand the purity given all flags. Uniform flags make the
+normalized purity in \eqref{eq:pur} the mean of the conditional
+normalized purities. On exact supports $(T_1,\ldots,T_n)$,
+use the multiplier bound and enlarge the coefficient sum to
+$\bigoplus_i U_{T_i}$. Dimensions and nullities add. Thus the
+upper bound is
+\[
+ \sum_{T_1,\ldots,T_n}\prod_{i=1}^n
+ (\kappa 2^{-b-r})^{|T_i|}2^{b|T_i|+a_{T_i}/2}=Z_\kappa^n .
+\]
+Only the estimates factor. The input coefficients can have
+arbitrary correlations. Now use $S(\omega)\ge-\log\tr\omega^2$.
+
+To see the last assertion, adjoin blocks in a fixed order within
+$T$. Given the previous matrix $A$, the enlarged matrix is
+$\left(\begin{smallmatrix}A&C\\ C^T&J_i\end{smallmatrix}\right)$.
+For fixed last vector $v$, the equation $Ax=Cv$ has at most
+$|\ker A|$ solutions. For $v\ne0$, $J_i v$ is uniform on the
+$2^{2b-1}-1$ nonzero functionals vanishing on $v$, by the
+change-of-basis action fixing $v$. Testing $C^Tx=J_i v$ bounds
+the expected kernel growth by
+$1+(2^{2b}-1)/(2^{2b-1}-1)\le4$. The first block is nonsingular.
+Hence $\E 2^{a_T/2}\le2^{|T|-1}$ for $T\ne\varnothing$ by
+Cauchy--Schwarz. Sum over $T$.
+\end{proof}
+
+\paragraph{Removing the second flag.}
+Take $f_i(u)=\pi(u^3)$ with no multiplier flag.
+For $g\ne0$, write $g\pi(x)=\operatorname{Tr}_{F/\F_2}(\gamma x)$
+with $\gamma\ne0$. Square the mean sign and pair $u$ with $u+z$.
+The $u$-dependent field trace is that of
+$\gamma zu^2+\gamma z^2u$. Averaging in $u$ gives zero unless
+$(\gamma z)^{2^{l-1}}+\gamma z^2=0$. Squaring leaves
+$\gamma z+\gamma^2 z^4=0$, with at most four solutions.
+Thus $\kappa=4$ works in \cref{le:noise}. The Bell decoder
+still works. This calculation alone does not imply the sharp
+joint estimate below, which uses $\kappa=1$.
+
+\paragraph{A success bound for unrestricted messages.}
+For a first branch retaining $b$ qubits and a noise channel as in
+\cref{le:noise}, the average success probability for $D$ equiprobable
+messages satisfies
+\begin{equation}\label{eq:success}
+ p_{\rm succ}\le\sqrt{2^{n(b+\log Z_\kappa)}/D}.
+\end{equation}
+Indeed condition on the first flags. Decompose each state before
+applying $Q^{\otimes n}$ into pure states. For a pure component
+the joint output purity equals the complementary output purity
+on the remaining marginal. By convexity this is bounded by the
+maximum complementary purity on pure inputs, equal to the maximum
+output purity on pure inputs. Convexity handles the original mixture.
+Use \eqref{eq:pur} and Hilbert--Schmidt Cauchy--Schwarz on the
+list of outputs and decoding effects, whose squared traces in the
+sense $\sum_x\tr E_x^2$ sum to at most $2^{nb}d_Q^n$.
+
+\begin{lemma}[Individual zero-error obstruction]\label[lemma]{le:ppt}
+For flagged linear field noise, $Z<2$ implies $C_0(Q)=0$.
+\end{lemma}
+\begin{proof}
+Differences of errors at a common flag realize every label having
+a nonzero prefix in every block, since for $v\ne0$ the values
+$\pi(hv)$ cover all suffixes. The control difference is unrestricted.
+Consequently the span $\mathcal D_*$ of the corresponding $V_y$
+is contained in $\cS(Q)$. Conjugation of a binary Pauli only changes
+its phase.
+
+In the Bell basis $(V_y\otimes I)\Phi$ let $E_T$ project onto
+vanishing prefixes throughout $T$. Then $E_\varnothing=I$ and
+$E=\sum_T(-1)^{|T|}E_T$ projects onto the vectorization of
+$\mathcal D_*$. If $H$ consists of the corresponding primal prefix
+coordinates with dimension $s=l|T|$ and nullity $a'$, then
+\[
+ E_T=2^{-s}\sum_{v\in H}W(v)\otimes\overline{W(v)},\qquad
+ \norm{E_T^\Gamma}_{\op}=2^{-(s-a')/2},
+\]
+where $\Gamma$ transposes the second factor. The first formula
+is character orthogonality on the Bell basis. For the second,
+the nondegenerate part gives the partial transpose of a normalized
+Bell projection, a swap divided by its factor dimension. On the
+radical the commuting generators can be diagonalized and yield
+a nonzero projection of norm one. The remaining factors are
+identities. Local changes of basis preserve the transposed norm.
+
+Deleting $m|T|$ coordinates increases nullity by at most $m|T|$
+since each row and column deletion lowers rank by at most two.
+Thus $\norm{E^\Gamma-I}_{\op}\le Z-1<1$. A rank-one matrix
+orthogonal to $\mathcal D_*^{\otimes n}$ would give a product
+vector of zero expectation on $E^{\otimes n}$. Conjugating its
+second tensor factor contradicts strict positivity of
+$(E^\Gamma)^{\otimes n}$. This is the positive-partial-transpose
+criterion of \cite{LWD}. It proves strong transitivity.
+\end{proof}
+
+\section{A selector with several compatible targets}\label{sec:selector}
+
+\subsection{Uncertainty with different memories}
+
+\begin{lemma}\label[lemma]{le:unc}
+Let $A_i$, $1\le i\le p$, be pairwise anticommuting Hermitian
+involutions on one register, $p\ge2$. In an arbitrary joint state
+let $R_i$ be disjoint memory registers, and let $X_i$ denote
+the sign of a measurement of $A_i$. Then
+\[
+ \sum_i [1-S(X_i|R_i)]\le p\hh(1/(2p)).
+\]
+\end{lemma}
+\begin{proof}
+This separate-memory version \cite{GrayEtz} of the scalar
+anticommutation estimate \cite{WW} uses a calibrated predictor.
+Let $B_i^\pm$ be the two subnormalized memory blocks,
+$\sigma_i=B_i^++B_i^-$, $D_i=B_i^+-B_i^-$ and
+$F_i=2\norm{\sqrt{B_i^+}\sqrt{B_i^-}}_1$.
+Mixing the input with white noise and taking a limit allows
+invertible blocks, since every $A_i$ is traceless.
+
+Diagonalize the positive solution $T$ of $T B_i^+ T=B_i^-$,
+obtained by conjugating
+$\sqrt{\sqrt{B_i^+}B_i^-\sqrt{B_i^+}}$ by $(B_i^+)^{-1/2}$.
+If the diagonals of the blocks in that basis are $p_j,q_j$,
+then $2\sum_j\sqrt{p_jq_j}=2\tr(T B_i^+)=F_i$.
+Use $H_i$ diagonal there with entries $(p_j-q_j)/(p_j+q_j)$.
+Then
+\[
+ \beta_i=\tr D_iH_i=\tr\sigma_iH_i^2
+ =1-\sum_j\frac{4p_jq_j}{p_j+q_j}\ge1-F_i.
+\]
+For $L=\sum_i A_i\otimes H_i$ one has
+$\langle L\rangle=\sum_i\beta_i=\langle L^2\rangle$.
+The cross terms cancel because distinct predictors commute.
+Nonnegative variance gives $\sum_i(1-F_i)\le1$.
+
+By polar decomposition choose purifications $v_\pm$ of the
+blocks with inner product $F_i/2$. The first qubit of
+$\ket0 v_++\ket1 v_-$ has marginal $\omega$. Giving the
+memory its additional purifying registers can only decrease
+conditional entropy. In the larger system the conditional
+states are pure. With $\Delta_Z$ denoting basis dephasing,
+\[
+ S(X_i|R_i)\ge S(\Delta_Z\omega)-S(\omega)
+ =D(\omega\Vert\Delta_Z\omega)\ge1-\hh((1-F_i)/2).
+\]
+The last inequality measures in the Hadamard basis, where the
+second state gives a fair coin. Apply concavity of binary entropy.
+\end{proof}
+
+\subsection{Settings and admissible pairings}\label{sec:geometry}
+
+Choose $K\ge1$, $1\le d\le 2b$, a power of two $q\ge2bK+1$
+and an even $p$ between $2$ and $q$. For a set $A\subseteq\F_q$
+of $p$ elements, take settings $h=(a,c)\in A\times\F_q$.
+There are $K$ targets of $b$ qubits per setting, hence $M=Kpq$
+targets. Use a distinct column $x\in\F_q$ for each of the
+$2bK$ sign positions and one extra column $*$. The lines
+in column $x$ are the fibres of $(a,c)\mapsto ax+c$.
+Two settings occur together in at most one column.
+In the plane of settings their secant then has slope $x$.
+
+Designate $d$ positions per target as \emph{late}. Write
+$\cL$ for the $Kd$ late columns and $*$ together. Call
+distinct settings related if their secant has slope in $\cL$.
+For each sign column, place $p/2$ qubits on each of its lines.
+Give its $p$ settings pairwise anticommuting Paulis, for instance
+$Z^{\otimes(j-1)}X_j$ and $Z^{\otimes(j-1)}Y_j$ with identity
+tails. This primary control costs $bM$ qubits. At setting
+$h$ take one sign from each column using the point $h$ on
+its line. No test uses column $*$.
+
+On an auxiliary register of $2bM$ qubits add one Pauli
+measurement result to each sign. Require the auxiliary tests
+to commute within one setting, across related settings and
+between any two early positions. Between distinct unrelated
+settings choose the commutators having at least one late
+endpoint as independent fair bits. To realize these choices
+write the prescribed alternating matrix as $H+H^T$ with $H$
+strictly upper triangular. The map $z\mapsto(z,Hz)$ into
+standard symplectic coordinates realizes it. All measurements
+required at one setting commute. Including the targets,
+each channel has $N=4bM$ input qubits.
+
+Channel $\bP$ chooses a uniform $h$, displaces all its $K$
+targets according to their respective $2b$ signs as in
+\cref{sec:graph}, and returns them with $h$. Channel $P$ keeps
+just one of these targets sampled uniformly and reveals both
+indices. Its individual branches are the graph channels
+used with $Q$. Across related settings the graph blocks
+can pair only at their one common late sign, and at $*$
+they do not pair at all. Between unrelated settings the
+rows at the late positions are independent and uniform
+against all positions of the other setting. This freedom
+is why we distinguish early and late tests.
+
+\begin{lemma}[Entropy of the larger selector]\label[lemma]{le:first}
+For every input on every number $n$ of sites,
+\[
+ \Delta_{\bP}(n,\rho)\le nK\eps_P,\qquad
+ \Delta_P(n,\rho)\le n\eps_P,\qquad
+ \eps_P=2b\hh(1/(2p)).
+\]
+\end{lemma}
+\begin{proof}
+Postpone the displacements. At fixed settings expand the
+conditional entropy of the $2bnK$ signs given all selected
+targets in the bit chain rule. Within each site put the early
+positions before the late ones. At a pivot position $x$ at site
+$v$, use the partition at $x$ there and the one at $*$ at
+every other site. At each site independently sample a uniform line
+of that column and a uniform ordering of its $p$ points.
+Read the same uniform list
+index $i$ at all sites. For every fixed $i$ the settings have
+their original independent uniform law.
+
+Fix the lists. At the pivot site only tests up to and including
+the current position are needed. The other outcomes are forgotten
+and their registers discarded. At all other sites allow every
+test. The necessary auxiliary tests over all alternatives commute.
+At an early pivot all required tests there are early. At a late
+pivot the alternatives there are related. Elsewhere they lie on
+a line in column $*$. Measure these auxiliary tests first and
+condition on their joint outcome. This can only give more
+information. Forgetting the extra outcomes recovers the correct
+marginal for each alternative because the tests used in that
+marginal commute with the extra tests. This argument makes no
+commutation assumption on an omitted later test. The state
+after conditioning is common to every $i$, and the auxiliary
+shifts in the chain term are known.
+
+The pivot observables anticommute on a single line register.
+For each alternative put in its memory all selected targets
+and every primary register used except that pivot register.
+These memories are disjoint. At $v$ the lists share only the
+pivot line, and at other sites a shared direction $*$ precludes
+sharing a measured line. Earlier outcomes are obtained by a
+channel on the appropriate memory, measuring the earlier
+primary registers and using the known shifts. Thus data
+processing and \cref{le:unc} give mean conditional deficit at
+most $\hh(1/(2p))$ per bit. This argument never conditions the
+common input on an earlier outcome specific to the alternative.
+
+The conditional deficit is the relative entropy to independent
+uniform signs tensored with the actual target marginal. Controlled
+displacement and discarding the signs send that comparison to
+the maximally mixed state by Pauli twirling. Data processing
+and the uniform flags prove the first bound. For the second,
+expand the entropy of a sample of one target per site, and
+condition further at each step on all preceding targets in the
+full list. Each position is included with probability $1/K$.
+This gives at least $1/K$ times the entropy of the full list
+on average, proving the claim.
+\end{proof}
+
+\section{Small kernels on every support}\label{sec:radical}
+
+Let $\ell=\log b$, $K=\lceil\ell^3\rceil$, $d=\lceil\ell^2\rceil$,
+$p=2\lceil b\ell^2/2\rceil$ and take $q$ the least power of two
+at least $2bK+1$. Use \cref{sec:geometry}, with the special
+choice of $\cL$ below. Choose the free cross entries as above
+and the $J_i$ independently and uniformly among nonsingular
+alternating matrices of order $2b$.
+
+\begin{theorem}[Restricted forms]\label{th:radical}
+Except on an event of probability $o(1)$, simultaneously for
+every $T\subseteq[M]$ with $k=|T|\ge1$,
+\begin{equation}\label{eq:radical}
+ a_T=O\left(d+\sqrt{k\log M}+\frac{k\log M}{d}\right).
+\end{equation}
+Consequently $a_T\le\alpha(K+|T|)$ with $\alpha=O(1/\ell)$.
+The forms can also satisfy $Z\le(1+2^{1-r})^M$.
+\end{theorem}
+
+Let $\cG$ be the graph on the $M$ targets with edges across
+distinct unrelated settings. Edges have free rows in the late
+positions. All remaining cross blocks are fixed. Write $A_T$
+for the principal restriction to $T$, and $F_v(T)$ for all
+vertices in $T\setminus\{v\}$ without an edge to $v$.
+
+\begin{lemma}[A sparse set of directions]\label[lemma]{le:dirs}
+One can choose $Kd+1$ slopes $\cL$ so that any set of points
+with all its secants of slopes in $\cL$ either has at most
+four points or lies on a line with at most one exception.
+\end{lemma}
+\begin{proof}
+Choose the slopes so that no nonzero polynomial over $\F_2$
+of total degree at most three in at most six variables vanishes
+on a tuple of distinct chosen slopes. Independent uniform
+samples work with probability $1-o(1)$. A given nonzero
+polynomial of degree $j$ vanishes with probability at most $j/q$
+by induction on variables, using the leading coefficient
+in the last variable and the univariate root bound.
+There are constantly many polynomials per tuple and
+$O((Kd+1)^6)=o(q)$ tuples. This also excludes repeats.
+
+In any four points with no three collinear, opposite edges must
+be parallel. Indeed each direction occurs at most twice and
+only opposite edges can have equal direction. If some edge
+$CD$ has a direction occurring once, translate and scale
+to put the other two points at $(0,0),(1,x)$. Let the slopes
+from these two points to $C$ be $y,z$ and to $D$ be $u,v$.
+For $w$ the slope of $CD$, equating intercepts gives
+\[
+ (y-w)(x-z)(u-v)=(u-w)(x-v)(y-z).
+\]
+This relation is nonzero as a polynomial in the distinct
+slopes. The coefficient of the variable $w$, after evaluating
+the other slopes, is nonzero since the first coordinates
+$(x-z)/(y-z)$ and $(x-v)/(u-v)$ are distinct.
+This contradicts the choice. Thus the four points form
+a parallelogram. With no three collinear there can be at
+most four points, since three determine the fourth by
+the two required parallel lines.
+
+If three points lie on a line and two lie outside, take two
+of the three off the line joining the outsiders. The resulting
+four points force the two lines to be parallel. Now either
+of the remaining two points on the first line, together with
+its first point and the two outsiders, would complete the same
+parallelogram. This is impossible.
+\end{proof}
+
+\begin{lemma}[Terminal supports]\label[lemma]{le:two}
+For an edgeless $T$ one has $a_T\le\max(12,d)$.
+\end{lemma}
+\begin{proof}
+For at most four distinct settings the entire off-diagonal
+part has rank at most $2\binom42$. Indeed any two settings
+have only one possible pair of sign positions. Otherwise
+use \cref{le:dirs}. On the line itself the restriction is
+nonsingular. Only the common sign can contribute to cross
+blocks. In a kernel equation each $J_i$ receives at most
+a multiple of one coordinate functional $e_i$. Its solution
+has zero $e_i$ coordinate since $e_i^TJ_i^{-1}e_i=0$.
+
+For one exceptional setting, eliminate the invertible line
+restriction. If the line has column $*$, it is block diagonal.
+Each block on that line couples to the exception in at most
+one coordinate, so each correction is zero by the same
+alternating identity. Otherwise let $j$ be the target index
+of the line's late sign. All blocks on the line with index
+different from $j$ are isolated in the restriction to the
+line, and give zero correction as before. The remaining
+blocks couple only to the exceptional target of index $j$,
+and only in its $d$ late coordinates. Thus the correction to
+the nonsingular exceptional diagonal has rank at most $d$.
+\end{proof}
+
+\begin{lemma}[One random extension]\label[lemma]{le:extend}
+Start with $A=A_{T\setminus\{v\}}$, reveal the new column
+of blocks $C$, then the diagonal block $J_v$.
+For some nonnegative random variable $Z_v(T)$ and an absolute
+constant $c\ge1$,
+\begin{align}
+ a_T &\le \max\{a_{F_v(T)},a_{T\setminus\{v\}}-d\}
+         +Z_v(T),\label{eq:step}\\
+ \E[2^{tZ_v(T)}\mid A]&\le 2^{ct^2}
+                    \qquad(t\text{ a positive integer}).\label{eq:tail}
+\end{align}
+\end{lemma}
+\begin{proof}
+Put $a=\dim\ker A$. The subspace of $\ker A$ vanishing on the
+neighbours of $v$ has dimension $e\le a_{F_v(T)}$, by its own
+principal equations. On a complement in $\ker A$ the projection
+to those neighbours is injective. The $d$ late rows of $C^T$
+on this complement give a uniform $d$ by $a-e$ binary matrix
+conditional on $A$. Indeed the independent random rows on the
+projected coordinates restrict to independent uniform functionals.
+The remaining part adds a fixed translation. Let $Y$ be its
+rank deficiency from $\min(d,a-e)$. For $D=C^T|_{\ker A}$,
+\[
+ a-\rank D\le\max\{e,a-d\}+Y.
+\]
+Split off the nondegenerate part of $A$ by congruence and
+eliminate it. The remaining matrix has the form
+\[
+ \begin{pmatrix}0&D^T\\D&H+J_v\end{pmatrix}
+\]
+with $H$ fixed alternating given $A,C$. The last coordinate
+must lie in $\ker D^T$, and its image under $H+J_v$ must
+annihilate $\ker D^T$. Each such coordinate lifts with fibre
+dimension $a-\rank D$. Thus $a_T=a-\rank D+X$, where $X$ is
+the nullity of the restriction of $H+J_v$ to $\ker D^T$.
+
+There are at most $4\cdot2^{u(w-u)}$ subspaces of dimension
+$u$ in a binary $w$-space, by counting ordered bases and
+$\prod_{j\ge1}(1-2^{-j})>1/4$. For the latter bound keep
+the first two factors and bound the remaining product below
+by one minus the sum of their deficits. Testing $u$-spaces
+in the smaller dimension of the rectangular matrix, transposing
+if necessary, gives
+$\Pr(Y\ge u\mid A)\le4\cdot 2^{-u^2}$.
+Without the nonsingularity conditioning on $J_v$ the restriction
+would be uniform alternating by extension of a basis. A specified
+$u$-space lies in its radical with probability
+$2^{-uw+u(u+1)/2}$. Conditioning costs at most three since
+the nonsingularity probability in dimension $2b$ is
+$\prod_{i=1}^b(1-2^{1-2i})\ge1/3$. This product follows by
+exposing the first row and, when nonzero, eliminating a
+hyperbolic pair, leaving a uniform alternating form.
+Consequently
+$\Pr(X\ge u\mid A,C)\le12\cdot2^{-u(u-1)/2}$.
+Summing $2^{tu}$ times these bounds, completing the squares,
+gives \eqref{eq:tail} with $Z_v(T)=Y+X$, for example with
+$c=20$. First average $X$ given $A,C$, then $Y$ given $A$.
+This also proves \eqref{eq:step}.
+\end{proof}
+
+\begin{proof}[Proof of \cref{th:radical}]
+From each $T$ delete a non-isolated vertex while there is an
+edge. Use a fixed order to break ties. Include also a version
+for each affine line of slope in $\cL$ in which one always
+deletes a non-isolated vertex \emph{off} that line. Such a
+vertex exists while there is an edge since the targets on the
+line form an edgeless set.
+
+For one of these paths of length $h$, let $Z_1,\ldots,Z_h$ be
+the extension costs in deletion order. Reveal them in reverse
+order when rebuilding the matrix. Put
+\[
+ R=\max\left(\{0\}\cup
+   \left\{\sum_{j=1}^i Z_j-d(i-1):1\le i\le h\right\}\right).
+\]
+For $1\le t\le d/(2c)$ integer, repeated conditional expectation
+in \eqref{eq:tail} gives
+\begin{equation}\label{eq:walk}
+ \Pr(R>u)\le\sum_{i=1}^h2^{-tu+ict^2-dt(i-1)}
+ \le 2^{1-tu+ct^2}.
+\end{equation}
+No independence of the successive kernels is needed.
+Write $w=k\log(2M)$. Choose
+$t=\min(\lceil\sqrt w\rceil,\lfloor d/(2c)\rfloor)$,
+$u=ct+4w/t$. Then $u=O(\sqrt w+w/d)$ and the right side
+is at most $2^{1-4w}$. A union bound over at most $M^k$
+sets at each $k$ and at most $1+q^2\le 2M^2$ orders gives
+these bounds on every path simultaneously.
+
+Iterating \eqref{eq:step} bounds $a_T$ by $R$ plus the largest
+of the terminal nullity and the nullities on the non-neighbour
+restrictions along that path. Each time the latter term is
+used, record the setting of the deleted vertex, then start a
+new path on that restriction. The recorded settings are distinct
+and pairwise related. Indeed targets at a previously recorded
+setting are isolated in the new set and remain so under any
+restriction. Every other remaining setting is related to all
+recorded settings.
+
+After two settings have been recorded, use the order off their
+joining line on the next path. A third recorded setting is
+therefore noncollinear with the first two. After four records
+no edge can remain. To see this, either endpoint of such an
+edge would supply a fifth distinct point related to all four.
+By \cref{le:dirs} three of the four records lie on a line,
+and the fifth point lies on that same line. This line is unique
+since the four are noncollinear. Both endpoints would then be
+on that line, impossible. Thus at most four path costs, each
+$O(\sqrt w+w/d)$, and one terminal cost at most $\max(12,d)$
+by \cref{le:two} suffice.
+This proves \eqref{eq:radical}. Now
+$\sqrt k/(K+k)\le1/(2\sqrt K)$, which gives the asserted
+$\alpha$. Finally \cref{le:noise} and Markov's inequality
+give probability at least $1/2$ of the stated bound on $Z$,
+also for the random cross blocks by conditioning on them.
+The intersection has positive probability for large $b$.
+\end{proof}
+
+\section{A conditional bound at every length}\label{sec:joint}
+
+We return to the general flagged linear noise. The estimate below
+uses the actual reference dimension. It is useful even if the
+reference is correlated with every input.
+\begin{theorem}[Conditional collision estimate]\label{th:collision}
+Suppose on a single site that $a_T\le\alpha(K+|T|)$ for every
+support. Let $n\ge1$, $D=2^{bnK}$ and let $\rho$ be any state of
+$A$ of dimension at most $D$ and the $n$ inputs of $Q$. Write
+$R=\rho_A$, $\omega=(\id\otimes Q^{\otimes n})(\rho)$,
+$\sigma=R\otimes I/d_Q^n$. For $\tau>0$ with
+$s=r-\alpha/2-\tau\in[0,b/2]$, put
+\[
+ \eta=\alpha+\tau+\frac{M}{K}
+       \log\left(1+\frac{2^{-s}}{2^\tau-1}\right).
+\]
+Then
+\begin{equation}\label{eq:conditional}
+ n\log d_Q-S(Q_{\rm out}^n|A)_\omega
+ =D(\omega\Vert\sigma)
+ \le\log X\le nK(m+\eta),\quad
+ X=\tr(\omega\sigma^{-1/2}\omega\sigma^{-1/2}).
+\end{equation}
+\end{theorem}
+\begin{proof}
+All inverses are on supports. The support of $\omega$ lies
+in that of $\sigma$ since $\omega_A=R$. For the first inequality
+take eigenvalues $p_i,q_j$ of $\omega,\sigma$ and set
+$u_{ij}=|\langle i_\omega|j_\sigma\rangle|^2$. On rows with
+$p_i>0$ put $h_i=\sum_{j:q_j>0}u_{ij}/\sqrt{q_j}$.
+The sum of the corresponding $u_{ij}$ on each such row is one.
+Jensen's inequality, first within rows and then between rows,
+gives
+\begin{align*}
+ D(\omega\Vert\sigma)
+ &=\sum_{i:p_i>0}p_i\left[\log p_i+
+       2\sum_{j:q_j>0}u_{ij}\log(1/\sqrt{q_j})\right]\\
+ &\le\sum_{i:p_i>0}p_i\log(p_i h_i^2)
+ \le\log\sum_{i:p_i>0}p_i^2 h_i^2\le\log X .
+\end{align*}
+The last sum keeps only the diagonal of
+$\sum_{i,i'}p_i p_{i'}|\langle i_\omega|\sigma^{-1/2}
+ |i'_\omega\rangle|^2$. This is the sandwiched collision
+comparison.
+
+Put $d=2^{nN}$,
+$\Pi=\supp R$ (the support projection) and
+\[
+ \gamma=(R^{-1/2}\otimes I)\rho(R^{-1/2}\otimes I),\quad
+ C_v=\tr_{\rm in}[(I\otimes W_v)\gamma],\quad
+ F_v=R^{1/2}C_vR^{1/2},
+\]
+where $W_v$ are Hermitian representatives of the conjugate
+input Paulis of $Q^{\otimes n}$. Testing on vectors gives
+$-\Pi\le C_v\le\Pi$ since $\tr_{\rm in}\gamma=\Pi$.
+For $T$ among the $nM$ target blocks interpret $U_T$ as a
+direct sum across sites, and put
+\[
+ B_T=\sum_{v\in U_T} C_v\otimes W_v,\qquad
+ f_T=2^{b|T|+a_T/2},\qquad a_T=\sum_{j=1}^n a_{T_j}.
+\]
+Twirling $\gamma$ by the annihilator gives $B_T/d$, so $B_T$
+is positive. Write $\mu_v$ for the average squared multiplier.
+Parseval in each flag with the weight $R^{-1/2}$ on
+\emph{both} sides gives
+\begin{align}
+ X&=\sum_v\mu_v\tr(F_v R^{-1/2}F_v R^{-1/2})
+   =\sum_v\mu_v\tr(F_v C_v)\notag\\
+ &\le\sum_{k=0}^{nM}2^{-(b+r)k}
+       \norm{\sum_{|T|=k} B_T}_{\op}.\label{eq:major}
+\end{align}
+Indeed the input expansion is $d^{-1}\sum_v F_v\otimes W_v$,
+and the flag weights reduce to a single average. In a
+branch of probability $p$ the two output matrices contribute
+$p^2$ and the two inverse square roots contribute $p^{-1}$.
+The identity $R^{-1/2}F_v R^{-1/2}=C_v$ holds on the whole
+space since $\Pi C_v\Pi=C_v$. Each scalar term is nonnegative,
+being the squared Hilbert--Schmidt norm of
+$R^{-1/4}F_v R^{-1/4}$. Enlarge exact
+supports using \cref{le:noise} and use
+$\sum_{v\in U_T}\tr(F_v C_v)=\tr(\rho B_T)$.
+
+\paragraph{One common factor for an overlap.}
+For $|T|=|S|=k$, put $u=|T\setminus S|$. On $A$ and
+the enlarged Pauli factor of dimension $f_T$ in
+\cref{le:noise}, $B_T$ has trace $f_T\tr\Pi$. It acts
+as the identity on the spectator in the sense of tensoring
+with that identity. Thus $\norm{B_T}_{\op}\le D f_T$.
+For an overlap work instead on the \emph{one} enlarged
+factor for $T\cup S$, omitting its spectator. There
+\begin{align*}
+ G_{TS}^2:=\norm{\sqrt{B_T}\sqrt{B_S}}_{\op}^2
+ &\le\tr_{A,\mathrm{factor}}(B_TB_S)\\
+ &= f_{T\cup S}\sum_{v\in U_{T\cap S}}\tr C_v^2
+ \le D f_{T\cup S}\,2^{2b(k-u)} .
+\end{align*}
+The first step bounds the operator norm by the
+Hilbert--Schmidt norm. The second uses orthogonality and
+the last uses the contractions. Taking the trace with
+the full spectator would lose the estimate.
+
+Set $a=nK$ for the remainder of the proof. The two bounds
+and $a_T\le\alpha(a+|T|)$ give
+\begin{equation}\label{eq:entry}
+ G_{TS}\le D\,2^{bk+\alpha(a+k)/2}
+       \min\{1,2^{b(k-a-u)/2}\}.
+\end{equation}
+For the first term use submultiplicativity. In the second
+term the residual factor $2^{-\alpha(a+k-u)/4}$ is at most
+one. The norm of $\sum B_T$ equals the norm of the block
+Gram matrix with blocks $\sqrt{B_T}\sqrt{B_S}$, by taking
+the row of square roots. Apply the triangle inequality
+to each block row, then bound the norm of the symmetric
+nonnegative scalar matrix $G$ by its maximum row sum.
+
+\paragraph{Summing without a constant loss per use.}
+For $0\le s\le b/2$ the minimum in \eqref{eq:entry} is
+at most $2^{s(k-a-u)}$. A fixed row has
+$\binom ku\binom{nM-k}u$ entries of this kind, so
+\begin{align*}
+ X&\le 2^{a(b+\alpha/2-s)}
+ \sum_{k=0}^{nM}2^{-\tau k}\sum_{u=0}^k
+       \binom ku\binom{nM-k}u 2^{-su}\\
+ &\le\frac{2^{a(b+\alpha/2-s)}}{1-2^{-\tau}}
+    \left(1+\frac{2^{-s}}{2^\tau-1}\right)^{nM}.
+\end{align*}
+For the second line increase the second binomial coefficient
+to $\binom{nM}u$, extend the $k$ sum and use
+$\sum_{k\ge u}\binom ku z^k=z^u/(1-z)^{u+1}$.
+The factor $(1-2^{-\tau})^{-1}$ disappears even at a fixed
+$n$. Apply this inequality at length $jn$ to $\rho^{\otimes j}$.
+Its dimension bound is $D^j$ and its collision quantity is
+$X^j$. Take $j$th roots and let $j\to\infty$. Since
+$b+\alpha/2-s=m+\alpha+\tau$, this proves \eqref{eq:conditional}.
+\end{proof}
+
+\begin{proof}[Proof of \cref{th:main}]
+Use the simultaneous choice of \cref{th:radical} with
+\[
+ M=Kpq,\qquad r=\lceil\log M+\log\ell\rceil .
+\]
+For sufficiently large $b$ this gives $0<r<b$ and
+$\log M=2\ell+8\log\ell+O(1)$. We have
+$\eps_Q:=\log Z\le 2M2^{-r}\log e=O(1/\ell)$,
+$\eps_P=O(b\log p/p)=O(1/\ell)$.
+The separate estimates and \cref{le:ppt} apply.
+Set $\tau=1/\ell$. Then $0<s<b/2$ for all sufficiently
+large $b$, and $\eta=O(1/\ell)$ since
+$M2^{-s}=O(1/\ell)$ and $2^\tau-1\ge\tau\ln2$.
+
+On an arbitrary input apply the larger first channel at all
+sites, writing $A$ for its $nK$ retained targets and $B$ for the
+entire second output. Condition on the first settings. The
+second marginal is unchanged by these trace-preserving branches.
+By \cref{th:collision} and \cref{le:first}, after averaging the
+settings,
+\[
+ \Delta_{\bP\otimes Q}(n,\rho)
+ \le nK(\eps_P+m+\eta).
+\]
+For each string of settings let $S$ select one target per site
+as in $P$. At fixed $B$ the same chain-rule argument used at
+the end of \cref{le:first} gives
+$\E_S S(A_S|B)\ge S(A|B)/K$. Negative conditional entropies
+cause no difficulty since every inclusion probability is exactly
+$1/K$. Adding the full uniform flags gives
+\begin{equation}\label{eq:transfer}
+ \Delta_{P\otimes Q}(n,\rho)
+ \le (1-1/K)\Delta_Q(n,\rho_Q)
+        +K^{-1}\Delta_{\bP\otimes Q}(n,\rho),
+\end{equation}
+where $\rho_Q$ denotes the second input marginal. This proves
+the upper bounds. Repeat \cref{pr:Bell} for the lower bound.
+The dimensions follow from $N=4bM$, $\log d_P=b+\log M$,
+$\log d_Q=N+M(b+r)$ and the input times output bound
+on the Kraus rank.
+\end{proof}
+
+\subsection{Correction to the earlier joint bounds}\label{sec:correction}
+
+In \cite{GrayEtz}, the conditional collision calculations of
+\path{bell-converse.tex}, \path{vanishing-audit.tex} and
+\path{Perfect-Communication.tex} use
+$\tr(\omega^2\sigma^{-1})$. While its logarithm also dominates
+relative entropy, the claimed coefficient identity for it
+fails when $F_v$ and $R$ do not commute. Take the pure state
+$(3\ket{00}+4\ket{11})/5$ and the Pauli flip $W_v$.
+Then $R=\operatorname{diag}(9,16)/25$, $C_v=W_v$,
+$F_v=12W_v/25$. In particular
+\[
+ \tr(F_v^2R^{-1})=1,\qquad \tr(F_v C_v)=24/25.
+\]
+In those calculations use $X$ in \eqref{eq:conditional}
+throughout. Its expansion in \eqref{eq:major} gives exactly
+the scalar coefficients required in the later support estimates.
+They are also at most one since
+$\tr(R^{1/2}C_v R^{1/2}C_v)\le\tr(R C_v^2)\le1$
+by Hilbert--Schmidt Cauchy--Schwarz. The conditional argument
+works for any real Pauli multipliers, including the unflagged
+law. The support counts, Gram estimates and entropy conclusions
+therefore apply without changing their parameters. No estimate
+of the original unsandwiched moment by the same majorant is
+asserted. The separate-capacity estimates and exact decoding
+do not involve this substitution.
+
+
+\subsection{Why the larger selector matters}\label{sec:barrier}
+
+An upper bound $m+o(1)$ per use for an arbitrary reference
+of $bn$ qubits would be too strong for some earlier choices, even with
+small $Z$. Suppose $|T|=k$ and $a_T=2e>0$. Put $c=bk-e$,
+so $c\ge b$ by nonsingularity on any one block. In $n=c$
+uses there exists a reference of at most $bn$ qubits for which
+\begin{equation}\label{eq:barrier}
+ n^{-1}\big[n\log d_Q-S(Q_{\rm out}^n|A)\big]
+ \ge m\,bk/(bk-e).
+\end{equation}
+Indeed use $b$ active sites. At each one choose a symplectic
+basis of the conjugate Pauli space adapted to $U_T$.
+Make its $c$ nondegenerate qubits maximally entangled with
+$c$ reference qubits, and set all $2e$ independent commuting
+radical generators to $+1$. The reference uses $bc$ qubits
+in total. Each active site has a commuting group of stabilizers
+projecting bijectively to $U_T$ on the input. On the entangled
+qubits these are the Bell stabilizers. At any fixed field flags
+the Paulis left invariant in $U_T$ form a subspace of dimension
+$mk$ since the error law on each block is uniform on an
+$l$-dimensional graph. Their lifted stabilizers survive.
+Thus the joint entropy at that site falls short of the maximum
+by at least $mk$, by the dimension of the common eigenspace.
+The reference stays uniform. Use independent maximally mixed
+inputs elsewhere. This proves \eqref{eq:barrier}.
+
+In the earlier affine plane \cite{GrayEtz}, use three lines
+forming a triangle with all three intersections in distinct
+measured columns. At each line the two incident coordinates
+$e_1,e_2$ have $e_1^TJ_i^{-1}e_2=1$ with probability greater
+than $1/2$ for an independent uniform form. If this holds at
+all three vertices, the kernel equations pass each incoming
+coordinate to the other incident edge. The two directed
+cycles give two free bits, and the other coordinates are
+determined. Thus $k=3$, $e=1$. Such triangles exist by
+choosing three noncollinear points in the three columns and
+taking their joining lines. Vertical translations give $q$
+triangles disjoint as sets of lines, since the three slopes
+are distinct. With probability tending to one at least one
+triangle works. This event can coexist with the $Z$ bound by
+\cref{le:noise}. For $r=o(b)$ the excess in \eqref{eq:barrier}
+then tends to $1/3$ bit. This is an obstruction to replacing
+the first output by an arbitrary reference of the same total
+size. It leaves open the actual joint excess for that pair.
+
+\section{How large must the alphabet be?}\label{sec:alpha}
+
+The message count, dimension of a quantum system, number of
+branches, and alphabet of an independent sender in an interference
+channel measure different resources. We first settle the exact
+count for a modification of the channels.
+
+\begin{proposition}[A prescribed perfect alphabet]\label[proposition]{pr:letter}
+Let $P,Q$ have a one-use joint code of $D$ messages and $C_0(Q)=0$.
+For any $1\le L\le D$ and $0<p<1$, there is a channel $P'$ with
+\[
+ C(P')\le(1-p)C(P)+p\log L,\qquad
+ M_0((P'\otimes Q)^{\otimes n})=L^n\quad(n\ge1).
+\]
+If also $C_0(P)=0$ there are $P',Q'$ satisfying the corresponding
+individual bounds, both with $C_0=0$, and
+\begin{equation}\label{eq:rectangle}
+ M_0((P')^{\otimes a}\otimes(Q')^{\otimes c})=L^{\min(a,c)}
+                    \qquad(a,c\ge0).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Extend each switched input by a register of dimension $L$.
+With probability $1-p$ discard it and use the original channel.
+Otherwise discard the original input and measure the extra register
+in its fixed basis, returning the letter. Report the independent
+choice. In a fixed pattern of $j$ letters on $n$ uses the letters
+contribute at most $j\log L$ to Holevo information. Conditioned
+on the letters, the remaining outputs arise from ensembles on
+the other $n-j$ inputs. Their contribution is at most
+$(n-j)C(P)$. Average over the choices. An all-original branch
+preserves any individual zero-error obstruction.
+
+Use one of $L$ original messages and write its index on each
+extra register. On a matched use any observed letter suffices.
+For the converse fix all first switches to letters and all second
+uses to the original channel. At most one message can give a
+specified letter string with positive probability. Otherwise
+the two conditional states on the remaining inputs would send a
+perfect pair through $Q^{\otimes c}$. This applies to arbitrary
+entangled inputs and gives the upper bound $L^a$. When both sides
+are switched interchange the roles to obtain $L^c$ as well.
+The lower bound pairs $\min(a,c)$ uses and ignores the rest.
+\end{proof}
+
+For \cref{th:main} take $L=2^m$ and $p=b^{-10}$. Ignore both
+outputs of each switched pair first, apply \eqref{eq:joint} to the
+remaining marginal, then add at most $2j\log(Ld_Q)$ for $j$
+switched pairs by the range of conditional entropy. Averaging
+with $\E j=np$ preserves the $O(1/\ell)$ excess. For these
+switched channels the exact zero-error capacity is $m$.
+For the original joint code \cref{th:main} bounds the excess
+in bits and does not rule out a single additional message.
+
+\paragraph{A size bound within the graph model.}
+For distinct targets with probabilities $p_1\ge\cdots\ge p_M$,
+suppose every cross pairing has rank at most $d$.
+Writing $k_i=\max(0,b-\lfloor(i-1)d/2\rfloor)$ one has
+\begin{equation}\label{eq:rank}
+ C(P)\ge\chi_1(P)\ge\sum_i p_i k_i\ge M^{-1}\sum_i k_i.
+\end{equation}
+Indeed require each successive graph to commute with generators
+already retained. At most $(i-1)d$ dimensions are lost. An
+alternating space of dimension $s$ has an isotropic subspace of
+dimension at least $\lceil s/2\rceil$, by taking its radical and
+one generator per hyperbolic pair. Retain $k_i$ generators.
+The whole list is independent by projection to the physical
+targets. Every assignment of signs has nonzero joint eigenspace
+by expansion of the spectral projections and tracelessness of
+the nonidentity products. Encode uniform independent signs.
+Branch $i$ reads its $k_i$ signs. The last bound follows by
+rearrangement. This argument from \cite{GrayEtz} gives
+$b(b+1)/M$ for $d=1$, $M\ge2b$. Bounded rank forces
+$M/b^2\to\infty$ for vanishing capacity, hence $\omega(b^3)$
+qubits of targets. The free pairings in \cref{sec:selector}
+need not have bounded rank.
+
+\section{Prescribing the ordinary rate as well}\label{sec:rates}
+
+\subsection{Keeping a random group of checks}\label{sec:thin}
+
+A Pauli twirl here means an average over a subgroup of
+displacements. All such twirls commute as maps since phases
+cancel, even if the displacements do not commute. We use a
+sampling inequality that does not require a tensor product
+decomposition into groups of checks.
+
+\begin{lemma}[Sampling commuting expectations]\label[lemma]{le:thin}
+Let $E_i$ be commuting twirls on a finite-dimensional system,
+possibly with an untouched reference. For $S\subseteq I$, a
+finite index set, put $E_S^{\rm keep}=\prod_{i\notin S}E_i$
+and $H(S)=S_{\rm vN}(E_S^{\rm keep}\omega)$. If a random
+subset $J$ includes each index with probability $\lambda$, then
+\[
+ H(\varnothing)-\E H(J)\le
+       \lambda[H(\varnothing)-H(I)] .
+\]
+\end{lemma}
+\begin{proof}
+Write $\omega_S=E_S^{\rm keep}\omega$. For $i\notin T$ and
+$S\subseteq T$ we have
+\[
+ H(S)-H(S\cup\{i\})=D(\omega_{S\cup\{i\}}\Vert\omega_S)
+ \le D(\omega_{T\cup\{i\}}\Vert\omega_T)=H(T)-H(T\cup\{i\}).
+\]
+The identities follow since the logarithm of the average is
+fixed under the averaging conjugations and the average includes
+the identity. The inequality applies $E_{S\cup\{i\}}^{\rm keep}$
+to the two states. Expand the drops for $J$ in a fixed order,
+bound each by the drop with all preceding indices kept and
+average.
+\end{proof}
+
+Take one or several pairs from \cref{sec:graph} with linear
+noise, allowing prime alphabets as detailed below. Partition
+the check positions of each target into $g$ equal groups.
+Suppose the number of possible words in a single group, across
+the pairs, is $D$. Before any thinning the Bell code transmits
+$g\log D$ bits. Denote the product of the first channels by $P$
+and of their partners by $Q$. Assume separate all-length deficit
+bounds of $n\eps_P,n\eps_Q$ for these two channels. Let $B_*$
+be the sum of the target log dimensions returned at one use
+of $P$. For all entangled inputs,
+\begin{equation}\label{eq:coarse}
+ \Delta_{P\otimes Q}(n,\rho)\le n(B_*+\eps_Q).
+\end{equation}
+Indeed at fixed flags of $P$ the joint output entropy is at
+least the minimum output entropy of $Q^{\otimes n}$ by the
+pure-state refinement in \cref{pr:dim}. The first flags are
+uniform.
+
+Make a channel $Q_{\rm thin}$ by keeping one uniform group
+at every use, with the same index across targets and pairs.
+Report the index and apply independent uniform dual
+displacements to the other check positions, using the conjugate
+representation. Repeating a single group word in all groups
+sends $D$ messages perfectly with $P$. More generally, for an
+arbitrary string of group words the indicated word is recovered.
+At fixed multiplier flags, erasing \emph{all} the groups is the
+completely depolarizing channel on the physical second outputs.
+The prefixes and control were already uniform and the new
+shifts now make every suffix independently uniform.
+These statements are identities with arbitrary side systems.
+Apply \cref{le:thin} to the pairs (use, group) and restore the
+uniform flags. This gives
+\begin{equation}\label{eq:thin}
+ \Delta_{P\otimes Q_{\rm thin}}(n,\rho)\le
+ (1-1/g)\Delta_P(n,\rho_P)+g^{-1}\Delta_{P\otimes Q}(n,\rho).
+\end{equation}
+For an independent flagged choice between $Q_{\rm thin}$ and
+$Q$ with probability $t$ of the latter, use expected conditional
+deficits, excluding the choice flag. The inclusion probability
+is then $\lambda=(1-t)/g+t$. Thus the all-length Holevo upper
+bound per use is
+\begin{equation}\label{eq:tuning}
+ \eps_P+\lambda(B_*+\eps_Q).
+\end{equation}
+Independent uniform group words in the Bell code give one-use
+mutual information at least $\lambda g\log D$. A code for a
+single word repeated over all groups works with certainty for
+every $t$.
+
+\subsection{Mixed prime alphabets with short seeds}\label{sec:prime}
+
+Here we supply the pairs for \eqref{eq:tuning}. All dimension
+counts are in binary logarithms even when registers have prime
+dimension. Let $g$ be a sufficiently large integer and
+$D=\prod_p p^{k_p}\ge2$, over the distinct prime divisors.
+Assume $\log D\le g^{1/4}$ and $p\le g^{1/4}$ for every such $p$.
+Set
+\[
+ r=\lceil38\log g\rceil,\quad b_p=g k_p+r,\quad
+ s=\lceil16\log g\rceil,\quad B=g^{11},\quad G=g^2,\quad
+ M=G\,2^{2s}.
+\]
+For each $p$ use a control of $B$ $p$-dimensional registers,
+$G$ mutually unbiased bases, and a binary seed of length $2s$.
+Each (basis, seed) has one target of $b_p$ $p$-dimensional
+registers. We show that
+\begin{equation}\label{eq:prime}
+ \eps_P+\eps_Q=O(g^{-1/2}),\qquad
+ B_*=\sum_p b_p\log p=g\log D+r\sum_p\log p .
+\end{equation}
+All qubit counts are polynomial in $g$.
+
+\paragraph{Weyl conventions.}
+Use shift and phase modulo $p$ in place of the binary Paulis,
+and $\exp(2\pi i\,\cdot/p)$ in place of signs. Their commutator
+is the standard alternating pairing, up to the choice of which
+operator is first. Choose dual coordinates so that the
+conjugation character has exponent $v^Tz$. Conjugating the
+second half of the Bell vector now gives the label $a+z-y$.
+The selected pair is $(-u,w-\pi(hu))$, so the same linear
+subtraction recovers $w$. The restoration proof in
+\cref{sec:graph} uses only character orthogonality. The
+control bases in \cref{sec:smooth} are obtained over
+$\F_{p^B}$ with form $\lambda(xy'-yx')$. Choose generators
+of order $p$ and use their eigenvalue exponents as the outcome
+digits. The resulting spectral projections have the same
+rank and overlaps by the same trace calculation.
+
+\paragraph{The second capacity.}
+Use the field of size $p^{b_p+r}$ and a linear surjection to
+$gk_p$ digits. For a nontrivial suffix functional the multiplier
+at fixed flag is again zero or one, and its mean is
+$p^{-b_p-r}$. Replace the powers of two in \cref{le:noise}
+by powers of $p$. The conditional expected growth of the kernel
+size is at most
+\[
+ 1+(p^{2b_p}-1)/(p^{2b_p-1}-1)\le p+2\le p^2 .
+\]
+The change-of-basis argument acts transitively on nonzero
+functionals vanishing on a fixed nonzero vector in every
+characteristic. Consequently we can take
+$Z_p\le(1+p^{1-r})^M$. The proof of \eqref{eq:pur} multiplies
+these bounds across primes as well as across sites, allowing
+entangled inputs throughout. As $M=O(g^{34})$, the sum
+$\eps_Q=\sum_p\log Z_p$ is $O(g^{-15/4})$.
+The code and the thinning use no assumption on $C_0(Q)$ here.
+
+\paragraph{A source-linear extractor.}
+We specify the changes to the proof in
+\cref{sec:smooth,sec:extract,sec:mubchain}. For each of $2b_p$
+output digits choose a set of $s$ of the $2s$ seed positions.
+Choose them successively so that the sum of the table lengths
+in earlier positions is at most $2b_p(3/2)^s$ digits. In fact
+for a fixed earlier set $U$ and a uniform new set $V$,
+\[
+ \E 2^{|U\cap V|}=\sum_{T\subseteq U}\Pr(T\subseteq V)
+      \le\sum_{T\subseteq U}2^{-|T|}=(3/2)^s .
+\]
+The bound on table length is $o(B)$ since
+$5/4+16\log(3/2)<11$.
+
+For each of the $2^s$ binary sub-seeds $z$ choose independently
+a uniform linear functional $f_z$ on $\F_p^B$. There is a
+choice for which every nonzero word $x$ satisfies
+\[
+ \left|\E_z\exp(2\pi i f_z(x)/p)\right|\le g^{-2}.
+\]
+Indeed the real and imaginary parts are independent across draws,
+each centered and in $[-1,1]$. For a centered variable in that
+interval the exponential moment is at most $\cosh u\le e^{u^2/2}$
+by the chord bound. The union probability is at most
+$4p^B\exp[-2^s g^{-4}/4]=o(1)$. Reuse one successful table
+at every digit. The estimate includes every multiple of a
+nonzero difference.
+
+In \cref{sec:smooth} take $K_0=p^{\lfloor B/4\rfloor}$, so
+$q_0\le g^{-2}+p^{-B/4}$. After appending the earlier tables
+we may take $a=p^{-B/8}$. For a nontrivial character $\chi$
+of a digit, the mean squared Hilbert--Schmidt norm of
+$\sum_x\chi(f_z(x))Y_x$ is at most
+$(\sqrt a+g^{-2})\theta$ by \eqref{eq:bit}, now using conjugate
+characters in the square. Character orthogonality gives the
+sum of the squares of the $p$ output blocks as $1/p$ times
+the sum over all characters. Thus the one-digit good deficit,
+including the mass, is at most
+\[
+ \log[(1+\sqrt a)(1+(p-1)(\sqrt a+g^{-2}))].
+\]
+The smoothing argument uses the word length $2b_p\log p$
+in bits for the bad term. This yields a per-site bound
+$O(b_p p g^{-2}+b_p(\log p)g^{-2}+g^{-2}\log g)$.
+
+Finally order all sites of all primes in a single chain.
+Their number of bases is the same $G$. Inject the pivot basis
+index into the other sites' $2s$ binary seed positions and
+use independent uniform offsets as in \cref{sec:mubchain}.
+This gives disjoint memories also across different primes.
+Since $\sum_p b_p=O(g^{5/4})$ and $\max p\le g^{1/4}$,
+summing proves \eqref{eq:prime}. All state estimates hold
+at every block length. The parameters are polynomial
+since $M=O(g^{34})$, $B=g^{11}$ and $b_p=O(g^{5/4})$.
+
+
+\subsection{Forcing both individual zero-error capacities to vanish}\label{sec:guard}
+
+We give the reduction with a quantitative error budget. It
+modifies the four-cell argument of \cite{GrayEtz} so that even
+the \emph{joint} ordinary bound is preserved.
+
+\begin{lemma}\label[lemma]{le:guard}
+Suppose a pair $P,Q$ sends $L$ messages perfectly. Let $H$
+bound the sum of the log output dimensions, including flags.
+For any $0<\theta<1$ there is a pair satisfying
+\eqref{eq:rectmain} such that each separate capacity and the
+joint capacity increase by at most $\theta$, and joint one-use
+Holevo information decreases by at most $\theta$.
+The same controls apply to per-use upper bounds valid at all
+lengths. The extra qubit counts are polynomial in
+$H+\log L+1/\theta$. Independent variations of the original
+channel by flagged mixing can be retained with one common
+choice of all auxiliary channels and probabilities.
+\end{lemma}
+
+\begin{proof}
+Fix a small $\beta>0$ to be chosen as a constant multiple
+of $\theta$. Take a binary pair $F,G$ with an exact $L$-code,
+first entropy deficit per use at most $\beta$, and
+$\cS(G)$ containing a strongly transitive space $\mathcal D$.
+The simpler plane suffices. Use \cref{sec:geometry} with $K=1$,
+$p=q$, zero auxiliary signs and $q$ a power of two in
+$[b^2,2b^2)$, so $M=q^2$. Set $r=\lceil6\log b\rceil$ and
+choose the forms by \cref{le:noise}. Now $\eps_F=O(\log b/b)$
+and $Z<2$, so use $\mathcal D=\mathcal D_*$ from \cref{le:ppt}.
+Taking $b$ a sufficiently large constant times
+$(1+\log L+1/\beta)^2$ suffices. Zero auxiliary signs mean that
+the extra tests are omitted. The first
+entropy argument used only their commutation.
+
+For an integer $J\ge1$ let $F[J]$ choose one of $J$ input
+registers uniformly, return its $F$ output and report the
+choice. With $G^{\otimes J}$ it sends $L$ messages by repeating
+the same code and decoding on the selected copy. Let $A,B$
+be the fixed-size auxiliary pair constructed below, and put
+$w=\lceil\log L\rceil$. The first channel chooses one row,
+using the first members of its two cells. The second chooses
+one column, using the second members. Every cell has its own
+inputs, and unused inputs are discarded. The independent choices
+are reported, each with probability $\gamma>0$ of the second
+option.
+\[
+\begin{array}{c|cc}
+ &\text{ordinary}&\text{rare}\\ \hline
+ \text{ordinary}&(P,Q)&(F[J],G^{\otimes J})\\
+ \text{rare}&(G^{\otimes J},F[J])&(A^{\otimes w},B^{\otimes w})
+\end{array}
+\]
+Write the message in every cell. The receiver always has one
+complete cell. The corner sends a bit per copy. The rare
+individual rows and columns have no perfect pair at any length,
+as proved below. Thus neither individual channel has one.
+
+At $n$ ordinary joint sites the output consists of the original
+joint output $R$ and \emph{two} sampled $F$ outputs per site.
+Neither $G^{\otimes J}$ is present. Let $Y$ be all $2nJ$
+potential $F$ outputs and $Y_S$ the sampled ones, without
+the choice indices. By the chain rule as in \eqref{eq:transfer},
+\[
+ \E_S S(Y_S|R)\ge J^{-1}S(Y|R)
+ \ge 2n(\log d_F-\beta)-2nH/J .
+\]
+Here $I(Y:R)\le2\log\dim R$. Subtract this lower bound for
+each message from the dimensional upper bound on conditional
+entropy of the average. The joint Holevo increment over the
+original output is at most $2n(\beta+H/J)$. This holds also
+for each individual channel with just one group sampled.
+The index flags do not carry information. Choose
+$J=\lceil H/\beta\rceil+1$.
+
+Let $H'$ bound the new joint log dimension. For any flag
+pattern with $j$ sites having a rare choice, first keep only
+the ordinary sites. Their outputs arise on the input marginal,
+with the preceding bounds. The discarded sites increase
+Holevo information by at most $2jH'$ by the conditional
+entropy range. Average with $\E j\le2n\gamma$. The ordinary
+one-use joint information is available with probability
+at least $1-2\gamma$ by ignoring all auxiliary registers.
+These estimates use no independence of the input across
+uses or cells.
+
+Finally apply \cref{pr:letter} to both channels. This second
+operation, with probability $\gamma$ on each side, gives the
+exact count \eqref{eq:rectmain}. The same deletion estimate,
+now with log dimension $H''$ including letter registers,
+bounds its additional cost by $4n\gamma H''$. The original
+one-use information remains available with probability at
+least $1-4\gamma$. Taking $\beta=\theta/16$ and
+$\gamma=\theta/[32(1+H+H'+H'')]$ proves the claims. The
+dimensions are independent of these positive probabilities.
+
+\paragraph{A common auxiliary pair for every power.}
+Let $Z_{\rm s}=\operatorname{diag}(1,-1,1,-1)$ in
+dimension four. In each of the even and odd spaces of Hermitian
+matrices under conjugation by $Z_{\rm s}$ take a uniform real
+subspace of dimension four. In the even part require it to
+contain $I$ and to be orthogonal to $Z_{\rm s}$, and otherwise
+choose independently. Use the trace inner product and let
+$S$ be the complex span. Take
+\[
+ \cS(A)=S,\qquad \cS(B)=\overline{S^\perp Z_{\rm s}} .
+\]
+The latter has the same distribution. Both parity spaces have
+real dimension eight, and orthogonal complementation
+in the even part interchanges the conditions on $I,Z_{\rm s}$.
+Right multiplication by $Z_{\rm s}$ interchanges them back.
+In the odd Hermitian part multiply on the right by $iZ_{\rm s}$.
+These operations and conjugation are isometries. To realize
+either space take a spanning list of $l$ Hermitian contractions
+$H_j$ and Kraus operators the square roots of
+$(I\pm H_j)/(2l)$ with distinct orthogonal output flags.
+The effects sum to $I$ and span exactly the prescribed space.
+The Bell vector and its $Z_{\rm s}$ translate are distinguished
+since $\tr(X Z_{\rm s}Y^T)=0$ for $X\in\cS(A)$ and $Y\in\cS(B)$.
+
+For each fixed power we require transitivity of
+$(\mathcal D^{\otimes J}\otimes S^{\otimes w})^{\otimes n}$
+and of the corresponding space for $\cS(B)$. Discarded
+registers add full matrix factors, which preserve transitivity
+by testing matrix units. It is enough to prove that each test
+on $S$ succeeds almost surely. Failure is algebraic in its
+spanning columns. For two independent complex projective
+variables, a row and a column, impose vanishing of all their
+bilinear pairings against the spanning matrices. Projecting
+out the projective factors is closed by projectivity. Restrict
+the resulting polynomial conditions to the real tuples of
+Hermitian generators, adjoining the identity separately.
+
+To see properness, one permitted space contains the whole
+curve $x(t)y(t)^\dagger$ for real $t$, with
+$x(t)=(1,t,t^2,t^3)^T$ and $y(t)$ in reverse order.
+The $(i,j)$ entry is $t^{3+i-j}$. Hence the span is
+exactly the Toeplitz space, with constant diagonals.
+It contains the identity and is orthogonal to $Z_{\rm s}$.
+Its even diagonals have offsets $0,\pm2$ and its odd ones
+$\pm1,\pm3$. The corresponding Hermitian dimensions are
+three and four. Extend the even part by one allowed direction. Contract each auxiliary factor
+against the curve in a different variable. The resulting
+two vector polynomials for any nonzero row and column each
+have a nonzero lexicographic leading coefficient from a
+single multi-index. If all pairings vanished, those leading
+coefficients would annihilate every element of
+$\mathcal D^{\otimes Jn}$, contradicting strong transitivity.
+Thus the exceptional conditions are proper. One can sample
+the spanning tuples by independent Gaussians in the allowed
+linear spaces, removing the fixed identity direction in the
+even part. The zero locus of a nonzero polynomial there has
+measure zero. Countably many powers and both marginal laws
+therefore admit a common choice. This proves the remaining
+claim about rare branches.
+\end{proof}
+
+
+\subsection{Choosing the rate}\label{sec:tune}
+
+\begin{proof}[Proof of \cref{th:rates}]
+Take $0<\theta<\delta/10$. In the strict case also require
+$5\theta<R-\log L$. Choose $D\ge L$ with
+$\log D<\log L+\theta$ and all its prime factors bounded by
+$5/\theta$. Indeed, take the largest $a\ge0$ such that
+$L/2^a\ge 2/\theta$, using $a=0$ if none exists. Round $L/2^a$
+up to an integer and multiply back by $2^a$. The relative
+increase is at most $\theta/2$ and the rounded integer is
+at most $4/\theta+1$.
+
+Take $g$ large enough for \cref{sec:prime} with
+$\eps_P+\eps_Q<\theta$, $g\log D>R+1$ and
+$(R+1)r/g<\theta$. Polynomial growth in $R+1/\theta$
+suffices. Use the mixture in \cref{sec:thin}. The second
+channel is a postprocessing of $Q$, so its capacity cannot
+increase. The first is unchanged. Apply \cref{le:guard} with
+budget $\theta$ to the $L$-subcode of the repeated words.
+This proves the individual bounds and \eqref{eq:rectmain}.
+For $v(t)=(1-t+tg)\log D$ the resulting joint channel $T(t)$
+satisfies
+\begin{equation}\label{eq:squeeze}
+ v(t)-\theta\le\chi_1(T(t))\le C(T(t))
+ \le (1+r/g)v(t)+2\theta .
+\end{equation}
+Here $\sum_p\log p\le\log D$ in \eqref{eq:prime}.
+At $t=0$ the upper bound is less than $\log L+4\theta$.
+The exact code gives the required lower bound at the endpoint.
+Use $\theta=\delta/12$ there for the polynomial size claim.
+
+In the strict case the joint capacity at $t=0$ is below $R$
+and at $t=1$ above $R$. It is continuous in $t$. Indeed sample
+the mixing flag even when the corresponding cell will be
+discarded and give it to the receiver. In that event it is
+independent and unused. Couple the two Bernoulli laws with
+mismatch probability $|t-t'|$, and compare a fixed ensemble
+at length $n$ conditional on the coupled strings. Outside the
+mismatches the output marginal agrees. Adding the omitted
+outputs changes mutual information by at most twice their log
+dimension. Thus normalized Holevo information, its maximum
+and its supremum over $n$ share a finite Lipschitz constant
+at fixed dimensions. At an intermediate $t$ with $C(T(t))=R$
+we have $v(t)\le R+\theta$ by \eqref{eq:squeeze}. Hence the
+one-use loss is at most $3\theta+(R+1)r/g<\delta$.
+\end{proof}
+
+\paragraph{A smaller size for growing dyadic alphabets.}
+Apply \cref{le:guard} directly to \cref{th:main} with
+$L=2^m$, $\theta=1/\ell$. In the auxiliary plane use target
+width $2b$ and $q$ of order $b\ell^2$, with
+$r=\lceil\log(q^2\ell)\rceil$. Increase the constant in $q$
+to achieve $\eps_F\le\theta/16$. Then $H=O(b^3\ell^8)$ and
+$J=O(b^3\ell^9)$. The auxiliary plane uses $O(b^3\ell^4)$
+qubits per system. Thus $O(b^6\ell^{13})$ qubits per system
+give \eqref{eq:rectmain}, individual ordinary capacities
+$O(1/\ell)$ and joint ordinary capacity $m+O(1/\ell)$.
+
+\section{Physical dimensions and exact activation}\label{sec:dims}
+
+\subsection{A lower bound from small ordinary capacity}\label{sec:ordinarymin}
+
+A binary message places no two-dimensional restriction on the
+apparatus. In fact every input and output must grow, even for
+the transmission of one bit. The next bound also quantifies
+the entanglement needed at the encoder.
+
+\begin{theorem}[Systems and code states]\label{th:physical}
+Let $P\otimes Q$ send $L\ge2$ messages perfectly in one use.
+Write $d^{\rm in}_P,d^{\rm out}_P,e_P$ for input, output and
+minimal environment dimensions, $h_P=\min(d^{\rm in}_P,d^{\rm out}_P)$,
+and put
+\[
+ \kappa_P=\max_{\rho,\sigma}\tfrac12\norm{P(\rho)-P(\sigma)}_1
+       \le\sqrt{2\ln(2)\,\chi_1(P)}
+\]
+and likewise for $Q$. Then
+\begin{align}
+ h_P&\ge L\,2^{-\chi_1(Q)},&
+ 2\log e_P&\ge\log d^{\rm in}_P-\chi_1(P),\label{eq:dh}\\
+ (1-1/L)(1-\kappa_Q)&\le h_P\kappa_P .\label{eq:contract}
+\end{align}
+The same statements hold with the channels interchanged.
+For any two pure codewords $x,y$ with Schmidt coefficients
+$\sqrt{\lambda_{xi}}$ and $\sqrt{\lambda_{yi}}$, put
+$u_x=(\sum_i\sqrt{\lambda_{xi}})^2$ and define $u_y$
+in the same way. Then
+\begin{equation}\label{eq:schmidt}
+ 1\le\kappa_P+\kappa_Q+2\kappa_P\kappa_Q(u_x+u_y).
+\end{equation}
+If both capacities are at most $\delta\to0$, both inputs
+have dimension $\Omega(1/\delta)$, both outputs and both
+environments have dimension $\Omega(1/\sqrt\delta)$, and
+all but at most one codeword have Schmidt rank
+$\Omega(1/\delta)$ in a pure code.
+\end{theorem}
+\begin{proof}
+The diameter estimate is Pinsker's inequality on the two
+equiprobable extremal outputs relative to their average.
+Use \cref{pr:dim} for the output bound and also after
+replacing $P$ by the noiseless input, by data processing.
+The maximally mixed input has output entropy at least
+$\log d^{\rm in}_P-\log e_P$ by subadditivity on a
+Stinespring isometry. Pure components have output entropy
+at most $\log e_P$, giving the second bound in \eqref{eq:dh}.
+
+For a fixed input state $\tau$, put $D_P=P-P(\tau)\tr$.
+For any joint state with a reference,
+\begin{equation}\label{eq:amp}
+ \tfrac12\norm{(D_P\otimes\id)(\rho)}_1\le h_P\kappa_P .
+\end{equation}
+First take pure input and a Schmidt expansion. In its basis
+$\norm{D_P(E_{ij})}_1\le2\kappa_P$, also off the diagonal by
+writing $E_{ij}$ as half the sum of two differences of pure
+states, with a phase on one difference. The triangle inequality
+gives $u_x\kappa_P\le d_P^{\rm in}\kappa_P$. Convexity extends
+this to mixtures.
+
+For the output bound put $d=d_P^{\rm out}$. Use an orthogonal
+basis of $d^2$ Hermitian unitaries. Explicitly, for $0\le a,b<d$
+take $\ket j\mapsto\exp(\pi i b(2j-a)/d)\ket{a-j\bmod d}$.
+These are involutions and the normalized trace inner products
+are Kronecker deltas by the geometric sum. Expand any Hermitian
+contraction on output and reference as $\sum_i U_i\otimes H_i$.
+Taking normalized partial trace of its square gives
+$\sum_i H_i^2\le I$. Each $\norm{D_P^*(U_i)}_{\op}\le2\kappa_P$
+by testing on states. Factoring the sum of tensor products as
+a block row times a block column gives
+\[
+ \norm{\sum_i D_P^*(U_i)\otimes H_i}_{\op}
+ \le \norm{\sum_i D_P^*(U_i)^2}_{\op}^{1/2}
+       \norm{\sum_i H_i^2}_{\op}^{1/2}\le2d\kappa_P.
+\]
+Duality proves \eqref{eq:amp}. Replace $P$ by the constant
+channel in the perfect code. Its success falls by at most
+$h_P\kappa_P$. The remaining $Q$ code with a fixed ancillary
+state succeeds with probability at most
+$1/L+(1-1/L)\kappa_Q$, by comparing every output to the
+first. This proves \eqref{eq:contract}.
+
+For one pure codeword now choose both replacers to use its
+own input marginals. The difference from the product of
+the two output marginals is $(D_P\otimes D_Q)(xx^\dagger)$.
+Its half trace norm is at most $2\kappa_P\kappa_Q u_x$
+by the same matrix-unit expansion. Use the triangle inequality
+between the two perfectly distinguishable outputs, passing
+through the products of their marginals. This gives
+\eqref{eq:schmidt}. Since $u_x$ is at most the Schmidt rank,
+the two smallest ranks already give the claimed consequences.
+Pure components of any mixed code suffice.
+\end{proof}
+
+\subsection{The threshold for zero-error activation alone}\label{sec:four}
+
+\begin{theorem}[Minimal inputs and environments]\label{th:four}
+If $M_0(P)=M_0(Q)=1$ and $M_0(P\otimes Q)\ge2$, each input
+dimension is at least four and each environment dimension
+at least three. Both minima are attained simultaneously
+even with $C_0(P)=C_0(Q)=0$. If either input has dimension at
+most three and $C_0(P)=C_0(Q)=0$, every mixed tensor power has
+perfect alphabet one.
+\end{theorem}
+
+Duan \cite{Duan} obtains the four-dimensional one-shot example.
+Shirokov and Shulman \cite[Corollary 2]{SS} attain the one-shot
+minima even with two copies of the same channel. Such a
+symmetric example necessarily has positive regularized zero-error
+capacity. The all-power construction of Cubitt, Chen and Harrow
+\cite[Theorems 1 and 26]{CCH} uses input dimension 16. We combine
+their algebraic method with the smaller Toeplitz specialization
+in \cref{le:guard}.
+
+\begin{proof}
+For a subspace of complex $s$ by $t$ matrices, transitivity
+means that for every nonzero row and column at least one
+matrix has nonzero pairing. Its dimension is at least $s+t-1$.
+Indeed the orthogonal complement avoids the projective variety
+of rank-one matrices, of dimension $s+t-2$. Use the projective
+dimension theorem. Equivalently a space containing no rank-one
+matrix has dimension at most $(s-1)(t-1)$.
+
+Take a pure perfect pair and represent the vectors by coefficient
+matrices $X,Y$ with Schmidt ranks $s,t$. Then
+\begin{equation}\label{eq:rectangle-dim}
+ X^\dagger\cS(P)Y\ \subseteq\ (\overline{\cS(Q)})^\perp.
+\end{equation}
+Indeed the pairing with a product $A\otimes B$ is
+$\tr(X^\dagger A Y B^T)$. Removing the null directions on
+both sides of the left space gives a transitive $s$ by $t$
+space, while the right side contains no rank-one matrix.
+Consequently
+\[
+ s+t-1\le(s-1)(t-1),\qquad (s-2)(t-2)\ge2 .
+\]
+Thus $s,t\ge3$ and at least one is at least four. Both input
+dimensions are at least four. Each transitive system on such
+an input has dimension at least seven and is spanned by at
+most the squared environment dimension many Kraus products.
+For a three-dimensional or smaller input the same obstruction
+applies when tensoring one copy of that channel with any
+transitive graph. Starting with an arbitrary power of the
+other channel gives the last assertion by induction.
+
+For attainment, use the two four-dimensional spaces in
+\cref{le:guard}, taking the extra $\mathcal D$ factor trivial.
+There is a common choice transitive at every power on each
+side and with an exact Bell bit. Both operator systems have
+dimension eight. To see directly the environment bound in
+\cite[Proposition 2]{SS}, any operator system of dimension $r$
+on $\C^d$ has a realization with $k=\lceil\sqrt r\rceil$ Kraus
+operators. Let $I,H_1,\ldots,H_{r-1}$ be a Hermitian basis
+and $G_j$ independent traceless Hermitian $k$ by $k$ matrices.
+For small positive $t$ take the positive definite block matrix
+\[
+ \mathcal K=I_{kd}/k+t\sum_{j=1}^{r-1}G_j\otimes H_j .
+\]
+Its blocks span the system and the sum of diagonal blocks is
+$I_d$. Factor $\mathcal K=(K_i^\dagger K_j)_{ij}$ using the
+$k$ block columns of its square root. These are Kraus operators
+to dimension $kd$. Here $k=3$, as required.
+\end{proof}
+
+For completeness, if $P$ has qubit input and $M_0(P)=1$,
+then $M_0(P\otimes Q)=M_0(Q)$ for \emph{every} partner.
+The transitive graph is full or the orthogonal complement of
+one traceless Hermitian matrix. Diagonalize that matrix. The
+graph contains the rank-one projections onto $(1,z)^T/\sqrt2$
+for every $|z|=1$. Choose $z$ so that this same slice of each
+pure message vector is nonzero. Every pair then separates
+through $Q$ by the graph test. The assertion iterates.
+
+\subsection{An unknown qubit with the smallest inputs}\label{sec:minqubit}
+
+An exact quantum code must preserve superpositions, including
+entanglement with a reference. We use the following version of
+the Knill--Laflamme criterion \cite{KL}. An orthonormal pair
+$x_0,x_1$ is correctable if and only if
+\begin{equation}\label{eq:kl}
+ \langle x_i,Mx_j\rangle=c_M\delta_{ij}
+       \qquad(M\in\cS(P)\otimes\cS(Q)).
+\end{equation}
+For sufficiency diagonalize the scalar matrix of inner products
+of the Kraus images. The nonzero new errors are multiples of
+isometries with mutually orthogonal ranges on the code. Read
+the range and invert that isometry. Conversely every composite
+Kraus operator after exact correction acts as a scalar multiple
+of the identity on the code, by purity on each vector and
+linearity. Summing inner products over the recovery operators
+gives \eqref{eq:kl}.
+
+\begin{theorem}[Extreme activation]\label{th:extreme}
+There exist channels of input dimensions four and five, each
+of environment dimension three, with $C_0(P)=C_0(Q)=0$
+whose product transmits an unknown qubit exactly in one use.
+The ordered pair of input dimensions, sorted increasingly,
+and both environment dimensions are componentwise minimal.
+Even the lower bounds require only that neither channel alone
+send a perfect classical bit in one use.
+\end{theorem}
+
+Cubitt and Smith \cite{CS} established the all-power phenomenon.
+Shirokov and Shulman \cite[Corollary 3]{SS} gave an eight by
+eight example with the individual one-shot condition. The
+qutrit examples of Shcherbakov \cite{Shch} require only the
+individual absence of a zero-error \emph{quantum} code.
+Here the individual prohibition concerns classical bits.
+
+\begin{proof}
+The lower bounds in \cref{th:four} apply. Suppose both
+input dimensions are four. In any orthonormal basis of the
+code at least one matrix has full rank by
+\eqref{eq:rectangle-dim} and the rank inequality following it.
+A generic unitary change of basis therefore gives two
+full-rank matrices, since the determinant on the pencil is a
+nonzero homogeneous polynomial. For this pair
+\eqref{eq:rectangle-dim} implies that $\cS(P)$ contains no
+rank-one matrix. But the pencil has a singular nonzero member
+over $\C$. Take it as the first vector $X$ and use its
+orthogonal partner $Y$ as the second. Their ranks must be
+three and four. The image $X^\dagger\cS(P)Y$ has dimension
+at most six. Since $\dim\cS(P)\ge7$, a nonzero member
+$A$ of $\cS(P)$ satisfies $X^\dagger A Y=0$. As $Y$ is
+invertible, $X^\dagger A=0$. Hence $A$ has range in
+$\ker X^\dagger$, of dimension one.
+This contradiction proves minimality.
+
+\paragraph{Encoding by two overlapping windows.}
+For $(n+1)$ by $(n+1)$ matrices indexed from zero, use
+\[
+ \mathcal L_n(A)=\sum_{i,j=0}^n (-1)^j A_{ij}x^iy^{n-j}.
+\]
+Let $U=(I_4\ 0)$ and $V=(0\ I_4)$ be $4$ by $5$. Put
+$u=1$, $v=x+y$, $w=xy$, $D=x-y$. For any $4$ by $4$
+matrix $A$, multiplication of $\mathcal L_3(A)$ by $-u,w,v$
+respectively gives the $\mathcal L_4$ images of
+\begin{equation}\label{eq:windows}
+ U^\dagger A V,\quad V^\dagger A U,\quad
+ U^\dagger A U-V^\dagger A V .
+\end{equation}
+Thus the three conditions in \eqref{eq:kl} are covered by
+one multiplication of polynomial spaces.
+
+Write $R_j$ for homogeneous forms of degree $j$ in $u,v,w$
+evaluated at the displayed values. The representation is
+unique since $x+y,xy$ are algebraically independent.
+The symmetric polynomials of bidegree at most $(n,n)$ form
+$R_n$ by dimension. The alternating ones form $D R_{n-1}$.
+The matrix adjoint corresponds to conjugating coefficients and
+sending $(u,v,w,D)$ to $(-w,v,-u,D)$. This follows by
+applying $(-xy)^n$ times the substitution
+$(x,y)\mapsto(-1/y,-1/x)$ to the coefficient conjugate.
+
+Take parameters $h,a\in R_1$, $f,b\in R_2$, $g\in R_3$,
+$z\in R_4$. Define
+\begin{align}
+ \mathcal L_3(S)&=D h R_1+(f+D a)R_1+\C(g+D b),\notag\\
+ W&=D h R_2+(f+D a)R_2+(g+D b)R_1+\C z ,
+ \label{eq:polypair}\\
+ T&=\{B:\tr(C B^T)=0\text{ whenever }\mathcal L_4(C)\in W\}.
+ \notag
+\end{align}
+Here $W$ has at most $6+6+3+1=16$ dimensions.
+With parameters fixed under the adjoint involution, both $S,T$
+are closed under adjoints. Whenever they contain positive
+definite matrices $H,K$, use operator systems
+$H^{-1/2}S H^{-1/2}$ and $K^{-1/2}T K^{-1/2}$.
+Equations \eqref{eq:windows} give \eqref{eq:kl} for the
+coefficient vectors of $U,V$ before normalization, with
+the same diagonal scalar on each. Apply
+$H^{1/2}\otimes K^{1/2}$ to those vectors. Testing $H,K$
+shows that the new vectors are orthogonal with equal positive
+norms. After division by that norm they give the quantum
+code for the normalized systems. Such congruences preserve
+transitivity of every power.
+
+\paragraph{A real open set.}
+Use the specialization
+\begin{equation}\label{eq:positive}
+ h=v,\quad a=0,\quad f=v^2,\quad b=2uw-v^2,\quad
+ g=(u^3-w^3)/2,\quad z=i v(u^3+w^3).
+\end{equation}
+The parameters are fixed under the involution. The symmetric
+parts $f R_2$ and $g R_1$ have zero intersection by
+coprimality, and $z$ is independent of them by the coefficients
+of $u^3v,w^3v$. Thus $\dim W=16$ and similarly $\dim S=7$.
+The last generator of $S$ is $I-(E_{03}+E_{30})/2$.
+Also $T$ contains $I_5$. Indeed the trace on symmetric quartics
+extracts the coefficient of $u^2 w^2$ and vanishes on the
+alternating part, by substituting $y=-x$ and taking the
+degree-four term. This coefficient vanishes throughout $W$.
+Ranks stay maximal and positive definite members persist under
+small perturbations in the real form, by continuity of subspace
+projections.
+
+\paragraph{Two transitivity witnesses.}
+Consider the full complex parameter space. As in
+\cref{le:guard}, failure at a fixed power is algebraic for
+the generators of $S$, and for $T$ on the open set where
+$\dim W=16$. For the latter assertion take a nonzero maximal
+minor to write a rational basis of the kernel, then clear
+denominators. We need a witness for each condition separately.
+
+First set $h=v$, $f=uv+w^2$, $g=u^3$, $a=b=0$.
+On the coefficient array in $x,y$ permute the exponents
+on both sides into the order $0,2,1,3$. The list
+\[
+ g,\quad Dhu,\quad fu,\quad Dhv,\quad fv,\quad Dhw,\quad fw
+\]
+has the following triangular property. For the element in
+position $k$ from zero, all entries with row plus column
+larger than $k$ vanish, and all entries with sum $k$ are
+nonzero. This follows by expansion. For example $fv$
+gives $x^2+2xy+y^2+x^3y^2+x^2y^3$, whose last occupied
+antidiagonal has index four. Reversal and the signs in
+$\mathcal L_3$ are invertible column operations. In any
+power take the lexicographically first nonzero indices of
+a row and a column. Tensor the indicated generators for
+the componentwise sums of those two indices. Only that pair
+can contribute, by looking at the first coordinate where
+either index changes. This proves strong transitivity of $S$
+at the specialization.
+
+For $T$, use $h=v$, $f=uv+t w^2$, $g=v^2w$, $a=b=0$,
+$z=v^4$. For $t\ne0$ in the list for $W$ replace $gu$ by
+\[
+                      (f v w-g u)/t=v w^3 .
+\]
+At $t=0$ this new list consists of $DvR_2$ and the ten
+distinct monomials in $vR_3$. Thus it still has rank 16.
+All its members vanish on $y=-x$. The limiting annihilator
+therefore contains the Toeplitz curve with entries
+$x^{4+i-j}$, by the formula for $\mathcal L_4$.
+This makes every power transitive, by the polynomial
+argument of \cref{le:guard}. For each fixed power the
+transitivity condition is open, so it holds at some nonzero
+$t$ as well. No simultaneous limiting choice of $t$ is used.
+
+The fixed-point space of the antilinear involution on
+parameters is a real form of the entire complex space.
+A nonzero complex polynomial cannot vanish on an open
+subset of that real form, as seen in real basis coordinates.
+Each proper exceptional locus therefore has measure zero
+there. A common choice in the open set of \eqref{eq:positive}
+avoids all of them at once. The resulting systems have
+dimensions seven and nine. The Kraus realization in
+\cref{th:four} gives environment dimension three on each side.
+\end{proof}
+
+
+\section{Classical and quantum communication on the same pair}\label{sec:hybrid}
+
+We prove \cref{th:hybrid}. The scheme differs from the
+key transmission of \cite{GrayEtz} in two respects. It accepts
+a variable quantum dimension together with a classical index.
+Also, \emph{both} channels sample, so a small reference has
+little effect on the joint bound. This gives a converse for
+transmission of entanglement.
+
+\subsection{Two independent samples}\label{sec:grid}
+
+For an arbitrary reference $R$ write the conditional deficit
+of an output $Y$ as $\log\dim Y-S(Y|R)$. For
+input-independent flags we can instead take the mean
+conditional deficit of the nonflag systems over the flags.
+This convention allows branches of different dimensions. It
+bounds mutual information with $R$, and the mean of the
+deficits conditional on a label and its reference bounds the
+mutual information with both. In fact flags alone give no
+information, and the entropy of the unconditional output in
+each branch is at most its log dimension.
+
+Suppose a pair $P,Q$ has per-use bounds $x,y,c_*$ on
+the separate and joint \emph{unconditional} deficits,
+respectively, for all states at all lengths. Place a $J$ by
+$J$ array of independent uses of this pair at every site.
+The first channel returns one uniform row of first outputs,
+the second one independent uniform column of second outputs.
+Both report their choices. Inputs can be arbitrarily entangled.
+
+\begin{lemma}[Row and column sampling]\label{le:grid}
+With an additional reference of log dimension $r_0$ the mean
+conditional deficit at $n$ sites is at most
+\begin{equation}\label{eq:grid}
+ n\big(c_*+(J-1)(x+y)\big)+
+        2(2/J-1/J^2)r_0 .
+\end{equation}
+Either side separately has bound $nJx+2r_0/J$ or $nJy+2r_0/J$.
+\end{lemma}
+\begin{proof}
+Let $Y,Z$ be all potential outputs on the two sides, and let
+$S,T$ be the selected subsets. Put $p=1/J$. Conditional
+sampling as in \eqref{eq:transfer} gives
+\begin{align*}
+ \E S(Y_S Z_T|R)
+ &\ge(1-p)\E S(Z_T|R)+p\,\E S(YZ_T|R)\\
+ &\ge p(1-p)\big[S(Y|R)+S(Z|R)\big]+p^2 S(YZ|R).
+\end{align*}
+The first step fixes $T$ before sampling $S$. The second
+samples $T$ with and without $Y$ in the conditioning system.
+The log dimensions obey equality. At all $nJ^2$ positions the
+three unconditional deficits have the bounds assumed above,
+and adjoining the reference costs at most $2r_0$ in each.
+This proves \eqref{eq:grid}. Sampling only one side proves
+the other assertions.
+\end{proof}
+
+\subsection{A variable quantum register}\label{sec:variable}
+
+Fix $\theta=\delta/100$, and let
+\[
+ h=\lceil 4\sqrt L/\theta\rceil,\qquad
+ J=\lceil 8(1+\log h)/\theta\rceil .
+\]
+Use the repeated-word core of \cref{sec:thin,sec:prime},
+keeping one group. It has a fixed bipartite input on which
+any of $L$ letters can be written by a unitary on the first
+half alone. This is the Bell code, restricting to $L$ of the
+$D$ words. We may require
+\begin{equation}\label{eq:core}
+            c_*<\log L+\theta,\qquad x+y<\theta/J.
+\end{equation}
+Indeed round $L$ to $D$ as in \cref{sec:tune} with
+$\log D<\log L+\theta/4$. Increase $g$ until
+\eqref{eq:prime} gives $\eps_P+\eps_Q<\theta/(4J)$ and
+$r\log D/g<\theta/4$. Thinning cannot increase the second
+deficit since each additional operation is a twirl and the
+extra flag is uniform. Use \cref{eq:coarse,eq:thin} for
+$c_*$. The sizes remain polynomial in $\log L+1/\theta$.
+
+The first channel has two extra inputs, a classical control
+and a system $E$ of dimension $h$. Measure the control in
+a fixed basis. Its symbols are pairs $(t,o)$ of integers
+with $t\ge1$, $0\le o\le L-t^2$. Fix for each such $t$
+an isometric inclusion of $\C^t\otimes\C^{\lfloor h/t\rfloor}$
+in $E$. Project onto its image, taking the $t$-dimensional
+factor on success and a fixed state of that dimension on
+failure. Use a uniform key $k$ between $0$ and $t^2-1$ to
+apply the corresponding shift and phase modulo $t$ to this
+factor. Reinsert it in $E$ with a fresh maximally mixed
+second factor and output $E$. Write $o+k$ in every cell of
+the array by the first-side unitaries, then sample as above.
+The control and the key are hidden.
+
+For a list in \cref{th:hybrid} take the control for $i$
+to be
+\[
+             t=d_i,\qquad o=\sum_{j<i}d_j^2 .
+\]
+Use the stated inclusion with a fixed pure second factor at
+the input. Put the fixed bipartite code vector in each cell.
+At the intersection of the reported row and column the
+receiver recovers $o+k$ with certainty. Disjoint intervals
+give $i$ and $k$. Undoing the shift and phase recovers the
+unknown state exactly, including its entanglement with any
+reference. The unknown state is supplied only once.
+
+For the converse fix a control string of positive probability
+at $n$ sites. Averaging the independent keys makes the
+encrypted outputs independent of the outside reference $R$,
+with deficit per use at most
+\[
+ \log\frac{h}{t\lfloor h/t\rfloor}
+ \le-\log(1-\theta/4)\le\theta .
+\]
+Here the other channel outputs are traced out. To estimate
+their entropy given $E^nR$, condition further on all the
+keys. Before sampling we have one state on the entire
+array and a reference of log dimension $n\log h+\log\dim R$.
+The controlled operations all precede the independent choices.
+Apply \cref{le:grid}. Removing the conditioning on the
+controls cannot decrease conditional entropy. Consequently,
+writing $r_0=\log\dim R$, the mean joint conditional deficit
+is bounded by
+\begin{equation}\label{eq:coredef}
+          n(\log L+4\theta)+4r_0/J .
+\end{equation}
+Both separate unconditional deficits are at most $3n\theta$
+each. This argument requires no product assumption on the
+control, payload or unused inputs.
+
+\subsection{Eliminating individual perfect bits}\label{sec:qguard}
+
+Use the four cells of \cref{le:guard}, replacing the upper
+left cell by the array just described. Call its two channels
+$U,V$. The register $E$ is a single input to the first channel
+shared between its alternative rows. Let $H$ bound the total
+log dimension of the two ordinary outputs $U,V$, including
+their flags. Take $w=\lceil2\log h\rceil$. Use an auxiliary
+$F,G$ as in \cref{le:guard} carrying $2w$ bits, with first
+deficit at most $\theta$ per use and second graph containing
+$\mathcal D_*$ of \cref{le:ppt}. Let
+$D_0=\lceil H/\theta\rceil+J$. The table is
+\[
+\begin{array}{c|cc}
+ &\text{ordinary}&\text{rare}\\ \hline
+ \text{ordinary}&(U,V)&(F[D_0],G^{\otimes D_0})\\
+ \text{rare}&(G^{\otimes D_0},F[D_0])&
+      (A^{\otimes 2w},B^{\otimes 2w}).
+\end{array}
+\]
+As before, the choices are independent and reported. Give
+each rare choice probability $\gamma>0$. In an ordinary first
+row write the same $o+k$ into the upper right cell with
+zero padding, using all copies before sampling. Consequently
+even when the second column is rare, that cell supplies the
+key used on the ordinary first row.
+
+A rare first row ignores the control. It encrypts the
+\emph{entire} input $E$ with a fresh uniform $h^2$-valued
+key, again using shift and phase. It writes this key in
+the first $w$ bits of each lower cell by local unitaries.
+On the $G$ halves these are conjugate dual translations
+(with the check word repeated on every target). On the $A$
+halves use products of $Z_{\rm s}$ as in \cref{le:guard}.
+For the code the sender separately writes $i-1$ in the last
+$w$ bits of both lower cells. All these writes start with
+Bell vectors. In either row the intersection cell supplies
+the required index and key. In the rare row first recover
+the original $E$ and then use its specified inclusion to
+read the quantum register. No recovery ever needs the other
+cell of that row.
+
+The second rare branch has the same graph obstruction as in
+\cref{le:guard}. For the rare first branch let $W_k$ be the
+payload Weyls and $Z_k$ the sign product encoding the $w$-bit
+representation of $k$ on the first $w$ auxiliary systems,
+with identities on the remaining $w$. Comparing Kraus
+operators for key zero and key $k$ shows that its graph
+contains, apart from full matrix factors,
+\begin{equation}\label{eq:qgraph}
+ \mathcal D_*^{\otimes D_0}\otimes
+    \sum_{k=0}^{h^2-1}(S^{\otimes 2w} Z_k)\otimes\C W_k .
+\end{equation}
+Indeed $\mathcal D_*$ is unchanged on right multiplication
+by a pure check translation, which cannot alter a nonzero
+prefix. The comparison is valid even though the key itself
+is never reported.
+
+Use the same generic systems as in \cref{le:guard}.
+For each fixed tensor power test the displayed space on
+the Toeplitz specialization. In each polynomial variable
+right multiplication by a sign matrix changes the leading
+column coefficient only by a sign. Thus the two leading
+multi-indices for a given row and column work for every key
+string. Their nonzero vector coefficients would have to
+annihilate the tensor product of the corresponding power of
+$\mathcal D_*$ with the span of \emph{all} payload Weyl
+strings. The latter is the full matrix space, so this is
+impossible. The same countable avoidance argument gives
+strong transitivity on both rare branches. All-rare strings
+force $C_0(T_1)=C_0(T_2)=0$.
+
+At $n$ ordinary joint sites there are two sampled $F$ outputs
+per site in addition to $U,V$. Their incremental conditional
+deficit, given all core outputs and the reference, is at most
+\[
+   2n\theta+2(nH+r_0)/D_0\le4n\theta+2r_0/J.
+\]
+Indeed one can first condition on the control and key
+strings to apply the sampling proof of \cref{le:guard} to
+all potential outputs and then drop that conditioning.
+Neither auxiliary sampling choice affects the core. Either
+single ordinary branch costs at most the same increment.
+With $H'$ a log dimension bound for all the new outputs,
+take $\gamma=\theta/(4(1+H'))$. If $j$ sites have a rare
+choice, their conditional deficit given all remaining
+systems is at most $2jH'$. Apply the ordinary bounds on the
+remaining input marginal. As $\E j\le2n\gamma$, each
+individual capacity is at most $8\theta$. Together with
+\eqref{eq:coredef} this gives the joint conditional bound
+\begin{equation}\label{eq:qdef}
+    n(\log L+9\theta)+6r_0/J .
+\end{equation}
+Only polynomially many qubits are needed since $H,D_0$
+and the qubit counts of all cells are polynomially bounded.
+
+\subsection{The transmission test and converse}\label{sec:qtest}
+
+For any list set $W=\log\sum_i d_i^2$ and choose
+$p_i=d_i^2\,2^{-W}$. Given $i$ send one half of a maximally
+entangled pair of dimension $d_i$ and retain the other half
+$R_i$ with the classical label. Denote the combined retained
+system by $X$ on the direct sum of the reference spaces.
+In the ideal decoded state the mutual information between
+$X$ and the decoded output is
+\[
+ H(p)+2\sum_i p_i\log d_i=W .
+\]
+If the trace distance to this state is $e$ (half trace norm),
+the same mutual information is at least
+$W-2eW-(1+e)\hh(e/(1+e))$. Indeed the marginal on $X$
+is unchanged. Apply conditional entropy continuity
+\cite{Winter} with $\log\dim X=\log\sum_i d_i\le W$.
+
+By data processing the mutual information cannot exceed the
+one before decoding. Use \eqref{eq:qdef} conditional on each
+$i$, with reference $R_i$. The mean of those conditional
+deficits bounds the whole mutual information, including that
+of the classical label. Since $\sum_i p_i\log d_i\le W/2$,
+\begin{equation}\label{eq:qconverse}
+ (1-2e-3/J)W\le n(\log L+9\theta)+(1+e)\hh(e/(1+e)).
+\end{equation}
+For $e=0$ this implies \eqref{eq:hybrid}, as
+$3(\log L+\delta)/J<\theta$. For $e\to0$ divide by $n$
+and take a limit superior. For constant $d_i$ the test
+uses uniform labels and ordinary entanglement transmission
+conditional on the label. For a single label it is the
+usual entanglement test for quantum capacity. This proves
+\cref{th:hybrid}.
+
+\subsection{A smaller realization for growing alphabets}\label{sec:qsize}
+
+The preceding proof gives one pair for every fixed accuracy and
+alphabet. The following choice improves the size for growing
+dyadic alphabets. Set $\ell=\log b$, $\theta=1/\ell$ and
+$J=\lceil16b\ell\rceil$. Use the construction of
+\cref{th:main} with the same $d,K$, but allow more settings.
+Take $p$ the least even integer at least $J b\ell^2$,
+$q$ the least power of two at least $\max(p,2bK+1)$, and
+$r$ the least integer at least $\log(J M\ell)$ with $b-r$
+even. Put $m=b-r$, $L=2^m$, $h=\lceil 4\sqrt L\,\ell\rceil$.
+Then
+\[
+ M=O(b^4\ell^9),\qquad m=b-5\ell-O(\log\ell),
+ \qquad N=O(b^5\ell^9).
+\]
+The argument of \cref{th:radical} still applies since $q$
+has increased, $\log M=O(\ell)$ and $q\le M$.
+Now $x+y=O(1/(J\ell))$ and $c_*=m+O(1/\ell)$ by
+\cref{le:first,le:noise,th:collision}. In particular the
+second graph contains $\mathcal D_*$.
+
+Use the same core $P,Q$ in both off-diagonal cells, with
+$D_0=J$. For the upper right cell a single $m$-bit letter
+suffices. In the lower left cell three $m$-bit letters
+suffice for the full key and index since $2\log h<2m$.
+Use independent copies of the sampled pair for those
+letters. The corner can likewise use $3m$ bits.
+All choices and the proof of \eqref{eq:qgraph} are unchanged,
+with the corresponding numbers of copies.
+
+To bound the ordinary joint deficit now count \emph{all}
+potential first-type outputs together. Per site there are
+$J^2+4J$ uses of $P$, including the four auxiliary groups,
+and $J^2$ uses of $Q$. Each output has inclusion probability
+$1/J$, and the selections on the two types are independent.
+Condition as before on the control and key strings. In
+\cref{le:grid} the full joint deficit is at most
+$n(J^2+4J)c_*$ by padding with unused $Q$ inputs and
+discarding their outputs. Multiply this by $1/J^2$.
+The two individual terms together are at most
+$n(J+4)(x+y)$ after sampling. This proves \eqref{eq:coredef}
+up to absolute constants in the error terms.
+
+For the first ordinary channel there are only $P$ outputs
+in addition to the encrypted register. On the second
+ordinary channel there are $3J$ potential $P$ outputs and
+$J^2$ potential $Q$ outputs per site. Bound their full
+joint deficit by $n(3Jb+J^2y)$, using the refinement
+argument of \eqref{eq:coarse} with the $P$ flags fixed.
+Its coefficient is $1/J^2$, again giving $O(n/\ell)$.
+Choose the rare probabilities as above. The bound on each
+system is $O(J^2N)=O(b^7\ell^{11})$ qubits. The error in
+\eqref{eq:hybrid} per use is $O(1/\ell)$, the same order
+as the sum of the two individual ordinary capacities.
+
+\appendix
+\section{Reconstruction with mutually unbiased bases}\label{app:original}
+
+We recover the original parameters in \cite{GrayEtz} independently
+of the compatible selector. This also explains why quantum memory
+in the extraction step is essential. Let $t$ be a sufficiently
+large power of two and set
+\[
+ b=t^3,\quad B=200b,\quad G=2^t,\quad
+ M=2^{t^2+2t},\quad N=B+Mb,\quad r=2t^2.
+\]
+Here $m=b-r$ is the payload and $d=2b$ is the number of
+displacement bits. There is one $B$-qubit control and $M$ targets.
+The first output has $b+t^2+2t$ qubits. We prove
+\begin{equation}\label{eq:orig}
+ \sup_{n,\rho}\Delta_P(n,\rho)/n=O(b^2 2^{-t/2}),\qquad
+ \sup_{n,\rho}\Delta_Q(n,\rho)/n=O(2^{-t^2+2t}).
+\end{equation}
+The Bell code sends $t^3-2t^2$ bits with certainty. The second
+estimate follows immediately from \cref{le:noise} and the choice
+$Z\le(1+2^{1-r})^M$. We now prove the first.
+
+\subsection{Disjoint-memory smoothing}\label{sec:smooth}
+
+Use $G$ mutually unbiased Pauli bases of the control of dimension
+$D_A=2^B$. In the binary space $\F_{2^B}^2$ with form
+$\lambda(xy'+yx')$ for a nonzero binary functional $\lambda$,
+take the isotropic spaces $(x,cx)$ at distinct slopes $c$.
+Commuting Hermitian generators in each space give the $B$ signs
+of the outcome $X$. The joint spectral projections have trace one
+since only the identity contributes. For projections from different
+slopes the product has trace $1/D_A$ by trivial intersection.
+
+Fix an arbitrary joint state of the control and disjoint memories
+$R_i$, one per basis. Denote the measured state on $XR_i$ by
+$\rho^i$. Set $K_0=2^{64b}$ and $q_0=G^{-1}+K_0/\sqrt{D_A}$.
+For basis $i$ maximize $\tr E_i\rho^i$ subject to
+$0\le E_i\le I$, $\tr_X E_i\le K_0 I$. Dephase $X$ and lift the
+blocks $E_{ix}$ to an effect $P_i$ on the common space using
+the rank-one basis projections. For $i\ne j$ expand a unit bra
+in basis $i$ and a unit ket in basis $j$ with memory coefficients
+$v_x,w_y$. The matrix element of $\sqrt{P_i}\sqrt{P_j}$ is
+bounded by
+\[
+ D_A^{-1/2}\sum_{x,y}
+  |\langle\sqrt{E_{jy}}v_x,\sqrt{E_{ix}}w_y\rangle|
+ \le K_0/\sqrt{D_A}.
+\]
+Commutation on different memories permits the interchange,
+and each quadratic sum is at most $K_0$. The Gram matrix of
+the row of roots bounds $\norm{\sum_i P_i}_{\op}$ by
+$1+(G-1)K_0/\sqrt{D_A}$. The mean optimum is at most $q_0$.
+
+The two upper constraints give positive dual variables with
+minimum
+\[
+ K_0\tr\sigma_i+\tr\Gamma_i,\qquad
+ S_i+\Gamma_i\ge\rho^i,\qquad S_i=I_X\otimes\sigma_i .
+\]
+A sufficiently small positive scalar identity is strictly
+primal feasible. Strong duality applies and we can dephase
+$\Gamma_i$. Each optimum is at most one, so
+$\tr\sigma_i\le K_0^{-1}$ and $\E_i\tr\Gamma_i\le q_0$.
+Suppress $i$, put $T=S+\Gamma$ and use $F=\sqrt S\,T^{-1/2}$
+on the support. Then $F^\dagger F\le I$ and
+$\xi=F\rho F^\dagger\le S$. If $v$ purifies $\rho$, let
+$w=Fv$, $e=v-w$. Operator monotonicity of the square root gives
+\[
+ p=\|e\|^2\le\norm{(I-F)\sqrt T}_2^2
+ =\tr(T+S-2\sqrt S\sqrt T)\le\tr\Gamma .
+\]
+The reduced blocks of $w$ and $e$ are classical on $X$.
+In particular $\norm{\rho-\xi}_1\le2\sqrt p$.
+
+\subsection{The extractor and its seed cost}\label{sec:extract}
+
+We give the special case of the Trevisan design with quantum
+side information needed here \cite{Trev,DPVR}.
+Index the $t^2$ seed positions by $\F_t^2$. Use the graphs of
+$d$ distinct polynomials of degree at most four, read in a
+fixed argument order. There are $t^5\ge d$ choices and overlaps
+have size at most four. The $t$ bits on a graph describe
+$(h,z)\in\F_{2^{t/2}}^2$. For a nonzero binary linear functional
+$\lambda'$ on that field take the bit
+\[
+ f_{h,z}(x)=\lambda'\left(z\sum_{j=1}^B x_j h^{j-1}\right).
+\]
+This gives a source-linear word $H_s(X)$ for each seed $s$.
+For any nonzero difference of words the absolute mean sign is
+at most $\delta=B2^{-t/2}$ by averaging in $z$ then counting roots.
+
+At the current bit fix the seed outside its graph. For every
+earlier bit append to the memory its truth table on the remaining
+overlap. The total is at most $16(d-1)\le32b$ bits.
+These tables are deterministic given $X$ and the fixed outside
+seed. The remaining seed is independent of the joint register
+of source, tables and memory. In each $X$ block the extended good
+state is bounded by $\sigma'=\sigma\otimes I_{\rm tables}$ with
+trace at most $a=2^{-32b}$. We do not condition on a table value.
+
+Let $\rho_x$ be the good blocks with tables, $R=\sum_x\rho_x$,
+$\theta=\tr R\le1$. For $\theta>0$ let
+\[
+ \Omega=R+\sigma'/\sqrt a,\quad
+ Y_x=\Omega^{-1/4}\rho_x\Omega^{-1/4},\quad Y=\sum_xY_x.
+\]
+From $Y\le\sqrt\Omega$, $Y_x\le\sqrt a\sqrt\Omega$ one obtains
+$\tr Y^2\le\theta$, $\sum_x\tr Y_x^2\le\sqrt a\,\theta$
+by multiplying by $Y$ or $Y_x$ and tracing. For the remaining
+uniform seed $z'$,
+\begin{equation}\label{eq:bit}
+ \E_{z'}\tr\Big(\sum_x(-1)^{f_{z'}(x)}Y_x\Big)^2
+ \le(\sqrt a+\delta)\theta.
+\end{equation}
+Every $\tr(Y_xY_y)$ is nonnegative, so this follows from the
+mean sign bound off the diagonal.
+
+For states $\mu,\nu$ with $\supp\mu\subseteq\supp\nu$ one has
+$D(\mu\Vert\nu)\le\log\tr[(\nu^{-1/4}\mu\nu^{-1/4})^2]$.
+To see this, pinch $\mu^{\otimes j}$ in the eigenspaces of
+$\nu^{\otimes j}$. The number of distinct eigenvalues is
+polynomial in $j$ at fixed dimension. Pinching by these
+projections is an average of as many phase unitaries, so the
+entropy rises by $O(\log j)$ and the cross entropy is unchanged.
+For the commuting pair the claim follows by scalar Jensen.
+Pinching contracts the squared Hilbert--Schmidt norm and
+commutes with the reference powers. Divide by $j$ and pass to
+the limit using multiplicativity before pinching.
+
+Compare the normalized output of the bit to
+$(I_2/2)\otimes\Omega/\tr\Omega$. Its relative entropy dominates
+the one-bit deficit. The sum of the squared norms of the two
+transformed blocks equals half the sum of the squares for $Y$
+and for the signed difference. By \eqref{eq:bit} and Jensen the
+mean deficit times $\theta$ is at most
+\[
+ \theta\log[(1+\sqrt a/\theta)(1+\sqrt a+\delta)]
+ \le\log[(1+\sqrt a)(1+\sqrt a+\delta)] =: \xi_0.
+\]
+The inequality uses concavity of $\log$ and $\theta\le1$.
+The zero-mass case contributes zero. Given the entire seed,
+the tables determine the earlier bits. Sum by the entropy chain
+rule to get $d\xi_0$ for the good state, still weighted by its
+mass.
+
+\paragraph{Restoring the full state.}
+For a vector $u$ write $D_*(u)$ for its squared norm times
+$d-S(H_s(X)|sR_i)$ on its normalized reduction after extraction,
+with value zero for a zero vector. The underlying deficit on
+positive operators is convex, homogeneous and between zero
+and $d$ times the mass, since the word is classical.
+The equal mixture of the unnormalized outer products for
+$w+e,w-e$ equals $ww^\dagger+ee^\dagger$. Write
+$\zeta=\|w\|^2+p$. The normalized two-sign ensemble has Holevo
+information at most $\hh(p/\zeta)$ by the other pure decomposition
+$w,e$. Its probabilities are $\|w\pm e\|^2/(2\zeta)$.
+Mixing raises conditional entropy by a conditional mutual
+information, bounded by this Holevo information by data
+processing. Therefore
+\[
+ D_*(v)\le D_*(v)+D_*(w-e)
+ \le 2D_*(w)+2dp+2\zeta\hh(p/\zeta).
+\]
+The perspective $(x+y)\hh(y/(x+y))$ is concave and increases
+in each mass. Averaging gives the deficit bound
+\begin{equation}\label{eq:smoothed}
+ 2d\xi_0+2dq_0+2(1+q_0)\hh(q_0/(1+q_0))=O(b^2 2^{-t/2}).
+\end{equation}
+This step does not assume that $F\rho F^\dagger\le\rho$.
+
+The earlier trace-distance argument is also valid. Use
+$\Omega'=\sigma'+aR$ in \eqref{eq:bit}. The diagonal term is
+at most $\theta$ and the full square at most $\theta/a$.
+Schatten H\"older with exponents $4,2,4$ and
+$\tr\Omega'\le2a$ bound the mean squared trace norm of the
+original signed sum by $2(a+\delta)$. The two centered blocks
+are opposite halves of that sum. Telescoping with a uniform
+suffix gives $d\sqrt{2(a+\delta)}$ in full trace norm. Passing
+to and from the good state costs at most $4\sqrt{q_0}$ on
+average. The continuity estimate for conditional entropy
+\cite[Lemma 2]{Winter} uses \emph{half} the full norm and only
+the dimension $2^d$ of the word. This gives a weaker vanishing
+bound without the two-sign argument.
+
+\subsection{All other targets in the conditioning}\label{sec:mubchain}
+
+A branch is $(i,s,e')$ with basis $i$, seed $s$ and replica
+$e'\in\F_2^t$, all uniform. It selects its own target and
+displaces by the extracted $d$ signs as in \cref{sec:graph}.
+This is a graph channel since extraction is linear in $X$
+at fixed seed.
+
+For $n$ uses postpone all displacements. Expand entropy of the
+$n$ words conditional on all selected targets at fixed settings.
+At a current site replace earlier words by the full earlier basis
+outcomes. Fix the other bases and any such past of positive
+probability. We have one conditional state of the current
+control and all physical targets, independent of the current
+basis and all seeds and replicas. Measurements with forgotten
+outcomes on other discarded controls can be omitted. This holds
+for arbitrary entanglement across sites.
+
+At each other site use the current basis index $i$ plus a
+uniform independent offset as replica, fixing the other seeds.
+Averaging over offsets restores the original independent law.
+For fixed offsets let $R_i$ contain those other selected targets
+and every current target with basis $i$. These memories are
+disjoint as $i$ varies. Use \eqref{eq:smoothed}, then keep
+only the selected current target by the free current seed and
+replica. Average over the past and settings. Summing the terms
+and applying the controlled displacement and relative entropy
+argument of \cref{le:first} proves \eqref{eq:orig}. The original
+replicas can also be removed by injecting $i$ into the other
+seed positions and using uniform offsets there, while retaining
+all current targets of basis $i$ before discarding.
+
+
+\begin{thebibliography}{10}\raggedright
+
+\bibitem{Wcap} J. Wang, \emph{Classical capacity of quantum channels is extensively superadditive}, \href{https://hexagonmath.org/pdf/2612.00345v2}{hexagon:2612.00345v2}.
+
+\bibitem{Wcost} J. Wang, \emph{Entanglement cost is extensively nonadditive}, \href{https://hexagonmath.org/pdf/2612.01377v1}{hexagon:2612.01377v1}.
+
+\bibitem{Wdelay} J. Wang, \emph{Arbitrarily delayed violations of additivity of classical capacity}, \href{https://hexagonmath.org/pdf/2612.01559v1}{hexagon:2612.01559v1}, and \emph{Noncomputability of quantum, private and classical capacities}, \href{https://hexagonmath.org/pdf/2612.02176v1}{hexagon:2612.02176v1}.
+
+\bibitem{KL} E. Knill and R. Laflamme,
+\emph{Theory of quantum error-correcting codes},
+Phys. Rev. A 55 (1997), 900--911,
+\href{https://arxiv.org/abs/quant-ph/9604034}{arXiv:quant-ph/9604034}.
+\bibitem{Duan} R. Duan, \emph{Super-activation of zero-error capacity of noisy quantum channels}, \href{https://arxiv.org/abs/0906.2527}{arXiv:0906.2527}.
+\bibitem{SS} M. E. Shirokov and T. V. Shulman, \emph{On superactivation of zero-error capacities and reversibility of a quantum channel}, Commun. Math. Phys. 335 (2015), 1159--1179, \href{https://arxiv.org/abs/1309.2610}{arXiv:1309.2610}.
+\bibitem{Shch} A. V. Shcherbakov, \emph{Minimal input dimension for superactivation of one-shot zero-error quantum capacity}, \href{https://arxiv.org/abs/2611.34040}{arXiv:2611.34040}.
+\bibitem{CCH} T. S. Cubitt, J. Chen and A. W. Harrow, \emph{Superactivation of the asymptotic zero-error classical capacity of a quantum channel}, \href{https://arxiv.org/abs/0906.2547}{arXiv:0906.2547}.
+
+\bibitem{CS} T. S. Cubitt and G. Smith, \emph{An extreme form of superactivation for quantum zero-error capacities}, \href{https://arxiv.org/abs/0912.2737}{arXiv:0912.2737}.
+
+\bibitem{LWD} Y. Li, X. Wang and R. Duan, \emph{Indistinguishability of bipartite states by positive-partial-transpose operations in the many-copy scenario}, Phys. Rev. A 95 (2017), 052346, \href{https://arxiv.org/abs/1702.00231}{arXiv:1702.00231}.
+
+\bibitem{GrayEtz} J. Gray and N. Etz, \emph{Vanishing classical
+capacities and perfect joint communication}, \href{https://github.com/eidetic-arithmetic/finite-memory-realization/tree/7fe0cce6a2ab6a8ae9a1b4fb97ac0981964c8799/research-drafts/vanishing-classical-capacities-2026-12-26}{dated collection of research drafts and finite checks},
+26--27 December 2026. In particular \path{bell-converse.tex},
+\path{vanishing-audit.tex}, \path{zero-error.tex},
+\path{perfect-quantum.tex}, \path{shared-output.tex} and
+\path{exact-obstruction.tex}, and the consolidation \path{Perfect-Communication.tex}.
+
+\bibitem{WW} S. Wehner and A. Winter,
+\emph{Higher entropic uncertainty relations for anti-commuting
+observables}, \href{https://arxiv.org/abs/0710.1185}{arXiv:0710.1185}.
+\bibitem{HSW} B. Schumacher and M. D. Westmoreland,
+\emph{Sending classical information via noisy quantum channels},
+Phys. Rev. A 56 (1997), 131--138.
+A. S. Holevo, \emph{The capacity of the quantum channel with
+general signal states}, IEEE Trans. Inform. Theory 44 (1998), 269--273.
+\bibitem{Trev} L. Trevisan, \emph{Extractors and pseudorandom
+generators}, Journal of the ACM 48 (2001), 860--879.
+\bibitem{DPVR} A. De, C. Portmann, T. Vidick and R. Renner,
+\emph{Trevisan's extractor in the presence of quantum side
+information}, \href{https://arxiv.org/abs/0912.5514v3}
+{arXiv:0912.5514v3}.
+\bibitem{Winter} A. Winter, \emph{Tight uniform continuity bounds for quantum entropies. Conditional entropy, relative entropy distance and energy constraints}, Commun. Math. Phys. 347 (2016), 291--313, \href{https://arxiv.org/abs/1507.07775}{arXiv:1507.07775}.
+\end{thebibliography}
+\end{document}
