@@ -133,3 +133,7 @@ The [MIT license](LICENSE) covers the code. The manuscript and PDF use [CC BY 4.
 ## 28 December 2026 UTC — hidden branches capacity obstruction
 
 - [Entanglement-breaking branches and perfect joint codes](research-drafts/vanishing-classical-capacities-2026-12-26/perfect-joint-communication/HIDDEN-BRANCHES-PROVENANCE.md): sharp restricted-class ordinary capacity infimum, no receiver access to branch flags required; unrestricted finite-pair equality remains open.
+
+## Related bounded-width parity preprint
+
+For the different, classical binary-check question of optimal symmetric bounded-width presentations of parity, see Jason Gray's [historical preprint and its proof scope](https://github.com/eidetic-arithmetic/constant-depth-circuit-and-qbf-proof-lower-bounds/tree/main/research-drafts/staged-reading-copies-2027-01-02/symmetric-bounded-width-parity) ([Zenodo 25776309](https://doi.org/10.5281/zenodo.25776309)). It is archived once in the circuit-complexity repository rather than duplicated here; its written proofs and finite examples are separate from the quantum-memory results above.
